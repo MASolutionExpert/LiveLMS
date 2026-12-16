@@ -30,11 +30,11 @@ jobs:
           cache: yarn
           cache-dependency-path: yarn.lock
 
-      - name: Install pinned Yarn
+      - name: Verify pinned Yarn
         run: |
-          npm install --global yarn@4.19.0
           node --version
           yarn --version
+          test "$(yarn --version)" = "4.19.0"
 
       - name: Install JavaScript dependencies
         run: yarn install --immutable
