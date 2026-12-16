@@ -1,0 +1,110 @@
+# Chamilo 1.x
+
+app
+courses
+web/assets/*
+
+# Cache directories
+
+var/cache/*
+!var/cache/.gitkeep
+
+var/log/*
+!var/log/.gitkeep
+
+# Courses
+var/courses/*
+!var/courses/.gitkeep
+
+# Upload content
+var/upload/*
+!var/upload/.gitkeep
+
+/node_modules/
+
+# Chamilo configuration
+/config/configuration.php
+/main/inc/conf/configuration.php
+
+/config/authentication.yaml
+/config/settings_overrides.yaml
+/config/plugin.yaml
+
+/config/packages/prod/
+
+# Symfony 7.4 auto-generated config reference (IDE autocompletion helper)
+/config/reference.php
+
+# Home
+components/*
+
+# Logs and databases #
+*.log
+
+# IDE settings
+.idea
+.idea/*
+.idea/dictionaries/*
+.idea/cssxfire.xml
+
+*.orig
+nbproject/*
+
+# Plugins config files
+public/plugin/Bbb/config.vm.php
+
+# Cron temp files
+public/main/cron/incoming/*
+public/plugin/vchamilo/templates/*
+
+# Stuff updated through composer - Remove just before release
+vendor
+
+###> symfony/framework-bundle ###
+/.env
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+###> symfony/phpunit-bridge ###
+.phpunit
+.phpunit.result.cache
+/phpunit.xml
+###< symfony/phpunit-bridge ###
+###> symfony/webpack-encore-bundle ###
+/node_modules/
+/public/assets/
+/public/build/
+/public/js/
+npm-debug.log
+yarn-error.log
+###< symfony/webpack-encore-bundle ###
+.yarn/*
+.yarn/cache
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###
+
+### Ignore local Claude settings
+.claude/settings.local.json
+
+### The flag that authorises a web upgrade. Created by the administrator, deleted by
+### the installer: it must never travel with the code.
+/UPGRADE_ENABLED
+
+### Playwright specs compiled from the .feature files by bddgen (the test:playwright* scripts run it).
+/tests/playwright/.features-gen/

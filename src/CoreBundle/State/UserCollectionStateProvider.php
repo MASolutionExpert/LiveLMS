@@ -1,0 +1,130 @@
+<?php
+
+/* For licensing terms, see /license.txt */
+
+declare(strict_types=1);
+
+namespace Chamilo\CoreBundle\State;
+
+use ApiPlatform\Doctrine\Orm\Extension\FilterExtension;
+use ApiPlatform\Doctrine\Orm\Extension\OrderExtension;
+use ApiPlatform\Doctrine\Orm\Extension\PaginationExtension;
+use ApiPlatform\Doctrine\Orm\Extension\QueryResultCollectionExtensionInterface;
+use ApiPlatform\Doctrine\Orm\Util\QueryNameGenerator;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Operation;
+use ApiPlatform\State\ProviderInterface;
+use Chamilo\CoreBundle\Entity\User;
+use Chamilo\CoreBundle\Helpers\UserHelper;
+use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use Chamilo\CoreBundle\Settings\SettingsManager;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
+/**
+ * State provider for GET /api/users (collection).
+ *
+ * - Admins, teachers and session managers receive the full "user:read" group
+ *   and no extra visibility filter: they can list all platform users.
+ *
+ * - Every other authenticated role receives only "user:read:public" (id,
+ *   username, firstname, lastname, illustrationUrl) and the result set is
+ *   restricted to users they are already related to via UserRelUser (friends,
+ *   boss/HRM relationships, etc.) plus themselves.
+ *
+ * All registered API Platform query filters (search, order, pagination) still
+ * apply on top of the visibility constraint.
+ *
+ * @template-implements ProviderInterface<User>
+ */
+final class UserCollectionStateProvider implements ProviderInterface
+{
+    private array $extensions;
+
+    public function __construct(
+        #[Autowire(service: 'api_platform.doctrine.orm.state.collection_provider')]
+        private readonly ProviderInterface $collectionProvider,
+        #[Autowire(service: 'api_platform.doctrine.orm.state.item_provider')]
+        private readonly ProviderInterface $itemProvider,
+        private readonly UserRepository $userRepository,
+        private readonly UserHelper $userHelper,
+        private readonly Security $security,
+        private readonly SettingsManager $settingsManager,
+        FilterExtension $filterExtension,
+        OrderExtension $orderExtension,
+        PaginationExtension $paginationExtension,
+    ) {
+        $this->extensions = [$filterExtension, $orderExtension, $paginationExtension];
+    }
+
+    /**
+     * @param array<string, mixed> $uriVariables
+     * @param array<string, mixed> $context
+     *
+     * @return iterable<User>|User|null
+     */
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): array|object|null
+    {
+        if (!$operation instanceof GetCollection) {
+            return $this->itemProvider->provide($operation, $uriVariables, $context);
+        }
+
+        $currentUser = $this->userHelper->getCurrent();
+
+        // Privileged roles: delegate entirely to the default provider with full groups.
+        if (
+            $this->security->isGranted('ROLE_ADMIN')
+            || $this->security->isGranted('ROLE_SUPER_ADMIN')
+            || $this->security->isGranted('ROLE_GLOBAL_ADMIN')
+            || $this->security->isGranted('ROLE_TEACHER')
+            || $this->security->isGranted('ROLE_SESSION_MANAGER')
+        ) {
+            return $this->collectionProvider->provide($operation, $uriVariables, $context);
+        }
+
+        // Unprivileged users: restrict visible rows.
+        // Field restriction (email/phone/roles) is handled separately by
+        // UserSerializerContextBuilder, which swaps the normalization group to
+        // "user:read:public" before the serializer runs.
+
+        // Build a visibility-scoped QueryBuilder and apply all API Platform
+        //    extensions on top (so search filters, ordering and pagination work).
+        if (!$currentUser instanceof User) {
+            return [];
+        }
+
+        $qb = $this->userRepository->createQueryBuilder('u');
+
+        $allowSendToAll = 'true' === $this->settingsManager->getSetting('message.allow_send_message_to_all_platform_users');
+
+        if ($allowSendToAll) {
+            // When the platform allows messaging all users, expose all active non-anonymous users.
+            $qb->andWhere('u.active = 1 AND u.status != :anonStatus')
+                ->setParameter('anonStatus', User::ANONYMOUS)
+            ;
+        } else {
+            $qb->andWhere($this->userRepository->getRelatedUsersCondition($qb, 'u', (int) $currentUser->getId()));
+        }
+
+        // Unprivileged callers receive the "user:read:public" group (no email), so
+        // the email search filter must not run for them: over the scoped set it is an
+        // enumeration oracle. Drop it before the FilterExtension reads the filters.
+        unset($context['filters']['email']);
+
+        $queryNameGenerator = new QueryNameGenerator();
+        $items = [];
+
+        foreach ($this->extensions as $extension) {
+            $extension->applyToCollection($qb, $queryNameGenerator, User::class, $operation, $context);
+
+            if (
+                $extension instanceof QueryResultCollectionExtensionInterface
+                && $extension->supportsResult(User::class, $operation, $context)
+            ) {
+                $items = $extension->getResult($qb, User::class, $operation, $context);
+            }
+        }
+
+        return [] !== $items ? $items : $qb->getQuery()->getResult();
+    }
+}

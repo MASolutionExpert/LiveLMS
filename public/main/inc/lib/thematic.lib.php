@@ -1,0 +1,697 @@
+<?php
+
+/* For licensing terms, see /license.txt */
+
+use Chamilo\CoreBundle\Entity\Course;
+use Chamilo\CoreBundle\Entity\Session;
+use Chamilo\CoreBundle\Enums\ActionIcon;
+use Chamilo\CoreBundle\Framework\Container;
+use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
+use Chamilo\CourseBundle\Entity\CAttendance;
+use Chamilo\CourseBundle\Entity\CThematic;
+use Chamilo\CourseBundle\Entity\CThematicAdvance;
+use Chamilo\CourseBundle\Entity\CThematicPlan;
+
+/**
+ * Provides functions for thematic option inside attendance tool.
+ * It's also used like model to thematic_controller (MVC pattern)
+ * Thematic class can be used to instanciate objects or as a library for thematic control.
+ *
+ * @author Christian Fasanando <christian1827@gmail.com>
+ * @author Julio Montoya <gugli100@gmail.com> SQL fixes
+ */
+class Thematic
+{
+    private $session_id;
+    private $thematic_id;
+    private $thematic_title;
+    private $thematic_content;
+    private $thematic_plan_id;
+    private $thematic_plan_title;
+    private $thematic_plan_description;
+    private $thematic_plan_description_type;
+    private $thematic_advance_id;
+    private $attendance_id;
+    private $thematic_advance_content;
+    private $start_date;
+    private $duration;
+    private $course_int_id;
+
+    public function __construct()
+    {
+        $this->course_int_id = api_get_course_int_id();
+    }
+
+    /**
+     * Moves a thematic item up or down in the list by adjusting its display order in the associated resource node.
+     */
+    public function moveThematic(string $direction, int $thematicId, Course $course, ?Session $session = null): bool
+    {
+        $em = Database::getManager();
+        $thematicRepo = $em->getRepository(CThematic::class);
+
+        $thematic = $thematicRepo->find($thematicId);
+        if (null === $thematic) {
+            return false;
+        }
+
+        $resourceNode = $thematic->getResourceNode();
+        if (null === $resourceNode) {
+            return false;
+        }
+
+        $link = $resourceNode->getResourceLinkByContext($course, $session);
+
+        if (!$link) {
+            return false;
+        }
+
+        if ('down' === $direction) {
+            $link->moveDownPosition();
+        } else {
+            $link->moveUpPosition();
+        }
+
+        $em->flush();
+
+        // update done advances with de current thematic list
+        $last_done_thematic_advance = $this->get_last_done_thematic_advance($course, $session);
+        $this->updateDoneThematicAdvance($last_done_thematic_advance, $course, $session);
+
+        return true;
+    }
+
+    /**
+     * Get thematic list.
+     *
+     * @return CThematic[]
+     */
+    public static function getThematicList(Course $course, Session $session = null): array
+    {
+        $repo = Container::getThematicRepository();
+        $qb = $repo->getResourcesByCourse($course, $session, null, null, true, true);
+        $qb->andWhere('resource.active = true');
+
+        return $qb->getQuery()->getResult();
+    }
+
+    /**
+     * Generates HTML for move up and move down action buttons for a thematic item.
+     */
+    public function getMoveActions(int $thematicId, int $currentOrder, int $maxOrder): string
+    {
+        $toolbarThematic = '';
+        $params = '&thematic_id=' . $thematicId . '&sec_token=' . Security::get_token();
+
+        if ($currentOrder > 0) {
+            $toolbarThematic .= '<a class="btn btn--secondary" href="'.api_get_self().'?action=moveup&'.api_get_cidreq().$params.'">' . Display::getMdiIcon(ActionIcon::UP, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Up')) . '</a>';
+        } else {
+            $toolbarThematic .= '<div class="btn btn--default">' . Display::getMdiIcon(ActionIcon::UP, 'ch-tool-icon-disabled', null, ICON_SIZE_MEDIUM, '') . '</div>';
+        }
+
+        if ($currentOrder < $maxOrder - 1) {
+            $toolbarThematic .= '<a class="btn btn--secondary" href="'.api_get_self().'?action=movedown&'.api_get_cidreq().$params.'">' . Display::getMdiIcon(ActionIcon::DOWN, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Down')) . '</a>';
+        } else {
+            $toolbarThematic .= '<div class="btn btn--default">' . Display::getMdiIcon(ActionIcon::DOWN, 'ch-tool-icon-disabled', null, ICON_SIZE_MEDIUM, '') . '</div>';
+        }
+
+        return $toolbarThematic;
+    }
+
+    /**
+     * Insert or update a thematic.
+     *
+     * @return CThematic
+     */
+    public function thematicSave($id, $title, $content, Course $course, Session $session = null)
+    {
+        $id = (int) $id;
+
+        // get the maximum display order of all the glossary items
+        //$max_thematic_item = $this->get_max_thematic_item(false);
+        $repo = Container::getThematicRepository();
+        if (empty($id)) {
+            $thematic = new CThematic();
+            $thematic
+                ->setTitle($title)
+                ->setContent($content)
+                ->setParent($course)
+                ->addCourseLink($course, $session)
+                ->setActive(true)
+            ;
+
+            $repo->create($thematic);
+        } else {
+            $thematic = $repo->find($id);
+            if ($thematic) {
+                $thematic
+                    ->setTitle($title)
+                    ->setContent($content)
+                ;
+                $repo->update($thematic);
+            }
+        }
+
+        return $thematic;
+    }
+
+    public function delete(int|array $thematicId): void
+    {
+        $repo = Container::getThematicRepository();
+        $linksRepo = Container::$container->get(ResourceLinkRepository::class);
+
+        $course = api_get_course_entity();
+        $session = api_get_session_entity();
+
+        if (is_array($thematicId)) {
+            foreach ($thematicId as $id) {
+                /** @var CThematic $resource */
+                $resource = $repo->find($id);
+                $linksRepo->removeByResourceInContext($resource, $course, $session);
+            }
+        } else {
+            /** @var CThematic $resource */
+            $resource = $repo->find($thematicId);
+            $linksRepo->removeByResourceInContext($resource, $course, $session);
+        };
+    }
+
+    /**
+     * Duplicate a thematic (title, content, plans and advances) into the same Course/Session.
+     */
+    public function copy(int $thematicId, ?Course $course = null, ?Session $session = null): ?CThematic
+    {
+        $repo = Container::getThematicRepository();
+        /** @var CThematic|null $source */
+        $source = $repo->find($thematicId);
+        if (!$source) {
+            return null;
+        }
+
+        // Resolve context if not provided
+        $course  = $course   ?: api_get_course_entity();
+        $session = $session  ?: api_get_session_entity();
+
+        // Create the new thematic using the existing helper (keeps linking logic consistent)
+        $new = $this->thematicSave(
+            null,
+            (string) $source->getTitle(),
+            (string) $source->getContent(),
+            $course,
+            $session
+        );
+
+        if (!$new) {
+            return null;
+        }
+
+        // Copy advances
+        foreach ($source->getAdvances() as $adv) {
+            // Normalize start date to string Y-m-d H:i:s for thematicAdvanceSave
+            $startDate = $adv->getStartDate();
+            if ($startDate instanceof \DateTimeInterface) {
+                $startDate = $startDate->format('Y-m-d H:i:s');
+            } else {
+                $startDate = (string) $startDate;
+            }
+
+            // Keep the same attendance relation if any (same course/session context)
+            $this->thematicAdvanceSave(
+                $new,
+                $adv->getAttendance(),
+                null,
+                (string) $adv->getContent(),
+                $startDate,
+                (float) $adv->getDuration()
+            );
+        }
+
+        // Copy plans
+        foreach ($source->getPlans() as $plan) {
+            $this->thematicPlanSave(
+                $new,
+                (string) $plan->getTitle(),
+                (string) $plan->getDescription(),
+                (int) $plan->getDescriptionType()
+            );
+        }
+
+        return $new;
+    }
+
+    /**
+     * Get the total number of thematic advance inside current course.
+     *
+     * @see SortableTable#get_total_number_of_items()
+     */
+    public static function get_number_of_thematic_advances(array $params): int
+    {
+        $thematic_id = (int) $params['thematic_id'];
+        $repo = Container::getThematicAdvanceRepository();
+        return $repo->count(['thematic' => $thematic_id]);
+    }
+
+    public function getThematicAdvance($id): ?CThematicAdvance
+    {
+        $repo = Container::getThematicAdvanceRepository();
+
+        return $repo->find($id);
+    }
+
+    /**
+     * insert or update a thematic advance.
+     *
+     * @return CThematicAdvance
+     */
+    public function thematicAdvanceSave(
+        CThematic $thematic,
+        CAttendance $attendance = null,
+        CThematicAdvance $advance = null,
+        $content,
+        $start_date,
+        $duration
+    ) {
+        $em = Database::getManager();
+        $duration = (int) $duration;
+
+        if (null === $advance) {
+            $advance = (new CThematicAdvance())
+                ->setContent($content)
+                ->setThematic($thematic)
+                //->setAttendance($attendance)
+                ->setStartDate(api_get_utc_datetime($start_date, true, true))
+                ->setDuration($duration)
+            ;
+
+            if ($attendance) {
+                $advance->setAttendance($attendance);
+            }
+            //$courseEntity = api_get_course_entity();
+            /*$advance
+                ->setParent($courseEntity)
+                ->addCourseLink($courseEntity, api_get_session_entity())
+            ;*/
+            $em->persist($advance);
+            $em->flush();
+        } else {
+            $advance
+                ->setContent($content)
+                ->setStartDate(api_get_utc_datetime($start_date, true, true))
+                ->setDuration($duration)
+            ;
+
+            if ($thematic) {
+                $advance->setThematic($thematic);
+            }
+
+            if ($attendance) {
+                $advance->setAttendance($attendance);
+            }
+            $em->persist($advance);
+            $em->flush();
+        }
+
+        return $advance;
+    }
+
+    /**
+     * insert or update a thematic plan.
+     *
+     * @return int affected rows
+     */
+    public function thematicPlanSave(CThematic $thematic, $title, $description, $description_type, $course = null, $session = null)
+    {
+        // protect data
+        $thematic_id = $thematic->getIid();
+        $description_type = (int) $description_type;
+
+        /*$list = api_get_item_property_by_tool(
+            'thematic_plan',
+            api_get_course_id(),
+            api_get_session_id()
+        );
+
+        $elements_to_show = [];
+        foreach ($list as $value) {
+            $elements_to_show[] = $value['ref'];
+        }
+        $condition = '';
+        if (!empty($elements_to_show)) {
+            $condition = 'AND id IN ('.implode(',', $elements_to_show).') ';
+        }*/
+
+        $repo = Container::getThematicPlanRepository();
+        $criteria = [
+            'thematic' => $thematic_id,
+            'descriptionType' => $description_type,
+        ];
+        /** @var CThematicPlan $plan */
+        $plan = $repo->findOneBy($criteria);
+        $em = Database::getManager();
+        // check thematic plan type already exists
+        if ($plan) {
+            $plan
+                ->setTitle($title)
+                ->setDescription($description)
+            ;
+            $em->persist($plan);
+            $em->flush();
+        //$repo->update($plan);
+
+        // update
+            /*$params = [
+                'title' => $title,
+                'description' => $description,
+            ];
+            Database::update(
+                $tbl_thematic_plan,
+                $params,
+                ['c_id = ? AND id = ?' => [$course_id, $thematic_plan_id]]
+            );
+
+            api_item_property_update(
+                $_course,
+                'thematic_plan',
+                $thematic_plan_id,
+                'ThematicPlanUpdated',
+                $user_id
+            );*/
+        } else {
+            $thematic = Container::getThematicRepository()->find($thematic_id);
+            $plan = new CThematicPlan();
+            $plan
+                ->setTitle($title)
+                ->setDescription($description)
+                ->setThematic($thematic)
+                ->setDescriptionType($description_type)
+                //->setParent($course)
+                //->addCourseLink($course, api_get_session_entity())
+            ;
+
+            //$repo->create($plan);
+            $em->persist($plan);
+            $em->flush();
+            if ($plan && $plan->getIid()) {
+                /*
+                api_item_property_update(
+                    $_course,
+                    'thematic_plan',
+                    $last_id,
+                    'ThematicPlanAdded',
+                    $user_id
+                );*/
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Delete a thematic plan description.
+     *
+     * @param int $thematic_id Thematic id
+     *
+     * @return int Affected rows
+     */
+    public function thematic_plan_destroy($thematic_id, $descriptionType)
+    {
+        $repo = Container::getThematicRepository();
+
+        /** @var CThematic $thematic */
+        $thematic = $repo->find($thematic_id);
+
+        foreach ($thematic->getPlans() as $plan) {
+            if ($descriptionType == $plan->getDescriptionType()) {
+                $thematic->getPlans()->removeElement($plan);
+            }
+        }
+
+        $repo->update($thematic);
+
+        return false;
+
+        return $affected_rows;
+    }
+
+    /**
+     * update done thematic advances from thematic details interface.
+     *
+     * @return int Affected rows
+     */
+    public function updateDoneThematicAdvance($advanceId, $course, $session = null)
+    {
+        $em = Database::getManager();
+        $list = self::getThematicList($course, $session);
+        $ordered = [];
+
+        foreach ($list as $thematic) {
+            $done = true;
+            foreach ($thematic->getAdvances() as $advance) {
+                $ordered[] = $advance;
+                /*if ($advanceId === $advance->getIid()) {
+                    $done = false;
+                }*/
+                $advance->setDoneAdvance($done);
+            }
+        }
+
+        $done = true;
+        foreach ($ordered as $advance) {
+            if ($advanceId === $advance->getIid()) {
+                $done = false;
+                $advance->setDoneAdvance(true);
+                $em->persist($advance);
+                continue;
+            }
+
+            $advance->setDoneAdvance($done);
+            $em->persist($advance);
+        }
+
+        $em->flush();
+
+        return true;
+    }
+
+    /**
+     * Get last done thematic advance from thematic details interface.
+     *
+     * @return int Last done thematic advance id
+     */
+    public function get_last_done_thematic_advance($course, $session = null)
+    {
+        $thematic_data = self::getThematicList($course, $session);
+        $a_thematic_advance_ids = [];
+        $last_done_advance_id = 0;
+        if (!empty($thematic_data)) {
+            /** @var CThematic $thematic */
+            foreach ($thematic_data as $thematic) {
+                $id = $thematic->getIid();
+                if ($thematic->getAdvances()->count()) {
+                    foreach ($thematic->getAdvances() as $thematic_advance) {
+                        if (1 == $thematic_advance->getDoneAdvance()) {
+                            $a_thematic_advance_ids[] = $thematic_advance->getIid();
+                        }
+                    }
+                }
+            }
+        }
+        if (!empty($a_thematic_advance_ids)) {
+            $last_done_advance_id = array_pop($a_thematic_advance_ids);
+            $last_done_advance_id = intval($last_done_advance_id);
+        }
+
+        return $last_done_advance_id;
+    }
+
+    /**
+     * Get next thematic advance not done from thematic details interface.
+     *
+     * @param   int Offset (if you want to get an item that is not directly the next)
+     *
+     * @return int next thematic advance not done
+     */
+    public function get_next_thematic_advance_not_done($offset = 1, $course, $session = null)
+    {
+        $thematic_data = self::getThematicList($course, $session);
+        $a_thematic_advance_ids = [];
+        if (!empty($thematic_data)) {
+            foreach ($thematic_data as $thematic) {
+                $advanceList = $thematic->getAdvances();
+                foreach ($advanceList as $advance) {
+                    if (0 == $advance->getDoneAdvance()) {
+                        $a_thematic_advance_ids[] = $advance->getIid();
+                    }
+                }
+            }
+        }
+
+        $next_advance_not_done = 0;
+        if (!empty($a_thematic_advance_ids)) {
+            for ($i = 0; $i < $offset; $i++) {
+                $next_advance_not_done = array_shift($a_thematic_advance_ids);
+            }
+            $next_advance_not_done = intval($next_advance_not_done);
+        }
+
+        return $next_advance_not_done;
+    }
+
+    /**
+     * Get total average of thematic advances.
+     *
+     * @return float Average of thematic advances
+     */
+    public function get_total_average_of_thematic_advances(Course $course, Session $session = null)
+    {
+        $thematic_data = self::getThematicList($course, $session);
+
+        $list = [];
+        $total_average = 0;
+        if (!empty($thematic_data)) {
+            /** @var CThematic $thematic */
+            foreach ($thematic_data as $thematic) {
+                $thematic_id = $thematic->getIid();
+                $list[$thematic_id] = $this->get_average_of_advances_by_thematic(
+                    $thematic
+                );
+            }
+        }
+
+        // calculate total average
+        if (!empty($list)) {
+            $count = count($thematic_data);
+            $score = array_sum($list);
+            $total_average = round(($score * 100) / ($count * 100));
+        }
+
+        return $total_average;
+    }
+
+    /**
+     * Get average of advances by thematic.
+     *
+     * @param CThematic $thematic
+     *
+     * @return float Average of thematic advances
+     */
+    public function get_average_of_advances_by_thematic($thematic)
+    {
+        $advances = $thematic->getAdvances();
+        $average = 0;
+        if ($advances->count()) {
+            // get all done advances by thematic
+            $count = 0;
+            /** @var CThematicAdvance $thematic_advance */
+            foreach ($advances as $thematic_advance) {
+                if ($thematic_advance->getDoneAdvance()) {
+                    $count++;
+                }
+            }
+
+            // calculate average by thematic
+            $average = round(($count * 100) / count($advances));
+        }
+
+        return $average;
+    }
+
+    /**
+     * set attributes for fields of thematic_advance table.
+     *
+     * @param int $id Thematic advance id
+     * @param    int        Thematic id
+     * @param    int        Attendance id
+     * @param    string    Content
+     * @param    string    Date and time
+     * @param    int        Duration in hours
+     */
+    public function set_thematic_advance_attributes(
+        $id = null,
+        $thematic_id = 0,
+        $attendance_id = 0,
+        $content = '',
+        $start_date = null,
+        $duration = 0
+    ) {
+        $this->thematic_advance_id = $id;
+        $this->thematic_id = $thematic_id;
+        $this->attendance_id = $attendance_id;
+        $this->thematic_advance_content = $content;
+        $this->start_date = $start_date;
+        $this->duration = $duration;
+    }
+
+    /**
+     * set thematic id.
+     *
+     * @param    int     Thematic id
+     */
+    public function set_thematic_id($thematic_id)
+    {
+        $this->thematic_id = $thematic_id;
+    }
+
+    /**
+     * get thematic id.
+     *
+     * @return int
+     */
+    public function get_thematic_id()
+    {
+        return $this->thematic_id;
+    }
+
+    /**
+     * Get thematic plan titles by default.
+     *
+     * @return array
+     */
+    public function get_default_thematic_plan_title()
+    {
+        $default_thematic_plan_titles = [];
+        $default_thematic_plan_titles[1] = get_lang('Objectives');
+        $default_thematic_plan_titles[2] = get_lang('Skills to acquire');
+        $default_thematic_plan_titles[3] = get_lang('Methodology');
+        $default_thematic_plan_titles[4] = get_lang('Infrastructure');
+        $default_thematic_plan_titles[5] = get_lang('Assessment');
+        $default_thematic_plan_titles[6] = get_lang('Others');
+
+        return $default_thematic_plan_titles;
+    }
+
+    /**
+     * Get thematic plan icons by default.
+     *
+     * @return array
+     */
+    public function get_default_thematic_plan_icon()
+    {
+        $default_thematic_plan_icon = [];
+        $default_thematic_plan_icon[1] = 'icons/32/objective.png';
+        $default_thematic_plan_icon[2] = 'icons/32/skills.png';
+        $default_thematic_plan_icon[3] = 'icons/32/strategy.png';
+        $default_thematic_plan_icon[4] = 'icons/32/laptop.png';
+        $default_thematic_plan_icon[5] = 'icons/32/assessment.png';
+        $default_thematic_plan_icon[6] = 'icons/32/wizard.png';
+
+        return $default_thematic_plan_icon;
+    }
+
+    /**
+     * Get questions by default for help.
+     *
+     * @return array
+     */
+    public function get_default_question()
+    {
+        $question = [];
+        $question[1] = get_lang('What should the end results be when the learner has completed the course? What are the activities performed during the course?');
+        $question[2] = get_lang('What skills are to be acquired bu the end of this thematic section?');
+        $question[3] = get_lang('What methods and activities help achieve the objectives of the course?  What would the schedule be?');
+        $question[4] = get_lang('What infrastructure is necessary to achieve the goals of this topic normally?');
+        $question[5] = get_lang('How will learners be assessed? Are there strategies to develop in order to master the topic?');
+
+        return $question;
+    }
+}

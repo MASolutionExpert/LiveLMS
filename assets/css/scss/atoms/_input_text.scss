@@ -1,0 +1,67 @@
+.p-inputtext {
+  @apply text-body-2 text-gray-90 bg-white border border-solid border-gray-50 transition-colors appearance-none rounded-lg outline-transparent w-full;
+  // 42 px tall, like .p-select and the Figma input.
+  padding: calc(0.8125rem - 1px) calc(0.75rem - 1px);
+
+  &:enabled {
+    @apply hover:border-primary
+      focus:border-primary focus:outline-0 focus:outline-none;
+  }
+
+  &.p-invalid {
+    @apply border-danger;
+
+    // The error border wins over the hover and focus border.
+    &:enabled {
+      @apply hover:border-danger focus:border-danger;
+    }
+
+    &::placeholder {
+        @apply text-danger;
+    }
+  }
+
+  &.p-variant-filled {
+    @apply bg-support-1;
+
+    &:enabled { }
+
+    &.p-filled {
+      @apply text-primary;
+    }
+  }
+
+  &:disabled {
+    @apply border-gray-50 text-gray-50;
+  }
+
+  &::placeholder {
+    @apply text-gray-50;
+  }
+
+  &-sm {
+    padding: calc(0.375rem - 1px) calc(0.75rem - 1px);
+  }
+
+  &-lg {
+    padding: calc(0.75rem - 1px);
+  }
+
+  &-fluid {
+    @apply w-full
+  }
+}
+
+// Firefox gives the text of an input 1 px more than its line-height, so the padding alone does
+// not keep it as tall as .p-select. An input has one line, so a fixed height is safe.
+input.p-inputtext {
+  height: 2.625rem;
+
+  &.p-inputtext-sm {
+    height: 1.75rem;
+  }
+
+  &.p-inputtext-lg {
+    height: 2.5rem;
+  }
+}

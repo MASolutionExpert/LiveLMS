@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+/* For licensing terms, see /license.txt */
+
+namespace Chamilo\Tests\CoreBundle\Controller;
+
+use Chamilo\Tests\ChamiloTestTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Response;
+
+class IndexControllerTest extends WebTestCase
+{
+    use ChamiloTestTrait;
+
+    public function testIndex(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/');
+
+        $this->assertResponseIsSuccessful();
+    }
+
+    public function testLoginJsonWrongFormat(): void
+    {
+        $client = static::createClient();
+
+        $params = [
+            'username' => 'admin',
+            'password' => 'admin',
+        ];
+
+        $client->request(
+            'POST',
+            '/login_json',
+            [
+                'headers' => ['Content-Type' => 'application/test'],
+                'body' => json_encode($params),
+            ]
+        );
+        $this->assertResponseStatusCodeSame(Response::HTTP_UNAUTHORIZED);
+    }
+
+    public function testLoginPage(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/login');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('lang="en-US"', $client->getResponse()->getContent());
+    }
+
+    public function testLoginChangeLanguage(): void
+    {
+        $client = static::createClient();
+
+        $client->request('GET', '/login', ['_locale' => 'fr_FR']);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('lang="fr-FR"', $client->getResponse()->getContent());
+    }
+
+    public function testLogout(): void
+    {
+        $client = static::createClient();
+        $response = $client->request('GET', '/');
+
+        // retrieve the admin
+        $admin = $this->getUser('admin');
+
+        // simulate $testUser being logged in
+        $client->loginUser($admin);
+
+        $client->request('GET', '/account/home');
+        $this->assertResponseIsSuccessful();
+
+        // $client->request('GET', '/logout');
+        // $this->assertResponseRedirects($defaultUrl);
+
+        // $client->request('GET', '/main/admin/index.php');
+        // $this->assertSame(Response::HTTP_INTERNAL_SERVER_ERROR, $client->getResponse()->getStatusCode());
+    }
+}

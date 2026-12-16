@@ -1,0 +1,67 @@
+.install-steps {
+  @apply space-y-4;
+
+  .logo-install {
+    @apply block mx-auto w-fit;
+  }
+
+  ol {
+    @apply list-decimal list-inside flex flex-col gap-1;
+  }
+
+  &__step {
+    @apply border-0 border-solid py-3 ps-9 pe-3 text-body-2 font-semibold text-gray-50;
+
+    &--active {
+      @apply bg-support-1 text-primary border-primary border-s-4 ps-8;
+    }
+  }
+}
+
+.install-step {
+  // Also styles the links that come from translations and server data (v-html, extension URLs).
+  a:not(.p-button) {
+    @apply text-primary hover:underline;
+  }
+}
+
+// Label and value pairs of the last check before install (step 6).
+.install-summary {
+  @apply grid grid-cols-1 items-baseline gap-x-6 text-body-2 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-y-3;
+
+  dt {
+    @apply font-semibold text-gray-90;
+  }
+
+  dd {
+    @apply m-0 mb-3 break-words sm:mb-0;
+  }
+}
+
+// BaseTable always adds a paginator, which these short fixed lists do not need.
+table.requirements-list {
+  @apply w-full text-body-2;
+
+  th,
+  td {
+    @apply border-0 border-b border-solid border-gray-25 px-3 py-2;
+  }
+
+  th {
+    @apply font-semibold text-gray-90;
+  }
+
+  tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .requirements-item {
+    @apply text-start;
+  }
+  .requirements-recommended {
+    @apply text-center;
+  }
+  .requirements-value {
+    @apply text-center;
+  }
+}

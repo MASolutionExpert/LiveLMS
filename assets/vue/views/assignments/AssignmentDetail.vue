@@ -1,0 +1,525 @@
+<template>
+  <SectionHeader :title="t('Assignment')" />
+
+  <div>
+    <div
+      v-if="!assignment"
+      class="p-4 text-center text-gray-600"
+    >
+      {{ t("Loading...") }}
+    </div>
+    <div
+      v-else
+      class="space-y-6"
+    >
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Back -->
+        <BaseButton
+          v-if="!fromLearnpath"
+          :label="t('Back')"
+          icon="back"
+          only-icon
+          size="small"
+          type="tertiary-alternative"
+          @click="goBack"
+        />
+        <template v-if="forceStudentView && !isAfterEndDate && canSubmitMore">
+          <BaseButton
+            v-if="allowTextFlag && !allowFileFlag"
+            icon="edit"
+            :label="t('Write my submission')"
+            type="primary"
+            @click="goToSubmit({ text: true })"
+          />
+          <BaseButton
+            v-else-if="allowFileFlag && !allowTextFlag"
+            icon="upload"
+            :label="t('Upload file')"
+            type="primary"
+            @click="goToSubmit({ file: true })"
+          />
+          <template v-else>
+            <BaseButton
+              v-if="allowTextFlag"
+              icon="edit"
+              :label="t('Write my submission')"
+              type="primary"
+              @click="goToSubmit({ text: true })"
+            />
+            <BaseButton
+              v-if="allowFileFlag"
+              icon="upload"
+              :label="t('Upload file')"
+              type="primary"
+              @click="goToSubmit({ file: true })"
+            />
+          </template>
+        </template>
+        <template v-else-if="isTeacherUI && !forceStudentView">
+          <BaseButton
+            v-if="'users' === submissionView"
+            :label="t('List by documents')"
+            icon="file-text"
+            size="small"
+            type="primary"
+            data-testid="assignment-view-documents"
+            @click="switchSubmissionView('documents')"
+          />
+          <BaseButton
+            v-else
+            :label="t('List by users')"
+            icon="account-group"
+            size="small"
+            type="primary"
+            data-testid="assignment-view-users"
+            @click="switchSubmissionView('users')"
+          />
+          <BaseButton
+            v-if="following !== null"
+            :label="following ? t('Following') : t('Follow')"
+            :title="t('Get an e-mail when a learner comments on a submission of this assignment')"
+            :icon="following ? 'bell' : 'bell-off-outline'"
+            :type="following ? 'primary' : 'tertiary-alternative'"
+            size="small"
+            data-testid="assignment-follow-toggle"
+            :is-loading="followBusy"
+            @click="toggleFollow"
+          />
+          <BaseButton
+            :label="t('Add document')"
+            icon="file-add"
+            only-icon
+            size="small"
+            type="success"
+            @click="addDocument"
+          />
+          <BaseButton
+            :label="t('Assign users')"
+            icon="user-add"
+            only-icon
+            size="small"
+            type="success"
+            @click="addUsers"
+          />
+          <BaseButton
+            :label="t('Export to PDF')"
+            icon="file-pdf"
+            only-icon
+            size="small"
+            type="tertiary-alternative"
+            :is-loading="exportPdfBusy"
+            data-testid="assignment-export-pdf"
+            @click="exportPdf"
+          />
+          <BaseButton
+            :label="t('Edit assignment')"
+            icon="edit"
+            only-icon
+            size="small"
+            type="tertiary-alternative"
+            @click="editAssignment"
+          />
+          <BaseButton
+            :label="t('Users without submission')"
+            icon="list"
+            only-icon
+            size="small"
+            type="tertiary-alternative"
+            @click="showUnsubmittedUsers"
+          />
+          <BaseButton
+            :label="t('Download assignments package')"
+            icon="zip-pack"
+            type="primary"
+            @click="downloadAssignments"
+          />
+          <BaseButton
+            :label="t('Upload corrections package')"
+            :title="t('Each file name must match: YYYY-MM-DD_HH-MM_username_originalTitle.ext')"
+            icon="zip-unpack"
+            type="success"
+            @click="uploadCorrections"
+          />
+          <BaseButton
+            :label="t('Delete all corrections')"
+            icon="delete"
+            type="danger"
+            @click="deleteAllCorrections"
+          />
+        </template>
+      </div>
+      <div
+        v-if="forceStudentView && isAfterEndDate"
+        class="text-red-600 border border-red-300 p-4 rounded bg-red-50"
+      >
+        {{ t("You can no longer submit. The deadline has passed.") }}
+      </div>
+
+      <p
+        v-if="forceStudentView && maxSubmissions > 0 && studentSubmissionCount !== null"
+        class="text-gray-600"
+      >
+        {{ t("Submissions used: {0} of {1}", [studentSubmissionCount, maxSubmissions]) }}
+        <span v-if="!canSubmitMore">{{ t("You have reached the maximum number of submissions.") }}</span>
+      </p>
+
+      <h2 class="text-2xl font-bold">{{ assignment.title }}</h2>
+
+      <div class="bg-gray-10 border border-gray-25 rounded-lg shadow-sm">
+        <div
+          class="p-4 text-gray-800 prose max-w-none"
+          dir="auto"
+          v-html="assignment.description"
+        />
+      </div>
+      <div
+        v-if="addedDocuments.length"
+        class="bg-gray-10 border-t border-gray-25 p-4 mt-0"
+      >
+        <h3 class="font-bold text-gray-90 mb-2">{{ t("Documents") }}</h3>
+        <ul class="space-y-2">
+          <li
+            v-for="doc in addedDocuments"
+            :key="doc.document.iid"
+          >
+            <a
+              :href="doc.document.downloadUrl"
+              class="text-primary hover:underline"
+              target="_blank"
+            >
+              {{ doc.document.title }}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <StudentSubmissionList
+          v-if="forceStudentView"
+          :assignment-id="assignmentId"
+          :is-after-deadline="isAfterEndDate"
+          :flags="{ allowText: allowTextFlag, allowFile: allowFileFlag }"
+          @update:submission-count="studentSubmissionCount = $event"
+        />
+        <TeacherSubmissionGroupList
+          v-else-if="'users' === submissionView"
+          :key="submissionListKey"
+          :assignment-id="assignmentId"
+        />
+        <!-- Every submission, latest first, as the 1.11 list did -->
+        <TeacherSubmissionList
+          v-else
+          :key="`documents-${submissionListKey}`"
+          :assignment-id="assignmentId"
+          selectable
+        />
+      </div>
+    </div>
+  </div>
+
+  <BaseDialogConfirmCancel
+    v-model:is-visible="exportPdfDialogVisible"
+    :title="t('Export to PDF')"
+    :confirm-label="t('Export to PDF')"
+    :cancel-label="t('Cancel')"
+    confirm-icon="file-pdf"
+    @confirm-clicked="confirmExportPdf"
+    @cancel-clicked="cancelExportPdf"
+  >
+    <BaseCheckbox
+      id="assignment-export-include-teacher-only"
+      v-model="includeTeacherOnlyComments"
+      name="includeTeacherOnlyComments"
+      :label="t('Include teacher-only comments')"
+      data-testid="assignment-export-include-teacher-only"
+    />
+  </BaseDialogConfirmCancel>
+</template>
+<script setup>
+import { ref, computed, onMounted, watch } from "vue"
+import { useRoute, useRouter } from "vue-router"
+import { useI18n } from "vue-i18n"
+import { getCourseContext } from "../../utils/courseContext"
+import { useSecurityStore } from "../../store/securityStore"
+import { usePlatformConfig } from "../../store/platformConfig"
+import cStudentPublicationService from "../../services/cstudentpublication"
+import { useNotification } from "../../composables/notification"
+import BaseButton from "../../components/basecomponents/BaseButton.vue"
+import BaseCheckbox from "../../components/basecomponents/BaseCheckbox.vue"
+import BaseDialogConfirmCancel from "../../components/basecomponents/BaseDialogConfirmCancel.vue"
+import SectionHeader from "../../components/layout/SectionHeader.vue"
+import StudentSubmissionList from "../../components/assignments/StudentSubmissionList.vue"
+import TeacherSubmissionGroupList from "../../components/assignments/TeacherSubmissionGroupList.vue"
+import TeacherSubmissionList from "../../components/assignments/TeacherSubmissionList.vue"
+import {
+  getAssignmentSortStorageKey,
+  loadAssignmentView,
+  saveAssignmentView,
+} from "../../utils/assignmentSubmissionSort"
+const { t } = useI18n()
+const { cid, sid, gid } = getCourseContext()
+const route = useRoute()
+const router = useRouter()
+const securityStore = useSecurityStore()
+const platformConfigStore = usePlatformConfig()
+const notification = useNotification()
+
+const assignmentId = parseInt(route.params.id, 10)
+const fromLearnpath = route.query.origin === "learnpath"
+const requestedStudentView = computed(() =>
+  ["1", "true", "yes", "on"].includes(String(route.query.isStudentView || "").toLowerCase()),
+)
+
+const isTeacherUI = computed(() => securityStore.isCurrentTeacher)
+const forceStudentView = computed(
+  () => requestedStudentView.value || !isTeacherUI.value || platformConfigStore.isStudentViewActive,
+)
+
+const assignment = ref(null)
+const addedDocuments = ref([])
+const submissionListKey = ref(0)
+// "users": one row per learner, their submissions on demand; "documents": every submission at once.
+// Kept for the session like the sort; the key waits for the user, who loads asynchronously.
+const submissionViews = ["users", "documents"]
+const submissionView = ref("users")
+const submissionViewStorageKey = computed(() =>
+  getAssignmentSortStorageKey("view", securityStore.user?.id, getCourseContext()),
+)
+let userChoseSubmissionView = false
+watch(
+  submissionViewStorageKey,
+  (key) => {
+    if (!key) return
+    if (userChoseSubmissionView) {
+      // The key arrived after the user already switched: keep that choice and store it under the key.
+      saveAssignmentView(key, submissionView.value)
+      return
+    }
+    submissionView.value = loadAssignmentView(key, submissionViews, "users")
+  },
+  { immediate: true },
+)
+
+function switchSubmissionView(view) {
+  userChoseSubmissionView = true
+  submissionView.value = view
+  saveAssignmentView(submissionViewStorageKey.value, view)
+}
+const studentSubmissionCount = ref(null)
+// null until loaded: the toggle stays hidden rather than showing a wrong state.
+const following = ref(null)
+const followBusy = ref(false)
+const exportPdfBusy = ref(false)
+const exportPdfDialogVisible = ref(false)
+const includeTeacherOnlyComments = ref(false)
+
+const oneSubmissionPerUser = computed(
+  () => platformConfigStore.getSetting("work.allow_only_one_student_publication_per_user") === "true",
+)
+const maxSubmissions = computed(() =>
+  oneSubmissionPerUser.value ? 1 : Number(assignment.value?.assignment?.maxSubmissions ?? 0),
+)
+const canSubmitMore = computed(
+  () =>
+    maxSubmissions.value === 0 ||
+    (studentSubmissionCount.value !== null && studentSubmissionCount.value < maxSubmissions.value),
+)
+function buildCidParams() {
+  return {
+    cid,
+    ...(sid && { sid }),
+    ...(gid && { gid }),
+  }
+}
+
+function fromApiLocal(str) {
+  if (!str) return null
+  const s = String(str).includes("T") ? String(str) : String(str).replace(" ", "T")
+  return new Date(s)
+}
+const endsOnDate = computed(() => fromApiLocal(assignment.value?.assignment?.endsOn))
+const isAfterEndDate = computed(() => (endsOnDate.value ? new Date() > endsOnDate.value : false))
+
+const allowTextFlag = computed(
+  () => assignment.value?.allowTextAssignment === 0 || assignment.value?.allowTextAssignment === 1,
+)
+const allowFileFlag = computed(
+  () => assignment.value?.allowTextAssignment === 0 || assignment.value?.allowTextAssignment === 2,
+)
+
+async function loadAddedDocuments() {
+  try {
+    const { items } = await cStudentPublicationService.getRelDocuments({
+      ...buildCidParams(),
+      "publication.iid": assignmentId,
+    })
+    addedDocuments.value = items
+  } catch (e) {
+    console.warn("[AssignmentDetail] Failed to load added documents", e)
+  }
+}
+async function loadFollowStatus() {
+  if (!isTeacherUI.value) return
+  try {
+    const { following: isFollowing } = await cStudentPublicationService.getFollowStatus(assignmentId)
+    following.value = Boolean(isFollowing)
+  } catch (e) {
+    console.warn("[AssignmentDetail] Failed to load follow status", e)
+  }
+}
+onMounted(async () => {
+  assignment.value = await cStudentPublicationService.getAssignmentMetadata(assignmentId, cid, sid, gid)
+  await Promise.all([loadAddedDocuments(), loadFollowStatus()])
+})
+
+async function toggleFollow() {
+  if (!isTeacherUI.value || followBusy.value) return
+  followBusy.value = true
+  try {
+    const { following: isFollowing } = following.value
+      ? await cStudentPublicationService.unfollowAssignment(assignmentId)
+      : await cStudentPublicationService.followAssignment(assignmentId)
+    following.value = Boolean(isFollowing)
+  } catch {
+    notification.showErrorNotification(t("An error occurred"))
+  } finally {
+    followBusy.value = false
+  }
+}
+
+function goBack() {
+  router.push({ name: "AssignmentsList", query: { cid, sid, gid } })
+}
+function goToSubmit(flags) {
+  router.push({
+    name: "AssignmentSubmit",
+    params: { id: assignmentId, node: route.params.node },
+    query: {
+      ...route.query,
+      cid,
+      sid,
+      gid,
+      allowText: flags.text ? "1" : "0",
+      allowFile: flags.file ? "1" : "0",
+    },
+  })
+}
+
+function addDocument() {
+  if (!isTeacherUI.value) return
+  router.push({ name: "AssignmentAddDocument", params: { id: assignmentId }, query: { cid, sid, gid } })
+}
+function addUsers() {
+  if (!isTeacherUI.value) return
+  router.push({ name: "AssignmentAddUser", params: { id: assignmentId }, query: { cid, sid, gid } })
+}
+
+function editAssignment() {
+  if (!isTeacherUI.value) return
+  router.push({
+    name: "AssignmentsUpdate",
+    params: { id: assignment.value["@id"] },
+    query: { ...route.query, from: "AssignmentDetail", node: route.params.node },
+  })
+}
+function showUnsubmittedUsers() {
+  if (!isTeacherUI.value) return
+  router.push({ name: "AssignmentMissing", params: { id: assignmentId }, query: { cid, sid, gid } })
+}
+async function exportPdf() {
+  if (!isTeacherUI.value || exportPdfBusy.value || exportPdfDialogVisible.value) return
+  exportPdfBusy.value = true
+  includeTeacherOnlyComments.value = false
+  try {
+    const options = await cStudentPublicationService.getAssignmentPdfExportOptions(assignmentId, cid, sid, gid)
+    if (options.hasTeacherOnlyComments) {
+      exportPdfDialogVisible.value = true
+      return
+    }
+    await downloadAssignmentPdf(false)
+  } catch {
+    notification.showErrorNotification(t("Failed to export PDF"))
+  } finally {
+    exportPdfBusy.value = false
+  }
+}
+
+async function confirmExportPdf() {
+  exportPdfDialogVisible.value = false
+  if (exportPdfBusy.value) return
+  exportPdfBusy.value = true
+  try {
+    await downloadAssignmentPdf(includeTeacherOnlyComments.value)
+  } catch {
+    notification.showErrorNotification(t("Failed to export PDF"))
+  } finally {
+    exportPdfBusy.value = false
+    includeTeacherOnlyComments.value = false
+  }
+}
+
+function cancelExportPdf() {
+  exportPdfDialogVisible.value = false
+  includeTeacherOnlyComments.value = false
+}
+
+async function downloadAssignmentPdf(includePrivate) {
+  const data = await cStudentPublicationService.exportAssignmentPdf(assignmentId, cid, sid, gid, includePrivate)
+  const url = window.URL.createObjectURL(new Blob([data], { type: "application/pdf" }))
+  const link = document.createElement("a")
+  link.href = url
+  link.setAttribute("download", `assignment_${assignmentId}.pdf`)
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+}
+async function downloadAssignments() {
+  if (!isTeacherUI.value) return
+  try {
+    const blob = await cStudentPublicationService.downloadAssignments(assignmentId)
+    const url = window.URL.createObjectURL(new Blob([blob]))
+    const link = document.createElement("a")
+    link.href = url
+    link.setAttribute("download", `assignments_${assignmentId}.zip`)
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+  } catch {
+    notification.showErrorNotification(t("Failed to download package"))
+  }
+}
+async function uploadCorrections() {
+  if (!isTeacherUI.value) return
+  const input = document.createElement("input")
+  input.type = "file"
+  input.accept = ".zip"
+
+  input.addEventListener("change", async () => {
+    const file = input.files?.[0]
+    if (!file) return
+    try {
+      const res = await cStudentPublicationService.uploadCorrectionsPackage(assignmentId, file)
+      notification.showSuccessNotification(
+        t(`Corrections uploaded: ${res.uploaded ?? 0}. Skipped: ${res.skipped ?? 0}.`),
+      )
+      submissionListKey.value++
+    } catch {
+      notification.showErrorNotification(t("Failed to upload corrections"))
+    }
+  })
+
+  input.click()
+}
+async function deleteAllCorrections() {
+  if (!isTeacherUI.value) return
+  if (!confirm(t("Are you sure you want to delete all corrections?"))) return
+
+  try {
+    await cStudentPublicationService.deleteAllCorrections(assignmentId, cid, sid)
+    notification.showSuccessNotification(t("All corrections deleted"))
+    assignment.value = await cStudentPublicationService.getAssignmentMetadata(assignmentId, cid, sid, gid)
+    submissionListKey.value++
+  } catch {
+    notification.showErrorNotification(t("Failed to delete corrections"))
+  }
+}
+</script>

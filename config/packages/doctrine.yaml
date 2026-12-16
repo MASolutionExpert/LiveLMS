@@ -1,0 +1,130 @@
+parameters:
+    env(DATABASE_SERVER_VERSION): '18'
+    chamilo.dbname_suffix: ''
+
+doctrine:
+    dbal:
+        driver: 'pdo_pgsql'
+        host: '%env(DATABASE_HOST)%'
+        port: '%env(int:DATABASE_PORT)%'
+        dbname: '%env(DATABASE_NAME)%'
+        user: '%env(DATABASE_USER)%'
+        password: '%env(DATABASE_PASSWORD)%'
+        server_version: '%env(DATABASE_SERVER_VERSION)%'
+        charset: 'UTF8'
+        use_savepoints: true
+        mapping_types:
+            citext: citext
+        types:
+            citext: Chamilo\CoreBundle\Doctrine\Type\CitextType
+            json: Chamilo\CoreBundle\Doctrine\Type\PostgreSqlJsonbType
+            json_array: Chamilo\CoreBundle\Doctrine\Type\PostgreSqlJsonbType
+            uuid: Symfony\Bridge\Doctrine\Types\UuidType
+            datetime: SimPod\DoctrineUtcDateTime\UTCDateTimeType
+            datetimetz: SimPod\DoctrineUtcDateTime\UTCDateTimeType
+            datetime_immutable: SimPod\DoctrineUtcDateTime\UTCDateTimeImmutableType
+            datetimetz_immutable: SimPod\DoctrineUtcDateTime\UTCDateTimeImmutableType
+    orm:
+        dql:
+            string_functions:
+                JSONB_TEXT: Chamilo\CoreBundle\Doctrine\Dql\JsonbText
+        auto_generate_proxy_classes: true
+        enable_lazy_ghost_objects: true
+        report_fields_where_declared: true
+        validate_xml_mapping: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        auto_mapping: true
+        # PostgreSQL identity columns support both ORM inserts and legacy direct SQL inserts.
+        identity_generation_preferences:
+            Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
+        query_cache_driver:
+            type: pool
+            pool: doctrine.system_cache_pool
+        result_cache_driver:
+            type: pool
+            pool: doctrine.result_cache_pool
+        mappings:
+            chamilo_core:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/CoreBundle/Entity'
+                prefix: 'Chamilo\CoreBundle\Entity'
+                alias: ChamiloCoreBundle
+            chamilo_course:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/CourseBundle/Entity'
+                prefix: 'Chamilo\CourseBundle\Entity'
+                alias: ChamiloCourseBundle
+            chamilo_lti:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/LtiBundle/Entity'
+                prefix: 'Chamilo\LtiBundle\Entity'
+                alias: ChamiloLtiBundle
+            gedmo_translatable:
+                type: attribute
+                prefix: Gedmo\Translatable\Entity
+                dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/src/Translatable/Entity"
+                alias: GedmoTranslatable # (optional) it will default to the name set for the mapping
+                is_bundle: false
+            gedmo_translator:
+                type: attribute
+                prefix: Gedmo\Translator\Entity
+                dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/src/Translator/Entity"
+                alias: GedmoTranslator # (optional) it will default to the name set for the mapping
+                is_bundle: false
+            gedmo_loggable:
+                type: attribute
+                prefix: Gedmo\Loggable\Entity
+                dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/src/Loggable/Entity"
+                alias: GedmoLoggable # (optional) it will default to the name set for the mappingmapping
+                is_bundle: false
+            gedmo_tree:
+                type: attribute
+                prefix: Gedmo\Tree\Entity
+                dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/src/Tree/Entity"
+                alias: GedmoTree # (optional) it will default to the name set for the mapping
+                is_bundle: false
+
+        filters:
+            softdeleteable:
+                class: Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter
+                enabled: true
+            # Hides deleted courses (course.deleted_at set) from ORM queries; see DeletedCourseFilter.
+            deleted_course:
+                class: Chamilo\CoreBundle\Doctrine\Filter\DeletedCourseFilter
+                enabled: true
+
+when@test:
+    parameters:
+        # "TEST_TOKEN" is typically set by ParaTest
+        chamilo.dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+    doctrine:
+        dbal:
+            dbname_suffix: '%chamilo.dbname_suffix%'
+            # dama/doctrine-test-bundle >=8 wraps each test in a nested transaction via savepoints
+            use_savepoints: true
+
+when@prod:
+    doctrine:
+        orm:
+            auto_generate_proxy_classes: false
+            proxy_dir: '%kernel.build_dir%/doctrine/orm/Proxies'
+            metadata_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            query_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                type: pool
+                pool: doctrine.result_cache_pool
+
+    framework:
+        cache:
+            pools:
+                doctrine.result_cache_pool:
+                    adapter: cache.app
+                doctrine.system_cache_pool:
+                    adapter: cache.system

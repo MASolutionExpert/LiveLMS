@@ -1,0 +1,7 @@
+# Single-server default lock store. Redis can be configured later if the deployment
+# becomes multi-node; the Chamilo database itself remains PostgreSQL-only.
+parameters:
+    default_lock: 'flock'
+
+framework:
+    lock: '%env(default:default_lock:LOCK_DSN)%'

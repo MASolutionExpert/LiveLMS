@@ -1,0 +1,263 @@
+@use "tailwind";
+@use "scss/abstracts/mixins" as m;
+// Provides the .text-h1 … .text-h6 utilities that wysiwyg-content applies.
+@use "scss/settings/typography";
+
+// Stylesheet for HTML blocks created with CKEditor to embed in Chamilo pages.
+
+// Reset styles
+.tiny-content {
+  // Tailwind's preflight (pulled in by @use "tailwind" above) flattens headings,
+  // lists and block margins. This is the only stylesheet loaded inside the TinyMCE
+  // iframe, so the base typography has to be restored here. The rules below this
+  // mixin keep overriding it: they are @apply'd utilities and carry !important,
+  // while prose is emitted as a low-specificity component.
+  @include m.wysiwyg-content;
+  @apply block w-full;
+}
+
+.tiny-content * {
+  @apply box-border;
+}
+
+.tiny-content ul {
+  @apply list-disc ps-6;
+}
+
+.tiny-content ol {
+  @apply list-decimal ps-6;
+}
+
+// Keep embedded videos and TinyMCE media placeholders within the editor viewport.
+.tiny-content iframe[src*="youtube.com/embed/"],
+.tiny-content iframe[src*="youtube-nocookie.com/embed/"],
+.tiny-content iframe[src*="player.vimeo.com/video/"] {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.tiny-content img[data-mce-object="video"],
+.tiny-content img[data-mce-object="iframe"][data-mce-p-src*="youtube.com/embed/"],
+.tiny-content img[data-mce-object="iframe"][data-mce-p-src*="youtube-nocookie.com/embed/"],
+.tiny-content img[data-mce-object="iframe"][data-mce-p-src*="player.vimeo.com/video/"] {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.tiny-content video {
+  max-width: 100%;
+  height: auto;
+}
+
+// Specific styles for TinyMCE content
+.tiny-content img {
+  @apply block mx-auto;
+}
+
+.tiny-content mjx-container svg {
+  display: inline;
+}
+
+// Tailwind's preflight forces every <svg> to `display: block` (see assets/css/app.scss's
+// @use "tailwind"), which fights MathJax's own inline-flow SVG output wherever a typeset
+// formula is displayed OUTSIDE a .tiny-content wrapper — e.g. the exercise runtime's
+// question/answer text (assets/vue/views/exercise/ExercisePlayerView.vue's
+// .exercise-runtime-html, ExerciseResultView.vue's .exercise-result-html) is rendered via
+// v-html with its own scoped <style>, which the .tiny-content rule above never reaches.
+// Un-scoped so it applies wherever MathJax typesets, not just inside that one wrapper class.
+mjx-container svg {
+  display: inline;
+}
+
+.tiny-content table,
+.tiny-content td,
+.tiny-content th {
+  border: 1px solid #ccc;
+}
+
+.tiny-content table {
+  @apply m-auto border-collapse;
+}
+
+.tiny-content td {
+  @apply text-sm leading-4;
+}
+
+.tiny-content td,
+.tiny-content th {
+  @apply p-1;
+}
+
+.tiny-content a {
+  @apply text-primary underline;
+}
+
+.tiny-content caption {
+  caption-side: top !important;
+  text-align: center !important;
+  font-weight: bold !important;
+}
+
+.tiny-content .ck-texte {
+  @apply text-sm leading-relaxed;
+  font-family: Arial, sans-serif;
+  color: #000;
+}
+
+.tiny-content .font-arial {
+  font-family: Arial, sans-serif;
+}
+
+.tiny-content .font-times-new-roman {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+// Hack for show Bootstrap alerts in CKEditor' style select
+.cke_panel_listItem a > :first-child {
+  @apply mb-0;
+}
+
+.ck {
+  @apply block font-normal leading-none;
+  font-feature-settings: normal;
+  font-kerning: auto;
+  font-language-override: normal;
+  font-size-adjust: none;
+  font-stretch: normal;
+  font-synthesis: weight style;
+  font-variant: normal;
+}
+
+.ck-article {
+  @apply font-bold uppercase;
+  color: #E95839;
+  //background: url(#{$img-path}/document/border-title.png) repeat-x 0 80%;
+  margin-bottom: 10px;
+  padding-bottom: 2%;
+
+  &:before {
+    content: "\f15c";
+    font-family: FontAwesome;
+    @apply font-normal me-1;
+  }
+}
+
+.ck-paragraph-box {
+  @apply leading-5;
+  background-color: #F5EEE2;
+  padding: 2% 3%;
+}
+
+.ck-title {
+  @apply block font-bold text-black;
+}
+
+.ck-title2 {
+  @apply font-medium text-black relative mt-0 pt-0;
+
+  &:after {
+    @apply block;
+    background-color: #E95839;
+    content: "";
+    height: 2px;
+    margin: 10px 0 0;
+    width: 50px;
+  }
+}
+
+.ck-stand-out {
+  background-color: yellow;
+}
+
+.ck-style1 {
+  //background: url(#{$img-path}document/hr-1.png) repeat-x 0 0;
+  @apply border-0;
+  height: 6px;
+}
+
+.ck-style2 {
+  //background: url(#{$img-path}document/hr-2.png) repeat-x 0 0;
+  @apply border-0;
+  height: 6px;
+}
+
+.ck-style3 {
+  border-top: 1px dashed #8c8b8b;
+
+  &:after {
+    @apply inline-block relative bg-white;
+    color: #8c8b8b;
+    content: '\002702';
+    font-size: 18px;
+    inset-inline-start: 40px;
+    padding: 0 3px;
+    top: -12px;
+  }
+}
+
+.img-va-baseline {
+  @apply align-baseline;
+}
+
+.img-va-top {
+  @apply align-top;
+}
+
+.img-va-bottom {
+  @apply align-bottom;
+}
+
+.img-va-middle {
+  @apply align-middle;
+}
+
+.img-va-super {
+  vertical-align: super;
+}
+
+.img-va-sub {
+  vertical-align: sub;
+}
+
+.img-va-text-top {
+  @apply align-text-top;
+}
+
+.img-va-text-bottom {
+  @apply align-text-bottom;
+}
+
+figure.image {
+  @apply inline-block rounded-md mb-4 p-1 border border-support-1;
+}
+
+.cke_widget_image.pull-right,
+img.pull-right,
+figure.image.pull-right {
+  @apply ml-4;
+}
+
+.cke_widget_image.pull-left,
+img.pull-left,
+figure.image.pull-left {
+  @apply mr-4;
+}
+
+.text-center .img-responsive {
+  @apply mx-auto;
+}
+
+.cke_widget_image.pull-left figure.image,
+.cke_widget_image.pull-right figure.image,
+figure.image.pull-left,
+figure.image.pull-right {
+  @apply block;
+}
+
+figure.image figcaption {
+  @apply m-0 ps-1 pt-0 text-start;
+  background-color: #f3f3f3;
+  border-radius: 0;
+}

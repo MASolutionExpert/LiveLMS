@@ -1,0 +1,90 @@
+.admin-index {
+  @apply grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-start;
+
+  &__block-container {
+    @apply h-full;
+    position: relative;
+    .p-card-body {
+      padding-bottom: 60px;
+    }
+  }
+
+  &__block-container--full {
+    @apply col-span-1 md:col-span-2 xl:col-span-3;
+  }
+
+  .p-menu {
+    @apply border-none m-0 p-0 w-full text-gray-90;
+
+    &-item {
+      // Health check items carry their own text-* colour on the <li> (see
+      // IndexBlocksController::getItemsHealthCheck). The shared rule paints the
+      // content, which would hide it, so inherit from the <li> and keep the
+      // default colour on the menu itself.
+      &-content {
+        color: inherit;
+      }
+
+      &-link {
+        @apply px-3 py-2;
+      }
+
+      &-label {
+        @apply text-body-2;
+      }
+    }
+  }
+
+  .block-admin-version__form {
+    @apply space-y-3;
+
+    p {
+      @apply text-body-2;
+    }
+  }
+
+  .block-admin-news__status {
+    .news-item {
+      @apply mb-3;
+
+      &:last-child {
+        @apply mb-0;
+      }
+    }
+
+    .news-item__date {
+      @apply text-body-2 font-semibold mb-1;
+    }
+  }
+}
+
+.admin-colors {
+  &__container {
+    @apply flex flex-col md:flex-row mt-6;
+  }
+
+  &__form {
+    @apply w-full md:w-3/5;
+  }
+
+  &__form-fields {
+    @apply mt-4;
+  }
+
+  &__preview {
+    @apply flex w-full md:w-2/5;
+  }
+}
+.admin-block__bg-image {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 50px;
+  background-repeat: repeat-x;
+  background-position-x: center;
+  // Sprite sheet: 13 stacked frames, 50px each once scaled (see AdminBlock.vue),
+  // background-position-y set inline per block to select a frame.
+  background-size: auto 650px;
+  opacity: 0.20;
+  pointer-events: none;
+}
