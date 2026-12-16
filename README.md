@@ -202,3 +202,8 @@ and our [CONTRIBUTING.md](CONTRIBUTING.md) file.
 
 In short, we ask you to send us Pull Requests based on a branch that you create
 with this purpose into your own repository, forked from the original Chamilo repository (`master` branch).
+
+
+## LiveLMS production build
+
+GitHub Actions builds the minified frontend assets with the pinned Node.js 26.15.0 and Yarn 4.19.0 toolchain. Each successful run publishes a downloadable `livelms-production-assets` artifact for 14 days. The workflow is defined in `.github/workflows/production-build.yml`.
