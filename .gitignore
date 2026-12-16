@@ -108,3 +108,17 @@ yarn-error.log
 
 ### Playwright specs compiled from the .feature files by bddgen (the test:playwright* scripts run it).
 /tests/playwright/.features-gen/
+
+# LiveLMS Vue source files: these paths are imported directly by the frontend.
+!assets/vue/views/user/courses/
+!assets/vue/views/user/courses/**
+!/var/
+/var/*
+!/var/vue_templates/
+!/var/vue_templates/**
+!/var/cache/
+!/var/cache/.gitkeep
+!/var/log/
+!/var/log/.gitkeep
+!/var/upload/
+!/var/upload/.gitkeep
