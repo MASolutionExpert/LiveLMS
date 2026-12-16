@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\PluginBundle\ExternalNotificationConnect\Entity\AccessToken;
+use LiveLMS\PluginBundle\ExternalNotificationConnect\Entity\AccessToken;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 use Doctrine\DBAL\Exception as DBALException;
 use Firebase\JWT\JWT;
 use GuzzleHttp\Client;

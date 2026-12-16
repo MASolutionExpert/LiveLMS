@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videokonference';
-$strings['plugin_comment'] = 'Pievienot videokonferenču telpu Chamilo kursā, izmantojot BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Pievienot videokonferenču telpu LiveLMS kursā, izmantojot BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Videokonference';
 $strings['MeetingOpened'] = 'Tikšanās atvērta';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Šī ir servera nosaukums, kur darbojas jūsu BigBlueBu
 Var būt localhost, IP adrese (piem., http://192.168.13.54) vai domēna nosaukums (piem., http://my.video.com).';
 
 $strings['salt'] = 'BigBlueButton sāls';
-$strings['salt_help'] = 'Šī ir jūsu BigBlueButton servera drošības atslēga, kas ļaus jūsu serverim autentificēt Chamilo instalāciju. Skatiet BigBlueButton dokumentāciju, lai to atrastu. Mēģiniet bbb-conf --salt';
+$strings['salt_help'] = 'Šī ir jūsu BigBlueButton servera drošības atslēga, kas ļaus jūsu serverim autentificēt LiveLMS instalāciju. Skatiet BigBlueButton dokumentāciju, lai to atrastu. Mēģiniet bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Sveiciena ziņojums';
 $strings['enable_global_conference'] = 'Iespējot globālo konferenci';

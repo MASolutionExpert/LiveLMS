@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CssParser;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\XMLGenericDocument;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CssParser;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\XMLGenericDocument;
 use DOMXPath;
 
 use const DIRECTORY_SEPARATOR;

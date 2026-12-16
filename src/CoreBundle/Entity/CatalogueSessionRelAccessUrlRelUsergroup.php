@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\CatalogueSessionRelAccessUrlRelUsergroupRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\CatalogueSessionRelAccessUrlRelUsergroupRepository;
 
 #[ORM\Table(name: 'catalogue_session_rel_access_url_rel_usergroup')]
 #[ORM\Entity(repositoryClass: CatalogueSessionRelAccessUrlRelUsergroupRepository::class)]

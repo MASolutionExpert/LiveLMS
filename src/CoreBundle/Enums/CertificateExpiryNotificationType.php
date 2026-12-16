@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Enums;
+namespace LiveLMS\CoreBundle\Enums;
 
 /**
  * The kind of reminder sent to a learner about a certificate's expiry.

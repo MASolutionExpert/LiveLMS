@@ -9,7 +9,7 @@
  * @deprecated use skill_list.php
  */
 
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 $cidReset = true;
 

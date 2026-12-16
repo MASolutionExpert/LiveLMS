@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
 use InvalidArgumentException;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 
 /**
  * Pass thresholds of a "Hotspot delineation" question: the minimum overlap, the maximum excess and the maximum

@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\PluginBundle\MigrationMoodle\Task\CourseCategoriesTask;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CourseCategoriesTask;
 
 /**
  * Class CourseCategoryParentLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class CourseCategoryLookup extends LoadedKeyLookup
 {

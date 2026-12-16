@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity\Listener;
+namespace LiveLMS\CoreBundle\Entity\Listener;
 
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\DateTimeHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
-use Chamilo\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Doctrine\ORM\Event\PostLoadEventArgs;
 use Doctrine\ORM\Event\PrePersistEventArgs;
 use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\ORM\Event\PreUpdateEventArgs;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\DateTimeHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Contracts\Translation\TranslatorInterface;

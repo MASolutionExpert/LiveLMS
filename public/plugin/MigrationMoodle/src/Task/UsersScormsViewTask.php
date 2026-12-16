@@ -1,23 +1,23 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\UsersScormsViewLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedScormLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedScormScoLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\ScormScoTrackData;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\UsersScormsViewLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedScormLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedScormScoLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\ScormScoTrackData;
 
 /**
  * Class UsersScormsViewTask.
  *
  * Task for register the LP view of user coming from moodle scorm track.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class UsersScormsViewTask extends BaseTask
 {

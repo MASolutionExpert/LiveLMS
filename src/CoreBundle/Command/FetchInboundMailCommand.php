@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Message\MessageInboundMailboxService;
+use LiveLMS\CoreBundle\Service\Message\MessageInboundMailboxService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,7 +18,7 @@ use Throwable;
 use const FILTER_VALIDATE_INT;
 
 #[AsCommand(
-    name: 'chamilo:mail:fetch-inbound',
+    name: 'livelms:mail:fetch-inbound',
     description: 'Collect unread replies from the configured inbound IMAP mailbox.'
 )]
 final class FetchInboundMailCommand extends Command
@@ -47,10 +47,10 @@ final class FetchInboundMailCommand extends Command
             )
             ->setHelp(
                 <<<'HELP'
-Collects unread e-mails from mail.inbound_mail_dsn and forwards each RFC822 message to the existing Chamilo inbound-mail processor.
+Collects unread e-mails from mail.inbound_mail_dsn and forwards each RFC822 message to the existing LiveLMS inbound-mail processor.
 
 Example cron entry (every 5 minutes):
-  */5 * * * * cd /path/to/chamilo && php bin/console chamilo:mail:fetch-inbound --no-interaction
+  */5 * * * * cd /srv/livelms && php bin/console livelms:mail:fetch-inbound --no-interaction
 
 By default, a message that fails processing is restored to unread so it can be retried. Use --mark-failed-seen only when the mailbox should not retry rejected messages.
 HELP
@@ -86,7 +86,7 @@ HELP
         }
 
         if ($result['message_ids']) {
-            $io->writeln('Chamilo message IDs: '.implode(', ', $result['message_ids']));
+            $io->writeln('LiveLMS message IDs: '.implode(', ', $result['message_ids']));
         }
 
         if ($result['errors']) {

@@ -4,26 +4,26 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 use const JSON_THROW_ON_ERROR;
 
 final class CourseToolAccessApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testForumRestrictionAndDisabledBaseline(): void
     {

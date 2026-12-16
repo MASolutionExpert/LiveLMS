@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingContext;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingSectionQueryService;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingContext;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingSectionQueryService;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
  */
 final class CourseReportingSectionsTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private CourseReportingSectionQueryService $service;

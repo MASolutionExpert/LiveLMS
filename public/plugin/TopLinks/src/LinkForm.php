@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\TopLinks\Form;
+namespace LiveLMS\PluginBundle\TopLinks\Form;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
 use FormValidator;
 use Security;
 

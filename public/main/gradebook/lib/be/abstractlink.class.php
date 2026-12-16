@@ -1,17 +1,17 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
 
 /**
  * Class AbstractLink
@@ -61,7 +61,7 @@ abstract class AbstractLink implements GradebookItem
 
     public function set_min_score(?float $minScore): void
     {
-        // Keep it consistent with Chamilo float helpers
+        // Keep it consistent with LiveLMS float helpers
         $this->min_score = ($minScore === null) ? null : api_float_val($minScore);
     }
 

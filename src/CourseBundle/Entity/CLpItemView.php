@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Repository\CLpItemViewRepository;
 use Doctrine\ORM\Mapping as ORM;
 use InvalidArgumentException;
+use LiveLMS\CourseBundle\Repository\CLpItemViewRepository;
 
 /**
  * CLpItemView.
@@ -214,7 +214,7 @@ class CLpItemView
             return 0;
         }
 
-        if (1 === preg_match('/^chamilo-video:([0-9]{1,6})$/D', $this->lessonLocation, $matches)) {
+        if (1 === preg_match('/^livelms-video:([0-9]{1,6})$/D', $this->lessonLocation, $matches)) {
             $position = (int) $matches[1];
 
             return $position <= 604800 ? $position : null;
@@ -229,7 +229,7 @@ class CLpItemView
             throw new InvalidArgumentException('Invalid native video bookmark.');
         }
 
-        return $this->setLessonLocation('chamilo-video:'.$position);
+        return $this->setLessonLocation('livelms-video:'.$position);
     }
 
     public function setCoreExit(string $coreExit): self

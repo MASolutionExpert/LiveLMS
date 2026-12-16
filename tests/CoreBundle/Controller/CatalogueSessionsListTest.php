@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class CatalogueSessionsListTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * The session catalogue holds the same data as the course catalogue, so an anonymous visitor only reads it

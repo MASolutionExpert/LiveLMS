@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service;
+namespace LiveLMS\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
 use Database;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
 use Throwable;
 
 /**

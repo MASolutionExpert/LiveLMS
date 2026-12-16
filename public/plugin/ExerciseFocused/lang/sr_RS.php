@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Fokusiran na vežbu';
-$strings['plugin_comment'] = 'Prikaži poruku za povratak na vežbu kada korisnik napusti Chamilo prozor/tabu.';
+$strings['plugin_comment'] = 'Prikaži poruku za povratak na vežbu kada korisnik napusti LiveLMS prozor/tabu.';
 
 $strings['tool_enable'] = 'Omogući alat';
 $strings['enable_time_limit'] = 'Omogući ograničenje vremena';

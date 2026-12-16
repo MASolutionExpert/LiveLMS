@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 /**
- * Updates the Chamilo files from version 1.10.0 to version 1.11.0
+ * Updates the LiveLMS files from version 1.10.0 to version 1.11.0
  * This script operates only in the case of an update, and only to change the
  * active version number (and other things that might need a change) in the
  * current configuration file.

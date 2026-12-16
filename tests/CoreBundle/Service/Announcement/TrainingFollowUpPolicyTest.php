@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Announcement;
+namespace LiveLMS\Tests\CoreBundle\Service\Announcement;
 
-use Chamilo\CoreBundle\Service\Announcement\TrainingFollowUpPolicy as Policy;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Announcement\TrainingFollowUpPolicy as Policy;
 use PHPUnit\Framework\TestCase;
 
 final class TrainingFollowUpPolicyTest extends TestCase

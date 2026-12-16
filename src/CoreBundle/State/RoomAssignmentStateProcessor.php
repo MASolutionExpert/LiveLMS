@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Helpers\RoomAccessUrlHelper;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLinkManager;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Helpers\RoomAccessUrlHelper;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Throwable;

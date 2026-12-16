@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Repository;
+namespace LiveLMS\Tests\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\CourseBundle\Entity\CGroupRelTutor;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Repository\CGroupCategoryRepository;
-use Chamilo\CourseBundle\Repository\CGroupRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\CourseBundle\Entity\CGroupRelTutor;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Repository\CGroupCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CGroupRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class CGroupRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {

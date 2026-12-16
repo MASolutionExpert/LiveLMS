@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\AgendaReminder;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CGroup;
 use DateTime;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\AgendaReminder;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 /**
  * @extends ResourceRepository<CCalendarEvent>

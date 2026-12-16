@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Doctrine\Orm\Extension\FilterExtension;
 use ApiPlatform\Doctrine\Orm\Extension\OrderExtension;
@@ -14,11 +14,11 @@ use ApiPlatform\Doctrine\Orm\Util\QueryNameGenerator;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 
 /**
  * @implements ProviderInterface<Course>

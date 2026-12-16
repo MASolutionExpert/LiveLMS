@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Chamilo pre-push hook: runs ECS (the same tool as "composer phpcs-fix") over
+# LiveLMS pre-push hook: runs ECS (the same tool as "composer phpcs-fix") over
 # the PHP files contained in the commits being pushed, so the "PHP format code"
 # CI job never sees unformatted code.
 #
@@ -11,8 +11,8 @@
 # Bypass once with "git push --no-verify".
 #
 # PHP runner: the host "php" when it can see vendor/, otherwise the Docker
-# container. Override with CHAMILO_PHP or CHAMILO_PHP_CONTAINER, e.g.
-#     export CHAMILO_PHP_CONTAINER=my-php-container
+# container. Override with LIVELMS_PHP or LIVELMS_PHP_CONTAINER, e.g.
+#     export LIVELMS_PHP_CONTAINER=my-php-container
 
 set -u
 
@@ -70,51 +70,84 @@ if [ -z "$files" ]; then
     exit 0
 fi
 
-if [ -n "${CHAMILO_PHP:-}" ]; then
-    runner="$CHAMILO_PHP"
+if [ -n "${LIVELMS_PHP:-}" ]; then
+    runner="$LIVELMS_PHP"
 elif command -v php >/dev/null 2>&1 && [ -f vendor/bin/ecs ]; then
     runner="php"
 else
-    container="${CHAMILO_PHP_CONTAINER:-chamilo2-php83}"
+    container="${LIVELMS_PHP_CONTAINER:-livelms-php85}"
     if command -v docker >/dev/null 2>&1 && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$container"; then
         runner="docker exec -i -w /var/www/html $container php"
     else
         echo "pre-push: cannot run the code style check: no local PHP with vendor/ installed," >&2
         echo "          and the container \"$container\" is not running." >&2
-        echo "          Start it, or set CHAMILO_PHP / CHAMILO_PHP_CONTAINER." >&2
+        echo "          Start it, or set LIVELMS_PHP / LIVELMS_PHP_CONTAINER." >&2
         exit 1
     fi
 fi
 
-# shellcheck disable=SC2086 # $runner and $files are deliberate word lists
-check_output=$($runner vendor/bin/ecs check --no-blink $files --no-interaction --no-progress-bar 2>&1)
+# Keep the hook below ARG_MAX. A LiveLMS-wide namespace migration can touch
+# several thousand PHP files, while ECS accepts only a bounded argument vector.
+# Filenames in this repository contain no whitespace; split the collected list
+# into small batches and run the same check/fixer against every batch.
+set -f
+set -- $files
 
-if [ $? -eq 0 ]; then
+run_ecs_batches() {
+    mode="$1"
+    shift
+    result=0
+
+    while [ "$#" -gt 0 ]; do
+        batch=""
+        count=0
+        while [ "$#" -gt 0 ] && [ "$count" -lt 100 ]; do
+            batch="$batch $1"
+            shift
+            count=$((count + 1))
+        done
+
+        if [ "$mode" = check ]; then
+            output=$($runner vendor/bin/ecs check --no-blink $batch --no-interaction --no-progress-bar 2>&1)
+            status=$?
+            if [ "$status" -ne 0 ]; then
+                result=1
+                check_output="$check_output\n$output"
+            fi
+        else
+            # shellcheck disable=SC2086 # runner and batch are deliberate word lists
+            $runner vendor/bin/ecs check --no-blink $batch --fix --no-interaction --no-progress-bar --no-diffs || result=1
+        fi
+    done
+
+    return "$result"
+}
+
+check_output=""
+run_ecs_batches check "$@"
+check_status=$?
+
+if [ "$check_status" -eq 0 ]; then
     exit 0
 fi
 
 echo "pre-push: code style issues found, running the fixer..." >&2
 
-# shellcheck disable=SC2086
-before=$(git hash-object -- $files)
-# shellcheck disable=SC2086
-$runner vendor/bin/ecs check --no-blink $files --fix --no-interaction --no-progress-bar --no-diffs
+before=$(printf '%s\n' $files | git hash-object --stdin-paths)
+run_ecs_batches fix "$@"
 fix_status=$?
-# shellcheck disable=SC2086
-after=$(git hash-object -- $files)
+after=$(printf '%s\n' $files | git hash-object --stdin-paths)
 
 echo "" >&2
 if [ "$before" != "$after" ]; then
     echo "pre-push: ECS reformatted some of the files above in your working tree." >&2
     echo "          Include the fix in your commits and push again, e.g.:" >&2
     echo "              git add -u && git commit --amend --no-edit" >&2
-elif [ $fix_status -eq 0 ]; then
-    # The fixer changed nothing, so whatever the check complained about needs a
-    # human: show its output, it is the only diagnostic available.
+elif [ "$fix_status" -eq 0 ]; then
     echo "pre-push: the fixer changed nothing. ECS reported:" >&2
     echo "$check_output" >&2
 fi
-if [ $fix_status -ne 0 ]; then
+if [ "$fix_status" -ne 0 ]; then
     echo "pre-push: some issues cannot be fixed automatically. Fix them by hand," >&2
     echo "          then run: composer phpcs" >&2
 fi

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\CoreBundle\Service\StudentSuccess;
 
-use Chamilo\CoreBundle\AiProvider\AiCourseAnalyzerService;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Service\Mcp\McpTextAiService;
 use JsonException;
+use LiveLMS\CoreBundle\AiProvider\AiCourseAnalyzerService;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Service\Mcp\McpTextAiService;
 use RuntimeException;
 use Stringable;
 use Throwable;

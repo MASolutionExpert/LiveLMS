@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * The Gradebook overview and category actions are the entry point of the whole tool: they decide who
@@ -22,8 +22,8 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 final class GradebookCategoryApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
     use GradebookApiTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * @return array{course: Course, otherCourse: Course, teacher: User, student: User, outsider: User}

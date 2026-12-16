@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Repository\TrackELoginRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Repository\TrackELoginRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * The time spent on the platform is the sum of logout_date - login_date over track_e_login.
@@ -20,7 +20,7 @@ use DateTimeZone;
  */
 class TrackELoginRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testNewConnectionStartsWithAZeroDurationInsteadOfNull(): void
     {

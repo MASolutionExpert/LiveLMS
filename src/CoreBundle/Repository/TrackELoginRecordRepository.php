@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\TrackELoginRecord;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
 use DateTime;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\TrackELoginRecord;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
 use PDO;
 
 /**

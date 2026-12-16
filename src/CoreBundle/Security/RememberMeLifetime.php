@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
  * Shared lifetime for persistent login cookies and their database tokens.

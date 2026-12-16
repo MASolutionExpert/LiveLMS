@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security\CourseToolAccess;
+namespace LiveLMS\Tests\CoreBundle\Security\CourseToolAccess;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessFieldTrust;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessFieldTrust;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
 use PHPUnit\Framework\TestCase;
 
 final class CourseToolAccessRulesTest extends TestCase

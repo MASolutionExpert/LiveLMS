@@ -2,27 +2,27 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\StudentPublicationCommentVisibilityHelper;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentFeedbackNotifier;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSubmissionLimit;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationAssignment;
-use Chamilo\CourseBundle\Entity\CStudentPublicationComment;
-use Chamilo\CourseBundle\Entity\CStudentPublicationCorrection;
-use Chamilo\CourseBundle\Entity\CStudentPublicationRelDocument;
-use Chamilo\CourseBundle\Repository\CStudentPublicationFollowRepository;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\StudentPublicationCommentVisibilityHelper;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentFeedbackNotifier;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSubmissionLimit;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationAssignment;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationComment;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationCorrection;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationRelDocument;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationFollowRepository;
+use LiveLMSSession as Session;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -2434,7 +2434,7 @@ function get_work_user_list(
                             $actionCompilatio = get_lang('File format not supported');
                         } elseif (filesize($workDirectory.'/'.$work['url']) > $compilation->getMaxFileSize()) {
                             $sizeFile = round(filesize($workDirectory.'/'.$work['url']) / 1000000);
-                            $actionCompilatio = get_lang('The file is too big to upload.').': '.\Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize($sizeFile).'<br />';
+                            $actionCompilatio = get_lang('The file is too big to upload.').': '.\LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize($sizeFile).'<br />';
                         } else {
                             $actionCompilatio = "<div id='id_avancement".$item_id."' class='compilation_block'>";
                             $actionCompilatio .= Display::url(
@@ -4248,7 +4248,7 @@ function processWorkForm(
             // (until moved to the database). It allows te teacher to set a
             // "considered work time", meaning the time we assume a student
             // would have spent, approximately, to prepare the task before
-            // handing it in Chamilo, adding this time to the student total
+            // handing it in LiveLMS, adding this time to the student total
             // course use time, as a register of time spent *before* his
             // connection to the platform to hand the work in.
             $consideredWorkingTime = api_get_setting('work.considered_working_time');

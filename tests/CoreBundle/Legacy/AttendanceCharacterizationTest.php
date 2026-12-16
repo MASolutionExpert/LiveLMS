@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Attendance;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use DateTime;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -36,7 +36,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class AttendanceCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE = 1;
     private const ADMIN = 1;
@@ -67,12 +67,12 @@ final class AttendanceCharacterizationTest extends KernelTestCase
     private function setContext(int $sessionId = 0): void
     {
         $course = $this->getCourse(self::COURSE);
-        ChamiloSession::write('_user', ['id' => self::ADMIN]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => self::ADMIN]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
     }
 
     private function att(string $title = 'at_att', int $active = 1, int $qualifyMax = 0, int $locked = 0): int

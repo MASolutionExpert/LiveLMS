@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\Forum;
+namespace LiveLMS\CoreBundle\ApiResource\Forum;
 
 /**
  * Plain DTO used by ForumThreadPostsStateProvider.

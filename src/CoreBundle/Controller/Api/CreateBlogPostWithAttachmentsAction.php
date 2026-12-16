@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CBlogPostVoter;
-use Chamilo\CoreBundle\Service\Blog\BlogContextAccessChecker;
-use Chamilo\CourseBundle\Entity\CBlog;
-use Chamilo\CourseBundle\Entity\CBlogAttachment;
-use Chamilo\CourseBundle\Entity\CBlogPost;
-use Chamilo\CourseBundle\Repository\CBlogAttachmentRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CBlogPostVoter;
+use LiveLMS\CoreBundle\Service\Blog\BlogContextAccessChecker;
+use LiveLMS\CourseBundle\Entity\CBlog;
+use LiveLMS\CourseBundle\Entity\CBlogAttachment;
+use LiveLMS\CourseBundle\Entity\CBlogPost;
+use LiveLMS\CourseBundle\Repository\CBlogAttachmentRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;

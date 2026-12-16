@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity\Listener;
+namespace LiveLMS\CoreBundle\Entity\Listener;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
 use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Exception\ORMException;
 use Event;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
 
 class ResourceLinkListener
 {

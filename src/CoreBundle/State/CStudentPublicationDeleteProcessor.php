@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLinkManager;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;

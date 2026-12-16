@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Page;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\LoginCaptchaManager;
-use Chamilo\CoreBundle\Service\CourseInvitation\CourseInvitationTokenService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
 use ExtraField;
 use ExtraFieldValue;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Page;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\LoginCaptchaManager;
+use LiveLMS\CoreBundle\Service\CourseInvitation\CourseInvitationTokenService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -31,9 +31,9 @@ use const JSON_THROW_ON_ERROR;
  */
 final class RegistrationControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
-    private const string STRONG_PASSWORD = 'Chamilo-2026!x9';
+    private const string STRONG_PASSWORD = 'LiveLMS-2026!x9';
 
     protected function setUp(): void
     {

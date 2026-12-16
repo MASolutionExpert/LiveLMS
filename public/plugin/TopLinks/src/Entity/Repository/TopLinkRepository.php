@@ -2,7 +2,7 @@
 
 /* For license terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\TopLinks\Entity\Repository;
+namespace LiveLMS\PluginBundle\TopLinks\Entity\Repository;
 
 use Doctrine\ORM\EntityRepository;
 

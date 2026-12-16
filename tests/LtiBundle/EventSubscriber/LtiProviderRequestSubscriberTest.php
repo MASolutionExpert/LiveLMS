@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\LtiBundle\EventSubscriber;
+namespace LiveLMS\Tests\LtiBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\LtiBundle\EventSubscriber\LtiProviderRequestSubscriber;
-use Chamilo\LtiBundle\Security\LtiProviderLaunchToken;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\LtiBundle\EventSubscriber\LtiProviderRequestSubscriber;
+use LiveLMS\LtiBundle\Security\LtiProviderLaunchToken;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use PHPUnit\Framework\TestCase;

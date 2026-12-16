@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Essence;
+namespace LiveLMS\CoreBundle\Component\Essence;
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
 use Essence\Http\Client;
 use Essence\Http\Exception as EssenceHttpException;
 use Exception;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
 /**

@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Entity\Token;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\Token;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 

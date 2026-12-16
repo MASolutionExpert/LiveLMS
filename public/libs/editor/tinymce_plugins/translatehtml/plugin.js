@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // Chamilo language ISO codes, not generic HTML language tags.
+  // LiveLMS language ISO codes, not generic HTML language tags.
   // Keep a small fallback list for editors where the API configuration is unavailable.
   var fallbackLanguages = [
     { code: "en_US", label: "English" },
@@ -351,7 +351,7 @@
     function notifyInvalidLanguage() {
       notify(
         editor.translate(
-          "Please enter a Chamilo language ISO code, for example en_US, fr_FR, es or de.",
+          "Please enter a LiveLMS language ISO code, for example en_US, fr_FR, es or de.",
         ),
         "warning",
         3000,
@@ -430,7 +430,7 @@
             {
               type: "input",
               name: "languageCode",
-              label: editor.translate("Chamilo language ISO code"),
+              label: editor.translate("LiveLMS language ISO code"),
             },
           ],
         },
@@ -710,7 +710,7 @@
     editor.ui.registry.addMenuButton("translatehtml", {
       text: editor.translate("Lang ISO"),
       tooltip: editor.translate(
-        "Mark selection as translated HTML (span for inline text, div for blocks/documents) with a Chamilo ISO code",
+        "Mark selection as translated HTML (span for inline text, div for blocks/documents) with a LiveLMS ISO code",
       ),
       fetch: function (callback) {
         loadConfiguration().then(function (configuration) {
@@ -740,7 +740,7 @@
           items.push({ type: "separator" });
           items.push({
             type: "menuitem",
-            text: editor.translate("Custom Chamilo ISO code..."),
+            text: editor.translate("Custom LiveLMS ISO code..."),
             onAction: openCustomLanguageDialog,
           });
 
@@ -752,8 +752,8 @@
     return {
       getMetadata: function () {
         return {
-          name: "Chamilo translated HTML ISO blocks",
-          url: "https://chamilo.org",
+          name: "LiveLMS translated HTML ISO blocks",
+          url: "https://github.com/MASolutionExpert/LiveLMS",
         };
       },
     };

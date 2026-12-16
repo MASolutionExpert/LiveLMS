@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
-use Chamilo\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Session;
 
 /**
  * Dispatched as TYPE_PRE, before the session row is removed, so listeners can

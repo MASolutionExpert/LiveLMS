@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Repository\Node;
+namespace LiveLMS\Tests\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\GenericRowInsertTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\Tests\CoreBundle\Service\GenericRowInsertTrait;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -22,8 +22,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class UserRepositoryHardDeleteTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private UserRepository $repo;

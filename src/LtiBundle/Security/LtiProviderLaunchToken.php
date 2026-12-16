@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\LtiBundle\Security;
+namespace LiveLMS\LtiBundle\Security;
 
 use RuntimeException;
 

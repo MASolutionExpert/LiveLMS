@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge1;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge2;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\User;
 use DateTime;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge1;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge2;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\User;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;

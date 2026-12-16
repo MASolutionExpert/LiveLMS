@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Responses to AJAX calls for the document upload.
@@ -23,7 +23,7 @@ switch ($action) {
 
         $size = $repo->getFolderSize($courseId, $path);
 
-        echo \Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize($size);
+        echo \LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize($size);
         break;
     case 'get_document_quota':
         // Getting the course quota

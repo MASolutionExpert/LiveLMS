@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authenticator\Ldap;
+namespace LiveLMS\CoreBundle\Security\Authenticator\Ldap;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Symfony\Component\Ldap\Adapter\AdapterInterface;
 use Symfony\Component\Ldap\Adapter\ConnectionInterface;
 use Symfony\Component\Ldap\Adapter\EntryManagerInterface;

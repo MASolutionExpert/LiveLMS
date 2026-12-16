@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Repository\XApiStatementRepository;
-use Chamilo\PluginBundle\XApi\Lrs\StatementMapper;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Repository\XApiStatementRepository;
+use LiveLMS\PluginBundle\XApi\Lrs\StatementMapper;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * The LRS must behave as a store, not as a per-request cache: a statement
@@ -18,7 +18,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 class XApiStatementRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const REGISTRATION = '11111111-1111-1111-1111-111111111111';
 
@@ -169,7 +169,7 @@ class XApiStatementRepositoryTest extends AbstractApiTest
             ],
             'context' => [
                 'registration' => self::REGISTRATION,
-                'platform' => 'Chamilo',
+                'platform' => 'LiveLMS',
             ],
         ];
     }

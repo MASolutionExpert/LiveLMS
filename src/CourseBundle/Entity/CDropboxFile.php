@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Controller\Api\CreateDropboxFileAction;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CourseBundle\Repository\CDropboxFileRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateDropboxFileAction;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CourseBundle\Repository\CDropboxFileRepository;
 use Stringable;
 
 #[ORM\Table(name: 'c_dropbox_file')]

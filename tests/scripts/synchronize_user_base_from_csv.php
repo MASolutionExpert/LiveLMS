@@ -16,7 +16,7 @@ This script can be run unattended.
 
 For the field correspondance we use the title of the columns, each title corresponding to a user field and if the column start with extra_ then it is considered as an extrafield.
 
-username field is used to identify and match CSV and Chamilo accounts together.
+username field is used to identify and match CSV and LiveLMS accounts together.
 */
 exit;
 // Change this to the absolute path to chamilo root folder if you move the script out of tests/scripts
@@ -31,11 +31,11 @@ $debug = true;
 // Set to test mode by default to only show the output, put this test variable to 0 to enable creation, modificaction y deletion of users
 $test = 0;
 
-// It defines if the user not found in any of the CSV files but present in Chamilo should be deleted or disabled. By default it will be disabled.
+// It defines if the user not found in any of the CSV files but present in LiveLMS should be deleted or disabled. By default it will be disabled.
 // Set it to true for users to be deleted.
 $deleteUsersNotFoundInCSV = false;
 
-// Re-enable users found in CSV file and that were present but inactivated in Chamilo
+// Re-enable users found in CSV file and that were present but inactivated in LiveLMS
 $reenableUsersFoundInCSV = false;
 
 // Anonymize user accounts disabled for more than 3 years
@@ -48,11 +48,11 @@ $anonymizeUserAccountsDisbaledFor3Years = false;
 // Extra field to be emptied when user is anonymized to really make it anonymous, for example the sso id of the user
 // $extraFieldToEmpty = "cas_user";
 
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\TrackEDefault;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\ORM\OptimisticLockException;
 
 if (php_sapi_name() !== 'cli') {

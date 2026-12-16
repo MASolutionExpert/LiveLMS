@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Helpers\RowLock;
-use Chamilo\CoreBundle\Service\RecycleBin\RecycleBinRetentionService;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Service\RecycleBin\RecycleBinRetentionService;
 use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Helpers\RoomAccessUrlHelper;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
 use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Helpers\RoomAccessUrlHelper;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

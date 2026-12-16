@@ -4,30 +4,30 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course as CoreCourse;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CGlossary;
-use Chamilo\CourseBundle\Entity\CGlossaryCategory;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizCategory;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CThematic;
-use Chamilo\CourseBundle\Entity\CWiki;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course as CoreCourse;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CGlossary;
+use LiveLMS\CourseBundle\Entity\CGlossaryCategory;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizCategory;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CWiki;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CourseRecycler

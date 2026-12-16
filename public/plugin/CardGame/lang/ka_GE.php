@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'ყოველდღიური კოლექ�
 
 
 $strings['cardGameTitle'] = 'ბარათის თამაში';
-$strings['openDeckCardGame'] = 'თქვენ მოიგეთ Chamilo-ს ბარათი. გაამჟღავნეთ დღევანდელი ნაწილი მის გამოსავლენად.';
+$strings['openDeckCardGame'] = 'თქვენ მოიგეთ LiveLMS-ს ბარათი. გაამჟღავნეთ დღევანდელი ნაწილი მის გამოსავლენად.';
 $strings['engageDeckCardGame'] = 'დაუბრუნდით ყოველ დღე ახალი ნაწილის გამოსავლენად.';
 $strings['cardgameloose'] = 'ეს ნაწილი უკვე გამჟღავნებულია. დაუბრუნდით ხვალ კიდევ ერთი შეცდომისთვის.';
 $strings['revealPieceCardGame'] = 'გაამჟღავნეთ დღევანდელი ნაწილი';

@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -33,7 +33,7 @@ final readonly class OpenBadgeExportController
         private OpenBadgeExportPolicy $policy
     ) {}
 
-    #[Route('/open-badges/exports/{id}.{format}', name: 'chamilo_ob_version_download', requirements: ['id' => '[1-9][0-9]*', 'format' => 'png|jwt'], methods: ['GET', 'HEAD'])]
+    #[Route('/open-badges/exports/{id}.{format}', name: 'livelms_ob_version_download', requirements: ['id' => '[1-9][0-9]*', 'format' => 'png|jwt'], methods: ['GET', 'HEAD'])]
     #[IsGranted('ROLE_USER')]
     public function download(Request $request, int $id, string $format): Response
     {

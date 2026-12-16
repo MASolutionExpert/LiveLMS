@@ -4,14 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Announcement;
+namespace LiveLMS\CoreBundle\Service\Announcement;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Helpers\RowLock;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -19,6 +13,12 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraFieldValue;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Log\LoggerInterface;
 use Security;
 use Throwable;

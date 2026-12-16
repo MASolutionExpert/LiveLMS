@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Level;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\SkillRelUserComment;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
+use LiveLMS\CoreBundle\Entity\Level;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\SkillRelUserComment;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
 
 /**
  * Show information about all issued badges with same skill by user.

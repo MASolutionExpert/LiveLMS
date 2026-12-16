@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Veiksmes - neveiksmes / 3';
 $strings['QuestionsEvaluated'] = 'Novērtētie jautājumi';
 $strings['RecalculateQuestionScores'] = 'Pārrēķināt jautājumu punktus';
 $strings['FormulaSavedForExerciseX'] = 'Formula saglabāta vingrinājumam "%s".';
-$strings['NoFormulaHelp'] = 'Saglabāt noklusējuma Chamilo vērtēšanas uzvedību šim testam.';
+$strings['NoFormulaHelp'] = 'Saglabāt noklusējuma LiveLMS vērtēšanas uzvedību šim testam.';
 $strings['enable'] = 'Ieslēgt';

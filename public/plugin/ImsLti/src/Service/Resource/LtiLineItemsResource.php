@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\LtiBundle\Entity\LineItem;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\LtiBundle\Entity\LineItem;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;

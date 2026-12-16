@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Api;
+namespace LiveLMS\Tests\CourseBundle\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CourseBundle\Entity\CBlog;
-use Chamilo\CourseBundle\Entity\CBlogComment;
-use Chamilo\CourseBundle\Entity\CBlogPost;
-use Chamilo\CourseBundle\Entity\CBlogRelUser;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CourseBundle\Entity\CBlog;
+use LiveLMS\CourseBundle\Entity\CBlogComment;
+use LiveLMS\CourseBundle\Entity\CBlogPost;
+use LiveLMS\CourseBundle\Entity\CBlogRelUser;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * Regression tests for the cross-course blog access advisory.
@@ -34,7 +34,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 final class CBlogSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * Builds a private (REGISTERED) course, subscribes a teacher and a student,

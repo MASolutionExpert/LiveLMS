@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataProvider\Extension;
+namespace LiveLMS\CoreBundle\DataProvider\Extension;
 
 use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\DateFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -15,10 +15,10 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Repository\SessionRelCourseRelUserRepository;
-use Chamilo\CoreBundle\Traits\UserTrait;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\SessionRelCourseRelUserRepository;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\MaxDepth;
 use Symfony\Component\Validator\Constraints as Assert;

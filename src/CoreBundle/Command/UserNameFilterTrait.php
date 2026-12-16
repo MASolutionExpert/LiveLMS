@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use DateTimeImmutable;
 use Doctrine\DBAL\ArrayParameterType;
@@ -15,7 +15,7 @@ use Symfony\Component\Console\Input\InputOption;
 
 /**
  * Filters shared by the commands that soft-delete or permanently delete learner accounts by first name
- * (chamilo:soft-delete-users, chamilo:purge-users). Administrators are never matched.
+ * (livelms:soft-delete-users, livelms:purge-users). Administrators are never matched.
  */
 trait UserNameFilterTrait
 {

@@ -2,15 +2,15 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CToolIntro;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
 
 /**
  * Class AddCourse.
@@ -521,7 +521,7 @@ class AddCourse
         $html = '<table width="100%" border="0" cellpadding="0" cellspacing="0">
                         <tr>
                         <td width="220" valign="top" style="text-align:start;">
-                            <img src="'.api_get_path(WEB_PUBLIC_PATH).'img/document/images/mr_chamilo/doubts.png">
+                            <img src="'.api_get_path(WEB_PUBLIC_PATH).'img/document/images/mr_livelms/doubts.png">
                         </td>
                         <td valign="top" style="text-align:start;">'.get_lang('Irony').'</td></tr>
                     </table>';
@@ -679,7 +679,7 @@ class AddCourse
      * This method takes a course ID and uses the AppPlugin service to install
      * all necessary or default plugins for that specific course. These plugins
      * can enhance the functionality of the course by adding new features or
-     * tools that are not part of the core Chamilo platform.
+     * tools that are not part of the core LiveLMS platform.
      *
      * @param int $courseId The ID of the course for which the plugins will be installed.
      *
@@ -717,7 +717,7 @@ class AddCourse
 
     /**
      * string2binary converts the string "true" or "false" to the boolean true false (0 or 1)
-     * This is used for the Chamilo Config Settings as these store true or false as string
+     * This is used for the LiveLMS Config Settings as these store true or false as string
      * and the api_get_setting('course_create_active_tools') should be 0 or 1 (used for
      * the visibility of the tool).
      *
@@ -842,9 +842,9 @@ class AddCourse
 
             $languageId = (int) api_get_language_id($course_language);
             $language = $languageId > 0
-                ? Database::getManager()->find(\Chamilo\CoreBundle\Entity\Language::class, $languageId)
+                ? Database::getManager()->find(\LiveLMS\CoreBundle\Entity\Language::class, $languageId)
                 : null;
-            if (!$language instanceof \Chamilo\CoreBundle\Entity\Language) {
+            if (!$language instanceof \LiveLMS\CoreBundle\Entity\Language) {
                 $error_msg[] = 'courseLanguage is invalid';
 
                 return null;

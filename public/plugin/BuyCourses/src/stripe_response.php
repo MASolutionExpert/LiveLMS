@@ -495,7 +495,7 @@ switch ($eventType) {
                         if ('' !== $stripeSecretKey && '' !== $subscriptionId) {
                             try {
                                 \Stripe\Stripe::setApiKey($stripeSecretKey);
-                                \Stripe\Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+                                \Stripe\Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
                                 [$discountDeleted, $discountDeleteResult] = $deleteStripeSubscriptionDiscount(
                                     $subscriptionId,
                                     $stripeSecretKey

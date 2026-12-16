@@ -66,7 +66,7 @@
               <p class="mt-1 text-sm text-gray-50">
                 {{
                   t(
-                    "Describe the activity. Chamilo will generate a versioned SCORM application with progress and score tracking.",
+                    "Describe the activity. LiveLMS will generate a versioned SCORM application with progress and score tracking.",
                   )
                 }}
               </p>
@@ -197,7 +197,7 @@
               />
               <div>
                 <strong class="block text-gray-90">SCORM 1.2</strong>
-                <span>{{ t("Learner progress, score and resume data are reported to Chamilo.") }}</span>
+                <span>{{ t("Learner progress, score and resume data are reported to LiveLMS.") }}</span>
               </div>
             </div>
             <div class="flex gap-3">

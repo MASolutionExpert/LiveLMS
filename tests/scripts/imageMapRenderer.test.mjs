@@ -31,7 +31,7 @@ function fixture(metadata, imageProps = {}, shared = false) {
   return { rect, circle, poly, image, resize }
 }
 test("new maps scale from authored size, not from the image's natural size or previous resize", () => {
-  const f = fixture({ "data-chamilo-map-width": "200", "data-chamilo-map-height": "100" })
+  const f = fixture({ "data-livelms-map-width": "200", "data-livelms-map-height": "100" })
   assert.equal(f.rect.getAttribute("coords"), "10,10,50,40")
   assert.equal(f.circle.getAttribute("coords"), "50,25,10")
   assert.equal(f.poly.getAttribute("coords"), "10,10,50,10,40,40")

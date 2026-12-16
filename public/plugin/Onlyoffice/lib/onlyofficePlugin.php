@@ -1,6 +1,6 @@
 <?php
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 /**
  * (c) Copyright Ascensio System SIA 2025.
  *

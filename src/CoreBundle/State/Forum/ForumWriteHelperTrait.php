@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Forum;
+namespace LiveLMS\CoreBundle\State\Forum;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CGroup;
 use DateTime;
 use DateTimeZone;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

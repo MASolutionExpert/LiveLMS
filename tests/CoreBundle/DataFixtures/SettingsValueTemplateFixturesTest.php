@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\DataFixtures;
+namespace LiveLMS\Tests\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\DataFixtures\SettingsValueTemplateFixtures;
+use LiveLMS\CoreBundle\DataFixtures\SettingsValueTemplateFixtures;
 use PHPUnit\Framework\TestCase;
 
 final class SettingsValueTemplateFixturesTest extends TestCase

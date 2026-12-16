@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Exercise;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,7 +33,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class ExerciseCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -54,14 +54,14 @@ final class ExerciseCharacterizationTest extends KernelTestCase
         $_SERVER['HTTP_USER_AGENT'] = 'ex_agent';
         $_SERVER['REQUEST_URI'] = '/ex_uri';
         unset($_REQUEST['learnpath_id'], $_REQUEST['learnpath_item_id'], $_REQUEST['learnpath_item_view_id']);
-        ChamiloSession::erase('questionList');
-        ChamiloSession::erase('oLP');
+        LiveLMSSession::erase('questionList');
+        LiveLMSSession::erase('oLP');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('questionList');
-        ChamiloSession::erase('oLP');
+        LiveLMSSession::erase('questionList');
+        LiveLMSSession::erase('oLP');
         unset($_REQUEST['learnpath_id'], $_REQUEST['learnpath_item_id'], $_REQUEST['learnpath_item_view_id']);
         parent::tearDown();
     }
@@ -70,12 +70,12 @@ final class ExerciseCharacterizationTest extends KernelTestCase
 
     private function setContext(User $user, Course $course, int $sessionId = 0): void
     {
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
     }
 
     /**
@@ -640,8 +640,6 @@ final class ExerciseCharacterizationTest extends KernelTestCase
         [$quizId] = $this->quizWithQuestions([1, 2, 3]);
         $e = $this->read($quizId, false);
         $m = new ReflectionMethod(Exercise::class, 'countQuestionsInExercise');
-        $m->setAccessible(true);
-
         $this->assertSame(3, $m->invoke($e), 'no incomplete attempt: number of questions in the quiz');
 
         $this->seedExe([
@@ -822,17 +820,17 @@ final class ExerciseCharacterizationTest extends KernelTestCase
         $this->assertSame('8', $stored());
 
         // Adding to a non-empty list rebuilds it from the "questionList" kept in the session.
-        ChamiloSession::write('questionList', [3, 8, 1]);
+        LiveLMSSession::write('questionList', [3, 8, 1]);
         $e->editQuestionToRemind($exe, 3);
         $this->assertSame('3,8', $stored(), 'ordered like the session list, not like insertion');
 
         // Fixed: with no questionList in the session an add to a non-empty list used to wipe it; it now appends.
-        ChamiloSession::erase('questionList');
+        LiveLMSSession::erase('questionList');
         $e->editQuestionToRemind($exe, 1);
         $this->assertSame('3,8,1', $stored());
 
         // Ids the session list does not know are kept (at the end), not dropped.
-        ChamiloSession::write('questionList', [1, 3]);
+        LiveLMSSession::write('questionList', [1, 3]);
         $e->editQuestionToRemind($exe, 5);
         $this->assertSame('1,3,8,5', $stored());
     }
@@ -1098,7 +1096,7 @@ final class ExerciseCharacterizationTest extends KernelTestCase
 
         // No lp object in session, or empty ids: nothing happens.
         $this->assertFalse(Exercise::saveExerciseInLp($itemId, $exe));
-        ChamiloSession::write('oLP', $lp);
+        LiveLMSSession::write('oLP', $lp);
         $this->assertFalse(Exercise::saveExerciseInLp(0, $exe));
         $this->assertFalse(Exercise::saveExerciseInLp($itemId, 0));
         $this->assertFalse(Exercise::saveExerciseInLp($itemId, 2000000000), 'unknown (or foreign) attempt');
@@ -1124,7 +1122,7 @@ final class ExerciseCharacterizationTest extends KernelTestCase
         $this->conn->insert('c_lp_item_view', ['lp_item_id' => $itemId, 'lp_view_id' => $viewId, 'view_count' => 1, 'start_time' => 0, 'total_time' => 0, 'score' => 0]);
         $itemViewId = (int) $this->conn->lastInsertId();
         $exe = $this->seedExe(['exe_user_id' => $user->getId(), 'c_id' => $course->getId(), 'exe_exo_id' => $quizId, 'score' => 5, 'max_score' => 10]);
-        ChamiloSession::write('oLP', new class($viewId) {
+        LiveLMSSession::write('oLP', new class($viewId) {
             public function __construct(
                 private int $viewId
             ) {}

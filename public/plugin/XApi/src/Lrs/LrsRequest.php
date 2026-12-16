@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Lrs;
+namespace LiveLMS\PluginBundle\XApi\Lrs;
 
-use Chamilo\CoreBundle\Entity\XApiLrsAuth;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\XApiLrsAuth;
+use LiveLMS\CoreBundle\Framework\Container;
 use Database;
 use Exception;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
@@ -237,7 +237,7 @@ class LrsRequest
 
         $controllerName = implode('', $segments).'Controller';
 
-        return "Chamilo\\PluginBundle\\XApi\\Lrs\\$controllerName";
+        return "LiveLMS\\PluginBundle\\XApi\\Lrs\\$controllerName";
     }
 
     private function getMethodName(): string

@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\Entity\SocialPost;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\SocialPost;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

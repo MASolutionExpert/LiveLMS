@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Repository\CCourseSettingRepository;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Repository\CCourseSettingRepository;
 
 /**
  * The forum participation settings (replies hidden until the learner posts, category description

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\UserRelCourseVote;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\UserRelCourseVote;
 
 /**
  * @extends ServiceEntityRepository<UserRelCourseVote>

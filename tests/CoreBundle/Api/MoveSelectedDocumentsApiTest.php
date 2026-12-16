@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 final class MoveSelectedDocumentsApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private function newDocument(Course $course, string $title, string $type = 'file', ?CDocument $parent = null): CDocument
     {

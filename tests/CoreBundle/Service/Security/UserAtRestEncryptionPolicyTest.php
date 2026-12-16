@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Security;
+namespace LiveLMS\Tests\CoreBundle\Service\Security;
 
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
-use Chamilo\CoreBundle\Service\Security\AtRestKeyVerifier;
-use Chamilo\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\AtRestKeyVerifier;
+use LiveLMS\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 

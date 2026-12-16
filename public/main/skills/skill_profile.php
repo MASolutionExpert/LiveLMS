@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Level;
-use Chamilo\CoreBundle\Entity\SkillLevelProfile;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Entity\Level;
+use LiveLMS\CoreBundle\Entity\SkillLevelProfile;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 
 /**

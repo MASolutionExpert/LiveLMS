@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\EventListener\CidReqListener;
-use Chamilo\CourseBundle\Entity\CGroup;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\EventListener\CidReqListener;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
@@ -29,7 +29,7 @@ class CidReqHelper
      * then reloads that stale copy when it reads the session again (session_write_close() followed by a later access).
      * Readers of the course of the current request must therefore take it from the request first.
      */
-    public const COURSE_ID_ATTRIBUTE = '_chamilo_course_id';
+    public const COURSE_ID_ATTRIBUTE = '_livelms_course_id';
 
     public function __construct(
         private readonly RequestStack $requestStack,

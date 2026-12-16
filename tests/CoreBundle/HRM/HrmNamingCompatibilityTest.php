@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\HRM;
+namespace LiveLMS\Tests\CoreBundle\HRM;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\EventSubscriber\LoginSuccessSubscriber;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\EventSubscriber\LoginSuccessSubscriber;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -22,7 +22,7 @@ class HrmNamingCompatibilityTest extends TestCase
     {
         self::assertSame(4, HRM);
         self::assertSame(HRM, DRH);
-        self::assertSame(ChamiloHelper::HRM, ChamiloHelper::DRH);
+        self::assertSame(LiveLMSHelper::HRM, LiveLMSHelper::DRH);
         self::assertSame(1, COURSE_RELATION_TYPE_HRM);
         self::assertSame(COURSE_RELATION_TYPE_HRM, COURSE_RELATION_TYPE_RRHH);
         self::assertSame(Session::HRM, Session::DRH);

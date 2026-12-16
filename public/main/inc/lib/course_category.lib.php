@@ -2,13 +2,13 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourseCategory;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\CourseCategory as CourseCategoryEntity;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourseCategory;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\CourseCategory as CourseCategoryEntity;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\ArrayParameterType;

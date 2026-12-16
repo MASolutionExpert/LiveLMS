@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ActivityExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\AssignExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\FeedbackExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\FolderExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ForumExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\GlossaryExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\LabelExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\PageExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ResourceExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\UrlExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\WikiExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ActivityExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\AssignExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\FeedbackExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\FolderExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ForumExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\GlossaryExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\LabelExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\PageExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ResourceExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\UrlExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\WikiExport;
 use DocumentManager;
 use Exception;
 

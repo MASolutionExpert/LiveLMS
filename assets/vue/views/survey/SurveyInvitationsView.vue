@@ -318,7 +318,7 @@
       </div>
 
       <div v-if="activeTab === 'history'">
-        <p class="mb-3 text-sm text-gray-500">{{ t('Invitation history records messages accepted by Chamilo, not confirmed email delivery.') }}</p>
+        <p class="mb-3 text-sm text-gray-500">{{ t('Invitation history records messages accepted by LiveLMS, not confirmed email delivery.') }}</p>
         <p v-if="isLoading || isHistoryLoading" class="text-sm text-gray-500">{{ t('Loading...') }}</p>
         <p v-else-if="history.length === 0" class="text-sm text-gray-500">{{ t('No invitation history found') }}</p>
         <div v-else class="space-y-2">

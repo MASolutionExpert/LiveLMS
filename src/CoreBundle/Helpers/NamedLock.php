@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 /** PostgreSQL session-scoped advisory locks. */

@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
 
 use const SORT_NUMERIC;
 

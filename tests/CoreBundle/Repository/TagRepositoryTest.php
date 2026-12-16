@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelTag;
-use Chamilo\CoreBundle\Repository\ExtraFieldRelTagRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\TagRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelTag;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRelTagRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\TagRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class TagRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {

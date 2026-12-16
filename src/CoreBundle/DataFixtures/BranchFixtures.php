@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Branch;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Branch;
 use Symfony\Component\Uid\Uuid;
 
 class BranchFixtures extends Fixture

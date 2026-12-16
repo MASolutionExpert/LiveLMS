@@ -10,7 +10,7 @@ var questions_answers_ponderation = new Array();
  */
 function addListeners(e) {
     loadPage();
-    var myButton = document.getElementById('chamilo_scorm_submit');
+    var myButton = document.getElementById('livelms_scorm_submit');
     addEvent(myButton, 'click', doQuit, false);
     addEvent(myButton, 'click', disableButton, false);
     addEvent(window, 'unload', unloadPage, false);
@@ -18,7 +18,7 @@ function addListeners(e) {
 
 /** Disables the submit button on SCORM result submission **/
 function disableButton() {
-    var mybtn = document.getElementById('chamilo_scorm_submit');
+    var mybtn = document.getElementById('livelms_scorm_submit');
     mybtn.setAttribute('disabled', 'disabled');
 }
 

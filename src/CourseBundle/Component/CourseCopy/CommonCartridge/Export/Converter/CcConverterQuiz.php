@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Converter;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcConverters;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcVersion13;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIItem;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\Assesment13ResourceFile;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\Assesment1ResourceFile;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcAssesmentHelper;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcAssesmentMetadata;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcAssesmentSection;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcQtiValues;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcConverters;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcVersion13;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIItem;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\Assesment13ResourceFile;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\Assesment1ResourceFile;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcAssesmentHelper;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcAssesmentMetadata;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcAssesmentSection;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment\CcQtiValues;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
 
 class CcConverterQuiz extends CcConverters
 {

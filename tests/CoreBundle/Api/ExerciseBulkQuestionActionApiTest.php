@@ -4,26 +4,26 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\CourseBundle\Repository\CQuizQuestionRepository;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 final class ExerciseBulkQuestionActionApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testBulkDeletePreservesSharedQuestionsAndRenumbersSurvivors(): void
     {

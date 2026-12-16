@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\CourseCreatedEvent;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\CoreBundle\Event\CourseCreatedEvent;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 

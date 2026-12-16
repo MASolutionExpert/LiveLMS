@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Security;
+namespace LiveLMS\CoreBundle\Service\Security;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Uid\Uuid;
@@ -27,7 +27,7 @@ final readonly class AtRestKeyVerifier
         foreach (self::FIELDS as $field) {
             if ((int) $this->connection->fetchOne(
                 'SELECT COUNT(*) FROM "user" WHERE '.$field.' LIKE :prefix',
-                ['prefix' => 'chamilo-encrypted:%']
+                ['prefix' => 'livelms-encrypted:%']
             ) > 0) {
                 return true;
             }
@@ -39,12 +39,12 @@ final readonly class AtRestKeyVerifier
     public function assertKeyMatchesStoredUserData(): void
     {
         // Also check that the key exists even if the database contains no ciphertext.
-        $this->crypto->encrypt('key-check', 'chamilo:key-check');
+        $this->crypto->encrypt('key-check', 'livelms:key-check');
         foreach (self::FIELDS as $field) {
             $sample = $this->connection->fetchAssociative(
                 'SELECT uuid, '.$field.' AS encrypted_value FROM "user"'
                 .' WHERE '.$field.' LIKE :prefix LIMIT 1',
-                ['prefix' => 'chamilo-encrypted:%']
+                ['prefix' => 'livelms-encrypted:%']
             );
             if (false === $sample) {
                 continue;

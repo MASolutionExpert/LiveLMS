@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;

@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class UserRelUserTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testAddFriend(): void
     {

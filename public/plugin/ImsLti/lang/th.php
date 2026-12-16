@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'ลูกค้าของ IMS/LTI';
-$strings['plugin_comment'] = 'เพิ่มการรองรับการรวมกิจกรรม IMS/LTI โดยที่ Chamilo ทำหน้าที่เป็นลูกค้าของ IMS/LTI';
+$strings['plugin_comment'] = 'เพิ่มการรองรับการรวมกิจกรรม IMS/LTI โดยที่ LiveLMS ทำหน้าที่เป็นลูกค้าของ IMS/LTI';
 $strings['enabled'] = 'เปิดใช้งาน';
 $strings['client_id'] = 'Client ID';
 $strings['client_id_help'] = 'Client ID ที่จะใช้สำหรับเครื่องมือโดยค่าเริ่มต้น คุณสามารถปรับแต่ง client_id สำหรับแต่ละเครื่องมือได้';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'เครื่องมือ�
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'การเปลี่ยนแปลงจะใช้กับคอร์สที่กำหนดทั้งหมด';
 $strings['NoData'] = 'ไม่มีข้อมูล';
 $strings['LinkTarget'] = 'เป้าหมายลิงก์';
-$strings['WarningLaunchUrl'] = 'สำหรับ LTI 1.3, Launch URL สามารถกรอกภายหลังหลังจากลงทะเบียน Chamilo ในผู้ให้บริการภายนอก สำหรับ LTI 1.0 / 1.1, Launch URL ยังคงจำเป็น';
+$strings['WarningLaunchUrl'] = 'สำหรับ LTI 1.3, Launch URL สามารถกรอกภายหลังหลังจากลงทะเบียน LiveLMS ในผู้ให้บริการภายนอก สำหรับ LTI 1.0 / 1.1, Launch URL ยังคงจำเป็น';
 $strings['Tool'] = 'เครื่องมือ';
 $strings['SelectCoursesForExternalTool'] = 'เลือกคอร์สหนึ่งคอร์สหรือมากกว่าเพื่อเพิ่มเครื่องมือภายนอกนี้';
 $strings['ExternalToolWithoutResourceNode'] = 'เครื่องมือภายนอกยังไม่มีโหนดทรัพยากร';

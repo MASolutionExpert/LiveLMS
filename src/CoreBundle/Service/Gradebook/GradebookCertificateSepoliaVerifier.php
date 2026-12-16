@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
 use RuntimeException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -30,7 +30,7 @@ final readonly class GradebookCertificateSepoliaVerifier
         if (1 !== preg_match('/^0x[0-9a-fA-F]{64}$/D', $txHash)) {
             throw new RuntimeException('Invalid transaction hash.');
         }
-        $url = $_SERVER['CHAMILO_CERTIFICATE_SEPOLIA_RPC_URL'] ?? $_ENV['CHAMILO_CERTIFICATE_SEPOLIA_RPC_URL'] ?? '';
+        $url = $_SERVER['LIVELMS_CERTIFICATE_SEPOLIA_RPC_URL'] ?? $_ENV['LIVELMS_CERTIFICATE_SEPOLIA_RPC_URL'] ?? '';
         if (!\is_string($url) || '' === trim($url)) {
             throw new RuntimeException('Sepolia RPC is not configured.');
         }

@@ -441,16 +441,16 @@ const buildContentPdfUrl = (lpId, params = {}, itemIds = []) => {
   return `/api/learning_paths/${lpId}/content.pdf?${query.toString()}`
 }
 
-/** Builds the downloadable Chamilo-native Learning Path backup URL. */
-const buildChamiloBackupUrl = (lpId, params = {}) => {
+/** Builds the downloadable LiveLMS-native Learning Path backup URL. */
+const buildLiveLMSBackupUrl = (lpId, params = {}) => {
   const query = new URLSearchParams(cleanParams(params))
 
-  return `/api/learning_paths/${lpId}/chamilo-backup.zip?${query.toString()}`
+  return `/api/learning_paths/${lpId}/livelms-backup.zip?${query.toString()}`
 }
 
-/** Downloads the Chamilo-native backup without leaving the SPA on backend errors. */
-const downloadChamiloBackup = async (lpId, params = {}) => {
-  const response = await fetch(buildChamiloBackupUrl(lpId, params), {
+/** Downloads the LiveLMS-native backup without leaving the SPA on backend errors. */
+const downloadLiveLMSBackup = async (lpId, params = {}) => {
+  const response = await fetch(buildLiveLMSBackupUrl(lpId, params), {
     credentials: "same-origin",
     headers: {
       Accept: "application/zip, application/ld+json",
@@ -581,8 +581,8 @@ export default {
   buildReportingPdfUrl,
   getContentPdfItems,
   buildContentPdfUrl,
-  buildChamiloBackupUrl,
-  downloadChamiloBackup,
+  buildLiveLMSBackupUrl,
+  downloadLiveLMSBackup,
   getAdvancedAccessData,
   saveUserAdvancedAccess,
   saveGroupAdvancedAccess,

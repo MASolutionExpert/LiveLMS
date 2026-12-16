@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\Usergroup;
 use Exception;
+use LiveLMS\CoreBundle\Entity\Usergroup;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -16,7 +16,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:azure-sync-usergroups',
-    description: 'Synchronize groups registered in Azure with Chamilo user groups',
+    description: 'Synchronize groups registered in Azure with LiveLMS user groups',
 )]
 class AzureSyncUsergroupsCommand extends AzureSyncAbstractCommand
 {

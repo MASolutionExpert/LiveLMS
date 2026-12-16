@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Command;
+namespace LiveLMS\Tests\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\AuditCompletionRulesCommand;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\GenericRowInsertTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Command\AuditCompletionRulesCommand;
+use LiveLMS\Tests\CoreBundle\Service\GenericRowInsertTrait;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -20,8 +20,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class AuditCompletionRulesLearningPathItemsTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private const COURSE = 777001;

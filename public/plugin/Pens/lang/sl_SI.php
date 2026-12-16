@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Zagotavlja podporo za standard izmenjave paketov PENS. Prednostna končna točka: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Ta stran prikazuje pakete, prejete prek končne točke PENS v Chamilo 2.';
+$strings['PensAdminIntro'] = 'Ta stran prikazuje pakete, prejete prek končne točke PENS v LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Nazaj na vtičnike';
 $strings['PensNoPackages'] = 'Še ni prejetih nobenih PENS paketov.';
 

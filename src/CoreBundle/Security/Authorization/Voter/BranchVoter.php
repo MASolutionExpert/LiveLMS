@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authorization\Voter;
+namespace LiveLMS\CoreBundle\Security\Authorization\Voter;
 
-use Chamilo\CoreBundle\Entity\Branch;
-use Chamilo\CoreBundle\Helpers\RoomAccessUrlHelper;
+use LiveLMS\CoreBundle\Entity\Branch;
+use LiveLMS\CoreBundle\Helpers\RoomAccessUrlHelper;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;

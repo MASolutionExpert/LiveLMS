@@ -265,7 +265,7 @@ class MoodleImport
                     $exercise->updateAttempts($moduleValues['attempts_number']);
                     $exercise->updateFeedbackType(0);
 
-                    // Match shuffle question with chamilo
+                    // Match shuffle question with LiveLMS
                     if (isset($moduleValues['shufflequestions']) &&
                         1 === (int) $moduleValues['shufflequestions']
                     ) {
@@ -292,7 +292,7 @@ class MoodleImport
                         $moduleValues['question_instances'][$index] = $questionsValues;
                         // Set Question Type from Moodle XML element <qtype>
                         $qType = $questionsValues['qtype'];
-                        $questionType = $this->matchMoodleChamiloQuestionTypes($questionsValues);
+                        $questionType = $this->matchMoodleLiveLMSQuestionTypes($questionsValues);
                         $questionInstance = Question::getInstance($questionType);
 
                         if (empty($questionInstance)) {
@@ -305,7 +305,7 @@ class MoodleImport
                         $questionInstance->updateTitle($questionsValues['name']);
                         $questionText = $questionsValues['questiontext'];
 
-                        // Replace the path from @@PLUGINFILE@@ to a correct chamilo path
+                        // Replace the path from @@PLUGINFILE@@ to a correct LiveLMS path
                         $questionText = str_replace(
                             '@@PLUGINFILE@@',
                             '/courses/'.$courseInfo['path'].'/document/moodle',
@@ -735,9 +735,9 @@ class MoodleImport
     /**
      * @param array Result of readMainQuestionsXml
      *
-     * @return int Chamilo question type
+     * @return int LiveLMS question type
      */
-    public function matchMoodleChamiloQuestionTypes($questionsValues)
+    public function matchMoodleLiveLMSQuestionTypes($questionsValues)
     {
         $moodleQuestionType = $questionsValues['qtype'];
         $questionOptions = $moodleQuestionType.'_values';
@@ -788,7 +788,7 @@ class MoodleImport
     }
 
     /**
-     * Process Moodle Answers to Chamilo.
+     * Process Moodle Answers to LiveLMS.
      *
      * @param Exercise $exercise
      * @param array    $questionList
@@ -951,7 +951,7 @@ class MoodleImport
     }
 
     /**
-     * Process Chamilo Unique Answer.
+     * Process LiveLMS Unique Answer.
      *
      * @param object $objAnswer
      * @param array  $answerValues
@@ -1022,7 +1022,7 @@ class MoodleImport
     }
 
     /**
-     * Process Chamilo True False.
+     * Process LiveLMS True False.
      *
      * @param Answer $objAnswer
      * @param array  $answerValues
@@ -1064,7 +1064,7 @@ class MoodleImport
     }
 
     /**
-     * Process Chamilo FillBlanks.
+     * Process LiveLMS FillBlanks.
      *
      * @param object $objAnswer
      * @param array  $questionType

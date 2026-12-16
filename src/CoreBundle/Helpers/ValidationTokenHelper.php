@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Repository\ValidationTokenRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class ValidationTokenHelper

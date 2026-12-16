@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseProgress;
+namespace LiveLMS\CoreBundle\State\CourseProgress;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\CourseProgress\CourseProgressThematicPlan;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseProgressHelper;
-use Chamilo\CourseBundle\Entity\CThematic;
-use Chamilo\CourseBundle\Entity\CThematicPlan;
-use Chamilo\CourseBundle\Repository\CThematicRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\CourseProgress\CourseProgressThematicPlan;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseProgressHelper;
+use LiveLMS\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CThematicPlan;
+use LiveLMS\CourseBundle\Repository\CThematicRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

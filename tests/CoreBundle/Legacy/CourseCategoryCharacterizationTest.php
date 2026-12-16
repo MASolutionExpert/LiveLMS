@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use CourseCategory;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -32,7 +32,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class CourseCategoryCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -49,7 +49,7 @@ final class CourseCategoryCharacterizationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }

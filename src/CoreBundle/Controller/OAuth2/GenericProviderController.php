@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuth2;
+namespace LiveLMS\CoreBundle\Controller\OAuth2;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class GenericProviderController extends AbstractOAuth2ProviderController
 {
-    #[Route('/connect/generic', name: 'chamilo.oauth2_generic_start')]
+    #[Route('/connect/generic', name: 'livelms.oauth2_generic_start')]
     public function connect(
         ClientRegistry $clientRegistry,
         AuthenticationConfigHelper $authenticationConfigHelper,
@@ -21,6 +21,6 @@ class GenericProviderController extends AbstractOAuth2ProviderController
         return $this->getStartResponse('generic', $clientRegistry, $authenticationConfigHelper);
     }
 
-    #[Route('/connect/generic/check', name: 'chamilo.oauth2_generic_check')]
+    #[Route('/connect/generic/check', name: 'livelms.oauth2_generic_check')]
     public function connectCheck(): void {}
 }

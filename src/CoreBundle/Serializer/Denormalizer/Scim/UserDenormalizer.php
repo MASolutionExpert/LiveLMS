@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Serializer\Denormalizer\Scim;
+namespace LiveLMS\CoreBundle\Serializer\Denormalizer\Scim;
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;

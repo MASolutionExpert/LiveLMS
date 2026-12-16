@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Push;
+namespace LiveLMS\Tests\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\MobilePushInstallation;
-use Chamilo\CoreBundle\Push\ApnsMobilePushProvider;
-use Chamilo\CoreBundle\Push\MobilePushNotification;
+use LiveLMS\CoreBundle\Entity\MobilePushInstallation;
+use LiveLMS\CoreBundle\Push\ApnsMobilePushProvider;
+use LiveLMS\CoreBundle\Push\MobilePushNotification;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
@@ -22,11 +22,11 @@ final class ApnsMobilePushProviderTest extends TestCase
     protected function tearDown(): void
     {
         foreach ([
-            'CHAMILO_MOBILE_APNS_KEY_FILE',
-            'CHAMILO_MOBILE_APNS_KEY_ID',
-            'CHAMILO_MOBILE_APNS_TEAM_ID',
-            'CHAMILO_MOBILE_APNS_BUNDLE_ID',
-            'CHAMILO_MOBILE_APNS_ENVIRONMENT',
+            'LIVELMS_MOBILE_APNS_KEY_FILE',
+            'LIVELMS_MOBILE_APNS_KEY_ID',
+            'LIVELMS_MOBILE_APNS_TEAM_ID',
+            'LIVELMS_MOBILE_APNS_BUNDLE_ID',
+            'LIVELMS_MOBILE_APNS_ENVIRONMENT',
         ] as $name) {
             unset($_ENV[$name], $_SERVER[$name]);
         }
@@ -52,15 +52,15 @@ final class ApnsMobilePushProviderTest extends TestCase
 
     public function testUsesMessageContentForTheApnsAlert(): void
     {
-        $this->keyFile = tempnam(sys_get_temp_dir(), 'chamilo-apns-') ?: null;
+        $this->keyFile = tempnam(sys_get_temp_dir(), 'livelms-apns-') ?: null;
         self::assertNotNull($this->keyFile);
         file_put_contents($this->keyFile, "-----BEGIN PRIVATE KEY-----\ntest\n-----END PRIVATE KEY-----");
 
-        $_ENV['CHAMILO_MOBILE_APNS_KEY_FILE'] = $this->keyFile;
-        $_ENV['CHAMILO_MOBILE_APNS_KEY_ID'] = '56AB2WJZ6N';
-        $_ENV['CHAMILO_MOBILE_APNS_TEAM_ID'] = 'WX8U2C8TW6';
-        $_ENV['CHAMILO_MOBILE_APNS_BUNDLE_ID'] = 'org.chamilo.mobile';
-        $_ENV['CHAMILO_MOBILE_APNS_ENVIRONMENT'] = 'sandbox';
+        $_ENV['LIVELMS_MOBILE_APNS_KEY_FILE'] = $this->keyFile;
+        $_ENV['LIVELMS_MOBILE_APNS_KEY_ID'] = '56AB2WJZ6N';
+        $_ENV['LIVELMS_MOBILE_APNS_TEAM_ID'] = 'WX8U2C8TW6';
+        $_ENV['LIVELMS_MOBILE_APNS_BUNDLE_ID'] = 'org.livelms.mobile';
+        $_ENV['LIVELMS_MOBILE_APNS_ENVIRONMENT'] = 'sandbox';
 
         $installation = $this->createStub(MobilePushInstallation::class);
         $installation->method('getToken')->willReturn('apns-device-token');
@@ -80,10 +80,10 @@ final class ApnsMobilePushProviderTest extends TestCase
                     $payload = $options['json'] ?? [];
 
                     return 'Project update' === ($payload['aps']['alert']['title'] ?? null)
-                        && 'Ada Lovelace · Hello from Chamilo.' === ($payload['aps']['alert']['body'] ?? null)
+                        && 'Ada Lovelace · Hello from LiveLMS.' === ($payload['aps']['alert']['body'] ?? null)
                         && '42' === ($payload['messageId'] ?? null)
                         && '11111111-1111-4111-8111-111111111111' === ($payload['installationId'] ?? null)
-                        && 'org.chamilo.mobile' === ($options['headers']['apns-topic'] ?? null);
+                        && 'org.livelms.mobile' === ($options['headers']['apns-topic'] ?? null);
                 })
             )
             ->willReturn($response)
@@ -99,7 +99,7 @@ final class ApnsMobilePushProviderTest extends TestCase
         );
         $delivery = $provider->send(
             $installation,
-            new MobilePushNotification(42, 'Project update', 'Ada Lovelace · Hello from Chamilo.'),
+            new MobilePushNotification(42, 'Project update', 'Ada Lovelace · Hello from LiveLMS.'),
         );
 
         self::assertTrue($delivery->delivered);

@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'PENS paket değişim standardını destekler. Tercih edilen uç nokta: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = "Bu sayfa, Chamilo 2'de PENS uç noktası tarafından alınan paketleri gösterir.";
+$strings['PensAdminIntro'] = "Bu sayfa, LiveLMS 2'de PENS uç noktası tarafından alınan paketleri gösterir.";
 $strings['PensBackToPlugins'] = 'Eklentilere dön';
 $strings['PensNoPackages'] = 'Henüz PENS paketi alınmadı.';
 

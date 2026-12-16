@@ -10,7 +10,7 @@ class MaintenanceModePlugin extends Plugin
     {
         parent::__construct(
             '1.0',
-            'Chamilo',
+            'LiveLMS',
             []
         );
     }

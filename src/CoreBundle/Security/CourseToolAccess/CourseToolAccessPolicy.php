@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\CourseToolAccess;
+namespace LiveLMS\CoreBundle\Security\CourseToolAccess;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /** Additional restriction only. Passing a rule does not grant course or resource access. */
 final readonly class CourseToolAccessPolicy
 {
-    private const string CACHE_KEY = '_chamilo_forum_access_denials';
+    private const string CACHE_KEY = '_livelms_forum_access_denials';
 
     public function __construct(
         private SettingsManager $settings,

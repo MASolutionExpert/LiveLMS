@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Lrs;
+namespace LiveLMS\PluginBundle\XApi\Lrs;
 
-use Chamilo\CoreBundle\Entity\XApiContext;
-use Chamilo\CoreBundle\Entity\XApiExtensions;
-use Chamilo\CoreBundle\Entity\XApiObject;
-use Chamilo\CoreBundle\Entity\XApiResult;
-use Chamilo\CoreBundle\Entity\XApiStatement;
-use Chamilo\CoreBundle\Entity\XApiVerb;
+use LiveLMS\CoreBundle\Entity\XApiContext;
+use LiveLMS\CoreBundle\Entity\XApiExtensions;
+use LiveLMS\CoreBundle\Entity\XApiObject;
+use LiveLMS\CoreBundle\Entity\XApiResult;
+use LiveLMS\CoreBundle\Entity\XApiStatement;
+use LiveLMS\CoreBundle\Entity\XApiVerb;
 use DateTimeImmutable;
 use DateTimeInterface;
 use RuntimeException;

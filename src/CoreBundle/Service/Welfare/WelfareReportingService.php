@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Welfare;
+namespace LiveLMS\CoreBundle\Service\Welfare;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\WelfareEvidence;
-use Chamilo\CoreBundle\Entity\WelfareMessage;
-use Chamilo\CoreBundle\Entity\WelfareReport;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\PermissionHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\WelfareEvidence;
+use LiveLMS\CoreBundle\Entity\WelfareMessage;
+use LiveLMS\CoreBundle\Entity\WelfareReport;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\PermissionHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RequestStack;

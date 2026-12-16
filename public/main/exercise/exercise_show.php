@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMSSession as Session;
 
 /**
  *  Shows the exercise results.
@@ -1255,7 +1255,7 @@ if ('student_progress' == $origin) {
             const providerSelect = document.getElementById('aiProviderSelect');
             const providerHint = document.getElementById('aiProviderHint');
 
-            const STORAGE_KEY = 'chamilo.ai.open_answer.provider';
+            const STORAGE_KEY = 'livelms.ai.open_answer.provider';
 
             let currentQid = null;
             let lastCtx = null; // { exeId, questionId, courseId }

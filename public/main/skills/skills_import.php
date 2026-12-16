@@ -261,7 +261,7 @@ $contents = '
 <p>'.get_lang('The CSV file must look like this').' ('.get_lang('Fields in <strong>bold</strong> are mandatory.').') :</p>
 <pre>
 <b>id</b>,<b>parent_id</b>,<b>title</b>,<b>description</b>
-<b>2</b>,<b>1</b>,<b>Chamilo Expert</b>,Chamilo is an open source LMS
+<b>2</b>,<b>1</b>,<b>LiveLMS Expert</b>,LiveLMS is an open source LMS
 </pre>
 ';
 echo Display::prose($contents);

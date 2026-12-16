@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository\Node;
+namespace LiveLMS\Tests\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 
 class CourseRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * Create a course with no creator.
@@ -33,7 +33,7 @@ class CourseRepositoryTest extends AbstractApiTest
             ->setTitle('test')
             ->setCode('test')
             ->setVisualCode('test')
-            ->setDepartmentUrl('https://chamilo.org')
+            ->setDepartmentUrl('https://lms.example.org')
             ->addAccessUrl($this->getAccessUrl())
         ;
         $courseRepo->create($course);

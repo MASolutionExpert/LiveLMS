@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -28,11 +28,11 @@ use UserManager;
  * They pin what the methods return today (row shape, ordering, NULL handling, DB side effects) so that a rewrite
  * to Doctrine which changes any of it fails here. Fixtures are raw prepared statements (the ORM/resource-node
  * path deadlocks when sibling suites run concurrently) and users/sessions are tagged "us_". Course fixtures are
- * the installer courses 1 (AIACT) and 2 (USINGCHAMILO).
+ * the installer courses 1 (AIACT) and 2 (USINGLIVELMS).
  */
 class UserManagerSessionsCharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -81,7 +81,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
         $user = $this->getEntityManager()->getRepository(User::class)->find($userId);
         $token = new UsernamePasswordToken($user, 'main', $user->getRoles());
         self::getContainer()->get('security.token_storage')->setToken($token);
-        ChamiloSession::write('_user', ['id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId]);
         $this->fresh();
     }
 
@@ -214,7 +214,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
 
         // ksort() on the position key: position 1 (course 2) before position 2 (course 1).
         $this->assertSame([1, 2], array_keys($list));
-        $this->assertSame(['USINGCHAMILO', 'AIACT'], array_column($list, 'course_code'));
+        $this->assertSame(['USINGLIVELMS', 'AIACT'], array_column($list, 'course_code'));
         $first = $list[1];
         $this->assertEqualsCanonicalizing(
             ['title', 'visibility', 'real_id', 'course_code', 'position', 'unsubscribe', 'status'],
@@ -236,7 +236,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
 
         $list = UserManager::get_courses_list_by_session($u, $s);
 
-        $this->assertSame(['AIACT', 'USINGCHAMILO'], array_column($list, 'course_code'));
+        $this->assertSame(['AIACT', 'USINGLIVELMS'], array_column($list, 'course_code'));
         // The two rows share position 0: the first takes key 0, the second is appended (key 1).
         $this->assertSame([0, 1], array_keys($list));
     }
@@ -274,7 +274,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
 
         $list = UserManager::get_courses_list_by_session($coach, $s);
 
-        $this->assertSame(['AIACT', 'USINGCHAMILO'], array_column($list, 'course_code'));
+        $this->assertSame(['AIACT', 'USINGLIVELMS'], array_column($list, 'course_code'));
         // Rows added through the general-coach branch come from SessionManager::get_course_list_by_session_id():
         // full course rows without the hard-coded "status" key of the subscription branch.
         $this->assertArrayNotHasKey('status', reset($list));
@@ -514,14 +514,14 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
         $list = UserManager::get_personal_session_course_list($u);
 
         $this->assertSame([0, 1], array_keys($list));
-        $this->assertSame(['USINGCHAMILO', 'AIACT'], array_column($list, 'code'), 'ORDER BY sort ASC.');
+        $this->assertSame(['USINGLIVELMS', 'AIACT'], array_column($list, 'code'), 'ORDER BY sort ASC.');
         $this->assertSame(['1', '5'], [(string) $list[0]['course_rel_status'], (string) $list[1]['course_rel_status']]);
         $this->assertSame(['3', '7'], [(string) $list[0]['sort'], (string) $list[1]['sort']]);
         $this->assertEqualsCanonicalizing(
             ['code', 'course_rel_status', 'sort', 'user_course_cat', 'course_info'],
             array_keys($list[0])
         );
-        $this->assertSame('USINGCHAMILO', $list[0]['course_info']['code']);
+        $this->assertSame('USINGLIVELMS', $list[0]['course_info']['code']);
 
         $this->assertSame([], UserManager::get_personal_session_course_list($hrm), 'RRHH relation is not a personal course.');
     }
@@ -569,7 +569,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
 
         $this->sessionUser($s, $u, 0);
         $this->fresh();
-        $row = UserManager::get_personal_session_course_list($u)["$s - USINGCHAMILO"];
+        $row = UserManager::get_personal_session_course_list($u)["$s - USINGLIVELMS"];
         $this->assertSame('2', (string) $row[array_keys($row)[10]], 'Course coach status column.');
     }
 
@@ -607,7 +607,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
         $this->fresh();
 
         // Single URL: the url table is ignored.
-        $this->assertSame(['AIACT', 'USINGCHAMILO'], array_column(UserManager::get_personal_session_course_list($u), 'code'));
+        $this->assertSame(['AIACT', 'USINGLIVELMS'], array_column(UserManager::get_personal_session_course_list($u), 'code'));
 
         $this->enableMultiUrl();
         $this->assertSame(['AIACT'], array_column(UserManager::get_personal_session_course_list($u), 'code'));
@@ -735,7 +735,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
         $this->fresh();
         $after = UserManager::countUsersWhoFinishedCourses();
 
-        $this->assertSame($before['USINGCHAMILO']['subscribed'] - 1, $after['USINGCHAMILO']['subscribed']);
+        $this->assertSame($before['USINGLIVELMS']['subscribed'] - 1, $after['USINGLIVELMS']['subscribed']);
     }
 
     public function testCountUsersWhoFinishedCoursesInSessionsKeysByCodeAndSessionTitle(): void
@@ -767,7 +767,7 @@ class UserManagerSessionsCharacterizationTest extends AbstractApiTest
 
         $res = UserManager::countUsersWhoFinishedCoursesInSessions();
 
-        $this->assertSame(['subscribed' => 1, 'finished' => 0], $res['USINGCHAMILO (us_fs3)']);
+        $this->assertSame(['subscribed' => 1, 'finished' => 0], $res['USINGLIVELMS (us_fs3)']);
     }
 
     // ----------------------------------------------------------------------- careers

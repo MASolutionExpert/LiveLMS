@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Component\Exercise\FinalExamAccessRule;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CourseBundle\Entity\CQuiz;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Exercise\FinalExamAccessRule;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 use const JSON_PRETTY_PRINT;
@@ -208,7 +208,7 @@ final readonly class FinalExamAccessRuleConfigurationHelper
     }
 
     /**
-     * Same field as the one chamilo:migration:migrate-final-exam-access creates.
+     * Same field as the one livelms:migration:migrate-final-exam-access creates.
      */
     private function getOrCreateRuleField(): ExtraField
     {

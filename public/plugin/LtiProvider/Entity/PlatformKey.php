@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\LtiProvider\Entity;
+namespace LiveLMS\PluginBundle\LtiProvider\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 

@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Moodleからインポート';
-$strings['plugin_comment'] = 'MoodleのデータベースとファイルからChamiloへインポート処理を実行します。';
+$strings['plugin_comment'] = 'MoodleのデータベースとファイルからLiveLMSへインポート処理を実行します。';
 
 $strings['MoodlePassword'] = 'Moodleパスワード';
 $strings['UninstallError'] = 'プラグインのアンインストール中にエラーが発生しました。';

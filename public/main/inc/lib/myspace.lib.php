@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
+use LiveLMSSession as Session;
 use CpChart\Cache as pCache;
 use CpChart\Data as pData;
 use CpChart\Image as pImage;
@@ -220,7 +220,7 @@ class MySpace
                 $info .= "\r\n";
             }
 
-            fwrite($open, \Chamilo\CoreBundle\Helpers\CsvFormulaEscaper::escapeDelimitedContent($info));
+            fwrite($open, \LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper::escapeDelimitedContent($info));
             fclose($open);
             @chmod($file_name, api_get_permissions_for_new_files());
 
@@ -922,7 +922,7 @@ class MySpace
             $cursorYear->modify('+1 year');
         }
 
-        $maxSeconds = \Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit::secondsForMinutes((int) api_get_setting('tracking.max_time_spent_per_session_threshold'));
+        $maxSeconds = \LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit::secondsForMinutes((int) api_get_setting('tracking.max_time_spent_per_session_threshold'));
         $i = 0;
         foreach ($sql_result as $data) {
             if (empty($data['login']) || empty($data['logout'])) {

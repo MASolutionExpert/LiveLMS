@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Wiki;
+namespace LiveLMS\CoreBundle\State\Wiki;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Wiki\WikiPageHistory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Helpers\WikiHelper;
-use Chamilo\CourseBundle\Entity\CWiki;
-use Chamilo\CourseBundle\Repository\CWikiRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Wiki\WikiPageHistory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Helpers\WikiHelper;
+use LiveLMS\CourseBundle\Entity\CWiki;
+use LiveLMS\CourseBundle\Repository\CWikiRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

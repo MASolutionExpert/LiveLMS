@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use NotebookTeacher;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,7 +23,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class NotebookTeacherTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use PluginTier3SchemaTrait;
 
     private const COURSE = 987010;
@@ -48,8 +48,8 @@ final class NotebookTeacherTier3CharacterizationTest extends KernelTestCase
         $request->setSession($session);
         $request->setLocale('en_US');
         Container::setRequest($request);
-        ChamiloSession::write('_user', ['id' => self::OWNER]);
-        ChamiloSession::write('_real_cid', self::COURSE);
+        LiveLMSSession::write('_user', ['id' => self::OWNER]);
+        LiveLMSSession::write('_real_cid', self::COURSE);
 
         require_once api_get_path(SYS_PLUGIN_PATH).'NotebookTeacher/src/NotebookTeacherPlugin.php';
 
@@ -58,8 +58,8 @@ final class NotebookTeacherTier3CharacterizationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('_real_cid');
         parent::tearDown();
     }
 
@@ -173,10 +173,10 @@ final class NotebookTeacherTier3CharacterizationTest extends KernelTestCase
     {
         $admin = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
         $_GET = $get;
-        ChamiloSession::write('notebook_view', $view);
-        ChamiloSession::write('sid', $session);
+        LiveLMSSession::write('notebook_view', $view);
+        LiveLMSSession::write('sid', $session);
         ob_start();
 
         try {
@@ -184,9 +184,9 @@ final class NotebookTeacherTier3CharacterizationTest extends KernelTestCase
         } finally {
             $html = (string) ob_get_clean();
             $_GET = [];
-            ChamiloSession::write('_user', ['id' => self::OWNER]);
-            ChamiloSession::erase('notebook_view');
-            ChamiloSession::erase('sid');
+            LiveLMSSession::write('_user', ['id' => self::OWNER]);
+            LiveLMSSession::erase('notebook_view');
+            LiveLMSSession::erase('sid');
         }
 
         return $html;

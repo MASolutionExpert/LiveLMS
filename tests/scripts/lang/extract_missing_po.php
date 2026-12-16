@@ -27,9 +27,9 @@
 // The results of this script can be fed to an LLM with the following prompt, and this result can be fed to merge_translations_po.php
 /*
 You are an expert translator specializing in software user interfaces, particularly for learning management systems
-like Chamilo LMS. Translate the attached PO file (missing_terms_[language].po) into natural, idiomatic [language].
+like LiveLMS LMS. Translate the attached PO file (missing_terms_[language].po) into natural, idiomatic [language].
 These are UI elements such as button labels, form fields, error messages, and tooltips—keep translations concise,
-user-friendly, and consistent with Chamilo's style (e.g., polite/formal tone where appropriate; retain technical
+user-friendly, and consistent with LiveLMS's style (e.g., polite/formal tone where appropriate; retain technical
 terms if they appear).
 
 Rules:

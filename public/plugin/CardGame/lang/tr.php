@@ -5,7 +5,7 @@ $strings['plugin_comment'] = "Kimlik doğrulanmış kullanıcılar için günlü
 
 
 $strings['cardGameTitle'] = 'Kart oyunu';
-$strings['openDeckCardGame'] = 'Bir Chamilo kartı kazandınız. Bugünkü parçayı açarak keşfedin.';
+$strings['openDeckCardGame'] = 'Bir LiveLMS kartı kazandınız. Bugünkü parçayı açarak keşfedin.';
 $strings['engageDeckCardGame'] = 'Her gün geri dönün ve yeni bir parça açın.';
 $strings['cardgameloose'] = 'Bu parça zaten açılmış. Yarın başka bir deneme için geri dönün.';
 $strings['revealPieceCardGame'] = 'Bugünkü parçayı aç';

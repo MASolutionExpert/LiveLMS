@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
 use CourseManager;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Exercise;
 use ExerciseLib;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;

@@ -39,13 +39,13 @@ ALTER TABLE notification_event_rel_user ADD CONSTRAINT FK_USER FOREIGN KEY (user
 
 
 
-Chamilo 2 maintenance notes
+LiveLMS 2 maintenance notes
 ---------------------------
 
 This plugin is still a legacy PHP plugin. It stores required document definitions in
 `justification_document` and user uploads in `justification_document_rel_users`.
 
 Administrators manage required documents from `plugin/Justification/list.php`.
-Users upload their documents from the profile justification page integrated in Chamilo.
+Users upload their documents from the profile justification page integrated in LiveLMS.
 
-Delete actions are protected with Chamilo security tokens.
+Delete actions are protected with LiveLMS security tokens.

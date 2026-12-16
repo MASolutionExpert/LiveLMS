@@ -3,11 +3,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 class LpAiHelper
 {
@@ -275,7 +275,7 @@ class LpAiHelper
                 $courseCode,
                 $lpData['topic'],
                 '',
-                'chamilo',
+                'livelms',
                 'manual'
             );
         }

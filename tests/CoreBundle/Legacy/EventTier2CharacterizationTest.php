@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Event;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class EventTier2CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -46,25 +46,25 @@ final class EventTier2CharacterizationTest extends KernelTestCase
 
         $this->conn = $container->get('doctrine')->getConnection();
         unset($_SERVER['HTTP_REFERER']);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::erase('login_as');
         $_SERVER['HTTP_USER_AGENT'] = 'ev2_agent';
         $_SERVER['REQUEST_URI'] = '/ev2_uri';
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::erase('login_as');
         parent::tearDown();
     }
 
     private function setContext(User $user, Course $course, int $sessionId = 0): void
     {
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
     }
 
     private function enableMinimumTime(): void
@@ -460,7 +460,7 @@ final class EventTier2CharacterizationTest extends KernelTestCase
         $course = $this->getCourse(1);
         $this->setContext($user, $course);
         $this->enableNewTrackingSystem($course->getId());
-        ChamiloSession::write('login_as', true);
+        LiveLMSSession::write('login_as', true);
 
         $this->assertTrue(Event::registerLog(['tool' => 'ev2_tool', 'action' => 'ev2_loginas']));
 

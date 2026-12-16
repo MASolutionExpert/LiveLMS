@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Helpers\ValidationTokenHelper;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Helpers\ValidationTokenHelper;
 
 /**
  * @extends ServiceEntityRepository<ValidationToken>

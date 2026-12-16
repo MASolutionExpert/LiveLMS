@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Forum;
+namespace LiveLMS\CoreBundle\Service\Forum;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
 
 /** The first answer starts the editing window; later replies never reset it. */
 final class ForumQuestionAnswer

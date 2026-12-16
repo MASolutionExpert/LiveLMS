@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookCertificateExpirations;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookCertificateExpiryNotification;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\CertificateExpiryNotificationType;
-use Chamilo\CoreBundle\Repository\GradebookCertificateExpiryNotificationRepository;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
 use DateTime;
 use DateTimeZone;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookCertificateExpirations;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateExpiryNotification;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\CertificateExpiryNotificationType;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateExpiryNotificationRepository;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

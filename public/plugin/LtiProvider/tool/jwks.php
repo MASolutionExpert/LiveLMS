@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\LtiProvider\Entity\PlatformKey;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\LtiProvider\Entity\PlatformKey;
 
 $cidReset = true;
 

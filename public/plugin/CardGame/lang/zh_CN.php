@@ -5,7 +5,7 @@ $strings['plugin_comment'] = '为已认证用户提供的每日收藏卡牌小�
 
 
 $strings['cardGameTitle'] = '卡牌游戏';
-$strings['openDeckCardGame'] = '您赢得了一张Chamilo卡牌。揭示今日碎片以发现它。';
+$strings['openDeckCardGame'] = '您赢得了一张LiveLMS卡牌。揭示今日碎片以发现它。';
 $strings['engageDeckCardGame'] = '每天回来揭示新碎片。';
 $strings['cardgameloose'] = '该碎片已被揭示。明天再来试一次。';
 $strings['revealPieceCardGame'] = '揭示今日碎片';

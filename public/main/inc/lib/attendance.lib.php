@@ -2,22 +2,22 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendarRelGroup;
-use Chamilo\CourseBundle\Entity\CAttendanceResult;
-use Chamilo\CourseBundle\Entity\CAttendanceSheet;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Entity\CAttendanceSheetLog;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendarRelGroup;
+use LiveLMS\CourseBundle\Entity\CAttendanceResult;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheet;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheetLog;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\QueryBuilder;
 

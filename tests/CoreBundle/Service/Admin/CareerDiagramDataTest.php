@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Service\Admin\CareerDiagramData;
 use Fhaculty\Graph\Graph;
+use LiveLMS\CoreBundle\Service\Admin\CareerDiagramData;
 use PHPUnit\Framework\TestCase;
 
 final class CareerDiagramDataTest extends TestCase

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Service\Admin\CourseUserImportFile;
-use Chamilo\CoreBundle\Service\Admin\CourseUserImportService;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\Admin\CourseUserImportFile;
+use LiveLMS\CoreBundle\Service\Admin\CourseUserImportService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -77,7 +77,7 @@ final class CourseUserImportController extends AbstractController
         // Other enrollment entrypoints do not participate in this lock.
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
-        $key = 'chamilo:admin-course-enrollment';
+        $key = 'livelms:admin-course-enrollment';
         if (!$lock->acquire($key)) {
             return $this->response(['error' => 'Another course enrollment is in progress. Please try again later.'], 409);
         }
@@ -128,7 +128,7 @@ final class CourseUserImportController extends AbstractController
 
     private function sign(array $context, int $expires): string
     {
-        return hash_hmac('sha256', json_encode(['chamilo.admin.course-user-import.v1', $expires, $context], JSON_THROW_ON_ERROR), $this->secret);
+        return hash_hmac('sha256', json_encode(['livelms.admin.course-user-import.v1', $expires, $context], JSON_THROW_ON_ERROR), $this->secret);
     }
 
     private function response(array $data, int $status = 200): JsonResponse

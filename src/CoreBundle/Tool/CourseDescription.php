@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
 
 class CourseDescription extends AbstractTool implements ToolInterface
 {

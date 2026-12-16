@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Repository;
+namespace LiveLMS\LtiBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CoreBundle\Repository\ResourceWithLinkInterface;
-use Chamilo\LtiBundle\Entity\ExternalTool;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CoreBundle\Repository\ResourceWithLinkInterface;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Symfony\Component\Routing\RouterInterface;
 
 class ExternalToolRepository extends ResourceRepository implements ResourceWithLinkInterface
@@ -30,7 +30,7 @@ class ExternalToolRepository extends ResourceRepository implements ResourceWithL
             $params = array_merge($params, $extraParams);
         }
 
-        // The ImsLti plugin serves the tool launch, not LtiBundle's disabled chamilo_lti_show route.
+        // The ImsLti plugin serves the tool launch, not LtiBundle's disabled livelms_lti_show route.
         return '/plugin/ImsLti/start.php?'.http_build_query($params);
     }
 }

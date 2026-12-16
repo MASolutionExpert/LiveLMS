@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraField;
 use ExtraFieldValue;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;

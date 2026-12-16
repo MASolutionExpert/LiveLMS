@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Serializer;
+namespace LiveLMS\CoreBundle\Serializer;
 
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\State\SerializerContextBuilderInterface;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 

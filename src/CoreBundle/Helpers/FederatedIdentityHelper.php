@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
 

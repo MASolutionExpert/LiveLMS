@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use ZipArchive;
 
 final class AssignmentSessionSafetyTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testOriginalCannotBeDeletedWhileSessionCopiesExist(): void
     {

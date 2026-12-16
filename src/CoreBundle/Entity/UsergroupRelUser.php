@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Traits\UserTrait;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'usergroup_rel_user')]

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\CoreBundle\Service\PersonalDataExport;
 
 use RuntimeException;
 use XMLWriter;
@@ -23,7 +23,7 @@ use const JSON_THROW_ON_ERROR;
  */
 final class PersonalDataExportXmlWriter
 {
-    public const string ROOT_ELEMENT = 'chamiloPersonalData';
+    public const string ROOT_ELEMENT = 'livelmsPersonalData';
     public const string SCHEMA_NS = 'https://schema.org/';
     public const string SCHEMA_PREFIX = 'schema';
 

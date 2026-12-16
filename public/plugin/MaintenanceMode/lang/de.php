@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Wartungsmodus';
-$strings['plugin_comment'] = 'Chamilo in Wartungsmodus versetzen';
+$strings['plugin_comment'] = 'LiveLMS in Wartungsmodus versetzen';
 
 $strings['IPAdmin'] = 'Admin-IP';
 $strings['MaintenanceModeIsOff'] = 'Wartungsmodus ist aus';

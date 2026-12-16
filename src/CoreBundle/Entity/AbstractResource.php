@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiProperty;
-use Chamilo\CoreBundle\Entity\Listener\ResourceListener;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Traits\UserCreatorTrait;
-use Chamilo\CourseBundle\Entity\CGroup;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 use Exception;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceListener;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Traits\UserCreatorTrait;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Uid\Uuid;

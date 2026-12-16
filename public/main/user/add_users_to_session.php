@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Session;
 
 $cidReset = true;
 

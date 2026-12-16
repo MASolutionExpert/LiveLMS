@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Doctrine\Orm\State\CollectionProvider;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\DataTransformer\CalendarEventTransformer;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Repository\Node\UsergroupRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CoreBundle\DataTransformer\CalendarEventTransformer;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Routing\RouterInterface;
 

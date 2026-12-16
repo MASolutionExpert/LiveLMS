@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\CcEntities;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\CcEntities;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -30,7 +30,7 @@ final class Cc13ImportPathConfinementTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->root = sys_get_temp_dir().'/chamilo_cc13_confine_'.uniqid('', true);
+        $this->root = sys_get_temp_dir().'/livelms_cc13_confine_'.uniqid('', true);
 
         mkdir($this->root.'/package/web_resources', 0777, true);
         file_put_contents($this->root.'/package/web_resources/page.html', 'legitimate');

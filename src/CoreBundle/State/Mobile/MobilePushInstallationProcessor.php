@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Mobile;
+namespace LiveLMS\CoreBundle\State\Mobile;
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Mobile\MobilePushInstallation as MobilePushInstallationResource;
-use Chamilo\CoreBundle\Entity\MobilePushInstallation;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\MobilePushInstallationRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Mobile\MobilePushInstallation as MobilePushInstallationResource;
+use LiveLMS\CoreBundle\Entity\MobilePushInstallation;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\MobilePushInstallationRepository;
 use LogicException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

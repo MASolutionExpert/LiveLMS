@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookCommentAction;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookComment;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookCommentAction;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookComment;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

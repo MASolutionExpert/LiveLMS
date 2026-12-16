@@ -11,7 +11,7 @@ $strings['system_password'] = 'Mot de passe système PENS';
 $strings['system_password_help'] = 'Le system-password que l’outil auteur doit envoyer.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Cette page affiche les paquets reçus par le point d’entrée PENS dans Chamilo 2.';
+$strings['PensAdminIntro'] = 'Cette page affiche les paquets reçus par le point d’entrée PENS dans LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Retour aux plugins';
 $strings['PensNoPackages'] = 'Aucun paquet PENS n’a encore été reçu.';
 

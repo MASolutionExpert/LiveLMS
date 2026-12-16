@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\ApiResource\LearningPath\LearningPathScormUpdate;
+use LiveLMS\CoreBundle\ApiResource\LearningPath\LearningPathScormUpdate;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 
 #[AsController]

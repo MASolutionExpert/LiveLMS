@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\LearningPath;
+namespace LiveLMS\Tests\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
-use Chamilo\CoreBundle\Service\LearningPath\ScormManifestParser;
+use LiveLMS\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormManifestParser;
 use PHPUnit\Framework\TestCase;
 
 final class ScormManifestParserTest extends TestCase

@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
 use AppPlugin;
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\Page;
-use Chamilo\CoreBundle\Entity\PageCategory;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\AdminBlockDisplayedEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Installer\InstallerGate;
-use Chamilo\CoreBundle\Installer\MigrationHistoryRecorder;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\PageCategoryRepository;
-use Chamilo\CoreBundle\Repository\PageRepository;
-use Chamilo\CoreBundle\Repository\PluginRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\Page;
+use LiveLMS\CoreBundle\Entity\PageCategory;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\AdminBlockDisplayedEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Installer\InstallerGate;
+use LiveLMS\CoreBundle\Installer\MigrationHistoryRecorder;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\PageCategoryRepository;
+use LiveLMS\CoreBundle\Repository\PageRepository;
+use LiveLMS\CoreBundle\Repository\PluginRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Plugin;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -58,7 +58,7 @@ class IndexBlocksController extends BaseController
         private readonly AccessUrlRepository $accessUrlRepository,
         AuthenticationConfigHelper $authConfigHelper,
         private readonly MigrationHistoryRecorder $migrationHistoryRecorder,
-        #[Autowire(service: 'chamilo.admin_index_blocks')]
+        #[Autowire(service: 'livelms.admin_index_blocks')]
         private readonly CacheInterface $adminIndexBlocksCache,
         private readonly UserHelper $userHelper,
     ) {
@@ -131,7 +131,7 @@ class IndexBlocksController extends BaseController
 
             $json['platform'] = [
                 'id' => 'block-admin-platform',
-                'searchUrl' => $this->generateUrl('chamilo_platform_settings_search'),
+                'searchUrl' => $this->generateUrl('livelms_platform_settings_search'),
                 'editable' => true,
                 'items' => $this->getItemsPlatform(),
                 'extraContent' => $this->getExtraContent('block-admin-platform'),
@@ -186,14 +186,6 @@ class IndexBlocksController extends BaseController
                 'editable' => false,
                 'items' => $this->getItemsSecurity(),
                 'extraContent' => $this->getExtraContent('block-admin-security'),
-            ];
-
-            /* Chamilo.org */
-            $json['chamilo'] = [
-                'id' => 'block-admin-chamilo',
-                'editable' => false,
-                'items' => $this->getItemsChamilo(),
-                'extraContent' => $this->getExtraContent('block-admin-chamilo'),
             ];
 
             $json['plugins'] = [
@@ -535,7 +527,7 @@ class IndexBlocksController extends BaseController
             'route' => ['name' => 'CCalendarEventList', 'query' => ['type' => 'global', 'admin_origin' => 'platform']],
             'label' => $this->translator->trans('Global agenda'),
         ];
-        // Disabled until it is reemplemented to work with Chamilo 2
+        // Disabled until it is reemplemented to work with LiveLMS 2
         /*
         $items[] = [
             'class' => 'item-agenda-reminders',
@@ -561,7 +553,7 @@ class IndexBlocksController extends BaseController
             'url' => '/register?'.http_build_query(['create_intro_page' => 1]),
             'label' => $this->translator->trans('Setting the registration page'),
         ];
-        if (api_get_configuration_value('chamilo_cms')) {
+        if (api_get_configuration_value('livelms_cms')) {
             $items[] = [
                 'class' => 'item-cms',
                 'url' => api_get_path(WEB_PATH).'web/app_dev.php/administration/dashboard',
@@ -631,7 +623,7 @@ class IndexBlocksController extends BaseController
 
         $items[] = [
             'class' => 'item-contact-category-admin',
-            'url' => $this->generateUrl('chamilo_contact_category_index'),
+            'url' => $this->generateUrl('livelms_contact_category_index'),
             'label' => $this->translator->trans('Contact form categories'),
         ];
 
@@ -741,7 +733,7 @@ class IndexBlocksController extends BaseController
             ];
         }
 
-        // Disabled until it is reemplemented to work with Chamilo 2
+        // Disabled until it is reemplemented to work with LiveLMS 2
         /*
         $items[] = [
             'url' => '/main/session/cron_status.php',
@@ -842,82 +834,6 @@ class IndexBlocksController extends BaseController
             'class' => 'item-gdpr-parties',
             'route' => ['name' => 'ThirdPartyManager'],
             'label' => $this->translator->trans('Third parties (GDPR)'),
-        ];
-
-        return $items;
-    }
-
-    private function getItemsChamilo(): array
-    {
-        $languageInterface = api_get_language_isocode();
-
-        $items = [];
-        $items[] = [
-            'class' => 'item-software-homepage',
-            'url' => 'https://chamilo.org/',
-            'label' => $this->translator->trans('Chamilo homepage'),
-        ];
-
-        // Custom linking to user guides in the existing languages
-        /*$guideLinks = [
-            'french' => 'v/1.11.x-fr/',
-            'spanish' => 'v/1.11.x-es/',
-            'dutch' => 'v/1.11.x-nl/',
-            'galician' => 'v/1.11.x-ga/',
-        ];*/
-
-        $guideLink = 'https://docs.chamilo.org/';
-
-        /*if (!empty($guideLinks[$languageInterface])) {
-            $guideLink .= $guideLinks[$languageInterface];
-        }*/
-
-        $items[] = [
-            'class' => 'item-user-guides',
-            'url' => $guideLink,
-            'label' => $this->translator->trans('User guides'),
-        ];
-        $items[] = [
-            'class' => 'item-forum',
-            'url' => 'https://github.com/chamilo/chamilo-lms/discussions/',
-            'label' => $this->translator->trans('Chamilo forum'),
-        ];
-        $items[] = [
-            'class' => 'item-installation-guide',
-            'url' => '/documentation/installation_guide.html',
-            'label' => $this->translator->trans('Installation guide'),
-        ];
-        $items[] = [
-            'class' => 'item-changelog',
-            'url' => '/documentation/changelog.html',
-            'label' => $this->translator->trans('Changes in last version'),
-        ];
-        $items[] = [
-            'class' => 'item-credits',
-            'url' => '/documentation/credits.html',
-            'label' => $this->translator->trans('Contributors list'),
-        ];
-        $items[] = [
-            'class' => 'item-security',
-            'url' => '/documentation/security.html',
-            'label' => $this->translator->trans('Security guide'),
-        ];
-        $items[] = [
-            'class' => 'item-optimization',
-            'url' => '/documentation/optimization.html',
-            'label' => $this->translator->trans('Optimization guide'),
-        ];
-        /*
-        $items[] = [
-            'class' => 'item-extensions',
-            'url' => 'https://chamilo.org/extensions',
-            'label' => $this->translator->trans('Chamilo extensions'),
-        ];
-        */
-        $items[] = [
-            'class' => 'item-providers',
-            'url' => 'https://chamilo.org/providers',
-            'label' => $this->translator->trans('Chamilo official services providers'),
         ];
 
         return $items;

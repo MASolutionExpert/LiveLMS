@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\Branch;
-use Chamilo\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\Branch;
+use LiveLMS\CoreBundle\Entity\Room;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 final readonly class RoomAccessUrlHelper

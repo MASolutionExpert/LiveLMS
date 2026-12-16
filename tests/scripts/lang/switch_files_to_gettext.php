@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 /**
- * Script to switch all PHP files in Chamilo to a more Gettext-like syntax.
+ * Script to switch all PHP files in LiveLMS to a more Gettext-like syntax.
  *
  */
 
@@ -31,7 +31,7 @@ foreach ($terms as $index => $translation) {
 $defined_terms = array_flip(array_keys($terms));
 echo count($defined_terms)." terms were found in language files".PHP_EOL;
 
-// now get all terms found in all PHP files of Chamilo (this takes some
+// now get all terms found in all PHP files of LiveLMS (this takes some
 // time and memory)
 $usedTerms = [];
 $l = strlen(api_get_path(SYS_PATH));

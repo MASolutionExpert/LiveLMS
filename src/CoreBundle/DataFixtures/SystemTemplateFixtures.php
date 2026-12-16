@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\SystemTemplate;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\SystemTemplate;
 use RuntimeException;
 
 class SystemTemplateFixtures extends Fixture
@@ -22,7 +22,7 @@ class SystemTemplateFixtures extends Fixture
         return [
             [
                 'title' => SystemTemplate::DEFAULT_CERTIFICATE_TITLE,
-                'comment' => 'Modern default Gradebook certificate using the Chamilo 3 visual language.',
+                'comment' => 'Modern default Gradebook certificate using the LiveLMS 3 visual language.',
                 'content' => self::getBundledCertificateTemplate(),
                 'language' => '',
             ],

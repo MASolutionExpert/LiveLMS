@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\TrackEAccess;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\PluginBundle\EmbedRegistry\Entity\Embed;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\TrackEAccess;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\PluginBundle\EmbedRegistry\Entity\Embed;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Types\Types;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 
 /**
  * Class EmbedRegistryPlugin.

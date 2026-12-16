@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Controller\Api\BaseResourceFileAction;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
-use Chamilo\CoreBundle\Mcp\Dto\CourseDocumentInput;
-use Chamilo\CoreBundle\Mcp\Dto\ResourceFileInput;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Service\Gradebook\CertificateZipImporter;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\ORM\EntityManager;
+use LiveLMS\CoreBundle\Controller\Api\BaseResourceFileAction;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
+use LiveLMS\CoreBundle\Mcp\Dto\CourseDocumentInput;
+use LiveLMS\CoreBundle\Mcp\Dto\ResourceFileInput;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\CertificateZipImporter;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

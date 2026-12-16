@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\CoreBundle\Service\PersonalDataExport;
 
 use InvalidArgumentException;
 
@@ -14,7 +14,7 @@ use const IDNA_DEFAULT;
 use const INTL_IDNA_VARIANT_UTS46;
 
 /**
- * Validates a user-supplied destination URL before Chamilo posts personal data to it.
+ * Validates a user-supplied destination URL before LiveLMS posts personal data to it.
  *
  * HTTPS is required. The host is resolved and every address is checked against
  * private, loopback, link-local, multicast and reserved ranges to prevent SSRF.

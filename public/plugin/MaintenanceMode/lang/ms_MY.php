@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Mod penyelenggaraan';
-$strings['plugin_comment'] = 'Letakkan Chamilo dalam mod penyelenggaraan';
+$strings['plugin_comment'] = 'Letakkan LiveLMS dalam mod penyelenggaraan';
 
 $strings['IPAdmin'] = 'IP Pentadbir';
 $strings['MaintenanceModeIsOff'] = 'Mod penyelenggaraan dimatikan';

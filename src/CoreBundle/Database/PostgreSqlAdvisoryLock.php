@@ -4,19 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Database;
+namespace LiveLMS\CoreBundle\Database;
 
 use Doctrine\DBAL\Connection;
+
+use const SORT_STRING;
 
 /** Session-scoped PostgreSQL advisory locks for cross-request coordination. */
 final class PostgreSqlAdvisoryLock
 {
-    /** @var list<string> */
+    /**
+     * @var list<string>
+     */
     private array $acquired = [];
 
-    public function __construct(private readonly Connection $connection)
-    {
-    }
+    public function __construct(
+        private readonly Connection $connection
+    ) {}
 
     public function acquire(string $key, int $timeoutSeconds = 0): bool
     {
@@ -25,7 +29,7 @@ final class PostgreSqlAdvisoryLock
         }
 
         $deadline = microtime(true) + max(0, $timeoutSeconds);
-        do {
+        while (true) {
             $result = $this->connection->fetchOne(
                 'SELECT pg_try_advisory_lock(hashtextextended(?, 0))',
                 [$key]
@@ -39,10 +43,12 @@ final class PostgreSqlAdvisoryLock
                 return false;
             }
             usleep(100000);
-        } while (true);
+        }
     }
 
-    /** @param list<string> $keys */
+    /**
+     * @param list<string> $keys
+     */
     public function acquireMany(array $keys): bool
     {
         $keys = array_values(array_unique($keys));

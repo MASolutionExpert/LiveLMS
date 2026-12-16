@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Security\Upload\UploadFilenamePolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\Announcement\AnnouncementAccessHelperTrait;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAnnouncementAttachment;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Repository\CAnnouncementAttachmentRepository;
-use Chamilo\CourseBundle\Repository\CAnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\Announcement\AnnouncementAccessHelperTrait;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAnnouncementAttachment;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Repository\CAnnouncementAttachmentRepository;
+use LiveLMS\CourseBundle\Repository\CAnnouncementRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\HeaderUtils;

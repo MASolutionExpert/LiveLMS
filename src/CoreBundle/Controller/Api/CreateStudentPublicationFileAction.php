@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Mcp\Dto\ResourceFileInput;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentBatchUpload;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentFileUploadValidator;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentHtmlSubmission;
-use Chamilo\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
 use DateTime;
 use Doctrine\ORM\EntityManager;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Mcp\Dto\ResourceFileInput;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentBatchUpload;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentFileUploadValidator;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentHtmlSubmission;
+use LiveLMS\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\EventListener\CidReqListener;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\EventListener\CidReqListener;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class CidReqListenerGroupContextTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testTeacherUsesAGroupOfTheirOwnCourse(): void
     {

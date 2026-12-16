@@ -11,8 +11,8 @@ declare(strict_types=1);
  * Idempotent: the installer only creates what is missing.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Kernel;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Kernel;
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;

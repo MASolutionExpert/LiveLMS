@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
 use Doctrine\ORM\NonUniqueResultException;
 use Sylius\Bundle\SettingsBundle\Resolver\SettingsResolverInterface;

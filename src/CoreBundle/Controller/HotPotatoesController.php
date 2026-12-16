@@ -4,26 +4,26 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveUpdateValidator;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptReviewService;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptReviewValidator;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptService;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesPackageInspector;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathRuntimeProvider;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveUpdateValidator;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptReviewService;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptReviewValidator;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptService;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesPackageInspector;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProvider;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -42,7 +42,7 @@ final class HotPotatoesController extends AbstractController
 {
     private const int MAX_ARCHIVE_BYTES = 25 * 1024 * 1024;
 
-    #[Route('/api/hotpotatoes/archives', name: 'chamilo_hotpotatoes_list', methods: ['GET'])]
+    #[Route('/api/hotpotatoes/archives', name: 'livelms_hotpotatoes_list', methods: ['GET'])]
     public function index(HotPotatoesArchiveService $archives): JsonResponse
     {
         [$course, $session, $group, $canManage] = $archives->context();
@@ -58,7 +58,7 @@ final class HotPotatoesController extends AbstractController
             if (null === $link && null !== $session && null === $group) {
                 $link = $archives->findExactActiveLink($document, $course, null, null);
             }
-            $entrypoints = $file->getMetadata()['chamilo_hotpotatoes']['entrypoints'];
+            $entrypoints = $file->getMetadata()['livelms_hotpotatoes']['entrypoints'];
             $editable = null !== $exactLink;
             $rows[] = [
                 'editable' => $canManage && $editable,
@@ -77,7 +77,7 @@ final class HotPotatoesController extends AbstractController
      * Edit an archive's course-facing metadata without changing the ZIP or any LP item.
      * A session/group request cannot silently mutate a different resource link.
      */
-    #[Route('/api/hotpotatoes/archives/{id}', name: 'chamilo_hotpotatoes_update', requirements: ['id' => '\d+'], methods: ['PATCH'])]
+    #[Route('/api/hotpotatoes/archives/{id}', name: 'livelms_hotpotatoes_update', requirements: ['id' => '\d+'], methods: ['PATCH'])]
     public function update(
         int $id,
         Request $request,
@@ -141,7 +141,7 @@ final class HotPotatoesController extends AbstractController
      * Remove only this course-context ResourceLink, never the ZIP itself. Any
      * current learning-path reference prevents removal to avoid broken lessons.
      */
-    #[Route('/api/hotpotatoes/archives/{id}', name: 'chamilo_hotpotatoes_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    #[Route('/api/hotpotatoes/archives/{id}', name: 'livelms_hotpotatoes_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function delete(
         int $id,
         HotPotatoesArchiveService $archives,
@@ -186,7 +186,7 @@ final class HotPotatoesController extends AbstractController
     /**
      * Record a launch for the signed-in learner. This is tracking, not a grade.
      */
-    #[Route('/api/hotpotatoes/archives/{id}/attempts', name: 'chamilo_hotpotatoes_attempt_start', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[Route('/api/hotpotatoes/archives/{id}/attempts', name: 'livelms_hotpotatoes_attempt_start', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function startAttempt(int $id, Request $request, HotPotatoesArchiveService $archives, HotPotatoesAttemptService $attempts): JsonResponse
     {
         [$course, $session, $group, $canManage] = $archives->context();
@@ -216,7 +216,7 @@ final class HotPotatoesController extends AbstractController
      */
     #[Route(
         '/api/hotpotatoes/archives/{id}/attempts/{attemptId}/reviews',
-        name: 'chamilo_hotpotatoes_attempt_review',
+        name: 'livelms_hotpotatoes_attempt_review',
         requirements: ['id' => '\d+', 'attemptId' => '\d+'],
         methods: ['POST'],
     )]
@@ -264,7 +264,7 @@ final class HotPotatoesController extends AbstractController
     /**
      * Teachers see attempts within their course context; learners only see their own.
      */
-    #[Route('/api/hotpotatoes/archives/{id}/attempts', name: 'chamilo_hotpotatoes_attempt_list', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/api/hotpotatoes/archives/{id}/attempts', name: 'livelms_hotpotatoes_attempt_list', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function listAttempts(
         int $id,
         HotPotatoesArchiveService $archives,
@@ -301,7 +301,7 @@ final class HotPotatoesController extends AbstractController
         ]);
     }
 
-    #[Route('/api/hotpotatoes/archives/{id}/attempts/{attemptId}/complete', name: 'chamilo_hotpotatoes_attempt_complete', requirements: ['id' => '\d+', 'attemptId' => '\d+'], methods: ['POST'])]
+    #[Route('/api/hotpotatoes/archives/{id}/attempts/{attemptId}/complete', name: 'livelms_hotpotatoes_attempt_complete', requirements: ['id' => '\d+', 'attemptId' => '\d+'], methods: ['POST'])]
     public function completeAttempt(int $id, int $attemptId, HotPotatoesArchiveService $archives, HotPotatoesAttemptService $attempts): JsonResponse
     {
         [$course, $session, $group, $canManage] = $archives->context();
@@ -318,7 +318,7 @@ final class HotPotatoesController extends AbstractController
 
     #[Route(
         '/api/hotpotatoes/archives/{cid}/{sid}/{gid}/{id}/content/{path}',
-        name: 'chamilo_hotpotatoes_content',
+        name: 'livelms_hotpotatoes_content',
         requirements: ['cid' => '\d+', 'sid' => '\d+', 'gid' => '\d+', 'id' => '\d+', 'path' => '.+'],
         methods: ['GET'],
     )]
@@ -353,7 +353,7 @@ final class HotPotatoesController extends AbstractController
             throw new NotFoundHttpException('Hot Potatoes archive cannot be read.');
         }
 
-        $temporary = tempnam(sys_get_temp_dir(), 'chamilo_hp_');
+        $temporary = tempnam(sys_get_temp_dir(), 'livelms_hp_');
         if (false === $temporary) {
             fclose($stream);
 
@@ -423,7 +423,7 @@ final class HotPotatoesController extends AbstractController
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
         ]);
         if (\in_array($extension, ['htm', 'html'], true)) {
-            // Opaque sandbox origin: no same-origin access to Chamilo's cookies,
+            // Opaque sandbox origin: no same-origin access to LiveLMS's cookies,
             // localStorage, DOM, or authenticated API responses.
             $origin = $request->getSchemeAndHttpHost();
             $response->headers->set(
@@ -439,7 +439,7 @@ final class HotPotatoesController extends AbstractController
      * Learners acknowledge that they have finished an ungraded activity.
      * No score is inferred from untrusted Hot Potatoes JavaScript.
      */
-    #[Route('/api/hotpotatoes/archives/{id}/complete', name: 'chamilo_hotpotatoes_complete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[Route('/api/hotpotatoes/archives/{id}/complete', name: 'livelms_hotpotatoes_complete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function complete(
         int $id,
         Request $request,

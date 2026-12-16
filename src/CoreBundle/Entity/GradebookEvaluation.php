@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Traits\CourseTrait;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use LiveLMS\CoreBundle\Traits\CourseTrait;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'gradebook_evaluation')]

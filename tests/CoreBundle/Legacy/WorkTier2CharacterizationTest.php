@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -30,7 +30,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class WorkTier2CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -53,17 +53,17 @@ final class WorkTier2CharacterizationTest extends KernelTestCase
         Container::setRequest($request);
 
         $this->conn = $container->get('doctrine')->getConnection();
-        ChamiloSession::erase('login_as');
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('groupId');
-        ChamiloSession::erase('gid');
+        LiveLMSSession::erase('login_as');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('groupId');
+        LiveLMSSession::erase('gid');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('login_as');
-        ChamiloSession::erase('groupId');
-        ChamiloSession::erase('gid');
+        LiveLMSSession::erase('login_as');
+        LiveLMSSession::erase('groupId');
+        LiveLMSSession::erase('gid');
         parent::tearDown();
     }
 
@@ -84,7 +84,7 @@ final class WorkTier2CharacterizationTest extends KernelTestCase
     {
         $this->setContext($this->admin(), $this->course(1));
         $group = $this->group();
-        ChamiloSession::write('gid', $group);
+        LiveLMSSession::write('gid', $group);
         $folder = $this->folder();
         for ($i = 0; $i < 3; ++$i) {
             $this->publish($this->work(['parent_id' => $folder, 'post_group_id' => $group]), 1);
@@ -305,18 +305,18 @@ final class WorkTier2CharacterizationTest extends KernelTestCase
         $this->getEntityManager()->clear();
         $tokenStorage = self::getContainer()->get('security.token_storage');
         $tokenStorage->setToken(null !== $user ? new UsernamePasswordToken($user, 'main', $user->getRoles()) : null);
-        ChamiloSession::write('_user', null !== $user ? ['id' => $user->getId()] : null);
+        LiveLMSSession::write('_user', null !== $user ? ['id' => $user->getId()] : null);
         if (null !== $course) {
-            ChamiloSession::write('_real_cid', $course->getId());
-            ChamiloSession::write('_cid', $course->getCode());
-            ChamiloSession::write('_course', api_get_course_info($course->getCode()));
+            LiveLMSSession::write('_real_cid', $course->getId());
+            LiveLMSSession::write('_cid', $course->getCode());
+            LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
         } else {
-            ChamiloSession::erase('_real_cid');
-            ChamiloSession::erase('_cid');
-            ChamiloSession::erase('_course');
+            LiveLMSSession::erase('_real_cid');
+            LiveLMSSession::erase('_cid');
+            LiveLMSSession::erase('_course');
         }
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
     }
 
     /**

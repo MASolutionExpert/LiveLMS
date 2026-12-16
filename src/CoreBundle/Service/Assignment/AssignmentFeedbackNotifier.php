@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Assignment;
+namespace LiveLMS\CoreBundle\Service\Assignment;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Repository\CCourseSettingRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationFollowRepository;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Repository\CCourseSettingRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationFollowRepository;
 use MessageManager;
 use Security;
 use Symfony\Contracts\Translation\TranslatorInterface;

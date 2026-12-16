@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\Service\Document\CourseDocumentContentService;
-use Chamilo\CoreBundle\Service\Document\DocumentParagraphMediaEmbedder;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Service\Document\CourseDocumentContentService;
+use LiveLMS\CoreBundle\Service\Document\DocumentParagraphMediaEmbedder;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -89,7 +89,7 @@ final readonly class IllustrateDocumentParagraphTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The paragraph could not be illustrated because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The paragraph could not be illustrated because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 
@@ -137,12 +137,12 @@ final readonly class IllustrateDocumentParagraphTool
 
         $user = $this->security->getUser();
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (null === $accessUrl) {
-            throw new RuntimeException('The current Chamilo access URL could not be resolved.');
+            throw new RuntimeException('The current LiveLMS access URL could not be resolved.');
         }
 
         $course = $this->courseRelUserRepository->findTeacherCourseForUserAndAccessUrl(

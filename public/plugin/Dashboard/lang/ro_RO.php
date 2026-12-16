@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Tablou de bord';
-$strings['plugin_comment'] = 'Tablou de bord administrativ cu statistici sigure ale platformei Chamilo 2.';
+$strings['plugin_comment'] = 'Tablou de bord administrativ cu statistici sigure ale platformei LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Plugin-ul Tablou de bord nu este activat.';
 $strings['DashboardIntro'] = 'Acest tablou de bord oferă o imagine de ansamblu compactă a platformei.';
 $strings['BackToAdministration'] = 'Înapoi la administrare';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Conturi active și inactive pe platformă.';
 $strings['ContentOverview'] = 'Prezentare generală a conținutului';
 $strings['ContentOverviewSubtitle'] = 'Principalele obiecte de învățare disponibile pe platformă.';
 $strings['StorageOverview'] = 'Metadate de stocare';
-$strings['StorageOverviewSubtitle'] = 'Fișiere urmărite de tabelele de resurse și active Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Fișiere urmărite de tabelele de resurse și active LiveLMS.';
 $strings['LearningPathsDescription'] = 'Trasee de învățare ale cursurilor';
 $strings['ExercisesDescription'] = 'Exerciții ale cursurilor';
 $strings['CoursesDescription'] = 'Cursuri disponibile';

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Blog;
+namespace LiveLMS\CoreBundle\Service\Blog;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CourseBundle\Entity\CBlog;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CourseBundle\Entity\CBlog;
 
 /**
  * Checks that a blog belongs to the exact active course/session context.

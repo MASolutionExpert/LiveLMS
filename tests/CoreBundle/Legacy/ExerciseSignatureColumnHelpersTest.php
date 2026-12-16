@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Doctrine\DBAL\Schema\Column;
 use Doctrine\DBAL\Types\Type;
@@ -98,7 +98,6 @@ final class ExerciseSignatureColumnHelpersTest extends PluginCharacterizationTes
     private function call(string $method, mixed ...$arguments)
     {
         $reflection = new ReflectionMethod(ExerciseSignaturePlugin::class, $method);
-        $reflection->setAccessible(true);
 
         return $reflection->invoke(null, ...$arguments);
     }

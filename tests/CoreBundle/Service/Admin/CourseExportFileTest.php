@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Service\Admin\CourseCsvImportValidator;
-use Chamilo\CoreBundle\Service\Admin\CourseExportFile;
-use Chamilo\CoreBundle\Service\Admin\CourseExportService;
-use Chamilo\CoreBundle\Service\Admin\UserExportFile;
 use League\Csv\Reader;
+use LiveLMS\CoreBundle\Service\Admin\CourseCsvImportValidator;
+use LiveLMS\CoreBundle\Service\Admin\CourseExportFile;
+use LiveLMS\CoreBundle\Service\Admin\CourseExportService;
+use LiveLMS\CoreBundle\Service\Admin\UserExportFile;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PHPUnit\Framework\TestCase;

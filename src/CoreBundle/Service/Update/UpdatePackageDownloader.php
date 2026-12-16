@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
 use InvalidArgumentException;
 use RuntimeException;
@@ -122,9 +122,9 @@ final readonly class UpdatePackageDownloader
         $fileName = \is_string($path) ? basename($path) : '';
 
         if ('' === $fileName || '.' === $fileName || '..' === $fileName) {
-            $fileName = 'chamilo-update-package';
+            $fileName = 'livelms-update-package';
         }
 
-        return preg_replace('/[^A-Za-z0-9._-]/', '_', $fileName) ?: 'chamilo-update-package';
+        return preg_replace('/[^A-Za-z0-9._-]/', '_', $fileName) ?: 'livelms-update-package';
     }
 }

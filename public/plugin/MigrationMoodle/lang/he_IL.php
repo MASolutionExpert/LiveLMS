@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'ייבוא מ-Moodle';
-$strings['plugin_comment'] = 'בצע תהליך ייבוא ממסד נתונים וקבצים של Moodle אל Chamilo.';
+$strings['plugin_comment'] = 'בצע תהליך ייבוא ממסד נתונים וקבצים של Moodle אל LiveLMS.';
 
 $strings['MoodlePassword'] = 'סיסמת Moodle';
 $strings['UninstallError'] = 'אירעה שגיאה בעת הסרת התוסף.';

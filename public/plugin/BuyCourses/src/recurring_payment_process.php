@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * Enable PayPal recurring billing, cancel renewal or restore renewal for a completed renewable service sale.
@@ -324,7 +324,7 @@ switch ($action) {
 
         try {
             \Stripe\Stripe::setApiKey($secretKey);
-            \Stripe\Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+            \Stripe\Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
             $subscription = \Stripe\Subscription::retrieve($subscriptionId);
             $subscriptionStatus = strtolower((string) ($subscription->status ?? ''));
@@ -442,7 +442,7 @@ switch ($action) {
 
             try {
                 \Stripe\Stripe::setApiKey($secretKey);
-                \Stripe\Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+                \Stripe\Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
                 $subscription = \Stripe\Subscription::retrieve($subscriptionId);
                 $subscriptionStatus = strtolower((string) ($subscription->status ?? ''));

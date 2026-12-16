@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionCategory;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestionCategory;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionCategory;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestionCategory;
+use LiveLMSSession as Session;
 
 /**
  * Class TestCategory.

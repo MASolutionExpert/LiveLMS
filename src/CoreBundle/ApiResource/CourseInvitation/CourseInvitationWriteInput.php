@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseInvitation;
+namespace LiveLMS\CoreBundle\ApiResource\CourseInvitation;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

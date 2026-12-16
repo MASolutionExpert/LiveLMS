@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -39,7 +39,6 @@ class GradebookCertificateExpiryTest extends TestCase
     private function callApplyValidityPeriodExpiry(GradebookCertificate $cert, ?GradebookCategory $category): void
     {
         $method = new ReflectionMethod(GradebookCertificateRepository::class, 'applyValidityPeriodExpiry');
-        $method->setAccessible(true);
         $method->invoke($this->repository, $cert, $category);
     }
 

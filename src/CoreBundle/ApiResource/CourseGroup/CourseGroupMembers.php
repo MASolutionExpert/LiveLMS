@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseGroup;
+namespace LiveLMS\CoreBundle\ApiResource\CourseGroup;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,8 +13,8 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\CourseGroup\CourseGroupMembersProcessor;
-use Chamilo\CoreBundle\State\CourseGroup\CourseGroupMembersProvider;
+use LiveLMS\CoreBundle\State\CourseGroup\CourseGroupMembersProcessor;
+use LiveLMS\CoreBundle\State\CourseGroup\CourseGroupMembersProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

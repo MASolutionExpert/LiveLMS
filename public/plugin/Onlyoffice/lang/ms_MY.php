@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Penyambung ONLYOFFICE membolehkan anda melihat, mengedit dan bekerjasama pada dokumen teks, spreadsheet dan persembahan dalam Chamilo menggunakan ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'Penyambung ONLYOFFICE membolehkan anda melihat, mengedit dan bekerjasama pada dokumen teks, spreadsheet dan persembahan dalam LiveLMS menggunakan ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Dayakan';
 $strings['document_server_url'] = 'Alamat ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Kunci rahsia (biarkan kosong untuk melumpuhkan)';

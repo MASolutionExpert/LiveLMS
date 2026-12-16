@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Career;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
 use Fhaculty\Graph\Graph;
+use LiveLMS\CoreBundle\Entity\Career;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 use const JSON_THROW_ON_ERROR;
@@ -23,7 +23,7 @@ use const PHP_URL_SCHEME;
 
 final class StudentCareerDiagramControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testLearnerResultsAreScopedAndExternalIdentifiersAreSupported(): void
     {

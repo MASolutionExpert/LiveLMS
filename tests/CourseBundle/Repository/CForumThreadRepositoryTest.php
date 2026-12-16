@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Repository;
+namespace LiveLMS\Tests\CourseBundle\Repository;
 
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CForumThreadQualify;
-use Chamilo\CourseBundle\Repository\CForumRepository;
-use Chamilo\CourseBundle\Repository\CForumThreadRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CForumThreadQualify;
+use LiveLMS\CourseBundle\Repository\CForumRepository;
+use LiveLMS\CourseBundle\Repository\CForumThreadRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class CForumThreadRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {

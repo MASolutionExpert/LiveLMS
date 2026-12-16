@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelColorTheme;
-use Chamilo\CoreBundle\Entity\ColorTheme;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Service\ColorTheme\ColorThemeArchive;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelColorTheme;
+use LiveLMS\CoreBundle\Entity\ColorTheme;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\ColorTheme\ColorThemeArchive;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -32,7 +32,7 @@ use Throwable;
  */
 class ColorThemeApiSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * Slugs whose theme directory a successful write created and must be removed.

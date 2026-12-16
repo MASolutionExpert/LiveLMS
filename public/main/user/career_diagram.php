@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Requires extra_field_values.field_value to be longtext to save diagram data.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

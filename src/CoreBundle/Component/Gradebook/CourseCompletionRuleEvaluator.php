@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component\Gradebook;
+namespace LiveLMS\CoreBundle\Component\Gradebook;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use RuntimeException;
 
 use const JSON_THROW_ON_ERROR;

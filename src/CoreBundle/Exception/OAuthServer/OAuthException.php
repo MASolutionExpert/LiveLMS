@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Exception\OAuthServer;
+namespace LiveLMS\CoreBundle\Exception\OAuthServer;
 
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
  * they all share one JSON shape: {"error": "...", "error_description": "..."}.
  *
  * Constructed only via the named static factories below, never as a service —
- * #[Exclude] keeps the Chamilo\CoreBundle\: services.yml glob from tripping
+ * #[Exclude] keeps the LiveLMS\CoreBundle\: services.yml glob from tripping
  * over the private constructor.
  */
 #[Exclude]

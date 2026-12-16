@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Toolbox;
+namespace LiveLMS\CoreBundle\ApiResource\Toolbox;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Toolbox\ToolboxGenerateProcessor;
-use Chamilo\CoreBundle\State\Toolbox\ToolboxItemProcessor;
-use Chamilo\CoreBundle\State\Toolbox\ToolboxItemProvider;
-use Chamilo\CoreBundle\State\Toolbox\ToolboxRestoreVersionProcessor;
-use Chamilo\CoreBundle\State\Toolbox\ToolboxVisibilityProcessor;
+use LiveLMS\CoreBundle\State\Toolbox\ToolboxGenerateProcessor;
+use LiveLMS\CoreBundle\State\Toolbox\ToolboxItemProcessor;
+use LiveLMS\CoreBundle\State\Toolbox\ToolboxItemProvider;
+use LiveLMS\CoreBundle\State\Toolbox\ToolboxRestoreVersionProcessor;
+use LiveLMS\CoreBundle\State\Toolbox\ToolboxVisibilityProcessor;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;
 

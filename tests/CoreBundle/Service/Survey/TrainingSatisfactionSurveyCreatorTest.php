@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Survey;
+namespace LiveLMS\Tests\CoreBundle\Service\Survey;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Survey\TrainingSatisfactionSurveyCreator;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Survey\TrainingSatisfactionSurveyCreator;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Session\Session;

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Exercise;
+namespace LiveLMS\CoreBundle\ApiResource\Exercise;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,8 +13,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Exercise\ExerciseQuestionBankProcessor;
-use Chamilo\CoreBundle\State\Exercise\ExerciseQuestionBankProvider;
+use LiveLMS\CoreBundle\State\Exercise\ExerciseQuestionBankProcessor;
+use LiveLMS\CoreBundle\State\Exercise\ExerciseQuestionBankProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

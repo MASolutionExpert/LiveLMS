@@ -4,26 +4,26 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageAttachment;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\MessageTag;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\MessageRepository;
-use Chamilo\CoreBundle\Repository\MessageTagRepository;
-use Chamilo\CoreBundle\Repository\Node\MessageAttachmentRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageAttachment;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\MessageTag;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\MessageRepository;
+use LiveLMS\CoreBundle\Repository\MessageTagRepository;
+use LiveLMS\CoreBundle\Repository\Node\MessageAttachmentRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 
 class MessageRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreateMessage(): void
     {

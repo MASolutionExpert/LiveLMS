@@ -1,5 +1,5 @@
 api_platform:
-    title: 'Chamilo Api'
+    title: 'LiveLMS Api'
     version: '1.0.0'
     mapping:
         paths: ['%kernel.project_dir%/src/CoreBundle/Entity', '%kernel.project_dir%/src/CourseBundle/Entity', '%kernel.project_dir%/src/CoreBundle/ApiResource',]
@@ -65,4 +65,4 @@ api_platform:
 #    orm:
 #        filters:
 #            user_filter:
-#                class: Chamilo\CoreBundle\Filter\UserFilter
+#                class: LiveLMS\CoreBundle\Filter\UserFilter

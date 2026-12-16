@@ -1,8 +1,8 @@
 {
   "items": [
     {
-      "label": "Chamilo website",
-      "url": "https://chamilo.org",
+      "label": "LiveLMS website",
+      "url": "https://github.com/MASolutionExpert/LiveLMS",
       "icon": "mdi-web",
       "target": "_blank"
     },
@@ -18,13 +18,13 @@
       "children": [
         {
           "label": "Documentation",
-          "url": "https://docs.chamilo.org",
+          "url": "https://github.com/MASolutionExpert/LiveLMS/tree/main/docs",
           "icon": "mdi-file-document-outline",
           "target": "_blank"
         },
         {
           "label": "Support",
-          "url": "https://chamilo.org",
+          "url": "https://github.com/MASolutionExpert/LiveLMS",
           "icon": "mdi-help-circle-outline",
           "target": "_blank"
         }

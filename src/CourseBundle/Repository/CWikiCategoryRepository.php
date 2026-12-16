@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Traits\NonResourceRepository;
-use Chamilo\CoreBundle\Traits\Repository\ORM\NestedTreeRepositoryTrait;
-use Chamilo\CourseBundle\Entity\CWikiCategory;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Traits\NonResourceRepository;
+use LiveLMS\CoreBundle\Traits\Repository\ORM\NestedTreeRepositoryTrait;
+use LiveLMS\CourseBundle\Entity\CWikiCategory;
 
 /**
  * @extends ServiceEntityRepository<CWikiCategory>

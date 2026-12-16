@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\CourseReporting;
+namespace LiveLMS\CoreBundle\Service\CourseReporting;
 
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Service\Reporting\ReportIpVisibility;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
 use DateTimeImmutable;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Service\Reporting\ReportIpVisibility;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Helpers\FileIntegrityChecker;
+use LiveLMS\CoreBundle\Helpers\FileIntegrityChecker;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -29,7 +29,7 @@ class FileIntegrityBaselineCommand extends Command
     protected function configure(): void
     {
         $this->setHelp(
-            'Run this once after installing Chamilo, or whenever you want to explicitly '
+            'Run this once after installing LiveLMS, or whenever you want to explicitly '
             .'trust the current file tree as the new reference (e.g. after a manual update). '
             .'See also app:file-integrity:snooze, which adopts the tree automatically during '
             .'a maintenance window instead of requiring this command to be remembered.'

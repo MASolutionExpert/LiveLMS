@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * /api/public_courses answers anonymous visitors when the catalogue is published, and carries the
@@ -18,7 +18,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 final class PublicCatalogueCourseDescriptionsApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testAnonymousCatalogueListsOnlyThePublishedDescriptions(): void
     {

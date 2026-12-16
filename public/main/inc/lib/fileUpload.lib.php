@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
@@ -109,7 +109,7 @@ function process_uploaded_file($uploadedFileData, $show_output = true)
                 if ($show_output) {
                     Display::addFlash(
                         Display::return_message(
-                            get_lang('The file size exceeds the maximum allowed setting:').\Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize($max_file_size),
+                            get_lang('The file size exceeds the maximum allowed setting:').\LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize($max_file_size),
                             'error'
                         )
                     );
@@ -541,7 +541,7 @@ function getReplacedByExtension(): string
  * @param int    $session_id
  * @param int    $to_group_id             group.id
  * @param int    $to_user_id
- * @param string $base_work_dir           /var/www/chamilo/courses/ABC/document
+ * @param string $base_work_dir           /srv/livelms/courses/ABC/document
  * @param string $desired_dir_name        complete path of the desired name
  *                                        Example: /folder1/folder2
  * @param string $title                   "folder2"

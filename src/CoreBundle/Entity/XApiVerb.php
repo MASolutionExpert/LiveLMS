@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\XApiVerbRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\XApiVerbRepository;
 
 #[ORM\Index(name: 'idx_xapi_verb_id', columns: ['id'])]
 #[ORM\Entity(repositoryClass: XApiVerbRepository::class)]

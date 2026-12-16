@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * Every session deletion path (admin session list, API, SessionManager::delete()) removes the session through the
@@ -18,7 +18,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 class SessionDeletionTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testDeletingASessionWithCourseResourcesRemovesTheSessionAndOnlyItsLinks(): void
     {

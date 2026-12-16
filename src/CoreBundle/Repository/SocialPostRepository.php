@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\SocialPost;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\SocialPost;
 
 /**
  * @extends ServiceEntityRepository<SocialPost>

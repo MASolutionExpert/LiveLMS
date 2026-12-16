@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI-asiakas';
-$strings['plugin_comment'] = 'Lisää tuki IMS/LTI-toimintojen integrointiin, jossa Chamilo toimii IMS/LTI-asiakkaana';
+$strings['plugin_comment'] = 'Lisää tuki IMS/LTI-toimintojen integrointiin, jossa LiveLMS toimii IMS/LTI-asiakkaana';
 $strings['enabled'] = 'Käytössä';
 $strings['client_id'] = 'Asiakkaan tunnus';
 $strings['client_id_help'] = 'Oletusasiakkaan tunnus työkaluille. Voit mukauttaa client_id kullekin työkalulle.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Perustyökalut voidaan lisätä
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Muutokset koskevat kaikkia määritettyjä kursseja';
 $strings['NoData'] = 'Ei tietoja';
 $strings['LinkTarget'] = 'Linkin kohde';
-$strings['WarningLaunchUrl'] = 'LTI 1.3:ssa käynnistysosoite voidaan täydentää myöhemmin Chamilon rekisteröinnin jälkeen ulkoisessa palveluntarjoajassa. LTI 1.0 / 1.1:ssa käynnistysosoite on edelleen pakollinen.';
+$strings['WarningLaunchUrl'] = 'LTI 1.3:ssa käynnistysosoite voidaan täydentää myöhemmin LiveLMSn rekisteröinnin jälkeen ulkoisessa palveluntarjoajassa. LTI 1.0 / 1.1:ssa käynnistysosoite on edelleen pakollinen.';
 $strings['Tool'] = 'Työkalu';
 $strings['SelectCoursesForExternalTool'] = 'Valitse yksi tai useampi kurssi tämän ulkoisen työkalun lisäämiseksi.';
 $strings['ExternalToolWithoutResourceNode'] = 'Ulkoisella työkalulla ei ole vielä resurssisolmua.';

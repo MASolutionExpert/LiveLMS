@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
 use Symfony\Component\Routing\RouterInterface;
 
 /**

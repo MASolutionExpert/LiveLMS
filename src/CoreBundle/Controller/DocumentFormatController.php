@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Helpers\ResourceFileHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Service\Document\DocumentFormatPolicy;
-use Chamilo\CoreBundle\Service\Storage\StorageQuotaService;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceFileHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Service\Document\DocumentFormatPolicy;
+use LiveLMS\CoreBundle\Service\Storage\StorageQuotaService;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use RuntimeException;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -44,7 +44,7 @@ final class DocumentFormatController extends AbstractController
         private readonly StorageQuotaService $quota,
     ) {}
 
-    #[Route('', name: 'chamilo_core_document_formats_list', methods: ['GET'])]
+    #[Route('', name: 'livelms_core_document_formats_list', methods: ['GET'])]
     public function list(#[MapEntity(id: 'iid')] CDocument $document): JsonResponse
     {
         $node = $this->viewNode($document);
@@ -65,7 +65,7 @@ final class DocumentFormatController extends AbstractController
         ]);
     }
 
-    #[Route('', name: 'chamilo_core_document_formats_upload', methods: ['POST'])]
+    #[Route('', name: 'livelms_core_document_formats_upload', methods: ['POST'])]
     public function upload(#[MapEntity(id: 'iid')] CDocument $document, Request $request): JsonResponse
     {
         $node = $this->viewNode($document);
@@ -112,7 +112,7 @@ final class DocumentFormatController extends AbstractController
         return $this->json($this->describe($node, $format), 201);
     }
 
-    #[Route('/{formatId}', name: 'chamilo_core_document_formats_delete', requirements: ['formatId' => '\d+'], methods: ['DELETE'])]
+    #[Route('/{formatId}', name: 'livelms_core_document_formats_delete', requirements: ['formatId' => '\d+'], methods: ['DELETE'])]
     public function delete(#[MapEntity(id: 'iid')] CDocument $document, int $formatId): JsonResponse
     {
         $node = $this->viewNode($document);

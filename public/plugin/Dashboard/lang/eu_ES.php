@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Aginte-panela';
-$strings['plugin_comment'] = 'Chamilo 2 plataformaren estatistika seguruak dituen administrazio-aginte-panela.';
+$strings['plugin_comment'] = 'LiveLMS 2 plataformaren estatistika seguruak dituen administrazio-aginte-panela.';
 $strings['PluginIsNotEnabled'] = 'Aginte-panela plugina ez dago gaituta.';
 $strings['DashboardIntro'] = 'Aginte-panel honek plataformaren ikuspegi laburra erakusten du.';
 $strings['BackToAdministration'] = 'Itzuli administraziora';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Plataformako kontu aktibo eta inaktiboak.';
 $strings['ContentOverview'] = 'Edukiaren ikuspegi orokorra';
 $strings['ContentOverviewSubtitle'] = 'Plataforman eskuragarri dauden ikaskuntza-objektu nagusiak.';
 $strings['StorageOverview'] = 'Biltegiratze-metadatuak';
-$strings['StorageOverviewSubtitle'] = 'Chamilo baliabide eta elementu-taulek jarraitutako fitxategiak.';
+$strings['StorageOverviewSubtitle'] = 'LiveLMS baliabide eta elementu-taulek jarraitutako fitxategiak.';
 $strings['LearningPathsDescription'] = 'Ikastaroaren ikaskuntza-bideak';
 $strings['ExercisesDescription'] = 'Ikastaro-ariaketak';
 $strings['CoursesDescription'] = 'Eskuragarri dauden ikastaroak';

@@ -128,7 +128,7 @@
   "Edition findwords": "Szerkesztés szavakkeresése",
   "Edition markwords": "Szerkesztés szavakmegjelölése",
   "Edition sorttheparagraphs": "Szerkesztés bekezdéssorrend",
-  "tpl_demo_content_note": "Ez egy demó tartalom a Chamilo Studio számára. Fejlesztés során ezt a fájlt ne szerkeszd, inkább módosítsd és nevezd át.",
+  "tpl_demo_content_note": "Ez egy demó tartalom a LiveLMS Studio számára. Fejlesztés során ezt a fájlt ne szerkeszd, inkább módosítsd és nevezd át.",
   "tpl_start": "Kezdés",
   "tpl_put_your_title_here": "Írd be a címet ide",
   "tpl_title_a": "Cím A",

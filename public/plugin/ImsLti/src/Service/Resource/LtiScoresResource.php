@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\GradebookResult;
-use Chamilo\CoreBundle\Entity\GradebookResultLog;
-use Chamilo\LtiBundle\Entity\LineItem;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\GradebookResult;
+use LiveLMS\CoreBundle\Entity\GradebookResultLog;
+use LiveLMS\LtiBundle\Entity\LineItem;
+use LiveLMS\CoreBundle\Entity\User;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
 use Doctrine\ORM\TransactionRequiredException;

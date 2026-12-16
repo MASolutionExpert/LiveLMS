@@ -11,7 +11,7 @@ header('Content-type: application/javascript');
 
 require_once __DIR__.'/../../0_dal/dal.global_lib.php';
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../../0_dal/dal.vdatabase.php';
 $VDB = new VirtualDatabase();

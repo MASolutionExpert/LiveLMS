@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\PushSubscription;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\PushSubscriptionRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\PushSubscription;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\PushSubscriptionRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * Regression tests for the PushSubscription IDOR / mass-assignment advisory.
@@ -36,7 +36,7 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final class PushSubscriptionApiSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * Persists one PushSubscription owned by the given user and returns it.

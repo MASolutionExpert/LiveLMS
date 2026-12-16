@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
 
 /**
  * @extends ServiceEntityRepository<ExtraField>
@@ -31,9 +31,7 @@ class ExtraFieldRepository extends ServiceEntityRepository
             ->addSelect(
                 'CASE WHEN f.fieldOrder IS NULL THEN -1 ELSE f.fieldOrder END AS HIDDEN list_order_is_null'
             )
-            ->where(
-                $qb->expr()->eq('f.visibleToSelf', true),
-            )
+            ->where('f.visibleToSelf = true')
             ->andWhere(
                 $qb->expr()->eq('f.itemType', $type)
             )

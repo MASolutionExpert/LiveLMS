@@ -2,24 +2,24 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\DataFixtures\LanguageFixtures;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\LanguageHelper;
-use Chamilo\CoreBundle\Helpers\NameConventionHelper;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\DataFixtures\LanguageFixtures;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LanguageHelper;
+use LiveLMS\CoreBundle\Helpers\NameConventionHelper;
+use LiveLMSSession as Session;
 use Westsworld\TimeAgo;
 
 /**
  * File: internationalization.lib.php
- * Internationalization library for Chamilo 1.x LMS
+ * Internationalization library for LiveLMS 1.x LMS
  * A library implementing internationalization related functions.
  * License: GNU General Public License Version 3 (Free Software Foundation)ww.
  *
  * @author Ivan Tcholakov, <ivantcholakov@gmail.com>, 2009, 2010
  * @author More authors, mentioned in the correpsonding fragments of this source.
  */
-// Predefined date formats in Chamilo provided by the language sub-system.
+// Predefined date formats in LiveLMS provided by the language sub-system.
 // To be used as a parameter for the function api_format_date()
 define('TIME_NO_SEC_FORMAT', 0); // 15:23
 define('DATE_FORMAT_SHORT', 1); // Aug 25, 09
@@ -93,7 +93,7 @@ function get_lang(string $variable, ?string $locale = null): string
     }
 
     if (empty($effectiveLocale)) {
-        // 4) Translator current locale (set by Chamilo/bootstrap)
+        // 4) Translator current locale (set by LiveLMS/bootstrap)
         $effectiveLocale = $translator->getLocale();
     }
 
@@ -426,7 +426,7 @@ function api_strtotime($time, $timezone = null)
  * and/or user. Use api_get_local_time to get it.
  *
  * @param mixed $time Timestamp or datetime string
- * @param string|int Date format (see date formats in the Chamilo system:
+ * @param string|int Date format (see date formats in the LiveLMS system:
  *                         TIME_NO_SEC_FORMAT,
  *                         DATE_FORMAT_SHORT,
  *                         DATE_FORMAT_LONG,
@@ -547,7 +547,7 @@ function api_format_date($time, $format = null, $language = null)
 }
 
 /**
- * Return a Westsworld\TimeAgo translation instance based on Chamilo's isocode.
+ * Return a Westsworld\TimeAgo translation instance based on LiveLMS's isocode.
  * Tolerates custom isocodes like "pl_polish2", "es_spanish", etc.
  *
  * @return object Instance of Westsworld\TimeAgo\Translations\*
@@ -1205,7 +1205,7 @@ function api_ord($character, $encoding = 'UTF-8')
  * @author Henri Sivonen, mailto:hsivonen@iki.fi
  *
  * @see    http://hsivonen.iki.fi/php-utf8/
- * Adaptation for Chamilo 1.8.7, 2010
+ * Adaptation for LiveLMS 1.8.7, 2010
  * Initial implementation Dokeos LMS, August 2009
  *
  * @author Ivan Tcholakov

@@ -4,27 +4,27 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use ApiPlatform\State\ProviderInterface;
 use ArrayIterator;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -49,7 +49,7 @@ final class DocumentCollectionStateProvider implements ProviderInterface
         private readonly SettingsManager $settingsManager,
         private readonly AccessUrlHelper $accessUrlHelper,
         private readonly Security $security,
-        #[Autowire(service: 'chamilo.document_list')]
+        #[Autowire(service: 'livelms.document_list')]
         private readonly CacheInterface $documentListCache,
         #[Autowire('%kernel.secret%')]
         private readonly string $appSecret,
@@ -506,8 +506,8 @@ final class DocumentCollectionStateProvider implements ProviderInterface
         // Build a stable cache key from every value that affects the result set.
         // Settings-derived booleans are already folded into $hiddenSystemTypes.
         // The key is scoped to:
-        //   - the Chamilo installation (branch.unique_id prefix) so that
-        //     multiple Chamilo instances on the same server never share APCu entries;
+        //   - the LiveLMS installation (branch.unique_id prefix) so that
+        //     multiple LiveLMS instances on the same server never share APCu entries;
         //   - the access_url ID so that multi-portal setups within one installation
         //     are also isolated.
         $accessUrlId = $this->accessUrlHelper->getCurrent()?->getId() ?? 1;
@@ -649,7 +649,7 @@ final class DocumentCollectionStateProvider implements ProviderInterface
     /**
      * Returns the first 8 hex characters of the installation-unique identifier
      * stored in branch.unique_id (a SHA1 generated at install/migration time).
-     * This prefix distinguishes cache entries between different Chamilo installations
+     * This prefix distinguishes cache entries between different LiveLMS installations
      * that share the same APCu memory on a single server.
      *
      * Falls back to the first 8 chars of %kernel.secret% if the table is empty or

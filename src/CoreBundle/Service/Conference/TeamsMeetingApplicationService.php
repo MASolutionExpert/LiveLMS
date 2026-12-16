@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\ApiResource\Conference\TeamsMeetingCreateInput;
-use Chamilo\CoreBundle\ApiResource\Conference\TeamsMeetingUpdateInput;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\User;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\ApiResource\Conference\TeamsMeetingCreateInput;
+use LiveLMS\CoreBundle\ApiResource\Conference\TeamsMeetingUpdateInput;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\User;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
@@ -39,7 +39,7 @@ final readonly class TeamsMeetingApplicationService
         $this->accessHelper->assertCanCreateScope($scope);
 
         if ($input->addToCalendar && TeamsMeetingAccessHelper::SCOPE_COURSE !== $scope) {
-            throw new InvalidArgumentException('Only course Teams meetings can be added to the Chamilo agenda.');
+            throw new InvalidArgumentException('Only course Teams meetings can be added to the LiveLMS agenda.');
         }
 
         if (!$this->graphClient->isConfigured()) {
@@ -156,7 +156,7 @@ final readonly class TeamsMeetingApplicationService
         try {
             $this->calendarSynchronizer->updateFromMeeting($meeting);
         } catch (Throwable $exception) {
-            $this->logger->warning('Could not synchronize a Teams meeting with the Chamilo agenda after update.', [
+            $this->logger->warning('Could not synchronize a Teams meeting with the LiveLMS agenda after update.', [
                 'meetingId' => $meeting->getId(),
                 'exception' => $exception,
             ]);
@@ -193,7 +193,7 @@ final readonly class TeamsMeetingApplicationService
         try {
             $this->calendarSynchronizer->markCancelled($meeting);
         } catch (Throwable $exception) {
-            $this->logger->warning('Could not synchronize a cancelled Teams meeting with the Chamilo agenda.', [
+            $this->logger->warning('Could not synchronize a cancelled Teams meeting with the LiveLMS agenda.', [
                 'meetingId' => $meeting->getId(),
                 'exception' => $exception,
             ]);

@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Level;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Level;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Page for assign skills to a user.
@@ -30,9 +30,9 @@ if (!$user) {
 $entityManager = Database::getManager();
 $skillManager = new SkillModel();
 $skillRepo = $entityManager->getRepository(Skill::class);
-$skillRelSkill = $entityManager->getRepository(\Chamilo\CoreBundle\Entity\SkillRelSkill::class);
+$skillRelSkill = $entityManager->getRepository(\LiveLMS\CoreBundle\Entity\SkillRelSkill::class);
 $skillLevelRepo = $entityManager->getRepository(Level::class);
-$skillUserRepo = $entityManager->getRepository(\Chamilo\CoreBundle\Entity\SkillRelUser::class);
+$skillUserRepo = $entityManager->getRepository(\LiveLMS\CoreBundle\Entity\SkillRelUser::class);
 
 $skillLevels = api_get_setting('skill.skill_levels_names', true);
 $autoloadSubskills = api_get_setting('skill.manual_assignment_subskill_autoload');

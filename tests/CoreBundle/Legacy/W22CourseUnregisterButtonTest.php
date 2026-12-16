@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use CourseManager;
 use Database;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class W22CourseUnregisterButtonTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -38,12 +38,12 @@ final class W22CourseUnregisterButtonTest extends AbstractApiTest
         Container::setRequest($request);
         Database::setManager($this->getEntityManager());
         Database::setConnection($this->getEntityManager()->getConnection());
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         parent::tearDown();
     }
 
@@ -63,7 +63,7 @@ final class W22CourseUnregisterButtonTest extends AbstractApiTest
             [$course->getId(), $user->getId()]
         );
         $this->getEntityManager()->clear();
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
 
         return CourseManager::get_logged_user_course_html(['real_id' => $course->getId()]);
     }

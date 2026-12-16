@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class LessonAnswersMatchingLoader.
  *
  * Loader to create Matching question answers comming from Matching lesson page.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class LessonAnswersMatchingLoader implements LoaderInterface
 {

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseSettings;
+namespace LiveLMS\CoreBundle\State\CourseSettings;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CourseSettings\CourseSettingsConfiguration;
+use LiveLMS\CoreBundle\ApiResource\CourseSettings\CourseSettingsConfiguration;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

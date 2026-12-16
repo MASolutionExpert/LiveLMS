@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity\Listener;
+namespace LiveLMS\CoreBundle\Entity\Listener;
 
-use Chamilo\CoreBundle\Entity\UserRelUser;
 use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Event\PrePersistEventArgs;
 use Exception;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
 
 class UserRelUserListener
 {

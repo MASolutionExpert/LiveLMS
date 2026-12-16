@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\Tests\CoreBundle\Service\StudentSuccess;
 
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerCoachResultNormalizer;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerCoachResultNormalizer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use UnexpectedValueException;

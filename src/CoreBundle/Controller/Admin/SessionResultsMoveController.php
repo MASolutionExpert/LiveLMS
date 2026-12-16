@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionResubscriptionEvent;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Service\Admin\SessionResultsMove;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionResubscriptionEvent;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\Admin\SessionResultsMove;
 use Psr\Log\LoggerInterface;
 use Resubscription;
 use RuntimeException;
@@ -33,8 +33,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Throwable;
-
-use const SORT_STRING;
 
 /** Relocate learner data, without allowing legacy GET requests to perform writes. */
 #[IsGranted('ROLE_ADMIN')]
@@ -124,10 +122,10 @@ final class SessionResultsMoveController extends AbstractController
         [$course, $source, $destination] = $this->pair($payload, $portal);
         $db = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($db);
-        $keys = ['chamilo:session-results-move:'.$course->getId()];
+        $keys = ['livelms:session-results-move:'.$course->getId()];
         foreach (array_filter([$source, $destination]) as $session) {
             // Same PostgreSQL advisory lock as session enrollment and the other administrative session tools.
-            $keys[] = 'chamilo:session-enrollment:'.$session->getId();
+            $keys[] = 'livelms:session-enrollment:'.$session->getId();
         }
         $transaction = false;
 

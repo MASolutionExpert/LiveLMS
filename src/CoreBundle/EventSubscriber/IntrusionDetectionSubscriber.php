@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Helpers\IntrusionDetectionLogHelper;
+use LiveLMS\CoreBundle\Helpers\IntrusionDetectionLogHelper;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,7 +27,7 @@ use const PHP_URL_PATH;
  *
  * On RESPONSE: injects OWASP-recommended security headers on every main response.
  *
- * Toggle via environment variables (see config/packages/chamilo_ids.yaml):
+ * Toggle via environment variables (see config/packages/livelms_ids.yaml):
  *   IDS_ENABLED=true|false           (default true)
  *   IDS_BLOCK=true|false             (default false – log-only)
  *   IDS_SECURITY_HEADERS=true|false  (default true)
@@ -144,11 +144,11 @@ class IntrusionDetectionSubscriber implements EventSubscriberInterface
     ];
 
     public function __construct(
-        #[Autowire(param: 'chamilo.ids.enabled')]
+        #[Autowire(param: 'livelms.ids.enabled')]
         private readonly bool $enabled,
-        #[Autowire(param: 'chamilo.ids.block_on_detection')]
+        #[Autowire(param: 'livelms.ids.block_on_detection')]
         private readonly bool $blockOnDetection,
-        #[Autowire(param: 'chamilo.ids.security_headers')]
+        #[Autowire(param: 'livelms.ids.security_headers')]
         private readonly bool $securityHeaders,
         private readonly IntrusionDetectionLogHelper $logHelper,
     ) {}

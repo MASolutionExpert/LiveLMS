@@ -1,21 +1,21 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\CourseSectionsLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseCodeLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\WrapHtmlReplacingFilePaths;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\CourseSectionsLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseCodeLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\WrapHtmlReplacingFilePaths;
 
 /**
  * Class CourseSectionsTask.
  *
- * Task to convert Moodle course sections in a Chamilo learning paths.
+ * Task to convert Moodle course sections in a LiveLMS learning paths.
  * The section summary will be the first item in the learning path.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class CourseSectionsTask extends BaseTask
 {

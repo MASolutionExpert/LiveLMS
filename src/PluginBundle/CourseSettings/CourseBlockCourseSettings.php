@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CourseSettings;
+namespace LiveLMS\PluginBundle\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\State\CourseSettings\AbstractCourseSettingsPlugin;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\State\CourseSettings\AbstractCourseSettingsPlugin;
 
 final class CourseBlockCourseSettings extends AbstractCourseSettingsPlugin
 {

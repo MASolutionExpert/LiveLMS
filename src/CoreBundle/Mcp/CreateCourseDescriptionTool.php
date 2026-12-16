@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\CourseDescription\CourseDescriptionContentService;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\CourseDescription\CourseDescriptionContentService;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -51,7 +51,7 @@ final readonly class CreateCourseDescriptionTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The course description could not be created because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The course description could not be created because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -40,8 +40,8 @@ class PwaController extends AbstractController
         }
 
         $data = [
-            'name' => 'Chamilo LMS',
-            'short_name' => 'Chamilo',
+            'name' => 'LiveLMS LMS',
+            'short_name' => 'LiveLMS',
             'start_url' => '/',
             'display' => 'standalone',
             'theme_color' => '#1b4fa0',

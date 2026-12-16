@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Mcp;
+namespace LiveLMS\Tests\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Mcp\ManageCourseLearningPathTool;
-use Chamilo\CoreBundle\Service\Ai\GeneratedMediaStorageService;
-use Chamilo\CoreBundle\Service\Document\CourseDocumentContentService;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathIllustrationService;
-use Chamilo\CoreBundle\Service\Mcp\McpAiImageGenerator;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Mcp\ManageCourseLearningPathTool;
+use LiveLMS\CoreBundle\Service\Ai\GeneratedMediaStorageService;
+use LiveLMS\CoreBundle\Service\Document\CourseDocumentContentService;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathIllustrationService;
+use LiveLMS\CoreBundle\Service\Mcp\McpAiImageGenerator;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
@@ -32,7 +32,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class LearningPathAiIllustrationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testAGeneratedImageBecomesTheSquarePictureWithoutBeingSavedAsADocument(): void
     {

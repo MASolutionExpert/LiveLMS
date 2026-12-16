@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\LpAdvancedAccessHelper;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathContentPdfService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\LpAdvancedAccessHelper;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathContentPdfService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use Mpdf\Output\Destination;

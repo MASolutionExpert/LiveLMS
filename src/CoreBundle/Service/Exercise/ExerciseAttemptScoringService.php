@@ -4,23 +4,23 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Helpers\ExerciseDraggableAnswerHelper;
-use Chamilo\CoreBundle\Helpers\ExerciseHotspotGeometryHelper;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
 use DateTime;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Helpers\ExerciseDraggableAnswerHelper;
+use LiveLMS\CoreBundle\Helpers\ExerciseHotspotGeometryHelper;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 use const ENT_QUOTES;

@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Päivittäinen keräilykortti-widget kirjautuneill
 
 
 $strings['cardGameTitle'] = 'Korttipeli';
-$strings['openDeckCardGame'] = 'Olet voittanut Chamilo-kortin. Paljasta tän päivän pala löytääksesi sen.';
+$strings['openDeckCardGame'] = 'Olet voittanut LiveLMS-kortin. Paljasta tän päivän pala löytääksesi sen.';
 $strings['engageDeckCardGame'] = 'Tule päivittäin paljastamaan uusi pala.';
 $strings['cardgameloose'] = 'Tuo pala on jo paljastettu. Tule huomenna kokeilemaan uudelleen.';
 $strings['revealPieceCardGame'] = 'Paljasta tän päivän pala';

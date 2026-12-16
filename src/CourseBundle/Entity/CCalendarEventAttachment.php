@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CourseBundle\Repository\CCalendarEventAttachmentRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CourseBundle\Repository\CCalendarEventAttachmentRepository;
 use Stringable;
 use Symfony\Component\Uid\Uuid;
 

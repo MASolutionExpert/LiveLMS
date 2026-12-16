@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ImsLti\Form;
+namespace LiveLMS\PluginBundle\ImsLti\Form;
 
 use Category;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Display;
 use FormValidator;
 use ImsLti;

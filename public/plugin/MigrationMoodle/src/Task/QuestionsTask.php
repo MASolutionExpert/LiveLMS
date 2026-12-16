@@ -1,20 +1,20 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\LessonQuestionPagesQuestionLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedQuizLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\QuestionType;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\ReplaceFilePaths;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\LessonQuestionPagesQuestionLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedQuizLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\QuestionType;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\ReplaceFilePaths;
 
 /**
  * Class QuestionsTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class QuestionsTask extends BaseTask
 {

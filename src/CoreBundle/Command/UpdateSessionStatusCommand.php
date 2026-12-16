@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Repository\SessionRepository;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;

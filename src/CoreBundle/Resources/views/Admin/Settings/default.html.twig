@@ -1,17 +1,17 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
-{% from '@ChamiloCore/Admin/Settings/actions.html.twig' import update %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
+{% from '@LiveLMSCore/Admin/Settings/actions.html.twig' import update %}
 {% set namespace = app.request.get('namespace') %}
 
 {% block content %}
     <div class="flex gap-4">
         <div class="w-1/5">
-            {% include '@ChamiloCore/Admin/Settings/menu.html.twig' %}
+            {% include '@LiveLMSCore/Admin/Settings/menu.html.twig' %}
         </div>
         <div class="w-4/5">
             <div class="px-4">
 
                 <form class="w-full form-horizontal"
-                      action="{{ path('chamilo_platform_settings_search', {'keyword': keyword}) }}"
+                      action="{{ path('livelms_platform_settings_search', {'keyword': keyword}) }}"
                       method="post"
                 >
                     {{ form_widget(search_form) }}
@@ -49,7 +49,7 @@ For transparency, future releases may show non-intrusive end-user tags indicatin
                 {{ form_errors(form) }}
                 <form
                         class="form-horizontal !w-full !max-w-none"
-                        action="{{ path('chamilo_platform_settings', { 'namespace': namespace, 'keyword': keyword } ) }}"
+                        action="{{ path('livelms_platform_settings', { 'namespace': namespace, 'keyword': keyword } ) }}"
                         method="post"
                         novalidate
                 >
@@ -335,7 +335,7 @@ For transparency, future releases may show non-intrusive end-user tags indicatin
                                 </h4>
 
                                 <p class="text-body-2 text-gray-70 mb-3">
-                                    {{ 'Xapian indexes plain text only. For binary/external formats, Chamilo must first extract text using the programs below.'|trans }}
+                                    {{ 'Xapian indexes plain text only. For binary/external formats, LiveLMS must first extract text using the programs below.'|trans }}
                                 </p>
 
                                 <table class="min-w-full text-sm border border-gray-25 rounded overflow-hidden bg-white">
@@ -449,7 +449,7 @@ For transparency, future releases may show non-intrusive end-user tags indicatin
                     {% endif %}
                 {% endif %}
 
-                {% include '@ChamiloCore/Admin/Settings/configuration_dump.html.twig' %}
+                {% include '@LiveLMSCore/Admin/Settings/configuration_dump.html.twig' %}
             </div>
         </div>
     </div>
@@ -635,7 +635,7 @@ sudo systemctl restart apache2
       });
     </script>
 
-    {% include '@ChamiloCore/Admin/Settings/json_validation.html.twig' %}
+    {% include '@LiveLMSCore/Admin/Settings/json_validation.html.twig' %}
 {% endblock %}
 
 {% set ns = app.request.get('namespace')|default('') %}

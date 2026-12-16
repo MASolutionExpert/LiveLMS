@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseExcelTemplateService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseExcelTemplateService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -21,7 +21,7 @@ final class ExerciseExcelTemplateController extends AbstractController
 
     #[Route(
         '/api/exercise/import/excel/template.xlsx',
-        name: 'chamilo_core_exercise_excel_import_template',
+        name: 'livelms_core_exercise_excel_import_template',
         methods: ['GET']
     )]
     public function __invoke(): BinaryFileResponse

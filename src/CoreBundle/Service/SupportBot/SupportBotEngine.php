@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\SupportBot;
+namespace LiveLMS\CoreBundle\Service\SupportBot;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SupportBotConversation;
-use Chamilo\CoreBundle\Entity\SupportBotNode;
-use Chamilo\CoreBundle\Entity\SupportBotOption;
-use Chamilo\CoreBundle\Entity\SupportBotStep;
-use Chamilo\CoreBundle\Entity\SupportBotTree;
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\TicketCategory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\SupportBotTreeRepository;
-use Chamilo\CoreBundle\Service\Ticket\TicketWorkflowService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SupportBotConversation;
+use LiveLMS\CoreBundle\Entity\SupportBotNode;
+use LiveLMS\CoreBundle\Entity\SupportBotOption;
+use LiveLMS\CoreBundle\Entity\SupportBotStep;
+use LiveLMS\CoreBundle\Entity\SupportBotTree;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\TicketCategory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\SupportBotTreeRepository;
+use LiveLMS\CoreBundle\Service\Ticket\TicketWorkflowService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

@@ -10,7 +10,7 @@
  * @author Julio Montoya <gugli100@gmail.com> bug fixing
  */
 require api_get_path(LIBRARY_PATH).'search/search_widget.php';
-require api_get_path(LIBRARY_PATH).'search/ChamiloQuery.php';
+require api_get_path(LIBRARY_PATH).'search/LiveLMSQuery.php';
 
 Event::event_access_tool(TOOL_SEARCH);
 
@@ -26,7 +26,7 @@ search_widget_prepare($htmlHeadXtra);
 Display::display_header(null, 'Path');
 
 if ('true' !== api_get_setting('search_enabled')) {
-    echo Display::return_message(get_lang('The full-text search feature is not enabled in Chamilo. Please contact the Chamilo administrator.'), 'error');
+    echo Display::return_message(get_lang('The full-text search feature is not enabled in LiveLMS. Please contact the LiveLMS administrator.'), 'error');
 } else {
     if (!empty($_GET['action'])) {
         search_widget_show($_GET['action']);
@@ -64,14 +64,14 @@ foreach ($specific_fields as $specific_field) {
             );
             foreach ($sf_terms_for_code as $term) {
                 if (!empty($term)) {
-                    $term_array[] = chamilo_get_boolean_query($term['name']); // Here name includes prefix.
+                    $term_array[] = livelms_get_boolean_query($term['name']); // Here name includes prefix.
                 }
             }
         } else {
             foreach ($values as $term) {
                 if (!empty($term)) {
                     $prefix = $specific_field['code'];
-                    $term_array[] = chamilo_get_boolean_query($prefix.$term);
+                    $term_array[] = livelms_get_boolean_query($prefix.$term);
                 }
             }
         }
@@ -80,7 +80,7 @@ foreach ($specific_fields as $specific_field) {
         foreach ($sf_terms_for_code as $term) {
             if (!empty($term)) {
                 // Here name includes prefix.
-                $term_array[] = chamilo_get_boolean_query($term['name']);
+                $term_array[] = livelms_get_boolean_query($term['name']);
             }
         }
     }
@@ -91,14 +91,14 @@ $fixed_queries = [];
 $course_filter = null;
 if (-1 != ($cid = api_get_course_id())) {
     // Results only from actual course.
-    $course_filter = chamilo_get_boolean_query(XAPIAN_PREFIX_COURSEID.$cid);
+    $course_filter = livelms_get_boolean_query(XAPIAN_PREFIX_COURSEID.$cid);
 }
 
 if (count($term_array)) {
-    $fixed_queries = chamilo_join_queries($term_array, null, $op);
+    $fixed_queries = livelms_join_queries($term_array, null, $op);
 
     if (null != $course_filter) {
-        $fixed_queries = chamilo_join_queries(
+        $fixed_queries = livelms_join_queries(
             $fixed_queries,
             $course_filter,
             'and'
@@ -111,7 +111,7 @@ if (count($term_array)) {
 }
 
 if ($query) {
-    [$count, $results] = chamilo_query_query(
+    [$count, $results] = livelms_query_query(
         $query,
         0,
         1000,

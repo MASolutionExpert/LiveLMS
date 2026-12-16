@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Lrs;
+namespace LiveLMS\PluginBundle\XApi\Lrs;
 
-use Chamilo\CoreBundle\Entity\XApiActivityProfile;
+use LiveLMS\CoreBundle\Entity\XApiActivityProfile;
 use Database;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;

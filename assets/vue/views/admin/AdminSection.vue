@@ -15,7 +15,7 @@
       :description="config.description ? t(config.description) : null"
       :items="block.items"
       :search-url="block.searchUrl"
-      :title="config.title === 'Chamilo.org' ? config.title : t(config.title)"
+      :title="t(config.title)"
       :bg-index="config.bgIndex"
       :icon="config.icon"
       @item-action="onItemAction"

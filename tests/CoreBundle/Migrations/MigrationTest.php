@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Migrations;
+namespace LiveLMS\Tests\CoreBundle\Migrations;
 
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class MigrationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testMigrationsStatus(): void
     {
@@ -28,7 +28,7 @@ class MigrationTest extends KernelTestCase
         ]);
 
         $output = $commandTester->getDisplay();
-        $this->assertStringContainsString('Chamilo\CoreBundle\Migrations\Schema\V310', $output);
+        $this->assertStringContainsString('LiveLMS\CoreBundle\Migrations\Schema\V310', $output);
     }
 
     public function testMigrationsList(): void
@@ -44,6 +44,6 @@ class MigrationTest extends KernelTestCase
         ]);
 
         $output = $commandTester->getDisplay();
-        $this->assertStringContainsString('Chamilo\CoreBundle\Migrations\Schema\V310', $output);
+        $this->assertStringContainsString('LiveLMS\CoreBundle\Migrations\Schema\V310', $output);
     }
 }

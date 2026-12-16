@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelCourse;
-use Chamilo\CoreBundle\Entity\SkillRelGradebook;
-use Chamilo\CoreBundle\Entity\SkillRelSkill;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookRootCategoryFactory;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelCourse;
+use LiveLMS\CoreBundle\Entity\SkillRelGradebook;
+use LiveLMS\CoreBundle\Entity\SkillRelSkill;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookRootCategoryFactory;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 
@@ -363,7 +363,7 @@ final readonly class AiCourseSkillMappingService
                 }
                 $user = $this->security->getUser();
                 if (!$user instanceof User) {
-                    throw new RuntimeException('An authenticated Chamilo user is required to initialize Gradebook.');
+                    throw new RuntimeException('An authenticated LiveLMS user is required to initialize Gradebook.');
                 }
                 $root = $this->gradebookRootCategoryFactory->create($course, null, $user);
                 $this->entityManager->persist($root);

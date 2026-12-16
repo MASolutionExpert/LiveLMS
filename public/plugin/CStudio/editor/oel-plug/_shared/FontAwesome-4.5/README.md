@@ -6,7 +6,7 @@ The three H5P Standalone activity templates in `hvpdragthewords`,
 binaries are centralized here. The relative font URLs in each stylesheet still
 resolve when CStudio copies `oel-plug/` into a standalone SCORM/xAPI package.
 
-This is **not** a replacement with the current Chamilo FontAwesome package:
+This is **not** a replacement with the current LiveLMS FontAwesome package:
 existing H5P 4.5 icon codepoints and CSS are retained for compatibility.
 
 Font Awesome 4.5 font binaries: SIL Open Font License 1.1.

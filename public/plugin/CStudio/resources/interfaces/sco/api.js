@@ -291,7 +291,7 @@ function resetLMSLocation() {
 
 function pushLocationToFriendLms() {
 
-	//Hack Chamilo LMS
+	//Hack LiveLMS LMS
 	if (typeof(API.save_asset)!= "undefined") {
 		
 		var olms = parent.olms;
@@ -311,7 +311,7 @@ function pushLocationToFriendLms() {
 
 				var lk = '/plugin/CStudio/ajax/sco/scorm-save-location.php';
 				$.ajax({
-					url: lk + "?loc=" + scoPageAPIpush + '&id=' + localIdTeachdoc + '&pour=' + globalCoursePourc + '&' + window.top.chamiloCidReq.queryParams
+					url: lk + "?loc=" + scoPageAPIpush + '&id=' + localIdTeachdoc + '&pour=' + globalCoursePourc + '&' + window.top.livelmsCidReq.queryParams
 				}).done(function(){
 					logconsole("loc:" + scoPageAPIpush);
 				});

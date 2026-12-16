@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\CourseModulesLessonTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CourseModulesLessonTask;
 use Doctrine\DBAL\Exception as DBALException;
 
 /**
  * Class LoadedCourseModuleLessonLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedCourseModuleLessonLookup extends LoadedKeyLookup
 {

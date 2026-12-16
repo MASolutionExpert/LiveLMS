@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\LessonPagesQuizTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\LessonPagesQuizTask;
 
 /**
  * Class LoadedLessonPageQuizLookup.
  *
  * Lookup for a quiz ID migrated in LpQuizzesTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedLessonPageQuizLookup extends LoadedKeyLookup
 {

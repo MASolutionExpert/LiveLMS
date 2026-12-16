@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Show the skills report.

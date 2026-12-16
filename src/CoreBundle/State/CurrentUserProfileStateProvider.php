@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CurrentUserProfile;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\ApiResource\CurrentUserProfile;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use RuntimeException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 

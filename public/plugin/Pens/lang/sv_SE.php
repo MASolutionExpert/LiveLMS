@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Ger stöd för PENS-paketutbytesstandarden. Föredragen slutpunkt: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Denna sida visar paketen som mottagits av PENS-slutpunkten i Chamilo 2.';
+$strings['PensAdminIntro'] = 'Denna sida visar paketen som mottagits av PENS-slutpunkten i LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Tillbaka till plugin-program';
 $strings['PensNoPackages'] = 'Inga PENS-paket har mottagits ännu.';
 

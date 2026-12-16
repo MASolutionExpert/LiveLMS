@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Social;
+namespace LiveLMS\CoreBundle\Service\Social;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\Repository\AccessUrlRelPluginRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Repository\AccessUrlRelPluginRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 final readonly class SocialMapService
 {

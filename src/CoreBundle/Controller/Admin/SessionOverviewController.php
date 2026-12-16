@@ -4,30 +4,30 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelCourse;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CoreBundle\Service\Admin\UserExportFile;
-use Chamilo\CoreBundle\Service\Admin\UserExportService;
 use CourseManager;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraField;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelCourse;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Service\Admin\UserExportFile;
+use LiveLMS\CoreBundle\Service\Admin\UserExportService;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use SessionManager;
@@ -307,7 +307,7 @@ final class SessionOverviewController extends AbstractController
         // Use the same lock as the two enrollment steps. Legacy entrypoints do not take this lock.
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
-        $key = 'chamilo:session-enrollment:'.$id;
+        $key = 'livelms:session-enrollment:'.$id;
         if (!$lock->acquire($key)) {
             return $this->response(['error' => 'Another session enrollment is in progress. Please try again later.'], 409);
         }

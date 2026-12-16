@@ -20,7 +20,7 @@ class BeforeLoginPlugin extends Plugin
     {
         parent::__construct(
             '1.1',
-            'Julio Montoya, Chamilo contributors',
+            'Julio Montoya, LiveLMS contributors',
             [
                 'option1' => 'wysiwyg',
                 'option1_url' => 'text',

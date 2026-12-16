@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use DateTime;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use PDO;
 use ReflectionClass;
 use RuntimeException;
@@ -38,7 +38,7 @@ use const PHP_BINARY;
  */
 final class MigrationMoodleScriptsTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Course $course;
     private User $user;
@@ -51,7 +51,7 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
                 'mysql:host=%s;port=%s;dbname=%s',
                 $_SERVER['DATABASE_HOST'] ?? '127.0.0.1',
                 $_SERVER['DATABASE_PORT'] ?? '3306',
-                ($_SERVER['DATABASE_NAME'] ?? 'chamilo').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
+                ($_SERVER['DATABASE_NAME'] ?? 'livelms').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
             ),
             $_SERVER['DATABASE_USER'] ?? 'root',
             $_SERVER['DATABASE_PASSWORD'] ?? ''
@@ -95,7 +95,7 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
         $admin = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
 
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
 
         $this->course = $this->createCourse('moodle-migration-w6');
         $this->user = $this->createUser('moodle_w6_student');
@@ -108,7 +108,7 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
 
     private function loader(string $class): object
     {
-        $class = 'Chamilo\PluginBundle\MigrationMoodle\Loader\\'.$class;
+        $class = 'LiveLMS\PluginBundle\MigrationMoodle\Loader\\'.$class;
 
         return new $class();
     }
@@ -270,7 +270,6 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
     {
         $loader = $this->loader('UsersLoader');
         $mode = (new ReflectionClass($loader))->getProperty('loadMode');
-        $mode->setAccessible(true);
         $mode->setValue($loader, 'reuse');
 
         $found = $loader->load(['username' => 'moodle_w6_student']);
@@ -335,7 +334,7 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
         $this->loadedIn('users_task', $this->user->getId());
         $this->loadedIn('course_sections_task', $lp->getIid());
 
-        $output = $this->runProgressScript('Chamilo\PluginBundle\MigrationMoodle\Script\UserLearnPathsProgressScript');
+        $output = $this->runProgressScript('LiveLMS\PluginBundle\MigrationMoodle\Script\UserLearnPathsProgressScript');
 
         // The root counts as an item: 1 completed of 3 (root, a, b).
         $this->assertSame(33, $this->progressOf($view));
@@ -362,7 +361,7 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
         $this->loadedIn('users_task', $this->user->getId());
         $this->loadedIn('course_modules_scorm_task', $scorm->getIid());
 
-        $this->runProgressScript('Chamilo\PluginBundle\MigrationMoodle\Script\UserScormsProgressScript');
+        $this->runProgressScript('LiveLMS\PluginBundle\MigrationMoodle\Script\UserScormsProgressScript');
 
         $this->assertSame(66, $this->progressOf($view), '2 completed of the 3 sco items (the dir is not counted)');
         $this->assertSame(0, $this->progressOf($otherView));
@@ -377,7 +376,7 @@ final class MigrationMoodleScriptsTest extends AbstractApiTest
         $this->newItemView($view, $a, 'completed');
         $this->loadedIn('course_modules_scorm_task', $scorm->getIid());
 
-        $this->runProgressScript('Chamilo\PluginBundle\MigrationMoodle\Script\UserScormsProgressScript');
+        $this->runProgressScript('LiveLMS\PluginBundle\MigrationMoodle\Script\UserScormsProgressScript');
 
         $this->assertSame(0, $this->progressOf($view));
     }

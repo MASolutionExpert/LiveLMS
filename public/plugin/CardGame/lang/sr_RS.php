@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Dnevni vidžet sakupljivih karti za autentifikovan
 
 
 $strings['cardGameTitle'] = 'Kartaška igra';
-$strings['openDeckCardGame'] = 'Dobijali ste Chamilo kartu. Otkrijte današnji deo da biste je otkrili.';
+$strings['openDeckCardGame'] = 'Dobijali ste LiveLMS kartu. Otkrijte današnji deo da biste je otkrili.';
 $strings['engageDeckCardGame'] = 'Vraćajte se svakog dana da otkrijete novi deo.';
 $strings['cardgameloose'] = 'Taj deo je već otkriven. Vratite se sutra za novi pokušaj.';
 $strings['revealPieceCardGame'] = 'Otkrij današnji deo';

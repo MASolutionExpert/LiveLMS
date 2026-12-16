@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use stdClass;
@@ -26,8 +26,6 @@ final class LpExportResourceResolutionTest extends TestCase
         ]);
 
         $resolve = (new ReflectionClass($export))->getMethod('resolveLpCurrentResourceId');
-        $resolve->setAccessible(true);
-
         self::assertSame(76, $resolve->invoke($export, 'quiz', '76', 'Renamed title', false));
         self::assertSame(76, $resolve->invoke($export, 'quiz', '31', 'Mini-test 1: Module 1', false));
         self::assertSame(16, $resolve->invoke($export, 'survey', '12', 'Satisfaction Survey', false));
@@ -43,8 +41,6 @@ final class LpExportResourceResolutionTest extends TestCase
         ]);
 
         $resolve = (new ReflectionClass($export))->getMethod('resolveLpCurrentResourceId');
-        $resolve->setAccessible(true);
-
         self::assertNull($resolve->invoke($export, 'quiz', '31', 'Duplicated title', false));
     }
 
@@ -82,7 +78,6 @@ final class LpExportResourceResolutionTest extends TestCase
         ]);
 
         $getActivities = (new ReflectionClass($export))->getMethod('getActivities');
-        $getActivities->setAccessible(true);
 
         /** @var array<int,array<string,mixed>> $activities */
         $activities = $getActivities->invoke($export);
@@ -140,8 +135,6 @@ final class LpExportResourceResolutionTest extends TestCase
         ]);
 
         $linked = (new ReflectionClass($export))->getMethod('isActivityInLearnpath');
-        $linked->setAccessible(true);
-
         self::assertTrue($linked->invoke($export, 'quiz', 76));
         self::assertTrue($linked->invoke($export, 'survey', 16));
         self::assertFalse($linked->invoke($export, 'quiz', 999));
@@ -161,7 +154,6 @@ final class LpExportResourceResolutionTest extends TestCase
         $course->resources = $resources;
 
         $property = $ref->getProperty('course');
-        $property->setAccessible(true);
         $property->setValue($export, $course);
 
         return $export;

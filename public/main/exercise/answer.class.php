@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use Doctrine\ORM\QueryBuilder;
 
 /**

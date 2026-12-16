@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Wiki;
+namespace LiveLMS\CoreBundle\State\Wiki;
 
 final class WikiLegacyRouteResolver
 {

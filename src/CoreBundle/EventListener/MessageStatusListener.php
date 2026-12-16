@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Gedmo\SoftDeleteable\Event\PostSoftDeleteEventArgs;
 use Gedmo\SoftDeleteable\SoftDeleteableListener;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
 
 #[AsDoctrineListener(event: SoftDeleteableListener::POST_SOFT_DELETE, connection: 'default')]
 class MessageStatusListener

@@ -437,7 +437,7 @@ const sectionsDefinition = computed(() => [
   {
     type: 11,
     title: t("Personal data interconnection"),
-    helpText: t("Do we have another system with which Chamilo interacts? What is the interconnection process? What are the data pieces exchanged and in what way?"),
+    helpText: t("Do we have another system with which LiveLMS interacts? What is the interconnection process? What are the data pieces exchanged and in what way?"),
   },
   { type: 12, title: t("Personal data limitation"), helpText: t("What are the limits that we will always respect when using personal data? How far can we go?") },
   { type: 13, title: t("Personal data deletion"), helpText: t("After how long do we erase the data? (event, last use, contract validity, etc.) What are the elimination processes?") },

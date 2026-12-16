@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\Branch;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Branch;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -19,7 +19,7 @@ use const PHP_URL_SCHEME;
 
 final class SessionCourseManagementTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCourseListAndSettingsPreserveSessionScopeAndRelationships(): void
     {

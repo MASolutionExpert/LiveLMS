@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Prehľad';
-$strings['plugin_comment'] = 'Administratívny prehľad s bezpečnými štatistikami platformy Chamilo 2.';
+$strings['plugin_comment'] = 'Administratívny prehľad s bezpečnými štatistikami platformy LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Plugin Prehľad nie je povolený.';
 $strings['DashboardIntro'] = 'Tento prehľad zobrazuje kompaktný súhrn platformy.';
 $strings['BackToAdministration'] = 'Späť do administrácie';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktívne a neaktívne účty na platforme.';
 $strings['ContentOverview'] = 'Prehľad obsahu';
 $strings['ContentOverviewSubtitle'] = 'Hlavné vzdelávacie objekty dostupné na platforme.';
 $strings['StorageOverview'] = 'Metadáta úložiska';
-$strings['StorageOverviewSubtitle'] = 'Súbory sledované v tabuľkách zdrojov a prostriedkov Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Súbory sledované v tabuľkách zdrojov a prostriedkov LiveLMS.';
 $strings['LearningPathsDescription'] = 'Učebné cesty kurzu';
 $strings['ExercisesDescription'] = 'Cvičenia kurzu';
 $strings['CoursesDescription'] = 'Dostupné kurzy';

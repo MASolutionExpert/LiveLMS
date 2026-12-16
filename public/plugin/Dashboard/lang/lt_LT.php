@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Prietaisų skydelis';
-$strings['plugin_comment'] = 'Administravimo prietaisų skydelis su saugiomis Chamilo 2 platformos statistikomis.';
+$strings['plugin_comment'] = 'Administravimo prietaisų skydelis su saugiomis LiveLMS 2 platformos statistikomis.';
 $strings['PluginIsNotEnabled'] = 'Prietaisų skydelio įskiepis nėra įjungtas.';
 $strings['DashboardIntro'] = 'Šis prietaisų skydelis rodo glaustą platformos apžvalgą.';
 $strings['BackToAdministration'] = 'Grįžti į administravimą';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktyvios ir neaktyvios platformos paskyros.';
 $strings['ContentOverview'] = 'Turinio apžvalga';
 $strings['ContentOverviewSubtitle'] = 'Pagrindiniai mokymosi objektai, pasiekiami platformoje.';
 $strings['StorageOverview'] = 'Saugyklos metaduomenys';
-$strings['StorageOverviewSubtitle'] = 'Failai, sekami Chamilo išteklių ir išteklių lentelėse.';
+$strings['StorageOverviewSubtitle'] = 'Failai, sekami LiveLMS išteklių ir išteklių lentelėse.';
 $strings['LearningPathsDescription'] = 'Kursų mokymosi keliai';
 $strings['ExercisesDescription'] = 'Kursų užduotys';
 $strings['CoursesDescription'] = 'Galimi kursai';

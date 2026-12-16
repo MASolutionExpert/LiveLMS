@@ -2,19 +2,19 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageAttachment;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserFriendRelationType;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageAttachment;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserFriendRelationType;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
 
 /**
  * Class SocialManager.
@@ -534,7 +534,7 @@ class SocialManager extends UserManager
                 'timeout' => 10,
                 'max_redirects' => 3,
                 'headers' => [
-                    'User-Agent' => $_SERVER['HTTP_USER_AGENT'] ?? 'Chamilo',
+                    'User-Agent' => $_SERVER['HTTP_USER_AGENT'] ?? 'LiveLMS',
                 ],
             ]);
 

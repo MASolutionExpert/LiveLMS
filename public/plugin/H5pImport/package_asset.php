@@ -4,7 +4,7 @@
 $course_plugin = 'h5pimport';
 require_once __DIR__.'/config.php';
 
-use Chamilo\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
+use LiveLMS\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
 
 api_block_anonymous_users();
 api_protect_course_script();

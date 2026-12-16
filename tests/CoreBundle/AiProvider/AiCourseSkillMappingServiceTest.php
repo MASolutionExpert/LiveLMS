@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\AiProvider;
+namespace LiveLMS\Tests\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\AiProvider\AiCourseSkillMappingService;
+use LiveLMS\CoreBundle\AiProvider\AiCourseSkillMappingService;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

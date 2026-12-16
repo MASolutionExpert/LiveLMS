@@ -7,7 +7,7 @@
  * Extra field list as in 1.11.8
  */
 
-use Chamilo\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
+use LiveLMS\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
 
 die('Remove the "die()" statement on line '.__LINE__.' to execute this script'.PHP_EOL);
 require_once __DIR__.'/../../public/main/inc/global.inc.php';

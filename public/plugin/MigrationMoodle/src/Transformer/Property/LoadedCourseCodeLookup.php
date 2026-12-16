@@ -1,13 +1,13 @@
 <?php
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\CoursesTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CoursesTask;
 
 /**
  * Class LoadedCourseCodeLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedCourseCodeLookup extends LoadedKeyLookup
 {

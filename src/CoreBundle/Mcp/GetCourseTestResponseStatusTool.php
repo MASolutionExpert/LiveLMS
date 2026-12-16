@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\Service\Exercise\CourseTestResponseStatusProvider;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Service\Exercise\CourseTestResponseStatusProvider;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -74,7 +74,7 @@ final readonly class GetCourseTestResponseStatusTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The course test response status could not be loaded because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The course test response status could not be loaded because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 
@@ -120,12 +120,12 @@ final readonly class GetCourseTestResponseStatusTool
 
         $user = $this->security->getUser();
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (null === $accessUrl) {
-            throw new RuntimeException('The current Chamilo access URL could not be resolved.');
+            throw new RuntimeException('The current LiveLMS access URL could not be resolved.');
         }
 
         $course = $this->courseRelUserRepository->findTeacherCourseForUserAndAccessUrl(

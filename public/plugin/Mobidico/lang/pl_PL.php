@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Powrót do kursu';
 $strings['OpenMobidico'] = 'Otwórz Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico jest gotowe';
 $strings['MobidicoReadySubtitle'] = 'Twoja zewnętrzna sesja słownika została przygotowana.';
-$strings['MobidicoLaunchDescription'] = 'Użyj przycisku, aby otworzyć Mobidico w nowej karcie. Sesja jest generowana dla Twojego użytkownika Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Użyj przycisku, aby otworzyć Mobidico w nowej karcie. Sesja jest generowana dla Twojego użytkownika LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Jeśli nowa karta nie otworzy się automatycznie, zezwól na wyskakujące okna dla tej witryny lub użyj przycisku powyżej.';

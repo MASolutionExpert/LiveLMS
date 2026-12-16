@@ -419,7 +419,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 })
 
-// Mirrors Chamilo\CoreBundle\Entity\ExtraField's FIELD_TYPE_* constants.
+// Mirrors LiveLMS\CoreBundle\Entity\ExtraField's FIELD_TYPE_* constants.
 const SELECT_MULTIPLE = 5
 const DOUBLE_SELECT = 8
 const DIVIDER = 9

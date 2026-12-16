@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\UsergroupRelCourse;
-use Chamilo\CoreBundle\Entity\UsergroupRelSession;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\State\CourseClass\CourseClassManager;
 use CourseManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\UsergroupRelCourse;
+use LiveLMS\CoreBundle\Entity\UsergroupRelSession;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\State\CourseClass\CourseClassManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -98,7 +98,7 @@ class UserController extends AbstractController
             ['name' => get_lang('Overview'), 'url' => ''],
         ]);
 
-        return $this->render('@ChamiloCore/User/usergroup_overview.html.twig', [
+        return $this->render('@LiveLMSCore/User/usergroup_overview.html.twig', [
             'legacy_breadcrumb' => $breadcrumb,
             'courseId' => $courseId,
             'courseName' => $courseName,

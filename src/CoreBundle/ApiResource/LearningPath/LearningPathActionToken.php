@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathActionTokenProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathActionTokenProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(
@@ -32,7 +32,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 final class LearningPathActionToken
 {
     #[Groups(['learning_path_action_token:read'])]
-    public bool $allowChamiloExport = false;
+    public bool $allowLiveLMSExport = false;
 
     #[Groups(['learning_path_action_token:read'])]
     public bool $canAutoLaunch = false;

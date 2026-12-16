@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\MessageTag;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\MessageTagRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use LiveLMS\CoreBundle\Entity\MessageTag;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\MessageTagRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class MessageTagRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreateTagAndDeleteUser(): void
     {

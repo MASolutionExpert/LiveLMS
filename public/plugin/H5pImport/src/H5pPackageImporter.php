@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\H5pImport\H5pImporter;
+namespace LiveLMS\PluginBundle\H5pImport\H5pImporter;
 
-use Chamilo\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Course;
 use Exception;
 
 /**

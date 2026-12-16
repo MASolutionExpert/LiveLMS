@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\SearchController;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Tool;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Controller\SearchController;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Tool;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -33,7 +33,7 @@ final class SearchDocumentOpenUrlTest extends TestCase
         $em->expects(self::once())->method('find')->with(ResourceNode::class, 99)->willReturn($node);
         $router = $this->createMock(RouterInterface::class);
         $url = '/r/document/files/'.$uuid.'/view?cid=13&sid=7&gid=0';
-        $router->expects(self::once())->method('generate')->with('chamilo_core_resource_view', [
+        $router->expects(self::once())->method('generate')->with('livelms_core_resource_view', [
             'tool' => 'document', 'type' => 'files', 'id' => (string) $uuid, 'cid' => 13, 'sid' => 7, 'gid' => 0,
         ])->willReturn($url);
 

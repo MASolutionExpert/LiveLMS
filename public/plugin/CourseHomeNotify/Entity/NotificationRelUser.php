@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\CourseHomeNotify\Entity;
+namespace LiveLMS\PluginBundle\CourseHomeNotify\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Table(name: 'course_home_notify_notification_rel_user')]

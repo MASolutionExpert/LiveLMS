@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Traits;
+namespace LiveLMS\CoreBundle\Traits;
 
 use ApiPlatform\Metadata\ApiFilter;
-use Chamilo\CoreBundle\Filter\UserExtraFieldFilter;
+use LiveLMS\CoreBundle\Filter\UserExtraFieldFilter;
 
 /**
  * Properties to use as filters. To search by a user extra field.

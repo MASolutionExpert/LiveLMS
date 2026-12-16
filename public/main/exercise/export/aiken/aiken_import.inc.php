@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
 use PhpZip\ZipFile;
 
 const AIKEN_MAX_ARCHIVE_BYTES = 10 * 1024 * 1024;
@@ -286,7 +286,7 @@ function setExerciseInfoFromAikenText($aikenText, &$exerciseInfo): void
 }
 
 /**
- * Imports an Aiken file or AI-generated text and creates an exercise in Chamilo.
+ * Imports an Aiken file or AI-generated text and creates an exercise in LiveLMS.
  *
  * @param string|null $file Path to the Aiken file (optional)
  * @param array|null $request AI form data (optional)

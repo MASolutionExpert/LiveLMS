@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelColorTheme;
-use Chamilo\CoreBundle\Entity\ColorTheme;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelColorTheme;
+use LiveLMS\CoreBundle\Entity\ColorTheme;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 
 class ColorThemeFixtures extends Fixture implements FixtureGroupInterface
 {
@@ -28,7 +28,7 @@ class ColorThemeFixtures extends Fixture implements FixtureGroupInterface
     public function load(ObjectManager $manager): void
     {
         $existing = $manager->getRepository(ColorTheme::class)
-            ->findOneBy(['slug' => 'chamilo'])
+            ->findOneBy(['slug' => 'livelms'])
         ;
 
         if ($existing) {
@@ -36,8 +36,8 @@ class ColorThemeFixtures extends Fixture implements FixtureGroupInterface
         }
 
         $theme = (new ColorTheme())
-            ->setTitle('Chamilo')
-            ->setSlug('chamilo')
+            ->setTitle('LiveLMS')
+            ->setSlug('livelms')
             ->setVariables([
                 '--color-primary-base' => '46 117 163',
                 '--color-primary-gradient' => '-1 86 130',
@@ -65,9 +65,9 @@ class ColorThemeFixtures extends Fixture implements FixtureGroupInterface
             ])
         ;
 
-        $chamilo3Theme = (new ColorTheme())
-            ->setTitle('Chamilo3')
-            ->setSlug('chamilo3')
+        $livelms3Theme = (new ColorTheme())
+            ->setTitle('LiveLMS3')
+            ->setSlug('livelms3')
             ->setVariables([
                 '--color-primary-base' => '32 62 97',
                 '--color-primary-gradient' => '91 123 162',
@@ -103,27 +103,27 @@ class ColorThemeFixtures extends Fixture implements FixtureGroupInterface
             $manager->flush();
         }
 
-        // Chamilo3 is the new default style for fresh installs; the classic
-        // Chamilo theme is kept available (inactive) for those who prefer it.
+        // LiveLMS3 is the new default style for fresh installs; the classic
+        // LiveLMS theme is kept available (inactive) for those who prefer it.
         $accessUrlRel = (new AccessUrlRelColorTheme())
             ->setUrl($accessUrl)
             ->setColorTheme($theme)
             ->setActive(false)
         ;
 
-        $chamilo3AccessUrlRel = (new AccessUrlRelColorTheme())
+        $livelms3AccessUrlRel = (new AccessUrlRelColorTheme())
             ->setUrl($accessUrl)
-            ->setColorTheme($chamilo3Theme)
+            ->setColorTheme($livelms3Theme)
             ->setActive(true)
         ;
 
         $theme->addUrl($accessUrlRel);
-        $chamilo3Theme->addUrl($chamilo3AccessUrlRel);
+        $livelms3Theme->addUrl($livelms3AccessUrlRel);
 
         $manager->persist($theme);
         $manager->persist($accessUrlRel);
-        $manager->persist($chamilo3Theme);
-        $manager->persist($chamilo3AccessUrlRel);
+        $manager->persist($livelms3Theme);
+        $manager->persist($livelms3AccessUrlRel);
         $manager->flush();
     }
 }

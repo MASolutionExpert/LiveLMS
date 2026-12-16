@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\AdminStatistics;
+namespace LiveLMS\CoreBundle\Service\AdminStatistics;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
 use DateTimeImmutable;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;

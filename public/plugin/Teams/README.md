@@ -1,12 +1,12 @@
 # Microsoft Teams plugin
 
-This plugin provides Microsoft Teams conference integration for Chamilo through Microsoft Graph.
+This plugin provides Microsoft Teams conference integration for LiveLMS through Microsoft Graph.
 
 ## Lifecycle
 
 Install, enable, disable and configure it from **Administration > Plugins**.
 
-The plugin is a course plugin. Enabling it propagates the Teams course-tool link through Chamilo's
+The plugin is a course plugin. Enabling it propagates the Teams course-tool link through LiveLMS's
 standard plugin lifecycle; disabling or uninstalling it removes those course-tool links.
 
 Historical `ConferenceMeeting` records are intentionally kept when the plugin is uninstalled so a
@@ -33,10 +33,10 @@ The Microsoft Entra application is used in two different ways:
 1. **Application credentials** create, update and cancel Teams online meetings on behalf of the
    organizer.
 2. **Delegated sign-in for meeting organizers at Join time** verifies the organizer's Microsoft
-   identity before redirecting to the Microsoft Teams join URL. Other Chamilo users who are
+   identity before redirecting to the Microsoft Teams join URL. Other LiveLMS users who are
    authorized to join are redirected directly to the validated Teams join URL, where Microsoft
    Teams applies the tenant's guest, anonymous-user and lobby policies. No delegated access or
-   refresh token is stored by Chamilo.
+   refresh token is stored by LiveLMS.
 
 Required Microsoft Graph permissions:
 
@@ -45,10 +45,10 @@ Required Microsoft Graph permissions:
 - `User.Read` — Delegated
 
 Grant administrator consent for the application permissions. `OnlineMeetings.ReadWrite.All` also
-requires a Microsoft Teams Application Access Policy for the users that Chamilo may use as meeting
+requires a Microsoft Teams Application Access Policy for the users that LiveLMS may use as meeting
 organizers.
 
-The application must contain this **Web** redirect URI for every Chamilo host using the plugin:
+The application must contain this **Web** redirect URI for every LiveLMS host using the plugin:
 
 ```text
 https://YOUR-CHAMILO-HOST/conference/teams-auth/callback
@@ -56,15 +56,15 @@ https://YOUR-CHAMILO-HOST/conference/teams-auth/callback
 
 For meeting organizers, the Join flow uses OAuth authorization code + PKCE and a one-time session
 state. The access token is used only to call Microsoft Graph `/me` for the current join attempt and
-is not persisted. Other authorized Chamilo participants do not need a Microsoft identity in the
-organizer's tenant; Chamilo authorizes the meeting access first and then redirects them to the
+is not persisted. Other authorized LiveLMS participants do not need a Microsoft identity in the
+organizer's tenant; LiveLMS authorizes the meeting access first and then redirects them to the
 validated Teams join URL. Whether they can enter anonymously, as guests, or must sign in is decided
 by the Microsoft Teams tenant and meeting policies.
 
 `Calendars.ReadWrite` is not required. The optional course Agenda synchronization is implemented
-inside Chamilo and does not write to the organizer's Outlook calendar.
+inside LiveLMS and does not write to the organizer's Outlook calendar.
 
-## Chamilo meeting scopes
+## LiveLMS meeting scopes
 
 Available meeting scopes are:
 
@@ -83,11 +83,11 @@ Course meetings support:
 - immediate or scheduled creation;
 - editing and cancellation while the meeting is still active/future;
 - upcoming and past/cancelled history;
-- a protected Chamilo Join route for teachers and learners;
+- a protected LiveLMS Join route for teachers and learners;
 - optional course announcements with the protected Join link;
-- optional synchronization with the Chamilo course Agenda.
+- optional synchronization with the LiveLMS course Agenda.
 
-When **Add to calendar** is selected while creating a course meeting, Chamilo creates a
+When **Add to calendar** is selected while creating a course meeting, LiveLMS creates a
 `CCalendarEvent` in the same course/session/group context and stores its identifier in
 `ConferenceMeeting::calendarId`. Editing the Teams meeting updates the linked Agenda event. Cancelling
 the meeting keeps the historical Agenda entry but marks it as cancelled and removes the Join action
@@ -98,13 +98,13 @@ No Microsoft calendar permission is used for this feature.
 ## Protected invitations and calendar files
 
 The Vue UI never needs to expose the raw Microsoft `joinUrl`. Join, Copy meeting link, course
-announcements and generated `.ics` files use this protected Chamilo URL instead:
+announcements and generated `.ics` files use this protected LiveLMS URL instead:
 
 ```text
 /conference/teams-auth/join/{meetingId}
 ```
 
-That endpoint always re-checks Chamilo access before redirecting to Microsoft Teams. Meeting
+That endpoint always re-checks LiveLMS access before redirecting to Microsoft Teams. Meeting
 organizers complete the Microsoft identity check; other authorized participants are sent directly
 to the validated Teams join URL.
 

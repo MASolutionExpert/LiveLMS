@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Doctrine\Schema\PostgreSqlSchemaListener;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Schema\Table;
@@ -14,6 +13,7 @@ use Doctrine\DBAL\Schema\TableDiff;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Tools\SchemaTool;
+use LiveLMS\CoreBundle\Doctrine\Schema\PostgreSqlSchemaListener;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Throwable;
 

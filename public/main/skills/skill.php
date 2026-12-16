@@ -1,8 +1,8 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SkillLevelProfile;
-use Chamilo\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillLevelProfile;
+use LiveLMS\CoreBundle\Entity\Skill;
 
 /**
  * This script manages the skills, levels and profiles assignments.

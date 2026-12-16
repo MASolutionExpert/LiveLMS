@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -15,10 +15,10 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\State\CBlogRatingProcessor;
-use Chamilo\CoreBundle\Traits\UserTrait;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\State\CBlogRatingProcessor;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

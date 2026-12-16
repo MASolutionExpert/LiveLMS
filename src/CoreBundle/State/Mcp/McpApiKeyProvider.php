@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Mcp;
+namespace LiveLMS\CoreBundle\State\Mcp;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Mcp\McpApiKey;
-use Chamilo\CoreBundle\Service\Mcp\McpApiKeyManager;
+use LiveLMS\CoreBundle\ApiResource\Mcp\McpApiKey;
+use LiveLMS\CoreBundle\Service\Mcp\McpApiKeyManager;
 
 /**
  * @implements ProviderInterface<McpApiKey>

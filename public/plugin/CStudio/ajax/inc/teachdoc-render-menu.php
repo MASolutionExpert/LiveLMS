@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $fileSystem = Container::getAssetRepository()->getFileSystem();
 $pluginFileSystem = Container::getPluginsFileSystem();

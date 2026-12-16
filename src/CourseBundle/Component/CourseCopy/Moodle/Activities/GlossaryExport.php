@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
 
 use const PHP_EOL;
 

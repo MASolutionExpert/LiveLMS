@@ -4,31 +4,31 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\LearningPath;
+namespace LiveLMS\CoreBundle\State\LearningPath;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\LearningPath\LearningPathBuilderQuickTestInput;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathQuickTestService;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\LearningPath\LearningPathBuilderQuickTestInput;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathQuickTestService;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 
 /** @implements ProcessorInterface<LearningPathBuilderQuickTestInput, LearningPathBuilderQuickTestInput> */
 final readonly class LearningPathQuickTestProcessor implements ProcessorInterface
@@ -105,7 +105,7 @@ final readonly class LearningPathQuickTestProcessor implements ProcessorInterfac
         }
 
         $lock = new PostgreSqlAdvisoryLock($this->entityManager->getConnection());
-        $lockKey = 'chamilo:lp-quick-test:'.$sourceItemId;
+        $lockKey = 'livelms:lp-quick-test:'.$sourceItemId;
         if (!$lock->acquire($lockKey)) {
             throw new ConflictHttpException('A quick test is already being generated for this document.');
         }

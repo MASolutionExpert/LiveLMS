@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Mcp;
+namespace LiveLMS\Tests\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Mcp\CreateCourseDocumentTool;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Mcp\CreateCourseDocumentTool;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class CreateCourseDocumentToolLanguageTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testResolvesCourseDefaultAndTitles(): void
     {
@@ -24,8 +24,6 @@ final class CreateCourseDocumentToolLanguageTest extends KernelTestCase
         $tool = self::getContainer()->get(CreateCourseDocumentTool::class);
 
         $reflection = new ReflectionMethod($tool, 'resolveLanguageIsoCode');
-        $reflection->setAccessible(true);
-
         $languageRepository = self::getContainer()->get(LanguageRepository::class);
 
         foreach (['es', 'en_US', 'fr_FR'] as $courseLanguage) {

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
 
 use const ENT_QUOTES;
 use const ENT_SUBSTITUTE;
 use const PHP_EOL;
 
 /**
- * Exports all Chamilo Wiki logical pages and their complete version history
+ * Exports all LiveLMS Wiki logical pages and their complete version history
  * as one Moodle Wiki activity.
  */
 final class WikiExport extends ActivityExport
@@ -286,7 +286,7 @@ final class WikiExport extends ActivityExport
         return $html;
     }
 
-    /** Replace Chamilo /document URLs by @@PLUGINFILE@@/basename */
+    /** Replace LiveLMS /document URLs by @@PLUGINFILE@@/basename */
     private function rewriteDocUrl(string $url): string
     {
         if ($url === '' || str_contains($url, '@@PLUGINFILE@@')) {

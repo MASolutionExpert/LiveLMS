@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
@@ -14,10 +14,10 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CreateSocialPostAttachmentAction;
-use Chamilo\CoreBundle\Repository\Node\SocialPostAttachmentRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateSocialPostAttachmentAction;
+use LiveLMS\CoreBundle\Repository\Node\SocialPostAttachmentRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 

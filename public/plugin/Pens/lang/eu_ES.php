@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'PENS paketearen truke estandarraren euskarria eskaintzen du. Amaierako puntu gomendatua: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Orri honek Chamilo 2ko PENS amaierako puntuan jasotako paketeak erakusten ditu.';
+$strings['PensAdminIntro'] = 'Orri honek LiveLMS 2ko PENS amaierako puntuan jasotako paketeak erakusten ditu.';
 $strings['PensBackToPlugins'] = 'Itzuli pluginetara';
 $strings['PensNoPackages'] = 'Oraindik ez da PENS paketarik jaso.';
 

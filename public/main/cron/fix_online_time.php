@@ -20,8 +20,8 @@
  * @author Imanol Losada <imanol.losada@beeznest.com>
  * @author Julio Montoya
  */
-use Chamilo\CoreBundle\Entity\TrackEOnline;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\TrackEOnline;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Repository;
+namespace LiveLMS\Tests\CourseBundle\Repository;
 
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Repository\CForumRepository;
-use Chamilo\CourseBundle\Repository\CLpCategoryRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Repository\CForumRepository;
+use LiveLMS\CourseBundle\Repository\CLpCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class CLpRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreateWithCategory(): void
     {
@@ -38,7 +38,7 @@ class CLpRepositoryTest extends AbstractApiTest
 
         $lp = (new CLp())
             ->setTitle('lp')
-            ->setTheme('chamilo')
+            ->setTheme('livelms')
             ->setAuthor('author')
             ->setParent($course)
             ->setCreator($teacher)

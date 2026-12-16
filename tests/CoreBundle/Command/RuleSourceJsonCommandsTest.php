@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Command;
+namespace LiveLMS\Tests\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\GenericizeLegacyRuleSourcesCommand;
-use Chamilo\CoreBundle\Command\RepairGradebookStructureCommand;
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Command\GenericizeLegacyRuleSourcesCommand;
+use LiveLMS\CoreBundle\Command\RepairGradebookStructureCommand;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionClassConstant;
 use ReflectionMethod;
 use stdClass;
@@ -23,7 +23,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class RuleSourceJsonCommandsTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const ITEM_TYPE = 998;
 

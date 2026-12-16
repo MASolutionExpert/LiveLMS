@@ -1,0 +1,109 @@
+name: LiveLMS backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: livelms-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: PHP 8.5 · PostgreSQL 18 · PHPUnit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      APP_ENV: test
+      APP_DEBUG: '1'
+      APP_SECRET: livelms-ci-test-secret
+      DATABASE_HOST: 127.0.0.1
+      DATABASE_PORT: '5432'
+      DATABASE_NAME: livelms_pg_migration
+      DATABASE_USER: livelms_app
+      DATABASE_PASSWORD: ci_password
+      DATABASE_SERVER_VERSION: '18'
+      LIVELMS_UPDATE_MANIFEST_URL: ''
+      LIVELMS_UPDATE_TRUSTED_MINISIGN_KEYS: ''
+      LIVELMS_UPDATE_DEVELOPMENT_TOOLS: 'false'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: apcu, bcmath, curl, gd, intl, ldap, mbstring, opcache, pdo_pgsql, pgsql, redis, soap, xsl, zip
+          tools: composer:2
+          coverage: none
+          ini-values: memory_limit=1024M, max_execution_time=600
+
+      - name: Install PHP dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Create restricted PostgreSQL test role and database
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE livelms_app LOGIN PASSWORD 'ci_password';
+          CREATE DATABASE livelms_pg_migration_test OWNER livelms_app;
+          SQL
+          psql -h 127.0.0.1 -U postgres -d livelms_pg_migration_test -v ON_ERROR_STOP=1 -c 'CREATE EXTENSION IF NOT EXISTS citext;'
+
+      - name: Create current PostgreSQL schema
+        run: |
+          php bin/console doctrine:schema:create --env=test --no-interaction
+          php bin/console doctrine:migrations:migrate --env=test --no-interaction
+          php bin/console doctrine:schema:validate --env=test --no-interaction
+
+      - name: Load isolated test fixtures
+        run: php bin/console doctrine:fixtures:load --no-interaction --no-debug
+
+      - name: Validate Composer platform
+        run: |
+          composer validate --no-check-publish --no-interaction
+          composer check-platform-reqs
+
+      - name: Lint YAML and Symfony containers
+        run: |
+          php bin/console lint:yaml config .github --parse-tags
+          php bin/console lint:container --env=test --no-interaction
+          php bin/console lint:container --env=prod --no-interaction
+
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit -c phpunit.ci.xml.dist --no-coverage
+
+      - name: Check patch formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            git diff --check "origin/${GITHUB_BASE_REF}...HEAD"
+          else
+            git diff --check HEAD^ HEAD
+          fi

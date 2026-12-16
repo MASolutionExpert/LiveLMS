@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -33,7 +33,7 @@ final readonly class UpdateCourseSettingsTool
      */
     #[McpTool(
         name: 'update_course_settings',
-        description: 'Edit safe settings of an existing course managed by the authenticated teacher. Supports title, language, description, visual code and visibility. Language accepts either a Chamilo language code or a language name.',
+        description: 'Edit safe settings of an existing course managed by the authenticated teacher. Supports title, language, description, visual code and visibility. Language accepts either a LiveLMS language code or a language name.',
     )]
     public function updateCourseSettings(
         int $courseId,
@@ -69,7 +69,7 @@ final readonly class UpdateCourseSettingsTool
                 }
                 $resolvedLanguage = $this->languageRepository->findOneAvailableByTitleOrCode($language);
                 if (!$resolvedLanguage instanceof Language) {
-                    throw new InvalidArgumentException(\sprintf('The course language "%s" is not available in Chamilo.', $language));
+                    throw new InvalidArgumentException(\sprintf('The course language "%s" is not available in LiveLMS.', $language));
                 }
                 if ($resolvedLanguage->getIsocode() !== $course->getCourseLanguage()) {
                     $course->setCourseLanguageEntity($resolvedLanguage);
@@ -101,7 +101,7 @@ final readonly class UpdateCourseSettingsTool
 
             if (null !== $visibility) {
                 if (!\in_array($visibility, [0, 1, 2, 3, 4], true)) {
-                    throw new InvalidArgumentException('The visibility must be one of the valid Chamilo course visibility values: 0, 1, 2, 3 or 4.');
+                    throw new InvalidArgumentException('The visibility must be one of the valid LiveLMS course visibility values: 0, 1, 2, 3 or 4.');
                 }
                 if ($visibility !== $course->getVisibility()) {
                     $course->setVisibility($visibility);
@@ -128,7 +128,7 @@ final readonly class UpdateCourseSettingsTool
                     'description' => $course->getDescription(),
                     'visibility' => $course->getVisibility(),
                     'url' => $this->urlGenerator->generate(
-                        'chamilo_core_course_home',
+                        'livelms_core_course_home',
                         ['cid' => $course->getId()],
                         UrlGeneratorInterface::ABSOLUTE_URL,
                     ),
@@ -139,7 +139,7 @@ final readonly class UpdateCourseSettingsTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The course settings could not be updated because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The course settings could not be updated because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\CoreBundle\Service\HotPotatoes;
 
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

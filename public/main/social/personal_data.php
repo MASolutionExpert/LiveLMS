@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\LegalRepository;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\LegalRepository;
 
 $cidReset = true;
 
@@ -402,7 +402,7 @@ $personalData['data'] = $personalDataContent;
 
 $em = Database::getManager();
 /** @var LegalRepository $legalTermsRepo */
-$legalTermsRepo = $em->getRepository(\Chamilo\CoreBundle\Entity\Legal::class);
+$legalTermsRepo = $em->getRepository(\LiveLMS\CoreBundle\Entity\Legal::class);
 // Get data about the treatment of data
 $treatmentTypes = LegalManager::getTreatmentTypeList();
 

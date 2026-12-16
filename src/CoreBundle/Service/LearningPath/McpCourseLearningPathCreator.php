@@ -4,35 +4,35 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\LearningPath;
+namespace LiveLMS\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Mcp\CreateCourseDocumentTool;
-use Chamilo\CoreBundle\Service\Exercise\AiCourseTestGenerator;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use InvalidArgumentException;
 use learnpath;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Mcp\CreateCourseDocumentTool;
+use LiveLMS\CoreBundle\Service\Exercise\AiCourseTestGenerator;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Mcp\Server\ClientGateway;
 use RuntimeException;
 use Throwable;
 
 /**
  * Persists a learning path from pages fully authored by the MCP client
- * (page HTML and, optionally, mini-test questions). Chamilo does not call
+ * (page HTML and, optionally, mini-test questions). LiveLMS does not call
  * any AI provider here — it only validates and stores what it is given.
  */
 final readonly class McpCourseLearningPathCreator
@@ -184,7 +184,7 @@ final readonly class McpCourseLearningPathCreator
                 $document = $documentResult['document'];
                 $documentId = (int) $document['document_id'];
                 if ($documentId <= 0) {
-                    throw new RuntimeException('Chamilo returned an invalid document ID.');
+                    throw new RuntimeException('LiveLMS returned an invalid document ID.');
                 }
                 $documentTitle = trim((string) ($document['title'] ?? $pageTitle));
                 if ('' === $documentTitle) {
@@ -232,14 +232,14 @@ final readonly class McpCourseLearningPathCreator
                     );
                     $quizId = (int) $test['quiz_id'];
                     if ($quizId <= 0) {
-                        throw new RuntimeException('Chamilo returned an invalid mini-test ID.');
+                        throw new RuntimeException('LiveLMS returned an invalid mini-test ID.');
                     }
                     $createdQuizIds[] = $quizId;
 
                     foreach ($test['questions'] as $createdQuestion) {
                         $questionId = (int) ($createdQuestion['question_id'] ?? 0);
                         if ($questionId <= 0) {
-                            throw new RuntimeException('Chamilo returned an invalid mini-test question ID.');
+                            throw new RuntimeException('LiveLMS returned an invalid mini-test question ID.');
                         }
 
                         $createdQuestionIds[] = $questionId;

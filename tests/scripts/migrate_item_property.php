@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\ResourceRight;
-use Chamilo\MediaBundle\Entity\Media;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\ResourceRight;
+use LiveLMS\MediaBundle\Entity\Media;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
 
 /**
  * Migrate content from c_item_property and c_document tables to the new "Resource" system.

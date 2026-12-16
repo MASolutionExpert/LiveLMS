@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\Zoom;
+namespace LiveLMS\PluginBundle\Zoom;
 
-use Chamilo\PluginBundle\Zoom\API\RecordingMeeting;
+use LiveLMS\PluginBundle\Zoom\API\RecordingMeeting;
 use Database;
 use DateInterval;
 use DateTime;

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Serializer;
+namespace LiveLMS\CoreBundle\Serializer;
 
 use ArrayObject;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CourseBundle\Entity\CStudentPublicationComment;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationComment;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
@@ -17,7 +17,7 @@ final class StudentPublicationCommentAiAssistedNormalizer implements NormalizerA
 {
     use NormalizerAwareTrait;
 
-    private const string ALREADY_CALLED = 'chamilo_work_comment_ai_assisted_normalizer_called';
+    private const string ALREADY_CALLED = 'livelms_work_comment_ai_assisted_normalizer_called';
     private const string HANDLER = 'work_corrections_comment';
 
     public function __construct(

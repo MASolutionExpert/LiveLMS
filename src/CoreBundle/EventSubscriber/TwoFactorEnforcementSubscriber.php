@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorAudit;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authentication\Token\JWTUserToken;
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\Token\JWTPostAuthenticationToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorAudit;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -23,7 +23,7 @@ use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;
 
 final class TwoFactorEnforcementSubscriber implements EventSubscriberInterface
 {
-    public const string BLOCKED_HEADER = 'X-Chamilo-Two-Factor-Blocked';
+    public const string BLOCKED_HEADER = 'X-LiveLMS-Two-Factor-Blocked';
 
     public function __construct(
         private readonly TwoFactorPolicy $policy,
@@ -80,7 +80,7 @@ final class TwoFactorEnforcementSubscriber implements EventSubscriberInterface
         $legacy = $request->request->getBoolean('load_legacy');
         // Apache/PHP-FPM may forward an empty Authorization header for a browser session.
         $bearer = '' !== trim((string) $request->headers->get('Authorization', ''))
-            || '' !== trim((string) $request->headers->get('X-Chamilo-Api-Key', ''))
+            || '' !== trim((string) $request->headers->get('X-LiveLMS-Api-Key', ''))
             || $token instanceof JWTPostAuthenticationToken || $token instanceof JWTUserToken;
         if (!$legacy && !$bearer && \in_array($route, ['logout', 'login_json', 'login_ldap_check', 'login_2fa'], true)) {
             return;
@@ -91,8 +91,8 @@ final class TwoFactorEnforcementSubscriber implements EventSubscriberInterface
         if ($bearer) {
             // Only explicitly authenticated opaque credentials can be used after enrolment.
             // JWTs do not yet carry a verified MFA claim; fail closed.
-            $opaque = true === $request->attributes->get('_chamilo_external_api_key_authenticated')
-                || \in_array($request->attributes->get('_chamilo_mcp_auth_source'), ['api_key', 'oauth'], true);
+            $opaque = true === $request->attributes->get('_livelms_external_api_key_authenticated')
+                || \in_array($request->attributes->get('_livelms_mcp_auth_source'), ['api_key', 'oauth'], true);
             if ($opaque && $this->policy->enrolled($user)) {
                 return;
             }

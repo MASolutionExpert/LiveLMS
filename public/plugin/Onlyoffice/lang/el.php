@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Ο συνδετήρας ONLYOFFICE σάς επιτρέπει να προβάλετε, να επεξεργαστείτε και να συνεργαστείτε σε έγγραφα κειμένου, υπολογιστικά φύλλα και παρουσιάσεις στο Chamilo χρησιμοποιώντας έγγραφα ONLYOFFICE.';
+$strings['plugin_comment'] = 'Ο συνδετήρας ONLYOFFICE σάς επιτρέπει να προβάλετε, να επεξεργαστείτε και να συνεργαστείτε σε έγγραφα κειμένου, υπολογιστικά φύλλα και παρουσιάσεις στο LiveLMS χρησιμοποιώντας έγγραφα ONLYOFFICE.';
 $strings['enable_onlyoffice_plugin'] = 'Ενεργοποίηση';
 $strings['document_server_url'] = 'Διεύθυνση ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Μυστικό κλειδί (αφήστε κενό για απενεργοποίηση)';

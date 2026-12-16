@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
 
 class Link extends AbstractTool implements ToolInterface
 {

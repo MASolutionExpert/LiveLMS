@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookAchievementAction;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookScoreLog;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookSkillAwarder;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookAchievementAction;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookScoreLog;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookSkillAwarder;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

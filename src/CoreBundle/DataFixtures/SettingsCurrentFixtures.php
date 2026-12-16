@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
 
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
@@ -28,7 +28,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
         'cron_remind_course_finished_activate',
         'cron_remind_course_expiration_frequency',
         'cron_remind_course_expiration_activate',
-        'donotlistcampus',
         'server_type',
         'session_admin_access_to_all_users_on_all_urls',
         'split_users_upload_directory',
@@ -180,12 +179,12 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'split_users_upload_directory',
                     'title' => "Split users' upload directory",
-                    'comment' => "On high-load portals, where a lot of users are registered and send their pictures, the upload directory (main/upload/users/) might contain too many files for the filesystem to handle (it has been reported with more than 36000 files on a Debian server). Changing this option will enable a one-level splitting of the directories in the upload directory. 9 directories will be used in the base directory and all subsequent users' directories will be stored into one of these 9 directories. The change of this option will not affect the directories structure on disk, but will affect the behaviour of the Chamilo code, so if you change this option, you have to create the new directories and move the existing directories by yourself on te server. Be aware that when creating and moving those directories, you will have to move the directories of users 1 to 9 into subdirectories of the same name. If you are not sure about this option, it is best not to activate it.",
+                    'comment' => "On high-load portals, where a lot of users are registered and send their pictures, the upload directory (main/upload/users/) might contain too many files for the filesystem to handle (it has been reported with more than 36000 files on a Debian server). Changing this option will enable a one-level splitting of the directories in the upload directory. 9 directories will be used in the base directory and all subsequent users' directories will be stored into one of these 9 directories. The change of this option will not affect the directories structure on disk, but will affect the behaviour of the LiveLMS code, so if you change this option, you have to create the new directories and move the existing directories by yourself on te server. Be aware that when creating and moving those directories, you will have to move the directories of users 1 to 9 into subdirectories of the same name. If you are not sure about this option, it is best not to activate it.",
                 ],
                 [
                     'name' => 'user_selected_theme',
                     'title' => 'User theme selection',
-                    'comment' => 'Allow users to select their own visual theme in their profile. This will change the look of Chamilo for them, but will leave the default style of the portal intact. If a specific course or session has a specific theme assigned, it will have priority over user-defined themes.',
+                    'comment' => 'Allow users to select their own visual theme in their profile. This will change the look of LiveLMS for them, but will leave the default style of the portal intact. If a specific course or session has a specific theme assigned, it will have priority over user-defined themes.',
                 ],
                 [
                     'name' => 'allow_users_to_change_email_with_no_password',
@@ -392,7 +391,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'allow_course_theme',
                     'title' => 'Allow course themes',
-                    'comment' => "Allows course graphical themes and makes it possible to change the style sheet used by a course to any of the possible style sheets available to Chamilo. When a user enters the course, the style sheet of the course will have priority over the user's own style sheet and the platform's default style sheet.",
+                    'comment' => "Allows course graphical themes and makes it possible to change the style sheet used by a course to any of the possible style sheets available to LiveLMS. When a user enters the course, the style sheet of the course will have priority over the user's own style sheet and the platform's default style sheet.",
                 ],
                 [
                     'name' => 'breadcrumbs_course_homepage',
@@ -448,12 +447,12 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'course_validation',
                     'title' => 'Courses validation',
-                    'comment' => "When the 'Courses validation' feature is enabled, a teacher is not able to create a course alone. He/she fills a course request. The platform administrator reviews the request and approves it or rejects it.<br />This feature relies on automated e-mail messaging; set Chamilo to access an e-mail server and to use a dedicated an e-mail account.",
+                    'comment' => "When the 'Courses validation' feature is enabled, a teacher is not able to create a course alone. He/she fills a course request. The platform administrator reviews the request and approves it or rejects it.<br />This feature relies on automated e-mail messaging; set LiveLMS to access an e-mail server and to use a dedicated an e-mail account.",
                 ],
                 [
                     'name' => 'course_validation_terms_and_conditions_url',
                     'title' => 'Course validation - a link to the terms and conditions',
-                    'comment' => "This is the URL to the 'Terms and Conditions' document that is valid for making a course request. If the address is set here, the user should read and agree with these terms and conditions before sending a course request.<br />If you enable Chamilo's 'Terms and Conditions' module and if you want its URL to be used, then leave this setting empty.",
+                    'comment' => "This is the URL to the 'Terms and Conditions' document that is valid for making a course request. If the address is set here, the user should read and agree with these terms and conditions before sending a course request.<br />If you enable LiveLMS's 'Terms and Conditions' module and if you want its URL to be used, then leave this setting empty.",
                 ],
                 [
                     'name' => 'courses_default_creation_visibility',
@@ -535,7 +534,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'enabled_wiris',
                     'title' => 'WIRIS mathematical editor',
-                    'comment' => "Enable WIRIS mathematical editor. Installing this plugin you get WIRIS editor and WIRIS CAS.<br/>This activation is not fully realized unless it has been previously downloaded the <a href='http://www.wiris.com/es/plugins3/ckeditor/download' target='_blank'>PHP plugin for CKeditor WIRIS</a> and unzipped its contents in the Chamilo's directory main/inc/lib/javascript/ckeditor/plugins/.<br/>This is necessary because Wiris is proprietary software and his services are <a href='http://www.wiris.com/store/who-pays' target='_blank'>commercial</a>. To make adjustments to the plugin, edit configuration.ini file or replace his content by the file configuration.ini.default shipped with Chamilo.",
+                    'comment' => "Enable WIRIS mathematical editor. Installing this plugin you get WIRIS editor and WIRIS CAS.<br/>This activation is not fully realized unless it has been previously downloaded the <a href='http://www.wiris.com/es/plugins3/ckeditor/download' target='_blank'>PHP plugin for CKeditor WIRIS</a> and unzipped its contents in the LiveLMS's directory main/inc/lib/javascript/ckeditor/plugins/.<br/>This is necessary because Wiris is proprietary software and his services are <a href='http://www.wiris.com/store/who-pays' target='_blank'>commercial</a>. To make adjustments to the plugin, edit configuration.ini file or replace his content by the file configuration.ini.default shipped with LiveLMS.",
                 ],
                 [
                     'name' => 'force_wiki_paste_as_plain_text',
@@ -1100,11 +1099,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'comment' => 'JSON configuration for Push notifications integration.',
                 ],
                 [
-                    'name' => 'donotlistcampus',
-                    'title' => 'Do not list this campus on chamilo.org',
-                    'comment' => 'By default, Chamilo portals are automatically registered in a public list at chamilo.org, just using the title you gave to this portal (not the URL nor any private data). Check this box to avoid having the title of your portal appear.',
-                ],
-                [
                     'name' => 'timezone',
                     'title' => 'Default timezone',
                     'comment' => 'Select the default timezone for this portal. This will help set the timezone (if the feature is enabled) for each new user or for any user that has not set a specific timezone yet. Timezones help show all time-related information on screen in the specific timezone of each user.',
@@ -1132,7 +1126,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'site_name',
                     'title' => 'E-learning portal name',
-                    'comment' => 'The Name of your Chamilo Portal (appears in the header)',
+                    'comment' => 'The Name of your LiveLMS Portal (appears in the header)',
                 ],
                 [
                     'name' => 'use_custom_pages',
@@ -1147,7 +1141,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'cookie_warning',
                     'title' => 'Cookie privacy notification',
-                    'comment' => 'If enabled, this option shows a banner on top of your platform that asks users to acknowledge that the platform is using cookies necessary to provide the user experience. The banner can easily be acknowledged and hidden by the user. This allows Chamilo to comply with EU web cookies regulations.',
+                    'comment' => 'If enabled, this option shows a banner on top of your platform that asks users to acknowledge that the platform is using cookies necessary to provide the user experience. The banner can easily be acknowledged and hidden by the user. This allows LiveLMS to comply with EU web cookies regulations.',
                 ],
                 [
                     'name' => 'institution_address',
@@ -1459,7 +1453,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'meta_twitter_site',
                     'title' => 'X Site account',
-                    'comment' => 'The X Site account (e.g. @chamilo_news) represents your site or organization. Set it to include the site account in X card metadata.',
+                    'comment' => 'The X Site account (e.g. @livelms_news) represents your site or organization. Set it to include the site account in X card metadata.',
                 ],
                 [
                     'name' => 'meta_description',
@@ -1469,7 +1463,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'meta_image_path',
                     'title' => 'Meta image path',
-                    'comment' => 'This image path points to a file inside your Chamilo directory (e.g. home/image.png) that can be displayed in an X card or an Open Graph card when sharing a link to your LMS. The receiving service may crop the image.',
+                    'comment' => 'This image path points to a file inside your LiveLMS directory (e.g. home/image.png) that can be displayed in an X card or an Open Graph card when sharing a link to your LMS. The receiving service may crop the image.',
                 ],
                 [
                     'name' => 'meta_title',
@@ -1481,14 +1475,14 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'allow_delete_attendance',
                     'title' => 'Attendances: enable deletion',
-                    'comment' => 'The default behaviour in Chamilo is to hide attendance sheets instead of deleting them, just in case the teacher would do it by mistake. Enable this option to allow teachers to *really* delete attendance sheets.',
+                    'comment' => 'The default behaviour in LiveLMS is to hide attendance sheets instead of deleting them, just in case the teacher would do it by mistake. Enable this option to allow teachers to *really* delete attendance sheets.',
                 ],
             ],
             'webservice' => [
                 [
                     'name' => 'webservice_return_user_field',
                     'title' => 'Webservices return user field',
-                    'comment' => "Ask REST webservices (v2.php) to return another identifier for fields related to user ID. This is useful if the external system doesn't really deal with user IDs as they are in Chamilo, as it helps the external system match the user data return with some external data that is know to Chamilo. For example, if you use an external authentication system, you can return the extra field used to match the user with the external authentication system rather than user.id.",
+                    'comment' => "Ask REST webservices (v2.php) to return another identifier for fields related to user ID. This is useful if the external system doesn't really deal with user IDs as they are in LiveLMS, as it helps the external system match the user data return with some external data that is know to LiveLMS. For example, if you use an external authentication system, you can return the extra field used to match the user with the external authentication system rather than user.id.",
                 ],
                 [
                     'name' => 'webservice_enable_adminonly_api',
@@ -1507,7 +1501,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 ],
                 [
                     'name' => 'messaging_allow_send_push_notification',
-                    'title' => 'Allow Push Notifications to the Chamilo Messaging mobile app',
+                    'title' => 'Allow Push Notifications to the LiveLMS Messaging mobile app',
                     'comment' => "Send Push Notifications by Google's Firebase Console",
                 ],
                 [
@@ -1559,7 +1553,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'show_link_bug_notification',
                     'title' => 'Show link to report bug',
-                    'comment' => 'Show a link in the header to report a bug inside of our support platform (http://support.chamilo.org). When clicking on the link, the user is sent to the support platform, on a wiki page that describes the bug reporting process.',
+                    'comment' => 'Show a link in the header to report a bug inside of our support platform (https://github.com/MASolutionExpert/LiveLMS/issues). When clicking on the link, the user is sent to the support platform, on a wiki page that describes the bug reporting process.',
                 ],
                 [
                     'name' => 'show_link_ticket_notification',
@@ -1584,7 +1578,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'ticket_warn_admin_no_user_in_category',
                     'title' => 'Send alert to administrators if tickets category has no one in charge',
-                    'comment' => "Send a warning message (e-mail and Chamilo message) to all administrators if there's not a user assigned to a category.",
+                    'comment' => "Send a warning message (e-mail and LiveLMS message) to all administrators if there's not a user assigned to a category.",
                 ],
             ],
         ];
@@ -1968,20 +1962,10 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'comment' => 'Enable this option to allow multiple system users for anonymous users. This is useful when using this platform as a public showroom for some courses. Having multiple anonymous users will let tracking work for the duration of the experience for several users without mixing their data (which could otherwise confuse them).',
                 ],
                 [
-                    'name' => 'chamilo_latest_news',
-                    'title' => 'Latest news',
-                    'comment' => 'Get the latest news from Chamilo, including security vulnerabilities and events, directly inside your administration panel. These pieces of news will be checked on the Chamilo news server every time you load the administration page and are only visible to administrators.',
-                ],
-                [
                     'name' => 'automatic_update_checks',
                     'title' => 'Automatic update checks',
-                    'comment' => 'Allow the administration news block to check the official updater manifest for available releases. This does not register the portal or send installation statistics.',
+                    'comment' => 'Check the configured LiveLMS signed release channel when an update manifest and trusted key are configured. No installation statistics are sent.',
                     'selected_value' => 'false',
-                ],
-                [
-                    'name' => 'chamilo_support',
-                    'title' => 'Chamilo support block',
-                    'comment' => 'Get pro tips and an easy way to contact official service providers for professional support, directly from the makers of Chamilo. This block appears on your administration page, is only visible by administrators, and refreshes every time you load the administration page.',
                 ],
                 [
                     'name' => 'send_inscription_notification_to_general_admin_only',
@@ -2112,7 +2096,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'video_features',
                     'title' => 'Video features',
-                    'comment' => "Array of extra features you can enable for the video player in Chamilo. Options include 'speed', which allows you to change the playback speed of a video.",
+                    'comment' => "Array of extra features you can enable for the video player in LiveLMS. Options include 'speed', which allows you to change the playback speed of a video.",
                 ],
                 [
                     'name' => 'documents_custom_cloud_link_list',
@@ -2191,7 +2175,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'hide_main_navigation_menu',
                     'title' => 'Hide main navigation menu',
-                    'comment' => 'When using Chamilo for a specific purpose (like one massive online exam), you might want to reduce distraction even more by removing the side menu.',
+                    'comment' => 'When using LiveLMS for a specific purpose (like one massive online exam), you might want to reduce distraction even more by removing the side menu.',
                 ],
                 [
                     'name' => 'order_user_list_by_official_code',
@@ -2243,7 +2227,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'translate_html',
                     'title' => 'Support multi-language HTML content',
-                    'comment' => 'If enabled, this option allows users to use a ‘lang’ attribute in HTML elements to define the langage the content of that element is written in. Enable multiple elements with different ‘lang’ attributes and Chamilo will display the content in the langage of the user only.',
+                    'comment' => 'If enabled, this option allows users to use a ‘lang’ attribute in HTML elements to define the langage the content of that element is written in. Enable multiple elements with different ‘lang’ attributes and LiveLMS will display the content in the langage of the user only.',
                 ],
                 [
                     'name' => 'video_context_menu_hidden',
@@ -2258,7 +2242,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'etherpad_enabled',
                     'title' => 'Enable Etherpad for Wiki editing',
-                    'comment' => 'Use Etherpad as the collaborative editor for existing Wiki pages. Etherpad must be exposed on the same origin as Chamilo for secure embedded sessions.',
+                    'comment' => 'Use Etherpad as the collaborative editor for existing Wiki pages. Etherpad must be exposed on the same origin as LiveLMS for secure embedded sessions.',
                 ],
                 [
                     'name' => 'etherpad_url',
@@ -2268,7 +2252,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'etherpad_api_key',
                     'title' => 'Etherpad API key',
-                    'comment' => 'API key used by Chamilo to create pads, sessions and synchronize Wiki content. Configure Etherpad to accept API-key authentication.',
+                    'comment' => 'API key used by LiveLMS to create pads, sessions and synchronize Wiki content. Configure Etherpad to accept API-key authentication.',
                 ],
             ],
             'chat' => [
@@ -2307,7 +2291,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'platform_logo_url',
                     'title' => 'URL for alternative platform logo',
-                    'comment' => 'Replaces the Chamilo logo by loading a (possibly remote) URL. Make sure this is allowed by your security policies.',
+                    'comment' => 'Replaces the LiveLMS logo by loading a (possibly remote) URL. Make sure this is allowed by your security policies.',
                 ],
                 [
                     'name' => 'portfolio_advanced_sharing',
@@ -2420,9 +2404,9 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'comment' => 'When exporting a LP, all files and folders in the same path of an html will be exported too.',
                 ],
                 [
-                    'name' => 'allow_lp_chamilo_export',
-                    'title' => 'Export learning paths in the Chamilo backup format',
-                    'comment' => 'Enable the possibility to export any of your learning paths in a Chamilo course backup format.',
+                    'name' => 'allow_lp_livelms_export',
+                    'title' => 'Export learning paths in the LiveLMS backup format',
+                    'comment' => 'Enable the possibility to export any of your learning paths in a LiveLMS course backup format.',
                 ],
                 [
                     'name' => 'allow_teachers_to_access_blocked_lp_by_prerequisite',
@@ -2432,7 +2416,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'disable_js_in_lp_view',
                     'title' => 'Disable JS in learning paths view',
-                    'comment' => 'Disable JS files that Chamilo usually adds to HTML files in the learning path (while displaying them).',
+                    'comment' => 'Disable JS files that LiveLMS usually adds to HTML files in the learning path (while displaying them).',
                 ],
                 [
                     'name' => 'hide_accessibility_label_on_lp_item',
@@ -2472,7 +2456,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'allow_htaccess_import_from_scorm',
                     'title' => 'Allow .htaccess from SCORM packages',
-                    'comment' => 'Normally, all .htaccess files are filtered and removed when importing content in Chamilo. This feature allows .htaccess to be imported if it is present in a SCORM package.',
+                    'comment' => 'Normally, all .htaccess files are filtered and removed when importing content in LiveLMS. This feature allows .htaccess to be imported if it is present in a SCORM package.',
                 ],
                 [
                     'name' => 'allow_import_scorm_package_in_course_builder',
@@ -2587,12 +2571,12 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'scorm_complete_on_leave_when_incomplete',
                     'title' => 'Complete SCO on leave when status stays incomplete',
-                    'comment' => "Some SCORM packages only ever call LMSSetValue(cmi.core.lesson_status, 'incomplete') once and never send a real terminal status nor a meaningful LMSFinish(). Enable this to let Chamilo treat that lingering 'incomplete' the same as no status at all, resolving completion when the learner leaves the SCO.",
+                    'comment' => "Some SCORM packages only ever call LMSSetValue(cmi.core.lesson_status, 'incomplete') once and never send a real terminal status nor a meaningful LMSFinish(). Enable this to let LiveLMS treat that lingering 'incomplete' the same as no status at all, resolving completion when the learner leaves the SCO.",
                 ],
                 [
                     'name' => 'scorm_lms_update_sco_status_all_time',
                     'title' => 'Update SCO status autonomously',
-                    'comment' => 'If the SCO is not sending a status, take over and update the status based on what can be observed in Chamilo.',
+                    'comment' => 'If the SCO is not sending a status, take over and update the status based on what can be observed in LiveLMS.',
                 ],
                 [
                     'name' => 'scorm_upload_from_cache',
@@ -2612,7 +2596,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'show_invisible_lp_in_course_home',
                     'title' => 'Display link to learning path on course home when invisible',
-                    'comment' => 'If a learning path is set to invisible but the teacher or tutor decided to make it available from the course homepage, this option prevents Chamilo from hiding the link on the course homepage.',
+                    'comment' => 'If a learning path is set to invisible but the teacher or tutor decided to make it available from the course homepage, this option prevents LiveLMS from hiding the link on the course homepage.',
                 ],
                 [
                     'name' => 'student_follow_page_add_LP_acquisition_info',
@@ -2664,7 +2648,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'allow_edit_exercise_in_lp',
                     'title' => 'Allow teachers to edit tests in learning paths',
-                    'comment' => 'By default, Chamilo prevents you from editing tests that are included inside a learning path. This is to avoid changes that would affect learners (past and future) differently regarding the results and/or progress in the learning path. This option allows teachers to bypass this restriction.',
+                    'comment' => 'By default, LiveLMS prevents you from editing tests that are included inside a learning path. This is to avoid changes that would affect learners (past and future) differently regarding the results and/or progress in the learning path. This option allows teachers to bypass this restriction.',
                 ],
                 [
                     'name' => 'allow_exercise_categories',
@@ -2694,7 +2678,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'allow_quiz_question_feedback',
                     'title' => 'Add question feedback if incorrect answer',
-                    'comment' => 'By default, Chamilo allows you to show feedback on each answer in a question. With this option, an additional field is created to provide pre-defined feedback to the whole question. This feedback will only appear if the user answered incorrectly.',
+                    'comment' => 'By default, LiveLMS allows you to show feedback on each answer in a question. With this option, an additional field is created to provide pre-defined feedback to the whole question. This feedback will only appear if the user answered incorrectly.',
                 ],
                 [
                     'name' => 'allow_quiz_results_page_config',
@@ -2914,7 +2898,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'show_exercise_question_certainty_ribbon_result',
                     'title' => 'Show score for certainty degree questions',
-                    'comment' => 'By default, Chamilo does not show a score for the certainty degree question types.',
+                    'comment' => 'By default, LiveLMS does not show a score for the certainty degree question types.',
                 ],
                 [
                     'name' => 'show_exercise_session_attempts_in_base_course',
@@ -3244,12 +3228,12 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'enable_inbound_mail',
                     'title' => 'Allow e-mail replies to messages',
-                    'comment' => 'Allow recipients of direct message notifications to reply by e-mail. Incoming messages must be routed to the Chamilo inbound-mail command by the mail infrastructure.',
+                    'comment' => 'Allow recipients of direct message notifications to reply by e-mail. Incoming messages must be routed to the LiveLMS inbound-mail command by the mail infrastructure.',
                 ],
                 [
                     'name' => 'inbound_mail_address',
                     'title' => 'Inbound e-mail address',
-                    'comment' => 'Base address used for reply routing, for example replies@example.com. Chamilo adds a unique recipient token using plus addressing.',
+                    'comment' => 'Base address used for reply routing, for example replies@example.com. LiveLMS adds a unique recipient token using plus addressing.',
                 ],
                 [
                     'name' => 'inbound_mail_dsn',
@@ -3370,7 +3354,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'proxy_settings',
                     'title' => 'Proxy settings',
-                    'comment' => 'Some features of Chamilo will connect to the exterior from the server. For example to make sure an external content exists when creating a link or showing an embedded page in the learning path. If your Chamilo server uses a proxy to get out of its network, this would be the place to configure it.',
+                    'comment' => 'Some features of LiveLMS will connect to the exterior from the server. For example to make sure an external content exists when creating a link or showing an embedded page in the learning path. If your LiveLMS server uses a proxy to get out of its network, this would be the place to configure it.',
                 ],
                 [
                     'name' => 'force_password_change_after_admin_reset',
@@ -3420,7 +3404,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'content_security_policy_mode',
                     'title' => 'Content Security Policy mode',
-                    'comment' => 'Disabled preserves existing behavior. Report only observes violations without blocking. Enforce applies the configured policy. Start with Report only on a test portal. The policy applies to pages using the shared Chamilo layout.',
+                    'comment' => 'Disabled preserves existing behavior. Report only observes violations without blocking. Enforce applies the configured policy. Start with Report only on a test portal. The policy applies to pages using the shared LiveLMS layout.',
                     'selected_value' => 'disabled',
                 ],
                 [
@@ -3466,7 +3450,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'security_x_frame_options',
                     'title' => 'X-Frame-Options',
-                    'comment' => "X-Frame-Options tells the browser whether you want to allow your site to be framed or not. By preventing a browser from framing your site you can defend against attacks like clickjacking. If defining a URL here, it should define the URL(s) from which your content should be visible, not the URLs from which your site accepts content. For example, if your main URL (root_web above) is https://11.chamilo.org/, then this setting should be: 'ALLOW-FROM https://11.chamilo.org'. These headers only apply to pages where Chamilo is responsible of the HTTP headers generation (i.e. '.php' files). It does not apply to static files. If playing with this feature, make sure you also update your web server configuration to add the right headers for static files. See CDN configuration documentation above (search for 'add_header') for more information. Recommended (strict) value for this setting, if enabled: 'SAMEORIGIN'.",
+                    'comment' => "X-Frame-Options tells the browser whether you want to allow your site to be framed or not. By preventing a browser from framing your site you can defend against attacks like clickjacking. If defining a URL here, it should define the URL(s) from which your content should be visible, not the URLs from which your site accepts content. For example, if your main URL (root_web above) is https://lms.example.org/, then this setting should be: 'ALLOW-FROM https://lms.example.org'. These headers only apply to pages where LiveLMS is responsible for HTTP header generation (i.e. '.php' files). It does not apply to static files. If playing with this feature, make sure you also update your web server configuration to add the right headers for static files. See CDN configuration documentation above (search for 'add_header') for more information. Recommended (strict) value for this setting, if enabled: 'SAMEORIGIN'.",
                 ],
                 [
                     'name' => 'security_xss_protection',
@@ -3481,12 +3465,12 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'oauth_server_enabled',
                     'title' => 'Enable the OAuth authorization server',
-                    'comment' => 'Allows external applications (e.g. the Claude.ai MCP connector) to register via OAuth 2.1 Dynamic Client Registration and connect using each user\'s own Chamilo account and permissions. Disabled by default: the discovery, registration, authorization and token endpoints all return 404 until this is turned on.',
+                    'comment' => 'Allows external applications (e.g. the Claude.ai MCP connector) to register via OAuth 2.1 Dynamic Client Registration and connect using each user\'s own LiveLMS account and permissions. Disabled by default: the discovery, registration, authorization and token endpoints all return 404 until this is turned on.',
                 ],
                 [
                     'name' => 'dynamic_client_registration',
                     'title' => 'Enable OAuth Dynamic Client Registration beyond MCP',
-                    'comment' => 'Allows Dynamic Client Registration to request any scope registered by a Chamilo OAuth resource server. When disabled, self-registration remains limited to MCP. Resource access is always restricted separately by each client\'s allowed resource list.',
+                    'comment' => 'Allows Dynamic Client Registration to request any scope registered by a LiveLMS OAuth resource server. When disabled, self-registration remains limited to MCP. Resource access is always restricted separately by each client\'s allowed resource list.',
                 ],
                 [
                     'name' => 'open_badges3_self_service',
@@ -3496,12 +3480,12 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'mcp_enabled',
                     'title' => 'Enable MCP server',
-                    'comment' => 'Enables the Chamilo MCP endpoint and the personal MCP API key interface. When disabled, existing API keys, OAuth access tokens and JWT credentials cannot be used on /mcp.',
+                    'comment' => 'Enables the LiveLMS MCP endpoint and the personal MCP API key interface. When disabled, existing API keys, OAuth access tokens and JWT credentials cannot be used on /mcp.',
                 ],
                 [
                     'name' => 'mcp_allowed_roles',
                     'title' => 'Allow MCP by roles',
-                    'comment' => 'JSON map of Chamilo user roles allowed to use MCP. A user must match at least one enabled role. This restriction also applies to previously generated API keys and existing OAuth connections.',
+                    'comment' => 'JSON map of LiveLMS user roles allowed to use MCP. A user must match at least one enabled role. This restriction also applies to previously generated API keys and existing OAuth connections.',
                 ],
                 [
                     'name' => 'confidential_reporting_enabled',
@@ -3526,7 +3510,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'external_api_enabled',
                     'title' => 'Enable external API keys',
-                    'comment' => 'Allows trusted server-to-server integrations (e.g. the WordPress storefront plugin) to authenticate against the general /api endpoint using a per-user external API key, generated via the "chamilo:security:generate-external-api-key" console command. Disabled by default: existing keys cannot be used until this is turned on.',
+                    'comment' => 'Allows trusted server-to-server integrations (e.g. the WordPress storefront plugin) to authenticate against the general /api endpoint using a per-user external API key, generated via the "livelms:security:generate-external-api-key" console command. Disabled by default: existing keys cannot be used until this is turned on.',
                 ],
             ],
             'session' => [
@@ -3770,7 +3754,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'send_inscription_msg_to_inbox',
                     'title' => 'Send the welcome message to e-mail and inbox',
-                    'comment' => "By default, the welcome message (with credentials) is sent only by e-mail. Enable this option to send it to the user's Chamilo inbox as well.",
+                    'comment' => "By default, the welcome message (with credentials) is sent only by e-mail. Enable this option to send it to the user's LiveLMS inbox as well.",
                 ],
                 [
                     'name' => 'hide_legal_accept_checkbox',
@@ -4141,7 +4125,7 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 [
                     'name' => 'allow_personal_data_export_to_url',
                     'title' => 'Allow users to send their personal data export to a URL',
-                    'comment' => 'When enabled, a user can ask Chamilo to POST their personal data (JSON) to an HTTPS address they provide. The request is signed and private or internal addresses are blocked. Disabled by default.',
+                    'comment' => 'When enabled, a user can ask LiveLMS to POST their personal data (JSON) to an HTTPS address they provide. The request is signed and private or internal addresses are blocked. Disabled by default.',
                     'selected_value' => 'false',
                 ],
                 [

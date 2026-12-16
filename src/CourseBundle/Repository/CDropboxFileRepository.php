@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CDropboxFile;
 use DateTime;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CDropboxFile;
 
 /**
  * @extends ResourceRepository<CDropboxFile>
@@ -39,8 +39,8 @@ final class CDropboxFileRepository extends ResourceRepository
             f.title             AS title,
             f.description       AS description,
             f.filesize          AS filesize,
-            f.last_upload_date  AS \"lastUploadDate\",
-            f.cat_id            AS \"catId\",
+            f.last_upload_date  AS \\"lastUploadDate\\",
+            f.cat_id            AS \\"catId\\",
             TRIM(CONCAT(u.firstname, ' ', u.lastname)) AS recipient
         FROM c_dropbox_file f
         LEFT JOIN c_dropbox_person p
@@ -94,8 +94,8 @@ final class CDropboxFileRepository extends ResourceRepository
             f.title             AS title,
             f.description       AS description,
             f.filesize          AS filesize,
-            f.last_upload_date  AS \"lastUploadDate\",
-            f.cat_id            AS \"catId\",
+            f.last_upload_date  AS \\"lastUploadDate\\",
+            f.cat_id            AS \\"catId\\",
             TRIM(CONCAT(u.firstname, ' ', u.lastname)) AS uploader
         FROM c_dropbox_person p
         INNER JOIN c_dropbox_file f

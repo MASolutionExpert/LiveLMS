@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 $cidReset = true;
 
@@ -41,7 +41,7 @@ if (!empty($courses)) {
                 )
             ";
 
-    $dql = "SELECT lp FROM Chamilo\CourseBundle\Entity\CLp as lp
+    $dql = "SELECT lp FROM LiveLMS\CourseBundle\Entity\CLp as lp
             WHERE
                 $conditions
                 $courseCondition

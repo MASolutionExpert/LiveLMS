@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Repository\CForumPostRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Repository\CForumPostRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -135,9 +135,9 @@ final class ResourceCreatedByUserTest extends KernelTestCase
         return $em->find(User::class, $id);
     }
 
-    private function sessionEntity(int $id): \Chamilo\CoreBundle\Entity\Session
+    private function sessionEntity(int $id): \LiveLMS\CoreBundle\Entity\Session
     {
-        return self::getContainer()->get('doctrine')->getManager()->find(\Chamilo\CoreBundle\Entity\Session::class, $id);
+        return self::getContainer()->get('doctrine')->getManager()->find(\LiveLMS\CoreBundle\Entity\Session::class, $id);
     }
 
     private function user(): int

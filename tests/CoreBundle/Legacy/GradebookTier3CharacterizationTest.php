@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Evaluation;
 use GradebookUtils;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Result;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -32,7 +32,7 @@ use Symfony\Component\Uid\UuidV4;
  */
 final class GradebookTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -56,11 +56,11 @@ final class GradebookTier3CharacterizationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_course');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_course');
         $_GET = [];
         $_POST = [];
         self::getContainer()->get('security.token_storage')->setToken(null);
@@ -71,20 +71,20 @@ final class GradebookTier3CharacterizationTest extends KernelTestCase
 
     private function context(int $userId, ?int $courseId, int $sessionId = 0): void
     {
-        ChamiloSession::write('_user', ['id' => $userId, 'user_id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId, 'user_id' => $userId]);
         if (null !== $courseId) {
-            $code = 1 === $courseId ? 'AIACT' : 'USINGCHAMILO';
-            ChamiloSession::write('_real_cid', $courseId);
-            ChamiloSession::write('_cid', $code);
-            ChamiloSession::write('_course', api_get_course_info($code));
+            $code = 1 === $courseId ? 'AIACT' : 'USINGLIVELMS';
+            LiveLMSSession::write('_real_cid', $courseId);
+            LiveLMSSession::write('_cid', $code);
+            LiveLMSSession::write('_course', api_get_course_info($code));
         } else {
-            ChamiloSession::erase('_real_cid');
-            ChamiloSession::erase('_cid');
-            ChamiloSession::erase('_course');
+            LiveLMSSession::erase('_real_cid');
+            LiveLMSSession::erase('_cid');
+            LiveLMSSession::erase('_course');
         }
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::write('gid', 0);
-        ChamiloSession::erase('studentview');
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::write('gid', 0);
+        LiveLMSSession::erase('studentview');
         Container::getEntityManager()->clear();
         $user = $this->getUser(1 === $userId ? 'admin' : 'anon');
         self::getContainer()->get('security.token_storage')->setToken(

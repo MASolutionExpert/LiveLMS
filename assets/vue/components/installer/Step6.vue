@@ -91,7 +91,7 @@
     >
       {{
         t(
-          "The install script will erase all tables of the selected database. We heavily recommend you do a full backup of them before confirming this last install step.",
+          "The selected database must have an empty schema. LiveLMS will refuse to install over existing tables. Back up any existing data before proceeding.",
         )
       }}
     </Message>
@@ -123,7 +123,7 @@
       <BaseButton
         id="button_step6"
         :is-loading="loading"
-        :label="installerData.isUpdateAvailable ? t('Update Chamilo') : t('Install Chamilo')"
+        :label="installerData.isUpdateAvailable ? t('Update LiveLMS') : t('Install LiveLMS')"
         icon="download"
         name="button_step6"
         type="success"
@@ -224,7 +224,7 @@
     >
       {{
         t(
-          "This version of Chamilo comes with one (or more) multi-language course(s) pre-installed. Feel free to review them in the courses list and decide whether they should be public or not.",
+          "This LiveLMS installation may include sample learning content. Review it after installation and decide whether it should be visible to learners.",
         )
       }}
     </Message>

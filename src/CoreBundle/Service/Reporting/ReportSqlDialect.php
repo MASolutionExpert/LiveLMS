@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Reporting;
+namespace LiveLMS\CoreBundle\Service\Reporting;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
@@ -111,5 +111,4 @@ final readonly class ReportSqlDialect
             throw new InvalidArgumentException('Unexpected SQL column expression.');
         }
     }
-
 }

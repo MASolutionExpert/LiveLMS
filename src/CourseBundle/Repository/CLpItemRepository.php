@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Traits\NonResourceRepository;
-use Chamilo\CoreBundle\Traits\Repository\ORM\NestedTreeRepositoryTrait;
-use Chamilo\CourseBundle\Entity\CLpItem;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Traits\NonResourceRepository;
+use LiveLMS\CoreBundle\Traits\Repository\ORM\NestedTreeRepositoryTrait;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 
 /**
  * @extends ServiceEntityRepository<CLpItem>

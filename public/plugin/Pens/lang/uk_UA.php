@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Надає підтримку стандарту обміну пакетами PENS. Рекомендований пункт призначення: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Ця сторінка показує пакети, отримані пунктом призначення PENS у Chamilo 2.';
+$strings['PensAdminIntro'] = 'Ця сторінка показує пакети, отримані пунктом призначення PENS у LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Повернутися до плагінів';
 $strings['PensNoPackages'] = 'Пакети PENS ще не отримані.';
 

@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Doctrine\Schema;
+namespace LiveLMS\Tests\CoreBundle\Doctrine\Schema;
 
-use Chamilo\CoreBundle\Doctrine\Schema\ReservedWordQuotingListener;
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
-use LogicException;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\ORM\Mapping\ClassMetadata;
+use LiveLMS\CoreBundle\Doctrine\Schema\ReservedWordQuotingListener;
+use LiveLMS\CoreBundle\Entity\User;
+use LogicException;
 use PHPUnit\Framework\TestCase;
 
 /** PostgreSQL reserved identifiers are quoted; other database platforms are rejected. */

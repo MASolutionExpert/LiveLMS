@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Controller;
+namespace LiveLMS\LtiBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Form\ExternalToolType;
-use Chamilo\LtiBundle\Repository\ExternalToolRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Form\ExternalToolType;
+use LiveLMS\LtiBundle\Repository\ExternalToolRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -31,7 +31,7 @@ class AdminController extends BaseController
     {
         $tools = $this->externalToolRepository->findAll();
 
-        return $this->render('@ChamiloCore/Lti/admin.html.twig', [
+        return $this->render('@LiveLMSCore/Lti/admin.html.twig', [
             'tools' => $tools,
         ]);
     }
@@ -49,11 +49,11 @@ class AdminController extends BaseController
 
             $this->addFlash('success', $this->trans('External tool added'));
 
-            return $this->redirectToRoute('chamilo_lti_admin');
+            return $this->redirectToRoute('livelms_lti_admin');
         }
 
         return $this->render(
-            '@ChamiloCore/Lti/admin_form.html.twig',
+            '@LiveLMSCore/Lti/admin_form.html.twig',
             [
                 'form' => $form,
             ]
@@ -88,11 +88,11 @@ class AdminController extends BaseController
 
             $this->addFlash('success', $this->trans('External tool edited'));
 
-            return $this->redirectToRoute('chamilo_lti_admin');
+            return $this->redirectToRoute('livelms_lti_admin');
         }
 
         return $this->render(
-            '@ChamiloCore/Lti/admin_form.html.twig',
+            '@LiveLMSCore/Lti/admin_form.html.twig',
             [
                 'form' => $form,
             ]
@@ -115,6 +115,6 @@ class AdminController extends BaseController
 
         $this->addFlash('success', $this->trans('External tool deleted'));
 
-        return $this->redirectToRoute('chamilo_lti_admin');
+        return $this->redirectToRoute('livelms_lti_admin');
     }
 }

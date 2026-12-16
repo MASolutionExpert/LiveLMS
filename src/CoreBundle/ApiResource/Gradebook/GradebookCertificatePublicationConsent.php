@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\Gradebook;
+namespace LiveLMS\CoreBundle\ApiResource\Gradebook;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\Gradebook\GradebookCertificatePublicationConsentProcessor;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookCertificatePublicationConsentProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

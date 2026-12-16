@@ -6,12 +6,12 @@ require_once 'xapian.php';
 // TODO: think another way without including specific fields here
 require_once api_get_path(LIBRARY_PATH) . 'specific_fields_manager.lib.php';
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
- * Legacy default index path (Chamilo 1).
+ * Legacy default index path (LiveLMS 1).
  *
- * In Chamilo 2, we will prefer the Symfony SearchIndexPathResolver
+ * In LiveLMS 2, we will prefer the Symfony SearchIndexPathResolver
  * but we keep this constant as a fallback for older installs.
  */
 define('XAPIAN_DB', api_get_path(SYS_UPLOAD_PATH) . 'plugins/xapian/searchdb/');
@@ -19,7 +19,7 @@ define('XAPIAN_DB', api_get_path(SYS_UPLOAD_PATH) . 'plugins/xapian/searchdb/');
 /**
  * Returns a XapianDatabase instance using the configured index directory.
  *
- * In Chamilo 2, this will prefer the Symfony SearchIndexPathResolver
+ * In LiveLMS 2, this will prefer the Symfony SearchIndexPathResolver
  * (var/search or whatever is configured) and fall back to the legacy
  * upload path when needed.
  *
@@ -35,13 +35,13 @@ function xapian_get_database($db = null)
         return $db;
     }
 
-    // Default: legacy path (Chamilo 1 behavior)
+    // Default: legacy path (LiveLMS 1 behavior)
     $path = XAPIAN_DB;
 
-    // If Chamilo 2 container is available, try to use the new index dir
+    // If LiveLMS 2 container is available, try to use the new index dir
     if (class_exists(Container::class)) {
         try {
-            /** @var \Chamilo\CoreBundle\Search\Xapian\SearchIndexPathResolver $resolver */
+            /** @var \LiveLMS\CoreBundle\Search\Xapian\SearchIndexPathResolver $resolver */
             $resolver = Container::getSearchIndexPathResolver();
             $resolver->ensureIndexDirectoryExists();
             $path = $resolver->getIndexDir();

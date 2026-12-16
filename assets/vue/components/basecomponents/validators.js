@@ -1,13 +1,13 @@
 // common validators across base components
 
-import { chamiloIconToClass } from "./ChamiloIcons"
+import { livelmsIconToClass } from "./LiveLMSIcons"
 
 export const iconValidator = (value) => {
   if (typeof value !== "string") {
     return false
   }
 
-  return Object.keys(chamiloIconToClass).includes(value)
+  return Object.keys(livelmsIconToClass).includes(value)
 }
 
 export const sizeValidator = (value) => {

@@ -22,7 +22,7 @@ $message = 'The platform is temporarily unavailable due to maintenance. Please t
 <body class="min-h-screen bg-gray-15">
     <main class="min-h-screen flex items-center justify-center p-6">
         <section class="w-full max-w-xl rounded-2xl border border-gray-25 bg-white p-8 shadow-sm">
-            <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">Chamilo</p>
+            <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">LiveLMS</p>
             <h1 class="mb-4 text-3xl font-bold text-gray-90">
                 <?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?>
             </h1>

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -17,23 +17,23 @@ use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\State\SerializerContextBuilderInterface;
-use Chamilo\CoreBundle\ApiResource\SessionPlanItem;
-use Chamilo\CoreBundle\Controller\Api\CalendarMyStudentsScheduleAction;
-use Chamilo\CoreBundle\Controller\Api\CreateSessionWithUsersAndCoursesAction;
-use Chamilo\CoreBundle\Dto\CreateSessionWithUsersAndCoursesInput;
-use Chamilo\CoreBundle\Dto\SessionDuplicateInput;
-use Chamilo\CoreBundle\Entity\Listener\SessionListener;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CoreBundle\State\Session\SessionDeleteProcessor;
-use Chamilo\CoreBundle\State\Session\SessionDuplicateProcessor;
-use Chamilo\CoreBundle\State\SessionPlanStateProvider;
-use Chamilo\CoreBundle\State\UserSessionSubscriptionsStateProvider;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\Common\Collections\ReadableCollection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\ApiResource\SessionPlanItem;
+use LiveLMS\CoreBundle\Controller\Api\CalendarMyStudentsScheduleAction;
+use LiveLMS\CoreBundle\Controller\Api\CreateSessionWithUsersAndCoursesAction;
+use LiveLMS\CoreBundle\Dto\CreateSessionWithUsersAndCoursesInput;
+use LiveLMS\CoreBundle\Dto\SessionDuplicateInput;
+use LiveLMS\CoreBundle\Entity\Listener\SessionListener;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\State\Session\SessionDeleteProcessor;
+use LiveLMS\CoreBundle\State\Session\SessionDuplicateProcessor;
+use LiveLMS\CoreBundle\State\SessionPlanStateProvider;
+use LiveLMS\CoreBundle\State\UserSessionSubscriptionsStateProvider;
 use LogicException;
 use Stringable;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;

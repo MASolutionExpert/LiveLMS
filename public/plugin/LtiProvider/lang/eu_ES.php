@@ -33,4 +33,4 @@ $strings['Quizzes'] = 'Ariketa';
 $strings['KeySetUrlJwks'] = 'Keyset url (jwks)';
 $strings['NoData'] = 'Daturik ez';
 $strings['ToolProvider'] = 'Tresna hornitzailea';
-$strings['ConnectionDetailsHelp'] = 'Balio hauek erabili Chamilo tresna hau zure kanpoko LTI 1.3 plataformaan erregistratzeko.';
+$strings['ConnectionDetailsHelp'] = 'Balio hauek erabili LiveLMS tresna hau zure kanpoko LTI 1.3 plataformaan erregistratzeko.';

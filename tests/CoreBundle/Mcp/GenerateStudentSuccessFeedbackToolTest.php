@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Mcp;
+namespace LiveLMS\Tests\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Mcp\GenerateStudentSuccessFeedbackTool;
+use LiveLMS\CoreBundle\Mcp\GenerateStudentSuccessFeedbackTool;
 use Mcp\Exception\ToolCallException;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;

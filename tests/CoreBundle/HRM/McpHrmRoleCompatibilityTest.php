@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\HRM;
+namespace LiveLMS\Tests\CoreBundle\HRM;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Mcp\McpAccessPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Mcp\McpAccessPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 
 class McpHrmRoleCompatibilityTest extends TestCase

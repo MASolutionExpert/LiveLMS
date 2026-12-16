@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State\Forum;
+namespace LiveLMS\CoreBundle\State\Forum;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Forum\ForumActionToken;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\ApiResource\Forum\ForumActionToken;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
  * @implements ProviderInterface<ForumActionToken>

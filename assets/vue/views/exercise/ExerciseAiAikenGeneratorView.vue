@@ -381,12 +381,12 @@ import { getCourseContext } from "../../utils/courseContext"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import exerciseService from "../../services/exerciseService"
 
 const { t } = useI18n()
 const route = useRoute()
-const availableIcons = Object.keys(chamiloIconToClass)
+const availableIcons = Object.keys(livelmsIconToClass)
 
 const config = ref({})
 const activeTab = ref("topic")

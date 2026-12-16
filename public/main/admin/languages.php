@@ -12,9 +12,9 @@
  * @author Roan EMbrechts, code cleaning
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
 
 // we are in the admin area so we do not need a course id
 $cidReset = true;
@@ -183,7 +183,7 @@ if (isset($_POST['Submit']) && $_POST['Submit']) {
     }
 }
 
-$tool_name = get_lang('Chamilo Portal Languages');
+$tool_name = get_lang('LiveLMS Portal Languages');
 
 $interbreadcrumb[] = ['url' => 'index.php', 'name' => get_lang('Administration')];
 $interbreadcrumb[] = ['url' => '/admin/platform', 'name' => get_lang('Platform management')];
@@ -384,7 +384,7 @@ $table = new SortableTableFromArrayConfig($language_data, 1, count($language_dat
 $table->set_header(0, '');
 $table->set_header(1, get_lang('Original name'));
 $table->set_header(2, get_lang('English name'));
-//$table->set_header(3, get_lang('Chamilo folder'));
+//$table->set_header(3, get_lang('LiveLMS folder'));
 $table->set_header(4, get_lang('Properties'));
 $form_actions = [];
 $form_actions['makeavailable'] = get_lang('Make available');

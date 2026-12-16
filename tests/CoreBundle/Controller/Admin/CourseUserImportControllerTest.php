@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class CourseUserImportControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const string ENDPOINT = '/admin/course-user-import-data?cid=0&sid=0&gid=0';
     private const string HEADER = "UserName,CourseCode,Status\n";

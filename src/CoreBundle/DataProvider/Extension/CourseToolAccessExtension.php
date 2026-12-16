@@ -4,23 +4,23 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataProvider\Extension;
+namespace LiveLMS\CoreBundle\DataProvider\Extension;
 
 use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumAttachment;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumAttachment;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /** Additional restriction on generic resource collection queries, before count and pagination. */

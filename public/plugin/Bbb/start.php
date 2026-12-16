@@ -6,7 +6,7 @@
  * This script initiates a video conference session, calling the BigBlueButton API.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../../../vendor/autoload.php';
 

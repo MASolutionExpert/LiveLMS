@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Вернуться к курсу';
 $strings['OpenMobidico'] = 'Открыть Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico готов';
 $strings['MobidicoReadySubtitle'] = 'Ваша сессия внешнего словаря подготовлена.';
-$strings['MobidicoLaunchDescription'] = 'Используйте кнопку, чтобы открыть Mobidico в новой вкладке. Сессия создана для вашего пользователя Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Используйте кнопку, чтобы открыть Mobidico в новой вкладке. Сессия создана для вашего пользователя LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Если новая вкладка не открылась автоматически, разрешите всплывающие окна для этого сайта или используйте кнопку выше.';

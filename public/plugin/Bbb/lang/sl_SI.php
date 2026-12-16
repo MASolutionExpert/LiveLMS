@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videokonference';
-$strings['plugin_comment'] = 'Dodaj sobo za videokonference v tečaj Chamilo z uporabo BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Dodaj sobo za videokonference v tečaj LiveLMS z uporabo BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Videokonference';
 $strings['MeetingOpened'] = 'Sestanek odprt';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'To je ime strežnika, kjer deluje vaš strežnik BigBlu
 Lahko je localhost, IP-naslov (npr. http://192.168.13.54) ali domena (npr. http://my.video.com).';
 
 $strings['salt'] = 'Sol BigBlueButton';
-$strings['salt_help'] = 'To je varnostni ključ vašega strežnika BigBlueButton, ki bo omogočil preverjanje pristnosti namestitve Chamilo. Oglejte si dokumentacijo BigBlueButton za iskanje. Poskusite bbb-conf --salt';
+$strings['salt_help'] = 'To je varnostni ključ vašega strežnika BigBlueButton, ki bo omogočil preverjanje pristnosti namestitve LiveLMS. Oglejte si dokumentacijo BigBlueButton za iskanje. Poskusite bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Dobrodošličnica';
 $strings['enable_global_conference'] = 'Omogoči globalno konferenco';

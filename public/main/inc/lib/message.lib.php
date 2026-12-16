@@ -2,17 +2,17 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageAttachment;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\SocialPost;
-use Chamilo\CoreBundle\Entity\SocialPostFeedback;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageAttachment;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\SocialPost;
+use LiveLMS\CoreBundle\Entity\SocialPostFeedback;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
+use LiveLMSSession as Session;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -244,7 +244,7 @@ class MessageManager
                 'disable_emails'
             );
 
-            // User doesn't want email notifications but chamilo inbox still available.
+            // User doesn't want email notifications but LiveLMS inbox still available.
             if (!empty($disableEmails) &&
                 isset($disableEmails['value']) && 1 === (int) $disableEmails['value']
             ) {
@@ -324,7 +324,7 @@ class MessageManager
         } elseif ($totalFileSize > (int) api_get_setting('message_max_upload_filesize')) {
             $warning = sprintf(
                 get_lang('Files size exceeds'),
-                \Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize(api_get_setting('message_max_upload_filesize'))
+                \LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize(api_get_setting('message_max_upload_filesize'))
             );
 
             Display::addFlash(Display::return_message($warning, 'warning'));
@@ -1312,7 +1312,7 @@ class MessageManager
             $attachIcon = Display::getMdiIcon('paperclip');
             $repo = Container::getMessageAttachmentRepository();
             foreach ($files as $file) {
-                $size = \Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize($file->getSize());
+                $size = \LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize($file->getSize());
                 $comment = Security::remove_XSS($file->getComment());
                 $filename = Security::remove_XSS($file->getFilename());
                 $url = $repo->getResourceFileUrl($file);
@@ -1578,7 +1578,7 @@ class MessageManager
      * into var/cache/mail/mailq.
      * This can be done with a cron command like (check the location of your mail log file first):.
      *
-     * @example 0,30 * * * * root cp /var/log/exim4/mainlog /var/www/chamilo/var/cache/mail/mailq
+     * @example 0,30 * * * * root cp /var/log/exim4/mainlog /srv/livelms/var/cache/mail/mailq
      *
      * @return array|bool
      */

@@ -422,7 +422,7 @@ switch ($sale['payment_type']) {
         echo '</form>';
 
         echo '<SCRIPT language=javascript>';
-        echo 'document.tpv_chamilo.submit();';
+        echo 'document.tpv_livelms.submit();';
         echo '</script>';
 
         break;
@@ -471,7 +471,7 @@ switch ($sale['payment_type']) {
             $currency = $plugin->getCurrency($sale['currency_id']);
 
             Stripe::setApiKey($stripeParams['secret_key']);
-            Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+            Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
             $session = Session::create([
                 'payment_method_types' => ['card'],
@@ -770,7 +770,7 @@ switch ($sale['payment_type']) {
             echo '</form>';
 
             echo '<SCRIPT language=javascript>';
-            echo 'document.tpv_chamilo.submit();';
+            echo 'document.tpv_livelms.submit();';
             echo '</script>';
 
             exit;

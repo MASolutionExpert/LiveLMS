@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\Concerns\BoundedConsoleOptionsTrait;
-use Chamilo\CoreBundle\Component\Gradebook\AchievementCertificateBatchService;
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Helpers\LearnerPortalUrlHelper;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Command\Concerns\BoundedConsoleOptionsTrait;
+use LiveLMS\CoreBundle\Component\Gradebook\AchievementCertificateBatchService;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Helpers\LearnerPortalUrlHelper;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -28,7 +28,7 @@ use Twig\Environment;
 use const PHP_INT_MAX;
 
 #[AsCommand(
-    name: 'chamilo:migration:process-achievement-certificates',
+    name: 'livelms:migration:process-achievement-certificates',
     description: 'Generate missing achievement certificates safely for one configured course.'
 )]
 final class ProcessAchievementCertificatesCommand extends Command

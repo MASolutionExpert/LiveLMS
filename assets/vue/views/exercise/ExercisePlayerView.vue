@@ -3146,7 +3146,7 @@ function syncLearnpathParentFromFinish(response) {
   try {
     parentWindow.postMessage(
       {
-        type: "chamilo:learning-path-runtime-refresh",
+        type: "livelms:learning-path-runtime-refresh",
         itemId,
         status,
       },

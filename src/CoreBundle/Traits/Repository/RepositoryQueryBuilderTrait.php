@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Traits\Repository;
+namespace LiveLMS\CoreBundle\Traits\Repository;
 
 /* For licensing terms, see /license.txt */
 

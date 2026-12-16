@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Lrs;
+namespace LiveLMS\PluginBundle\XApi\Lrs;
 
-use Chamilo\CoreBundle\Entity\XApiStatement;
-use Chamilo\CoreBundle\Repository\XApiStatementRepository;
+use LiveLMS\CoreBundle\Entity\XApiStatement;
+use LiveLMS\CoreBundle\Repository\XApiStatementRepository;
 use Database;
 use Doctrine\ORM\EntityManagerInterface;
 use RuntimeException;

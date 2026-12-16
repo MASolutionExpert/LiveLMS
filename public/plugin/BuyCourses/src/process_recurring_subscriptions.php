@@ -15,8 +15,8 @@ declare(strict_types=1);
  *
  * Usage:
  *   php public/plugin/BuyCourses/src/process_recurring_subscriptions.php
- *   php bin/console chamilo:buycourses:process-recurring-subscriptions --dry-run
- *   php bin/console chamilo:buycourses:process-recurring-subscriptions --delete-expired
+ *   php bin/console livelms:buycourses:process-recurring-subscriptions --dry-run
+ *   php bin/console livelms:buycourses:process-recurring-subscriptions --delete-expired
  */
 
 $cidReset = true;

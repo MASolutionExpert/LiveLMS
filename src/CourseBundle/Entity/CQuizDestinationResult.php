@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
 
 #[ORM\Table(name: 'c_quiz_destination_result')]
 #[ORM\Entity]

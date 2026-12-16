@@ -13,7 +13,7 @@
       aria-hidden="true"
     />
 
-    <!-- Optional badge: supports text or a chamilo icon -->
+    <!-- Optional badge: supports text or a livelms icon -->
     <span
       v-if="badge || badgeIconClass"
       class="base-icon__badge"
@@ -39,7 +39,7 @@
 
 <script setup>
 import { computed, useAttrs } from "vue"
-import { chamiloIconToClass } from "./ChamiloIcons"
+import { livelmsIconToClass } from "./LiveLMSIcons"
 
 defineOptions({ inheritAttrs: false })
 
@@ -49,7 +49,7 @@ const props = defineProps({
   icon: {
     type: String,
     required: true,
-    validator: (value) => typeof value === "string" && Object.keys(chamiloIconToClass).includes(value),
+    validator: (value) => typeof value === "string" && Object.keys(livelmsIconToClass).includes(value),
   },
   size: {
     type: String,
@@ -67,7 +67,7 @@ const props = defineProps({
   badgeIcon: {
     type: String,
     default: "",
-    validator: (value) => value === "" || Object.keys(chamiloIconToClass).includes(value),
+    validator: (value) => value === "" || Object.keys(livelmsIconToClass).includes(value),
   },
   badgeCompact: {
     type: Boolean,
@@ -94,7 +94,7 @@ const props = defineProps({
 })
 
 const iconClasses = computed(() => [
-  chamiloIconToClass[props.icon],
+  livelmsIconToClass[props.icon],
   {
     "transition-transform duration-200": props.zoomTrigger !== "none",
     "hover:scale-110": props.zoomTrigger === "self",
@@ -107,6 +107,6 @@ const badgeIconClass = computed(() => {
     return ""
   }
 
-  return chamiloIconToClass[props.badgeIcon] || ""
+  return livelmsIconToClass[props.badgeIcon] || ""
 })
 </script>

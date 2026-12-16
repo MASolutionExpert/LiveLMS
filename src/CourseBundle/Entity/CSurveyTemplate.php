@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
 
 #[ORM\Table(name: 'c_survey_template')]
 #[ORM\Index(columns: ['access_url_id'], name: 'IDX_CST_ACCESS_URL')]

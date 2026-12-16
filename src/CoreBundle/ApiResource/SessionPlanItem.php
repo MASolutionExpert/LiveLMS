@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -45,7 +45,7 @@ final class SessionPlanItem
     #[Groups(['session_plan:read'])]
     public bool $noEnd = false;
 
-    // rgba(...) from ChamiloApi palette (same as C1)
+    // rgba(...) from LiveLMSApi palette (same as C1)
     #[Groups(['session_plan:read'])]
     public ?string $color = null;
 }

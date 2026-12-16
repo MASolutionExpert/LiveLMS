@@ -4,29 +4,29 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\AttemptFile;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseNotificationManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AttemptFile;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseNotificationManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -44,7 +44,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class ExerciseNotificationManagerTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const OPEN_SUBJECT = 'A learner has answered an open question';
     private const ORAL_SUBJECT = 'A learner has attempted one or more oral question';

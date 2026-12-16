@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Importēt no Moodle';
-$strings['plugin_comment'] = 'Izpildīt importēšanas procesu no Moodle datubāzes un failiem uz Chamilo.';
+$strings['plugin_comment'] = 'Izpildīt importēšanas procesu no Moodle datubāzes un failiem uz LiveLMS.';
 
 $strings['MoodlePassword'] = 'Moodle parole';
 $strings['UninstallError'] = 'Radās kļūda atinstalējot spraudni.';

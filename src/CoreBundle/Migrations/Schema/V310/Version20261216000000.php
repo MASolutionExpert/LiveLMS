@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Migrations\Schema\V310;
+namespace LiveLMS\CoreBundle\Migrations\Schema\V310;
 
-use Chamilo\CoreBundle\Migrations\AbstractMigrationChamilo;
 use Doctrine\DBAL\Schema\Schema;
+use LiveLMS\CoreBundle\Migrations\AbstractMigrationLiveLMS;
 use RuntimeException;
 
 /**
- * PostgreSQL-native baseline for the Chamilo 3.1 schema.
+ * PostgreSQL-native baseline for the LiveLMS 3.1 schema.
  *
  * A fresh installation creates the complete current schema from Doctrine metadata,
  * then installs platform defaults through the supported fixtures and installer
@@ -21,7 +21,7 @@ use RuntimeException;
  * All schema changes introduced after this baseline belong in V320 (or a later
  * PostgreSQL-only namespace) as forward-only, reviewed Doctrine migrations.
  */
-final class Version20261216000000 extends AbstractMigrationChamilo
+final class Version20261216000000 extends AbstractMigrationLiveLMS
 {
     private const array REQUIRED_TABLES = [
         'user',
@@ -36,14 +36,14 @@ final class Version20261216000000 extends AbstractMigrationChamilo
 
     public function getDescription(): string
     {
-        return 'PostgreSQL-only current Chamilo schema baseline';
+        return 'PostgreSQL-only current LiveLMS schema baseline';
     }
 
     public function up(Schema $schema): void
     {
         foreach (self::REQUIRED_TABLES as $tableName) {
             if (!$schema->hasTable($tableName)) {
-                throw new RuntimeException(sprintf('The PostgreSQL baseline requires table "%s".', $tableName));
+                throw new RuntimeException(\sprintf('The PostgreSQL baseline requires table "%s".', $tableName));
             }
         }
     }

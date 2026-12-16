@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = '화상회의';
-$strings['plugin_comment'] = 'BigBlueButton (BBB)을 사용하여 Chamilo 강의에 화상회의실 추가';
+$strings['plugin_comment'] = 'BigBlueButton (BBB)을 사용하여 LiveLMS 강의에 화상회의실 추가';
 
 $strings['Videoconference'] = '화상회의';
 $strings['MeetingOpened'] = '회의 개설됨';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'BigBlueButton 서버가 실행 중인 서버 이름입�
 localhost, IP 주소 (예: http://192.168.13.54) 또는 도메인 이름 (예: http://my.video.com)일 수 있습니다.';
 
 $strings['salt'] = 'BigBlueButton salt';
-$strings['salt_help'] = 'BigBlueButton 서버의 보안 키로, 서버가 Chamilo 설치를 인증할 수 있게 합니다. BigBlueButton 문서를 참조하여 위치를 확인하세요. bbb-conf --salt를 시도해보세요';
+$strings['salt_help'] = 'BigBlueButton 서버의 보안 키로, 서버가 LiveLMS 설치를 인증할 수 있게 합니다. BigBlueButton 문서를 참조하여 위치를 확인하세요. bbb-conf --salt를 시도해보세요';
 
 $strings['big_blue_button_welcome_message'] = '환영 메시지';
 $strings['enable_global_conference'] = '전역 컨퍼런스 활성화';

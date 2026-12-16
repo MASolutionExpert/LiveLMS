@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
 use Doctrine\DBAL\Exception as DBALException;
 
 /**
  * Class LoadedCourseSectionFromLessonLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedCourseSectionFromLessonLookup extends LoadedCourseSectionLookup
 {

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\RowLock;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use LiveLMS\CoreBundle\Helpers\RowLock;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 

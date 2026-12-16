@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\LanguageHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\LanguageHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Symfony\Component\Serializer\SerializerInterface;
 use Twig\Environment;
 
 /**
- * Twig-related event listener. For filters, look into ChamiloExtension.php.
+ * Twig-related event listener. For filters, look into LiveLMSExtension.php.
  */
 class TwigListener
 {

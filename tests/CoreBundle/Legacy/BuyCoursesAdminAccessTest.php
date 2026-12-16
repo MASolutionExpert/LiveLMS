@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
-use ChamiloSession;
+use LiveLMSSession;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -31,7 +31,7 @@ final class BuyCoursesAdminAccessTest extends BuyCoursesCharacterizationTestCase
         require_once self::SRC.'admin_token.lib.php';
         $this->savedRequest = $_REQUEST;
         $_REQUEST = [];
-        ChamiloSession::erase('buycourses_admin_sec_token');
+        LiveLMSSession::erase('buycourses_admin_sec_token');
     }
 
     protected function tearDown(): void

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CourseBundle\Repository\CDropboxFileRepository;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CourseBundle\Repository\CDropboxFileRepository;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -17,7 +17,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class CDropboxFileRepositoryRecipientsTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private const CID = 991001;

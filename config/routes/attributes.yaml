@@ -1,15 +1,15 @@
 controllers:
     resource:
         path: ../../src/CoreBundle/Controller/
-        namespace: Chamilo\CoreBundle\Controller
+        namespace: LiveLMS\CoreBundle\Controller
     type: attribute
 
 lti_controllers:
     resource:
         path: ../../src/LtiBundle/Controller/
-        namespace: Chamilo\LtiBundle\Controller
+        namespace: LiveLMS\LtiBundle\Controller
     type: attribute
 
 kernel:
-    resource: Chamilo\Kernel
+    resource: LiveLMS\Kernel
     type: attribute

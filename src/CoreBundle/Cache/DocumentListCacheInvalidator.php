@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Cache;
+namespace LiveLMS\CoreBundle\Cache;
 
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final class DocumentListCacheInvalidator
 {
     public function __construct(
-        #[Autowire(service: 'chamilo.document_list')]
+        #[Autowire(service: 'livelms.document_list')]
         private readonly CacheItemPoolInterface $pool,
     ) {}
 

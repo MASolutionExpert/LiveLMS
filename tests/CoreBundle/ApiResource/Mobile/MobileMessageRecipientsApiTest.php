@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\Tests\CoreBundle\ApiResource\Mobile;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * With the social network on and messages to every platform user off (the default), the mobile composer
@@ -18,7 +18,7 @@ use Doctrine\DBAL\Connection;
  */
 final class MobileMessageRecipientsApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private User $sender;
     private User $friend;

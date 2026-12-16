@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\AiProvider;
+namespace LiveLMS\Tests\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\AiProvider\AiChatCompletionClientInterface;
-use Chamilo\CoreBundle\AiProvider\AiChatCompletionResult;
-use Chamilo\CoreBundle\AiProvider\AiTutorChatService;
+use LiveLMS\CoreBundle\AiProvider\AiChatCompletionClientInterface;
+use LiveLMS\CoreBundle\AiProvider\AiChatCompletionResult;
+use LiveLMS\CoreBundle\AiProvider\AiTutorChatService;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -48,7 +48,7 @@ final class AiTutorChatServiceTest extends TestCase
                 'openai',
                 self::callback(
                     static fn (array $messages): bool => 'system' === ($messages[0]['role'] ?? '')
-                    && str_contains((string) ($messages[0]['content'] ?? ''), 'Chamilo')
+                    && str_contains((string) ($messages[0]['content'] ?? ''), 'LiveLMS')
                     && !str_contains((string) ($messages[0]['content'] ?? ''), 'PRIVATE_COURSE_SECRET')
                     && 'user' === ($messages[1]['role'] ?? '')
                     && 'Hello' === ($messages[1]['content'] ?? '')
@@ -68,7 +68,7 @@ final class AiTutorChatServiceTest extends TestCase
         $service = $this->unconstructedService();
         $prompt = $service->buildContextSystemPrompt(null, 'en');
 
-        self::assertStringContainsString('Chamilo', $prompt);
+        self::assertStringContainsString('LiveLMS', $prompt);
         self::assertStringNotContainsString('<course_description>', $prompt);
     }
 

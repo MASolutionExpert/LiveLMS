@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'ビデオ会議';
-$strings['plugin_comment'] = 'BigBlueButton (BBB) を使用して Chamilo コースにビデオ会議室を追加';
+$strings['plugin_comment'] = 'BigBlueButton (BBB) を使用して LiveLMS コースにビデオ会議室を追加';
 
 $strings['Videoconference'] = 'ビデオ会議';
 $strings['MeetingOpened'] = '会議が開始されました';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'BigBlueButton サーバーが実行されているサ�
 localhost、IP アドレス (例: http://192.168.13.54) またはドメイン名 (例: http://my.video.com) のいずれかです。';
 
 $strings['salt'] = 'BigBlueButton ソルト';
-$strings['salt_help'] = 'BigBlueButton サーバーのセキュリティキーです。これによりサーバーが Chamilo インストールを認証できます。BigBlueButton ドキュメントを参照して場所を確認してください。bbb-conf --salt を試してください。';
+$strings['salt_help'] = 'BigBlueButton サーバーのセキュリティキーです。これによりサーバーが LiveLMS インストールを認証できます。BigBlueButton ドキュメントを参照して場所を確認してください。bbb-conf --salt を試してください。';
 
 $strings['big_blue_button_welcome_message'] = 'ようこそメッセージ';
 $strings['enable_global_conference'] = 'グローバル会議を有効化';

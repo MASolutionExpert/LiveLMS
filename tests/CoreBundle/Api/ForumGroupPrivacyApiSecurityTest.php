@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Repository\CForumPostRepository;
-use Chamilo\CourseBundle\Repository\CForumRepository;
-use Chamilo\CourseBundle\Repository\CForumThreadRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Repository\CForumPostRepository;
+use LiveLMS\CourseBundle\Repository\CForumRepository;
+use LiveLMS\CourseBundle\Repository\CForumThreadRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * The forum of a group is confined by the group's own forum_state setting, and the API is the
@@ -31,7 +31,7 @@ use DateTime;
  */
 final class ForumGroupPrivacyApiSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testNonMemberCannotReadPrivateGroupForum(): void
     {

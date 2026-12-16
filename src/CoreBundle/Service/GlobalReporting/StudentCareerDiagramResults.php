@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\GlobalReporting;
+namespace LiveLMS\CoreBundle\Service\GlobalReporting;
 
 use Throwable;
 

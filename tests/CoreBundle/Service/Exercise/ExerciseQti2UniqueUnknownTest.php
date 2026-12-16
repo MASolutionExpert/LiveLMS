@@ -4,16 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
-use Chamilo\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use DOMDocument;
@@ -22,6 +14,14 @@ use DOMXPath;
 use Ims2Question;
 use ImsAnswerMultipleChoice;
 use ImsAssessmentItem;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -123,7 +123,7 @@ final class ExerciseQti2UniqueUnknownTest extends KernelTestCase
         self::assertSame(10, $questions['QST_50']['type']);
         self::assertSame(1, $questions['QST_51']['type']);
         self::assertTrue(Qti2UniqueAnswerUnknownMarker::hasValidUnknownChoice($questions['QST_50']));
-        self::assertSame('chamilo_unknown', array_key_last($questions['QST_50']['answer']));
+        self::assertSame('livelms_unknown', array_key_last($questions['QST_50']['answer']));
     }
 
     public function testLegacyExportRoundTripsThroughModernImporter(): void
@@ -147,7 +147,7 @@ final class ExerciseQti2UniqueUnknownTest extends KernelTestCase
 
     public function testMarkedQuestionWithMissingFixedChoiceIsRejectedWithoutAffectingNeighbor(): void
     {
-        $malformed = str_replace('identifier="chamilo_unknown"', 'identifier="ordinary_unknown"', $this->apiExport($this->question()));
+        $malformed = str_replace('identifier="livelms_unknown"', 'identifier="ordinary_unknown"', $this->apiExport($this->question()));
         $valid = $this->apiExport($this->question(1));
         $result = $this->import($this->wrap($malformed.$valid));
         self::assertSame(1, $result['importedCount']);
@@ -169,7 +169,7 @@ final class ExerciseQti2UniqueUnknownTest extends KernelTestCase
     public function testUnknownNeverBecomesCorrectOrScoredOnImport(): void
     {
         $item = $this->apiExport($this->question());
-        $item = str_replace('mapKey="chamilo_unknown" mappedValue="0"', 'mapKey="chamilo_unknown" mappedValue="999"', $item);
+        $item = str_replace('mapKey="livelms_unknown" mappedValue="0"', 'mapKey="livelms_unknown" mappedValue="999"', $item);
         $this->import($this->wrap($item));
         self::assertSame(["Don't know", 0, 0.0, 666], $this->rows()[2]);
     }

@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/layout_one_col.html.twig' %}
+{% extends '@LiveLMSCore/Layout/layout_one_col.html.twig' %}
 
 {% block content %}
     {% set parentTool = tool.toolParent %}
@@ -44,7 +44,7 @@
                 <iframe
                         class="plugin-ims-lti-iframe h-[calc(100vh-14rem)] w-full"
                         allowfullscreen
-                        src="{{ url('chamilo_lti_launch', {'cid': course.id, 'id': tool.id}) }}"
+                        src="{{ url('livelms_lti_launch', {'cid': course.id, 'id': tool.id}) }}"
                 ></iframe>
             </div>
         </div>

@@ -1,11 +1,11 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImportResults;
-use Chamilo\PluginBundle\H5pImport\H5pImporter\H5pImplementation;
-use Chamilo\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
-use ChamiloSession as Session;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImportResults;
+use LiveLMS\PluginBundle\H5pImport\H5pImporter\H5pImplementation;
+use LiveLMS\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
+use LiveLMSSession as Session;
 
 $course_plugin = 'h5pimport';
 require_once __DIR__.'/config.php';

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\LearningPath as LearningPathActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Completed;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\LearningPath as LearningPathActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Completed;
 
 /**
  * Class LearningPathCompleted.

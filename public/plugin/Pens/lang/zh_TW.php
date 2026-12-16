@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = '提供 PENS 套件交換標準支援。偏好端點：／plugin／pens／collect。';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = '此頁面顯示 Chamilo 2 的 PENS 端點所接收的套件。';
+$strings['PensAdminIntro'] = '此頁面顯示 LiveLMS 2 的 PENS 端點所接收的套件。';
 $strings['PensBackToPlugins'] = '返回外掛';
 $strings['PensNoPackages'] = '尚未接收任何 PENS 套件。';
 

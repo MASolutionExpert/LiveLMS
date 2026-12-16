@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Service\Gradebook\CertificateZipHtmlProcessor;
+use LiveLMS\CoreBundle\Service\Gradebook\CertificateZipHtmlProcessor;
 use PHPUnit\Framework\TestCase;
 
 final class CertificateZipHtmlProcessorTest extends TestCase

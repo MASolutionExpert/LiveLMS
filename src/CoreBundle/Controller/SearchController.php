@@ -4,35 +4,35 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Legal;
-use Chamilo\CoreBundle\Entity\ResourceIllustrationInterface;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Search\Xapian\XapianIndexService;
-use Chamilo\CoreBundle\Search\Xapian\XapianPortalInventory;
-use Chamilo\CoreBundle\Search\Xapian\XapianSearchService;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\SessionVoter;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use ChamiloSession;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Legal;
+use LiveLMS\CoreBundle\Entity\ResourceIllustrationInterface;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Search\Xapian\XapianIndexService;
+use LiveLMS\CoreBundle\Search\Xapian\XapianPortalInventory;
+use LiveLMS\CoreBundle\Search\Xapian\XapianSearchService;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMSSession;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -73,7 +73,7 @@ final class SearchController extends AbstractController
 
     #[Route(
         path: '/xapian',
-        name: 'chamilo_core.search_xapian',
+        name: 'livelms_core.search_xapian',
         methods: ['GET']
     )]
     public function xapianSearchAction(Request $request): JsonResponse
@@ -125,7 +125,7 @@ final class SearchController extends AbstractController
 
     #[Route(
         path: '/ui',
-        name: 'chamilo_core.search_ui',
+        name: 'livelms_core.search_ui',
         methods: ['GET']
     )]
     public function xapianSearchPageAction(Request $request): Response
@@ -168,10 +168,10 @@ final class SearchController extends AbstractController
         $totalPages = max(1, (int) ceil($matchingTotal / $itemsPerPage));
         if ('' !== $q && !$error && $page > $totalPages) {
             // Counts can shrink when an index entry or a permission changes.
-            return $this->redirectToRoute('chamilo_core.search_ui', array_replace($request->query->all(), ['page' => $totalPages]));
+            return $this->redirectToRoute('livelms_core.search_ui', array_replace($request->query->all(), ['page' => $totalPages]));
         }
 
-        return $this->render('@ChamiloCore/Search/xapian_search.html.twig', [
+        return $this->render('@LiveLMSCore/Search/xapian_search.html.twig', [
             'query' => $q,
             'language' => $languageIso,
             'show_unlinked' => $showUnlinked,
@@ -191,7 +191,7 @@ final class SearchController extends AbstractController
 
     #[Route(
         path: '/xapian/demo-index',
-        name: 'chamilo_core.search_xapian_demo_index',
+        name: 'livelms_core.search_xapian_demo_index',
         methods: ['POST']
     )]
     public function xapianDemoIndexAction(): JsonResponse
@@ -735,7 +735,7 @@ final class SearchController extends AbstractController
                 return false;
             }
             if ($this->courseAccessResolver->requiresRegistrationPassword($course, $user, $session)
-                && true !== (bool) ChamiloSession::read('course_password_'.$cid, false)
+                && true !== (bool) LiveLMSSession::read('course_password_'.$cid, false)
             ) {
                 return false;
             }
@@ -1228,7 +1228,7 @@ final class SearchController extends AbstractController
         }
 
         if ($selectedLink instanceof ResourceLink) {
-            return $this->generateUrl('chamilo_core_resource_view', [
+            return $this->generateUrl('livelms_core_resource_view', [
                 'tool' => $type->getTool()->getTitle(),
                 'type' => $type->getTitle(),
                 'id' => (string) $node->getUuid(),
@@ -1287,7 +1287,7 @@ final class SearchController extends AbstractController
         }
 
         try {
-            return $this->generateUrl('chamilo_core_resource_view', [
+            return $this->generateUrl('livelms_core_resource_view', [
                 'id' => $resourceNode->getUuid(),
                 'tool' => $resourceNode->getResourceType()->getTool()->getTitle(),
                 'type' => $resourceNode->getResourceType()->getTitle(),

@@ -63,7 +63,7 @@ class LangManager
     }
 
     /**
-     * Find a Chamilo language row matching a locale/code/name.
+     * Find a LiveLMS language row matching a locale/code/name.
      */
     private static function findLanguageInfoByLocale(string $locale): array
     {

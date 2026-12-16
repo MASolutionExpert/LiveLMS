@@ -4,28 +4,28 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\LearningPath;
+namespace LiveLMS\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathCreatedEvent;
-use Chamilo\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Security\Upload\AntivirusGuard;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathCreatedEvent;
+use LiveLMS\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusGuard;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use RuntimeException;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -97,7 +97,7 @@ final readonly class ScormPackageImporter
             $contentProximity,
         );
 
-        $backupPath = tempnam(sys_get_temp_dir(), 'chamilo_scorm_');
+        $backupPath = tempnam(sys_get_temp_dir(), 'livelms_scorm_');
         if (false === $backupPath || !copy($packagePath, $backupPath)) {
             throw new RuntimeException('The uploaded package could not be prepared for import.');
         }
@@ -286,7 +286,7 @@ final readonly class ScormPackageImporter
         }
 
         $lockHandle = $this->acquireUpdateLock((int) $learningPath->getIid());
-        $zipBackupPath = tempnam(sys_get_temp_dir(), 'chamilo_scorm_update_');
+        $zipBackupPath = tempnam(sys_get_temp_dir(), 'livelms_scorm_update_');
         if (false === $zipBackupPath) {
             $this->releaseUpdateLock($lockHandle);
 
@@ -316,7 +316,7 @@ final readonly class ScormPackageImporter
             }
 
             if ($registeredArchiveExisted) {
-                $registeredBackupPath = tempnam(sys_get_temp_dir(), 'chamilo_scorm_document_');
+                $registeredBackupPath = tempnam(sys_get_temp_dir(), 'livelms_scorm_document_');
                 if (false === $registeredBackupPath) {
                     throw new RuntimeException('The registered SCORM ZIP document could not be backed up.');
                 }
@@ -605,7 +605,7 @@ final readonly class ScormPackageImporter
      */
     private function acquireUpdateLock(int $learningPathId): mixed
     {
-        $handle = fopen(sys_get_temp_dir().'/chamilo_scorm_update_'.$learningPathId.'.lock', 'c+');
+        $handle = fopen(sys_get_temp_dir().'/livelms_scorm_update_'.$learningPathId.'.lock', 'c+');
         if (!\is_resource($handle) || !flock($handle, LOCK_EX | LOCK_NB)) {
             if (\is_resource($handle)) {
                 fclose($handle);
@@ -890,7 +890,7 @@ final readonly class ScormPackageImporter
 
     private function createUploadedCopy(string $sourcePath, string $originalName): UploadedFile
     {
-        $copy = tempnam(sys_get_temp_dir(), 'chamilo_scorm_copy_');
+        $copy = tempnam(sys_get_temp_dir(), 'livelms_scorm_copy_');
         if (false === $copy || !copy($sourcePath, $copy)) {
             throw new RuntimeException('The SCORM package could not be copied.');
         }

@@ -1,10 +1,10 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\CourseBundle\Repository\CShortcutRepository;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\CourseBundle\Repository\CShortcutRepository;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Doctrine\Common\Collections\ArrayCollection;
 
 $cidReset = true;

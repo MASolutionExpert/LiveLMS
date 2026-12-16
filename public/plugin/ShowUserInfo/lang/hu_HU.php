@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Üdvözlő üzenetet jelenít meg a jelenlegi felh
 $strings['UserInformation'] = 'Felhasználói információk';
 $strings['SignedInAs'] = 'Bejelentkezve a platformra';
 $strings['WelcomeUserX'] = 'Üdvözöljük, %s';
-$strings['WelcomeToChamiloUserX'] = 'Üdvözöljük a Chamilo %s-ban!';
+$strings['WelcomeToLiveLMSUserX'] = 'Üdvözöljük a LiveLMS %s-ban!';

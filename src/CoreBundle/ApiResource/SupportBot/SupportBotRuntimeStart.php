@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\SupportBot;
+namespace LiveLMS\CoreBundle\ApiResource\SupportBot;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\SupportBot\SupportBotRuntimeProcessor;
+use LiveLMS\CoreBundle\State\SupportBot\SupportBotRuntimeProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

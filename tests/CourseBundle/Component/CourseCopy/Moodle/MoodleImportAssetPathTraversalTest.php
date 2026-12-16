@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use FilesystemIterator;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -73,8 +73,6 @@ final class MoodleImportAssetPathTraversalTest extends TestCase
         $import = new MoodleImport(false);
         $ref = new ReflectionClass($import);
         $method = $ref->getMethod('tryImportDocumentMeta');
-        $method->setAccessible(true);
-
         $resources = [];
         $method->invokeArgs($import, [$workDir, &$resources]);
 

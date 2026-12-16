@@ -196,7 +196,7 @@ Feature: Group tool
     And I am on course "TEMP" homepage
 
   # Real CI failure, root-caused via a from-scratch reinstall of
-  # playwright.chamilo.net (not guessed): every "select ... from
+  # playwright.livelms.local (not guessed): every "select ... from
   # 'group_members'" step below hung for its full timeout because the
   # select's candidate list is built from users actually ENROLLED in TEMP —
   # and on a genuinely fresh install, fapple and acostea are NOT enrolled

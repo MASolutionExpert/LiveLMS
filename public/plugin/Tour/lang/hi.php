@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'भ्रमण';
-$strings['plugin_comment'] = 'यह प्लगइन लोगों को आपके Chamilo LMS का उपयोग कैसे करें दिखाता है। आपको एक क्षेत्र (जैसे "header-right") सक्रिय करना होगा ताकि भ्रमण शुरू करने वाले बटन को दिखाया जा सके।';
+$strings['plugin_comment'] = 'यह प्लगइन लोगों को आपके LiveLMS LMS का उपयोग कैसे करें दिखाता है। आपको एक क्षेत्र (जैसे "header-right") सक्रिय करना होगा ताकि भ्रमण शुरू करने वाले बटन को दिखाया जा सके।';
 
 /* Strings for settings */
 $strings['show_tour'] = 'भ्रमण दिखाएं';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'भ्रमण शुरू करें';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = '<b>Chamilo LMS 1.9.x</b> में आपका स्वागत है';
+$strings['TheLogoStep'] = '<b>LiveLMS LMS 1.9.x</b> में आपका स्वागत है';
 $strings['TheNavbarStep'] = 'पोर्टल के मुख्य अनुभागों के लिंक के साथ मेनू बार';
 $strings['TheRightPanelStep'] = 'साइडबार पैनल';
 $strings['TheUserImageBlock'] = 'आपकी प्रोफ़ाइल फोटो';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'डैशबोर्ड पैनलों को सक्षम करने के लिए, आपको पहले प्लगइन्स के लिए प्रशासक अनुभाग में संभावित पैनलों को सक्रिय करना होगा, फिर यहाँ वापस आएँ और चुनें कि आप अपने डैशबोर्ड पर कौन से पैनल देखना चाहते हैं';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'प्रशासन पैनल आपको अपने Chamilo पोर्टल में सभी संसाधनों का प्रबंधन करने की अनुमति देता है';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'प्रशासन पैनल आपको अपने LiveLMS पोर्टल में सभी संसाधनों का प्रबंधन करने की अनुमति देता है';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'उपयोगकर्ता ब्लॉक आपको उपयोगकर्ताओं से संबंधित सभी चीज़ों का प्रबंधन करने की अनुमति देता है।';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'कोर्स ब्लॉक आपको कोर्स निर्माण, संपादन आदि तक पहुँच देता है। अन्य ब्लॉक भी विशिष्ट उपयोगों के लिए समर्पित हैं।';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'यह ब्लॉक शाखाओ�
 $strings['tour_admin_security_title'] = 'सुरक्षा';
 $strings['tour_admin_security_content'] = 'इस क्षेत्र का उपयोग लॉगिन प्रयासों, सुरक्षा-संबंधी रिपोर्टों और प्लेटफ़ॉर्म पर उपलब्ध अतिरिक्त सुरक्षा उपकरणों की समीक्षा करने के लिए करें।';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'यह ब्लॉक आधिकारिक Chamilo संदर्भ, उपयोगकर्ता गाइड, फ़ोरम, स्थापना संसाधन और सेवा प्रदाताओं तथा परियोजना जानकारी के लिंक प्रदान करता है।';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'यह ब्लॉक आधिकारिक LiveLMS संदर्भ, उपयोगकर्ता गाइड, फ़ोरम, स्थापना संसाधन और सेवा प्रदाताओं तथा परियोजना जानकारी के लिंक प्रदान करता है।';
 
 $strings['tour_admin_health_check_title'] = 'स्वास्थ्य जाँच';
 $strings['tour_admin_health_check_content'] = 'यह क्षेत्र वातावरण जाँच, लिखने योग्य पथों और महत्वपूर्ण स्थापना चेतावनियों को सूचीबद्ध करके प्लेटफ़ॉर्म की तकनीकी स्वास्थ्य की समीक्षा करने में मदद करता है।';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'संस्करण जाँच
 $strings['tour_admin_version_check_content'] = 'इस ब्लॉक का उपयोग अपने पोर्टल को पंजीकृत करने और संस्करण जाँच सुविधाओं तथा सार्वजनिक प्लेटफ़ॉर्म सूची विकल्पों को सक्षम करने के लिए करें।';
 
 $strings['tour_admin_professional_support_title'] = 'व्यावसायिक समर्थन';
-$strings['tour_admin_professional_support_content'] = 'यह ब्लॉक परामर्श, होस्टिंग, प्रशिक्षण और कस्टम विकास समर्थन के लिए आधिकारिक Chamilo प्रदाताओं से संपर्क करने के तरीके समझाता है।';
+$strings['tour_admin_professional_support_content'] = 'यह ब्लॉक परामर्श, होस्टिंग, प्रशिक्षण और कस्टम विकास समर्थन के लिए आधिकारिक LiveLMS प्रदाताओं से संपर्क करने के तरीके समझाता है।';
 
-$strings['tour_admin_news_title'] = 'Chamilo से समाचार';
-$strings['tour_admin_news_content'] = 'यह अनुभाग Chamilo परियोजना से हाल की खबरें और घोषणाएँ प्रदर्शित करता है।';
+$strings['tour_admin_news_title'] = 'LiveLMS से समाचार';
+$strings['tour_admin_news_content'] = 'यह अनुभाग LiveLMS परियोजना से हाल की खबरें और घोषणाएँ प्रदर्शित करता है।';
 
 $strings['tour_home_topbar_logo_title'] = 'प्लेटफ़ॉर्म लोगो';
 $strings['tour_home_topbar_logo_content'] = 'यह लोगो आपको प्लेटफ़ॉर्म के मुखपृष्ठ पर वापस ले जाता है।';

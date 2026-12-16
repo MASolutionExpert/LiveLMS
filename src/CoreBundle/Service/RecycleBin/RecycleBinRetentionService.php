@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\RecycleBin;
+namespace LiveLMS\CoreBundle\Service\RecycleBin;
 
-use Chamilo\CoreBundle\Helpers\RowLock;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\RowLock;
 use RuntimeException;
 
 /**

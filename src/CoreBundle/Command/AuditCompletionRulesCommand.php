@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\ExtraField;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use JsonException;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -25,7 +25,7 @@ use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:migration:audit-completion-rules',
+    name: 'livelms:migration:audit-completion-rules',
     description: 'Audit configured completion references and separate verified exercise mappings from review-required candidates without changing data.'
 )]
 final class AuditCompletionRulesCommand extends Command

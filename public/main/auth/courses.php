@@ -410,8 +410,8 @@ switch ($action) {
             if ($allowExtraFields) {
                 $extraFieldValues = new ExtraFieldValue('course');
                 $em = Database::getManager();
-                $fieldsRepo = $em->getRepository(\Chamilo\CoreBundle\Entity\ExtraField::class);
-                $fieldTagsRepo = $em->getRepository(\Chamilo\CoreBundle\Entity\ExtraFieldRelTag::class);
+                $fieldsRepo = $em->getRepository(\LiveLMS\CoreBundle\Entity\ExtraField::class);
+                $fieldTagsRepo = $em->getRepository(\LiveLMS\CoreBundle\Entity\ExtraFieldRelTag::class);
             }
 
             $courseUrl = api_get_path(WEB_COURSE_PATH);

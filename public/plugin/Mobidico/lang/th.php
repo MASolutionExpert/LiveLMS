@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'กลับไปที่รายวิชา';
 $strings['OpenMobidico'] = 'เปิด Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico พร้อมใช้งานแล้ว';
 $strings['MobidicoReadySubtitle'] = 'เซสชันพจนานุกรมภายนอกของคุณได้รับการเตรียมไว้แล้ว';
-$strings['MobidicoLaunchDescription'] = 'ใช้ปุ่มเพื่อเปิด Mobidico ในแท็บใหม่ เซสชันถูกสร้างขึ้นสำหรับผู้ใช้ Chamilo ของคุณ';
+$strings['MobidicoLaunchDescription'] = 'ใช้ปุ่มเพื่อเปิด Mobidico ในแท็บใหม่ เซสชันถูกสร้างขึ้นสำหรับผู้ใช้ LiveLMS ของคุณ';
 $strings['MobidicoPopupHelp'] = 'หากแท็บใหม่ไม่เปิดโดยอัตโนมัติ โปรดอนุญาตป๊อปอัปสำหรับไซต์นี้ หรือใช้ปุ่มด้านบน';

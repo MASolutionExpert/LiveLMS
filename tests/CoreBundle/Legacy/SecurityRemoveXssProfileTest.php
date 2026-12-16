@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Security;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;

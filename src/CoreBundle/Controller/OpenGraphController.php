@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use DOMDocument;
 use GuzzleHttp\Client;
@@ -149,7 +149,7 @@ class OpenGraphController extends AbstractController
                 'connect_timeout' => 5,
                 'allow_redirects' => false,
                 'headers' => [
-                    'User-Agent' => 'Chamilo OpenGraph Fetcher',
+                    'User-Agent' => 'LiveLMS OpenGraph Fetcher',
                     'Accept' => 'text/html',
                 ],
             ]);
@@ -193,7 +193,7 @@ class OpenGraphController extends AbstractController
                     'connect_timeout' => 5,
                     'allow_redirects' => false,
                     'headers' => [
-                        'User-Agent' => 'Chamilo OpenGraph Fetcher',
+                        'User-Agent' => 'LiveLMS OpenGraph Fetcher',
                         'Accept' => 'text/html',
                     ],
                 ]);

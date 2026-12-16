@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\PortfolioComment;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\PortfolioComment;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
 
 class PortfolioNotifier
 {

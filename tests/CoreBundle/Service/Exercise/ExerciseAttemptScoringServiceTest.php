@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;

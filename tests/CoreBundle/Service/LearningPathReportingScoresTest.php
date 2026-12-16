@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReportingProvider;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReportingProvider;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class LearningPathReportingScoresTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
     use ReportingResourceFixturesTrait;
 

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Helpers\AzureAuthenticatorHelper;
-use Chamilo\CoreBundle\Helpers\FederatedIdentityHelper;
-use Chamilo\CoreBundle\Helpers\ScimHelper;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Helpers\AzureAuthenticatorHelper;
+use LiveLMS\CoreBundle\Helpers\FederatedIdentityHelper;
+use LiveLMS\CoreBundle\Helpers\ScimHelper;
 
 class ExtraFieldFixtures extends Fixture implements FixtureGroupInterface
 {

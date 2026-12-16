@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Exercise;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class ExerciseExactCombinationScoreTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
 
@@ -54,12 +54,12 @@ final class ExerciseExactCombinationScoreTest extends KernelTestCase
         $course = $this->getCourse(1);
         self::assertNotNull($user);
         self::assertNotNull($course);
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', 0);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', 0);
+        LiveLMSSession::erase('login_as');
     }
 
     /**
@@ -139,7 +139,7 @@ final class ExerciseExactCombinationScoreTest extends KernelTestCase
 
         $answerIds = [];
         foreach ($correctFlags as $index => $correct) {
-            // Chamilo stores the whole question score on the first answer.
+            // LiveLMS stores the whole question score on the first answer.
             $this->conn->insert('c_quiz_answer', [
                 'question_id' => $questionId,
                 'answer' => 'eca_answer_'.($index + 1),

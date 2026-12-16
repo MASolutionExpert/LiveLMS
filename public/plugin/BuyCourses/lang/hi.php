@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 $strings['plugin_title'] = 'कोर्स बेचें';
-$strings['plugin_comment'] = 'अपने Chamilo पोर्टल के माध्यम से सीधे कोर्स बेचें, फंड प्राप्त करने के लिए PayPal खाते का उपयोग करें। न तो Chamilo एसोसिएशन और न ही शामिल डेवलपर्स को इस प्लगइन का उपयोग करने से उत्पन्न होने वाली किसी भी समस्या के लिए जिम्मेदार ठहराया जा सकता है।';
+$strings['plugin_comment'] = 'अपने LiveLMS पोर्टल के माध्यम से सीधे कोर्स बेचें, फंड प्राप्त करने के लिए PayPal खाते का उपयोग करें। न तो LiveLMS एसोसिएशन और न ही शामिल डेवलपर्स को इस प्लगइन का उपयोग करने से उत्पन्न होने वाली किसी भी समस्या के लिए जिम्मेदार ठहराया जा सकता है।';
 $strings['show_main_menu_tab'] = 'मुख्य मेनू में टैब दिखाएं';
-$strings['show_main_menu_tab_help'] = 'यदि टैब नहीं दिखाना चाहते हैं, तो आप अपनी Chamilo होमपेज में यह लिंक बना सकते हैं: %s';
+$strings['show_main_menu_tab_help'] = 'यदि टैब नहीं दिखाना चाहते हैं, तो आप अपनी LiveLMS होमपेज में यह लिंक बना सकते हैं: %s';
 $strings['public_main_menu_tab'] = 'गुमनाम उपयोगकर्ताओं को भी मुख्य मेनू में टैब दिखाएं';
 $strings['include_sessions'] = 'सत्र शामिल करें';
 $strings['paypal_enable'] = 'PayPal सक्षम करें';
@@ -69,7 +69,7 @@ $strings['WaitingToReceiveThePayment'] = 'वर्तमान में भु
 $strings['TheUserIsAlreadyRegisteredInTheSession'] = 'आप पहले से ही सत्र में पंजीकृत हैं';
 $strings['ItemNotSaved'] = 'आइटम सहेजा नहीं गया';
 $strings['TitlePlugin'] = 'ऑनलाइन कोर्स पढ़ाने और बेचने के लिए आपको जो कुछ भी चाहिए';
-$strings['PluginPresentation'] = 'BuyCourses प्लगइन आपको अपने कोर्स या सत्र बेचने और ऑनलाइन पढ़ाने के साधन प्रदान करता है, केवल कुछ सरल चरणों और सेटिंग्स के माध्यम से। आप किसका इंतजार कर रहे हैं? Chamilo LMS के माध्यम से कोर्स बेचना शुरू करें!';
+$strings['PluginPresentation'] = 'BuyCourses प्लगइन आपको अपने कोर्स या सत्र बेचने और ऑनलाइन पढ़ाने के साधन प्रदान करता है, केवल कुछ सरल चरणों और सेटिंग्स के माध्यम से। आप किसका इंतजार कर रहे हैं? LiveLMS LMS के माध्यम से कोर्स बेचना शुरू करें!';
 $strings['Instructions'] = 'निर्देश';
 $strings['InstructionsStepOne'] = 'मंच पर एक कोर्स या सत्र बनाएं।';
 $strings['InstructionsStepTwo'] = '<strong>भुगतान सेटिंग्स</strong> में, उस मुद्रा को सेट करें जिसके साथ आप अपने कोर्स या सत्र बेचना चाहते हैं।';

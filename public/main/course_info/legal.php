@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMSSession as Session;
 
 $cidReset = true;
 

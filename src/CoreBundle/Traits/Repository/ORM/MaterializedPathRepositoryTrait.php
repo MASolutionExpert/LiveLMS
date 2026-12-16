@@ -1,6 +1,6 @@
 <?php
 
-namespace Chamilo\CoreBundle\Traits\Repository\ORM;
+namespace LiveLMS\CoreBundle\Traits\Repository\ORM;
 
 use Gedmo\Tree\Strategy;
 use Gedmo\Tool\Wrapper\EntityWrapper;

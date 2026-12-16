@@ -2,26 +2,26 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumAttachment;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumMailcue;
-use Chamilo\CourseBundle\Entity\CForumNotification;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CForumThreadQualify;
-use Chamilo\CourseBundle\Entity\CForumThreadQualifyLog;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumAttachment;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumMailcue;
+use LiveLMS\CourseBundle\Entity\CForumNotification;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CForumThreadQualify;
+use LiveLMS\CourseBundle\Entity\CForumThreadQualifyLog;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMSSession as Session;
 use Doctrine\Common\Collections\Criteria;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -289,10 +289,10 @@ function deletePost(CForumPost $post): void
     $em = Database::getManager();
     $em
         ->createQuery('
-            UPDATE Chamilo\\CourseBundle\\Entity\\CForumPost p
-            SET p."postParent" = :parent_of_deleted_post
+            UPDATE LiveLMS\\CourseBundle\\Entity\\CForumPost p
+            SET p.postParent = :parent_of_deleted_post
             WHERE
-                p."postParent" = :post AND
+                p.postParent = :post AND
                 p.thread = :thread_of_deleted_post AND
                 p.forum = :forum_of_deleted_post
         ')
@@ -1430,7 +1430,7 @@ function render_thread_preview_html(
                 $isFocus = $highlightPostId && $postId === (int) $highlightPostId;
 
                 // Compute display name (fallback to username)
-                $isAnon      = ((int)$row['user_id'] === (int)\Chamilo\CoreBundle\Entity\User::ANONYMOUS);
+                $isAnon      = ((int)$row['user_id'] === (int)\LiveLMS\CoreBundle\Entity\User::ANONYMOUS);
                 $displayName = $isAnon
                     ? get_lang('Anonymous')
                     : (api_get_person_name($row['firstname'], $row['lastname']) ?: $row['username']);
@@ -2617,6 +2617,8 @@ function handle_mail_cue($content, $id)
             ->andWhere('users.active = 1')
             ->groupBy('users.email')
             ->addGroupBy('users.id')
+            ->addGroupBy('users.firstname')
+            ->addGroupBy('users.lastname')
             ->setParameter('courseId', (int) $course_id)
             ->setParameter('threadId', (int) $thread_id)
             ->getQuery()
@@ -2633,8 +2635,7 @@ function handle_mail_cue($content, $id)
                 'users.firstname AS firstname',
                 'users.lastname AS lastname',
                 'users.id AS user_id',
-                'users.email AS email',
-                'IDENTITY(posts.forum) AS forum_id'
+                'users.email AS email'
             )
             ->from(CForumMailcue::class, 'mailcue')
             ->from(CForumPost::class, 'posts')
@@ -2647,14 +2648,15 @@ function handle_mail_cue($content, $id)
             ->andWhere('users.active = 1')
             ->groupBy('users.email')
             ->addGroupBy('users.id')
+            ->addGroupBy('users.firstname')
+            ->addGroupBy('users.lastname')
             ->setParameter('courseId', (int) $course_id)
             ->setParameter('threadId', $id)
             ->getQuery()
             ->getArrayResult();
         foreach ($rows as $row) {
-            $forum = Container::getForumRepository()->find($row['forum_id']);
             $thread = Container::getForumThreadRepository()->find($id);
-            send_mail($row, $forum, $thread);
+            send_mail($row, $thread->getForum(), $thread);
         }
 
         // Deleting the relevant entries from the mailcue.
@@ -2766,7 +2768,7 @@ function send_mail($userInfo, CForum $forum, CForumThread $thread, ?CForumPost $
  * @return string the same string with highlighted hits inside
  *
  * @author Patrick Cool <patrick.cool@UGent.be>, Ghent University, February 2006 - the initial version.
- * @author Ivan Tcholakov, March 2011 - adaptation for Chamilo LMS.
+ * @author Ivan Tcholakov, March 2011 - adaptation for LiveLMS LMS.
  */
 function prepare4display($input)
 {

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\UserRelCourseVote;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
+use LiveLMS\CoreBundle\Entity\UserRelCourseVote;
 
 class UserRelCourseVoteListener
 {

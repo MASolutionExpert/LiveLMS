@@ -1,12 +1,12 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Michelf\MarkdownExtra;
-use Chamilo\CoreBundle\Entity\Plugin as PluginEntity;
-use Chamilo\CoreBundle\Entity\PersonalFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Entity\Plugin as PluginEntity;
+use LiveLMS\CoreBundle\Entity\PersonalFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 

@@ -16,5 +16,5 @@ $strings['Formula3'] = 'הצלחות - כשלונות / 3';
 $strings['QuestionsEvaluated'] = 'שאלות שהוערכו';
 $strings['RecalculateQuestionScores'] = 'חשב מחדש ניקודי שאלות';
 $strings['FormulaSavedForExerciseX'] = 'הנוסחה נשמרה עבור התרגיל "%s".';
-$strings['NoFormulaHelp'] = 'שמור על התנהגות הניקוד המוגדרת כברירת מחדל של Chamilo עבור מבחן זה.';
+$strings['NoFormulaHelp'] = 'שמור על התנהגות הניקוד המוגדרת כברירת מחדל של LiveLMS עבור מבחן זה.';
 $strings['enable'] = 'הפעל';

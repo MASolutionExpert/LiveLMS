@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMSSession;
 use SurveyManager;
 use SurveyUtil;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -48,15 +48,15 @@ final class SurveyCharacterizationTest extends KernelTestCase
         Container::setRequest($request);
 
         $this->conn = $container->get('doctrine')->getConnection();
-        ChamiloSession::erase('login_as');
-        ChamiloSession::erase('surveyuser');
+        LiveLMSSession::erase('login_as');
+        LiveLMSSession::erase('surveyuser');
         unset($_SESSION['filled_surveys']);
         $this->setContext(1, 1);
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('surveyuser');
+        LiveLMSSession::erase('surveyuser');
         unset($_SESSION['filled_surveys'], $_REQUEST['cid']);
         global $_configuration;
         unset($_configuration['show_surveys_base_in_sessions']);
@@ -72,19 +72,19 @@ final class SurveyCharacterizationTest extends KernelTestCase
 
     private function setContext(?int $userId, ?int $courseId, int $sessionId = 0): void
     {
-        ChamiloSession::write('_user', null !== $userId ? ['id' => $userId] : null);
+        LiveLMSSession::write('_user', null !== $userId ? ['id' => $userId] : null);
         if (null !== $courseId) {
             $code = (string) $this->conn->fetchOne('SELECT code FROM course WHERE id = ?', [$courseId]);
-            ChamiloSession::write('_real_cid', $courseId);
-            ChamiloSession::write('_cid', $code);
-            ChamiloSession::write('_course', api_get_course_info($code));
+            LiveLMSSession::write('_real_cid', $courseId);
+            LiveLMSSession::write('_cid', $code);
+            LiveLMSSession::write('_course', api_get_course_info($code));
         } else {
-            ChamiloSession::erase('_real_cid');
-            ChamiloSession::erase('_cid');
-            ChamiloSession::erase('_course');
+            LiveLMSSession::erase('_real_cid');
+            LiveLMSSession::erase('_cid');
+            LiveLMSSession::erase('_course');
         }
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
         $this->em()->clear();
     }
 
@@ -480,7 +480,7 @@ final class SurveyCharacterizationTest extends KernelTestCase
         $this->assertNotSame('1', $users[0], 'the real user id must not be stored for an anonymous survey');
         $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $users[0]);
         $this->assertSame($users[0], $users[1], 'all the answers of one respondent share one pseudonym');
-        $this->assertSame($users[0], ChamiloSession::read('surveyuser'));
+        $this->assertSame($users[0], LiveLMSSession::read('surveyuser'));
         // The pseudonym must not be derivable from the user id and the answer time (both readable on the
         // invitation row), otherwise anonymous answers can be linked back to a person.
         for ($t = time() - 30; $t <= time() + 2; $t++) {

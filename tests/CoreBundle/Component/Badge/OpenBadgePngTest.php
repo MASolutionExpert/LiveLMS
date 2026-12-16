@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadgePng;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadgePng;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

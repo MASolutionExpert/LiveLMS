@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Cache\DocumentListCacheInvalidator;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\ORM\Event\PostPersistEventArgs;
 use Doctrine\ORM\Event\PostRemoveEventArgs;
 use Doctrine\ORM\Event\PostUpdateEventArgs;
 use Doctrine\ORM\Events;
+use LiveLMS\CoreBundle\Cache\DocumentListCacheInvalidator;
+use LiveLMS\CourseBundle\Entity\CDocument;
 
 #[AsDoctrineListener(event: Events::postPersist)]
 #[AsDoctrineListener(event: Events::postUpdate)]

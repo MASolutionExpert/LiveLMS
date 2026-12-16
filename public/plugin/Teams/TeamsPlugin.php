@@ -12,7 +12,7 @@ class TeamsPlugin extends Plugin
     {
         parent::__construct(
             '0.1',
-            'Chamilo',
+            'LiveLMS',
             [
                 'tenantId' => 'text',
                 'clientId' => 'text',

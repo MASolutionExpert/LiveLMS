@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -27,7 +27,7 @@ use TrackingCourseLog;
  */
 final class TrackingCourseLogTier3C6CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE = 1;
     private const COURSE_TWO = 2;
@@ -65,8 +65,8 @@ final class TrackingCourseLogTier3C6CharacterizationTest extends KernelTestCase
     protected function tearDown(): void
     {
         $_GET = [];
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('sid');
         parent::tearDown();
     }
 
@@ -517,8 +517,8 @@ final class TrackingCourseLogTier3C6CharacterizationTest extends KernelTestCase
 
     private function context(int $courseId, int $sessionId): void
     {
-        ChamiloSession::write('_real_cid', $courseId);
-        ChamiloSession::write('sid', $sessionId);
+        LiveLMSSession::write('_real_cid', $courseId);
+        LiveLMSSession::write('sid', $sessionId);
     }
 
     private function user(string $name): int

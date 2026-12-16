@@ -1,9 +1,9 @@
-{#{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}#}
+{#{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}#}
 
 {% block content %}
     <div class="box-body">
         <form class="form--inline"
-          action="{{ url('chamilo_core_resource_new_folder', {'tool': tool, 'type': type, 'cid': course.id, 'sid': session.id, 'id': id }) }}"
+          action="{{ url('livelms_core_resource_new_folder', {'tool': tool, 'type': type, 'cid': course.id, 'sid': session.id, 'id': id }) }}"
           method="post"
         >
         {{ form_widget(form) }}

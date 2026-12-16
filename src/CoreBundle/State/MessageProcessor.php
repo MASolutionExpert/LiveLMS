@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageAttachment;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\ResourceFileHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
-use Chamilo\CoreBundle\Service\Message\MessageInboundMailService;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageAttachment;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\ResourceFileHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
+use LiveLMS\CoreBundle\Service\Message\MessageInboundMailService;
 use LogicException;
 use Notification;
 use Symfony\Bundle\SecurityBundle\Security;

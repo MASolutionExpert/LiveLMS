@@ -1,0 +1,41 @@
+{
+    "name": "livelms/google-map-form-type-bundle",
+    "type": "symfony-bundle",
+    "description": "LiveLMS maintained Google Maps Symfony form type",
+    "keywords": [
+        "google maps",
+        "symfony",
+        "form"
+    ],
+    "homepage": "https://github.com/MASolutionExpert/LiveLMS",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ollie Harridge",
+            "email": "code@oll.ie"
+        },
+        {
+            "name": "Webber",
+            "email": "webber.nl@gmail.com"
+        },
+        {
+            "name": "Hector Escriche",
+            "email": "krixer@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^5.4 || ^7.0 || ^8.0",
+        "symfony/event-dispatcher": "~3.4|~4.0|~5.0|~6.0|~7.0",
+        "symfony/form": "~3.4|~4.0|~5.0|~6.0|~7.0",
+        "symfony/asset": "~3.4|~4.0|~5.0|~6.0|~7.0"
+    },
+    "replace": {
+        "oh/google-map-form-type-bundle": "1.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Oh\\GoogleMapFormTypeBundle\\": ""
+        }
+    },
+    "version": "1.7.0"
+}

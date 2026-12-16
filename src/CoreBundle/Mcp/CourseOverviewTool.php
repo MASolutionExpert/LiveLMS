@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use Mcp\Capability\Attribute\McpTool;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -65,12 +65,12 @@ final readonly class CourseOverviewTool
 
         $user = $this->security->getUser();
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (null === $accessUrl) {
-            throw new RuntimeException('The current Chamilo access URL could not be resolved.');
+            throw new RuntimeException('The current LiveLMS access URL could not be resolved.');
         }
 
         $course = $this->courseRelUserRepository->findTeacherCourseForUserAndAccessUrl(

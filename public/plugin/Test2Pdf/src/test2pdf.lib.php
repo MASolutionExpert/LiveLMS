@@ -2,12 +2,12 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 
@@ -47,7 +47,7 @@ function test2pdf_get_letters(): array
 }
 
 /**
- * Build the session condition for resource_link in Chamilo 2.
+ * Build the session condition for resource_link in LiveLMS 2.
  *
  * In session context, include both:
  * - resources linked specifically to the current session

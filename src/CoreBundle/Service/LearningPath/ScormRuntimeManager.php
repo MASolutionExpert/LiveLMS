@@ -4,26 +4,26 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\LearningPath;
+namespace LiveLMS\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpIvComment;
-use Chamilo\CourseBundle\Entity\CLpIvInteraction;
-use Chamilo\CourseBundle\Entity\CLpIvObjective;
 use Doctrine\ORM\EntityManagerInterface;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpIvComment;
+use LiveLMS\CourseBundle\Entity\CLpIvInteraction;
+use LiveLMS\CourseBundle\Entity\CLpIvObjective;
 use RuntimeException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Throwable;
@@ -37,7 +37,7 @@ final readonly class ScormRuntimeManager
     public const string VERSION_2004 = '2004';
     public const string LEARNER_PREFERENCES_FIELD = 'scorm_preferences';
 
-    private const string SCALED_SCORE_OBJECTIVE_ID = '__chamilo_scaled_score__';
+    private const string SCALED_SCORE_OBJECTIVE_ID = '__livelms_scaled_score__';
     private const int MAX_VALUE_LENGTH = 65535;
     private const int MAX_PAYLOAD_LENGTH = 1048576;
     private const array LEARNER_PREFERENCE_DEFAULTS = [
@@ -129,7 +129,7 @@ final readonly class ScormRuntimeManager
             return $this->appendItemParameters($path, (string) $item->getParameters());
         }
 
-        $url = $this->urlGenerator->generate('chamilo_core_learning_path_scorm_content', [
+        $url = $this->urlGenerator->generate('livelms_core_learning_path_scorm_content', [
             'cid' => (int) $course->getId(),
             'sid' => (int) ($session?->getId() ?? 0),
             'gid' => (int) ($group?->getIid() ?? 0),
@@ -552,7 +552,7 @@ final readonly class ScormRuntimeManager
             $objectives,
             static fn (CLpIvObjective $objective): bool => !str_starts_with(
                 (string) $objective->getObjectiveId(),
-                '__chamilo_',
+                '__livelms_',
             ),
         ));
         $values['cmi.objectives._count'] = (string) \count($publicObjectives);

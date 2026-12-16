@@ -4,30 +4,30 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Event\AssignmentCreatedEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLinkManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\CourseGroup\CourseGroupManager;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationAssignment;
-use Chamilo\CourseBundle\Repository\CStudentPublicationFollowRepository;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Event\AssignmentCreatedEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\CourseGroup\CourseGroupManager;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationAssignment;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationFollowRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

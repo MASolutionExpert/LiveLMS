@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Sequence;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use Fhaculty\Graph\Graph;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Sequence;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 use const JSON_THROW_ON_ERROR;
@@ -21,7 +21,7 @@ use const PHP_URL_SCHEME;
 
 final class ResourceSequenceControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testExistingSequenceCanBeEditedWithoutChangingOtherRequirements(): void
     {

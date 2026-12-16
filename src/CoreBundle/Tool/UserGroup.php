@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CoreBundle\Entity\Usergroup as UsergroupEntity;
+use LiveLMS\CoreBundle\Entity\Usergroup as UsergroupEntity;
 
 class UserGroup extends AbstractTool implements ToolInterface
 {

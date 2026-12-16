@@ -68,7 +68,7 @@ $students = Database::store_result($result);
 foreach ($students as $student) {
     $studentId = $student['id'];
     $lastDate = Tracking::get_last_connection_date($studentId, false, true);
-    // OFAJ : In Chamilo 2 until 2024/12/01 there was no login registered after inscription
+    // OFAJ : In LiveLMS 2 until 2024/12/01 there was no login registered after inscription
     // This is a special fix for those cases
     if ($lastDate === false) {
         $sqlStudentCreationDate = "SELECT created_at

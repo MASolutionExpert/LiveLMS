@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'أداة بطاقة يومية قابلة للجم
 
 
 $strings['cardGameTitle'] = 'لعبة البطاقات';
-$strings['openDeckCardGame'] = 'لقد فزت ببطاقة Chamilo. اكشف قطعة اليوم لاكتشافها.';
+$strings['openDeckCardGame'] = 'لقد فزت ببطاقة LiveLMS. اكشف قطعة اليوم لاكتشافها.';
 $strings['engageDeckCardGame'] = 'عد كل يوم لاكتشاف قطعة جديدة.';
 $strings['cardgameloose'] = 'تم كشف هذه القطعة مسبقًا. عد غدًا لمحاولة أخرى.';
 $strings['revealPieceCardGame'] = 'اكشف قطعة اليوم';

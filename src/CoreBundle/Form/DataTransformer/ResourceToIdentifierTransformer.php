@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Form\DataTransformer;
+namespace LiveLMS\CoreBundle\Form\DataTransformer;
 
 use Doctrine\Persistence\ObjectRepository;
 use Symfony\Component\Form\DataTransformerInterface;

@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Περιήγηση';
-$strings['plugin_comment'] = 'Αυτό το πρόσθετο δείχνει στους χρήστες πώς να χρησιμοποιήσουν το Chamilo LMS σας. Πρέπει να ενεργοποιήσετε μία περιοχή (π.χ. "header-right") για να εμφανιστεί το κουμπί που ξεκινά την περιήγηση.';
+$strings['plugin_comment'] = 'Αυτό το πρόσθετο δείχνει στους χρήστες πώς να χρησιμοποιήσουν το LiveLMS LMS σας. Πρέπει να ενεργοποιήσετε μία περιοχή (π.χ. "header-right") για να εμφανιστεί το κουμπί που ξεκινά την περιήγηση.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Εμφάνιση περιήγησης';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Έναρξη περιήγησης';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Καλώς ήρθατε στο <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Καλώς ήρθατε στο <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Μπάρα μενού με συνδέσμους προς τις κύριες ενότητες του πύλη';
 $strings['TheRightPanelStep'] = 'Πλαϊνό πάνελ';
 $strings['TheUserImageBlock'] = 'Η φωτογραφία του προφίλ σας';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Για να ενεργοποιήσετε τα πάνελ του Πίνακα Ελέγχου, πρέπει πρώτα να ενεργοποιήσετε τα πιθανά πάνελ στην ενότητα διαχείρισης για πρόσθετα, μετά επιστρέψτε εδώ και επιλέξτε ποια πάνελ *εσείς* θέλετε να δείτε στον πίνακα ελέγχου σας';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Το πάνελ διαχείρισης σας επιτρέπει να διαχειριστείτε όλους τους πόρους στο πύλη Chamilo σας';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Το πάνελ διαχείρισης σας επιτρέπει να διαχειριστείτε όλους τους πόρους στο πύλη LiveLMS σας';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Το μπλοκ χρηστών σας επιτρέπει να διαχειριστείτε όλα τα θέματα σχετικά με τους χρήστες.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Το μπλοκ μαθημάτων σας δίνει πρόσβαση στη δημιουργία, επεξεργασία μαθημάτων, κλπ. Άλλα μπλοκ είναι αφιερωμένα σε συγκεκριμένες χρήσεις επίσης.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Αυτό το τμήμα δίνει πρ
 $strings['tour_admin_security_title'] = 'Ασφάλεια';
 $strings['tour_admin_security_content'] = 'Χρησιμοποιήστε αυτήν την περιοχή για να ελέγξετε προσπάθειες σύνδεσης, αναφορές σχετικές με την ασφάλεια και επιπλέον εργαλεία ασφαλείας διαθέσιμα στην πλατφόρμα.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Αυτό το τμήμα παρέχει επίσημες αναφορές Chamilo, οδηγούς χρήστη, φόρουμ, πόρους εγκατάστασης και συνδέσμους σε παρόχους υπηρεσιών και πληροφορίες έργου.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Αυτό το τμήμα παρέχει επίσημες αναφορές LiveLMS, οδηγούς χρήστη, φόρουμ, πόρους εγκατάστασης και συνδέσμους σε παρόχους υπηρεσιών και πληροφορίες έργου.';
 
 $strings['tour_admin_health_check_title'] = 'Έλεγχος υγείας';
 $strings['tour_admin_health_check_content'] = 'Αυτή η περιοχή σας βοηθά να ελέγξετε την τεχνική υγεία της πλατφόρμας, παραθέτοντας ελέγχους περιβάλλοντος, εγγράψιμες διαδρομές και σημαντικές προειδοποιήσεις εγκατάστασης.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Έλεγχος έκδοσης';
 $strings['tour_admin_version_check_content'] = 'Χρησιμοποιήστε αυτό το τμήμα για να καταχωρίσετε την πύλη σας και να ενεργοποιήσετε λειτουργίες ελέγχου έκδοσης και επιλογές καταχώρισης δημόσιας πλατφόρμας.';
 
 $strings['tour_admin_professional_support_title'] = 'Επαγγελματική υποστήριξη';
-$strings['tour_admin_professional_support_content'] = 'Αυτό το τμήμα εξηγεί πώς να επικοινωνήσετε με επίσημους παρόχους Chamilo για συμβουλευτικές υπηρεσίες, φιλοξενία, εκπαίδευση και προσαρμοσμένη ανάπτυξη.';
+$strings['tour_admin_professional_support_content'] = 'Αυτό το τμήμα εξηγεί πώς να επικοινωνήσετε με επίσημους παρόχους LiveLMS για συμβουλευτικές υπηρεσίες, φιλοξενία, εκπαίδευση και προσαρμοσμένη ανάπτυξη.';
 
-$strings['tour_admin_news_title'] = 'Νέα από το Chamilo';
-$strings['tour_admin_news_content'] = 'Αυτή η ενότητα εμφανίζει πρόσφατα νέα και ανακοινώσεις από το έργο Chamilo.';
+$strings['tour_admin_news_title'] = 'Νέα από το LiveLMS';
+$strings['tour_admin_news_content'] = 'Αυτή η ενότητα εμφανίζει πρόσφατα νέα και ανακοινώσεις από το έργο LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Λογότυπο πλατφόρμας';
 $strings['tour_home_topbar_logo_content'] = 'Αυτό το λογότυπο σας επιστρέφει στην αρχική σελίδα της πλατφόρμας.';

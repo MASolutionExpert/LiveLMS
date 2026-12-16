@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
@@ -21,7 +21,7 @@ use Symfony\Component\Finder\Finder;
 use const DIRECTORY_SEPARATOR;
 
 #[AsCommand(
-    name: 'chamilo:remote-storage:upload-themes',
+    name: 'livelms:remote-storage:upload-themes',
     description: 'Upload the themes shipped in var/themes to the configured remote storage.',
 )]
 final class UploadThemesToRemoteStorageCommand extends Command
@@ -42,7 +42,7 @@ final class UploadThemesToRemoteStorageCommand extends Command
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Report what would be uploaded, without writing anything')
             ->setHelp(
                 <<<'HELP'
-The themes bundled with Chamilo live in var/themes, which is also the location the default
+The themes bundled with LiveLMS live in var/themes, which is also the location the default
 (local) Flysystem adapter serves them from. When the themes filesystem is configured to use
 a remote storage (Azure, S3, Google Cloud) that storage starts out empty, so logos, colors
 and images are missing until those files are uploaded.
@@ -55,9 +55,9 @@ Existing files are kept unless --overwrite is given, so re-running it never disc
 or colors uploaded by an administrator.
 
 Examples:
-  php bin/console chamilo:remote-storage:upload-themes
-  php bin/console chamilo:remote-storage:upload-themes --dry-run
-  php bin/console chamilo:remote-storage:upload-themes --overwrite
+  php bin/console livelms:remote-storage:upload-themes
+  php bin/console livelms:remote-storage:upload-themes --dry-run
+  php bin/console livelms:remote-storage:upload-themes --overwrite
 HELP
             )
         ;
@@ -158,7 +158,7 @@ HELP
      */
     private function targetIsSourceDirectory(string $source): bool
     {
-        $probe = '.chamilo-themes-upload-'.uniqid('', true);
+        $probe = '.livelms-themes-upload-'.uniqid('', true);
 
         try {
             $this->filesystem->write($probe, '');

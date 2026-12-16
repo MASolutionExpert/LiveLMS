@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/base-layout.html.twig' %}
+{% extends '@LiveLMSCore/Layout/base-layout.html.twig' %}
 {%- block page_content %}
     {# --- Raw JS injections (already-escaped upstream) --- #}
     {%- autoescape false %}
@@ -31,7 +31,7 @@
 
     {# --- Vue base setup (keep escaped) --- #}
     {%- autoescape %}
-        {%- include '@ChamiloCore/Layout/vue_setup.html.twig' %}
+        {%- include '@LiveLMSCore/Layout/vue_setup.html.twig' %}
     {% endautoescape -%}
 
     {# --- Main content area --- #}

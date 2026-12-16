@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'يعرض رسالة ترحيب تحتوي على �
 $strings['UserInformation'] = 'معلومات المستخدم';
 $strings['SignedInAs'] = 'تم تسجيل الدخول إلى المنصة';
 $strings['WelcomeUserX'] = 'مرحباً، %s';
-$strings['WelcomeToChamiloUserX'] = 'مرحباً بك في Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'مرحباً بك في LiveLMS %s!';

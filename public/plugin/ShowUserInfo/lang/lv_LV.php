@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Rāda sveiciena ziņojumu ar pašreizējā lietot�
 $strings['UserInformation'] = 'Lietotāja informācija';
 $strings['SignedInAs'] = 'Pierakstījies platformā';
 $strings['WelcomeUserX'] = 'Laipni lūdzam, %s';
-$strings['WelcomeToChamiloUserX'] = 'Laipni lūdzam Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Laipni lūdzam LiveLMS %s!';

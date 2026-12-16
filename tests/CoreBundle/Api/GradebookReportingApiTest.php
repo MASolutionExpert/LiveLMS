@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookComment;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelItem;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookComment;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelItem;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -30,8 +30,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class GradebookReportingApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
     use GradebookApiTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * Course with a gradebook holding one evaluation (out of 20, worth 100) where s1 scored 15 and s2 scored 10.

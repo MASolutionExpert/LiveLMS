@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Resources;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Resources;
 
-use Chamilo\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
 
 /**
  * Class LearnPathCategory.

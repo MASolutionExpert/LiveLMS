@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Survey\SurveyInvitationDelivery;
-use Chamilo\CourseBundle\Entity\CSurveyAutoInvitation;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Service\Survey\SurveyInvitationDelivery;
+use LiveLMS\CourseBundle\Entity\CSurveyAutoInvitation;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;

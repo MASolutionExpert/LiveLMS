@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Survey;
+namespace LiveLMS\CoreBundle\ApiResource\Survey;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,8 +13,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Survey\SurveyInvitationProcessor;
-use Chamilo\CoreBundle\State\Survey\SurveyInvitationProvider;
+use LiveLMS\CoreBundle\State\Survey\SurveyInvitationProcessor;
+use LiveLMS\CoreBundle\State\Survey\SurveyInvitationProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

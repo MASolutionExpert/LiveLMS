@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Dto\OAuthServer;
+namespace LiveLMS\CoreBundle\Dto\OAuthServer;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
  * only, never re-trusting resubmitted query parameters.
  *
  * Plain value object, always constructed manually — never a service. #[Exclude]
- * keeps the Chamilo\CoreBundle\: services.yml glob from trying to autowire its
+ * keeps the LiveLMS\CoreBundle\: services.yml glob from trying to autowire its
  * scalar constructor args.
  */
 #[Exclude]

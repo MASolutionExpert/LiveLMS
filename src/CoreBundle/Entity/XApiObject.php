@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\XApiObjectRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\XApiObjectRepository;
 
 #[ORM\Index(name: 'idx_xapi_object_activity_id', columns: ['activity_id'])]
 #[ORM\Index(name: 'idx_xapi_object_referenced_statement', columns: ['referenced_statement_id'])]

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\CcBase;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\Cc13Forum;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\Cc13Quiz;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\Cc13Resource;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\CcBase;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\Cc13Forum;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\Cc13Quiz;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\Cc13Resource;
 use DocumentManager;
 use DOMElement;
 use DOMXPath;
@@ -99,7 +99,7 @@ class Cc1p3Convert extends CcBase
     }
 
     /**
-     * Scan the manifest and create Chamilo resources.
+     * Scan the manifest and create LiveLMS resources.
      */
     public function generateImportData(): void
     {
@@ -121,7 +121,7 @@ class Cc1p3Convert extends CcBase
         $forumValues = $forumsConv->generateData();
         $quizValues = $quizConv->generateData();
 
-        // Ensure /document/commoncartridge exists (Chamilo 2 resource tree)
+        // Ensure /document/commoncartridge exists (LiveLMS 2 resource tree)
         if (!empty($forumValues) || !empty($quizValues) || !empty($documentValues) || !empty($linkValues)) {
             $courseInfo = api_get_course_info();
             $courseEntity = api_get_course_entity($courseInfo['real_id']);

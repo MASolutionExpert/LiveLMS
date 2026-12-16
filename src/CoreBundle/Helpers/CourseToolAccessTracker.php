@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\User;
-use ChamiloSession as Session;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMSSession as Session;
 use Symfony\Component\HttpFoundation\Request;
 
 class CourseToolAccessTracker

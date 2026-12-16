@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Toolbox;
+namespace LiveLMS\CoreBundle\Service\Toolbox;
 
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
@@ -32,7 +32,7 @@ final class ToolboxJavascriptStructureValidator
             return ['available' => false, 'violation' => null];
         }
 
-        $temporaryPath = tempnam(sys_get_temp_dir(), 'chamilo_toolbox_js_');
+        $temporaryPath = tempnam(sys_get_temp_dir(), 'livelms_toolbox_js_');
         if (false === $temporaryPath) {
             return ['available' => false, 'violation' => null];
         }

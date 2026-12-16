@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
-use Chamilo\CoreBundle\Service\Exercise\Qti2FillBlanksWriter;
-use Chamilo\CoreBundle\Service\Exercise\Qti2MatchingTypeMarker;
 use DOMDocument;
 use ImsAssessmentItem;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2FillBlanksWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2MatchingTypeMarker;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -27,7 +27,7 @@ final class LegacyQti2ImportMatchingTest extends TestCase
         require_once \dirname(__DIR__, 4).'/public/main/exercise/export/qti2/qti2_export.php';
     }
 
-    public function testMatchingItemsAreTurnedIntoChamiloMatchingAnswerRows(): void
+    public function testMatchingItemsAreTurnedIntoLiveLMSMatchingAnswerRows(): void
     {
         $questions = $this->parse($this->buildMatchingItem('QST_1', 'Capitals', [
             'left_0' => 'France',
@@ -62,7 +62,7 @@ final class LegacyQti2ImportMatchingTest extends TestCase
         );
     }
 
-    public function testLegacyParserPreservesDraggableMatchingWithChamiloLabel(): void
+    public function testLegacyParserPreservesDraggableMatchingWithLiveLMSLabel(): void
     {
         $item = $this->buildMatchingItem(
             'QST_1',

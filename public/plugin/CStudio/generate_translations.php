@@ -8,12 +8,12 @@ if ('cli' !== \PHP_SAPI) {
     exit('This script must be run from the command line.');
 }
 
-// Keys that belong to the Chamilo plugin system, not the JS editor UI.
+// Keys that belong to the LiveLMS plugin system, not the JS editor UI.
 $pluginOnlyKeys = ['plugin_title', 'plugin_comment', 'Term', 'Definition'];
 
 // Any lang/*.php file that contains editor UI strings (i.e. more than the
 // four plugin-system keys above) will be converted to a JSON file whose name
-// matches the Chamilo locale code exactly — no mapping needed.
+// matches the LiveLMS locale code exactly — no mapping needed.
 // To add a new language: create lang/xx_XX.php with the translated strings,
 // then re-run this script.
 $langDir = __DIR__.'/lang/';

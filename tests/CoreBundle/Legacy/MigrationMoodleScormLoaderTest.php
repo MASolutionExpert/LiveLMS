@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\CourseModulesScormLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedScormScoLookup;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use DateTimeZone;
 use Exception;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\CourseModulesScormLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedScormScoLookup;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionProperty;
 use Throwable;
 use ZipArchive;
@@ -31,7 +31,7 @@ use ZipArchive;
  */
 final class MigrationMoodleScormLoaderTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Course $course;
     private string $moodleData;

@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Survey;
+namespace LiveLMS\CoreBundle\ApiResource\Survey;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Survey\SurveyTemplateInstantiateProcessor;
+use LiveLMS\CoreBundle\State\Survey\SurveyTemplateInstantiateProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

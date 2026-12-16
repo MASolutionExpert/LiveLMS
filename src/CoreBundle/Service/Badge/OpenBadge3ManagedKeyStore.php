@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Badge;
+namespace LiveLMS\CoreBundle\Service\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Jwt;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Jwt;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
 use OpenSSLAsymmetricKey;
 use RuntimeException;
 use SensitiveParameter;
@@ -41,7 +41,7 @@ final readonly class OpenBadge3ManagedKeyStore
             || (\function_exists('posix_geteuid') && fileowner($home) !== posix_geteuid())) {
             throw new RuntimeException('A trusted, non-shared operator home directory is required.');
         }
-        $base = $home.'/.chamilo-open-badges3';
+        $base = $home.'/.livelms-open-badges3';
         if ($base === $project || str_starts_with($base, $project.'/')) {
             throw new RuntimeException('Managed signing keys must be outside the project.');
         }

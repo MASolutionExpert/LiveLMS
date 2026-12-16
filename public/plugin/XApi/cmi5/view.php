@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\XApiCmi5Item;
-use Chamilo\CoreBundle\Entity\XApiToolLaunch;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\XApiCmi5Item;
+use LiveLMS\CoreBundle\Entity\XApiToolLaunch;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';
 

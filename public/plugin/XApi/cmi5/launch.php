@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\XApiCmi5Item;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\XApiCmi5Item;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\Uid\Uuid;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';

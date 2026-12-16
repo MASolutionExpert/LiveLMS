@@ -2,13 +2,13 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 
 /**
  * Class Question.
@@ -2040,7 +2040,7 @@ abstract class Question
         $count = $em
             ->createQuery('
             SELECT COUNT(qq.iid)
-            FROM Chamilo\CourseBundle\Entity\CQuizRelQuestion qq
+            FROM LiveLMS\CourseBundle\Entity\CQuizRelQuestion qq
             WHERE IDENTITY(qq.question) = :id
         ')
             ->setParameters(['id' => (int) $this->id])
@@ -2063,8 +2063,8 @@ abstract class Question
         // So we select CQuiz as root and join the relation entity with a WITH clause.
         $dql = '
         SELECT DISTINCT q
-        FROM Chamilo\CourseBundle\Entity\CQuiz q
-        JOIN Chamilo\CourseBundle\Entity\CQuizRelQuestion qq ON qq.quiz = q
+        FROM LiveLMS\CourseBundle\Entity\CQuiz q
+        JOIN LiveLMS\CourseBundle\Entity\CQuizRelQuestion qq ON qq.quiz = q
         WHERE IDENTITY(qq.question) = :id
     ';
 
@@ -2143,8 +2143,8 @@ abstract class Question
                 return [];
             }
 
-            // Load quizzes by ids (iid is the usual PK in Chamilo entities)
-            return $em->getRepository(\Chamilo\CourseBundle\Entity\CQuiz::class)->findBy(['iid' => $ids]);
+            // Load quizzes by ids (iid is the usual PK in LiveLMS entities)
+            return $em->getRepository(\LiveLMS\CourseBundle\Entity\CQuiz::class)->findBy(['iid' => $ids]);
         } catch (\Throwable $e) {
             return [];
         }

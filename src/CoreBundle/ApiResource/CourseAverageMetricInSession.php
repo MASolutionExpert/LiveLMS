@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\CourseTrackingMetricStateProvider;
+use LiveLMS\CoreBundle\State\CourseTrackingMetricStateProvider;
 
 #[ApiResource(
     shortName: 'CourseAverageMetricInSession',

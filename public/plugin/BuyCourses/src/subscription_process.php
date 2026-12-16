@@ -3,7 +3,7 @@
 declare(strict_types=1);
 /* For license terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * Process subscription payments for the Buy Courses plugin.

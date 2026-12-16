@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\Admin\UserImportFile;
-use Chamilo\CoreBundle\Service\Admin\UserImportJobCodec;
-use Chamilo\CoreBundle\Service\Admin\UserImportService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Admin\UserImportFile;
+use LiveLMS\CoreBundle\Service\Admin\UserImportJobCodec;
+use LiveLMS\CoreBundle\Service\Admin\UserImportService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\File\UploadedFile;

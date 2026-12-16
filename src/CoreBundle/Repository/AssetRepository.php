@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Helpers\CreateUploadedFileHelper;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Exception;
 use FilesystemIterator;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Helpers\CreateUploadedFileHelper;
 use PhpZip\ZipFile;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -130,7 +130,7 @@ class AssetRepository extends ServiceEntityRepository
                 'path' => $asset->getTitle(),
             ];
 
-            return $this->router->generate('chamilo_core_asset_showfile', $params);
+            return $this->router->generate('livelms_core_asset_showfile', $params);
         }
 
         // Classic.

@@ -4,33 +4,33 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\UsergroupRelSession;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionResubscriptionEvent;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\SessionUserImportUsernameHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\Admin\SessionMembershipImportFile;
 use CourseCategory;
 use CourseManager;
 use Doctrine\DBAL\ArrayParameterType;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\UsergroupRelSession;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionResubscriptionEvent;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\SessionUserImportUsernameHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Admin\SessionMembershipImportFile;
 use Psr\Log\LoggerInterface;
 use Resubscription;
 use RuntimeException;
@@ -50,7 +50,6 @@ use UserGroupModel;
 
 use const COURSEMANAGER;
 use const SESSION_VISIBLE_READ_ONLY;
-use const SORT_STRING;
 
 #[IsGranted(new Expression('is_granted("ROLE_ADMIN") or is_granted("ROLE_SESSION_MANAGER")'))]
 final class SessionEnrollmentController extends AbstractController
@@ -252,7 +251,7 @@ final class SessionEnrollmentController extends AbstractController
         // Serialize the two wizard steps for this session. Other legacy entrypoints do not take this lock.
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
-        $key = 'chamilo:session-enrollment:'.$id;
+        $key = 'livelms:session-enrollment:'.$id;
         if (!$lock->acquire($key)) {
             return $this->response(['error' => 'Another session enrollment is in progress. Please try again later.'], 409);
         }
@@ -451,10 +450,10 @@ final class SessionEnrollmentController extends AbstractController
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
         $sessionIds = array_unique(array_merge([$id], $sourceIds, 'students' === $kind ? $destinationIds : []));
-        $keys = array_map(static fn (int $sessionId): string => 'chamilo:session-enrollment:'.$sessionId, $sessionIds);
+        $keys = array_map(static fn (int $sessionId): string => 'livelms:session-enrollment:'.$sessionId, $sessionIds);
         if ('teachers' === $kind) {
             foreach ($destinationIds as $courseId) {
-                $keys[] = 'chamilo:base-course-teachers:'.$courseId;
+                $keys[] = 'livelms:base-course-teachers:'.$courseId;
             }
         }
         $writeStarted = false;

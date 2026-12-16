@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\OAuthServer;
+namespace LiveLMS\CoreBundle\ApiResource\OAuthServer;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
-use Chamilo\CoreBundle\State\OAuthServer\OAuthConnectedAppProcessor;
-use Chamilo\CoreBundle\State\OAuthServer\OAuthConnectedAppProvider;
+use LiveLMS\CoreBundle\State\OAuthServer\OAuthConnectedAppProcessor;
+use LiveLMS\CoreBundle\State\OAuthServer\OAuthConnectedAppProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 /**

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Helpers\InsertIfAbsentHelper;
-use Chamilo\CoreBundle\Helpers\RowLock;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerCoachPromptFactory;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerQuotaWindow;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Helpers\InsertIfAbsentHelper;
+use LiveLMS\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerCoachPromptFactory;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerQuotaWindow;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
 use RuntimeException;
 
 use const DATE_ATOM;

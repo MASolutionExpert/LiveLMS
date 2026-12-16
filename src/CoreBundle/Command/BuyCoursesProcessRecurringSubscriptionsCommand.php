@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Component\LegacyCliBootstrapper;
-use Chamilo\CoreBundle\Helpers\NamedLock;
-use Chamilo\CoreBundle\Service\BuyCoursesCourseDeletionService;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\LegacyCliBootstrapper;
+use LiveLMS\CoreBundle\Helpers\NamedLock;
+use LiveLMS\CoreBundle\Service\BuyCoursesCourseDeletionService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -24,7 +24,7 @@ use const FILTER_VALIDATE_INT;
 use const PHP_BINARY;
 
 #[AsCommand(
-    name: 'chamilo:buycourses:process-recurring-subscriptions',
+    name: 'livelms:buycourses:process-recurring-subscriptions',
     description: 'Processes expired and renewed BuyCourses recurring service subscriptions.'
 )]
 final class BuyCoursesProcessRecurringSubscriptionsCommand extends Command

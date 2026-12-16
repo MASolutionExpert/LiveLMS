@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
@@ -20,21 +20,6 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\Controller\Api\CreateUserOnAccessUrlAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateUserPasswordAction;
-use Chamilo\CoreBundle\Controller\Api\UserSkillsController;
-use Chamilo\CoreBundle\Dto\CreateUserOnAccessUrlInput;
-use Chamilo\CoreBundle\Entity\Listener\UserListener;
-use Chamilo\CoreBundle\Filter\ExtraFieldFilter;
-use Chamilo\CoreBundle\Filter\PartialSearchOrFilter;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\State\User\UserDeleteProcessor;
-use Chamilo\CoreBundle\State\UserCollectionStateProvider;
-use Chamilo\CoreBundle\State\UserRolesProcessor;
-use Chamilo\CoreBundle\Traits\UserCreatorTrait;
-use Chamilo\CourseBundle\Entity\CGroupRelTutor;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Entity\CSurveyInvitation;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -44,6 +29,21 @@ use Doctrine\Common\Collections\ReadableCollection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Controller\Api\CreateUserOnAccessUrlAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateUserPasswordAction;
+use LiveLMS\CoreBundle\Controller\Api\UserSkillsController;
+use LiveLMS\CoreBundle\Dto\CreateUserOnAccessUrlInput;
+use LiveLMS\CoreBundle\Entity\Listener\UserListener;
+use LiveLMS\CoreBundle\Filter\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Filter\PartialSearchOrFilter;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\State\User\UserDeleteProcessor;
+use LiveLMS\CoreBundle\State\UserCollectionStateProvider;
+use LiveLMS\CoreBundle\State\UserRolesProcessor;
+use LiveLMS\CoreBundle\Traits\UserCreatorTrait;
+use LiveLMS\CourseBundle\Entity\CGroupRelTutor;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Entity\CSurveyInvitation;
 use LogicException;
 use Stringable;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -358,12 +358,12 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
     protected Collection $classes;
 
     /**
-     * ORM\OneToMany(targetEntity="Chamilo\CourseBundle\Entity\CDropboxPost", mappedBy="user").
+     * ORM\OneToMany(targetEntity="LiveLMS\CourseBundle\Entity\CDropboxPost", mappedBy="user").
      */
     protected Collection $dropBoxReceivedFiles;
 
     /**
-     * ORM\OneToMany(targetEntity="Chamilo\CourseBundle\Entity\CDropboxFile", mappedBy="userSent").
+     * ORM\OneToMany(targetEntity="LiveLMS\CourseBundle\Entity\CDropboxFile", mappedBy="userSent").
      */
     protected Collection $dropBoxSentFiles;
 
@@ -378,11 +378,11 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
     protected ?bool $profileCompleted = null;
 
     /**
-     * ORM\OneToMany(targetEntity="Chamilo\CoreBundle\Entity\JuryMembers", mappedBy="user").
+     * ORM\OneToMany(targetEntity="LiveLMS\CoreBundle\Entity\JuryMembers", mappedBy="user").
      */
     // protected $jurySubscriptions;
     /**
-     * ORM\OneToMany(targetEntity="Chamilo\CoreBundle\Entity\CurriculumItemRelUser", mappedBy="user").
+     * ORM\OneToMany(targetEntity="LiveLMS\CoreBundle\Entity\CurriculumItemRelUser", mappedBy="user").
      */
     protected Collection $curriculumItems;
 
@@ -1044,7 +1044,7 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         if (null !== $this->phonePlaintext) {
             return $this->phonePlaintext;
         }
-        if (null !== $this->phone && str_starts_with($this->phone, 'chamilo-encrypted:')) {
+        if (null !== $this->phone && str_starts_with($this->phone, 'livelms-encrypted:')) {
             throw new LogicException('Encrypted phone was not hydrated.');
         }
 
@@ -1053,7 +1053,7 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
 
     public function setPhone(?string $phone): self
     {
-        if (null !== $phone && str_starts_with($phone, 'chamilo-encrypted:')) {
+        if (null !== $phone && str_starts_with($phone, 'livelms-encrypted:')) {
             throw new InvalidArgumentException('The phone begins with a reserved encryption storage prefix.');
         }
         $this->phonePlaintext = $phone;
@@ -1082,7 +1082,7 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         if (null !== $this->addressPlaintext) {
             return $this->addressPlaintext;
         }
-        if (null !== $this->address && str_starts_with($this->address, 'chamilo-encrypted:')) {
+        if (null !== $this->address && str_starts_with($this->address, 'livelms-encrypted:')) {
             throw new LogicException('Encrypted address was not hydrated.');
         }
 
@@ -1091,7 +1091,7 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
 
     public function setAddress(?string $address): self
     {
-        if (null !== $address && str_starts_with($address, 'chamilo-encrypted:')) {
+        if (null !== $address && str_starts_with($address, 'livelms-encrypted:')) {
             throw new InvalidArgumentException('The address begins with a reserved encryption storage prefix.');
         }
         $this->addressPlaintext = $address;
@@ -1824,7 +1824,7 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         }
 
         // Never return ciphertext to a serializer if a partial hydration skipped postLoad.
-        if (null !== $this->biography && str_starts_with($this->biography, 'chamilo-encrypted:')) {
+        if (null !== $this->biography && str_starts_with($this->biography, 'livelms-encrypted:')) {
             throw new LogicException('Encrypted biography was not hydrated.');
         }
 
@@ -1833,7 +1833,7 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
 
     public function setBiography(string $biography): self
     {
-        if (str_starts_with($biography, 'chamilo-encrypted:')) {
+        if (str_starts_with($biography, 'livelms-encrypted:')) {
             throw new InvalidArgumentException('Biography begins with a reserved encryption storage prefix.');
         }
 

@@ -5,7 +5,7 @@
  * Management of legal conditions.
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';

@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\UserRemoteService;
+namespace LiveLMS\PluginBundle\UserRemoteService;
 
 use Doctrine\ORM\Mapping as ORM;
 use Exception;

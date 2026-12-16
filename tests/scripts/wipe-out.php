@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 /**
- * This script wipes out your Chamilo installation completely: databases,
+ * This script wipes out your LiveLMS installation completely: databases,
  * courses directories, configuration files and all other temp directories.
- * It only works when launched from the command line and requires Chamilo to
+ * It only works when launched from the command line and requires LiveLMS to
  * be installed (otherwise it will not find the references as to the paths and
  * databases to delete). It only wipes out stuff and directories it knows are
- * created by Chamilo though, so don't worry about your own files if you didn't
- * store them in variable Chamilo directories.
- * Requires Chamilo LMS 1.9 or greater
- * @chamilo.tests.scripts
+ * created by LiveLMS though, so don't worry about your own files if you didn't
+ * store them in variable LiveLMS directories.
+ * Requires LiveLMS LMS 1.9 or greater
+ * @livelms.tests.scripts
  */
 /**
  * Security checks
@@ -20,19 +20,19 @@ if (PHP_SAPI != 'cli') {
     exit;
 }
 if (!isset($argv[1]) || $argv[1] != '--i-am-sure') {
-  echo "  This script will completely erase all Chamilo installations based on this\n",
+  echo "  This script will completely erase all LiveLMS installations based on this\n",
        "  directory. There will be no way to recover it. If you really are sure you\n",
        "  want to do this, please launch this script again using the\n    --i-am-sure\n",
        "  parameter. You've been warned. Don't come complaining!\n";
   exit;
 }
 if (!file_exists(__DIR__.'/../main/inc/global.inc.php')) {
-    echo "  This script needs to be run from the tests/ directory inside a Chamilo\n", "  installation. Please make sure main/inc/global.inc.php exists, then run this\n", "  script again.\n";
+    echo "  This script needs to be run from the tests/ directory inside a LiveLMS\n", "  installation. Please make sure main/inc/global.inc.php exists, then run this\n", "  script again.\n";
     exit;
 }
 
 if (!is_file(__DIR__.'/../main/inc/conf/configuration.php')) {
-    echo "  This script will only work on an already installed version of Chamilo. The \n", "main/inc/conf/configuration.php file could not be found, which is understood\n", "as Chamilo not being installed.\n";
+    echo "  This script will only work on an already installed version of LiveLMS. The \n", "main/inc/conf/configuration.php file could not be found, which is understood\n", "as LiveLMS not being installed.\n";
     exit;
 }
 
@@ -60,7 +60,7 @@ $clean_dirs = array(
 /**
  * Running the cleanup
  */
-echo "Assuming ".api_get_path(SYS_PATH)." as Chamilo directory\n";
+echo "Assuming ".api_get_path(SYS_PATH)." as LiveLMS directory\n";
 
 foreach ($clean_dirs as $dir) {
     $list = scandir($dir);
@@ -71,7 +71,7 @@ foreach ($clean_dirs as $dir) {
             strcmp($entry,'index.html')===0 or
             substr($entry,-9,9)=='.dist.php'
         ) {
-            //skip files that are part of the Chamilo installation
+            //skip files that are part of the LiveLMS installation
         } else {
             if ($dir == $homepath and
                 ((is_dir($homepath.$entry) and $entry == 'default_platform_document')

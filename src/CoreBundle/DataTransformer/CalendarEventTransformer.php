@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataTransformer;
+namespace LiveLMS\CoreBundle\DataTransformer;
 
-use Chamilo\CoreBundle\ApiResource\CalendarEvent;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Repository\Node\UsergroupRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CoreBundle\ApiResource\CalendarEvent;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use Symfony\Component\Routing\RouterInterface;
 
 readonly class CalendarEventTransformer

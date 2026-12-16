@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Uzturēšanas režīms';
-$strings['plugin_comment'] = 'Ieslēgt Chamilo uzturēšanas režīmu';
+$strings['plugin_comment'] = 'Ieslēgt LiveLMS uzturēšanas režīmu';
 
 $strings['IPAdmin'] = 'Administratora IP';
 $strings['MaintenanceModeIsOff'] = 'Uzturēšanas režīms ir izslēgts';

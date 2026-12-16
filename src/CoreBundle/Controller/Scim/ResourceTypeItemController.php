@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Scim;
+namespace LiveLMS\CoreBundle\Controller\Scim;
 
-use Chamilo\CoreBundle\Traits\Scim\ResourceTypeSchemaControllerTrait;
+use LiveLMS\CoreBundle\Traits\Scim\ResourceTypeSchemaControllerTrait;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

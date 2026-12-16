@@ -4,207 +4,207 @@ services:
         public: true
 
     _instanceof:
-      Chamilo\CoreBundle\Settings\AbstractSettingsSchema:
+      LiveLMS\CoreBundle\Settings\AbstractSettingsSchema:
         calls:
           - method: 'setRepository'
-            arguments: [ '@Chamilo\CoreBundle\Repository\SettingsCurrentRepository' ]
+            arguments: [ '@LiveLMS\CoreBundle\Repository\SettingsCurrentRepository' ]
           - method: 'setTranslator'
             arguments: [ '@translator' ]
 
-    chamilo_core.settings.admin:
-        class: Chamilo\CoreBundle\Settings\AdminSettingsSchema
+    livelms_core.settings.admin:
+        class: LiveLMS\CoreBundle\Settings\AdminSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.admin, namespace: admin}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.admin, namespace: admin}
 
-    chamilo_core.settings.announcement:
-        class: Chamilo\CoreBundle\Settings\AnnouncementSettingsSchema
+    livelms_core.settings.announcement:
+        class: LiveLMS\CoreBundle\Settings\AnnouncementSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.announcement, namespace: announcement}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.announcement, namespace: announcement}
 
-    chamilo_core.settings.agenda:
-        class: Chamilo\CoreBundle\Settings\AgendaSettingsSchema
+    livelms_core.settings.agenda:
+        class: LiveLMS\CoreBundle\Settings\AgendaSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.agenda, namespace: agenda}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.agenda, namespace: agenda}
 
-    chamilo_core.settings.attendance:
-        class: Chamilo\CoreBundle\Settings\AttendanceSettingsSchema
+    livelms_core.settings.attendance:
+        class: LiveLMS\CoreBundle\Settings\AttendanceSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.attendance, namespace: attendance}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.attendance, namespace: attendance}
 
-    chamilo_core.settings.cas:
-        class: Chamilo\CoreBundle\Settings\CasSettingsSchema
+    livelms_core.settings.cas:
+        class: LiveLMS\CoreBundle\Settings\CasSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.cas, namespace: cas}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.cas, namespace: cas}
 
-    chamilo_core.settings.certificate:
-        class: Chamilo\CoreBundle\Settings\CertificateSettingsSchema
+    livelms_core.settings.certificate:
+        class: LiveLMS\CoreBundle\Settings\CertificateSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.certificate, namespace: certificate}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.certificate, namespace: certificate}
 
-    chamilo_core.settings.chat:
-        class: Chamilo\CoreBundle\Settings\ChatSettingsSchema
+    livelms_core.settings.chat:
+        class: LiveLMS\CoreBundle\Settings\ChatSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.chat, namespace: chat}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.chat, namespace: chat}
 
-    chamilo_core.settings.course:
-        class: Chamilo\CoreBundle\Settings\CourseSettingsSchema
+    livelms_core.settings.course:
+        class: LiveLMS\CoreBundle\Settings\CourseSettingsSchema
         calls:
-            - [setToolChain, ['@Chamilo\CoreBundle\Tool\ToolChain']]
-#            - [setRepository, ['@Chamilo\CoreBundle\Repository\Node\CourseRepository']]
+            - [setToolChain, ['@LiveLMS\CoreBundle\Tool\ToolChain']]
+#            - [setRepository, ['@LiveLMS\CoreBundle\Repository\Node\CourseRepository']]
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.course, namespace: course}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.course, namespace: course}
 
-    chamilo_core.settings.crons:
-        class: Chamilo\CoreBundle\Settings\CronSettingsSchema
+    livelms_core.settings.crons:
+        class: LiveLMS\CoreBundle\Settings\CronSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.crons, namespace: crons}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.crons, namespace: crons}
 
-    chamilo_core.settings.display:
-        class: Chamilo\CoreBundle\Settings\DisplaySettingsSchema
+    livelms_core.settings.display:
+        class: LiveLMS\CoreBundle\Settings\DisplaySettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.display, namespace: display}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.display, namespace: display}
 
-    chamilo_core.settings.document:
-        class: Chamilo\CoreBundle\Settings\DocumentSettingsSchema
+    livelms_core.settings.document:
+        class: LiveLMS\CoreBundle\Settings\DocumentSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.document, namespace: document}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.document, namespace: document}
 
-    chamilo_core.settings.dropbox:
-        class: Chamilo\CoreBundle\Settings\DropboxSettingsSchema
+    livelms_core.settings.dropbox:
+        class: LiveLMS\CoreBundle\Settings\DropboxSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.dropbox, namespace: dropbox}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.dropbox, namespace: dropbox}
 
-    chamilo_core.settings.editor:
-        class: Chamilo\CoreBundle\Settings\EditorSettingsSchema
+    livelms_core.settings.editor:
+        class: LiveLMS\CoreBundle\Settings\EditorSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.editor, namespace: editor}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.editor, namespace: editor}
 
-    chamilo_core.settings.exercise:
-        class: Chamilo\CoreBundle\Settings\ExerciseSettingsSchema
+    livelms_core.settings.exercise:
+        class: LiveLMS\CoreBundle\Settings\ExerciseSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.exercise, namespace: exercise}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.exercise, namespace: exercise}
 
-    chamilo_core.settings.forum:
-        class: Chamilo\CoreBundle\Settings\ForumSettingsSchema
+    livelms_core.settings.forum:
+        class: LiveLMS\CoreBundle\Settings\ForumSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.forum, namespace: forum}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.forum, namespace: forum}
 
-    chamilo_core.settings.glossary:
-        class: Chamilo\CoreBundle\Settings\GlossarySettingsSchema
+    livelms_core.settings.glossary:
+        class: LiveLMS\CoreBundle\Settings\GlossarySettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.glossary, namespace: glossary}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.glossary, namespace: glossary}
 
-    chamilo_core.settings.gradebook:
-        class: Chamilo\CoreBundle\Settings\GradebookSettingsSchema
+    livelms_core.settings.gradebook:
+        class: LiveLMS\CoreBundle\Settings\GradebookSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.gradebook, namespace: gradebook}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.gradebook, namespace: gradebook}
 
-    chamilo_core.settings.group:
-        class: Chamilo\CoreBundle\Settings\GroupSettingsSchema
+    livelms_core.settings.group:
+        class: LiveLMS\CoreBundle\Settings\GroupSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.group, namespace: group}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.group, namespace: group}
 
-    chamilo_core.settings.language:
-        class: Chamilo\CoreBundle\Settings\LanguageSettingsSchema
+    livelms_core.settings.language:
+        class: LiveLMS\CoreBundle\Settings\LanguageSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.language, namespace: language}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.language, namespace: language}
 
-    chamilo_core.settings.lp:
-        class: Chamilo\CoreBundle\Settings\LearningPathSettingsSchema
+    livelms_core.settings.lp:
+        class: LiveLMS\CoreBundle\Settings\LearningPathSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.lp, namespace: lp}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.lp, namespace: lp}
 
-    chamilo_core.settings.mail:
-        class: Chamilo\CoreBundle\Settings\MailSettingsSchema
+    livelms_core.settings.mail:
+        class: LiveLMS\CoreBundle\Settings\MailSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.mail, namespace: mail}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.mail, namespace: mail}
 
-    chamilo_core.settings.message:
-        class: Chamilo\CoreBundle\Settings\MessageSettingsSchema
+    livelms_core.settings.message:
+        class: LiveLMS\CoreBundle\Settings\MessageSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.message, namespace: message}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.message, namespace: message}
 
-    chamilo_core.settings.platform:
-        class: Chamilo\CoreBundle\Settings\PlatformSettingsSchema
+    livelms_core.settings.platform:
+        class: LiveLMS\CoreBundle\Settings\PlatformSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.platform, namespace: platform}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.platform, namespace: platform}
 
-    chamilo_core.settings.profile:
-        class: Chamilo\CoreBundle\Settings\ProfileSettingsSchema
+    livelms_core.settings.profile:
+        class: LiveLMS\CoreBundle\Settings\ProfileSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.profile, namespace: profile}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.profile, namespace: profile}
 
-    chamilo_core.settings.registration:
-        class: Chamilo\CoreBundle\Settings\RegistrationSettingsSchema
+    livelms_core.settings.registration:
+        class: LiveLMS\CoreBundle\Settings\RegistrationSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.registration, namespace: registration}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.registration, namespace: registration}
 
-    chamilo_core.settings.search:
-        class: Chamilo\CoreBundle\Settings\SearchSettingsSchema
+    livelms_core.settings.search:
+        class: LiveLMS\CoreBundle\Settings\SearchSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.search, namespace: search}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.search, namespace: search}
 
-    chamilo_core.settings.security:
-        class: Chamilo\CoreBundle\Settings\SecuritySettingsSchema
+    livelms_core.settings.security:
+        class: LiveLMS\CoreBundle\Settings\SecuritySettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.security, namespace: security}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.security, namespace: security}
 
-    chamilo_core.settings.session:
-        class: Chamilo\CoreBundle\Settings\SessionSettingsSchema
+    livelms_core.settings.session:
+        class: LiveLMS\CoreBundle\Settings\SessionSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.session, namespace: session}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.session, namespace: session}
 
-    chamilo_core.settings.skill:
-        class: Chamilo\CoreBundle\Settings\SkillSettingsSchema
+    livelms_core.settings.skill:
+        class: LiveLMS\CoreBundle\Settings\SkillSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.skill, namespace: skill}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.skill, namespace: skill}
 
-    chamilo_core.settings.social:
-        class: Chamilo\CoreBundle\Settings\SocialSettingsSchema
+    livelms_core.settings.social:
+        class: LiveLMS\CoreBundle\Settings\SocialSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.social, namespace: social}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.social, namespace: social}
 
-    chamilo_core.settings.survey:
-        class: Chamilo\CoreBundle\Settings\SurveySettingsSchema
+    livelms_core.settings.survey:
+        class: LiveLMS\CoreBundle\Settings\SurveySettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.survey, namespace: survey}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.survey, namespace: survey}
 
-    chamilo_core.settings.work:
-        class: Chamilo\CoreBundle\Settings\WorkSettingsSchema
+    livelms_core.settings.work:
+        class: LiveLMS\CoreBundle\Settings\WorkSettingsSchema
         tags:
-            - { name: sylius.settings_schema, alias: chamilo_core.settings.work, namespace: work }
+            - { name: sylius.settings_schema, alias: livelms_core.settings.work, namespace: work }
 
-    chamilo_core.settings.ticket:
-        class: Chamilo\CoreBundle\Settings\TicketSettingsSchema
+    livelms_core.settings.ticket:
+        class: LiveLMS\CoreBundle\Settings\TicketSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.ticket, namespace: ticket}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.ticket, namespace: ticket}
 
-    chamilo_core.settings.tracking:
-        class: Chamilo\CoreBundle\Settings\TrackingSettingsSchema
+    livelms_core.settings.tracking:
+        class: LiveLMS\CoreBundle\Settings\TrackingSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.tracking, namespace: tracking}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.tracking, namespace: tracking}
 
-    chamilo_core.settings.webservice:
-        class: Chamilo\CoreBundle\Settings\WebServiceSettingsSchema
+    livelms_core.settings.webservice:
+        class: LiveLMS\CoreBundle\Settings\WebServiceSettingsSchema
         tags:
-            - {name: sylius.settings_schema, alias: chamilo_core.settings.webservice, namespace: webservice}
+            - {name: sylius.settings_schema, alias: livelms_core.settings.webservice, namespace: webservice}
 
-    chamilo_core.settings.ai_helpers:
-      class: Chamilo\CoreBundle\Settings\AiHelpersSettingsSchema
+    livelms_core.settings.ai_helpers:
+      class: LiveLMS\CoreBundle\Settings\AiHelpersSettingsSchema
       tags:
-        - { name: sylius.settings_schema, alias: chamilo_core.settings.ai_helpers, namespace: ai_helpers }
+        - { name: sylius.settings_schema, alias: livelms_core.settings.ai_helpers, namespace: ai_helpers }
 
-    chamilo_core.settings.catalog:
-      class: Chamilo\CoreBundle\Settings\CatalogSettingsSchema
+    livelms_core.settings.catalog:
+      class: LiveLMS\CoreBundle\Settings\CatalogSettingsSchema
       tags:
-        - { name: sylius.settings_schema, alias: chamilo_core.settings.catalog, namespace: catalog }
+        - { name: sylius.settings_schema, alias: livelms_core.settings.catalog, namespace: catalog }
 
-    chamilo_core.settings.workflows:
-      class: Chamilo\CoreBundle\Settings\WorkflowsSettingsSchema
+    livelms_core.settings.workflows:
+      class: LiveLMS\CoreBundle\Settings\WorkflowsSettingsSchema
       tags:
-        - { name: sylius.settings_schema, alias: chamilo_core.settings.workflows, namespace: workflows }
+        - { name: sylius.settings_schema, alias: livelms_core.settings.workflows, namespace: workflows }
 
-    chamilo_core.settings.privacy:
-      class: Chamilo\CoreBundle\Settings\PrivacySettingsSchema
+    livelms_core.settings.privacy:
+      class: LiveLMS\CoreBundle\Settings\PrivacySettingsSchema
       tags:
-        - { name: sylius.settings_schema, alias: chamilo_core.settings.privacy, namespace: privacy }
+        - { name: sylius.settings_schema, alias: livelms_core.settings.privacy, namespace: privacy }

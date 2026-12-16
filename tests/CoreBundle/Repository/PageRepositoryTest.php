@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Page;
-use Chamilo\CoreBundle\Entity\PageCategory;
-use Chamilo\CoreBundle\Helpers\PageHelper;
-use Chamilo\CoreBundle\Repository\PageCategoryRepository;
-use Chamilo\CoreBundle\Repository\PageRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Page;
+use LiveLMS\CoreBundle\Entity\PageCategory;
+use LiveLMS\CoreBundle\Helpers\PageHelper;
+use LiveLMS\CoreBundle\Repository\PageCategoryRepository;
+use LiveLMS\CoreBundle\Repository\PageRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class PageRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): Page
     {

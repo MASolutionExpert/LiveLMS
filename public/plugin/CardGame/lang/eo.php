@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Ĉiutaga kolektebla kartilo por aŭtentigitaj uzan
 
 
 $strings['cardGameTitle'] = 'Kartludo';
-$strings['openDeckCardGame'] = 'Vi gajnis Chamilo-karton. Malkovru hodiaŭan peceton por malkovri ĝin.';
+$strings['openDeckCardGame'] = 'Vi gajnis LiveLMS-karton. Malkovru hodiaŭan peceton por malkovri ĝin.';
 $strings['engageDeckCardGame'] = 'Revenu ĉiutage por malkovri novan peceton.';
 $strings['cardgameloose'] = 'Tiun peceton jam malkovris. Revenu morgaŭ por nova provo.';
 $strings['revealPieceCardGame'] = 'Malkovru hodiaŭan peceton';

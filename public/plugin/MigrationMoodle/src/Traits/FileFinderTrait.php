@@ -1,12 +1,12 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Traits;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Traits;
 
 /**
  * Class FileFinderTrait.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Traits\MapTrait
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Traits\MapTrait
  */
 trait FileFinderTrait
 {

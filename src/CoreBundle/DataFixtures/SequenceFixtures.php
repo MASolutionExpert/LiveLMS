@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\SequenceCondition;
-use Chamilo\CoreBundle\Entity\SequenceFormula;
-use Chamilo\CoreBundle\Entity\SequenceMethod;
-use Chamilo\CoreBundle\Entity\SequenceRule;
-use Chamilo\CoreBundle\Entity\SequenceRuleCondition;
-use Chamilo\CoreBundle\Entity\SequenceRuleMethod;
-use Chamilo\CoreBundle\Entity\SequenceTypeEntity;
-use Chamilo\CoreBundle\Entity\SequenceValid;
-use Chamilo\CoreBundle\Entity\SequenceVariable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\SequenceCondition;
+use LiveLMS\CoreBundle\Entity\SequenceFormula;
+use LiveLMS\CoreBundle\Entity\SequenceMethod;
+use LiveLMS\CoreBundle\Entity\SequenceRule;
+use LiveLMS\CoreBundle\Entity\SequenceRuleCondition;
+use LiveLMS\CoreBundle\Entity\SequenceRuleMethod;
+use LiveLMS\CoreBundle\Entity\SequenceTypeEntity;
+use LiveLMS\CoreBundle\Entity\SequenceValid;
+use LiveLMS\CoreBundle\Entity\SequenceVariable;
 
 class SequenceFixtures extends Fixture
 {

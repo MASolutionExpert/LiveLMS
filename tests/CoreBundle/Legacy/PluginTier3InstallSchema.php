@@ -10,9 +10,9 @@ declare(strict_types=1);
  * NotebookTeacher) so its table exists. DDL cannot run inside a test (it breaks the DAMA savepoint). Idempotent.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Kernel;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Kernel;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;

@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Component\Gradebook;
 
-use Chamilo\CoreBundle\Component\Gradebook\AchievementCertificateBatchService;
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Helpers\LearnerPortalUrlHelper;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Component\Gradebook\AchievementCertificateBatchService;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Helpers\LearnerPortalUrlHelper;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Twig\Environment;
 
 /**
- * The SQL building blocks of the achievement certificate commands (chamilo:migration:process-achievement-
- * certificates and chamilo:gradebook:process-achievement-certificates): which categories are eligible, which
+ * The SQL building blocks of the achievement certificate commands (livelms:migration:process-achievement-
+ * certificates and livelms:gradebook:process-achievement-certificates): which categories are eligible, which
  * students are pending, how an ambiguous category is resolved, and the course extra fields that carry the
  * notification and the legacy confirmation. The service is built by hand, like the commands do (Component classes
  * are not autowired). Raw rows only, FIXED dates; the foreign keys are off for the test (session variable) since
@@ -27,7 +27,7 @@ use Twig\Environment;
  */
 final class AchievementCertificateBatchServiceTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private const SUBJECT = 'plugin_gradingelectronic_certificate_notification_subject';

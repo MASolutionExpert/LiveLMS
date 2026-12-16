@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\CoreBundle\Service\StudentSuccess;
 
 use DateTimeImmutable;
 use DateTimeZone;

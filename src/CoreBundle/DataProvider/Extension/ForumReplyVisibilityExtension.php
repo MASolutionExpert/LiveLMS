@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataProvider\Extension;
+namespace LiveLMS\CoreBundle\DataProvider\Extension;
 
 use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Forum\ForumReplyVisibility;
-use Chamilo\CourseBundle\Entity\CForumAttachment;
-use Chamilo\CourseBundle\Entity\CForumPost;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Forum\ForumReplyVisibility;
+use LiveLMS\CourseBundle\Entity\CForumAttachment;
+use LiveLMS\CourseBundle\Entity\CForumPost;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /** Applies the forum participation restriction in addition to existing collection ACLs. */

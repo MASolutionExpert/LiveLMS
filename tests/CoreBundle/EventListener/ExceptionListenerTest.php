@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\EventListener\ExceptionListener;
-use Chamilo\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\EventListener\ExceptionListener;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;

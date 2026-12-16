@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,7 +25,7 @@ final readonly class MicrosoftTeamsJoinAuthenticationService
         private UrlGeneratorInterface $urlGenerator,
     ) {}
 
-    public function begin(Request $request, int $meetingId, int $chamiloUserId, string $loginHint): string
+    public function begin(Request $request, int $meetingId, int $livelmsUserId, string $loginHint): string
     {
         $this->assertConfigured();
 
@@ -33,7 +33,7 @@ final readonly class MicrosoftTeamsJoinAuthenticationService
             throw new RuntimeException('A session is required to sign in to Microsoft Teams.');
         }
 
-        if ($meetingId <= 0 || $chamiloUserId <= 0) {
+        if ($meetingId <= 0 || $livelmsUserId <= 0) {
             throw new RuntimeException('The Microsoft Teams sign-in context is invalid.');
         }
 
@@ -45,7 +45,7 @@ final readonly class MicrosoftTeamsJoinAuthenticationService
             'state' => $state,
             'code_verifier' => $codeVerifier,
             'meeting_id' => $meetingId,
-            'user_id' => $chamiloUserId,
+            'user_id' => $livelmsUserId,
             'created_at' => time(),
         ]);
 
@@ -75,7 +75,7 @@ final readonly class MicrosoftTeamsJoinAuthenticationService
     /**
      * @return array{meetingId: int, microsoftUserId: string, mail: string, userPrincipalName: string}
      */
-    public function complete(Request $request, int $chamiloUserId): array
+    public function complete(Request $request, int $livelmsUserId): array
     {
         $this->assertConfigured();
 
@@ -97,7 +97,7 @@ final readonly class MicrosoftTeamsJoinAuthenticationService
         if (
             $meetingId <= 0
             || $pendingUserId <= 0
-            || $pendingUserId !== $chamiloUserId
+            || $pendingUserId !== $livelmsUserId
             || $createdAt <= 0
             || (time() - $createdAt) > self::STATE_TTL
             || '' === $expectedState
@@ -131,7 +131,7 @@ final readonly class MicrosoftTeamsJoinAuthenticationService
         // One-time state: consume it before the outbound token exchange so the callback
         // cannot be replayed even when the provider or Graph request fails afterwards.
         // Persist/close the session before the slow Microsoft requests to avoid holding
-        // the PHP session lock while the user has another Chamilo tab open.
+        // the PHP session lock while the user has another LiveLMS tab open.
         $request->getSession()->remove(self::SESSION_KEY);
         $request->getSession()->save();
 

@@ -19,7 +19,7 @@ class scormMetadata
 
     /**
      * Class constructor. Works in two different ways defined by the first element, being 'db' or 'manifest'.
-     * If 'db', then it is built using the information available in the Chamilo database. If 'manifest', then it
+     * If 'db', then it is built using the information available in the LiveLMS database. If 'manifest', then it
      * is built using the element given as a parameter, expecting it to be a <metadata> element pointer from the
      * DOM parser.
      *

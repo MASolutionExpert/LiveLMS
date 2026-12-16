@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -27,7 +27,7 @@ use UserManager;
  */
 class UserManagerTier2CharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -74,7 +74,7 @@ class UserManagerTier2CharacterizationTest extends AbstractApiTest
         $user = $this->getEntityManager()->getRepository(User::class)->find($userId);
         $token = new UsernamePasswordToken($user, 'main', $user->getRoles());
         self::getContainer()->get('security.token_storage')->setToken($token);
-        ChamiloSession::write('_user', ['id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId]);
         $this->fresh();
     }
 
@@ -236,19 +236,19 @@ class UserManagerTier2CharacterizationTest extends AbstractApiTest
         $this->assertGreaterThan($low, $high);
         $info = ['real_id' => 1, 'id' => 1];
 
-        ChamiloSession::write('sid', $s);
+        LiveLMSSession::write('sid', $s);
         $this->assertSame($low, UserManager::get_user_id_of_course_admin_or_session_admin($info));
 
         // The query filters on the course only, never on the session id: a session without coach of its own still
         // gets the lowest course coach of any session (pinned as is, not endorsed).
         $s2 = $this->rawSession('sa_empty', $t['past_start'], $t['future_end']);
-        ChamiloSession::write('sid', $s2);
+        LiveLMSSession::write('sid', $s2);
         $this->assertSame($low, UserManager::get_user_id_of_course_admin_or_session_admin($info));
 
         // A course nobody coaches in any session: 0.
         $this->assertSame(0, UserManager::get_user_id_of_course_admin_or_session_admin(['real_id' => 2, 'id' => 2]));
 
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('sid', 0);
         $this->assertSame(0, UserManager::get_user_id_of_course_admin_or_session_admin([]));
     }
 
@@ -266,7 +266,7 @@ class UserManagerTier2CharacterizationTest extends AbstractApiTest
 
         $codes = array_column(UserManager::get_personal_session_course_list($coach), 'code');
         sort($codes);
-        $this->assertSame(['AIACT', 'USINGCHAMILO'], $codes, 'Single URL: the URL table is ignored.');
+        $this->assertSame(['AIACT', 'USINGLIVELMS'], $codes, 'Single URL: the URL table is ignored.');
 
         $this->enableMultiUrl();
         $this->loginAs(1);
@@ -314,7 +314,7 @@ class UserManagerTier2CharacterizationTest extends AbstractApiTest
 
         $keys = array_keys(UserManager::get_personal_session_course_list($coach));
         $this->assertContains("$s - AIACT", $keys);
-        $this->assertNotContains("$other - USINGCHAMILO", $keys, 'Only sessions where the user is course coach.');
+        $this->assertNotContains("$other - USINGLIVELMS", $keys, 'Only sessions where the user is course coach.');
     }
 
     public function testGetExtraFieldsSortsFiltersAndListsOptionsInOrder(): void

@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Mode pemeliharaan';
-$strings['plugin_comment'] = 'Masukkan Chamilo ke mode pemeliharaan';
+$strings['plugin_comment'] = 'Masukkan LiveLMS ke mode pemeliharaan';
 
 $strings['IPAdmin'] = 'IP Admin';
 $strings['MaintenanceModeIsOff'] = 'Mode pemeliharaan dimatikan';

@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class CourseAccessResolverTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
-     * A CLOSED course is not a full lockout in Chamilo: legacy api_protect_course_script()
+     * A CLOSED course is not a full lockout in LiveLMS: legacy api_protect_course_script()
      * kept it reachable by the course's own teacher(s), unlike HIDDEN which is admin-only.
      * Regression coverage for the bug where CourseAccessResolver granted no contextual role
      * at all for a CLOSED course, 403-ing the teacher out of their own course tools

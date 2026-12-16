@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'डैशबोर्ड';
-$strings['plugin_comment'] = 'सुरक्षित Chamilo 2 प्लेटफ़ॉर्म आँकड़ों वाला प्रशासनिक डैशबोर्ड।';
+$strings['plugin_comment'] = 'सुरक्षित LiveLMS 2 प्लेटफ़ॉर्म आँकड़ों वाला प्रशासनिक डैशबोर्ड।';
 $strings['PluginIsNotEnabled'] = 'डैशबोर्ड प्लगइन सक्षम नहीं है।';
 $strings['DashboardIntro'] = 'यह डैशबोर्ड प्लेटफ़ॉर्म का संक्षिप्त अवलोकन दिखाता है।';
 $strings['BackToAdministration'] = 'प्रशासन पर वापस जाएँ';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'सक्रिय और निष्क्�
 $strings['ContentOverview'] = 'सामग्री अवलोकन';
 $strings['ContentOverviewSubtitle'] = 'प्लेटफ़ॉर्म पर उपलब्ध मुख्य शिक्षण वस्तुएँ।';
 $strings['StorageOverview'] = 'भंडारण मेटाडेटा';
-$strings['StorageOverviewSubtitle'] = 'Chamilo संसाधन और संपत्ति तालिकाओं द्वारा ट्रैक की गई फ़ाइलें।';
+$strings['StorageOverviewSubtitle'] = 'LiveLMS संसाधन और संपत्ति तालिकाओं द्वारा ट्रैक की गई फ़ाइलें।';
 $strings['LearningPathsDescription'] = 'पाठ्यक्रम सीखने के पथ';
 $strings['ExercisesDescription'] = 'पाठ्यक्रम अभ्यास';
 $strings['CoursesDescription'] = 'उपलब्ध पाठ्यक्रम';

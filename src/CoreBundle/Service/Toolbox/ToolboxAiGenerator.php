@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Toolbox;
+namespace LiveLMS\CoreBundle\Service\Toolbox;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Mcp\McpTextAiService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Mcp\McpTextAiService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 
 final readonly class ToolboxAiGenerator
@@ -62,7 +62,7 @@ final readonly class ToolboxAiGenerator
         }
 
         $systemPrompt = <<<'PROMPT'
-You are an educational applications developer. Create a small, self-contained educational application that will run inside Chamilo as a SCORM 1.2 SCO.
+You are an educational applications developer. Create a small, self-contained educational application that will run inside LiveLMS as a SCORM 1.2 SCO.
 
 Return ONLY one JSON object with exactly these string fields:
 {
@@ -310,7 +310,7 @@ TEXT;
     private function validationRepairSystemPrompt(): string
     {
         return <<<'PROMPT'
-You repair a generated educational HTML/CSS/JavaScript application so it can run correctly and safely inside Chamilo Toolbox as SCORM 1.2.
+You repair a generated educational HTML/CSS/JavaScript application so it can run correctly and safely inside LiveLMS Toolbox as SCORM 1.2.
 
 Return ONLY one JSON object with exactly these string fields:
 {

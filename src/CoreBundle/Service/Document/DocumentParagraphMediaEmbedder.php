@@ -4,15 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Document;
+namespace LiveLMS\CoreBundle\Service\Document;
 
-use Chamilo\CoreBundle\Cache\DocumentListCacheInvalidator;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\ResourceHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use DOMDocument;
@@ -20,6 +13,13 @@ use DOMElement;
 use DOMNode;
 use DOMXPath;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Cache\DocumentListCacheInvalidator;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use RuntimeException;
 use Throwable;
 
@@ -34,7 +34,7 @@ use const XML_PI_NODE;
 
 final readonly class DocumentParagraphMediaEmbedder
 {
-    private const string WRAPPER_ID = '__chamilo_mcp_document_fragment__';
+    private const string WRAPPER_ID = '__livelms_mcp_document_fragment__';
 
     public function __construct(
         private CDocumentRepository $documentRepository,
@@ -335,7 +335,7 @@ final readonly class DocumentParagraphMediaEmbedder
         $figure = $dom->createElement('figure');
         $figure->setAttribute('class', 'document-paragraph-media');
         $figure->setAttribute(
-            'data-chamilo-mcp-media-document-id',
+            'data-livelms-mcp-media-document-id',
             (string) $mediaDocumentId,
         );
 
@@ -429,7 +429,7 @@ final readonly class DocumentParagraphMediaEmbedder
         ?DOMElement $scope,
         int $mediaDocumentId,
     ): bool {
-        $query = './/*[@data-chamilo-mcp-media-document-id="'
+        $query = './/*[@data-livelms-mcp-media-document-id="'
             .$mediaDocumentId
             .'"]';
 

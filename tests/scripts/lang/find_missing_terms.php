@@ -7,7 +7,7 @@ if (PHP_SAPI != 'cli') {
 }
 
 /**
- * Script to scan Chamilo LMS master branch for translatable terms and compare with messages.pot
+ * Script to scan LiveLMS LMS master branch for translatable terms and compare with messages.pot
  */
 
 $showAll = false;

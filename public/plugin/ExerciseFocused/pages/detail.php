@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\ExerciseFocused\Controller\DetailController;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\ExerciseFocused\Controller\DetailController;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';
 

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Security\ResourceAccessResolver;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Security\ResourceAccessResolver;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -25,10 +25,10 @@ class CoursesController extends AbstractController
     /**
      * Redirects legacy /courses/ABC/index.php to /courses/1/ (where 1 is the course id) see CourseHomeController.
      */
-    #[Route('/{code}/index.php', name: 'chamilo_core_course_home_redirect')]
+    #[Route('/{code}/index.php', name: 'livelms_core_course_home_redirect')]
     public function homeRedirect(Course $course): Response
     {
-        return $this->redirectToRoute('chamilo_core_course_home', [
+        return $this->redirectToRoute('livelms_core_course_home', [
             'cid' => $course->getId(),
         ]);
     }
@@ -36,7 +36,7 @@ class CoursesController extends AbstractController
     /**
      * Redirects legacy /courses/ABC/document/images/file.jpg to the /r/document/file/123/view URL.
      */
-    #[Route('/{code}/document/{path}', name: 'chamilo_core_course_document_redirect', requirements: ['path' => '.*'])]
+    #[Route('/{code}/document/{path}', name: 'livelms_core_course_document_redirect', requirements: ['path' => '.*'])]
     public function documentRedirect(Course $course, string $path, CDocumentRepository $documentRepository, ResourceAccessResolver $resourceAccessResolver): Response
     {
         // Require course access before resolving any slug: otherwise the 302-vs-403
@@ -70,7 +70,7 @@ class CoursesController extends AbstractController
             && ($this->isGranted(ResourceNodeVoter::VIEW, $node)
                 || ($user instanceof User && $resourceAccessResolver->teachesResourceCourse($node, $user)))
         ) {
-            return $this->redirectToRoute('chamilo_core_resource_view', [
+            return $this->redirectToRoute('livelms_core_resource_view', [
                 'tool' => 'document',
                 'type' => 'file',
                 'id' => $node->getUuid(),

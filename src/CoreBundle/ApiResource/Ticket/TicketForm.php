@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Ticket;
+namespace LiveLMS\CoreBundle\ApiResource\Ticket;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Ticket\TicketFormProvider;
+use LiveLMS\CoreBundle\State\Ticket\TicketFormProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

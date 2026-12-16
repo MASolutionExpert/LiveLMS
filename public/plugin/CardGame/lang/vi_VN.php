@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Widget bài sưu tầm hàng ngày cho người d�
 
 
 $strings['cardGameTitle'] = 'Trò chơi bài';
-$strings['openDeckCardGame'] = 'Bạn đã thắng một lá bài Chamilo. Mở mảnh hôm nay để khám phá nó.';
+$strings['openDeckCardGame'] = 'Bạn đã thắng một lá bài LiveLMS. Mở mảnh hôm nay để khám phá nó.';
 $strings['engageDeckCardGame'] = 'Quay lại mỗi ngày để mở mảnh mới.';
 $strings['cardgameloose'] = 'Mảnh đó đã được mở. Quay lại ngày mai để thử lại.';
 $strings['revealPieceCardGame'] = 'Mở mảnh hôm nay';

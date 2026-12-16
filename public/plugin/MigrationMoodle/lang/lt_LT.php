@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Importuoti iš Moodle';
-$strings['plugin_comment'] = 'Vykdyti importo procesą iš Moodle duomenų bazės ir failų į Chamilo.';
+$strings['plugin_comment'] = 'Vykdyti importo procesą iš Moodle duomenų bazės ir failų į LiveLMS.';
 
 $strings['MoodlePassword'] = 'Moodle slaptažodis';
 $strings['UninstallError'] = 'Įvyko klaida išinstaliuojant įskiepį.';

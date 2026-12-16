@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Security;
+namespace LiveLMS\CoreBundle\Service\Security;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 
 final readonly class WeakPasswordAccountDisabler
 {

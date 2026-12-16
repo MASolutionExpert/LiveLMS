@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\XMLGenericDocument;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\XMLGenericDocument;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
 use DOMNode;
 
 class CcResponseLidtype extends CcQuestionMetadataBase

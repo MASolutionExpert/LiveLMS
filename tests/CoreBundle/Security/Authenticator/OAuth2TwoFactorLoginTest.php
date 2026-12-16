@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security\Authenticator;
+namespace LiveLMS\Tests\CoreBundle\Security\Authenticator;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator;
-use Chamilo\CoreBundle\Security\Authenticator\OAuth2\KeycloakAuthenticator;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator;
+use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\KeycloakAuthenticator;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use OTPHP\TOTP;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -34,7 +34,7 @@ use const STR_PAD_LEFT;
  */
 final class OAuth2TwoFactorLoginTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const string TOTP_SECRET = 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP';
 
@@ -269,7 +269,7 @@ final class OAuth2TwoFactorLoginTest extends WebTestCase
      */
     private function encryptSecret(string $secret): string
     {
-        $key = hash_hkdf('sha256', (string) $_ENV['APP_SECRET'], 32, 'chamilo:mfa:totp-secret:v1');
+        $key = hash_hkdf('sha256', (string) $_ENV['APP_SECRET'], 32, 'livelms:mfa:totp-secret:v1');
         $iv = random_bytes(openssl_cipher_iv_length('aes-256-cbc'));
         $ciphertext = openssl_encrypt($secret, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv);
 

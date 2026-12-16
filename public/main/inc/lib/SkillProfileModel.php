@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SkillRelProfile;
+use LiveLMS\CoreBundle\Entity\SkillRelProfile;
 
 class SkillProfileModel extends Model
 {

@@ -10,7 +10,7 @@
  * navigation without requiring a full backend re-render on each route change.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 

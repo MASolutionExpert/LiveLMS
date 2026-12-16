@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'ტური';
-$strings['plugin_comment'] = 'ეს პლაგინი აჩვენებს ადამიანებს, თუ როგორ გამოიყენონ თქვენი Chamilo LMS. უნდა აქტიურდეს ერთი რეგიონი (მაგ. "header-right"), რათა გამოჩნდეს ღილაკი, რომელიც საშუალებას იძლევა ტურის დაწყებას.';
+$strings['plugin_comment'] = 'ეს პლაგინი აჩვენებს ადამიანებს, თუ როგორ გამოიყენონ თქვენი LiveLMS LMS. უნდა აქტიურდეს ერთი რეგიონი (მაგ. "header-right"), რათა გამოჩნდეს ღილაკი, რომელიც საშუალებას იძლევა ტურის დაწყებას.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'ტურის ჩვენება';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'ტურის დაწყება';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'კეთილი იყოს თქვენი მობრძანება <b>Chamilo LMS 1.9.x</b>-ში';
+$strings['TheLogoStep'] = 'კეთილი იყოს თქვენი მობრძანება <b>LiveLMS LMS 1.9.x</b>-ში';
 $strings['TheNavbarStep'] = 'მენიუს ზოლი მთავარი განყოფილებების ბმულებით';
 $strings['TheRightPanelStep'] = 'გვერდითი პანელი';
 $strings['TheUserImageBlock'] = 'თქვენი პროფილის ფოტო';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Dashboard პანელების ჩასართავად, უნდა აქტიურდეს შესაძლო პანელები ადმინისტრაციის სექციაში პლაგინებისთვის, შემდეგ დაბრუნდით აქ და აირჩიეთ რომელი პანელები *თქვენ* გსურთ Dashboard-ზე ნახოთ';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'ადმინისტრაციის პანელი საშუალებას გაძლევთ მართოთ ყველა რესურსი თქვენს Chamilo პორტალში';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'ადმინისტრაციის პანელი საშუალებას გაძლევთ მართოთ ყველა რესურსი თქვენს LiveLMS პორტალში';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'მომხმარებლების ბლოკი საშუალებას გაძლევთ მართოთ მომხმარებლებთან დაკავშირებული ყველა საკითხი.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'კურსების ბლოკი გაძლევთ წვდომას კურსის შექმნაზე, რედაქტირებაზე და ა.შ. სხვა ბლოკებიც ეძღვნება სპეციფიურ მიზნებს.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'ეს ბლოკი იძლევ�
 $strings['tour_admin_security_title'] = 'უსაფრთხოება';
 $strings['tour_admin_security_content'] = 'გამოიყენეთ ეს სექცია შესვლის მცდელობების, უსაფრთხოებასთან დაკავშირებული ანგარიშებისა და პლატფორმაზე ხელმისაწვდომი დამატებითი უსაფრთხოების ინსტრუმენტების შესამოწმებლად.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'ეს ბლოკი უზრუნველყოფს ოფიციალურ Chamilo რესურსებს, მომხმარებლის სახელმძღვანელოებს, ფორუმებს, ინსტალაციის რესურსებს და მომსახურების მიმწოდებლებზე, პროექტის ინფორმაციაზე გადამისამართებებს.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'ეს ბლოკი უზრუნველყოფს ოფიციალურ LiveLMS რესურსებს, მომხმარებლის სახელმძღვანელოებს, ფორუმებს, ინსტალაციის რესურსებს და მომსახურების მიმწოდებლებზე, პროექტის ინფორმაციაზე გადამისამართებებს.';
 
 $strings['tour_admin_health_check_title'] = 'სისტემის მდგომარეობის შემოწმება';
 $strings['tour_admin_health_check_content'] = 'ეს სექცია ეხმარება პლატფორმის ტექნიკური მდგომარეობის შემოწმებაში გარემოს შემოწმებებით, ჩაწერადი მდებარეობებით და მნიშვნელოვანი ინსტალაციის გაფრთხილებებით.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'ვერსიის შემო
 $strings['tour_admin_version_check_content'] = 'გამოიყენეთ ეს ბლოკი პორტალის რეგისტრაციისთვის და ვერსიის შემოწმების ფუნქციებისა და საჯარო პლატფორმის ჩამონათვალის ოფციების ჩასართავად.';
 
 $strings['tour_admin_professional_support_title'] = 'პროფესიული მხარდაჭერა';
-$strings['tour_admin_professional_support_content'] = 'ეს ბლოკი განმარტავს, თუ როგორ დაუკავშირდეთ ოფიციალურ Chamilo მიმწოდებლებს კონსულტაციის, ჰოსტინგის, ტრენინგისა და მორგებული განვითარების მხარდაჭერისთვის.';
+$strings['tour_admin_professional_support_content'] = 'ეს ბლოკი განმარტავს, თუ როგორ დაუკავშირდეთ ოფიციალურ LiveLMS მიმწოდებლებს კონსულტაციის, ჰოსტინგის, ტრენინგისა და მორგებული განვითარების მხარდაჭერისთვის.';
 
-$strings['tour_admin_news_title'] = 'Chamilo-სგან სიახლეები';
-$strings['tour_admin_news_content'] = 'ეს სექცია აჩვენებს Chamilo პროექტის უახლეს სიახლეებსა და განცხადებებს.';
+$strings['tour_admin_news_title'] = 'LiveLMS-სგან სიახლეები';
+$strings['tour_admin_news_content'] = 'ეს სექცია აჩვენებს LiveLMS პროექტის უახლეს სიახლეებსა და განცხადებებს.';
 
 $strings['tour_home_topbar_logo_title'] = 'პლატფორმის ლოგო';
 $strings['tour_home_topbar_logo_content'] = 'ეს ლოგო გაბრუნებთ პლატფორმის მთავარ გვერდზე.';

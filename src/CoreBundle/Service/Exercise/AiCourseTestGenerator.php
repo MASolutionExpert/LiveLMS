@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\AiProvider\AiChatCompletionClientInterface;
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Service\Ai\AiRequestQuotaGuard;
-use Chamilo\CoreBundle\Service\Mcp\McpTextAiService;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\AiProvider\AiChatCompletionClientInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Service\Ai\AiRequestQuotaGuard;
+use LiveLMS\CoreBundle\Service\Mcp\McpTextAiService;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use RuntimeException;
 use Throwable;
 
@@ -921,14 +921,14 @@ PROMPT;
             $quizId = (int) $quiz->getIid();
             $resourceNodeId = (int) ($quiz->getResourceNode()?->getId() ?? 0);
             if ($quizId <= 0 || $resourceNodeId <= 0) {
-                throw new RuntimeException('Chamilo created an incomplete test resource.');
+                throw new RuntimeException('LiveLMS created an incomplete test resource.');
             }
 
             $questionRows = [];
             foreach ($createdQuestions as $createdQuestion) {
                 $questionId = (int) $createdQuestion['entity']->getIid();
                 if ($questionId <= 0) {
-                    throw new RuntimeException('Chamilo created an incomplete test question.');
+                    throw new RuntimeException('LiveLMS created an incomplete test question.');
                 }
                 $questionRows[] = [
                     'question_id' => $questionId,

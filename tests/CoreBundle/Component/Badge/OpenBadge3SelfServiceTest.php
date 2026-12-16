@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Controller\OpenBadge3SelfServiceController;
-use Chamilo\CoreBundle\Entity\OpenBadge3Operation;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3IssuerService;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3OperationService;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3SelfServicePolicy;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Controller\OpenBadge3SelfServiceController;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Operation;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3IssuerService;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3OperationService;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3SelfServicePolicy;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;

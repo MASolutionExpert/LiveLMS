@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Traits\CourseTrait;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Traits\CourseTrait;
 
 /**
  * CPeerAssessment.

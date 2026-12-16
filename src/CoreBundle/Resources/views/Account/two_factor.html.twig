@@ -19,7 +19,7 @@
         <ol class="list-decimal font-mono ps-8 mb-6">
             {% for code in codes %}<li>{{ code }}</li>{% endfor %}
         </ol>
-        <a class="btn btn--primary" href="{{ path('chamilo_core_account_home') }}">{{ 'Continue'|trans }}</a>
+        <a class="btn btn--primary" href="{{ path('livelms_core_account_home') }}">{{ 'Continue'|trans }}</a>
     {% else %}
         {% if mode == 'setup' %}
             <p class="mb-4">{{ 'Your role requires two-factor authentication. Set it up to continue.'|trans }}</p>

@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 
 /**
  * Process exercises before pass it to search listing scripts.
@@ -124,7 +124,7 @@ class quiz_processor extends search_processor
                 // get author
                 $author = '';
                 $item_result = $em
-                    ->getRepository('Chamilo\CourseBundle\Entity\CItemProperty')
+                    ->getRepository('LiveLMS\CourseBundle\Entity\CItemProperty')
                     ->findOneBy([
                         'ref' => $exercise_id,
                         'tool' => TOOL_QUIZ,

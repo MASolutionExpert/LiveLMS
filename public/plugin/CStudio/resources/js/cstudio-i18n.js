@@ -40,7 +40,7 @@
      * Falls back to en.json if the requested language file is missing.
      * The callback is always called, even when both fetches fail.
      *
-     * @param {string}   langCode - Chamilo locale code matching a file in lang/json/ (e.g. 'fr_FR')
+     * @param {string}   langCode - LiveLMS locale code matching a file in lang/json/ (e.g. 'fr_FR')
      * @param {Function} callback - called with no arguments once translations are ready
      */
     function cstudioI18nInit(langCode, callback) {

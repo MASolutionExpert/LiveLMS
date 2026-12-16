@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\SettingsOptions;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\SettingsOptions;
 
 /** Current option lists for settings whose values are not represented by a settings schema enum. */
 final class SettingsOptionsFixtures extends Fixture implements FixtureGroupInterface
 {
-    /** @var list<array{value: string, label: string}> */
+    /**
+     * @var list<array{value: string, label: string}>
+     */
     private const array GLOSSARY_DISPLAY_OPTIONS = [
         ['value' => 'none', 'label' => 'None'],
         ['value' => 'exercise', 'label' => 'Exercise'],

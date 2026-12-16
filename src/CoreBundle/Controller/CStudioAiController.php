@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\AiProvider\AiImageProviderInterface;
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Service\Ai\AiRequestQuotaGuard;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use finfo;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\AiProvider\AiImageProviderInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Service\Ai\AiRequestQuotaGuard;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -57,7 +57,7 @@ final class CStudioAiController extends AbstractController
         private readonly FilesystemOperator $pluginsFileSystem,
     ) {}
 
-    #[Route('/ai/cstudio', name: 'chamilo_core_ai_cstudio', methods: ['POST'])]
+    #[Route('/ai/cstudio', name: 'livelms_core_ai_cstudio', methods: ['POST'])]
     public function __invoke(Request $request): JsonResponse
     {
         try {

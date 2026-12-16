@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CGroup;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 /**
  * Dispatched once a new course announcement has been saved from the announcements tool.

@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Service\LearningPath\ScormRuntimeManager;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormRuntimeManager;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use ZipArchive;
 
 final class ScormReimportApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testTheSameScormZipCanBeImportedAfterRepeatedDeletion(): void
     {

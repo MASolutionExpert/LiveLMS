@@ -4,64 +4,64 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Attendance;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\CalendarEvent;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseDescription;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Document;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Glossary;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\GradeBookBackup;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Thematic;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Work;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAnnouncementAttachment;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CCalendarEventAttachment;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CGlossary;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestionCategory;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationAssignment;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
-use Chamilo\CourseBundle\Entity\CThematic;
-use Chamilo\CourseBundle\Entity\CThematicAdvance;
-use Chamilo\CourseBundle\Entity\CThematicPlan;
-use Chamilo\CourseBundle\Entity\CToolIntro;
-use Chamilo\CourseBundle\Entity\CWiki;
-use Chamilo\CourseBundle\Entity\CWikiCategory;
-use Chamilo\CourseBundle\Entity\CWikiConf;
-use Chamilo\CourseBundle\Entity\CWikiDiscuss;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Attendance;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\CalendarEvent;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseDescription;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Glossary;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\GradeBookBackup;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Thematic;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Work;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAnnouncementAttachment;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CCalendarEventAttachment;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CGlossary;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestionCategory;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationAssignment;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CThematicAdvance;
+use LiveLMS\CourseBundle\Entity\CThematicPlan;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
+use LiveLMS\CourseBundle\Entity\CWiki;
+use LiveLMS\CourseBundle\Entity\CWikiCategory;
+use LiveLMS\CourseBundle\Entity\CWikiConf;
+use LiveLMS\CourseBundle\Entity\CWikiDiscuss;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Closure;
 use Countable;
 use Database;
@@ -390,7 +390,7 @@ class CourseBuilder
             $path = $decoded;
         }
 
-        // Modern Chamilo resource viewer:
+        // Modern LiveLMS resource viewer:
         // /r/document/files/{uuid}/view|download|link
         $trimmed = trim($path, '/');
         if (preg_match(
@@ -3351,7 +3351,7 @@ class CourseBuilder
     }
 
     /**
-     * New Chamilo 2 build: CDocumentRepository-based (instead of legacy tables).
+     * New LiveLMS 2 build: CDocumentRepository-based (instead of legacy tables).
      *
      * @param array<int> $idList
      */
@@ -4100,7 +4100,7 @@ class CourseBuilder
                 continue;
             }
 
-            // Folders in Chamilo paths often carry "-nodeId"
+            // Folders in LiveLMS paths often carry "-nodeId"
             if (!str_contains($segment, '.') && preg_match('~^(.+)-\d+$~', $segment, $matches)) {
                 $segment = (string) $matches[1];
             }
@@ -4334,7 +4334,6 @@ class CourseBuilder
                 }
 
                 $rp = new ReflectionProperty($doc, $property);
-                $rp->setAccessible(true);
                 $value = (string) $rp->getValue($doc);
                 $value = trim(str_replace('\\', '/', $value), '/');
 

@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Επιτυχίες - Αποτυχίες / 3';
 $strings['QuestionsEvaluated'] = 'Ερωτήσεις που αξιολογήθηκαν';
 $strings['RecalculateQuestionScores'] = 'Επανυπολογισμός βαθμών ερωτήσεων';
 $strings['FormulaSavedForExerciseX'] = 'Ο τύπος αποθηκεύτηκε για την άσκηση "%s".';
-$strings['NoFormulaHelp'] = 'Διατήρηση της προεπιλεγμένης συμπεριφοράς βαθμολόγησης Chamilo για αυτή τη δοκιμασία.';
+$strings['NoFormulaHelp'] = 'Διατήρηση της προεπιλεγμένης συμπεριφοράς βαθμολόγησης LiveLMS για αυτή τη δοκιμασία.';
 $strings['enable'] = 'Ενεργοποίηση';

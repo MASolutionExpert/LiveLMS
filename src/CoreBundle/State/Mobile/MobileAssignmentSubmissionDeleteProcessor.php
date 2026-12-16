@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Mobile;
+namespace LiveLMS\CoreBundle\State\Mobile;
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
+use LiveLMS\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use LogicException;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

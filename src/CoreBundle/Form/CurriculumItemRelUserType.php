@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form;
+namespace LiveLMS\CoreBundle\Form;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -55,7 +55,7 @@ class CurriculumItemRelUserType extends AbstractType
     {
         $resolver->setDefaults(
             [
-                'data_class' => 'Chamilo\CoreBundle\Entity\CurriculumItemRelUser',
+                'data_class' => 'LiveLMS\CoreBundle\Entity\CurriculumItemRelUser',
             ]
         );
     }

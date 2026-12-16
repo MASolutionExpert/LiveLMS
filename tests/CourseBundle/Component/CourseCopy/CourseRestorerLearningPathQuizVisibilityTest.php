@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CQuiz;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -88,7 +88,6 @@ final class CourseRestorerLearningPathQuizVisibilityTest extends TestCase
         $reflection = new ReflectionClass(CourseRestorer::class);
         $restorer = $reflection->newInstanceWithoutConstructor();
         $method = $reflection->getMethod('setLearningPathQuizVisibilityToDraft');
-        $method->setAccessible(true);
         $method->invoke($restorer, $itemType, $path, $course, null, $entityManager);
     }
 }

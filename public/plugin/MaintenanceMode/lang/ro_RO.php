@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Mod de mentenanță';
-$strings['plugin_comment'] = 'Pune Chamilo în modul de mentenanță';
+$strings['plugin_comment'] = 'Pune LiveLMS în modul de mentenanță';
 
 $strings['IPAdmin'] = 'IP-ul administratorului';
 $strings['MaintenanceModeIsOff'] = 'Modul de mentenanță este oprit';

@@ -14,7 +14,7 @@ use Doctrine\DBAL\Types\Types;
  * Check if script can be called.
  */
 if (!function_exists('api_get_path')) {
-    exit('This script must be loaded through the Chamilo plugin installer sequence');
+    exit('This script must be loaded through the LiveLMS plugin installer sequence');
 }
 
 if (!function_exists('buycourses_plugin_table')) {
@@ -821,7 +821,7 @@ foreach ($pluginSchema->getTables() as $pluginTable) {
     $pluginTable->addOption('collation', 'utf8mb4_unicode_ci');
 }
 
-$queries = \Chamilo\CoreBundle\Helpers\PluginSchemaHelper::toSql($connection, $pluginSchema);
+$queries = \LiveLMS\CoreBundle\Helpers\PluginSchemaHelper::toSql($connection, $pluginSchema);
 
 foreach ($queries as $query) {
     $connection->executeStatement($query);
@@ -832,7 +832,7 @@ if ($globalConfigNeedsInfoEmailExtra) {
     $currentGlobalTable = $sm->introspectTable($globalTableName);
     $newGlobalTable = clone $currentGlobalTable;
     $newGlobalTable->addColumn('info_email_extra', Types::TEXT, ['length' => 65535, 'notnull' => false]);
-    \Chamilo\CoreBundle\Helpers\PluginSchemaHelper::alterTable($connection, $sm->createComparator()->compareTables($currentGlobalTable, $newGlobalTable));
+    \LiveLMS\CoreBundle\Helpers\PluginSchemaHelper::alterTable($connection, $sm->createComparator()->compareTables($currentGlobalTable, $newGlobalTable));
 }
 
 // Insert data

@@ -4,28 +4,28 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Portfolio;
+namespace LiveLMS\CoreBundle\State\Portfolio;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Portfolio;
-use Chamilo\CoreBundle\Entity\PortfolioComment;
-use Chamilo\CoreBundle\Entity\PortfolioRelTag;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\Node\PortfolioCommentRepository;
-use Chamilo\CoreBundle\Repository\Node\PortfolioRepository;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Security\Upload\UploadFilenamePolicy;
 use Doctrine\ORM\EntityManagerInterface;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Portfolio;
+use LiveLMS\CoreBundle\Entity\PortfolioComment;
+use LiveLMS\CoreBundle\Entity\PortfolioRelTag;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\Node\PortfolioCommentRepository;
+use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

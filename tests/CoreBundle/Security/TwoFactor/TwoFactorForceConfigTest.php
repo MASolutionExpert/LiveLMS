@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\Tests\CoreBundle\Security\TwoFactor;
 
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorForceConfig;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorForceConfig;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\UsergroupRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\UsergroupVoter;
 use Exception;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\UsergroupVoter;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;

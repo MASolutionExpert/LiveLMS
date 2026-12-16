@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Reporting;
+namespace LiveLMS\CoreBundle\Service\Reporting;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\DBAL\Connection;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
  * Caps each recorded login or course access before totals are aggregated.

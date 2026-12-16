@@ -348,7 +348,7 @@ switch ($action) {
         $term = isset($_REQUEST['q']) ? trim($_REQUEST['q']) : '';
         $qb = $em->createQueryBuilder()
             ->select('r.id, r.title, b.title AS branchTitle')
-            ->from(\Chamilo\CoreBundle\Entity\Room::class, 'r')
+            ->from(\LiveLMS\CoreBundle\Entity\Room::class, 'r')
             ->leftJoin('r.branch', 'b')
             ->orderBy('b.title', 'ASC')
             ->addOrderBy('r.title', 'ASC');

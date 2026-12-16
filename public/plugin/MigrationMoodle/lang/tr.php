@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = "Moodle'dan İçe Aktar";
-$strings['plugin_comment'] = "Moodle veritabanı ve dosyalarından Chamilo'ya bir içe aktarma işlemi gerçekleştirin.";
+$strings['plugin_comment'] = "Moodle veritabanı ve dosyalarından LiveLMS'ya bir içe aktarma işlemi gerçekleştirin.";
 
 $strings['MoodlePassword'] = 'Moodle şifresi';
 $strings['UninstallError'] = 'Eklenti kaldırılırken bir hata oluştu.';

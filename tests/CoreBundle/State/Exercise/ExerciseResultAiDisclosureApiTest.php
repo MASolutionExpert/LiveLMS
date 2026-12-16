@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Exercise;
+namespace LiveLMS\Tests\CoreBundle\State\Exercise;
 
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Repository\CQuizQuestionRepository;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 
 final class ExerciseResultAiDisclosureApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testSavedAiCorrectionIsDisclosedToTheLearner(): void
     {

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * A certificate is issued from a real score: only learners at or above the minimum get one, only
@@ -23,8 +23,8 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 final class GradebookCertificateIssuingApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
     use GradebookApiTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * s1 scored 15/20 (75%), s2 10/20 (50%), s3 has no result. Certificates need 60%.

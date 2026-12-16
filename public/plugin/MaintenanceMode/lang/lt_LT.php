@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Priežiūros režimas';
-$strings['plugin_comment'] = 'Įjungti Chamilo priežiūros režimą';
+$strings['plugin_comment'] = 'Įjungti LiveLMS priežiūros režimą';
 
 $strings['IPAdmin'] = 'Administratoriaus IP';
 $strings['MaintenanceModeIsOff'] = 'Priežiūros režimas išjungtas';

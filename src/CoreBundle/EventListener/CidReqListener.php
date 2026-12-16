@@ -4,31 +4,31 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\ApiResource\CourseDescription\CourseDescriptionList;
-use Chamilo\CoreBundle\Controller\EditorController;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\TrackECourseAccess;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseAccessActivityHelper;
-use Chamilo\CoreBundle\Helpers\CourseFromRequestHelper;
-use Chamilo\CoreBundle\Helpers\CourseGroupToolFromRequestHelper;
-use Chamilo\CoreBundle\Helpers\RequestExpectsJsonHelper;
-use Chamilo\CoreBundle\Helpers\SessionManagerApiScope;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\LegalRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\GroupVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\SessionVoter;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Controller\CourseControllerInterface;
-use Chamilo\CourseBundle\Entity\CGroup;
-use ChamiloSession;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\CourseDescription\CourseDescriptionList;
+use LiveLMS\CoreBundle\Controller\EditorController;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\TrackECourseAccess;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseAccessActivityHelper;
+use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
+use LiveLMS\CoreBundle\Helpers\CourseGroupToolFromRequestHelper;
+use LiveLMS\CoreBundle\Helpers\RequestExpectsJsonHelper;
+use LiveLMS\CoreBundle\Helpers\SessionManagerApiScope;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\LegalRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\GroupVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Controller\CourseControllerInterface;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -67,7 +67,7 @@ class CidReqListener
      * cid query param. For these, the course id is read from the route attributes.
      */
     private const array ROUTES_WITH_COURSE_ID_PARAM = [
-        'chamilo_core_course_gettoolintro',
+        'livelms_core_course_gettoolintro',
     ];
 
     public function __construct(
@@ -142,7 +142,7 @@ class CidReqListener
         $courseReference = $this->courseFromRequest->getCourseReference($request);
 
         // Some course routes carry the course id as the {id} route parameter instead of
-        // a cid query param (e.g. chamilo_core_course_gettoolintro). Without this fallback
+        // a cid query param (e.g. livelms_core_course_gettoolintro). Without this fallback
         // the listener would find no cid and clear the whole course/session context.
         if (null === $courseReference && \in_array($request->attributes->get('_route'), self::ROUTES_WITH_COURSE_ID_PARAM, true)) {
             $routeCourseId = (int) $request->attributes->get('id');
@@ -185,9 +185,9 @@ class CidReqListener
             $request->attributes->set(CidReqHelper::COURSE_ID_ATTRIBUTE, (int) $course->getId());
             $sessionHandler->set('_cid', $course->getCode());
             $sessionHandler->set('_course', $courseInfo);
-            ChamiloSession::write('cid', $course->getId());
-            ChamiloSession::write('_real_cid', $course->getId());
-            ChamiloSession::write('_course', $courseInfo);
+            LiveLMSSession::write('cid', $course->getId());
+            LiveLMSSession::write('_real_cid', $course->getId());
+            LiveLMSSession::write('_course', $courseInfo);
 
             // Setting variables for the twig templates.
             $twig->addGlobal('course', $course);
@@ -212,7 +212,7 @@ class CidReqListener
             // The dedicated checkLegal.json endpoint computes redirects itself and
             // returns them as JSON for the Vue router guard. Direct page requests are
             // redirected here before the generic course access voter is evaluated.
-            if ('chamilo_core_course_check_legal_json' !== $request->attributes->get('_route')) {
+            if ('livelms_core_course_check_legal_json' !== $request->attributes->get('_route')) {
                 $passwordRedirect = $this->redirectForRegistrationPassword($course, $sessionId);
                 if (null !== $passwordRedirect) {
                     $event->setResponse($passwordRedirect);
@@ -248,9 +248,9 @@ class CidReqListener
                 $sessionHandler->remove('session_name');
                 $sessionHandler->remove('sid');
                 $sessionHandler->remove('session');
-                ChamiloSession::erase('session_name');
-                ChamiloSession::erase('sid');
-                ChamiloSession::erase('session');
+                LiveLMSSession::erase('session_name');
+                LiveLMSSession::erase('sid');
+                LiveLMSSession::erase('session');
             } else {
                 $session = $this->entityManager->find(Session::class, $sessionId);
                 if (null !== $session) {
@@ -272,7 +272,7 @@ class CidReqListener
                     $sessionHandler->set('session_name', $session->getTitle());
                     $sessionHandler->set('sid', $session->getId());
                     $sessionHandler->set('session', $session);
-                    ChamiloSession::write('sid', $session->getId());
+                    LiveLMSSession::write('sid', $session->getId());
 
                     $twig->addGlobal('session', $session);
                 } else {
@@ -286,7 +286,7 @@ class CidReqListener
             if (empty($groupId)) {
                 $sessionHandler->remove('gid');
                 $sessionHandler->remove('group');
-                ChamiloSession::erase('gid');
+                LiveLMSSession::erase('gid');
             } else {
                 $group = $this->entityManager->getRepository(CGroup::class)->find($groupId);
 
@@ -310,7 +310,7 @@ class CidReqListener
 
                 $sessionHandler->set('group', $group);
                 $sessionHandler->set('gid', $groupId);
-                ChamiloSession::write('gid', $groupId);
+                LiveLMSSession::write('gid', $groupId);
             }
 
             $bodyOrigin = $request->request->get('origin');
@@ -395,14 +395,14 @@ class CidReqListener
         if ($alreadyVisited) {
             // "Logout" course
             $sessionHandler->remove('course_already_visited');
-            ChamiloSession::erase('course_already_visited');
+            LiveLMSSession::erase('course_already_visited');
         }
 
         $courseId = (int) $sessionHandler->get('cid', 0);
         $sessionId = (int) $sessionHandler->get('sid', 0);
         $ip = (string) ($request->getClientIp() ?? '');
 
-        // Track course logout only when we have a valid course context and a valid Chamilo User entity.
+        // Track course logout only when we have a valid course context and a valid LiveLMS User entity.
         // A timer request without the course (presence signal, exercise keep-alive) is not the
         // learner leaving the course: recording it as a logout extended the course time every
         // minute while a course page stayed open.
@@ -412,7 +412,7 @@ class CidReqListener
                 $tokenUser = $token->getUser();
 
                 // The token user might be a string (e.g., "anon.") or another UserInterface implementation.
-                // We must only log access when it is the Doctrine-backed Chamilo User entity with a valid ID.
+                // We must only log access when it is the Doctrine-backed LiveLMS User entity with a valid ID.
                 if ($tokenUser instanceof User && (int) $tokenUser->getId() > 0) {
                     try {
                         $this->entityManager
@@ -447,19 +447,19 @@ class CidReqListener
         $sessionHandler->remove('course_url_params');
         $sessionHandler->remove('origin');
 
-        ChamiloSession::erase('toolgroup');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('cid');
-        ChamiloSession::erase('sid');
-        ChamiloSession::erase('gid');
-        ChamiloSession::erase('is_allowed_in_course');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_course');
-        ChamiloSession::erase('_locale_course');
-        ChamiloSession::erase('course');
-        ChamiloSession::erase('session');
-        ChamiloSession::erase('course_url_params');
-        ChamiloSession::erase('origin');
+        LiveLMSSession::erase('toolgroup');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('cid');
+        LiveLMSSession::erase('sid');
+        LiveLMSSession::erase('gid');
+        LiveLMSSession::erase('is_allowed_in_course');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_course');
+        LiveLMSSession::erase('_locale_course');
+        LiveLMSSession::erase('course');
+        LiveLMSSession::erase('session');
+        LiveLMSSession::erase('course_url_params');
+        LiveLMSSession::erase('origin');
 
         // Remove context roles also when leaving the course/session/group
         $this->resetContextRolesOnTokenUser();
@@ -471,7 +471,7 @@ class CidReqListener
      */
     private function redirectForRegistrationPassword(Course $course, int $sessionId): ?RedirectResponse
     {
-        if (true === (bool) ChamiloSession::read('course_password_'.$course->getId(), false)) {
+        if (true === (bool) LiveLMSSession::read('course_password_'.$course->getId(), false)) {
             return null;
         }
 
@@ -601,7 +601,7 @@ class CidReqListener
             return;
         }
 
-        // We only know removeRole exists on Chamilo User entity
+        // We only know removeRole exists on LiveLMS User entity
         if ($user instanceof User) {
             foreach (self::CONTEXT_ROLES as $role) {
                 $user->removeRole($role);

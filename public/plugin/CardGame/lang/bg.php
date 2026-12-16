@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Дневен колекционен картичк
 
 
 $strings['cardGameTitle'] = 'Карточна игра';
-$strings['openDeckCardGame'] = 'Спечелихте картичка на Chamilo. Разкрийте днешната парче, за да я откриете.';
+$strings['openDeckCardGame'] = 'Спечелихте картичка на LiveLMS. Разкрийте днешната парче, за да я откриете.';
 $strings['engageDeckCardGame'] = 'Връщайте се всеки ден, за да разкриете нова парче.';
 $strings['cardgameloose'] = 'Тази парче вече беше разкрита. Върнете се утре за нов опит.';
 $strings['revealPieceCardGame'] = 'Разкрийте днешната парче';

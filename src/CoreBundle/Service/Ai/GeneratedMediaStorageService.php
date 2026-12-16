@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Ai;
+namespace LiveLMS\CoreBundle\Service\Ai;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Mcp\CourseDocumentCreator;
-use Chamilo\CoreBundle\Mcp\Dto\CourseDocumentInput;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\ORM\EntityManagerInterface;
 use finfo;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Mcp\CourseDocumentCreator;
+use LiveLMS\CoreBundle\Mcp\Dto\CourseDocumentInput;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -67,7 +67,7 @@ final readonly class GeneratedMediaStorageService
 
         $extension = self::IMAGE_EXTENSIONS[$detectedMimeType];
         $fileName = $this->buildSafeFileName($title, $extension);
-        $temporaryPath = tempnam(sys_get_temp_dir(), 'chamilo_mcp_image_');
+        $temporaryPath = tempnam(sys_get_temp_dir(), 'livelms_mcp_image_');
 
         if (false === $temporaryPath) {
             throw new RuntimeException('A temporary file for the generated image could not be created.');

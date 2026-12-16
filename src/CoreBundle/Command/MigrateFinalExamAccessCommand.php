@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
 use Doctrine\DBAL\Connection;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -23,7 +23,7 @@ use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
 #[AsCommand(
-    name: 'chamilo:migration:migrate-final-exam-access',
+    name: 'livelms:migration:migrate-final-exam-access',
     description: 'Migrate final-exam access rules and repair verified legacy references.'
 )]
 final class MigrateFinalExamAccessCommand extends Command
@@ -77,7 +77,7 @@ final class MigrateFinalExamAccessCommand extends Command
 
     /**
      * Legacy course-local exercise IDs used only to resolve ambiguous migrated
-     * Final Exam resources. In Chamilo 1 these IDs were local to each course;
+     * Final Exam resources. In LiveLMS 1 these IDs were local to each course;
      * the command matches them against the migrated resource display order
      * and never stores them in runtime configuration.
      *

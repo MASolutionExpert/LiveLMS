@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Volver al cursu';
 $strings['OpenMobidico'] = 'Abrir Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico ta preparáu';
 $strings['MobidicoReadySubtitle'] = 'La to sesión de diccionariu esternu ta preparada.';
-$strings['MobidicoLaunchDescription'] = "Usa'l botón p'abrir Mobidico nuna nueva llingüeta. La sesión xeneróse pal to usuariu de Chamilo.";
+$strings['MobidicoLaunchDescription'] = "Usa'l botón p'abrir Mobidico nuna nueva llingüeta. La sesión xeneróse pal to usuariu de LiveLMS.";
 $strings['MobidicoPopupHelp'] = "Si la nueva llingüeta nun s'abre automáticamente, permite ventanes emerxentes pa esti sitiu o usa'l botón d'enriba.";

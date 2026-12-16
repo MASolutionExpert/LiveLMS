@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Entity\TrackELoginRecord;
-use Chamilo\CoreBundle\Entity\TrackEOnline;
-use Chamilo\CoreBundle\Helpers\LoginAttemptLoggerHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\TrackELoginRecordRepository;
-use Chamilo\CoreBundle\Repository\TrackELoginRepository;
-use Chamilo\CoreBundle\Repository\TrackEOnlineRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Entity\TrackELoginRecord;
+use LiveLMS\CoreBundle\Entity\TrackEOnline;
+use LiveLMS\CoreBundle\Helpers\LoginAttemptLoggerHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\TrackELoginRecordRepository;
+use LiveLMS\CoreBundle\Repository\TrackELoginRepository;
+use LiveLMS\CoreBundle\Repository\TrackEOnlineRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;

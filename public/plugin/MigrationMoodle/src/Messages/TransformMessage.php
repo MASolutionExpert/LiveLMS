@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Messages;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Messages;
 
 use Throwable;
 
 /**
  * Class TransformMessage.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Messages
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Messages
  */
 class TransformMessage extends Message
 {

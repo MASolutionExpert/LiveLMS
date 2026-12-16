@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseAccessActivityHelper;
-use Chamilo\CoreBundle\Helpers\CourseTimeSpentClockHelper;
-use Chamilo\CoreBundle\Helpers\CourseTimeSpentHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseAccessActivityHelper;
+use LiveLMS\CoreBundle\Helpers\CourseTimeSpentClockHelper;
+use LiveLMS\CoreBundle\Helpers\CourseTimeSpentHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +28,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_USER')]
 final class CourseTimeSpentClockController extends AbstractController
 {
-    public const string ROUTE = 'chamilo_core_course_time_spent_clock';
+    public const string ROUTE = 'livelms_core_course_time_spent_clock';
 
     public function __construct(
         private readonly CidReqHelper $cidReqHelper,

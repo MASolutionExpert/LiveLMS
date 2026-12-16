@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Forum;
+namespace LiveLMS\CoreBundle\State\Forum;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLinkManager;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
-use Chamilo\CourseBundle\Entity\CForumThread;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
+use LiveLMS\CourseBundle\Entity\CForumThread;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 trait ForumGradebookGuardTrait

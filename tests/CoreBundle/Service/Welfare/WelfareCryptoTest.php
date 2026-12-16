@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Welfare;
+namespace LiveLMS\Tests\CoreBundle\Service\Welfare;
 
-use Chamilo\CoreBundle\Service\Welfare\WelfareCrypto;
+use LiveLMS\CoreBundle\Service\Welfare\WelfareCrypto;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;

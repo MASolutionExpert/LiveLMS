@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\Course as LegacyCourse;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course as LegacyCourse;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionProperty;
 use stdClass;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -24,13 +24,13 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 /**
  * A backup lists the items of a learning path by level (CourseBuilder) or by display_order (the
- * Chamilo sidecar of a Moodle export), never depth-first. Rebuilding the tree from that list order
+ * LiveLMS sidecar of a Moodle export), never depth-first. Rebuilding the tree from that list order
  * hung items under the wrong chapter and shuffled the learning path: its structure must come from
  * parent_item_id.
  */
 final class CourseRestorerLearningPathTreeTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testItemsKeepTheirChapterAndOrderWhenNotListedDepthFirst(): void
     {

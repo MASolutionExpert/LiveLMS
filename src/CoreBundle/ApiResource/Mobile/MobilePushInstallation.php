@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\CoreBundle\ApiResource\Mobile;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Entity\MobilePushInstallation as MobilePushInstallationEntity;
-use Chamilo\CoreBundle\State\Mobile\MobilePushInstallationProcessor;
+use LiveLMS\CoreBundle\Entity\MobilePushInstallation as MobilePushInstallationEntity;
+use LiveLMS\CoreBundle\State\Mobile\MobilePushInstallationProcessor;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;

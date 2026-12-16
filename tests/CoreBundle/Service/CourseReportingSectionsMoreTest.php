@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingContext;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingSectionQueryService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingContext;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingSectionQueryService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -21,8 +21,8 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class CourseReportingSectionsMoreTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
     use ReportingResourceFixturesTrait;
 

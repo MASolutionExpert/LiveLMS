@@ -6,13 +6,7 @@
  * This script pre-generates a list of commits to generate a changelog in the
  * form (branch, then commits in HTML form, then a final feedback):
  *
- * @example
- * master
- * <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/7333997ce358870bac139d15816dcaa7dd7794fa">7333997c</a> - <a href="https://task.beeznest.com/issues/8680">BT#8680</a>) Fixing custom lost password to work as classic Chamilo</li>
- * ...
- * <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/acdc14c47997315b151efda9a530c47a53100d68">acdc14c4</a> - <a href="https://task.beeznest.com/issues/8676">BT#8676</a>) Adding unique email validation option</li>
- * Printed 367 commits of 500 requested (others were minor)
- *
+ * @example LiveLMS commit history is generated from the current repository.
  * @author Yannick Warnier <yannick.warnier@beeznest.com>
  */
 /**
@@ -142,7 +136,7 @@ foreach ($logs as $log) {
             $num = substr($issue, 1);
             //should be Github
             if ($formatHTML) {
-                $issueLink = ' - <a href="https://github.com/chamilo/chamilo-lms/issues/' . $num . '">GH#' . $num . '</a>';
+                $issueLink = ' - <a href="https://github.com/MASolutionExpert/LiveLMS/issues/' . $num . '">GH#' . $num . '</a>';
             } else {
                 $issueLink = ' - ' . $num;
             }
@@ -150,8 +144,8 @@ foreach ($logs as $log) {
             $num = substr($issue, 3);
             if ($num != '7683') {
                 if ($formatHTML) {
-                    //7683 is an internal task at BeezNest for all general contributions to Chamilo - no use in adding this reference
-                    $issueLink = ' - <a href="https://task.beeznest.com/issues/' . $num . '">BT#' . $num . '</a>';
+                    //7683 is an internal task at BeezNest for all general contributions to LiveLMS - no use in adding this reference
+                    $issueLink = ' - <a href="https://github.com/MASolutionExpert/LiveLMS/issues/' . $num . '">BT#' . $num . '</a>';
                 } else {
                     $issueLink = ' - ' . $num;
                 }
@@ -176,7 +170,7 @@ foreach ($logs as $log) {
     $commitLink = '';
     if ($formatHTML) {
         $log['message'] = ucfirst($log['message']);
-        $commitLink = '<a href="https://github.com/chamilo/chamilo-lms/commit/' . $log['sha1'] . '">' .
+        $commitLink = '<a href="https://github.com/MASolutionExpert/LiveLMS/commit/' . $log['sha1'] . '">' .
             substr($log['sha1'], 0, 8) . '</a>';
         echo '<li>['.$commitDate.'] ('.$commitLink.$issueLink.') '.$log['message'].'</li>'.PHP_EOL;
     } else {

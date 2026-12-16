@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI odjemalec';
-$strings['plugin_comment'] = 'Dodaja podporo za integracijo IMS/LTI dejavnosti, kjer Chamilo deluje kot IMS/LTI odjemalec';
+$strings['plugin_comment'] = 'Dodaja podporo za integracijo IMS/LTI dejavnosti, kjer LiveLMS deluje kot IMS/LTI odjemalec';
 $strings['enabled'] = 'Omogočeno';
 $strings['client_id'] = 'ID odjemalca';
 $strings['client_id_help'] = 'ID odjemalca, ki se privzeto uporablja za orodja. Client_id lahko prilagodite za vsako orodje.';

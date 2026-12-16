@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\Concerns\BoundedConsoleOptionsTrait;
-use Chamilo\CoreBundle\Component\Gradebook\AchievementCertificateBatchService;
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Helpers\LearnerPortalUrlHelper;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Command\Concerns\BoundedConsoleOptionsTrait;
+use LiveLMS\CoreBundle\Component\Gradebook\AchievementCertificateBatchService;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Helpers\LearnerPortalUrlHelper;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -39,7 +39,7 @@ use const PHP_INT_MAX;
  * an unbounded result set and never releasing entities during the loop.
  *
  * This command reuses the exact same safe, batched, dry-run-capable building
- * blocks as ProcessAchievementCertificatesCommand (chamilo:migration:process-
+ * blocks as ProcessAchievementCertificatesCommand (livelms:migration:process-
  * achievement-certificates) — both share AchievementCertificateBatchService —
  * but loops over every eligible course, and within each course over every
  * eligible context (the base course itself, plus one per session it hosts),
@@ -53,7 +53,7 @@ use const PHP_INT_MAX;
  * rest of the platform.
  */
 #[AsCommand(
-    name: 'chamilo:gradebook:process-achievement-certificates',
+    name: 'livelms:gradebook:process-achievement-certificates',
     description: 'Generate missing achievement certificates safely across every eligible course and session on the platform. Intended to run as a recurring cron entry, replacing the legacy public/main/cron/add_gradebook_certificates.php script.'
 )]
 final class ProcessAllAchievementCertificatesCommand extends Command
@@ -442,7 +442,7 @@ final class ProcessAllAchievementCertificatesCommand extends Command
                     : 'multiple eligible root categories (%s)';
 
                 $io->note(\sprintf(
-                    'Course %d, session %d skipped: '.$reason.'. Process it individually with chamilo:migration:process-achievement-certificates --category-id.',
+                    'Course %d, session %d skipped: '.$reason.'. Process it individually with livelms:migration:process-achievement-certificates --category-id.',
                     $courseId,
                     $sessionId,
                     implode(', ', array_map(static fn (array $c): string => (string) $c['id'], $sessionCategories))

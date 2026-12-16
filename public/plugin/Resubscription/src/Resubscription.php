@@ -126,7 +126,7 @@ class Resubscription extends Plugin
                 'where' => [
                     'su.user_id = ? AND su.relation_type = ? AND su.session_id <> ?' => [
                         $userId,
-                        \Chamilo\CoreBundle\Entity\Session::STUDENT,
+                        \LiveLMS\CoreBundle\Entity\Session::STUDENT,
                         $currentSessionId,
                     ],
                 ],
@@ -214,7 +214,7 @@ class Resubscription extends Plugin
     }
 
     /**
-     * Chamilo sessions can be configured either with fixed access dates or with a duration in days. Duration-based
+     * LiveLMS sessions can be configured either with fixed access dates or with a duration in days. Duration-based
      * sessions do not always store an access_end_date in session_rel_user, so the effective end date is the first of:
      * the end date of the user in the session, the end date of the session, and the registration date of the user
      * plus the duration of the session (only when both exist and the duration is positive).

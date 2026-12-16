@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Osredotočen na vajo';
-$strings['plugin_comment'] = 'Prikaži sporočilo za vrnitev na vajo, ko uporabnik zapusti okno/zavihek Chamilo.';
+$strings['plugin_comment'] = 'Prikaži sporočilo za vrnitev na vajo, ko uporabnik zapusti okno/zavihek LiveLMS.';
 
 $strings['tool_enable'] = 'Omogoči orodje';
 $strings['enable_time_limit'] = 'Omogoči omejitev časa';

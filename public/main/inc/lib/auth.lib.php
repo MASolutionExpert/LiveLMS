@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
 
 /**
  * Class Auth

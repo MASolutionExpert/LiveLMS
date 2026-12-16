@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CoreBundle\Helpers\GridFilterApplier;
-use Chamilo\CoreBundle\Helpers\GridOrder;
 use Doctrine\DBAL\Connection;
-use Chamilo\Tests\Support\PostgreSqlTestConnectionTrait;
 use Doctrine\DBAL\Query\QueryBuilder;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilterApplier;
+use LiveLMS\CoreBundle\Helpers\GridOrder;
+use LiveLMS\Tests\Support\PostgreSqlTestConnectionTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -128,6 +128,7 @@ final class GridFilterApplierTest extends TestCase
     private function predicateOn(string $operator): string
     {
         $connection = $this->createStub(Connection::class);
+
         return (string) GridFilterApplier::predicate(new QueryBuilder($connection), new GridFilter('status', $operator, '1'), ['status' => 's.status']);
     }
 

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
 use H5pImportPlugin;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
 use PHPUnit\Framework\TestCase;
 
 /**

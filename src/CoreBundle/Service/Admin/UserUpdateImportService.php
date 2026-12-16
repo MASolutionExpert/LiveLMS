@@ -4,26 +4,26 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use CourseManager;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Log\LoggerInterface;
 use SensitiveParameter;
 use Symfony\Contracts\Translation\TranslatorInterface;

@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\AdminStatistics;
+namespace LiveLMS\CoreBundle\State\AdminStatistics;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\AdminStatistics\AdminStatisticsReport;
-use Chamilo\CoreBundle\Service\AdminStatistics\AdminStatisticsQueryService;
+use LiveLMS\CoreBundle\ApiResource\AdminStatistics\AdminStatisticsReport;
+use LiveLMS\CoreBundle\Service\AdminStatistics\AdminStatisticsQueryService;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;

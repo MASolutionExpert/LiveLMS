@@ -4,13 +4,13 @@
  * Manage specific fields.
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 
 // Resetting the course id.
 $cidReset = true;
 
-// Including some necessary chamilo files
+// Including some necessary LiveLMS files
 require_once __DIR__.'/../inc/global.inc.php';
 
 // User permissions
@@ -19,7 +19,7 @@ api_protect_admin_script();
 // Use the current Symfony settings page instead of the deprecated legacy screen.
 $this_section = SECTION_PLATFORM_ADMIN;
 $router = Container::getRouter();
-$searchSettingsUrl = $router->generate('chamilo_platform_settings', ['namespace' => 'search']);
+$searchSettingsUrl = $router->generate('livelms_platform_settings', ['namespace' => 'search']);
 $interbreadcrumb[] = ['url' => $router->generate('admin'), 'name' => get_lang('Administration')];
 $interbreadcrumb[] = ['url' => $searchSettingsUrl, 'name' => get_lang('Configuration settings')];
 

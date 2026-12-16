@@ -46,10 +46,10 @@ function getCStudioRuntimeContextUrls(){
         if (
             window.parent
             && window.parent !== window
-            && window.parent.chamiloCidReq
-            && window.parent.chamiloCidReq.queryParams
+            && window.parent.livelmsCidReq
+            && window.parent.livelmsCidReq.queryParams
         ) {
-            urls.push('?' + window.parent.chamiloCidReq.queryParams);
+            urls.push('?' + window.parent.livelmsCidReq.queryParams);
         }
     } catch (ignoreParentCidContextError) {
         // Keep the URL fallbacks below.
@@ -59,10 +59,10 @@ function getCStudioRuntimeContextUrls(){
         if (
             window.top
             && window.top !== window
-            && window.top.chamiloCidReq
-            && window.top.chamiloCidReq.queryParams
+            && window.top.livelmsCidReq
+            && window.top.livelmsCidReq.queryParams
         ) {
-            urls.push('?' + window.top.chamiloCidReq.queryParams);
+            urls.push('?' + window.top.livelmsCidReq.queryParams);
         }
     } catch (ignoreTopCidContextError) {
         // Keep the URL fallbacks below.
@@ -93,7 +93,7 @@ function getCStudioRuntimeContextUrls(){
     return urls;
 }
 
-function refreshCStudioChamiloResourceContext(){
+function refreshCStudioLiveLMSResourceContext(){
     var contextUrls = getCStudioRuntimeContextUrls();
     var cid = getCStudioQueryParamFromUrls(contextUrls, 'cid');
     var sid = getCStudioQueryParamFromUrls(contextUrls, 'sid');
@@ -103,7 +103,7 @@ function refreshCStudioChamiloResourceContext(){
         return;
     }
 
-    var frames = document.querySelectorAll('iframe.cstudio-chamilo-resource-frame');
+    var frames = document.querySelectorAll('iframe.cstudio-livelms-resource-frame');
 
     for (var i = 0; i < frames.length; i++) {
         var frame = frames[i];
@@ -136,17 +136,17 @@ function refreshCStudioChamiloResourceContext(){
     }
 }
 
-function scheduleCStudioChamiloResourceContextRefresh(){
+function scheduleCStudioLiveLMSResourceContextRefresh(){
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', refreshCStudioChamiloResourceContext);
+        document.addEventListener('DOMContentLoaded', refreshCStudioLiveLMSResourceContext);
 
         return;
     }
 
-    refreshCStudioChamiloResourceContext();
+    refreshCStudioLiveLMSResourceContext();
 }
 
-scheduleCStudioChamiloResourceContextRefresh();
+scheduleCStudioLiveLMSResourceContextRefresh();
 
 function getCStudioQueryParamFromUrls(urls, name, defaultValue){
     for (var i = 0; i < urls.length; i++) {

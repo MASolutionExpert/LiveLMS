@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Ежедневный виджет коллекци
 
 
 $strings['cardGameTitle'] = 'Карточная игра';
-$strings['openDeckCardGame'] = 'Вы выиграли карту Chamilo. Раскройте сегодняшнюю часть, чтобы узнать её.';
+$strings['openDeckCardGame'] = 'Вы выиграли карту LiveLMS. Раскройте сегодняшнюю часть, чтобы узнать её.';
 $strings['engageDeckCardGame'] = 'Возвращайтесь каждый день, чтобы раскрыть новую часть.';
 $strings['cardgameloose'] = 'Эта часть уже была раскрыта. Вернитесь завтра для новой попытки.';
 $strings['revealPieceCardGame'] = 'Раскрыть сегодняшнюю часть';

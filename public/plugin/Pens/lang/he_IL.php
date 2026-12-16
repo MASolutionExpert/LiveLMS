@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'מספק תמיכה בתקן החלפת חבילות PENS. נקודת קצה מועדפת: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'עמוד זה מציג את החבילות שנתקבלו בנקודת הקצה PENS ב-Chamilo 2.';
+$strings['PensAdminIntro'] = 'עמוד זה מציג את החבילות שנתקבלו בנקודת הקצה PENS ב-LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'חזרה לפלאגינים';
 $strings['PensNoPackages'] = 'טרם התקבלו חבילות PENS.';
 

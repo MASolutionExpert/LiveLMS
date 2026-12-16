@@ -2,24 +2,24 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\TicketAssignedLog;
-use Chamilo\CoreBundle\Entity\TicketCategory;
-use Chamilo\CoreBundle\Entity\TicketCategoryRelUser;
-use Chamilo\CoreBundle\Entity\TicketMessage;
-use Chamilo\CoreBundle\Entity\TicketMessageAttachment;
-use Chamilo\CoreBundle\Entity\TicketPriority;
-use Chamilo\CoreBundle\Entity\TicketProject;
-use Chamilo\CoreBundle\Entity\TicketRelUser;
-use Chamilo\CoreBundle\Entity\TicketStatus;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ValidationTokenHelper;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\TicketAssignedLog;
+use LiveLMS\CoreBundle\Entity\TicketCategory;
+use LiveLMS\CoreBundle\Entity\TicketCategoryRelUser;
+use LiveLMS\CoreBundle\Entity\TicketMessage;
+use LiveLMS\CoreBundle\Entity\TicketMessageAttachment;
+use LiveLMS\CoreBundle\Entity\TicketPriority;
+use LiveLMS\CoreBundle\Entity\TicketProject;
+use LiveLMS\CoreBundle\Entity\TicketRelUser;
+use LiveLMS\CoreBundle\Entity\TicketStatus;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ValidationTokenHelper;
+use LiveLMS\CourseBundle\Entity\CLp;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 

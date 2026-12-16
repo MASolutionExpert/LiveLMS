@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\H5pImport\Entity;
+namespace LiveLMS\PluginBundle\H5pImport\Entity;
 
-use Chamilo\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Course;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

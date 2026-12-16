@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -31,7 +31,7 @@ use Symfony\Component\Uid\UuidV4;
  */
 final class OnlineUsersTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -48,14 +48,14 @@ final class OnlineUsersTier3CharacterizationTest extends KernelTestCase
         $request->setSession($httpSession);
         Container::setRequest($request);
         $this->conn = $container->get('doctrine')->getConnection();
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         // A clean slate for the presence table: DAMA rolls this back.
         $this->conn->executeStatement('DELETE FROM track_e_online');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -120,7 +120,7 @@ final class OnlineUsersTier3CharacterizationTest extends KernelTestCase
 
     private function actAs(int $userId): void
     {
-        ChamiloSession::write('_user', ['id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId]);
     }
 
     /**

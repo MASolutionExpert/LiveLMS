@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
 
 class Survey extends AbstractTool implements ToolInterface
 {

@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\TopLinks\Entity;
+namespace LiveLMS\PluginBundle\TopLinks\Entity;
 
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\PluginBundle\TopLinks\Entity\Repository\TopLinkRepository;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\PluginBundle\TopLinks\Entity\Repository\TopLinkRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;

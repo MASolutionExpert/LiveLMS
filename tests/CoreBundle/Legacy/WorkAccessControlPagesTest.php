@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -27,7 +27,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class WorkAccessControlPagesTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -154,8 +154,8 @@ final class WorkAccessControlPagesTest extends KernelTestCase
         // (without a role the delete is refused for the wrong reason and the scope check could be removed unnoticed).
         $admin = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_real_cid', 1);
 
         $this->assertFalse(deleteWorkItem($id, $course));
         $this->assertSame(1, $this->active($id), 'the foreign submission must not be soft-deleted');
@@ -167,8 +167,8 @@ final class WorkAccessControlPagesTest extends KernelTestCase
         // let through for a course 1 work, but a work id of course 2 taken from the request is refused first.
         $admin = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_real_cid', 1);
         $courseInfo = ['real_id' => 1];
         $mine = $this->publishedWork(1);
         $theirs = $this->publishedWork(2);
@@ -183,8 +183,8 @@ final class WorkAccessControlPagesTest extends KernelTestCase
     {
         $admin = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_real_cid', 1);
 
         $withFile = function (int $courseId): int {
             $folder = $this->publishedWork($courseId);
@@ -278,8 +278,8 @@ final class WorkAccessControlPagesTest extends KernelTestCase
     private function logInLegacy(User $user): void
     {
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($user, 'main', $user->getRoles()));
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_real_cid', 1);
     }
 
     /**

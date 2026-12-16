@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
 use Doctrine\DBAL\Exception as DBALException;
 
@@ -10,7 +10,7 @@ use Doctrine\DBAL\Exception as DBALException;
  *
  * Transform mdl_quiz_attempt.layout to track_e_exercises.data_tracking.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class QuizDataTracking extends LoadedQuestionLookup
 {

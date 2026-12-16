@@ -3,9 +3,9 @@
 declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Traits;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Traits;
 
-use Chamilo\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 use Database;
 use Exception;
 use learnpath;

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptRecycleBin;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLinkManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptRecycleBin;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\ExpressionLanguage\Expression;

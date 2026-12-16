@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuth2;
+namespace LiveLMS\CoreBundle\Controller\OAuth2;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class FacebookProviderController extends AbstractOAuth2ProviderController
 {
-    #[Route('/connect/facebook', name: 'chamilo.oauth2_facebook_start')]
+    #[Route('/connect/facebook', name: 'livelms.oauth2_facebook_start')]
     public function connect(
         ClientRegistry $clientRegistry,
         AuthenticationConfigHelper $authenticationConfigHelper,
@@ -21,6 +21,6 @@ class FacebookProviderController extends AbstractOAuth2ProviderController
         return $this->getStartResponse('facebook', $clientRegistry, $authenticationConfigHelper);
     }
 
-    #[Route('/connect/facebook/check', name: 'chamilo.oauth2_facebook_check')]
+    #[Route('/connect/facebook/check', name: 'livelms.oauth2_facebook_check')]
     public function connectCheck(): void {}
 }

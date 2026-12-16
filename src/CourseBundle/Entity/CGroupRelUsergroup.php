@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CourseBundle\Repository\CGroupRelUsergroupRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CourseBundle\Repository\CGroupRelUsergroupRepository;
 
 /**
  * CGroupRelUsergroup.

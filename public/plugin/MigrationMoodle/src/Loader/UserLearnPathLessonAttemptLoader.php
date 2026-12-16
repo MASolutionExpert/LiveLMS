@@ -1,12 +1,12 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
 /**
  * Class UserLearnPathLessonAttemptLoader.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class UserLearnPathLessonAttemptLoader extends UserLearnPathLessonBranchLoader
 {

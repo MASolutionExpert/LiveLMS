@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\PermissionHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\PermissionHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -20,7 +20,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Throwable;
 
 /**
- * Grants or revokes Chamilo platform roles for another user. Restricted to administrators
+ * Grants or revokes LiveLMS platform roles for another user. Restricted to administrators
  * acting within their own access-URL scope -- see AccessUrlScopeHelper::canEditUser(), the
  * same rule PATCH /api/users/{id} enforces via UserVoter::EDIT, reused here rather than
  * reimplemented so the two paths can never diverge.
@@ -63,7 +63,7 @@ final readonly class UpdateUserRolesTool
         try {
             $actor = $this->security->getUser();
             if (!$actor instanceof User || null === $actor->getId()) {
-                throw new AccessDeniedException('An authenticated Chamilo user is required.');
+                throw new AccessDeniedException('An authenticated LiveLMS user is required.');
             }
 
             if (!$this->security->isGranted('ROLE_ADMIN')) {
@@ -157,7 +157,7 @@ final readonly class UpdateUserRolesTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The user roles could not be updated because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The user roles could not be updated because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 
@@ -178,7 +178,7 @@ final readonly class UpdateUserRolesTool
 
             $canonical = api_normalize_role_code($role);
             if (!\in_array($canonical, $validRoles, true)) {
-                throw new InvalidArgumentException(\sprintf('"%s" is not a recognized Chamilo role.', $role));
+                throw new InvalidArgumentException(\sprintf('"%s" is not a recognized LiveLMS role.', $role));
             }
 
             $normalized[] = $canonical;

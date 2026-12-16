@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3StatusList;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3StatusList;
 use RuntimeException;
 
 use const JSON_THROW_ON_ERROR;

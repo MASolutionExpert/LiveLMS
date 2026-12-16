@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Dto;
+namespace LiveLMS\CoreBundle\Dto;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Controller\Api\NotifyEnrollmentAction;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Controller\Api\NotifyEnrollmentAction;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 

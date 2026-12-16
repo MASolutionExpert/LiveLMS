@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\LtiBundle\EventSubscriber;
+namespace LiveLMS\LtiBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\LtiBundle\Security\LtiProviderLaunchToken;
 use CourseManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\LtiBundle\Security\LtiProviderLaunchToken;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;

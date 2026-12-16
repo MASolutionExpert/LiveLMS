@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\Mapping\Column;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -42,7 +42,7 @@ final class UserPrivateFieldsStorageTest extends TestCase
         $user = new User();
         $storage = 'set'.ucfirst($field).'StorageValue';
         $getter = 'get'.ucfirst($field);
-        $user->{$storage}('chamilo-encrypted:v1:example');
+        $user->{$storage}('livelms-encrypted:v1:example');
 
         $this->expectException(LogicException::class);
         $user->{$getter}();
@@ -56,11 +56,11 @@ final class UserPrivateFieldsStorageTest extends TestCase
         $hydrate = 'hydrate'.ucfirst($field);
         $getter = 'get'.ucfirst($field);
         $value = $field.'StorageValue';
-        $user->{$storage}('chamilo-encrypted:v1:example');
+        $user->{$storage}('livelms-encrypted:v1:example');
         $user->{$hydrate}('Decrypted value');
 
         self::assertSame('Decrypted value', $user->{$getter}());
-        self::assertSame('chamilo-encrypted:v1:example', $user->{$value}());
+        self::assertSame('livelms-encrypted:v1:example', $user->{$value}());
     }
 
     #[DataProvider('fields')]
@@ -70,7 +70,7 @@ final class UserPrivateFieldsStorageTest extends TestCase
         $setter = 'set'.ucfirst($field);
 
         $this->expectException(InvalidArgumentException::class);
-        $user->{$setter}('chamilo-encrypted:v1:malicious');
+        $user->{$setter}('livelms-encrypted:v1:malicious');
     }
 
     /**

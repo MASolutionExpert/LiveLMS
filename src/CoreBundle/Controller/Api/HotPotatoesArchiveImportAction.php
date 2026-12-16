@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\ApiResource\HotPotatoes\HotPotatoesArchiveImport;
+use LiveLMS\CoreBundle\ApiResource\HotPotatoes\HotPotatoesArchiveImport;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 
 #[AsController]

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Registration;
+namespace LiveLMS\CoreBundle\Service\Registration;
 
 /**
  * The effective rules of the public registration form, computed once from the platform settings.

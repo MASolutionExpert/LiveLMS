@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookReport;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookExportService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookReport;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookExportService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;

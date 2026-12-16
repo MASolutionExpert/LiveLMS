@@ -2,7 +2,7 @@
 /* For license terms, see /license.txt */
 /**
  * This script allows you to update all the paths in the
- * courses/[CODE]/index.php files when you change your Chamilo installation
+ * courses/[CODE]/index.php files when you change your LiveLMS installation
  * or create a copy somewhere.
  * How to use:
  * - Copy into your courses directory

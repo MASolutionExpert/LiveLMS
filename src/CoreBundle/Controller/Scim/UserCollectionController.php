@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Scim;
+namespace LiveLMS\CoreBundle\Controller\Scim;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Serializer\Denormalizer\Scim\UserDenormalizer;
-use Chamilo\CoreBundle\Serializer\Normalizer\Scim\UserNormalizer;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Serializer\Denormalizer\Scim\UserDenormalizer;
+use LiveLMS\CoreBundle\Serializer\Normalizer\Scim\UserNormalizer;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

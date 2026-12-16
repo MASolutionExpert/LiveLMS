@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'PENSパッケージ交換規格をサポートします。推奨エンドポイント：／plugin／pens／collect。';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'このページでは、Chamilo 2のPENSエンドポイントで受信されたパッケージを表示します。';
+$strings['PensAdminIntro'] = 'このページでは、LiveLMS 2のPENSエンドポイントで受信されたパッケージを表示します。';
 $strings['PensBackToPlugins'] = 'プラグインに戻る';
 $strings['PensNoPackages'] = 'まだPENSパッケージは受信されていません。';
 

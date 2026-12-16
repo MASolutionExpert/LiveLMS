@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -24,7 +24,7 @@ use Tracking;
  */
 final class TrackingTier3ScoreCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE = 1;
 
@@ -46,7 +46,7 @@ final class TrackingTier3ScoreCharacterizationTest extends KernelTestCase
 
         $this->conn = $container->get('doctrine')->getConnection();
         Database::setManager($container->get('doctrine')->getManager());
-        ChamiloSession::erase('system_timezone');
+        LiveLMSSession::erase('system_timezone');
         $this->creator = $this->user('t3s_creator');
     }
 

@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI klients';
-$strings['plugin_comment'] = 'Pievieno atbalstu IMS/LTI aktivitāšu integrācijai, kur Chamilo darbojas kā IMS/LTI klients';
+$strings['plugin_comment'] = 'Pievieno atbalstu IMS/LTI aktivitāšu integrācijai, kur LiveLMS darbojas kā IMS/LTI klients';
 $strings['enabled'] = 'Ieslēgts';
 $strings['client_id'] = 'Klienta ID';
 $strings['client_id_help'] = 'Klienta ID, ko pēc noklusējuma izmantot rīkiem. Varat pielāgot client_id katram rīkam.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Pamata rīkus var pievienot tik
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Izmaiņas tiks piemērotas visiem piešķirtajiem kursiem';
 $strings['NoData'] = 'Nav datu';
 $strings['LinkTarget'] = 'Saites mērķis';
-$strings['WarningLaunchUrl'] = 'LTI 1.3 gadījumā startēšanas URL var aizpildīt vēlāk pēc Chamilo reģistrēšanas ārējā nodrošinātājā. LTI 1.0 / 1.1 gadījumā startēšanas URL joprojām ir nepieciešams.';
+$strings['WarningLaunchUrl'] = 'LTI 1.3 gadījumā startēšanas URL var aizpildīt vēlāk pēc LiveLMS reģistrēšanas ārējā nodrošinātājā. LTI 1.0 / 1.1 gadījumā startēšanas URL joprojām ir nepieciešams.';
 $strings['Tool'] = 'Rīks';
 $strings['SelectCoursesForExternalTool'] = 'Izvēlieties vienu vai vairākus kursus, lai pievienotu šo ārējo rīku.';
 $strings['ExternalToolWithoutResourceNode'] = 'Ārējam rīkam vēl nav resursa mezgls.';

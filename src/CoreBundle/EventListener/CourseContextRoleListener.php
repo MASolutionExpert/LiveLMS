@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\CourseBundle\Entity\CGroup;
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authentication\Token\JWTUserToken;
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\Token\JWTPostAuthenticationToken;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
@@ -34,7 +34,7 @@ use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
  */
 final class CourseContextRoleListener
 {
-    public const string JWT_AUTHENTICATED_REQUEST_ATTRIBUTE = '_chamilo_jwt_authenticated';
+    public const string JWT_AUTHENTICATED_REQUEST_ATTRIBUTE = '_livelms_jwt_authenticated';
 
     public function __construct(
         private readonly TokenStorageInterface $tokenStorage,

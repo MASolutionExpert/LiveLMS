@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\CourseToolAccess;
+namespace LiveLMS\CoreBundle\Security\CourseToolAccess;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
 use InvalidArgumentException;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use stdClass;
 
 use const FILTER_VALIDATE_INT;

@@ -1,4 +1,4 @@
-{% import '@ChamiloCore/Macros/box.html.twig' as macro %}
+{% import '@LiveLMSCore/Macros/box.html.twig' as macro %}
 {% autoescape false %}
 
     {% if hot_courses is not null and hot_courses is not empty %}
@@ -37,7 +37,7 @@
         {% set content %}
             {{ macro.box_header("HottestCourses" | trans, buttons) }}
             <div class="row">
-                {% include '@ChamiloCore/default/layout/hot_course_item.html.twig' %}
+                {% include '@LiveLMSCore/default/layout/hot_course_item.html.twig' %}
             </div>
         {% endset %}
         {{ content }}

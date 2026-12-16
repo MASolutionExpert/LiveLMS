@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\LearningPath;
+namespace LiveLMS\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use RuntimeException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;

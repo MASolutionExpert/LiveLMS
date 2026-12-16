@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Enums;
+namespace LiveLMS\CoreBundle\Enums;
 
 enum StateIcon: string
 {

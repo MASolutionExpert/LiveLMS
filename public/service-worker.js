@@ -1,5 +1,5 @@
 /**
- * Chamilo Service Worker
+ * LiveLMS Service Worker
  * Handles:
  * - Push notifications
  * - (Optional) Network fallback response when offline
@@ -129,7 +129,7 @@ self.addEventListener("push", function (event) {
   }
 
   event.waitUntil(
-    self.registration.showNotification(data.title || "Chamilo", options)
+    self.registration.showNotification(data.title || "LiveLMS", options)
   )
 })
 

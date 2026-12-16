@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * Class MultipleAnswer.

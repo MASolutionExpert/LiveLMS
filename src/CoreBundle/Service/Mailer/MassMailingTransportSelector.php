@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Mailer;
+namespace LiveLMS\CoreBundle\Service\Mailer;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\Mime\Email;
 
 final readonly class MassMailingTransportSelector

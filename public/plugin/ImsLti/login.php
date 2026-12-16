@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 
@@ -45,8 +45,8 @@ if (!$isPlatformAdmin && !$isSubscribed) {
     api_not_allowed(true);
 }
 
-ChamiloSession::write('lti_tool_login', $tool->getId());
-ChamiloSession::write('ims_lti_launch_context', [
+LiveLMSSession::write('lti_tool_login', $tool->getId());
+LiveLMSSession::write('ims_lti_launch_context', [
     'cid' => $courseId,
     'sid' => $sessionId,
     'gid' => $groupId,

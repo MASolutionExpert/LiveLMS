@@ -293,7 +293,7 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
-const DEFAULT_THEME = "chamilo"
+const DEFAULT_THEME = "livelms"
 
 // cache bust
 const cacheBust = ref(Date.now())

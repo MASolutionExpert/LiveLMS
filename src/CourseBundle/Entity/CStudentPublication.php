@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Common\Filter\OrderFilterInterface;
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
@@ -20,24 +20,24 @@ use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter as OpenApiParameter;
-use Chamilo\CoreBundle\Controller\Api\CreateStudentPublicationFileAction;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceRestrictToGroupContextInterface;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Filter\CidFilter;
-use Chamilo\CoreBundle\Filter\ParentNullFilter;
-use Chamilo\CoreBundle\Filter\SidFilter;
-use Chamilo\CoreBundle\State\AssignmentSubmissionUploadProcessor;
-use Chamilo\CoreBundle\State\CStudentPublicationDeleteProcessor;
-use Chamilo\CoreBundle\State\CStudentPublicationPostStateProcessor;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateStudentPublicationFileAction;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceRestrictToGroupContextInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Filter\CidFilter;
+use LiveLMS\CoreBundle\Filter\ParentNullFilter;
+use LiveLMS\CoreBundle\Filter\SidFilter;
+use LiveLMS\CoreBundle\State\AssignmentSubmissionUploadProcessor;
+use LiveLMS\CoreBundle\State\CStudentPublicationDeleteProcessor;
+use LiveLMS\CoreBundle\State\CStudentPublicationPostStateProcessor;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
@@ -83,7 +83,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             ],
         ),
         new Delete(
-            security: 'is_granted(\'DELETE\', object."resourceNode") and is_granted(\'ASSIGNMENT_ITEM_CONTEXT\', object)',
+            security: 'is_granted(\'DELETE\', object.resourceNode) and is_granted(\'ASSIGNMENT_ITEM_CONTEXT\', object)',
             processor: CStudentPublicationDeleteProcessor::class
         ),
         new Post(

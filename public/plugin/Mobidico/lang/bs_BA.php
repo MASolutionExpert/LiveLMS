@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Nazad na kurs';
 $strings['OpenMobidico'] = 'Otvori Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico je spreman';
 $strings['MobidicoReadySubtitle'] = 'Vaša sesija vanjskog rječnika je pripremljena.';
-$strings['MobidicoLaunchDescription'] = 'Koristite dugme da otvorite Mobidico u novoj kartici. Sesija je generisana za vašeg Chamilo korisnika.';
+$strings['MobidicoLaunchDescription'] = 'Koristite dugme da otvorite Mobidico u novoj kartici. Sesija je generisana za vašeg LiveLMS korisnika.';
 $strings['MobidicoPopupHelp'] = 'Ako se nova kartica ne otvori automatski, dozvolite pop-up prozore za ovu stranicu ili koristite dugme iznad.';

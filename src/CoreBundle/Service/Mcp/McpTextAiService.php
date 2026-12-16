@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Mcp;
+namespace LiveLMS\CoreBundle\Service\Mcp;
 
-use Chamilo\CoreBundle\AiProvider\AiChatCompletionClientInterface;
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Ai\AiRequestQuotaGuard;
 use InvalidArgumentException;
 use JsonException;
+use LiveLMS\CoreBundle\AiProvider\AiChatCompletionClientInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Ai\AiRequestQuotaGuard;
 use RuntimeException;
 
 use const JSON_THROW_ON_ERROR;

@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = '儀表板';
-$strings['plugin_comment'] = '包含安全 Chamilo 2 平台統計資料的管理儀表板。';
+$strings['plugin_comment'] = '包含安全 LiveLMS 2 平台統計資料的管理儀表板。';
 $strings['PluginIsNotEnabled'] = 'Dashboard 外掛未啟用。';
 $strings['DashboardIntro'] = '此儀表板顯示平台的簡要概覽。';
 $strings['BackToAdministration'] = '返回管理';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = '活躍與非活躍平台帳號。';
 $strings['ContentOverview'] = '內容概覽';
 $strings['ContentOverviewSubtitle'] = '平台上可用的主要學習物件。';
 $strings['StorageOverview'] = '儲存空間元資料';
-$strings['StorageOverviewSubtitle'] = '由 Chamilo 資源與資產表格追蹤的檔案。';
+$strings['StorageOverviewSubtitle'] = '由 LiveLMS 資源與資產表格追蹤的檔案。';
 $strings['LearningPathsDescription'] = '課程學習路徑';
 $strings['ExercisesDescription'] = '課程練習';
 $strings['CoursesDescription'] = '可用課程';

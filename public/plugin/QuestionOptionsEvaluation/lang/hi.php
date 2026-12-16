@@ -16,5 +16,5 @@ $strings['Formula3'] = 'सफलताएँ - असफलताएँ / 3';
 $strings['QuestionsEvaluated'] = 'मूल्यांकित प्रश्न';
 $strings['RecalculateQuestionScores'] = 'प्रश्न अंकों की पुनः गणना करें';
 $strings['FormulaSavedForExerciseX'] = 'अभ्यास "%s" के लिए सूत्र सहेजा गया।';
-$strings['NoFormulaHelp'] = 'इस परीक्षण के लिए Chamilo के डिफ़ॉल्ट स्कोरिंग व्यवहार को बनाए रखें।';
+$strings['NoFormulaHelp'] = 'इस परीक्षण के लिए LiveLMS के डिफ़ॉल्ट स्कोरिंग व्यवहार को बनाए रखें।';
 $strings['enable'] = 'सक्षम करें';

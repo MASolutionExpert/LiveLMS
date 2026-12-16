@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\ExtractorInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformerInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Messages\ExtractMessage;
-use Chamilo\PluginBundle\MigrationMoodle\Messages\LoadMessage;
-use Chamilo\PluginBundle\MigrationMoodle\Messages\TransformMessage;
-use Chamilo\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\ExtractorInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformerInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Messages\ExtractMessage;
+use LiveLMS\PluginBundle\MigrationMoodle\Messages\LoadMessage;
+use LiveLMS\PluginBundle\MigrationMoodle\Messages\TransformMessage;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
 
 /**
  * Class BaseTask.

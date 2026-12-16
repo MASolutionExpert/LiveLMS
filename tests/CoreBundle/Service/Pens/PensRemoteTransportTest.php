@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Pens;
+namespace LiveLMS\Tests\CoreBundle\Service\Pens;
 
-use Chamilo\CoreBundle\Service\Pens\PensRemoteException;
-use Chamilo\CoreBundle\Service\Pens\PensRemoteTransport;
+use LiveLMS\CoreBundle\Service\Pens\PensRemoteException;
+use LiveLMS\CoreBundle\Service\Pens\PensRemoteTransport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\Exception\TransportException;

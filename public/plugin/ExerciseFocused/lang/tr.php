@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Egzersize Odaklı';
-$strings['plugin_comment'] = 'Kullanıcı Chamilo penceresi/sekmeyi terk ettiğinde egzersize dönmek için bir mesaj göster.';
+$strings['plugin_comment'] = 'Kullanıcı LiveLMS penceresi/sekmeyi terk ettiğinde egzersize dönmek için bir mesaj göster.';
 
 $strings['tool_enable'] = 'Araçı etkinleştir';
 $strings['enable_time_limit'] = 'Zaman sınırı etkinleştir';

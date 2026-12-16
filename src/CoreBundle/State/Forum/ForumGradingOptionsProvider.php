@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Forum;
+namespace LiveLMS\CoreBundle\State\Forum;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Forum\ForumGradingOptions;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\ApiResource\Forum\ForumGradingOptions;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**

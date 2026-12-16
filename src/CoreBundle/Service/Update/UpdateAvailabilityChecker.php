@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateAvailabilityResult;
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateAvailabilityResult;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
 use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -16,7 +16,7 @@ final readonly class UpdateAvailabilityChecker
     private TranslatorInterface $translator;
 
     public function __construct(
-        private InstalledChamiloVersionProvider $installedVersionProvider,
+        private InstalledLiveLMSVersionProvider $installedVersionProvider,
         ?TranslatorInterface $translator = null,
     ) {
         $this->translator = $translator ?? new IdentityTranslator();
@@ -38,7 +38,7 @@ final readonly class UpdateAvailabilityChecker
                 false,
                 false,
                 'unknown_installed_version',
-                $this->translator->trans('Installed Chamilo version could not be detected automatically. Continue only after confirming this update is compatible.'),
+                $this->translator->trans('Installed LiveLMS version could not be detected automatically. Continue only after confirming this update is compatible.'),
                 'verify',
             );
         }

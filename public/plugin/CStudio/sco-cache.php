@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 if (api_is_anonymous()) {
     http_response_code(403);

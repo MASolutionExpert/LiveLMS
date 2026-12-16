@@ -2154,7 +2154,7 @@ const correctionMessage = ref("")
 const correctionFeedbackQuestionId = ref(null)
 const resultHotspotImageSizes = ref({})
 const autoPrintDone = ref(false)
-const AI_CORRECTION_PROVIDER_STORAGE_KEY = "chamilo.ai.open_answer.provider"
+const AI_CORRECTION_PROVIDER_STORAGE_KEY = "livelms.ai.open_answer.provider"
 
 function getQueryValue(value) {
   return Array.isArray(value) ? value[0] : value

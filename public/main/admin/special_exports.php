@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SpecialDocumentExportHelper;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SpecialDocumentExportHelper;
 
 /**
  * Special exports: zip of the documents of all courses, or of the selected courses and sessions.

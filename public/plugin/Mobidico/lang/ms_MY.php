@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Kembali ke kursus';
 $strings['OpenMobidico'] = 'Buka Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico sedia';
 $strings['MobidicoReadySubtitle'] = 'Sesi kamus luaran anda telah disediakan.';
-$strings['MobidicoLaunchDescription'] = 'Gunakan butang untuk membuka Mobidico dalam tab baharu. Sesi dijana untuk pengguna Chamilo anda.';
+$strings['MobidicoLaunchDescription'] = 'Gunakan butang untuk membuka Mobidico dalam tab baharu. Sesi dijana untuk pengguna LiveLMS anda.';
 $strings['MobidicoPopupHelp'] = 'Jika tab baharu tidak terbuka secara automatik, benarkan pop-up untuk laman ini atau gunakan butang di atas.';

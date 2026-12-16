@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\Validator\ManifestValidator;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\CcEntities;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\Validator\ManifestValidator;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter\CcEntities;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -70,7 +70,7 @@ class Imscc13Import
 
     /**
      * Validates the manifest and triggers the converter pipeline that creates
-     * Chamilo resources (documents, links, forums, quizzes).
+     * LiveLMS resources (documents, links, forums, quizzes).
      *
      * After the standard converter runs, a "best-effort" importer kicks in for
      * types not (yet) handled by the converter:
@@ -297,7 +297,7 @@ class Imscc13Import
 
     private static function assertResourceFsWritable(): void
     {
-        // ResourceFile base path used by Chamilo 2
+        // ResourceFile base path used by LiveLMS 2
         $base = rtrim((string) Container::getParameter('kernel.project_dir'), DIRECTORY_SEPARATOR).'/var/upload/resource';
 
         $fs = new Filesystem();

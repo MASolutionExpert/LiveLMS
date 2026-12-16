@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Schema\Column;

@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authenticator;
+namespace LiveLMS\CoreBundle\Security\Authenticator;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserApiKey;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\UserApiKeyRepository;
-use Chamilo\CoreBundle\Service\ExternalApi\ExternalApiKeyManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserApiKey;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\UserApiKeyRepository;
+use LiveLMS\CoreBundle\Service\ExternalApi\ExternalApiKeyManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,9 +29,9 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 
 /**
- * Accepts an "external" API key (Chamilo\CoreBundle\Service\ExternalApi\ExternalApiKeyManager)
+ * Accepts an "external" API key (LiveLMS\CoreBundle\Service\ExternalApi\ExternalApiKeyManager)
  * as a Bearer credential on the general /api (API Platform) firewall, resolving it straight to
- * the Chamilo user it was issued for. Sibling of McpBearerAuthenticator, registered as an
+ * the LiveLMS user it was issued for. Sibling of McpBearerAuthenticator, registered as an
  * *additional* authenticator alongside the api firewall's JWT authenticator — it only engages
  * when the bearer token matches this key format. The firewall's JWT authenticator is
  * StrictJwtAuthenticator, not Lexik's own default, specifically so it doesn't also try (and
@@ -90,7 +90,7 @@ final class ExternalApiKeyAuthenticator extends AbstractAuthenticator
         $user = $this->userRepository->find($apiKey->getUserId());
         $this->assertUserCanAuthenticate($user, $accessUrl);
         $this->apiKeyRepository->touchLastUsed($apiKey, $now);
-        $request->attributes->set('_chamilo_external_api_key_authenticated', true);
+        $request->attributes->set('_livelms_external_api_key_authenticated', true);
 
         return new SelfValidatingPassport(
             new UserBadge((string) $user->getId(), static fn (): User => $user),
@@ -114,7 +114,7 @@ final class ExternalApiKeyAuthenticator extends AbstractAuthenticator
     {
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (!$accessUrl instanceof AccessUrl || null === $accessUrl->getId()) {
-            throw new CustomUserMessageAuthenticationException('The current Chamilo portal could not be resolved.');
+            throw new CustomUserMessageAuthenticationException('The current LiveLMS portal could not be resolved.');
         }
 
         return $accessUrl;
@@ -132,7 +132,7 @@ final class ExternalApiKeyAuthenticator extends AbstractAuthenticator
         }
 
         if (!$this->accessUrlRepository->isUrlActiveForUser($accessUrl, $user)) {
-            throw new CustomUserMessageAuthenticationException('The external API key user is not active on this Chamilo portal.');
+            throw new CustomUserMessageAuthenticationException('The external API key user is not active on this LiveLMS portal.');
         }
     }
 }

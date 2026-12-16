@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpFoundation\Response;
 
 $cidReset = true;

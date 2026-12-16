@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Helpers\ValidationTokenHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\TicketRelUserRepository;
-use Chamilo\CoreBundle\Repository\TicketRepository;
-use Chamilo\CoreBundle\Repository\TrackEDefaultRepository;
-use Chamilo\CoreBundle\Repository\ValidationTokenRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Helpers\ValidationTokenHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\TicketRelUserRepository;
+use LiveLMS\CoreBundle\Repository\TicketRepository;
+use LiveLMS\CoreBundle\Repository\TrackEDefaultRepository;
+use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +37,7 @@ class ValidationTokenController extends AbstractController
         private readonly TranslatorInterface $translator,
     ) {}
 
-    #[Route('/{type}/{hash}', name: 'chamilo_core_validate_token')]
+    #[Route('/{type}/{hash}', name: 'livelms_core_validate_token')]
     public function validate(string $type, string $hash): Response
     {
         $userId = $this->requestStack->getCurrentRequest()->query->get('user_id');
@@ -83,7 +83,7 @@ class ValidationTokenController extends AbstractController
             return $this->redirect('/tickets/'.$ticketId);
         }
 
-        return $this->render('@ChamiloCore/Validation/success.html.twig', [
+        return $this->render('@LiveLMSCore/Validation/success.html.twig', [
             'type' => $type,
         ]);
     }

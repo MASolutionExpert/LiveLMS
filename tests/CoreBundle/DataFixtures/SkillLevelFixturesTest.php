@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\DataFixtures;
+namespace LiveLMS\Tests\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\DataFixtures\SkillLevelFixtures;
+use LiveLMS\CoreBundle\DataFixtures\SkillLevelFixtures;
 use PHPUnit\Framework\TestCase;
 
 final class SkillLevelFixturesTest extends TestCase

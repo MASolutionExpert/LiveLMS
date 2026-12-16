@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\Entity\Transcript;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelHigh;
 use Endroid\QrCode\Writer\PngWriter;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\Entity\Transcript;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
 use Psr\Log\LoggerInterface;
@@ -61,7 +61,7 @@ final readonly class TranscriptPdfRenderer
      */
     private function render(array $context): string
     {
-        $html = $this->twig->render('@ChamiloCore/Transcript/transcript_pdf.html.twig', [
+        $html = $this->twig->render('@LiveLMSCore/Transcript/transcript_pdf.html.twig', [
             ...$context,
             'logo' => $this->getLogo(),
         ]);

@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\LearningPath;
+namespace LiveLMS\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\SessionVisibilityHelper;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
-use Chamilo\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
+use LiveLMS\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

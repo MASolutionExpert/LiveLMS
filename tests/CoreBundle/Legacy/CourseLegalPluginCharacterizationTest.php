@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use CourseLegalPlugin;
 
@@ -229,7 +229,7 @@ final class CourseLegalPluginCharacterizationTest extends PluginCharacterization
         $this->assertTrue($this->plugin->isUserAcceptedLegal($accepted, 'AIACT', 0));
         $this->assertFalse($this->plugin->isUserAcceptedLegal($refused, 'AIACT', 0));
         $this->assertFalse($this->plugin->isUserAcceptedLegal($none, 'AIACT', 0));
-        $this->assertFalse($this->plugin->isUserAcceptedLegal($accepted, 'USINGCHAMILO', 0));
+        $this->assertFalse($this->plugin->isUserAcceptedLegal($accepted, 'USINGLIVELMS', 0));
         $this->assertFalse($this->plugin->isUserAcceptedLegal($accepted, 'AIACT', self::SESSION));
     }
 

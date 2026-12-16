@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\AiProvider;
+namespace LiveLMS\Tests\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\AiProvider\LearningPathChapterHtml;
+use LiveLMS\CoreBundle\AiProvider\LearningPathChapterHtml;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

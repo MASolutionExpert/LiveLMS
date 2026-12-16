@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Oferă suport pentru standardul de schimb PENS. Punct final preferat: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Această pagină afișează pachetele primite de punctul final PENS în Chamilo 2.';
+$strings['PensAdminIntro'] = 'Această pagină afișează pachetele primite de punctul final PENS în LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Înapoi la pluginuri';
 $strings['PensNoPackages'] = 'Nu s-au primit încă pachete PENS.';
 

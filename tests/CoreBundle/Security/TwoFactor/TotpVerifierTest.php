@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\Tests\CoreBundle\Security\TwoFactor;
 
-use Chamilo\CoreBundle\Security\TwoFactor\TotpVerifier;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Security\TwoFactor\TotpVerifier;
 use PHPUnit\Framework\TestCase;
 use Psr\Clock\ClockInterface;
 

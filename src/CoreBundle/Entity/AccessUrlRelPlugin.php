@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\AccessUrlRelPluginRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\AccessUrlRelPluginRepository;
 
 #[ORM\Entity(repositoryClass: AccessUrlRelPluginRepository::class)]
 class AccessUrlRelPlugin

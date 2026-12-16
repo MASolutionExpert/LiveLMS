@@ -5,25 +5,25 @@ services:
     public: true
     autoconfigure: true
 
-  Chamilo\LtiBundle\:
+  LiveLMS\LtiBundle\:
     resource: '../../*'
-    exclude: '../../{Component,Form,ChamiloLtiBundle.php,Entity,Util}'
+    exclude: '../../{Component,Form,LiveLMSLtiBundle.php,Entity,Util}'
     public: true
 
-  Chamilo\LtiBundle\Util\Utils:
+  LiveLMS\LtiBundle\Util\Utils:
 
-  Chamilo\LtiBundle\Controller\:
+  LiveLMS\LtiBundle\Controller\:
     resource: '../../Controller'
     tags: ['controller.service_arguments']
 
-  Chamilo\LtiBundle\Security\LtiProviderLaunchToken:
+  LiveLMS\LtiBundle\Security\LtiProviderLaunchToken:
     arguments:
       $secret: '%kernel.secret%'
 
-  Chamilo\LtiBundle\EventSubscriber\LtiProviderRequestSubscriber:
+  LiveLMS\LtiBundle\EventSubscriber\LtiProviderRequestSubscriber:
     tags:
       - { name: kernel.event_subscriber }
 
-  Chamilo\LtiBundle\EventSubscriber\LtiProviderResponseSubscriber:
+  LiveLMS\LtiBundle\EventSubscriber\LtiProviderResponseSubscriber:
     tags:
       - { name: kernel.event_subscriber }

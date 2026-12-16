@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\RecycleBin\RecycleBinRetentionPolicy;
-use Chamilo\CoreBundle\Service\RecycleBin\RecycleBinRetentionService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\RecycleBin\RecycleBinRetentionPolicy;
+use LiveLMS\CoreBundle\Service\RecycleBin\RecycleBinRetentionService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -23,7 +23,7 @@ use Throwable;
  * Defaults to preview; --execute explicitly permits permanent archive deletion.
  */
 #[AsCommand(
-    name: 'chamilo:recycle-bin:purge',
+    name: 'livelms:recycle-bin:purge',
     description: 'Preview or permanently purge expired exercise and learning path recycle archives.',
 )]
 final class RecycleBinPurgeCommand extends Command

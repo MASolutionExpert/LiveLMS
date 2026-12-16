@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security\Authenticator\Cas;
+namespace LiveLMS\Tests\CoreBundle\Security\Authenticator\Cas;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\Legal;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\LegalRepository;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasProfileResolver;
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasUserResolver;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\Legal;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\LegalRepository;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasProfileResolver;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasUserResolver;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;

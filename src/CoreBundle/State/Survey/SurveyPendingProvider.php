@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Survey;
+namespace LiveLMS\CoreBundle\State\Survey;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Survey\SurveyPending;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyInvitation;
-use Chamilo\CourseBundle\Repository\CSurveyInvitationRepository;
 use DateTimeInterface;
+use LiveLMS\CoreBundle\ApiResource\Survey\SurveyPending;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyInvitation;
+use LiveLMS\CourseBundle\Repository\CSurveyInvitationRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

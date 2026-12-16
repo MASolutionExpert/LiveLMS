@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\ForcedLoginRedirectHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\ForcedLoginRedirectHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
@@ -228,7 +228,7 @@ final class ForcedLoginRedirectHelperTest extends TestCase
     }
 
     /**
-     * A provider name Chamilo does not implement must not turn every page into a 500.
+     * A provider name LiveLMS does not implement must not turn every page into a 500.
      */
     public function testUnknownProviderLeavesThePlatformReachable(): void
     {
@@ -268,9 +268,9 @@ final class ForcedLoginRedirectHelperTest extends TestCase
             ->method('generate')
             ->willReturnCallback(
                 static function (string $name): string {
-                    $provider = str_replace(['chamilo.oauth2_', '_start'], '', $name);
+                    $provider = str_replace(['livelms.oauth2_', '_start'], '', $name);
 
-                    // Same answer the router gives for a provider Chamilo does not implement.
+                    // Same answer the router gives for a provider LiveLMS does not implement.
                     if (!\in_array($provider, ['generic', 'facebook', 'keycloak', 'azure'], true)) {
                         throw new RouteNotFoundException($name);
                     }

@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CourseBundle\Entity\CQuizCategory;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CourseBundle\Entity\CQuizCategory;
+use LiveLMSSession as Session;
 
 require_once __DIR__.'/../global.inc.php';
 

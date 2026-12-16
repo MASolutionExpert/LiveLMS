@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Helpers\RequestExpectsJsonHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Helpers\RequestExpectsJsonHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;

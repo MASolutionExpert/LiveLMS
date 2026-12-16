@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\ContentSecurityPolicy;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\ContentSecurityPolicy;
 use Symfony\Component\Filesystem\Exception\FileNotFoundException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -27,7 +27,7 @@ class Template
     public $templateFolder = 'default';
 
     /**
-     * The theme that will be used: chamilo, public_admin, chamilo_red, etc
+     * The theme that will be used: livelms, public_admin, custom themes, etc
      * This variable is set from the database.
      *
      * @var string
@@ -49,7 +49,7 @@ class Template
     public $user_is_logged_in = false;
     public $twig = null;
 
-    /* Loads chamilo plugins */
+    /* Loads LiveLMS plugins */
     public $load_plugins = false;
     public $params = [];
     public $force_plugin_load = false;
@@ -276,10 +276,10 @@ class Template
     public function display_one_col_template()
     {
         $this->loadLegacyParams();
-        $template = '@ChamiloCore/Layout/layout_one_col.html.twig';
+        $template = '@LiveLMSCore/Layout/layout_one_col.html.twig';
         $origin = api_get_origin();
         if ('learnpath' === $origin) {
-            $template = '@ChamiloCore/Layout/no_layout.html.twig';
+            $template = '@LiveLMSCore/Layout/no_layout.html.twig';
         }
         $this->setVueParams($this->params);
         $this->returnResponse($this->params, $template);
@@ -288,7 +288,7 @@ class Template
     public function displayTwoColTemplate()
     {
         $this->loadLegacyParams();
-        $template = '@ChamiloCore/Layout/layout_two_col.html.twig';
+        $template = '@LiveLMSCore/Layout/layout_two_col.html.twig';
         $this->setVueParams($this->params);
         $this->returnResponse($this->params, $template);
     }
@@ -299,7 +299,7 @@ class Template
     public function display_blank_template()
     {
         $this->loadLegacyParams();
-        $template = '@ChamiloCore/Layout/blank.html.twig';
+        $template = '@LiveLMSCore/Layout/blank.html.twig';
         $this->returnResponse($this->params, $template);
     }
 
@@ -309,7 +309,7 @@ class Template
     public function displayBlankTemplateNoHeader()
     {
         $this->loadLegacyParams();
-        $template = '@ChamiloCore/Layout/blank_no_header.html.twig';
+        $template = '@LiveLMSCore/Layout/blank_no_header.html.twig';
         $this->returnResponse($this->params, $template);
     }
 
@@ -319,7 +319,7 @@ class Template
     public function display_no_layout_template()
     {
         $this->loadLegacyParams();
-        $template = '@ChamiloCore/Layout/no_layout.html.twig';
+        $template = '@LiveLMSCore/Layout/no_layout.html.twig';
         $this->returnResponse($this->params, $template);
     }
 
@@ -329,7 +329,7 @@ class Template
     public function displaySkillLayout()
     {
         $this->loadLegacyParams();
-        $template = '@ChamiloCore/Layout/skill_layout.html.twig';
+        $template = '@LiveLMSCore/Layout/skill_layout.html.twig';
         $this->returnResponse($this->params, $template);
     }
 
@@ -340,7 +340,7 @@ class Template
      */
     public static function isToolBarDisplayedForUser()
     {
-        // The legacy quick toolbar is obsolete in Chamilo 2 and is intentionally disabled.
+        // The legacy quick toolbar is obsolete in LiveLMS 2 and is intentionally disabled.
         return false;
     }
 
@@ -424,7 +424,7 @@ class Template
      *
      * @param string $theme
      *
-     * @return string with a trailing slash, e.g. 'themes/chamilo_red/'
+     * @return string with a trailing slash, e.g. 'themes/livelms_red/'
      */
     public static function getThemeDir($theme)
     {
@@ -709,7 +709,7 @@ class Template
      */
     public static function getThemeFallback(): string
     {
-        return 'chamilo';
+        return 'livelms';
     }
 
     /**
@@ -754,7 +754,7 @@ class Template
             $params
         );
 
-        $token = Chamilo\CoreBundle\Framework\Container::$container->get('security.csrf.token_manager')->getToken('authenticate');
+        $token = LiveLMS\CoreBundle\Framework\Container::$container->get('security.csrf.token_manager')->getToken('authenticate');
         $form->addHidden('_csrf_token', $token->getValue());
 
         // Captcha
@@ -865,8 +865,8 @@ class Template
         $em = Database::getManager();
         $tutors = $em
             ->createQuery('
-                SELECT u FROM Chamilo\CoreBundle\Entity\User u
-                INNER JOIN Chamilo\CoreBundle\Entity\SessionRelCourseRelUser scu ON u.id = scu.user
+                SELECT u FROM LiveLMS\CoreBundle\Entity\User u
+                INNER JOIN LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser scu ON u.id = scu.user
                 WHERE scu.status = :teacher_status AND scu.session = :session AND scu.course = :course
             ')
             ->setParameters([
@@ -911,7 +911,7 @@ class Template
         $iconBug = Display::getMdiIcon(ToolIcon::BUG_REPORT, 'ch-tool-icon', null, ICON_SIZE_LARGE, get_lang('Report a bug'));
         if ('true' === api_get_setting('ticket.show_link_bug_notification') && $this->user_is_logged_in) {
             $rightFloatMenu = '<div class="report">
-		        <a href="https://github.com/chamilo/chamilo-lms/wiki/How-to-report-issues" target="_blank">
+		        <a href="https://github.com/MASolutionExpert/LiveLMS/issues" target="_blank">
                     '.$iconBug.'
                 </a>
 		        </div>';

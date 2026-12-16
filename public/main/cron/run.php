@@ -14,6 +14,6 @@
  * Included cron-ed tasks. You might want to turn error-logging off by
  * commenting the first and last line of this section.
  */
-error_log('[chamilo][cronjob] Starting cron jobs as process '.getmypid());
+error_log('[livelms][cronjob] Starting cron jobs as process '.getmypid());
 require_once 'notification.php';
-error_log('[chamilo][cronjob] Ending cron jobs of process '.getmypid());
+error_log('[livelms][cronjob] Ending cron jobs of process '.getmypid());

@@ -16,7 +16,7 @@
  */
 require_once __DIR__.'/../../../main/inc/global.inc.php';
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 api_block_anonymous_users();
 

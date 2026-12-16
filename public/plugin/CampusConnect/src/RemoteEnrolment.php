@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
-use Chamilo\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Helpers\RowLock;
 use Doctrine\DBAL\Connection;
 use RuntimeException;
 
@@ -86,7 +86,7 @@ final class RemoteEnrolment
 
     public static function configuredMappings(int $portal): array
     {
-        $file = getenv('CHAMILO_CAMPUSCONNECT_'.$portal.'_ENROLMENT_MAP_FILE');
+        $file = getenv('LIVELMS_CAMPUSCONNECT_'.$portal.'_ENROLMENT_MAP_FILE');
         if (false === $file || '' === $file) {
             return [];
         }

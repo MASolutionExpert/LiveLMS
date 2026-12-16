@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Command;
+namespace LiveLMS\Tests\CoreBundle\Command;
 
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -18,7 +18,7 @@ class UpdateVueTranslationsTest extends KernelTestCase
         $kernel = static::createKernel();
         $application = new Application($kernel);
 
-        $command = $application->find('chamilo:update_vue_translations');
+        $command = $application->find('livelms:update_vue_translations');
         $commandTester = new CommandTester($command);
         $commandTester->execute([]);
 

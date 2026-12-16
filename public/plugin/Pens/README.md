@@ -4,7 +4,7 @@ PENS plugin
 Overview
 --------
 
-This plugin provides a basic PENS receiver for Chamilo 2.
+This plugin provides a basic PENS receiver for LiveLMS 2.
 
 Current behavior:
 - receives external PENS `collect` requests,
@@ -13,9 +13,9 @@ Current behavior:
 - saves package metadata in the `plugin_pens` table,
 - sends the corresponding PENS receipt and alert callbacks.
 
-This plugin currently does **not** import the received package into a Chamilo course automatically.
+This plugin currently does **not** import the received package into a LiveLMS course automatically.
 
-Preferred endpoint in Chamilo 2
+Preferred endpoint in LiveLMS 2
 -------------------------------
 
 Use the Symfony controller endpoint:
@@ -52,7 +52,7 @@ Package metadata is stored in:
 
 - `plugin_pens`
 
-Installation in Chamilo 2
+Installation in LiveLMS 2
 -------------------------
 
 The plugin installation flow uses:
@@ -62,20 +62,20 @@ The plugin installation flow uses:
 
 These files call the plugin class installation logic and are required so the plugin can create or remove its database objects properly.
 
-Current internal flow in Chamilo 2
+Current internal flow in LiveLMS 2
 ----------------------------------
 
-The current Chamilo 2 implementation does the following:
+The current LiveLMS 2 implementation does the following:
 
 1. A remote system sends a `collect` request to `/plugin/pens/collect`.
-2. Chamilo validates the incoming PENS request.
-3. Chamilo downloads the package from `package-url`.
-4. Chamilo stores the package in `var/plugins/pens`.
-5. Chamilo stores metadata in `plugin_pens`.
-6. Chamilo sends the PENS `receipt`.
-7. Chamilo sends the PENS `alert`.
+2. LiveLMS validates the incoming PENS request.
+3. LiveLMS downloads the package from `package-url`.
+4. LiveLMS stores the package in `var/plugins/pens`.
+5. LiveLMS stores metadata in `plugin_pens`.
+6. LiveLMS sends the PENS `receipt`.
+7. LiveLMS sends the PENS `alert`.
 
-This reproduces the core receiver logic of the legacy plugin, adapted to a Symfony controller entry point in Chamilo 2.
+This reproduces the core receiver logic of the legacy plugin, adapted to a Symfony controller entry point in LiveLMS 2.
 
 What the plugin does not do yet
 -------------------------------
@@ -91,9 +91,9 @@ It currently behaves as a **PENS receiver endpoint** with package storage and me
 How to test
 -----------
 
-A simple way to test the plugin in Chamilo 2 is to simulate an external PENS publisher.
+A simple way to test the plugin in LiveLMS 2 is to simulate an external PENS publisher.
 
-1. Create a ZIP file that is accessible through HTTP from your Chamilo installation.
+1. Create a ZIP file that is accessible through HTTP from your LiveLMS installation.
 2. Send a `collect` request to the PENS endpoint.
 3. Check that:
     - the package was stored in `var/plugins/pens`,
@@ -142,7 +142,7 @@ curl -i -X POST http://<CHAMILO-URL>/plugin/pens/collect \
 Expected result
 ---------------
 
-If the request is accepted, Chamilo should:
+If the request is accepted, LiveLMS should:
 
 - return a successful PENS response,
 - download and store the ZIP package in `var/plugins/pens`,
@@ -160,14 +160,14 @@ Notes
 -----
 
 - The plugin folder name must remain `Pens`.
-- The preferred Chamilo 2 integration style is to expose the receiver through a Symfony controller.
+- The preferred LiveLMS 2 integration style is to expose the receiver through a Symfony controller.
 - Legacy entry points inside the plugin folder are no longer required as the main public endpoint.
 - The current administrative page is intended to inspect received packages, not to import them into courses yet.
 
 License
 -------
 
-The chamilo-pens plugin is published under the GNU/GPLv3+ license (see COPYING).
+The livelms-pens plugin is published under the GNU/GPLv3+ license (see COPYING).
 
 Credits
 -------

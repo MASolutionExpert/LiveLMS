@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\DBAL\ParameterType;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;

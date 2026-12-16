@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Service\Admin\SessionExchangeFile;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Admin\SessionExchangeFile;
 use PHPUnit\Framework\TestCase;
 
 final class SessionExchangeFileTest extends TestCase
 {
     public function testCsvAndXmlRoundTripPreservesEmptyCoursesAndCoaches(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'chamilo-exchange-format-');
+        $file = tempnam(sys_get_temp_dir(), 'livelms-exchange-format-');
 
         try {
             file_put_contents($file, "SessionName,DateStart,DateEnd,Users,Courses,GeneralTutors\nExample,2027-01-01,2027-02-01,a|b,\"C1[t1,t2][a]|C2[][]|C3\",t1|t2\n");
@@ -45,7 +45,7 @@ final class SessionExchangeFileTest extends TestCase
 
     public function testClassesAndExplicitXmlDefinitions(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'chamilo-exchange-resources-');
+        $file = tempnam(sys_get_temp_dir(), 'livelms-exchange-resources-');
 
         try {
             file_put_contents($file, "SessionName,DateStart,DateEnd,Users,Classes\nExample,,,student,Class 1|Class 2\n");
@@ -65,7 +65,7 @@ final class SessionExchangeFileTest extends TestCase
 
     public function testRejectsResourceDefinitionsAndInvalidCsv(): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'chamilo-exchange-invalid-');
+        $file = tempnam(sys_get_temp_dir(), 'livelms-exchange-invalid-');
 
         try {
             foreach ([

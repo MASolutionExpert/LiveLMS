@@ -1,23 +1,23 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\UserQuestionAttemptLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\DateTimeObject;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedQuestionLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserQuizLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserSessionLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\UserQuestionAnswer;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\UserQuestionAttemptLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\DateTimeObject;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedQuestionLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserQuizLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserSessionLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\UserQuestionAnswer;
 
 /**
  * Class UserQuestionAttemptsTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 abstract class UserQuestionAttemptsTask extends BaseTask
 {

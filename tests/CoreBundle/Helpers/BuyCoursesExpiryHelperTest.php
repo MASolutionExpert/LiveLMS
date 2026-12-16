@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Helpers\BuyCoursesExpiryHelper;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Legacy\BuyCoursesCharacterizationTestCase;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Helpers\BuyCoursesExpiryHelper;
+use LiveLMS\Tests\CoreBundle\Legacy\BuyCoursesCharacterizationTestCase;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Plugin;
 use ReflectionProperty;
 
@@ -26,7 +26,7 @@ use ReflectionProperty;
  */
 final class BuyCoursesExpiryHelperTest extends BuyCoursesCharacterizationTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private BuyCoursesExpiryHelper $helper;
@@ -52,10 +52,7 @@ final class BuyCoursesExpiryHelperTest extends BuyCoursesCharacterizationTestCas
 
     private function singletonSettings(): ReflectionProperty
     {
-        $prop = new ReflectionProperty(Plugin::class, 'settings');
-        $prop->setAccessible(true);
-
-        return $prop;
+        return new ReflectionProperty(Plugin::class, 'settings');
     }
 
     protected function tearDown(): void

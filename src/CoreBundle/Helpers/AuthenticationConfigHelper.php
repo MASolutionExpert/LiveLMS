@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 readonly class AuthenticationConfigHelper
@@ -363,7 +363,7 @@ readonly class AuthenticationConfigHelper
      * Drops the trailing slash of a configured base URL. Returns null when unset or empty,
      * letting the provider fall back to its own default.
      *
-     * Used as-is for urlAPI: every Graph reference Chamilo sends already starts with a
+     * Used as-is for urlAPI: every Graph reference LiveLMS sends already starts with a
      * slash ('/v1.0/users'), and the Azure provider concatenates it straight onto urlAPI,
      * so a trailing slash here would build a double slash Graph rejects.
      */

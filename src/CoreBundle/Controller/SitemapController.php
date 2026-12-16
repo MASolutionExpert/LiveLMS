@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\Helpers\SitemapCourseProvider;
-use Chamilo\CoreBundle\Helpers\SitemapXmlBuilder;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Helpers\SitemapCourseProvider;
+use LiveLMS\CoreBundle\Helpers\SitemapXmlBuilder;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,7 +30,7 @@ final class SitemapController extends AbstractController
         private readonly SitemapXmlBuilder $xmlBuilder,
     ) {}
 
-    #[Route('/sitemap.xml', name: 'chamilo_sitemap_index', methods: ['GET'])]
+    #[Route('/sitemap.xml', name: 'livelms_sitemap_index', methods: ['GET'])]
     public function index(Request $request): Response
     {
         [$accessUrl, $baseUrl] = $this->resolvePublicPortal($request);
@@ -49,7 +49,7 @@ final class SitemapController extends AbstractController
         return $this->xmlResponse($this->xmlBuilder->index($sitemaps));
     }
 
-    #[Route('/sitemap-pages.xml', name: 'chamilo_sitemap_pages', methods: ['GET'])]
+    #[Route('/sitemap-pages.xml', name: 'livelms_sitemap_pages', methods: ['GET'])]
     public function pages(Request $request): Response
     {
         [, $baseUrl] = $this->resolvePublicPortal($request);
@@ -65,7 +65,7 @@ final class SitemapController extends AbstractController
         return $this->xmlResponse($this->xmlBuilder->urlSet($urls));
     }
 
-    #[Route('/sitemap-courses-{page}.xml', name: 'chamilo_sitemap_courses', requirements: ['page' => '[1-9][0-9]*'], methods: ['GET'])]
+    #[Route('/sitemap-courses-{page}.xml', name: 'livelms_sitemap_courses', requirements: ['page' => '[1-9][0-9]*'], methods: ['GET'])]
     public function courses(Request $request, int $page): Response
     {
         [$accessUrl, $baseUrl] = $this->resolvePublicPortal($request);

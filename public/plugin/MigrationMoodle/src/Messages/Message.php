@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Messages;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Messages;
 
 use Throwable;
 
 /**
  * Class Message.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Messages
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Messages
  */
 abstract class Message
 {

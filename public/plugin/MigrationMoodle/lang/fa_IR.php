@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'وارد کردن از Moodle';
-$strings['plugin_comment'] = 'اجرای فرآیند وارد کردن از پایگاه داده و فایل‌های Moodle به Chamilo.';
+$strings['plugin_comment'] = 'اجرای فرآیند وارد کردن از پایگاه داده و فایل‌های Moodle به LiveLMS.';
 
 $strings['MoodlePassword'] = 'گذرواژه Moodle';
 $strings['UninstallError'] = 'خطایی هنگام حذف افزونه رخ داد.';

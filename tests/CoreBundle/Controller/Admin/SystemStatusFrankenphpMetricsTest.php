@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\Admin\SystemStatusController;
+use LiveLMS\CoreBundle\Controller\Admin\SystemStatusController;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -34,7 +34,6 @@ class SystemStatusFrankenphpMetricsTest extends TestCase
     private function callParseFrankenphpMetrics(string $body): ?array
     {
         $method = new ReflectionMethod(SystemStatusController::class, 'parseFrankenphpMetrics');
-        $method->setAccessible(true);
 
         return $method->invoke($this->controller, $body);
     }

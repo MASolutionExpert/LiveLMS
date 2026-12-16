@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Conference;
+namespace LiveLMS\Tests\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Service\Conference\MicrosoftTeamsGraphClient;
-use Chamilo\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Service\Conference\MicrosoftTeamsGraphClient;
+use LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpClient\MockHttpClient;

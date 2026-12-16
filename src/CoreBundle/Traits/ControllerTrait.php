@@ -4,32 +4,32 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Traits;
+namespace LiveLMS\CoreBundle\Traits;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Helpers\GlideHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\MessageAttachmentRepository;
-use Chamilo\CoreBundle\Repository\ResourceFactory;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Repository\CAnnouncementAttachmentRepository;
-use Chamilo\CourseBundle\Repository\CAnnouncementRepository;
-use Chamilo\CourseBundle\Repository\CAttendanceRepository;
-use Chamilo\CourseBundle\Repository\CCalendarEventAttachmentRepository;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CForumAttachmentRepository;
-use Chamilo\CourseBundle\Repository\CForumRepository;
-use Chamilo\CourseBundle\Repository\CLpCategoryRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\CourseBundle\Repository\CQuizQuestionCategoryRepository;
-use Chamilo\CourseBundle\Repository\CQuizQuestionRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationCommentRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationCorrectionRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
-use Chamilo\CourseBundle\Repository\CToolRepository;
-use Chamilo\LtiBundle\Repository\ExternalToolRepository;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Helpers\GlideHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\MessageAttachmentRepository;
+use LiveLMS\CoreBundle\Repository\ResourceFactory;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Repository\CAnnouncementAttachmentRepository;
+use LiveLMS\CourseBundle\Repository\CAnnouncementRepository;
+use LiveLMS\CourseBundle\Repository\CAttendanceRepository;
+use LiveLMS\CourseBundle\Repository\CCalendarEventAttachmentRepository;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CForumAttachmentRepository;
+use LiveLMS\CourseBundle\Repository\CForumRepository;
+use LiveLMS\CourseBundle\Repository\CLpCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationCommentRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationCorrectionRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
+use LiveLMS\CourseBundle\Repository\CToolRepository;
+use LiveLMS\LtiBundle\Repository\ExternalToolRepository;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -48,7 +48,7 @@ trait ControllerTrait
         $services = AbstractController::getSubscribedServices();
         $services['translator'] = TranslatorInterface::class;
         $services['glide'] = GlideHelper::class;
-        // $services['chamilo_settings.form_factory.settings'] = SettingsFormFactory::class;
+        // $services['livelms_settings.form_factory.settings'] = SettingsFormFactory::class;
 
         $services[] = SettingsManager::class;
         $services[] = MessageAttachmentRepository::class;
@@ -62,10 +62,10 @@ trait ControllerTrait
             For example: http://my.chamilomaster.net/r/agenda/event_attachments/96/download?cid=1&sid=0&gid=0
             Then the repository CCalendarEventAttachmentRepository need to be added here,
             because it was set in the tools.yml like this:
-            chamilo_core.tool.agenda:
+            livelms_core.tool.agenda:
                 (...)
                 event_attachments:
-                    repository: Chamilo\CourseBundle\Repository\CCalendarEventAttachmentRepository
+                    repository: LiveLMS\CourseBundle\Repository\CCalendarEventAttachmentRepository
         */
         $services[] = CAnnouncementRepository::class;
         $services[] = CAnnouncementAttachmentRepository::class;

@@ -43,8 +43,8 @@ import BaseDialog from "../basecomponents/BaseDialog.vue"
 import securityService from "../../services/securityService"
 
 const ACTIVITY_EVENTS = ["keydown", "pointerdown", "pointermove", "scroll", "touchstart"]
-const SESSION_STATE_STORAGE_KEY = "chamilo.session.expiration.state"
-const SESSION_LOGOUT_STORAGE_KEY = "chamilo.session.expiration.logout"
+const SESSION_STATE_STORAGE_KEY = "livelms.session.expiration.state"
+const SESSION_LOGOUT_STORAGE_KEY = "livelms.session.expiration.logout"
 const MINIMUM_KEEP_ALIVE_INTERVAL_MS = 30_000
 const ONLINE_PRESENCE_INTERVAL_MS = 60_000
 const ONLINE_PRESENCE_RETRY_INTERVAL_MS = 15_000

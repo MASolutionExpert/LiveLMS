@@ -193,7 +193,7 @@
         <p>
           {{
             t(
-              "Doctrine, which runs the updates of Chamilo, needs a record in the version table for every migration applied to the database. Chamilo 2.0 and 3.0.0 created the database without these records, so the next update would try to apply every migration again over your current database.",
+              "Doctrine, which runs the updates of LiveLMS, needs a record in the version table for every migration applied to the database. LiveLMS 2.0 and 3.0.0 created the database without these records, so the next update would try to apply every migration again over your current database.",
             )
           }}
         </p>
@@ -237,155 +237,24 @@
       </div>
     </BaseDialogConfirmCancel>
 
-    <!-- Small / secondary blocks: sent to the bottom -->
-    <AdminBlock
-      v-if="blockChamilo"
-      :id="blockChamilo.id"
-      :section-route="{ name: 'AdminChamiloSection' }"
-      v-model:extra-content="blockChamilo.extraContent"
-      :description="t('Learn more about Chamilo and its use, official references links')"
-      :editable="blockChamilo.editable"
-      :items="blockChamilo.items"
-      icon="promotion"
-      title="Chamilo.org"
-    />
-
-    <div
-      v-if="securityStore.isAdmin"
-      class="p-card p-component block-admin-version admin-index__block-container"
-    >
-      <div class="p-card-body">
-        <div class="p-card-caption">
-          <div class="p-card-title">
-            <span
-              aria-hidden="true"
-              class="base-icon base-icon--normal"
-            >
-              <i
-                aria-hidden="true"
-                class="mdi mdi-checkbox-multiple-marked"
-              />
-            </span>
-            {{ t("Portal registration") }}
-          </div>
-        </div>
-
-        <div
-          v-if="blockVersionStatusEl"
-          class="block-admin-version__status text-body-2"
-          dir="auto"
-          v-html="blockVersionStatusEl"
-        />
-        <div
-          v-else
-          class="block-admin-version__form"
-        >
-          <p class="mb-3">
-            {{
-              t(
-                "Register your portal with Chamilo to share installation information and aggregated statistics. Registration is independent of update checks.",
-              )
-            }}
-            <a
-              href="https://stats.chamilo.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >https://stats.chamilo.org/</a
-            >
-          </p>
-
-          <form
-            id="VersionCheck"
-            class="version-checking"
-            method="post"
-            name="VersionCheck"
-            @submit.prevent="checkVersionOnSubmit"
-          >
-            <BaseCheckbox
-              id="checkbox"
-              v-model="doNotListCampus"
-              :label="t('Hide campus from public platforms list')"
-              name="donotlistcampus"
-              class="text-body-2"
-            />
-
-            <BaseButton
-              id="register"
-              :label="t('Register portal')"
-              icon="check"
-              isSubmit
-              name="Register"
-              type="secondary"
-            />
-          </form>
-        </div>
-        <p class="mt-3 text-body-2">
-          {{ t("Automatic update notices can be enabled independently under Administration settings.") }}
-        </p>
-        <div class="flex flex-wrap gap-2 mt-2">
-          <BaseButton
-            :label="t('Administration settings')"
-            to-url="/admin/settings/admin"
-            type="secondary"
-          />
-          <BaseButton
-            :label="t('System update')"
-            to-url="/admin/system-update"
-            type="secondary"
-          />
-        </div>
-      </div>
-    </div>
-
     <BaseCard
       v-if="securityStore.isAdmin"
-      class="block-admin-support admin-index__block-container"
+      class="block-admin-livelms admin-index__block-container"
     >
       <template #title>
-        <i
-          class="mdi mdi-face-agent"
-          aria-hidden="true"
-        />
-        {{ t("Professional support") }}
+        <i class="mdi mdi-school" aria-hidden="true" />
+        {{ t("LiveLMS resources") }}
       </template>
-
-      <div
-        v-if="blockSupportStatusEl"
-        class="block-admin-support__status text-body-2"
-        dir="auto"
-        v-html="blockSupportStatusEl"
-      />
-      <div
-        v-else
-        class="block-admin-news__status"
-      >
-        <p class="mb-3">{{ t("Disabled") }}</p>
-      </div>
-    </BaseCard>
-
-    <BaseCard
-      v-if="securityStore.isAdmin"
-      class="block-admin-news admin-index__block-container"
-    >
-      <template #title>
-        <i
-          class="mdi mdi-bullhorn"
-          aria-hidden="true"
-        />
-        {{ t("News from Chamilo") }}
-      </template>
-
-      <div
-        v-if="blockNewsStatusEl"
-        class="block-admin-news__status"
-        dir="auto"
-        v-html="blockNewsStatusEl"
-      />
-      <div
-        v-else
-        class="block-admin-news__status"
-        v-text="t('Disabled')"
-      />
+      <p class="mb-3 text-body-2">
+        {{ t("Project documentation, source code, release information and support are maintained in the LiveLMS repository.") }}
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><a href="https://github.com/MASolutionExpert/LiveLMS" target="_blank" rel="noopener noreferrer">{{ t("Source code") }}</a></li>
+        <li><a href="https://github.com/MASolutionExpert/LiveLMS/tree/main/docs" target="_blank" rel="noopener noreferrer">{{ t("Documentation") }}</a></li>
+        <li><a href="https://github.com/MASolutionExpert/LiveLMS/releases" target="_blank" rel="noopener noreferrer">{{ t("Releases") }}</a></li>
+        <li><a href="https://github.com/MASolutionExpert/LiveLMS/issues" target="_blank" rel="noopener noreferrer">{{ t("Issue tracker and support") }}</a></li>
+        <li><a href="https://github.com/MASolutionExpert/LiveLMS/actions" target="_blank" rel="noopener noreferrer">{{ t("Build and automation status") }}</a></li>
+      </ul>
     </BaseCard>
   </div>
 </template>
@@ -395,11 +264,9 @@ import { ref } from "vue"
 import { useI18n } from "vue-i18n"
 import Skeleton from "primevue/skeleton"
 import BaseCard from "../../components/basecomponents/BaseCard.vue"
-import AdminBlock from "../../components/admin/AdminBlock"
 
 import { useSecurityStore } from "../../store/securityStore"
 import { useIndexBlocks } from "../../composables/admin/indexBlocks"
-import BaseCheckbox from "../../components/basecomponents/BaseCheckbox.vue"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import baseService from "../../services/baseService"
 import BaseDialogConfirmCancel from "../../components/basecomponents/BaseDialogConfirmCancel.vue"
@@ -411,11 +278,7 @@ const securityStore = useSecurityStore()
 const migrationHistoryDialog = ref({ visible: false, recordable: 0, pending: 0 })
 const { showErrorNotification, showSuccessNotification } = useNotification()
 
-const doNotListCampus = ref(false)
-
 const {
-  blockVersionStatusEl,
-  checkVersion,
   blockUsers,
   blockCourses,
   blockSessions,
@@ -425,19 +288,13 @@ const {
   blockSettings,
   blockPlatform,
   blockTracking,
-  blockChamilo,
   blockSecurity,
   loadBlocks,
-  blockNewsStatusEl,
-  blockSupportStatusEl,
   blockPlugins,
   blockHealthCheck,
   blockRooms,
 } = useIndexBlocks()
 
-function checkVersionOnSubmit() {
-  checkVersion(doNotListCampus.value)
-}
 
 /**
  * Runs the action a health check item carries, if any is known here.

@@ -1,10 +1,10 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\PluginBundle\Form\FrmEdit;
-use Chamilo\PluginBundle\ImsLti\Form\FrmAdd;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\PluginBundle\Form\FrmEdit;
+use LiveLMS\PluginBundle\ImsLti\Form\FrmAdd;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 

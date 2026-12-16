@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * Class GradebookDataGenerator
@@ -45,7 +45,7 @@ class GradebookDataGenerator
 
         // if we are in the root category and if there are sub categories
         // display only links depending of the root category and not link that belongs
-        // to a sub category https://support.chamilo.org/issues/6602
+        // to a sub category legacy issue reference
         $tabLinkToDisplay = $alllinks;
         if (count($allcats) > 0) {
             // get sub categories id
@@ -133,7 +133,7 @@ class GradebookDataGenerator
             $row[] = $item;
             $row[] = $item->get_name();
             // display the 2 first line of description and all description
-            // on mouseover (https://support.chamilo.org/issues/6588)
+            // on mouseover (legacy issue reference)
             $row[] = '<span title="'.api_remove_tags_with_space($item->get_description()).'">'.
                 api_get_short_text_from_html($item->get_description(), 160).'</span>';
             $row[] = $item->get_weight();

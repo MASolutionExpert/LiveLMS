@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\Repository\AiRequestsRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Repository\AiRequestsRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Throwable;
@@ -88,7 +88,7 @@ final class AiProviderFactory
             $providerPrefix = $possibleProviders[$providerName];
 
             // Base provider class (e.g. OpenAiProvider)
-            $baseClass = 'Chamilo\CoreBundle\AiProvider\\'.$providerPrefix.'Provider';
+            $baseClass = 'LiveLMS\CoreBundle\AiProvider\\'.$providerPrefix.'Provider';
             $baseObject = $this->instantiateProvider($baseClass);
 
             if (!$baseObject && !class_exists($baseClass)) {
@@ -103,7 +103,7 @@ final class AiProviderFactory
                     continue;
                 }
 
-                $typeClass = 'Chamilo\CoreBundle\AiProvider\\'.$providerPrefix.$suffix.'Provider';
+                $typeClass = 'LiveLMS\CoreBundle\AiProvider\\'.$providerPrefix.$suffix.'Provider';
 
                 if (!isset($typeInterface[$type])) {
                     error_log('[AI] Unknown AI service type configured: "'.$type.'" for provider "'.$providerName.'". Skipping.');

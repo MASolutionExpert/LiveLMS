@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\User;
 use Exception;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -150,7 +150,7 @@ class AzureBackfillUserUidCommand extends AzureSyncAbstractCommand
             [
                 [$dryRun ? 'Object id to store' : 'Object id stored', $stored],
                 ['Object id already stored', $alreadyStored],
-                ['No matching Chamilo account', $withoutAccount],
+                ['No matching LiveLMS account', $withoutAccount],
                 ['Needs a manual decision', \count($conflicts)],
             ]
         );

@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Service\Document\CourseDocumentContentService;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Service\Document\CourseDocumentContentService;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -40,7 +40,7 @@ final readonly class EditCourseDocumentTool
      */
     #[McpTool(
         name: 'edit_course_document',
-        description: 'Edit an existing HTML document in a base course managed by the authenticated teacher. Locate it by documentId or exact title. You may replace its complete HTML content, rename it with newTitle and/or change its Chamilo language. Call read_course_document first before changing content. At least one of content, newTitle or language is required.',
+        description: 'Edit an existing HTML document in a base course managed by the authenticated teacher. Locate it by documentId or exact title. You may replace its complete HTML content, rename it with newTitle and/or change its LiveLMS language. Call read_course_document first before changing content. At least one of content, newTitle or language is required.',
     )]
     public function editCourseDocument(
         int $courseId,
@@ -64,7 +64,7 @@ final readonly class EditCourseDocumentTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The document could not be edited because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The document could not be edited because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 
@@ -129,7 +129,7 @@ final readonly class EditCourseDocumentTool
 
             $resolvedLanguage = $this->languageRepository->findOneAvailableByTitleOrCode($language);
             if (!$resolvedLanguage instanceof Language) {
-                throw new InvalidArgumentException(\sprintf('Unknown document language "%s". Provide a language name or an existing Chamilo language code.', $language));
+                throw new InvalidArgumentException(\sprintf('Unknown document language "%s". Provide a language name or an existing LiveLMS language code.', $language));
             }
 
             $currentLanguage = $resourceFile->getLanguage()?->getIsocode();

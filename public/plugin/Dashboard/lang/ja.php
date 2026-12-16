@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'ダッシュボード';
-$strings['plugin_comment'] = '安全なChamilo 2プラットフォームの統計情報を表示する管理ダッシュボード。';
+$strings['plugin_comment'] = '安全なLiveLMS 2プラットフォームの統計情報を表示する管理ダッシュボード。';
 $strings['PluginIsNotEnabled'] = 'ダッシュボードプラグインが有効になっていません。';
 $strings['DashboardIntro'] = 'このダッシュボードはプラットフォームの簡潔な概要を表示します。';
 $strings['BackToAdministration'] = '管理画面に戻る';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'プラットフォームアカウントのア�
 $strings['ContentOverview'] = 'コンテンツ概要';
 $strings['ContentOverviewSubtitle'] = 'プラットフォームで利用可能な主要な学習オブジェクト。';
 $strings['StorageOverview'] = 'ストレージメタデータ';
-$strings['StorageOverviewSubtitle'] = 'Chamiloのリソーステーブルとアセットテーブルで追跡されているファイル。';
+$strings['StorageOverviewSubtitle'] = 'LiveLMSのリソーステーブルとアセットテーブルで追跡されているファイル。';
 $strings['LearningPathsDescription'] = 'コース学習パス';
 $strings['ExercisesDescription'] = 'コーステスト';
 $strings['CoursesDescription'] = '利用可能なコース';

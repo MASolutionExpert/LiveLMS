@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
 
 #[ORM\Table(name: 'c_group_rel_tutor')]
 #[ORM\Index(name: 'course', columns: ['c_id'])]

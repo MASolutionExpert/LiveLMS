@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Lib;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Lib;
 
 use const E_USER_ERROR;
 

@@ -45,14 +45,14 @@ class HTML_QuickForm_Action_Submit extends HTML_QuickForm_Action
 
         // All pages are valid, process
         if ($page->controller->isValid()) {
-            // Modified by Chamilo team, 16-MAR-2010.
+            // Modified by LiveLMS team, 16-MAR-2010.
             //$page->handle('process');
             return $page->handle('process');
             //
 
         // Current page is invalid, display it
         } elseif (!$data['valid'][$pageName]) {
-            // Modified by Chamilo team, 16-MAR-2010.
+            // Modified by LiveLMS team, 16-MAR-2010.
             //$page->handle('display');
             return $page->handle('display');
             //
@@ -60,7 +60,7 @@ class HTML_QuickForm_Action_Submit extends HTML_QuickForm_Action
         // Some other page is invalid, redirect to it
         } else {
             $target =& $page->controller->getPage($page->controller->findInvalid());
-            // Modified by Chamilo team, 16-MAR-2010.
+            // Modified by LiveLMS team, 16-MAR-2010.
             //$target->handle('jump');
             return $target->handle('jump');
             //

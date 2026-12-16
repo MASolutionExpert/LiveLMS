@@ -577,7 +577,7 @@ class PEAR
 
 // {{{ _PEAR_call_destructors()
 
-// Added by Chamilo team, 16-MAR-2010
+// Added by LiveLMS team, 16-MAR-2010
 if (!function_exists('_PEAR_call_destructors')) {
 //
 function _PEAR_call_destructors()

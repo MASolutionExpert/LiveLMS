@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Assignment;
+namespace LiveLMS\Tests\CoreBundle\Service\Assignment;
 
-use Chamilo\CoreBundle\Service\Assignment\AssignmentHtmlSubmission;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentHtmlSubmission;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 

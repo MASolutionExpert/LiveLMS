@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Mcp;
+namespace LiveLMS\CoreBundle\Service\Mcp;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 use const JSON_THROW_ON_ERROR;
 
 final readonly class McpAccessPolicy
 {
     /**
-     * The fixture/template uses Chamilo's existing user-status names instead
+     * The fixture/template uses LiveLMS's existing user-status names instead
      * of Symfony role names so administrators can configure the setting in the
      * same format as other per-role JSON settings.
      *

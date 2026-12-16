@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationSafetyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationSafetyChecker;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -19,7 +19,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:migration-safety',
+    name: 'livelms:update:migration-safety',
     description: 'Review staged Doctrine migrations and run a dry-run before database migration execution.',
 )]
 final class UpdateMigrationSafetyCheckCommand extends Command
@@ -46,7 +46,7 @@ It reads POST-APPLY-CHECKS.json, lists staged migration classes, runs:
 for each staged migration class and writes MIGRATION-SAFETY-CHECKS.json in the staging directory.
 
 Example:
-  php bin/console chamilo:update:migration-safety var/update/staging/2.1.0-20260603163014-bc4b52a8
+  php bin/console livelms:update:migration-safety var/update/staging/2.1.0-20260603163014-bc4b52a8
 HELP
             )
         ;

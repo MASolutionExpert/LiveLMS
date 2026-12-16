@@ -1,6 +1,6 @@
-# HelloWorld plugin for Chamilo 2
+# HelloWorld plugin for LiveLMS 2
 
-This is a minimal example plugin for Chamilo 2.
+This is a minimal example plugin for LiveLMS 2.
 
 ## Purpose
 
@@ -13,7 +13,7 @@ The plugin renders a small translated greeting in any plugin region where it is 
 
 ## Recommended regions
 
-In the Vue SPA, Chamilo 2 currently mounts these regions globally:
+In the Vue SPA, LiveLMS 2 currently mounts these regions globally:
 
 - `content_bottom`
 - `pre_footer`

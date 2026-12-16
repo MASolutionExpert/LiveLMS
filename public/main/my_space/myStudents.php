@@ -2,21 +2,21 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\MyStudentsLpTrackingEvent;
-use Chamilo\CoreBundle\Event\MyStudentsQuizTrackingEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\MyStudentsLpTrackingEvent;
+use LiveLMS\CoreBundle\Event\MyStudentsQuizTrackingEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMSSession as Session;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 if (!isset($_GET['course'])) {
@@ -571,7 +571,7 @@ switch ($action) {
             );
 
             // @todo delete the stats.track_e_exercises records.
-            // First implement this http://support.chamilo.org/issues/1334
+            // First implement this legacy issue reference
             Display::addFlash(Display::return_message(get_lang('Learning path was reset for the learner'), 'success'));
             Security::clear_token();
         }

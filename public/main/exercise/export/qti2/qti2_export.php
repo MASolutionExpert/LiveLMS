@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
-use Chamilo\CoreBundle\Service\Exercise\Qti2MatchingTypeMarker;
-use Chamilo\CoreBundle\Service\Exercise\Qti2TrueFalseItem;
-use Chamilo\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2MatchingTypeMarker;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2TrueFalseItem;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
 
 /**
  * @author Claro Team <cvs@claroline.net>
@@ -68,7 +68,7 @@ class ImsAssessmentItem
         if (UNIQUE_ANSWER_NO_OPTION === (int) $this->question->type) {
             $label = '                label="'.Qti2UniqueAnswerUnknownMarker::LABEL.'"'."\n";
         } elseif (MULTIPLE_ANSWER_DROPDOWN === (int) $this->question->type) {
-            $label = '                label="chamilo:multiple-answer-dropdown"'."\n";
+            $label = '                label="livelms:multiple-answer-dropdown"'."\n";
         }
 
         return '<assessmentItem xmlns="http://www.imsglobal.org/xsd/imsqti_v2p1"
@@ -495,7 +495,7 @@ function export_question_qti($questionId, $standalone = true)
     }
 
     if (\in_array((int) $qst->type, [MULTIPLE_ANSWER_TRUE_FALSE, MULTIPLE_ANSWER_COMBINATION_TRUE_FALSE, MULTIPLE_ANSWER_TRUE_FALSE_DEGREE_CERTAINTY], true)) {
-        $questionEntity = Database::getManager()->getRepository(\Chamilo\CourseBundle\Entity\CQuizQuestion::class)->find((int) $questionId);
+        $questionEntity = Database::getManager()->getRepository(\LiveLMS\CourseBundle\Entity\CQuizQuestion::class)->find((int) $questionId);
         if (null === $questionEntity) {
             return '';
         }

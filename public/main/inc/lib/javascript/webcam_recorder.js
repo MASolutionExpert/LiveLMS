@@ -6,7 +6,7 @@
             btnSave: '#btnSave',
             btnAuto: '#btnAuto',
             btnStop: '#btnStop',
-            camera: '#chamilo-camera',
+            camera: '#livelms-camera',
             results: '#upload_results'
         },
         urlReceiver: '',

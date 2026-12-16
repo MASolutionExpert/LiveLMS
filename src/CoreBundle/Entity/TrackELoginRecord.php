@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\TrackELoginRecordRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\TrackELoginRecordRepository;
 
 /**
  * Track Login Record.

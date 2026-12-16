@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
 use const ENT_QUOTES;
 use const ENT_XML1;
 
 /**
- * Chamilo-specific hints for a QTI 2.1 single-choice item with a fixed "Don't know" option.
+ * LiveLMS-specific hints for a QTI 2.1 single-choice item with a fixed "Don't know" option.
  * The label is optional in QTI and does not change standard choiceInteraction semantics.
  */
 final class Qti2UniqueAnswerUnknownMarker
 {
-    public const LABEL = 'chamilo:unique-answer-unknown';
-    public const UNKNOWN_IDENTIFIER = 'chamilo_unknown';
+    public const LABEL = 'livelms:unique-answer-unknown';
+    public const UNKNOWN_IDENTIFIER = 'livelms_unknown';
     public const UNKNOWN_POSITION = 666;
 
     public static function isMarked(string $label): bool

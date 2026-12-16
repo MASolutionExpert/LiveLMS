@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseDeletedEvent;
-use Chamilo\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseDeletedEvent;
+use LiveLMS\CoreBundle\Event\Events;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
- * Marks the BuyCourses course relation as deleted when Chamilo removes a course.
+ * Marks the BuyCourses course relation as deleted when LiveLMS removes a course.
  * The service sale is intentionally preserved as purchase history.
  */
 final class BuyCoursesCourseDeletedEventSubscriber implements EventSubscriberInterface

@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Visningstur';
-$strings['plugin_comment'] = 'Denne tilleggsmodulen viser folk korleis dei kan bruke Chamilo LMS. Du må aktivere ein region (t.d. «header-right») for å vise knappen som startar visningsturen.';
+$strings['plugin_comment'] = 'Denne tilleggsmodulen viser folk korleis dei kan bruke LiveLMS LMS. Du må aktivere ein region (t.d. «header-right») for å vise knappen som startar visningsturen.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Vis visningsturen';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Start visningsturen';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Velkommen til <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Velkommen til <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Menybjelle med lenker til hovuddelane på portala';
 $strings['TheRightPanelStep'] = 'Siderpanel';
 $strings['TheUserImageBlock'] = 'Profilbildeet ditt';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'For å aktivere instrumentbrucket-panel, må du først aktivere dei mulige panela i adminskjemaet for tilleggsmodular, deretter kome tilbake hit og velje kva panel *du* vil sjå på instrumentbrucket ditt.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Adminpanelen lar deg halde styr på alle ressursane i Chamilo-portalen din.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Adminpanelen lar deg halde styr på alle ressursane i LiveLMS-portalen din.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Brukarblokken lar deg halde styr på alt som har med brukarar å gjere.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Kursblokken gir deg tilgang til kursoppretting, redigering o.l. Andre blokker er òg dedikert til spesifikke bruk.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Denne blokka gir tilgang til romadminist
 $strings['tour_admin_security_title'] = 'Tryggleik';
 $strings['tour_admin_security_content'] = 'Bruk dette området for å gjennomgå påloggingsforsøk, tryggleiksrelaterte rapportar og tilleggsverktøy for tryggleik på plattforma.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Denne blokka gjev offisielle Chamilo-referansar, brukarveiledningar, forum, installasjonsressursar og lenker til tenesteleverandørar og prosjektinformasjon.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Denne blokka gjev offisielle LiveLMS-referansar, brukarveiledningar, forum, installasjonsressursar og lenker til tenesteleverandørar og prosjektinformasjon.';
 
 $strings['tour_admin_health_check_title'] = 'Helsesjekk';
 $strings['tour_admin_health_check_content'] = 'Dette området hjelper deg med å gjennomgå den tekniske helsa til plattforma ved å liste miljøsjekkar, skrivbare stiar og viktige installasjonsvarsler.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Versjonsjekk';
 $strings['tour_admin_version_check_content'] = 'Bruk denne blokka for å registrere portala di og aktiver funksjonar for versjonsjekking og offentlege lista over plattformer.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesjonell støtte';
-$strings['tour_admin_professional_support_content'] = 'Denne blokka forklarar korleis du kontakter offisielle Chamilo-leverandørar for konsulenttenester, hosting, opplæring og tilpassa utviklingsstøtte.';
+$strings['tour_admin_professional_support_content'] = 'Denne blokka forklarar korleis du kontakter offisielle LiveLMS-leverandørar for konsulenttenester, hosting, opplæring og tilpassa utviklingsstøtte.';
 
-$strings['tour_admin_news_title'] = 'Nyheiter frå Chamilo';
-$strings['tour_admin_news_content'] = 'Denne seksjonen viser nyheiter og kunngjeringar frå Chamilo-prosjektet.';
+$strings['tour_admin_news_title'] = 'Nyheiter frå LiveLMS';
+$strings['tour_admin_news_content'] = 'Denne seksjonen viser nyheiter og kunngjeringar frå LiveLMS-prosjektet.';
 
 $strings['tour_home_topbar_logo_title'] = 'Plattformlogo';
 $strings['tour_home_topbar_logo_content'] = 'Denne logoen tek deg tilbake til startsida for plattforma.';

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\CertificateExpiryNotificationType;
-use Chamilo\CoreBundle\Helpers\MailHelper;
 use DateTime;
 use DateTimeInterface;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\CertificateExpiryNotificationType;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
@@ -95,8 +95,8 @@ final readonly class GradebookCertificateExpiryMailer
     private function templateFor(CertificateExpiryNotificationType $type): string
     {
         return CertificateExpiryNotificationType::EXPIRED === $type
-            ? '@ChamiloCore/Mailer/GradebookCertificate/expiry_expired.html.twig'
-            : '@ChamiloCore/Mailer/GradebookCertificate/expiry_about_to_expire.html.twig';
+            ? '@LiveLMSCore/Mailer/GradebookCertificate/expiry_expired.html.twig'
+            : '@LiveLMSCore/Mailer/GradebookCertificate/expiry_about_to_expire.html.twig';
     }
 
     public function send(User $learner, string $subject, string $body): void

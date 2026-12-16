@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Wiki;
+namespace LiveLMS\Tests\CoreBundle\State\Wiki;
 
-use Chamilo\CoreBundle\State\Wiki\WikiAssignmentFeedbackResolver;
-use Chamilo\CourseBundle\Entity\CWikiConf;
+use LiveLMS\CoreBundle\State\Wiki\WikiAssignmentFeedbackResolver;
+use LiveLMS\CourseBundle\Entity\CWikiConf;
 use PHPUnit\Framework\TestCase;
 
 final class WikiAssignmentFeedbackResolverTest extends TestCase

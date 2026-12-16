@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Announcement;
+namespace LiveLMS\Tests\CoreBundle\State\Announcement;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
 use DateTime;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

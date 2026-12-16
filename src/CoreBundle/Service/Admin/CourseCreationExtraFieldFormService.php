@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
 use DateTimeImmutable;
 use ExtraField;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;

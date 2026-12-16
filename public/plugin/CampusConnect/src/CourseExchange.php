@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
 use InvalidArgumentException;
 use RuntimeException;
@@ -27,7 +27,7 @@ final class CourseExchange
             throw new InvalidArgumentException('Invalid local course ID.');
         }
 
-        return 'chamilo-'.hash('sha256', rtrim($portalUrl, '/')).'-'.$courseId;
+        return 'livelms-'.hash('sha256', rtrim($portalUrl, '/')).'-'.$courseId;
     }
 
     /**

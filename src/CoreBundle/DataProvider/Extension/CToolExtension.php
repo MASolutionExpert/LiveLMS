@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataProvider\Extension;
+namespace LiveLMS\CoreBundle\DataProvider\Extension;
 
 use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CoreBundle\Traits\CourseControllerTrait;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CoreBundle\Traits\CourseControllerTrait;
+use LiveLMS\CourseBundle\Entity\CTool;
 
 class CToolExtension implements QueryCollectionExtensionInterface
 {

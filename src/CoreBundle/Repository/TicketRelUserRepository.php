@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\TicketRelUser;
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\TicketRelUser;
+use LiveLMS\CoreBundle\Entity\User;
 
 /**
  * @extends ServiceEntityRepository<TicketRelUser>

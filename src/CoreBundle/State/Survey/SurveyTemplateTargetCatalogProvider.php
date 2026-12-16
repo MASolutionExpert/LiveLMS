@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Survey;
+namespace LiveLMS\CoreBundle\State\Survey;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Survey\SurveyTemplateTargetCatalog;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\ApiResource\Survey\SurveyTemplateTargetCatalog;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**

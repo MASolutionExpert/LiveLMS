@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Translation;
+namespace LiveLMS\Tests\CoreBundle\Translation;
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Translation\VueTranslationsBuilder;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Translation\VueTranslationsBuilder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
 use Symfony\Component\Translation\Translator;
@@ -25,7 +25,7 @@ final class VueTranslationsBuilderTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->projectDir = sys_get_temp_dir().'/chamilo-vue-translations-'.uniqid('', true);
+        $this->projectDir = sys_get_temp_dir().'/livelms-vue-translations-'.uniqid('', true);
 
         mkdir($this->projectDir.'/assets/locales', 0o777, true);
         mkdir($this->projectDir.'/var/translations', 0o777, true);

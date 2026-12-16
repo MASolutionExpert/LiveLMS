@@ -4,31 +4,31 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\CoreBundle\Service\PersonalDataExport;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Serializer\UserToJsonNormalizer;
-use Chamilo\CourseBundle\Entity\CAttendanceSheet;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Serializer\UserToJsonNormalizer;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheet;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
 use RuntimeException;
 
 use const JSON_PRETTY_PRINT;
@@ -39,7 +39,7 @@ use const JSON_UNESCAPED_UNICODE;
 /**
  * Builds the versioned personal-data export.
  *
- * The envelope (format, version, generated_at) is Chamilo-specific. The
+ * The envelope (format, version, generated_at) is LiveLMS-specific. The
  * payload uses public vocabularies so another system or model can recover
  * the semantics: schema.org JSON-LD (or the same tree as XML) for the
  * person and for messages, and xAPI (Experience API) statements for
@@ -47,13 +47,13 @@ use const JSON_UNESCAPED_UNICODE;
  */
 final class PersonalDataExportDocumentFactory
 {
-    public const string FORMAT = 'chamilo-personal-data';
+    public const string FORMAT = 'livelms-personal-data';
     public const string VERSION = '1.0';
     public const string SCHEMA_CONTEXT = 'https://schema.org';
     public const string XAPI_VERB_BASE = 'http://adlnet.gov/expapi/verbs/';
     public const string XAPI_ACTIVITY_BASE = 'http://adlnet.gov/expapi/activities/';
-    public const string EXTENSION_SESSION_ID = 'https://chamilo.org/xapi/extensions/session-id';
-    public const string EXTENSION_COURSE_CODE = 'https://chamilo.org/xapi/extensions/course-code';
+    public const string EXTENSION_SESSION_ID = 'https://github.com/MASolutionExpert/LiveLMS/xapi/extensions/session-id';
+    public const string EXTENSION_COURSE_CODE = 'https://github.com/MASolutionExpert/LiveLMS/xapi/extensions/course-code';
 
     /**
      * Extra-field variables that belong in the consents section, not on the Person.
@@ -151,7 +151,7 @@ final class PersonalDataExportDocumentFactory
             '@type' => 'Person',
             '@id' => $this->iri($baseUrl, 'user/'.(int) $user->getId()),
             'identifier' => [
-                $this->propertyValue('chamiloUserId', (string) $user->getId()),
+                $this->propertyValue('livelmsUserId', (string) $user->getId()),
                 $this->propertyValue('username', (string) $user->getUsername()),
             ],
             'alternateName' => (string) $user->getUsername(),
@@ -769,7 +769,7 @@ final class PersonalDataExportDocumentFactory
         return $this->activity(
             $this->iri($baseUrl, 'session/'.(int) $session->getId()),
             $session->getTitle(),
-            'https://chamilo.org/xapi/activities/session'
+            'https://github.com/MASolutionExpert/LiveLMS/xapi/activities/session'
         );
     }
 

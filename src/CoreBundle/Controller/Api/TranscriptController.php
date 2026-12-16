@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Transcript;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\TranscriptRepository;
-use Chamilo\CoreBundle\Security\Authorization\TranscriptAccessChecker;
-use Chamilo\CoreBundle\Service\Gradebook\TranscriptBuilder;
-use Chamilo\CoreBundle\Service\Gradebook\TranscriptIssuer;
-use Chamilo\CoreBundle\Service\Gradebook\TranscriptPdfRenderer;
-use Chamilo\CoreBundle\Service\Gradebook\TranscriptSignatureImage;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Transcript;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\TranscriptRepository;
+use LiveLMS\CoreBundle\Security\Authorization\TranscriptAccessChecker;
+use LiveLMS\CoreBundle\Service\Gradebook\TranscriptBuilder;
+use LiveLMS\CoreBundle\Service\Gradebook\TranscriptIssuer;
+use LiveLMS\CoreBundle\Service\Gradebook\TranscriptPdfRenderer;
+use LiveLMS\CoreBundle\Service\Gradebook\TranscriptSignatureImage;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;

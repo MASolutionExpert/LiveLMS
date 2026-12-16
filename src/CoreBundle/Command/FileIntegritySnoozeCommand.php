@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Helpers\FileIntegrityChecker;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Helpers\FileIntegrityChecker;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\QuestionHelper;

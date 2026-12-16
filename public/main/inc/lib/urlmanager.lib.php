@@ -2,26 +2,26 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelColorTheme;
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourseCategory;
-use Chamilo\CoreBundle\Entity\AccessUrlRelPlugin;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUserGroup;
-use Chamilo\CoreBundle\Entity\Branch;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionCategory;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\TicketPriority;
-use Chamilo\CoreBundle\Entity\TicketProject;
-use Chamilo\CoreBundle\Entity\TicketStatus;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelColorTheme;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourseCategory;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelPlugin;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUserGroup;
+use LiveLMS\CoreBundle\Entity\Branch;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionCategory;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\TicketPriority;
+use LiveLMS\CoreBundle\Entity\TicketProject;
+use LiveLMS\CoreBundle\Entity\TicketStatus;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
 

@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Survey;
+namespace LiveLMS\Tests\CoreBundle\State\Survey;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\State\Survey\SurveyReportingProvider;
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\State\Survey\SurveyReportingProvider;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;

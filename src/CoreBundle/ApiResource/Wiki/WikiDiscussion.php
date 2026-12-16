@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Wiki;
+namespace LiveLMS\CoreBundle\ApiResource\Wiki;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,8 +13,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Wiki\WikiDiscussionProcessor;
-use Chamilo\CoreBundle\State\Wiki\WikiDiscussionProvider;
+use LiveLMS\CoreBundle\State\Wiki\WikiDiscussionProcessor;
+use LiveLMS\CoreBundle\State\Wiki\WikiDiscussionProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

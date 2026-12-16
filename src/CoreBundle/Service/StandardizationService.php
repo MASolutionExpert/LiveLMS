@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service;
+namespace LiveLMS\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Polyfill\Intl\Normalizer\Normalizer;
 
 class StandardizationService

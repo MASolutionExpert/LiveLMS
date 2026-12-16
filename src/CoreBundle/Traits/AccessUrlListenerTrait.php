@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Traits;
+namespace LiveLMS\CoreBundle\Traits;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 trait AccessUrlListenerTrait

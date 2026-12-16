@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Badge;
+namespace LiveLMS\CoreBundle\Service\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Credential;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Jwt;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3StatusCredential;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3StatusList;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Entity\OpenBadge3SigningKey;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AssetRepository;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Credential;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Jwt;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3StatusCredential;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3StatusList;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Entity\OpenBadge3SigningKey;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
 use OpenSSLAsymmetricKey;
 use RuntimeException;
 use SensitiveParameter;

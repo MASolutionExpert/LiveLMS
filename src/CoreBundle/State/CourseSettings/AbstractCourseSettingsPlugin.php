@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseSettings;
+namespace LiveLMS\CoreBundle\State\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
 
 /**
  * Base class for plugin-provided form sections. The default store is c_course_setting.

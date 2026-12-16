@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -23,30 +23,30 @@ use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\Serializer\Filter\PropertyFilter;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CreateDocumentFileAction;
-use Chamilo\CoreBundle\Controller\Api\DocumentLearningPathUsageAction;
-use Chamilo\CoreBundle\Controller\Api\DocumentUsageAction;
-use Chamilo\CoreBundle\Controller\Api\DownloadAllDocumentsAction;
-use Chamilo\CoreBundle\Controller\Api\DownloadSelectedDocumentsAction;
-use Chamilo\CoreBundle\Controller\Api\MoveDocumentAction;
-use Chamilo\CoreBundle\Controller\Api\MoveSelectedDocumentsAction;
-use Chamilo\CoreBundle\Controller\Api\ReplaceDocumentFileAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateDocumentFileAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateVisibilityDocument;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Listener\ResourceListener;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceRestrictToGroupContextInterface;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CoreBundle\Filter\CidFilter;
-use Chamilo\CoreBundle\Filter\SidFilter;
-use Chamilo\CoreBundle\State\DocumentCollectionStateProvider;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateDocumentFileAction;
+use LiveLMS\CoreBundle\Controller\Api\DocumentLearningPathUsageAction;
+use LiveLMS\CoreBundle\Controller\Api\DocumentUsageAction;
+use LiveLMS\CoreBundle\Controller\Api\DownloadAllDocumentsAction;
+use LiveLMS\CoreBundle\Controller\Api\DownloadSelectedDocumentsAction;
+use LiveLMS\CoreBundle\Controller\Api\MoveDocumentAction;
+use LiveLMS\CoreBundle\Controller\Api\MoveSelectedDocumentsAction;
+use LiveLMS\CoreBundle\Controller\Api\ReplaceDocumentFileAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateDocumentFileAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateVisibilityDocument;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceListener;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceRestrictToGroupContextInterface;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CoreBundle\Filter\CidFilter;
+use LiveLMS\CoreBundle\Filter\SidFilter;
+use LiveLMS\CoreBundle\State\DocumentCollectionStateProvider;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Uid\Uuid;
@@ -158,7 +158,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             security: "is_granted('VIEW', object.resourceNode)",
             name: 'api_documents_lp_usage'
         ),
-        new Delete(security: 'is_granted(\'DELETE\', object."resourceNode")'),
+        new Delete(security: 'is_granted(\'DELETE\', object.resourceNode)'),
         new Post(
             controller: CreateDocumentFileAction::class,
             openapi: new Operation(

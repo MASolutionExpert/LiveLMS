@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Exception\NotAllowedException;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Ldap\Entry;
 use Symfony\Component\Ldap\Exception\InvalidCredentialsException;
@@ -33,8 +33,8 @@ readonly class LdapAuthenticatorHelper
      * Build the base LDAP filter combining objectClass with the optional config filter.
      * Mirrors the logic in LdapSyncUsersCommand so listing and sync always target the same set.
      *
-     * Examples with filter = "memberOf=CN=chamilo-users,DC=domain,DC=name":
-     *   → (&(objectClass=person)(memberOf=CN=chamilo-users,DC=domain,DC=name))
+     * Examples with filter = "memberOf=CN=livelms-users,DC=domain,DC=name":
+     *   → (&(objectClass=person)(memberOf=CN=livelms-users,DC=domain,DC=name))
      *
      * With a compound filter = "|(memberOf=CN=g1,...)(memberOf=CN=g2,...)":
      *   → (&(objectClass=person)(|(memberOf=CN=g1,...)(memberOf=CN=g2,...)))

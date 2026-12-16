@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Twig;
+namespace LiveLMS\CoreBundle\Twig;
 
-use Chamilo\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -24,7 +24,7 @@ final class PluginExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('chamilo_plugin_is_enabled', [$this, 'isPluginEnabled']),
+            new TwigFunction('livelms_plugin_is_enabled', [$this, 'isPluginEnabled']),
         ];
     }
 

@@ -2,12 +2,12 @@
 
 /* For license terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseMonitoring\Controller;
+namespace LiveLMS\PluginBundle\ExerciseMonitoring\Controller;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
-use Chamilo\PluginBundle\ExerciseFocused\Traits\DetailControllerTrait;
-use Chamilo\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
+use LiveLMS\PluginBundle\ExerciseFocused\Traits\DetailControllerTrait;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
 use Display;
 use Doctrine\ORM\EntityManager;
 use Exercise;

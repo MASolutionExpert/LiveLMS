@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
 class LearningPathEndedEvent extends AbstractEvent
 {

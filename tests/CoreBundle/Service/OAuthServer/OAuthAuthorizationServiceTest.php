@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\Tests\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Dto\OAuthServer\OAuthAuthorizeRequest;
-use Chamilo\CoreBundle\Entity\OAuthClient;
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\OAuthClientConsentRepository;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthAuthorizationService;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthClientResolver;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthMetadataService;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthResourceRegistry;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Dto\OAuthServer\OAuthAuthorizeRequest;
+use LiveLMS\CoreBundle\Entity\OAuthClient;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\OAuthClientConsentRepository;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthAuthorizationService;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthClientResolver;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthMetadataService;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthResourceRegistry;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Symfony\Component\HttpFoundation\Request;
@@ -147,7 +147,7 @@ final class OAuthAuthorizationServiceTest extends TestCase
     private function createPendingRequest(string $state): OAuthAuthorizeRequest
     {
         return new OAuthAuthorizeRequest(
-            clientId: 'chamilo_oauth_client_test',
+            clientId: 'livelms_oauth_client_test',
             redirectUri: 'https://client.example/callback',
             state: $state,
             codeChallenge: str_repeat('a', 43),
@@ -183,7 +183,7 @@ final class OAuthAuthorizationServiceTest extends TestCase
     private function createClient(): OAuthClient
     {
         return (new OAuthClient())
-            ->setClientId('chamilo_oauth_client_test')
+            ->setClientId('livelms_oauth_client_test')
             ->setTokenEndpointAuthMethod('none')
             ->setRedirectUris(['https://client.example/callback'])
             ->setGrantTypes(['authorization_code', 'refresh_token'])
@@ -196,7 +196,7 @@ final class OAuthAuthorizationServiceTest extends TestCase
     private function createAuthorizeRequest(string $resource, ?string $scope): Request
     {
         $query = [
-            'client_id' => 'chamilo_oauth_client_test',
+            'client_id' => 'livelms_oauth_client_test',
             'redirect_uri' => 'https://client.example/callback',
             'response_type' => 'code',
             'state' => 'test-state',

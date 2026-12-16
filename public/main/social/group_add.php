@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\Usergroup;
 
 /**
  * @author Julio Montoya <gugli100@gmail.com>

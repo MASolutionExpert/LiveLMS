@@ -75,7 +75,7 @@ import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import { useUppyLocale } from "../../composables/uppyLocale"
 
 const servicePrefix = "PersonalFile"
-const PICKER_CONTEXT_STORAGE_KEY = "chamilo_filemanager_tinymce_picker_context"
+const PICKER_CONTEXT_STORAGE_KEY = "livelms_filemanager_tinymce_picker_context"
 
 const { mapFields } = createHelpers({
   getterType: "personalfile/getField",

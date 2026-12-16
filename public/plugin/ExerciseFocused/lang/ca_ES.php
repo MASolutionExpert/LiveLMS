@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Exercici centrat';
-$strings['plugin_comment'] = "Mostra un missatge per tornar a l'exercici quan l'usuari surti de la finestra/pestanya de Chamilo.";
+$strings['plugin_comment'] = "Mostra un missatge per tornar a l'exercici quan l'usuari surti de la finestra/pestanya de LiveLMS.";
 
 $strings['tool_enable'] = "Activa l'eina";
 $strings['enable_time_limit'] = 'Activa límit de temps';

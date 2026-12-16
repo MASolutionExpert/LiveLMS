@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -48,7 +48,7 @@ final class BuyCoursesCouponsSubscriptionsCharacterizationTest extends BuyCourse
         $this->assertSame(10, (int) $row['discount_amount']);
         $info = $this->plugin->getCouponInfo((int) $row['id']);
         $this->assertSame([1, 2], array_map('intval', array_column($info['courses'], 'id')));
-        $this->assertSame(['AI Act', 'Using Chamilo'], array_column($info['courses'], 'title'));
+        $this->assertSame(['AI Act', 'Using LiveLMS'], array_column($info['courses'], 'title'));
         $this->assertSame([], $info['sessions']);
         $this->assertSame([], $info['services']);
     }

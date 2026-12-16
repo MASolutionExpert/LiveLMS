@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\LoginCaptchaManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\LoginCaptchaManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
@@ -136,7 +136,7 @@ class LoginSuccessSubscriber implements EventSubscriberInterface
 
     /**
      * Legacy compatibility:
-     * Chamilo 1.11 used course codes separated by "|".
+     * LiveLMS 1.11 used course codes separated by "|".
      *
      * Example:
      * COURSE1|COURSE2|COURSE3

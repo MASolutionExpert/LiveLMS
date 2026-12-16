@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Keberhasilan - Kegagalan / 3';
 $strings['QuestionsEvaluated'] = 'Pertanyaan dievaluasi';
 $strings['RecalculateQuestionScores'] = 'Hitung ulang skor pertanyaan';
 $strings['FormulaSavedForExerciseX'] = 'Rumus disimpan untuk latihan "%s".';
-$strings['NoFormulaHelp'] = 'Pertahankan perilaku penilaian Chamilo default untuk tes ini.';
+$strings['NoFormulaHelp'] = 'Pertahankan perilaku penilaian LiveLMS default untuk tes ini.';
 $strings['enable'] = 'Aktifkan';

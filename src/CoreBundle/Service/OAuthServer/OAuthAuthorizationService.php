@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Dto\OAuthServer\OAuthAuthorizeRequest;
-use Chamilo\CoreBundle\Entity\OAuthAuthorizationCode;
-use Chamilo\CoreBundle\Entity\OAuthClient;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\OAuthClientConsentRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Dto\OAuthServer\OAuthAuthorizeRequest;
+use LiveLMS\CoreBundle\Entity\OAuthAuthorizationCode;
+use LiveLMS\CoreBundle\Entity\OAuthClient;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\OAuthClientConsentRepository;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Uid\Uuid;

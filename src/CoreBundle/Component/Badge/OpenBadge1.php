@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Badge;
+namespace LiveLMS\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
 
 /**
  * Open Badges 1.1 hosted documents. The existing v2 URLs remain authoritative for v2.

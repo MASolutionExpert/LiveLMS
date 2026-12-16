@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Egzersizler';
 $strings['KeySetUrlJwks'] = 'Anahtar kümesi url (jwks)';
 $strings['NoData'] = 'Veri yok';
 $strings['ToolProvider'] = 'Araç sağlayıcısı';
-$strings['ConnectionDetailsHelp'] = 'Bu Chamilo aracını harici LTI 1.3 platformunuzda kaydetmek için bu değerleri kullanın.';
+$strings['ConnectionDetailsHelp'] = 'Bu LiveLMS aracını harici LTI 1.3 platformunuzda kaydetmek için bu değerleri kullanın.';

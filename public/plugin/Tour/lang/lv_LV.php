@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Ekskursija';
-$strings['plugin_comment'] = 'Šis spraudnis parāda cilvēkiem, kā izmantot jūsu Chamilo LMS. Jums jāaktivizē viena reģions (piem., "header-right"), lai parādītu pogu, kas ļauj sākt ekskursiju.';
+$strings['plugin_comment'] = 'Šis spraudnis parāda cilvēkiem, kā izmantot jūsu LiveLMS LMS. Jums jāaktivizē viena reģions (piem., "header-right"), lai parādītu pogu, kas ļauj sākt ekskursiju.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Rādīt ekskursiju';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Sākt ekskursiju';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Laipni lūdzam <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Laipni lūdzam <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Izvēlne ar saitēm uz portāla galvenajām sadaļām';
 $strings['TheRightPanelStep'] = 'Sānu panelis';
 $strings['TheUserImageBlock'] = 'Jūsu profila foto';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Lai aktivizētu paneļa paneļus, vispirms jāaktivizē iespējamie paneļi administrācijas sadaļā spraudņiem, tad jānāk atpakaļ šeit un jāizvēlas, kurus paneļus *jūs* vēlaties redzēt savā panelī';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administrācijas panelis ļauj pārvaldīt visus resursus jūsu Chamilo portālā';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administrācijas panelis ļauj pārvaldīt visus resursus jūsu LiveLMS portālā';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Lietotāju bloks ļauj pārvaldīt visu, kas saistīts ar lietotājiem.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Kursu bloks dod piekļuvi kursu izveidei, rediģēšanai utt. Citi bloki ir paredzēti specifiskiem mērķiem.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Šis bloks nodrošina piekļuvi telpu p�
 $strings['tour_admin_security_title'] = 'Drošība';
 $strings['tour_admin_security_content'] = 'Izmantojiet šo sadaļu, lai pārskatītu pieteikšanās mēģinājumus, drošības ziņojumus un papildu drošības rīkus platformā.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Šis bloks nodrošina oficiālās Chamilo saites, lietotāju rokasgrāmatas, forumus, instalācijas resursus un saites uz servisa sniedzējiem un projektu informāciju.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Šis bloks nodrošina oficiālās LiveLMS saites, lietotāju rokasgrāmatas, forumus, instalācijas resursus un saites uz servisa sniedzējiem un projektu informāciju.';
 
 $strings['tour_admin_health_check_title'] = 'Veselības pārbaude';
 $strings['tour_admin_health_check_content'] = 'Šī sadaļa palīdz pārskatīt platformas tehnisko stāvokli, uzskaitot vides pārbaudes, rakstāmo ceļus un svarīgus instalācijas brīdinājumus.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Versijas pārbaude';
 $strings['tour_admin_version_check_content'] = 'Izmantojiet šo bloku, lai reģistrētu savu portālu un aktivizētu versijas pārbaudes funkcijas un publiskās platformas saraksta opcijas.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesionālais atbalsts';
-$strings['tour_admin_professional_support_content'] = 'Šis bloks izskaidro, kā sazināties ar oficiālajiem Chamilo sniedzējiem konsultācijām, mitināšanai, apmācībām un pielāgotas izstrādes atbalstam.';
+$strings['tour_admin_professional_support_content'] = 'Šis bloks izskaidro, kā sazināties ar oficiālajiem LiveLMS sniedzējiem konsultācijām, mitināšanai, apmācībām un pielāgotas izstrādes atbalstam.';
 
-$strings['tour_admin_news_title'] = 'Ziņas no Chamilo';
-$strings['tour_admin_news_content'] = 'Šī sadaļa parāda jaunākās ziņas un paziņojumus no Chamilo projekta.';
+$strings['tour_admin_news_title'] = 'Ziņas no LiveLMS';
+$strings['tour_admin_news_content'] = 'Šī sadaļa parāda jaunākās ziņas un paziņojumus no LiveLMS projekta.';
 
 $strings['tour_home_topbar_logo_title'] = 'Platformas logotips';
 $strings['tour_home_topbar_logo_content'] = 'Šis logotips jūs aizved atpakaļ uz platformas sākumlapu.';

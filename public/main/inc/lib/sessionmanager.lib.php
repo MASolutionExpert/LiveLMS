@@ -2,40 +2,40 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionCategory;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionDeletedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilterApplier;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CoreBundle\Helpers\GridFilterApplier;
-use Chamilo\CoreBundle\Helpers\GridOrder;
-use Chamilo\CoreBundle\Helpers\GridReportOptionsApplier;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionCategory;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionDeletedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilterApplier;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilterApplier;
+use LiveLMS\CoreBundle\Helpers\GridOrder;
+use LiveLMS\CoreBundle\Helpers\GridReportOptionsApplier;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -44,7 +44,7 @@ use ExtraField as ExtraFieldModel;
 use Monolog\Logger;
 
 /**
- * This is the session library for Chamilo
+ * This is the session library for LiveLMS
  * (as in courses>session, not as in PHP session)
  * All main sessions functions should be placed here.
  * This class provides methods for sessions management.
@@ -2678,7 +2678,7 @@ class SessionManager
         $user_info = api_get_user_info($userId);
 
         $subject = $tpl->render(
-            '@ChamiloCore/Mailer/Legacy/subject_subscription_to_boss_notification.html.twig',
+            '@LiveLMSCore/Mailer/Legacy/subject_subscription_to_boss_notification.html.twig',
             [
                 'locale' => $boss->getLocale(),
                 'boss_name' => $boss->getFullName(),
@@ -2688,7 +2688,7 @@ class SessionManager
         );
 
         $content = $tpl->render(
-            '@ChamiloCore/Mailer/Legacy/content_subscription_to_boss_notification.html.twig',
+            '@LiveLMSCore/Mailer/Legacy/content_subscription_to_boss_notification.html.twig',
             [
                 'locale' => $boss->getLocale(),
                 'boss_name' => $boss->getFullName(),
@@ -8951,8 +8951,8 @@ class SessionManager
         }
         $whereConditions['AND '.Tracking::getLoginAccessUrlCondition().' '] = true;
 
-        $maxSeconds = \Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit::secondsForMinutes((int) api_get_setting('tracking.max_time_spent_per_session_threshold'));
-        $durationSql = \Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit::sqlForSeconds('login_date', 'logout_date', $maxSeconds);
+        $maxSeconds = \LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit::secondsForMinutes((int) api_get_setting('tracking.max_time_spent_per_session_threshold'));
+        $durationSql = \LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit::sqlForSeconds('login_date', 'logout_date', $maxSeconds);
         $trackResult = Database::select(
             "SUM($durationSql) as total_time",
             $trackLoginTable,
@@ -10479,8 +10479,8 @@ class SessionManager
      */
     public static function redirectToSession()
     {
-        $sessionId = (int) ChamiloSession::read('session_redirect');
-        $onlyOneCourseSessionToRedirect = ChamiloSession::read('only_one_course_session_redirect');
+        $sessionId = (int) LiveLMSSession::read('session_redirect');
+        $onlyOneCourseSessionToRedirect = LiveLMSSession::read('only_one_course_session_redirect');
         if ($sessionId) {
             $sessionInfo = api_get_session_info($sessionId);
             if (!empty($sessionInfo)) {
@@ -11258,7 +11258,7 @@ class SessionManager
                     continue;
                 }
                 foreach ($csvContent as $row) {
-                    fputcsv($handle, \Chamilo\CoreBundle\Helpers\CsvFormulaEscaper::escapeRow((array) $row), ',');
+                    fputcsv($handle, \LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper::escapeRow((array) $row), ',');
                 }
                 fclose($handle);
 
@@ -11342,7 +11342,7 @@ class SessionManager
             $userIds
         );
 
-        $rawCsvContent = ChamiloSession::read('csv_content');
+        $rawCsvContent = LiveLMSSession::read('csv_content');
 
         if (empty($rawCsvContent)) {
             return [$csvHeaders, []];

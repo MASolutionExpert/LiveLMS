@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Resources;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Resources;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
 use DocumentManager;
 use Question;
 

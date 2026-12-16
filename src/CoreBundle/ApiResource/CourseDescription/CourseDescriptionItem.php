@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseDescription;
+namespace LiveLMS\CoreBundle\ApiResource\CourseDescription;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -15,9 +15,9 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\CourseDescription\CourseDescriptionDeleteProcessor;
-use Chamilo\CoreBundle\State\CourseDescription\CourseDescriptionItemProcessor;
-use Chamilo\CoreBundle\State\CourseDescription\CourseDescriptionItemProvider;
+use LiveLMS\CoreBundle\State\CourseDescription\CourseDescriptionDeleteProcessor;
+use LiveLMS\CoreBundle\State\CourseDescription\CourseDescriptionItemProcessor;
+use LiveLMS\CoreBundle\State\CourseDescription\CourseDescriptionItemProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

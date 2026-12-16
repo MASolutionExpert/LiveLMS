@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 

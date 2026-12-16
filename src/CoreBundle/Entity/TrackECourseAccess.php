@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\TrackECourseAccessRepository;
-use Chamilo\CoreBundle\Traits\UserTrait;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\TrackECourseAccessRepository;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 
 /**
  * TrackECourseAccess.

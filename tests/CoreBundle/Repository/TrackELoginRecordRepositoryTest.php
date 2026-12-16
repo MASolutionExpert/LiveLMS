@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Repository\TrackELoginRecordRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Repository\TrackELoginRecordRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -20,7 +20,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class TrackELoginRecordRepositoryTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private TrackELoginRecordRepository $repo;
     private string $today;

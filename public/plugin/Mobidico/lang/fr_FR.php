@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Retour au cours';
 $strings['OpenMobidico'] = 'Ouvrir Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico est prêt';
 $strings['MobidicoReadySubtitle'] = 'Votre session de dictionnaire externe est prête.';
-$strings['MobidicoLaunchDescription'] = 'Utilisez le bouton pour ouvrir Mobidico dans un nouvel onglet. La session est générée pour votre utilisateur Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Utilisez le bouton pour ouvrir Mobidico dans un nouvel onglet. La session est générée pour votre utilisateur LiveLMS.';
 $strings['MobidicoPopupHelp'] = "Si le nouvel onglet ne s'ouvre pas automatiquement, autorisez les pop-ups pour ce site ou utilisez le bouton ci-dessus.";

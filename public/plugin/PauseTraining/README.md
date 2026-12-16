@@ -59,7 +59,7 @@ The plugin provides these main settings:
   Defines the inactivity thresholds processed by the cron task.
 
 - User that will send cron notifications
-  Defines the Chamilo user used as sender for inactivity reminders.
+  Defines the LiveLMS user used as sender for inactivity reminders.
 
 Cron
 ----

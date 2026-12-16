@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity\Listener;
+namespace LiveLMS\CoreBundle\Entity\Listener;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Tool\ToolChain;
 use Doctrine\ORM\Event\PrePersistEventArgs;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Tool\ToolChain;
 use RuntimeException;
 
 /**

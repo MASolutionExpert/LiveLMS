@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Traits\NonResourceRepository;
-use Chamilo\CourseBundle\Entity\CLpItemView;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Traits\NonResourceRepository;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
 
 /**
  * @extends ServiceEntityRepository<CLpItemView>

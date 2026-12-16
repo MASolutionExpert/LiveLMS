@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Takaisin kurssille';
 $strings['OpenMobidico'] = 'Avaa Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico on valmis';
 $strings['MobidicoReadySubtitle'] = 'Ulkoinen sanakirjaistunto on valmisteltu.';
-$strings['MobidicoLaunchDescription'] = 'Käytä painiketta avataksesi Mobidicon uudessa välilehdessä. Istunto on luotu Chamilo-käyttäjätilillesi.';
+$strings['MobidicoLaunchDescription'] = 'Käytä painiketta avataksesi Mobidicon uudessa välilehdessä. Istunto on luotu LiveLMS-käyttäjätilillesi.';
 $strings['MobidicoPopupHelp'] = 'Jos uusi välilehti ei avaudu automaattisesti, salli ponnahdusikkunat tälle sivustolle tai käytä yllä olevaa painiketta.';

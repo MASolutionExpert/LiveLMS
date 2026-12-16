@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CTool;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Database;
 use Throwable;
 
@@ -24,7 +24,7 @@ use const JSON_UNESCAPED_UNICODE;
 use const PATHINFO_EXTENSION;
 
 /**
- * Course-level Chamilo sidecars for Moodle .mbz export.
+ * Course-level LiveLMS sidecars for Moodle .mbz export.
  *
  * Writes:
  * - chamilo/course/illustration.json (pointer to course overview image in files/)

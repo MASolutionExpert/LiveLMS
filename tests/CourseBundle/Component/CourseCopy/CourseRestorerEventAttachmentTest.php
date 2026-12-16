@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CCalendarEventAttachment;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CCalendarEventAttachment;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionClass;
 use stdClass;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -30,13 +30,13 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class CourseRestorerEventAttachmentTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private string $root = '';
 
     protected function setUp(): void
     {
-        $this->root = sys_get_temp_dir().'/chamilo_evatt_'.uniqid('', true);
+        $this->root = sys_get_temp_dir().'/livelms_evatt_'.uniqid('', true);
         mkdir($this->root.'/backup/upload/calendar', 0777, true);
         file_put_contents($this->root.'/backup/upload/calendar/agenda.pdf', 'legitimate');
         file_put_contents($this->root.'/secret.txt', 'database credentials');
@@ -116,7 +116,6 @@ final class CourseRestorerEventAttachmentTest extends KernelTestCase
         $restorer = $reflection->newInstanceWithoutConstructor();
         $restorer->course = (object) ['backup_path' => $this->root.'/backup', 'destination_path' => 'x'];
         $destination = $reflection->getProperty('destination_course_id');
-        $destination->setAccessible(true);
         $destination->setValue($restorer, (int) $course->getId());
 
         $raw = new stdClass();
@@ -152,7 +151,6 @@ final class CourseRestorerEventAttachmentTest extends KernelTestCase
         };
 
         $call = $reflection->getMethod('restoreEventAttachments');
-        $call->setAccessible(true);
         $call->invoke($restorer, $raw, $event, $this->root.'/backup', $repo, $em);
 
         return [$persisted, $sources, $event];

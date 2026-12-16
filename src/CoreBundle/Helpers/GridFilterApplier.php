@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use Doctrine\DBAL\Query\QueryBuilder;
 use InvalidArgumentException;
@@ -103,5 +103,4 @@ final class GridFilterApplier
 
         return $qb;
     }
-
 }

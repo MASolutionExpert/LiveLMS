@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\FileExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\FileExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use DocumentManager;
 use Symfony\Component\Uid\Uuid;
 
@@ -174,7 +174,7 @@ class LabelExport extends ActivityExport
                 'component' => 'mod_label',
                 'filearea' => 'intro',
                 'itemid' => 0,
-                'filepath' => $this->buildPluginFileDirectoryFromChamiloDocumentPath($documentPath),
+                'filepath' => $this->buildPluginFileDirectoryFromLiveLMSDocumentPath($documentPath),
                 'documentpath' => 'document/'.ltrim($documentPath, '/'),
                 'filename' => $filename,
                 'userid' => $adminId,
@@ -207,11 +207,11 @@ class LabelExport extends ActivityExport
     }
 
     /**
-     * Build the pluginfile directory path from a Chamilo document path.
+     * Build the pluginfile directory path from a LiveLMS document path.
      */
-    private function buildPluginFileDirectoryFromChamiloDocumentPath(string $documentPath): string
+    private function buildPluginFileDirectoryFromLiveLMSDocumentPath(string $documentPath): string
     {
-        $relative = $this->stripChamiloDocumentPrefix($documentPath);
+        $relative = $this->stripLiveLMSDocumentPrefix($documentPath);
         $relative = ltrim(str_replace('\\', '/', $relative), '/');
 
         $dir = dirname($relative);
@@ -225,18 +225,18 @@ class LabelExport extends ActivityExport
     /**
      * Build the pluginfile full path used in HTML content.
      */
-    private function buildPluginFilePathFromChamiloDocumentPath(string $documentPath): string
+    private function buildPluginFilePathFromLiveLMSDocumentPath(string $documentPath): string
     {
-        $relative = $this->stripChamiloDocumentPrefix($documentPath);
+        $relative = $this->stripLiveLMSDocumentPrefix($documentPath);
         $relative = ltrim(str_replace('\\', '/', $relative), '/');
 
         return '/Documents/'.$relative;
     }
 
     /**
-     * Remove the internal Chamilo document prefix from a path.
+     * Remove the internal LiveLMS document prefix from a path.
      */
-    private function stripChamiloDocumentPrefix(string $path): string
+    private function stripLiveLMSDocumentPrefix(string $path): string
     {
         $path = str_replace('\\', '/', trim($path));
         $path = ltrim($path, '/');
@@ -386,18 +386,18 @@ class LabelExport extends ActivityExport
             return $url;
         }
 
-        $documentPath = $this->resolveChamiloDocumentPathFromUrl($url);
+        $documentPath = $this->resolveLiveLMSDocumentPathFromUrl($url);
         if (null === $documentPath || '' === trim($documentPath)) {
             return $url;
         }
 
-        return '@@PLUGINFILE@@'.$this->buildPluginFilePathFromChamiloDocumentPath($documentPath);
+        return '@@PLUGINFILE@@'.$this->buildPluginFilePathFromLiveLMSDocumentPath($documentPath);
     }
 
     /**
-     * Resolve a Chamilo logical document path from legacy or modern resource URLs.
+     * Resolve a LiveLMS logical document path from legacy or modern resource URLs.
      */
-    private function resolveChamiloDocumentPathFromUrl(string $url): ?string
+    private function resolveLiveLMSDocumentPathFromUrl(string $url): ?string
     {
         $url = trim($url);
         if ('' === $url) {
@@ -518,7 +518,7 @@ class LabelExport extends ActivityExport
             }
         }
 
-        $documentPath = $this->resolveChamiloDocumentPathFromUrl($url);
+        $documentPath = $this->resolveLiveLMSDocumentPathFromUrl($url);
         if (null === $documentPath || '' === trim($documentPath)) {
             return null;
         }

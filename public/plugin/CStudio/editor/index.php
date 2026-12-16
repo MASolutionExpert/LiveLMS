@@ -1,7 +1,7 @@
 <?php
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 require_once __DIR__.'/../0_dal/dal.global_lib.php';
@@ -41,7 +41,7 @@ $cstudioAiCsrfToken = '';
 $cstudioLegacyCsrfToken = '';
 $chamiloThemeColorCss = '';
 $cstudioMdiCssFiles = [];
-$cstudioChamiloCssVersion = (string) (@filemtime(__DIR__.'/jscss/cstudio-chamilo.css') ?: '1');
+$cstudioLiveLMSCssVersion = (string) (@filemtime(__DIR__.'/jscss/cstudio-livelms.css') ?: '1');
 // $version is never set, so the scripts are not versioned: this one changes the HTTP method of
 // the SCORM export calls, which the server now requires, so browsers must not keep an old copy.
 $cstudioEditorJsVersion = (string) (@filemtime(__DIR__.'/jscss/oel-teachdoc.js') ?: '1');
@@ -151,7 +151,7 @@ if (isset($_GET['id'])) {
         ->getValue()
     ;
 
-    // Read only the active Chamilo theme color variables. The theme file is
+    // Read only the active LiveLMS theme color variables. The theme file is
     // generated as :root custom properties; do not load the full app stylesheet
     // because CStudio/GrapesJS owns this standalone editor layout.
     try {
@@ -178,7 +178,7 @@ if (isset($_GET['id'])) {
     }
 
     // CStudio is a standalone legacy editor, so it does not mount the Vue app.
-    // Reuse only the CSS files emitted for Chamilo's Vue entry in order to make
+    // Reuse only the CSS files emitted for LiveLMS's Vue entry in order to make
     // the same Material Design Icons font available without loading Vue JS.
     $publicDir = dirname(__DIR__, 3);
     $entrypointsFile = $publicDir.'/build/entrypoints.json';
@@ -413,11 +413,11 @@ echo '<div id="filcustomcode" style="display:none;" >'.$filcustomcode.'&v='.$var
     <script>document.documentElement.classList.add('cstudio-mdi-ready');</script>
 <?php } ?>
 <?php if ('' !== $chamiloThemeColorCss) { ?>
-    <style id="cstudio-chamilo-theme-colors">
+    <style id="cstudio-livelms-theme-colors">
 <?php echo $chamiloThemeColorCss; ?>
     </style>
 <?php } ?>
-    <link href="jscss/cstudio-chamilo.css?v=<?php echo rawurlencode($cstudioChamiloCssVersion); ?>" rel="stylesheet" />
+    <link href="jscss/cstudio-livelms.css?v=<?php echo rawurlencode($cstudioLiveLMSCssVersion); ?>" rel="stylesheet" />
 
     <script src="dist/js/filestack-0.1.10.js?v=<?php echo $version; ?>"></script>
     <script src="dist/js/grapes.js?v=<?php echo $version; ?>"></script>
@@ -457,7 +457,7 @@ if ($cstudioLpId > 0) {
 }
 ?>
     <script>
-      window.cstudioChamiloContentConfig = <?php echo json_encode([
+      window.cstudioLiveLMSContentConfig = <?php echo json_encode([
           'enabled' => $cstudioLpId > 0 && $cstudioCourseId > 0,
           'lpId' => $cstudioLpId,
           'cid' => $cstudioCourseId,

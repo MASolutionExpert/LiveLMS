@@ -6,17 +6,17 @@
  * Index page of the admin tools.
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
 // Resetting the course id.
 $cidReset = true;
 
-// Including some necessary chamilo files.
+// Including some necessary LiveLMS files.
 require_once __DIR__.'/../inc/global.inc.php';
 
 $response = new RedirectResponse(
@@ -50,12 +50,6 @@ if (api_is_platform_admin()) {
         );
     }
 
-    /* ACTION HANDLING */
-    if (!empty($_POST['Register'])) {
-        api_register_campus(!$_POST['donotlistcampus']);
-        $message = Display:: return_message(get_lang('Version check enabled'), 'confirmation');
-        Display::addFlash($message);
-    }
     $keyword_url = Security::remove_XSS((empty($_GET['keyword']) ? '' : $_GET['keyword']));
 }
 $blocks = [];
@@ -377,7 +371,7 @@ if (api_is_platform_admin()) {
         'label' => get_lang('Teachers time report'),
     ];
 
-    if (api_get_configuration_value('chamilo_cms')) {
+    if (api_get_configuration_value('livelms_cms')) {
         $items[] = [
             'url' => api_get_path(WEB_PATH).'web/app_dev.php/administration/dashboard',
             'label' => get_lang('CMS'),
@@ -518,58 +512,9 @@ if (api_is_platform_admin()) {
             $blocks['plugins']['extra'] = '';
         }
     }
-
-    /* Chamilo.org */
-    $blocks['chamilo']['mdi_icon'] = 'cogs';
-    $blocks['chamilo']['icon'] = Display::getMdiIcon(
-        ActionIcon::INFORMATION,
-        'ch-tool-icon',
-        null,
-        ICON_SIZE_MEDIUM,
-        'Chamilo.org'
-    );
-    $blocks['chamilo']['label'] = 'Chamilo.org';
-    $blocks['chamilo']['description'] = get_lang('Learn more about Chamilo and its use, official references links');
-    $blocks['chamilo']['class'] = 'block-admin-chamilo';
-
-    $items = [];
-    $items[] = ['url' => 'http://www.chamilo.org/', 'label' => get_lang('Chamilo homepage')];
-    $items[] = ['url' => 'http://www.chamilo.org/forum', 'label' => get_lang('Chamilo forum')];
-
-    $items[] = ['url' => '../../documentation/installation_guide.html', 'label' => get_lang('Installation guide')];
-    $items[] = ['url' => '../../documentation/changelog.html', 'label' => get_lang('Changes in last version')];
-    $items[] = ['url' => '../../documentation/credits.html', 'label' => get_lang('Contributors list')];
-    $items[] = ['url' => '../../documentation/security.html', 'label' => get_lang('Security guide')];
-    $items[] = ['url' => '../../documentation/optimization.html', 'label' => get_lang('Optimization guide')];
-    $items[] = ['url' => 'http://www.chamilo.org/extensions', 'label' => get_lang('Chamilo extensions')];
-    $items[] = [
-        'url' => 'http://www.chamilo.org/en/providers',
-        'label' => get_lang('Chamilo official services providers'),
-    ];
-
-    $blocks['chamilo']['items'] = $items;
-    $blocks['chamilo']['extra'] = null;
-    $blocks['chamilo']['search_form'] = null;
-
-    // Version check
-    $blocks['version_check']['mdi_icon'] = '';
-    $blocks['version_check']['icon'] = Display::getMdiIcon(
-        StateIcon::COMPLETE,
-        'ch-tool-icon',
-        null,
-        ICON_SIZE_MEDIUM,
-        'Chamilo.org'
-    );
-    $blocks['version_check']['label'] = get_lang('Version check');
-    $blocks['version_check']['extra'] = '<div class="admin-block-version"></div>';
-    $blocks['version_check']['search_form'] = null;
-    $blocks['version_check']['items'] = '<div class="block-admin-version_check"></div>';
-    $blocks['version_check']['class'] = '';
 }
-$admin_ajax_url = api_get_path(WEB_AJAX_PATH).'admin.ajax.php';
 
 $tpl = new Template();
-$tpl->assign('web_admin_ajax_url', $admin_ajax_url);
 $tpl->assign('blocks_admin', $blocks);
 
 if (api_is_platform_admin()) {

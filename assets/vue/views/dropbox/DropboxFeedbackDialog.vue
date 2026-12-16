@@ -51,7 +51,7 @@
           </div>
 
           <div v-if="!feedback.length" class="flex items-center gap-2 text-gray-500">
-            <i :class="chamiloIconToClass['comment']"></i>
+            <i :class="livelmsIconToClass['comment']"></i>
             <span>{{ t("No feedback yet.") }}</span>
           </div>
         </template>
@@ -103,7 +103,7 @@ import { useI18n } from "vue-i18n"
 import BaseDialog from "../../components/basecomponents/BaseDialog.vue"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseTinyEditor from "../../components/basecomponents/BaseTinyEditor.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import service from "../../services/dropbox"
 
 const { t } = useI18n()

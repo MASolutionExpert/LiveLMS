@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
-use Chamilo\CoreBundle\Entity\Portfolio;
+use LiveLMS\CoreBundle\Entity\Portfolio;
 
 class PortfolioItemVisibilityChangedEvent extends AbstractEvent
 {

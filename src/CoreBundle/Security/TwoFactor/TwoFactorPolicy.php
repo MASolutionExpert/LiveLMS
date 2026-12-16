@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\CoreBundle\Security\TwoFactor;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\InsertIfAbsentHelper;
-use Chamilo\CoreBundle\Helpers\PermissionHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\DBAL\Connection;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\InsertIfAbsentHelper;
+use LiveLMS\CoreBundle\Helpers\PermissionHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -22,9 +22,9 @@ use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
 final class TwoFactorPolicy
 {
-    public const string PROOF = 'chamilo_2fa_proof';
-    public const string SSO = 'chamilo_2fa_sso';
-    public const string POSTPONED = 'chamilo_2fa_postponed';
+    public const string PROOF = 'livelms_2fa_proof';
+    public const string SSO = 'livelms_2fa_sso';
+    public const string POSTPONED = 'livelms_2fa_postponed';
 
     public function __construct(
         private readonly SettingsManager $settings,
@@ -42,8 +42,8 @@ final class TwoFactorPolicy
     public function config(): array
     {
         $request = $this->requests->getMainRequest();
-        if ($request?->attributes->has('_chamilo_two_factor_config')) {
-            return $request->attributes->get('_chamilo_two_factor_config');
+        if ($request?->attributes->has('_livelms_two_factor_config')) {
+            return $request->attributes->get('_livelms_two_factor_config');
         }
         $raw = (string) $this->settings->getSetting('security.2fa_force_roles', true);
 
@@ -54,7 +54,7 @@ final class TwoFactorPolicy
 
             $config = TwoFactorForceConfig::parse('', []);
         }
-        $request?->attributes->set('_chamilo_two_factor_config', $config);
+        $request?->attributes->set('_livelms_two_factor_config', $config);
 
         return $config;
     }
@@ -67,11 +67,11 @@ final class TwoFactorPolicy
     public function enabled(): bool
     {
         $request = $this->requests->getMainRequest();
-        if ($request?->attributes->has('_chamilo_two_factor_enabled')) {
-            return (bool) $request->attributes->get('_chamilo_two_factor_enabled');
+        if ($request?->attributes->has('_livelms_two_factor_enabled')) {
+            return (bool) $request->attributes->get('_livelms_two_factor_enabled');
         }
         $enabled = 'true' === $this->settings->getSetting('security.2fa_enable', true);
-        $request?->attributes->set('_chamilo_two_factor_enabled', $enabled);
+        $request?->attributes->set('_livelms_two_factor_enabled', $enabled);
 
         return $enabled;
     }

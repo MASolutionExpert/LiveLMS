@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Admin\UserAnonymizeImportFile;
-use Chamilo\CoreBundle\Service\Admin\UserAnonymizeImportService;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Admin\UserAnonymizeImportFile;
+use LiveLMS\CoreBundle\Service\Admin\UserAnonymizeImportService;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /** Runs only against the PHPUnit fixture database; all target users are synthetic. */
 final class UserAnonymizeImportServiceTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testPreviewBindsIdentityAndOnlyRenamesAReviewedExclusiveSession(): void
     {

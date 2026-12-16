@@ -4,30 +4,30 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Doctrine\Orm\State\CollectionProvider;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\Pagination\PartialPaginatorInterface;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CourseTool;
-use Chamilo\CoreBundle\DataTransformer\CourseToolDataTranformer;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\Helpers\SessionCourseCopyHelper;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
-use Chamilo\CoreBundle\Service\CourseToolCustomizationService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Tool\AbstractPlugin;
-use Chamilo\CoreBundle\Tool\AbstractTool;
-use Chamilo\CoreBundle\Tool\LegacyPluginCourseTool;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\CoreBundle\Traits\CourseFromRequestTrait;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\EntityManagerInterface;
 use Event;
+use LiveLMS\CoreBundle\ApiResource\CourseTool;
+use LiveLMS\CoreBundle\DataTransformer\CourseToolDataTranformer;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Helpers\SessionCourseCopyHelper;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
+use LiveLMS\CoreBundle\Service\CourseToolCustomizationService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Tool\AbstractPlugin;
+use LiveLMS\CoreBundle\Tool\AbstractTool;
+use LiveLMS\CoreBundle\Tool\LegacyPluginCourseTool;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\CoreBundle\Traits\CourseFromRequestTrait;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Plugin;
 use Positioning;
 use Symfony\Bundle\SecurityBundle\Security;

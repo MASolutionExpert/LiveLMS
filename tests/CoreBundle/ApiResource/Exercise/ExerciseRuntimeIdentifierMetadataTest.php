@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\ApiResource\Exercise;
+namespace LiveLMS\Tests\CoreBundle\ApiResource\Exercise;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\State\UriVariablesResolverTrait;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionFeedbackReport;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAnswer;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptClose;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptDelete;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptEmail;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptRecalculate;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeCorrection;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeFinish;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeResult;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeUploadAnswer;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionFeedbackReport;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAnswer;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptClose;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptDelete;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptEmail;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptRecalculate;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeCorrection;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeFinish;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeResult;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeUploadAnswer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;

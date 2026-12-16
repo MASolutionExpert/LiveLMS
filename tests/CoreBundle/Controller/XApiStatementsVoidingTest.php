@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Repository\XApiStatementRepository;
-use Chamilo\PluginBundle\XApi\Lrs\BaseController;
-use Chamilo\PluginBundle\XApi\Lrs\StatementMapper;
-use Chamilo\PluginBundle\XApi\Lrs\StatementsController;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Repository\XApiStatementRepository;
+use LiveLMS\PluginBundle\XApi\Lrs\BaseController;
+use LiveLMS\PluginBundle\XApi\Lrs\StatementMapper;
+use LiveLMS\PluginBundle\XApi\Lrs\StatementsController;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class XApiStatementsVoidingTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const LEARNER = 'mailto:learner@example.com';
     private const OTHER_LEARNER = 'mailto:other@example.com';

@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Repository;
+namespace LiveLMS\Tests\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
-use Chamilo\CourseBundle\Entity\CSurveyInvitation;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
-use Chamilo\CourseBundle\Repository\CSurveyAnswerRepository;
-use Chamilo\CourseBundle\Repository\CSurveyInvitationRepository;
-use Chamilo\CourseBundle\Repository\CSurveyQuestionRepository;
-use Chamilo\CourseBundle\Repository\CSurveyRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
+use LiveLMS\CourseBundle\Entity\CSurveyInvitation;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CourseBundle\Repository\CSurveyAnswerRepository;
+use LiveLMS\CourseBundle\Repository\CSurveyInvitationRepository;
+use LiveLMS\CourseBundle\Repository\CSurveyQuestionRepository;
+use LiveLMS\CourseBundle\Repository\CSurveyRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class CSurveyRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {

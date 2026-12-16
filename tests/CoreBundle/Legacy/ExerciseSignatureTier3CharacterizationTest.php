@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Connection;
 use ExerciseSignaturePlugin;
 use ExtraField;
+use LiveLMS\CoreBundle\Framework\Container;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -137,7 +137,6 @@ final class ExerciseSignatureTier3CharacterizationTest extends KernelTestCase
     private function save(int $exeId, string $file): bool
     {
         $method = new ReflectionMethod(ExerciseSignaturePlugin::class, 'saveSignatureValueDirectly');
-        $method->setAccessible(true);
 
         return $method->invoke(null, $exeId, $file);
     }
@@ -145,7 +144,6 @@ final class ExerciseSignatureTier3CharacterizationTest extends KernelTestCase
     private function read(int $exeId): string
     {
         $method = new ReflectionMethod(ExerciseSignaturePlugin::class, 'getSignatureValueDirectly');
-        $method->setAccessible(true);
 
         return $method->invoke(null, $exeId);
     }

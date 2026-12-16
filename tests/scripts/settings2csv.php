@@ -5,9 +5,9 @@
  * in the platform settings section, in the given language.
  * This is meant to speed up the redaction of the admin guide.
  * Note: to obtain the default values for all settings, you need to run
- * this script on a freshly installed Chamilo setup with all options set
+ * this script on a freshly installed LiveLMS setup with all options set
  * by default in the installation process.
- * @package chamilo.tests.scripts
+ * @package livelms.tests.scripts
  */
 /**
  * Init
@@ -16,7 +16,7 @@ die('Remove the "die()" statement on line '.__LINE__.' to execute this script'.P
 /* Usage doc */
 if ($argc <= 1) {
     echo 'Usage: php settings2csv.php [language]'.PHP_EOL;
-    echo '  Where the language name is supported by Chamilo. e.g. french, spanish, ...'.PHP_EOL;
+    echo '  Where the language name is supported by LiveLMS. e.g. french, spanish, ...'.PHP_EOL;
     echo '  (defaults to "english").'.PHP_EOL;
     echo '  The resulting filepath will appear on the output line'.PHP_EOL.PHP_EOL;
 }
@@ -28,7 +28,7 @@ if (!empty($argv[1])) {
 $_GET['language'] = $language;
 @require_once __DIR__.'/../../public/main/inc/global.inc.php';
 
-// Categories, in order of appearance in the Chamilo settings page
+// Categories, in order of appearance in the LiveLMS settings page
 // Check the end of main/admin/settings.php for the initial list
 $categories = [
     'Platform',

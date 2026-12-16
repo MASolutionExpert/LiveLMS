@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionCategory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionCategory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use Psr\Log\LoggerInterface;
 use Security;
 use SessionManager;
@@ -433,12 +433,12 @@ final class SessionCategoryAdminController extends AbstractController
         };
 
         try {
-            $acquire('chamilo:session-category');
+            $acquire('livelms:session-category');
             $lockSessions = static function (array $ids) use ($acquire): void {
                 $ids = array_values(array_unique(array_map('intval', $ids)));
                 sort($ids, SORT_NUMERIC);
                 foreach ($ids as $id) {
-                    $acquire('chamilo:session-enrollment:'.$id);
+                    $acquire('livelms:session-enrollment:'.$id);
                 }
             };
 

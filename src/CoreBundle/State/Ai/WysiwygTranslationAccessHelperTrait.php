@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Ai;
+namespace LiveLMS\CoreBundle\State\Ai;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

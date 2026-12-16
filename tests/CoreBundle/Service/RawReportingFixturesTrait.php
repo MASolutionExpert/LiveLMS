@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
 
 /**
  * Prepared-statement fixtures shared by the reporting service tests. The ORM/resource-node path deadlocks when
  * sibling suites run concurrently, so every row is a raw INSERT. Users and sessions are tagged "rp_". Course
- * fixtures are the installer courses 1 (AIACT) and 2 (USINGCHAMILO), both registered on access URL 1.
+ * fixtures are the installer courses 1 (AIACT) and 2 (USINGLIVELMS), both registered on access URL 1.
  */
 trait RawReportingFixturesTrait
 {

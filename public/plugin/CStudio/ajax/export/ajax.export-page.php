@@ -11,7 +11,7 @@ declare(strict_types=1);
  * @version 18/05/2024
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $version = '1.11.16-38';
 $idPage = 0;

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Repository\CDropboxCategoryRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CourseBundle\Repository\CDropboxCategoryRepository;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**

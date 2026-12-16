@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\State\CourseDescription;
+namespace LiveLMS\Tests\CoreBundle\State\CourseDescription;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;

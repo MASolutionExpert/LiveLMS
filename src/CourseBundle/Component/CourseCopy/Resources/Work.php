@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Resources;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Resources;
 
 use const ENT_QUOTES;
 use const ENT_SUBSTITUTE;

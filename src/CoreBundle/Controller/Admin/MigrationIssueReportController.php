@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Migrations\MigrationIssueReporter;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Migrations\MigrationIssueReporter;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\StreamedResponse;

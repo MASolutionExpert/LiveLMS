@@ -88,7 +88,7 @@ export default function installSessionExpiry() {
       // A request retried after a successful session recovery may still have
       // endpoint-specific authentication requirements. Do not turn that into a
       // global "session lost" warning.
-      if (requestConfig?.__chamiloSessionRecoveryAttempted) {
+      if (requestConfig?.__livelmsSessionRecoveryAttempted) {
         return Promise.reject(error)
       }
 
@@ -110,7 +110,7 @@ export default function installSessionExpiry() {
         return Promise.reject(error)
       }
 
-      requestConfig.__chamiloSessionRecoveryAttempted = true
+      requestConfig.__livelmsSessionRecoveryAttempted = true
 
       return api(requestConfig)
     },

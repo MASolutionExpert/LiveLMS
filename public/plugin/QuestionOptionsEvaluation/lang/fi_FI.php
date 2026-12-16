@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Onnistumiset - Epäonnistumiset / 3';
 $strings['QuestionsEvaluated'] = 'Arvioidut kysymykset';
 $strings['RecalculateQuestionScores'] = 'Laske kysymysten pisteet uudelleen';
 $strings['FormulaSavedForExerciseX'] = 'Kaava tallennettu harjoitukselle "%s".';
-$strings['NoFormulaHelp'] = 'Käytä Chamilon oletusarvoista pisteytyskäyttäytymistä tässä testissä.';
+$strings['NoFormulaHelp'] = 'Käytä LiveLMSn oletusarvoista pisteytyskäyttäytymistä tässä testissä.';
 $strings['enable'] = 'Ota käyttöön';

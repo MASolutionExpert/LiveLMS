@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Plugin;
+namespace LiveLMS\Tests\CoreBundle\Plugin;
 
-use Chamilo\PluginBundle\CampusConnect\CourseExchange;
+use LiveLMS\PluginBundle\CampusConnect\CourseExchange;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

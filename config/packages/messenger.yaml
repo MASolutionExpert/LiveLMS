@@ -11,7 +11,7 @@ framework:
             # sync: 'sync://'
 
         routing:
-            'Chamilo\CoreBundle\Message\MobileMessagePushRequested': sync_priority_high
+            'LiveLMS\CoreBundle\Message\MobileMessagePushRequested': sync_priority_high
 
 when@test:
     framework:

@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\ResourceFileHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDropboxCategory;
-use Chamilo\CourseBundle\Entity\CDropboxFeedback;
-use Chamilo\CourseBundle\Entity\CDropboxFile;
-use Chamilo\CourseBundle\Entity\CDropboxPerson;
-use Chamilo\CourseBundle\Repository\CDropboxCategoryRepository;
-use Chamilo\CourseBundle\Repository\CDropboxFeedbackRepository;
-use Chamilo\CourseBundle\Repository\CDropboxFileRepository;
 use DateTime;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceFileHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDropboxCategory;
+use LiveLMS\CourseBundle\Entity\CDropboxFeedback;
+use LiveLMS\CourseBundle\Entity\CDropboxFile;
+use LiveLMS\CourseBundle\Entity\CDropboxPerson;
+use LiveLMS\CourseBundle\Repository\CDropboxCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CDropboxFeedbackRepository;
+use LiveLMS\CourseBundle\Repository\CDropboxFileRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\{BinaryFileResponse,
     File\UploadedFile,

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateCredentialSigner;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateCredentialSigner;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -59,7 +59,7 @@ final class CertificateCredentialVerificationController extends AbstractControll
 
         [$backUrl, $backLabel] = $this->getBackNavigation($request);
 
-        $body = $this->renderView('@ChamiloCore/Certificate/credential_verification.html.twig', [
+        $body = $this->renderView('@LiveLMSCore/Certificate/credential_verification.html.twig', [
             'statusLabel' => $labels[$status] ?? 'Unknown status',
             'statusTone' => $tones[$status] ?? 'neutral',
             'valid' => true === ($verification['valid'] ?? false),
@@ -84,14 +84,14 @@ final class CertificateCredentialVerificationController extends AbstractControll
     }
 
     /**
-     * Offer a safe return link for users arriving from Chamilo certificate screens.
+     * Offer a safe return link for users arriving from LiveLMS certificate screens.
      * Direct visitors and external referrers always receive the public home link.
      *
      * @return array{string, string}
      */
     private function getBackNavigation(Request $request): array
     {
-        $fallback = ['/', 'Back to Chamilo'];
+        $fallback = ['/', 'Back to LiveLMS'];
         $referer = $request->headers->get('referer');
         if (null === $referer || '' === $referer) {
             return $fallback;
@@ -179,7 +179,7 @@ final class CertificateCredentialVerificationController extends AbstractControll
         $result = [
             'status' => $status,
             'valid' => $valid,
-            'format' => 'chamilo-certificate-credential-v1',
+            'format' => 'livelms-certificate-credential-v1',
             'signatureValid' => $signed,
             'anchorStatus' => $anchored ? 'previously_confirmed_on_sepolia' : 'not_anchored',
             'chainId' => $credential->getChainId(),

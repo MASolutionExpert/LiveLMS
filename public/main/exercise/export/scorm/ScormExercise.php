@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
 use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
 use Symfony\Component\Serializer\Serializer;
@@ -92,7 +92,7 @@ class ScormExercise
     {
         return '<body>'.
             '<h1>'.$this->exercise->selectTitle().'</h1><p>'.$this->exercise->selectDescription().'</p>'.
-            '<form id="chamilo_scorm_form" method="post" action="">'.
+            '<form id="livelms_scorm_form" method="post" action="">'.
             '<table width="100%">';
     }
 
@@ -102,10 +102,10 @@ class ScormExercise
     public function end_body()
     {
         $button = '<input
-            id="chamilo_scorm_submit"
+            id="livelms_scorm_submit"
             class="btn btn--primary"
             type="button"
-            name="chamilo_scorm_submit"
+            name="livelms_scorm_submit"
             value="OK" />';
 
         return '</table><br />'.$button.'</form></body>';

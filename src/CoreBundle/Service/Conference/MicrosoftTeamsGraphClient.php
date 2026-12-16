@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
 use DateTimeImmutable;
 use DateTimeInterface;

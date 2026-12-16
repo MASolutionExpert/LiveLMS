@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\PluginBundle\CourseHomeNotify\Entity\Notification;
-use Chamilo\PluginBundle\CourseHomeNotify\Entity\NotificationRelUser;
+use LiveLMS\PluginBundle\CourseHomeNotify\Entity\Notification;
+use LiveLMS\PluginBundle\CourseHomeNotify\Entity\NotificationRelUser;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 

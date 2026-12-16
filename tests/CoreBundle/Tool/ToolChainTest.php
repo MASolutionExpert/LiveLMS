@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Tool;
+namespace LiveLMS\Tests\CoreBundle\Tool;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\PersonalFile;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Tool\AbstractTool;
-use Chamilo\CoreBundle\Tool\GlobalTool;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\PersonalFile;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Tool\AbstractTool;
+use LiveLMS\CoreBundle\Tool\GlobalTool;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class ToolChainTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testGetToolFromName(): void
     {

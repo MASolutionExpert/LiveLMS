@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Configuration script for the Buy Courses plugin.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $cidReset = true;
 

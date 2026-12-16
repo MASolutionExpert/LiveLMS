@@ -4,5 +4,5 @@
 /*
  * Index of the Test to pdf plugin courses list.
  *
- * @package chamilo.plugin.test2pdf
+ * @package livelms.plugin.test2pdf
  */

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
 
 #[ORM\Table(name: 'c_toolbox_version')]
 #[ORM\UniqueConstraint(name: 'uniq_toolbox_version_number', columns: ['toolbox_id', 'version_number'])]

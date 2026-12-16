@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Twig;
+namespace LiveLMS\Tests\CoreBundle\Twig;
 
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Twig\Environment;
 
 /**
@@ -19,7 +19,7 @@ use Twig\Environment;
  */
 final class SkillListEscapingTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testSkillTextIsEscapedInTheSkillList(): void
     {

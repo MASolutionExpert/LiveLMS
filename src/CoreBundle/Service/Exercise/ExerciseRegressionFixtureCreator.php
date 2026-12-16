@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\State\Exercise\ExerciseQuestionEditorProcessor;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\State\Exercise\ExerciseQuestionEditorProcessor;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use RuntimeException;
 
 final readonly class ExerciseRegressionFixtureCreator
@@ -40,7 +40,7 @@ final readonly class ExerciseRegressionFixtureCreator
      * Without a topic, the historical deterministic QA fixtures are preserved.
      * With a topic, the same 30 question-type structures and deterministic
      * binary assets are kept, while the visible pedagogical content is generated
-     * through Chamilo's configured AI text provider and validated before writes.
+     * through LiveLMS's configured AI text provider and validated before writes.
      *
      * @return array{
      *     mode: string,
@@ -244,8 +244,8 @@ final readonly class ExerciseRegressionFixtureCreator
         ?string $topic,
     ): CQuiz {
         $description = null === $topic
-            ? '<p>Deterministic MCP regression fixture for Chamilo Exercises.</p>'
-            : '<p>Topic-aware MCP regression suite covering every current Chamilo Exercises question type.</p>';
+            ? '<p>Deterministic MCP regression fixture for LiveLMS Exercises.</p>'
+            : '<p>Topic-aware MCP regression suite covering every current LiveLMS Exercises question type.</p>';
 
         return (new CQuiz())
             ->setTitle($title)
@@ -306,7 +306,7 @@ final readonly class ExerciseRegressionFixtureCreator
 
             $questionId = (int) ($question->getIid() ?? 0);
             if ($questionId <= 0) {
-                throw new RuntimeException('Chamilo created an incomplete regression fixture question.');
+                throw new RuntimeException('LiveLMS created an incomplete regression fixture question.');
             }
 
             if (ExerciseRegressionFixtureQuestionFactory::MEDIA_QUESTION === (int) $payload->type) {
@@ -343,7 +343,7 @@ final readonly class ExerciseRegressionFixtureCreator
         $quizId = (int) ($quiz->getIid() ?? 0);
         $resourceNodeId = (int) ($quiz->getResourceNode()?->getId() ?? 0);
         if ($quizId <= 0 || $resourceNodeId <= 0) {
-            throw new RuntimeException('Chamilo created an incomplete regression fixture exercise.');
+            throw new RuntimeException('LiveLMS created an incomplete regression fixture exercise.');
         }
 
         $questionRows = [];

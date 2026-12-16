@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\OAuthServer;
+namespace LiveLMS\CoreBundle\State\OAuthServer;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\OAuthServer\OAuthConnectedApp;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthGrantManager;
+use LiveLMS\CoreBundle\ApiResource\OAuthServer\OAuthConnectedApp;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthGrantManager;
 
 /**
  * @implements ProviderInterface<OAuthConnectedApp>

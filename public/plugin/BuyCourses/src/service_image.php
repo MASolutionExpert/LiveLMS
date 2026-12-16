@@ -3,7 +3,7 @@
 declare(strict_types=1);
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $cidReset = true;
 

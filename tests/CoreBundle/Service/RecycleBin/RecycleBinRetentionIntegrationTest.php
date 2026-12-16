@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\RecycleBin;
+namespace LiveLMS\Tests\CoreBundle\Service\RecycleBin;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec;
-use Chamilo\CoreBundle\Service\RecycleBin\RecycleBinRetentionService;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec;
+use LiveLMS\CoreBundle\Service\RecycleBin\RecycleBinRetentionService;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CGlossary;
-use Chamilo\CourseBundle\Entity\CGlossaryCategory;
+use LiveLMS\CourseBundle\Entity\CGlossary;
+use LiveLMS\CourseBundle\Entity\CGlossaryCategory;
 
 class Glossary extends AbstractTool implements ToolInterface
 {

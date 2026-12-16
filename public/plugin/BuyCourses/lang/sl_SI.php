@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 $strings['plugin_title'] = 'Prodajaj tečaje';
-$strings['plugin_comment'] = 'Prodajajte tečaje neposredno prek vašega portala Chamilo z uporabo računa PayPal za prejemanje sredstev. Niti združenje Chamilo niti vključeni razvijalci ne morejo biti odgovorni za morebitne težave, ki jih lahko doživite pri uporabi tega vtičnika.';
+$strings['plugin_comment'] = 'Prodajajte tečaje neposredno prek vašega portala LiveLMS z uporabo računa PayPal za prejemanje sredstev. Niti združenje LiveLMS niti vključeni razvijalci ne morejo biti odgovorni za morebitne težave, ki jih lahko doživite pri uporabi tega vtičnika.';
 $strings['show_main_menu_tab'] = 'Prikaži zavihek v glavnem meniju';
-$strings['show_main_menu_tab_help'] = 'Če ne želite prikazati zavihka, lahko ustvarite to povezavo na domači strani Chamilo: %s';
+$strings['show_main_menu_tab_help'] = 'Če ne želite prikazati zavihka, lahko ustvarite to povezavo na domači strani LiveLMS: %s';
 $strings['public_main_menu_tab'] = 'Prikaži zavihek v glavnem meniju tudi anonimnim uporabnikom';
 $strings['include_sessions'] = 'Vključi seje';
 $strings['paypal_enable'] = 'Omogoči PayPal';
@@ -69,7 +69,7 @@ $strings['WaitingToReceiveThePayment'] = 'Trenutno plačilo na čakanju';
 $strings['TheUserIsAlreadyRegisteredInTheSession'] = 'Že ste vpisani v sejo';
 $strings['ItemNotSaved'] = 'Predmet ni shranjen';
 $strings['TitlePlugin'] = 'Vse, kar potrebujete za poučevanje in prodajo tečajev na spletu';
-$strings['PluginPresentation'] = 'Vtičnik BuyCourses vam omogoča prodajo tečajev ali sej in poučevanje na spletu z nekaj preprostimi koraki in nastavitvami. Na kaj še čakate? Začnite prodajati tečaje prek Chamilo LMS!';
+$strings['PluginPresentation'] = 'Vtičnik BuyCourses vam omogoča prodajo tečajev ali sej in poučevanje na spletu z nekaj preprostimi koraki in nastavitvami. Na kaj še čakate? Začnite prodajati tečaje prek LiveLMS LMS!';
 $strings['Instructions'] = 'Navodila';
 $strings['InstructionsStepOne'] = 'Ustvarite tečaj ali sejo na platformi.';
 $strings['InstructionsStepTwo'] = 'V <strong>nastavitvah plačil</strong> nastavite valuto, s katero želite prodajati svoje tečaje ali seje.';

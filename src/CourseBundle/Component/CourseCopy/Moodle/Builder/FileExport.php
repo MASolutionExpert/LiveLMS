@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ActivityExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\CourseMetaExport;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ActivityExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\CourseMetaExport;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use DocumentManager;
 
 use const PHP_EOL;
@@ -403,7 +403,7 @@ class FileExport
         $fileData['component'] = 'mod_folder';
         $fileData['filearea'] = 'content';
         $fileData['itemid'] = 0;
-        $fileData['filepath'] = $this->buildMoodleFilepathFromChamiloPath($logicalPath);
+        $fileData['filepath'] = $this->buildMoodleFilepathFromLiveLMSPath($logicalPath);
 
         $filesData['files'][] = $this->normalizeFileEntry($fileData);
 
@@ -446,7 +446,7 @@ class FileExport
             $file['itemid'] = 0;
 
             if (!empty($file['documentpath'])) {
-                $file['filepath'] = $this->buildMoodleFilepathFromChamiloPath((string) $file['documentpath']);
+                $file['filepath'] = $this->buildMoodleFilepathFromLiveLMSPath((string) $file['documentpath']);
             }
         }
 
@@ -468,13 +468,13 @@ class FileExport
     }
 
     /**
-     * Build a Moodle folder filepath from a Chamilo document path.
+     * Build a Moodle folder filepath from a LiveLMS document path.
      *
      * Examples:
      * - /folder/file.pdf -> /folder/
      * - file.pdf         -> /
      */
-    private function buildMoodleFilepathFromChamiloPath(string $documentPath): string
+    private function buildMoodleFilepathFromLiveLMSPath(string $documentPath): string
     {
         $normalizedPath = $this->normalizeCourseDocumentPath($documentPath);
 

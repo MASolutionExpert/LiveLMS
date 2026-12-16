@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests;
+namespace LiveLMS\Tests;
 
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;

@@ -4,23 +4,23 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\AbstractCourseMaintenanceController;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Course as LegacyCourse;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CToolIntro;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Controller\AbstractCourseMaintenanceController;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course as LegacyCourse;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
 use Psr\Log\LoggerInterface;
 use SessionManager;
 use SplObjectStorage;
@@ -30,8 +30,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Throwable;
-
-use const SORT_STRING;
 
 /** Administrative copy between two session courses, independent of the coach maintenance tool. */
 #[IsGranted('ROLE_ADMIN')]
@@ -129,8 +127,8 @@ final class SessionCourseCopyAdminController extends AbstractCourseMaintenanceCo
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
         $keys = [
-            'chamilo:session-enrollment:'.(int) $origin->getId(),
-            'chamilo:session-enrollment:'.(int) $destination->getId(),
+            'livelms:session-enrollment:'.(int) $origin->getId(),
+            'livelms:session-enrollment:'.(int) $destination->getId(),
         ];
         $writeStarted = false;
 

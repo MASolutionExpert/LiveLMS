@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Upload;
+namespace LiveLMS\CoreBundle\Security\Upload;
 
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -13,11 +13,11 @@ use Throwable;
 final class ClamAvScanner implements AntivirusScannerInterface
 {
     public function __construct(
-        #[Autowire('%env(default:chamilo.antivirus.socket:CHAMILO_ANTIVIRUS_SOCKET)%')]
+        #[Autowire('%env(default:livelms.antivirus.socket:LIVELMS_ANTIVIRUS_SOCKET)%')]
         private readonly string $endpoint = 'unix:///run/clamav/clamd.ctl',
-        #[Autowire('%env(int:default:chamilo.antivirus.timeout:CHAMILO_ANTIVIRUS_TIMEOUT)%')]
+        #[Autowire('%env(int:default:livelms.antivirus.timeout:LIVELMS_ANTIVIRUS_TIMEOUT)%')]
         private readonly int $timeout = 30,
-        #[Autowire('%env(int:default:chamilo.antivirus.max_bytes:CHAMILO_ANTIVIRUS_MAX_BYTES)%')]
+        #[Autowire('%env(int:default:livelms.antivirus.max_bytes:LIVELMS_ANTIVIRUS_MAX_BYTES)%')]
         private readonly int $maxBytes = 104857600,
     ) {}
 

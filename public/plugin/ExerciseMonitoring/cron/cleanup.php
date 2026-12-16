@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\TrackEExerciseRepository;
-use Chamilo\PluginBundle\ExerciseMonitoring\Entity\Log;
-use Chamilo\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\TrackEExerciseRepository;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Entity\Log;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';
 

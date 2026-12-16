@@ -430,7 +430,7 @@ function formatDate(value) {
     return String(value)
   }
 
-  // Chamilo language codes may contain underscores or numeric sub-language IDs.
+  // LiveLMS language codes may contain underscores or numeric sub-language IDs.
   const intlLocale = String(locale.value || "en-US").split(/[_-]/)[0] || "en"
 
   try {

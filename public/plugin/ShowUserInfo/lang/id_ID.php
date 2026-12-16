@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Menampilkan pesan selamat datang dengan nama pengg
 $strings['UserInformation'] = 'Informasi pengguna';
 $strings['SignedInAs'] = 'Masuk ke platform';
 $strings['WelcomeUserX'] = 'Selamat datang, %s';
-$strings['WelcomeToChamiloUserX'] = 'Selamat datang di Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Selamat datang di LiveLMS %s!';

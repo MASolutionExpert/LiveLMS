@@ -108,7 +108,7 @@ function getSrcForSave($srcFlx)
  * the HTML/CSS about to be written into an exported static page (SCORM, xAPI,
  * web page). pagePrepareFileCopy() already copies the referenced file next to
  * that page under the same relative path, so this keeps the exported package
- * self-contained instead of pointing back at the original Chamilo server.
+ * self-contained instead of pointing back at the original LiveLMS server.
  */
 function rewriteImgCacheProxyUrlsToRelative($srcFlx)
 {

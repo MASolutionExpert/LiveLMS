@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Session;
+namespace LiveLMS\Tests\CoreBundle\Session;
 
-use Chamilo\CoreBundle\Session\ConfigurableSessionHandler;
+use LiveLMS\CoreBundle\Session\ConfigurableSessionHandler;
 use PHPUnit\Framework\TestCase;
 use SessionHandlerInterface;
 

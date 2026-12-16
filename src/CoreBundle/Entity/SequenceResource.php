@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
 
 #[ORM\Table(name: 'sequence_resource')]
 #[ORM\Entity(repositoryClass: SequenceResourceRepository::class)]

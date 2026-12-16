@@ -3,7 +3,7 @@
 
 set_time_limit(0);
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 use CpChart\Cache as pCache;
 use CpChart\Data as pData;
 use CpChart\Image as pImage;

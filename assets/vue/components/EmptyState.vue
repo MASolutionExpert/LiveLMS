@@ -2,7 +2,7 @@
   <div class="empty-state">
     <div class="empty-state__container">
       <span
-        :class="chamiloIconToClass[icon]"
+        :class="livelmsIconToClass[icon]"
         aria-hidden="true"
         class="empty-state__icon"
       />
@@ -20,7 +20,7 @@
 </template>
 
 <script setup>
-import { chamiloIconToClass } from "./basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "./basecomponents/LiveLMSIcons"
 import { iconValidator } from "./basecomponents/validators"
 
 defineProps({

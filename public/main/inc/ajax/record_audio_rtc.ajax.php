@@ -2,13 +2,13 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AttemptFeedback;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\AttemptFeedback;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\Persistence\ObjectRepository;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -129,14 +129,14 @@ switch ($type) {
         $node  = $createResourceNodeFromUploadedFile($title, $resourceType, $fileInfo, $userId);
 
         // Keep the session key name for backward compatibility.
-        ChamiloSession::write(
+        LiveLMSSession::write(
             'oral_expression_asset_'.$questionId,
             (string) $node->getId()
         );
 
         // Store the related exe_id to prevent attaching stale recordings to a different attempt.
         // This also allows re-attaching after the attempt row is deleted/recreated by AJAX saves.
-        ChamiloSession::write(
+        LiveLMSSession::write(
             'oral_expression_asset_exe_id_'.$questionId,
             (string) $trackExerciseId
         );

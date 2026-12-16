@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Service\Mailer\MassMailingTransportSelector;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Exception;
+use LiveLMS\CoreBundle\Service\Mailer\MassMailingTransportSelector;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Notification;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -44,13 +44,13 @@ final class MailHelper
         $fromName = $this->settingsManager->getSetting('mail.mailer_from_name', true);
 
         if (empty($fromName)) {
-            $fromName = $this->settingsManager->getSetting('platform.site_name') ?: 'Chamilo';
+            $fromName = $this->settingsManager->getSetting('platform.site_name') ?: 'LiveLMS';
         }
 
         if (empty($fromEmail) || !filter_var($fromEmail, FILTER_VALIDATE_EMAIL)) {
             $fromEmail = $this->settingsManager->getSetting('admin.administrator_email', true);
 
-            if (empty($fromName) || 'Chamilo' === $fromName) {
+            if (empty($fromName) || 'LiveLMS' === $fromName) {
                 $fromName = api_get_person_name(
                     $this->settingsManager->getSetting('admin.administrator_name', true),
                     $this->settingsManager->getSetting('admin.administrator_surname', true),
@@ -331,7 +331,7 @@ final class MailHelper
         ];
 
         $email
-            ->htmlTemplate('@ChamiloCore/Mailer/Default/default.html.twig')
+            ->htmlTemplate('@LiveLMSCore/Mailer/Default/default.html.twig')
             ->context($params)
         ;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Component;
+namespace LiveLMS\LtiBundle\Component;
 
 use Doctrine\ORM\EntityManager;
 use SimpleXMLElement;

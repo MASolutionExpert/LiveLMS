@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
-use Chamilo\CoreBundle\ApiResource\CourseTool;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Listener\ResourceListener;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Filter\CidFilter;
-use Chamilo\CoreBundle\Filter\SidFilter;
-use Chamilo\CoreBundle\State\CToolStateProvider;
-use Chamilo\CourseBundle\Repository\CToolRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use LiveLMS\CoreBundle\ApiResource\CourseTool;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceListener;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Filter\CidFilter;
+use LiveLMS\CoreBundle\Filter\SidFilter;
+use LiveLMS\CoreBundle\State\CToolStateProvider;
+use LiveLMS\CourseBundle\Repository\CToolRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;

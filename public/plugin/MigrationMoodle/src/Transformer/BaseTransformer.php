@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformerInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\Copy;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformerInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\Copy;
 
 class BaseTransformer implements TransformerInterface
 {

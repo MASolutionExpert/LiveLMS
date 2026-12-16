@@ -5,10 +5,10 @@
  * Script to import students from LDAP.
  */
 
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\LdapAuthenticatorHelper;
-use Chamilo\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LdapAuthenticatorHelper;
+use LiveLMS\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
 
 // resetting the course id
 $cidReset = true;

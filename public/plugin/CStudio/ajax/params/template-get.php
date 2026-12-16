@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @version 18/05/2024
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once '../../0_dal/dal.global_lib.php';
 

@@ -1,10 +1,10 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
-use Chamilo\CoreBundle\Entity\JustificationDocument;
-use Chamilo\CoreBundle\Entity\JustificationDocumentRelUsers;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Entity\JustificationDocument;
+use LiveLMS\CoreBundle\Entity\JustificationDocumentRelUsers;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\QueryBuilder;

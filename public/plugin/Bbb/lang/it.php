@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videoconferenza';
-$strings['plugin_comment'] = 'Aggiungi una sala videoconferenza in un corso Chamilo usando BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Aggiungi una sala videoconferenza in un corso LiveLMS usando BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Videoconferenza';
 $strings['MeetingOpened'] = 'Riunione aperta';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Questo è il nome del server dove è in esecuzione il t
 Potrebbe essere localhost, un indirizzo IP (es. http://192.168.13.54) o un nome di dominio (es. http://my.video.com).';
 
 $strings['salt'] = 'Salt BigBlueButton';
-$strings['salt_help'] = "Questa è la chiave di sicurezza del tuo server BigBlueButton, che permetterà al tuo server di autenticare l'installazione Chamilo. Consulta la documentazione BigBlueButton per individuarla. Prova bbb-conf --salt";
+$strings['salt_help'] = "Questa è la chiave di sicurezza del tuo server BigBlueButton, che permetterà al tuo server di autenticare l'installazione LiveLMS. Consulta la documentazione BigBlueButton per individuarla. Prova bbb-conf --salt";
 
 $strings['big_blue_button_welcome_message'] = 'Messaggio di benvenuto';
 $strings['enable_global_conference'] = 'Abilita conferenza globale';

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
 use ApiPlatform\Metadata\Operation;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -43,18 +43,18 @@ final class WebserviceAdminOnlyApiSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $apiKey = trim((string) $request->headers->get('X-Chamilo-Api-Key', ''));
+        $apiKey = trim((string) $request->headers->get('X-LiveLMS-Api-Key', ''));
 
         if ('' !== $apiKey) {
             $this->verifyApiKeyForAuthenticatedUser($apiKey);
-            $request->attributes->set('_chamilo_webservice_api_key', true);
+            $request->attributes->set('_livelms_webservice_api_key', true);
         }
 
         /*
          * Only API-key webservice calls are affected.
          * Normal Vue/JWT/session API Platform calls must keep their current behavior.
          */
-        if (true !== $request->attributes->get('_chamilo_webservice_api_key')) {
+        if (true !== $request->attributes->get('_livelms_webservice_api_key')) {
             return;
         }
 

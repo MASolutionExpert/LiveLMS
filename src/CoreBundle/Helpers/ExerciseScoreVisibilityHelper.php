@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 
 /**
  * Whether a learner may see the score of their attempts, according to the results mode of the

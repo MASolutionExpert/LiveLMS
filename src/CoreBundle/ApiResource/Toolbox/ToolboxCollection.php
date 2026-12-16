@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Toolbox;
+namespace LiveLMS\CoreBundle\ApiResource\Toolbox;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Toolbox\ToolboxCollectionProvider;
+use LiveLMS\CoreBundle\State\Toolbox\ToolboxCollectionProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

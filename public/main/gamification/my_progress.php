@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\TrackECourseAccess;
-use Chamilo\CoreBundle\Repository\TrackECourseAccessRepository;
+use LiveLMS\CoreBundle\Entity\TrackECourseAccess;
+use LiveLMS\CoreBundle\Repository\TrackECourseAccessRepository;
 
 /**
  * See the progress for a user when the gamification mode is active.

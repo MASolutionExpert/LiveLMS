@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Doctrine\Schema;
+namespace LiveLMS\Tests\CoreBundle\Doctrine\Schema;
 
-use Chamilo\CoreBundle\Doctrine\Schema\PostgreSqlSchemaListener;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Schema\Schema;
+use LiveLMS\CoreBundle\Doctrine\Schema\PostgreSqlSchemaListener;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 
@@ -43,7 +43,7 @@ final class PostgreSqlSchemaListenerTest extends TestCase
         $first = PostgreSqlSchemaListener::indexName($table, 'question_id_first', false, 63);
         $second = PostgreSqlSchemaListener::indexName($table, 'question_id_second', false, 63);
 
-        self::assertSame(63, strlen($first));
+        self::assertSame(63, \strlen($first));
         self::assertNotSame($first, $second);
         self::assertSame($first, PostgreSqlSchemaListener::indexName($table, 'question_id_first', false, 63));
     }

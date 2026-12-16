@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Security\CourseToolSvgSanitizer;
-use Chamilo\CoreBundle\Service\CourseToolCustomizationService;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Security\CourseToolSvgSanitizer;
+use LiveLMS\CoreBundle\Service\CourseToolCustomizationService;
+use LiveLMS\CourseBundle\Entity\CTool;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -107,7 +107,7 @@ final class CourseToolCustomizationServiceTest extends TestCase
             ->setCourse(new Course())
             ->setResourceNode(new ResourceNode())
         ;
-        $filePath = tempnam(sys_get_temp_dir(), 'chamilo_svg_test_');
+        $filePath = tempnam(sys_get_temp_dir(), 'livelms_svg_test_');
         $source = file_get_contents(\dirname(__DIR__, 2).'/Fixtures/CourseTool/chameleon.svg');
         self::assertIsString($source);
         file_put_contents($filePath, $source);
@@ -138,7 +138,7 @@ final class CourseToolCustomizationServiceTest extends TestCase
         $previousIcon = (new ResourceFile())->setMetadata(['course_home_custom_icon' => true]);
         $node->addResourceFile($previousIcon);
         $tool = $this->courseTool()->setResourceNode($node);
-        $filePath = tempnam(sys_get_temp_dir(), 'chamilo_svg_test_');
+        $filePath = tempnam(sys_get_temp_dir(), 'livelms_svg_test_');
         file_put_contents($filePath, '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><script>alert(1)</script></svg>');
 
         try {

@@ -2,8 +2,8 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelTool;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelTool;
 
 $httpRequest = Container::getRequest();
 

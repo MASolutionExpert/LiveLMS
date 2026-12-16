@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\CourseInvitation;
+namespace LiveLMS\CoreBundle\Service\CourseInvitation;
 
-use Chamilo\CoreBundle\Entity\CourseInvitation;
-use Chamilo\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Entity\CourseInvitation;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
 use RuntimeException;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
@@ -41,7 +41,7 @@ final readonly class CourseInvitationMailer
             throw new RuntimeException('The invitation has no course or session title to notify about.');
         }
 
-        $body = $this->twig->render('@ChamiloCore/Mailer/CourseInvitation/invitation_body.html.twig', [
+        $body = $this->twig->render('@LiveLMSCore/Mailer/CourseInvitation/invitation_body.html.twig', [
             'is_session' => $isSession,
             'is_existing_user' => $invitation->isForExistingUser(),
             'target_title' => $targetTitle,

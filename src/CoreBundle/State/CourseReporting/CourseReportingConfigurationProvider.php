@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseReporting;
+namespace LiveLMS\CoreBundle\State\CourseReporting;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CourseReporting\CourseReportingConfiguration;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingContextResolver;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingQueryService;
+use LiveLMS\CoreBundle\ApiResource\CourseReporting\CourseReportingConfiguration;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingContextResolver;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingQueryService;
 
 /** @implements ProviderInterface<CourseReportingConfiguration> */
 final readonly class CourseReportingConfigurationProvider implements ProviderInterface

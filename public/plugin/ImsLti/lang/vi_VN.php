@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'Ứng dụng IMS/LTI';
-$strings['plugin_comment'] = 'Thêm hỗ trợ tích hợp hoạt động IMS/LTI, nơi Chamilo đóng vai trò là ứng dụng IMS/LTI';
+$strings['plugin_comment'] = 'Thêm hỗ trợ tích hợp hoạt động IMS/LTI, nơi LiveLMS đóng vai trò là ứng dụng IMS/LTI';
 $strings['enabled'] = 'Bật';
 $strings['client_id'] = 'ID ứng dụng';
 $strings['client_id_help'] = 'ID ứng dụng mặc định cho các công cụ. Bạn có thể tùy chỉnh client_id cho từng công cụ.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Công cụ cơ bản chỉ có 
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Thay đổi sẽ áp dụng cho tất cả các khóa học được gán';
 $strings['NoData'] = 'Không có dữ liệu';
 $strings['LinkTarget'] = 'Mục tiêu liên kết';
-$strings['WarningLaunchUrl'] = 'Đối với LTI 1.3, URL Khởi chạy có thể được hoàn tất sau khi đăng ký Chamilo trong nhà cung cấp bên ngoài. Đối với LTI 1.0 / 1.1, URL Khởi chạy vẫn được yêu cầu.';
+$strings['WarningLaunchUrl'] = 'Đối với LTI 1.3, URL Khởi chạy có thể được hoàn tất sau khi đăng ký LiveLMS trong nhà cung cấp bên ngoài. Đối với LTI 1.0 / 1.1, URL Khởi chạy vẫn được yêu cầu.';
 $strings['Tool'] = 'Công cụ';
 $strings['SelectCoursesForExternalTool'] = 'Chọn một hoặc nhiều khóa học để thêm công cụ bên ngoài này.';
 $strings['ExternalToolWithoutResourceNode'] = 'Công cụ bên ngoài chưa có nút tài nguyên.';

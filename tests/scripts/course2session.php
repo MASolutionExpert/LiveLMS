@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 /**
  * This script moves all courses to a session in the past (closing the month before)
- * @package chamilo.tests.scripts
+ * @package livelms.tests.scripts
  */
 /**
  * Init

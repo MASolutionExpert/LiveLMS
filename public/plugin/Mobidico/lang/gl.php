@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Volver ao curso';
 $strings['OpenMobidico'] = 'Abrir Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico está listo';
 $strings['MobidicoReadySubtitle'] = 'A súa sesión de dicionario externo está preparada.';
-$strings['MobidicoLaunchDescription'] = 'Use o botón para abrir Mobidico nunha nova pestana. A sesión xérase para o seu usuario de Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Use o botón para abrir Mobidico nunha nova pestana. A sesión xérase para o seu usuario de LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Se a nova pestana non se abre automaticamente, permita xanelas emerxentes para este sitio ou use o botón de arriba.';

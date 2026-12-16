@@ -3,10 +3,10 @@ Experience API (xAPI)
 
 Overview
 --------
-The XApi plugin for Chamilo 2 provides two main capabilities:
+The XApi plugin for LiveLMS 2 provides two main capabilities:
 
 1. launch TinCan and cmi5 packages as course activities,
-2. generate xAPI statements from native Chamilo events such as learning paths, quizzes and portfolio actions.
+2. generate xAPI statements from native LiveLMS events such as learning paths, quizzes and portfolio actions.
 
 It also exposes a local lightweight xAPI endpoint that can be used by imported activities and by internal plugin flows.
 
@@ -15,13 +15,13 @@ Current status
 - TinCan package import and launch are supported.
 - cmi5 package import and launch are available in beta.
 - The plugin includes a local xAPI endpoint at `plugin/XApi/lrs`.
-- Native Chamilo event hooks can generate xAPI statements depending on the global plugin settings.
+- Native LiveLMS event hooks can generate xAPI statements depending on the global plugin settings.
 
 Important database note
 -----------------------
 Do not create MySQL tables manually.
 
-In Chamilo 2, the required database structure is managed by the platform installation and migrations.
+In LiveLMS 2, the required database structure is managed by the platform installation and migrations.
 
 Main plugin pages
 -----------------
@@ -77,7 +77,7 @@ Parameter summary
 2. `lrs_url`
    Default LRS endpoint used by the plugin.
    Examples:
-    - Local LRS: `https://YOUR_CHAMILO_DOMAIN/plugin/XApi/lrs`
+    - Local LRS: `https://YOUR_LIVELMS_DOMAIN/plugin/XApi/lrs`
     - External LRS: `https://your-lrs.example.com/xapi`
 
 3. `lrs_auth_username`
@@ -117,13 +117,13 @@ Recommended configuration scenarios
 -----------------------------------
 ### A. Local runtime for imported TinCan/cmi5 packages
 Use:
-- `lrs_url = https://YOUR_CHAMILO_DOMAIN/plugin/XApi/lrs`
+- `lrs_url = https://YOUR_LIVELMS_DOMAIN/plugin/XApi/lrs`
 - `lrs_auth_username = valid local xAPI credential`
 - `lrs_auth_password = matching password`
 
 This is the recommended setup for local package runtime testing.
 
-### B. Sending native Chamilo statements to an external LRS through cron
+### B. Sending native LiveLMS statements to an external LRS through cron
 Use:
 - `cron_lrs_url = https://your-external-lrs.example.com/xapi`
 - `cron_lrs_auth_username = external username`
@@ -170,7 +170,7 @@ Local LRS
 ---------
 The plugin includes a local xAPI endpoint at:
 
-`https://YOUR_CHAMILO_DOMAIN/plugin/XApi/lrs`
+`https://YOUR_LIVELMS_DOMAIN/plugin/XApi/lrs`
 
 This endpoint is used for:
 - TinCan runtime requests,
@@ -204,7 +204,7 @@ Not implemented yet: `related_activities`, `related_agents`, `attachments`,
 
 Internal queue and cron sender
 ------------------------------
-When native Chamilo hooks are enabled, generated statements are stored in the internal queue table:
+When native LiveLMS hooks are enabled, generated statements are stored in the internal queue table:
 
 - `xapi_shared_statement`
 
@@ -213,9 +213,9 @@ Cron sender:
 
 The cron sender processes pending rows and marks them as sent after successful delivery.
 
-Validated behavior in Chamilo 2
+Validated behavior in LiveLMS 2
 -------------------------------
-The following behaviors have been manually validated in a Chamilo 2 environment:
+The following behaviors have been manually validated in a LiveLMS 2 environment:
 
 ### Local LRS
 - `GET /plugin/XApi/lrs/about`
@@ -241,7 +241,7 @@ Portfolio-related events are part of the plugin design but should still be valid
 
 Practical testing workflow
 --------------------------
-### Native Chamilo hooks
+### Native LiveLMS hooks
 1. Configure:
     - `lrs_url`
     - `lrs_auth_username`
@@ -293,10 +293,10 @@ Summary
 -------
 Use this plugin when you want one or both of these capabilities:
 
-- launch xAPI-compatible packaged content in Chamilo,
-- generate xAPI statements from native Chamilo activity.
+- launch xAPI-compatible packaged content in LiveLMS,
+- generate xAPI statements from native LiveLMS activity.
 
-For current Chamilo 2 usage, the most important configuration fields are:
+For current LiveLMS 2 usage, the most important configuration fields are:
 - `lrs_url`
 - `lrs_auth_username`
 - `lrs_auth_password`
@@ -305,4 +305,4 @@ For current Chamilo 2 usage, the most important configuration fields are:
 - `cron_lrs_auth_password`
 - hook activation flags
 
-Do not add SQL manually. In Chamilo 2, the required database structure is managed by the platform installation and migrations.
+Do not add SQL manually. In LiveLMS 2, the required database structure is managed by the platform installation and migrations.

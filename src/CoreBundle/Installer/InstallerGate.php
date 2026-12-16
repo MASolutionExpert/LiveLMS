@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Installer;
+namespace LiveLMS\CoreBundle\Installer;
 
 use Doctrine\DBAL\Connection;
 use Throwable;
@@ -27,7 +27,9 @@ final class InstallerGate
      */
     private const array SETTINGS_TABLES = ['settings'];
 
-    /** Legacy table names are detected only to prevent a destructive fresh-install flow. */
+    /**
+     * Legacy table names are detected only to prevent a destructive fresh-install flow.
+     */
     private const array LEGACY_SETTINGS_TABLES = ['settings_current'];
 
     /**
@@ -219,7 +221,7 @@ final class InstallerGate
     }
 
     /**
-     * Tells whether the database already carries the current Chamilo resource schema.
+     * Tells whether the database already carries the current LiveLMS resource schema.
      *
      * This prevents a legacy database from being mistaken for a supported PostgreSQL install.
      */

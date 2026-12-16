@@ -2,18 +2,18 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\ExtraField as EntityExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\UserRelTag;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ConditionOptionsAdapter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\ExtraField as EntityExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\UserRelTag;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ConditionOptionsAdapter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
 use Doctrine\ORM\QueryBuilder;
 
 class ExtraField extends Model
@@ -2341,7 +2341,7 @@ class ExtraField extends Model
     public function delete($id)
     {
         $em = Database::getManager();
-        $items = $em->getRepository(\Chamilo\CoreBundle\Entity\ExtraFieldSavedSearch::class)->findBy(['field' => $id]);
+        $items = $em->getRepository(\LiveLMS\CoreBundle\Entity\ExtraFieldSavedSearch::class)->findBy(['field' => $id]);
         if ($items) {
             foreach ($items as $item) {
                 $em->remove($item);

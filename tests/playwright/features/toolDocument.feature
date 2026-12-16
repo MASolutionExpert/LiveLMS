@@ -132,7 +132,7 @@ Feature: Document tool
     And wait for the page to be loaded
     And I fill in the following:
       | title | My second document |
-    And I fill in tinymce field "item_content" with "<a href='www.chamilo.org'>Click here</a><span><b>This is my second document!!</b></span>"
+    And I fill in tinymce field "item_content" with "<a href='example.org'>Click here</a><span><b>This is my second document!!</b></span>"
     And I press "Save"
     And wait for the page to be loaded
     Then I should see "My second document"

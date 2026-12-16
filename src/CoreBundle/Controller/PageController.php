@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\PageRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\PageRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -81,7 +81,7 @@ class PageController extends AbstractController
             throw $this->createNotFoundException('Page not found or not available for this access URL');
         }
 
-        return $this->render('@ChamiloCore/Page/show.html.twig', [
+        return $this->render('@LiveLMSCore/Page/show.html.twig', [
             'page' => $page,
         ]);
     }
@@ -101,7 +101,7 @@ class PageController extends AbstractController
             throw $this->createNotFoundException('Page not found');
         }
 
-        return $this->render('@ChamiloCore/Page/preview.html.twig', [
+        return $this->render('@LiveLMSCore/Page/preview.html.twig', [
             'page' => $page,
         ]);
     }

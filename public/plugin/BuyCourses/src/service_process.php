@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 /**
  * Process payments for the Buy Courses plugin.

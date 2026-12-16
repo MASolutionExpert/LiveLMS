@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\ShortUrl;
+namespace LiveLMS\CoreBundle\ApiResource\ShortUrl;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\ShortUrlCreateProcessor;
+use LiveLMS\CoreBundle\State\ShortUrlCreateProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

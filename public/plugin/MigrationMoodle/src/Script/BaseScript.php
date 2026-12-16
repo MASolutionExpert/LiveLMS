@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Script;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Script;
 
-use Chamilo\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
 
 /**
  * Class BaseScript.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Script
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Script
  */
 abstract class BaseScript
 {

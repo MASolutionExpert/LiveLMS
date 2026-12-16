@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
 use ApiPlatform\Validator\ValidatorInterface;
-use Chamilo\CoreBundle\Dto\EnrollmentNotificationInput;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\SessionManagerApiScope;
-use Chamilo\CoreBundle\Service\Enrollment\EnrollmentNotificationService;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Dto\EnrollmentNotificationInput;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\SessionManagerApiScope;
+use LiveLMS\CoreBundle\Service\Enrollment\EnrollmentNotificationService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * POST /api/enrollment-notifications — the only way EnrollmentNotificationService
- * ever gets called; nothing else in Chamilo core invokes it. Verifies the given
+ * ever gets called; nothing else in LiveLMS core invokes it. Verifies the given
  * user is actually enrolled in the given course/session before sending anything —
  * cheap to check, and avoids sending a misleading "you've been enrolled" message
  * on a bad itemId/itemType combination instead of failing loudly.

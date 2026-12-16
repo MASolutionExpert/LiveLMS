@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\HTMLPurifier\Filter;
+namespace LiveLMS\Tests\CoreBundle\Component\HTMLPurifier\Filter;
 
-use Chamilo\CoreBundle\Component\HTMLPurifier\Filter\RemoveOnAttributes;
+use LiveLMS\CoreBundle\Component\HTMLPurifier\Filter\RemoveOnAttributes;
 use PHPUnit\Framework\TestCase;
 
 /**

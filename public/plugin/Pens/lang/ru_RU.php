@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Обеспечивает поддержку стандарта обмена пакетами PENS. Предпочтительный конечный пункт: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Эта страница показывает пакеты, полученные конечным пунктом PENS в Chamilo 2.';
+$strings['PensAdminIntro'] = 'Эта страница показывает пакеты, полученные конечным пунктом PENS в LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Назад к плагинам';
 $strings['PensNoPackages'] = 'Пакеты PENS пока не получены.';
 

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Course as BackupCourse;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Document;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course as BackupCourse;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -31,7 +31,7 @@ use const JSON_THROW_ON_ERROR;
  */
 class CourseMaintenanceImportSourceAccessTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const SECRET_TITLE = 'source-course-secret.txt';
 

@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Security;
+namespace LiveLMS\CoreBundle\Service\Security;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Helpers\ValidationTokenHelper;
-use Chamilo\CoreBundle\Repository\ValidationTokenRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use DateTimeInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Helpers\ValidationTokenHelper;
+use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
  * Temporary passwords (registration.user_temp_password): a session admin generates a short code

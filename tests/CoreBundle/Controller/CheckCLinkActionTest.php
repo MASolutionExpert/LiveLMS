@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\Api\CheckCLinkAction;
+use LiveLMS\CoreBundle\Controller\Api\CheckCLinkAction;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

@@ -1,16 +1,16 @@
-# Mobidico for Chamilo 2
+# Mobidico for LiveLMS 2
 
-Mobidico is a course plugin that launches an external Mobidico session for the current Chamilo user.
+Mobidico is a course plugin that launches an external Mobidico session for the current LiveLMS user.
 
 ## Purpose
 
 The original plugin is not a glossary importer. It is a course-tool launcher:
 
-1. Chamilo sends the current user ID and the configured API key to the external Mobidico server.
+1. LiveLMS sends the current user ID and the configured API key to the external Mobidico server.
 2. The Mobidico server returns a session token.
-3. Chamilo opens the external Mobidico application with that token.
+3. LiveLMS opens the external Mobidico application with that token.
 
-## Chamilo 2 adaptation
+## LiveLMS 2 adaptation
 
 The plugin is installed as a course tool using the normal plugin properties:
 
@@ -25,7 +25,7 @@ During install/configuration it calls:
 $this->install_course_fields_in_all_courses(true);
 ```
 
-That creates the `c_tool` rows used by the Chamilo 2 course home.
+That creates the `c_tool` rows used by the LiveLMS 2 course home.
 
 ## Important: no shortcuts
 
@@ -67,7 +67,7 @@ verify_ssl: true
 Create a temporary mock only in local development:
 
 ```bash
-cd /var/www/chamilo2
+cd /srv/livelms
 
 mkdir -p public/plugin/Mobidico/mock/app/desktop/php
 
@@ -115,7 +115,7 @@ HTML
 Configure:
 
 ```text
-mobidico_url: https://chamilo2.local/plugin/Mobidico/mock
+mobidico_url: https://livelms.local/plugin/Mobidico/mock
 api_key: test
 request_timeout: 5
 verify_ssl: true
@@ -153,4 +153,4 @@ Expected: one row per course where the tool is installed.
 
 ## Course tool synchronization note
 
-Mobidico is registered as a normal Chamilo 2 course tool through the legacy Plugin API. The synchronization intentionally rebuilds the Mobidico `c_tool` rows and does not create `c_shortcut` rows. This avoids stale course-tool rows without resource links and keeps the icon behavior aligned with Zoom, BBB and Positioning.
+Mobidico is registered as a normal LiveLMS 2 course tool through the legacy Plugin API. The synchronization intentionally rebuilds the Mobidico `c_tool` rows and does not create `c_shortcut` rows. This avoids stale course-tool rows without resource links and keeps the icon behavior aligned with Zoom, BBB and Positioning.

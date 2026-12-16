@@ -9,7 +9,7 @@
  * @author Wolfgang Schneider, code/html cleanup
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 require_once __DIR__.'/../inc/global.inc.php';
 $this_section = SECTION_COURSES;

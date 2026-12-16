@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\AdminStatistics;
+namespace LiveLMS\CoreBundle\Service\AdminStatistics;
 
-use Chamilo\CoreBundle\Entity\TrackEDefault;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\UserDeletedEvent;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\UserMergeHelper;
-use Chamilo\CoreBundle\Helpers\UserMergeRefusedException;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\UserDeletedEvent;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\UserMergeHelper;
+use LiveLMS\CoreBundle\Helpers\UserMergeRefusedException;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

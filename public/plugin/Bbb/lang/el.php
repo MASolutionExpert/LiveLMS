@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Βιντεοδιάσκεψη';
-$strings['plugin_comment'] = 'Προσθήκη αίθουσας βιντεοδιάσκεψης σε μάθημα Chamilo χρησιμοποιώντας BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Προσθήκη αίθουσας βιντεοδιάσκεψης σε μάθημα LiveLMS χρησιμοποιώντας BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Βιντεοδιάσκεψη';
 $strings['MeetingOpened'] = 'Συνάντηση ανοιχτή';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Αυτό είναι το όνομα του διακομ
 Μπορεί να είναι localhost, μια διεύθυνση IP (π.χ. http://192.168.13.54) ή ένα όνομα τομέα (π.χ. http://my.video.com).';
 
 $strings['salt'] = 'Salt BigBlueButton';
-$strings['salt_help'] = 'Αυτό είναι το κλειδί ασφαλείας του διακομιστή BigBlueButton σας, το οποίο θα επιτρέψει στον διακομιστή σας να πιστοποιήσει την εγκατάσταση Chamilo. Ανατρέξτε στη τεκμηρίωση BigBlueButton για να το εντοπίσετε. Δοκιμάστε bbb-conf --salt';
+$strings['salt_help'] = 'Αυτό είναι το κλειδί ασφαλείας του διακομιστή BigBlueButton σας, το οποίο θα επιτρέψει στον διακομιστή σας να πιστοποιήσει την εγκατάσταση LiveLMS. Ανατρέξτε στη τεκμηρίωση BigBlueButton για να το εντοπίσετε. Δοκιμάστε bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Μήνυμα καλωσορίσματος';
 $strings['enable_global_conference'] = 'Ενεργοποίηση γενικής διάσκεψης';

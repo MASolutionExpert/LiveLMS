@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CourseBundle\Entity\CLp;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

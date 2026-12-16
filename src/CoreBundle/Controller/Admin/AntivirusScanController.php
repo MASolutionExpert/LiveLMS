@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AntivirusScan;
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\AntivirusScan;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;

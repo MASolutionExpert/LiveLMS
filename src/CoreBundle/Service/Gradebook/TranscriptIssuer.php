@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Transcript;
-use Chamilo\CoreBundle\Entity\User;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Transcript;
+use LiveLMS\CoreBundle\Entity\User;
 
 use const DATE_ATOM;
 use const JSON_THROW_ON_ERROR;
@@ -24,7 +24,7 @@ use const JSON_UNESCAPED_UNICODE;
  */
 final readonly class TranscriptIssuer
 {
-    public const string FORMAT = 'chamilo-transcript-v1';
+    public const string FORMAT = 'livelms-transcript-v1';
 
     public const string STATUS_VALID = 'valid';
     public const string STATUS_REVOKED = 'revoked';

@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\PageHelper;
-use Chamilo\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
+use LiveLMS\CoreBundle\Helpers\PageHelper;
+use LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -39,6 +39,6 @@ final class TeamsConferenceController extends BaseController
             return $customPageResponse;
         }
 
-        return $this->render('@ChamiloCore/Layout/no_layout.html.twig', ['content' => '']);
+        return $this->render('@LiveLMSCore/Layout/no_layout.html.twig', ['content' => '']);
     }
 }

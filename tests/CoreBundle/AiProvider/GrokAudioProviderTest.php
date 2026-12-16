@@ -4,27 +4,27 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\AiProvider;
+namespace LiveLMS\Tests\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\AiProvider\GrokAudioProvider;
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Mcp\CourseDocumentCreator;
-use Chamilo\CoreBundle\Mcp\Dto\CourseDocumentInput;
-use Chamilo\CoreBundle\Repository\AiRequestsRepository;
-use Chamilo\CoreBundle\Service\Ai\AiRequestQuotaGuard;
-use Chamilo\CoreBundle\Service\Ai\LearningPathNarrationService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\AiProvider\GrokAudioProvider;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Mcp\CourseDocumentCreator;
+use LiveLMS\CoreBundle\Mcp\Dto\CourseDocumentInput;
+use LiveLMS\CoreBundle\Repository\AiRequestsRepository;
+use LiveLMS\CoreBundle\Service\Ai\AiRequestQuotaGuard;
+use LiveLMS\CoreBundle\Service\Ai\LearningPathNarrationService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use RuntimeException;

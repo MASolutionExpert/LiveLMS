@@ -67,7 +67,7 @@ function resolveBestLocale(requested, keys) {
   return { requested: raw, resolved: FALLBACK_LOCALE, base }
 }
 
-// Chamilo sub-languages (an admin-created variant of an existing language, e.g.
+// LiveLMS sub-languages (an admin-created variant of an existing language, e.g.
 // "fr_69" derived from "fr_FR") only override a handful of strings and rely on
 // falling back to their real parent for everything else. That parent isn't
 // derivable from the code itself -- this codebase has no bare "xx.json" bundle

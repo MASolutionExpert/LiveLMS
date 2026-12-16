@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\State\Skill;
+namespace LiveLMS\Tests\CoreBundle\State\Skill;
 
-use Chamilo\CoreBundle\Entity\Level;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillLevelProfile;
-use Chamilo\CoreBundle\State\Skill\SkillAssignmentLevelResolver;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use LiveLMS\CoreBundle\Entity\Level;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillLevelProfile;
+use LiveLMS\CoreBundle\State\Skill\SkillAssignmentLevelResolver;
 use PHPUnit\Framework\TestCase;
 
 final class SkillAssignmentLevelResolverTest extends TestCase

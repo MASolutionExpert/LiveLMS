@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State\SupportBot;
+namespace LiveLMS\CoreBundle\State\SupportBot;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\SupportBot\SupportBotRuntimeAdvance;
-use Chamilo\CoreBundle\ApiResource\SupportBot\SupportBotRuntimeStart;
-use Chamilo\CoreBundle\Entity\SupportBotConversation;
-use Chamilo\CoreBundle\Entity\SupportBotNode;
-use Chamilo\CoreBundle\Entity\SupportBotOption;
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\SupportBot\SupportBotEngine;
+use LiveLMS\CoreBundle\ApiResource\SupportBot\SupportBotRuntimeAdvance;
+use LiveLMS\CoreBundle\ApiResource\SupportBot\SupportBotRuntimeStart;
+use LiveLMS\CoreBundle\Entity\SupportBotConversation;
+use LiveLMS\CoreBundle\Entity\SupportBotNode;
+use LiveLMS\CoreBundle\Entity\SupportBotOption;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\SupportBot\SupportBotEngine;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

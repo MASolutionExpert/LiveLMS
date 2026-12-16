@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Repository\CQuizQuestionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 use ZipArchive;
 
@@ -28,7 +28,7 @@ use const PHP_URL_QUERY;
  */
 final readonly class Qti2QuestionImageMedia
 {
-    public const LABEL = 'chamilo:unique-answer-image';
+    public const LABEL = 'livelms:unique-answer-image';
     private const MAX_BASE64_LENGTH = 7 * 1024 * 1024;
 
     public function __construct(

@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Fokus Latihan';
-$strings['plugin_comment'] = 'Tunjukkan mesej untuk kembali ke latihan apabila pengguna keluar dari tingkap/tab Chamilo.';
+$strings['plugin_comment'] = 'Tunjukkan mesej untuk kembali ke latihan apabila pengguna keluar dari tingkap/tab LiveLMS.';
 
 $strings['tool_enable'] = 'Aktifkan alat';
 $strings['enable_time_limit'] = 'Aktifkan had masa';

@@ -99,7 +99,7 @@ defineProps({
     type: String,
     required: true,
   },
-  // ChamiloIcons key shown before the title.
+  // LiveLMSIcons key shown before the title.
   icon: {
     type: String,
     default: "",

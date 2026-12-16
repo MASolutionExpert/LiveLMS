@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Exception\RouteNotFoundException;
@@ -24,7 +24,7 @@ readonly class ForcedLoginRedirectHelper
     // Reaches the local login form anyway, for when the provider is unreachable.
     public const string ESCAPE_PARAMETER = 'skipForcedRedirect';
 
-    public const string SESSION_KEY = 'chamilo.skip_forced_login_redirect';
+    public const string SESSION_KEY = 'livelms.skip_forced_login_redirect';
 
     // Never redirected: they carry the handshake, end the session, or answer a machine.
     private const array ALWAYS_SKIPPED_PREFIXES = [
@@ -97,7 +97,7 @@ readonly class ForcedLoginRedirectHelper
             return null;
         }
 
-        $route = 'cas' === $provider['name'] ? 'chamilo.cas_start' : \sprintf('chamilo.oauth2_%s_start', $provider['name']);
+        $route = 'cas' === $provider['name'] ? 'livelms.cas_start' : \sprintf('livelms.oauth2_%s_start', $provider['name']);
 
         try {
             return $this->urlGenerator->generate($route);

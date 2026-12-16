@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Reporting;
+namespace LiveLMS\Tests\CoreBundle\Service\Reporting;
 
-use Chamilo\CoreBundle\Service\Reporting\ReportIpVisibility;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Service\Reporting\ReportIpVisibility;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

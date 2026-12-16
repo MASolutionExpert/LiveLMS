@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'PENS पैकेज विनिमय मानक के लिए समर्थन प्रदान करता है। पसंदीदा एंडपॉइंट: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'यह पृष्ठ Chamilo 2 में PENS एंडपॉइंट द्वारा प्राप्त पैकेज दिखाता है।';
+$strings['PensAdminIntro'] = 'यह पृष्ठ LiveLMS 2 में PENS एंडपॉइंट द्वारा प्राप्त पैकेज दिखाता है।';
 $strings['PensBackToPlugins'] = 'प्लगइन्स पर वापस';
 $strings['PensNoPackages'] = 'अभी तक कोई PENS पैकेज प्राप्त नहीं हुए हैं।';
 

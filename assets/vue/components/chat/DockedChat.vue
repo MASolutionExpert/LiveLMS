@@ -67,7 +67,7 @@
               </button>
             </div>
 
-            <!-- AI Tutor quick entry (course tutor or global Chamilo support) -->
+            <!-- AI Tutor quick entry (course tutor or global LiveLMS support) -->
             <div
               v-if="tutorCtx.enabled && !contactsHasAiTutor"
               class="chd-ai"
@@ -731,7 +731,7 @@ const inCourse = computed(() => getRuntimeCidReq().cid > 0)
 
 const dockEnabled = computed(() => {
   const bodyVal = document?.body?.dataset?.chatDockEnabled
-  const v = window?.CHAMILO_CHAT_DOCK_ENABLED ?? window?.CHAT_DOCK_ENABLED ?? window?.CHAT_DOCKED_ENABLED ?? bodyVal
+  const v = window?.LIVELMS_CHAT_DOCK_ENABLED ?? window?.CHAT_DOCK_ENABLED ?? window?.CHAT_DOCKED_ENABLED ?? bodyVal
   if (v === undefined || v === null || v === "") return true
   if (typeof v === "string") return /^(1|true|on|yes)$/i.test(v)
   return !!v
@@ -758,30 +758,30 @@ function RG(candidates, fallback) {
 }
 
 const API = {
-  start: RG(["chat_api_start", "chamilo_core_chat_api_start"], "/account/chat/api/start"),
-  contacts: RG(["chat_api_contacts", "chamilo_core_chat_api_contacts"], "/account/chat/api/contacts"),
-  heartbeat: RG(["chat_api_heartbeat", "chamilo_core_chat_api_heartbeat"], "/account/chat/api/heartbeat"),
-  send: RG(["chat_api_send", "chamilo_core_chat_api_send"], "/account/chat/api/send"),
-  status: RG(["chat_api_status", "chamilo_core_chat_api_status"], "/account/chat/api/status"),
-  history: RG(["chat_api_history", "chamilo_core_chat_api_history"], "/account/chat/api/history"),
+  start: RG(["chat_api_start", "livelms_core_chat_api_start"], "/account/chat/api/start"),
+  contacts: RG(["chat_api_contacts", "livelms_core_chat_api_contacts"], "/account/chat/api/contacts"),
+  heartbeat: RG(["chat_api_heartbeat", "livelms_core_chat_api_heartbeat"], "/account/chat/api/heartbeat"),
+  send: RG(["chat_api_send", "livelms_core_chat_api_send"], "/account/chat/api/send"),
+  status: RG(["chat_api_status", "livelms_core_chat_api_status"], "/account/chat/api/status"),
+  history: RG(["chat_api_history", "livelms_core_chat_api_history"], "/account/chat/api/history"),
   history_since: RG(
-    ["chat_api_history_since", "chamilo_core_chat_api_history_since"],
+    ["chat_api_history_since", "livelms_core_chat_api_history_since"],
     "/account/chat/api/history_since",
   ),
-  preview: RG(["chat_api_preview", "chamilo_core_chat_api_preview"], "/account/chat/api/preview"),
-  presence: RG(["chat_api_presence", "chamilo_core_chat_api_presence"], "/account/chat/api/presence"),
-  ack: RG(["chat_api_ack", "chamilo_core_chat_api_ack"], "/account/chat/api/ack"),
-  video_signal: RG(["chat_api_video_signal", "chamilo_core_chat_api_video_signal"], "/account/chat/api/video/signal"),
+  preview: RG(["chat_api_preview", "livelms_core_chat_api_preview"], "/account/chat/api/preview"),
+  presence: RG(["chat_api_presence", "livelms_core_chat_api_presence"], "/account/chat/api/presence"),
+  ack: RG(["chat_api_ack", "livelms_core_chat_api_ack"], "/account/chat/api/ack"),
+  video_signal: RG(["chat_api_video_signal", "livelms_core_chat_api_video_signal"], "/account/chat/api/video/signal"),
   video_signals: RG(
-    ["chat_api_video_signals", "chamilo_core_chat_api_video_signals"],
+    ["chat_api_video_signals", "livelms_core_chat_api_video_signals"],
     "/account/chat/api/video/signals",
   ),
   tutor_context: RG(
-    ["chat_api_tutor_context", "chamilo_core_chat_api_tutor_context"],
+    ["chat_api_tutor_context", "livelms_core_chat_api_tutor_context"],
     "/account/chat/api/tutor_context",
   ),
-  tutor_reset: RG(["chat_api_tutor_reset", "chamilo_core_chat_api_tutor_reset"], "/account/chat/api/tutor/reset"),
-  tutor_save: RG(["chat_api_tutor_save", "chamilo_core_chat_api_tutor_save"], "/account/chat/api/tutor/save"),
+  tutor_reset: RG(["chat_api_tutor_reset", "livelms_core_chat_api_tutor_reset"], "/account/chat/api/tutor/reset"),
+  tutor_save: RG(["chat_api_tutor_save", "livelms_core_chat_api_tutor_save"], "/account/chat/api/tutor/save"),
 }
 
 /** ===== State ===== */

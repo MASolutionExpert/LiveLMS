@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Tauler de control';
-$strings['plugin_comment'] = "Tauler d'administració amb estadístiques segures de la plataforma Chamilo 2.";
+$strings['plugin_comment'] = "Tauler d'administració amb estadístiques segures de la plataforma LiveLMS 2.";
 $strings['PluginIsNotEnabled'] = 'El connector del tauler de control no està activat.';
 $strings['DashboardIntro'] = 'Aquest tauler de control mostra una visió general compacta de la plataforma.';
 $strings['BackToAdministration'] = "Torna a l'administració";
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Comptes actius i inactius de la plataforma.';
 $strings['ContentOverview'] = 'Visió general del contingut';
 $strings['ContentOverviewSubtitle'] = "Principals objectes d'aprenentatge disponibles a la plataforma.";
 $strings['StorageOverview'] = "Metadades d'emmagatzematge";
-$strings['StorageOverviewSubtitle'] = 'Fitxers rastrejats per les taules de recursos i actius de Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Fitxers rastrejats per les taules de recursos i actius de LiveLMS.';
 $strings['LearningPathsDescription'] = 'Itineraris formatius del curs';
 $strings['ExercisesDescription'] = 'Exercicis del curs';
 $strings['CoursesDescription'] = 'Cursos disponibles';

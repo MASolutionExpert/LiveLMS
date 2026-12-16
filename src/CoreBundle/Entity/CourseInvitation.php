@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\CourseInvitationRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\CourseInvitationRepository;
 
 /**
  * A pending or accepted course/session invitation sent to an email address.
@@ -21,7 +21,7 @@ use Doctrine\ORM\Mapping as ORM;
  * resourceId, which carries the one-time secret hash; this entity carries
  * what the hash actually grants.
  *
- * Course and session subscription are mutually exclusive in Chamilo (you can
+ * Course and session subscription are mutually exclusive in LiveLMS (you can
  * subscribe to a base course, or to a whole session, never "this course
  * within this session" as an independent action). So: when session is set,
  * it governs the subscribe action (whole-session invitation) and course (if
@@ -29,7 +29,7 @@ use Doctrine\ORM\Mapping as ORM;
  * invitation was sent from. When session is null, course governs a plain
  * course subscription.
  *
- * Pinned to the AccessUrl it was issued from (a Chamilo instance can host
+ * Pinned to the AccessUrl it was issued from (a LiveLMS instance can host
  * several separate portals on the same DB). Without this, a link sent from
  * portal A could be redeemed by opening it on portal B's domain, registering
  * the new account under the wrong portal — leaking cross-tenant data.

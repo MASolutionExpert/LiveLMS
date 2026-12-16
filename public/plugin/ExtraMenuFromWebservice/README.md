@@ -1,10 +1,10 @@
-# ExtraMenuFromWebservice for Chamilo 2
+# ExtraMenuFromWebservice for LiveLMS 2
 
-This plugin adds an optional extra menu to the Chamilo 2 sidebar.
+This plugin adds an optional extra menu to the LiveLMS 2 sidebar.
 
-## Chamilo 2 approach
+## LiveLMS 2 approach
 
-The old plugin injected raw HTML, CSS and JavaScript returned by a remote webservice. That is not aligned with the Chamilo 2 UI, because the main navigation is rendered by Vue.
+The old plugin injected raw HTML, CSS and JavaScript returned by a remote webservice. That is not aligned with the LiveLMS 2 UI, because the main navigation is rendered by Vue.
 
 This version uses this flow:
 
@@ -14,10 +14,10 @@ This version uses this flow:
 4. When the plugin is disabled, the key is set to `false`.
 5. When the plugin is uninstalled, the key is removed.
 6. The Vue sidebar loads `/plugin/ExtraMenuFromWebservice/menu.php` only when the menu entry is enabled.
-7. `menu.php` checks the current Chamilo user and plugin status.
+7. `menu.php` checks the current LiveLMS user and plugin status.
 8. The plugin calls the configured API Platform compatible endpoint.
 9. The response is normalized to safe menu items.
-10. Vue renders the menu using Chamilo/Tailwind classes.
+10. Vue renders the menu using LiveLMS/Tailwind classes.
 
 The plugin does not render arbitrary remote HTML/CSS/JS.
 
@@ -43,7 +43,7 @@ The key is managed automatically by the plugin lifecycle:
 
 ## Configuration
 
-Configure the plugin from the Chamilo plugin settings page.
+Configure the plugin from the LiveLMS plugin settings page.
 
 Recommended settings:
 
@@ -128,12 +128,12 @@ This is required in multi-URL installations and also avoids writing the sidebar 
 This repository includes a static test file that can be used to verify the sidebar rendering without an external webservice:
 
 ```text
-http://chamilo2.local/plugin/ExtraMenuFromWebservice/test-menu.json
+http://livelms.local/plugin/ExtraMenuFromWebservice/test-menu.json
 ```
 
 For a local test, configure the plugin with:
 
-- **API menu URL**: `http://chamilo2.local/plugin/ExtraMenuFromWebservice/test-menu.json`
+- **API menu URL**: `http://livelms.local/plugin/ExtraMenuFromWebservice/test-menu.json`
 - **Menu request mode**: `API Platform query parameters`
 - **Menu cache TTL**: `0` while testing, or clear the session after changing the menu URL
 - **HTTP request timeout**: `3`

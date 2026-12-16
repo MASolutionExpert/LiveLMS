@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
 use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 

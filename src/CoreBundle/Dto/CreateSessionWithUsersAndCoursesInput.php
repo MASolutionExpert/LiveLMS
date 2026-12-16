@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Dto;
+namespace LiveLMS\CoreBundle\Dto;
 
 use ApiPlatform\Metadata\ApiResource;
 use DateTime;

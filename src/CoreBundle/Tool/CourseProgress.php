@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CThematic;
 
 class CourseProgress extends AbstractTool implements ToolInterface
 {

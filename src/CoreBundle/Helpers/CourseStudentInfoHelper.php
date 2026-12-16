@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use Category;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -40,7 +40,7 @@ final class CourseStudentInfoHelper
     private static int $logCount = 0;
 
     /**
-     * Standard table in Chamilo 2 for resources visibility and placement.
+     * Standard table in LiveLMS 2 for resources visibility and placement.
      */
     private const string RESOURCE_LINK_TABLE = 'resource_link';
 
@@ -1015,7 +1015,7 @@ final class CourseStudentInfoHelper
      *
      * Safe and standard:
      * - Uses resource_link (no legacy content tables).
-     * - Uses track_e_lastaccess first (Chamilo-style tool access), then track_e_course_access as fallback.
+     * - Uses track_e_lastaccess first (LiveLMS-style tool access), then track_e_course_access as fallback.
      * - If anything fails, returns false.
      */
     private function computeHasNewContent(int $userId, Course $course, int $sessionId): bool
@@ -1087,7 +1087,7 @@ final class CourseStudentInfoHelper
      * Reads the last course access date for a user.
      *
      * Strategy:
-     * 1) track_e_lastaccess (tool-level, Chamilo-style)
+     * 1) track_e_lastaccess (tool-level, LiveLMS-style)
      * 2) track_e_course_access (fallback)
      */
     private function getLastCourseAccessDateTime(int $userId, int $courseId, int $sessionId): ?DateTimeImmutable

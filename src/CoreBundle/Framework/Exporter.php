@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Framework;
+namespace LiveLMS\CoreBundle\Framework;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
 use RuntimeException;
 use Sonata\Exporter\Handler;
 use Sonata\Exporter\Source\IteratorCallbackSourceIterator;

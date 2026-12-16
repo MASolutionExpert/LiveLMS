@@ -5,8 +5,8 @@
  * Script to restore some deleted documents
  */
 
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CItemProperty;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CItemProperty;
 die('Remove the "die()" statement on line '.__LINE__.' to execute this script'.PHP_EOL);
 require_once __DIR__.'/../../public/main/inc/global.inc.php';
 
@@ -25,7 +25,7 @@ $courseDirectory = api_get_path(SYS_COURSE_PATH).$course->getDirectory().'/docum
 
 $documents = $em
     ->createQuery(
-        'SELECT d FROM Chamilo\CourseBundle\Entity\CDocument d
+        'SELECT d FROM LiveLMS\CourseBundle\Entity\CDocument d
         WHERE d.cId = :cid AND d.path LIKE :path AND d.sessionId = 0'
     )
     ->setParameters(['cid' => (int) $cId, 'path' => $path])
@@ -37,7 +37,7 @@ header('Content-Type: text/plain');
 foreach ($documents as $document) {
     $properties = $em
         ->createQuery(
-            'SELECT i FROM Chamilo\CourseBundle\Entity\CItemProperty i
+            'SELECT i FROM LiveLMS\CourseBundle\Entity\CItemProperty i
             WHERE i.course = :course AND i.session IS NULL AND i.ref = :ref'
         )
         ->setParameters(['course' => $course, 'ref' => $document->getIid()])

@@ -5,8 +5,8 @@ declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
 // resetting the course id
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 $cidReset = true;
 

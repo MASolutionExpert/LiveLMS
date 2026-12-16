@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;

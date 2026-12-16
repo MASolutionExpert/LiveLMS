@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'تور';
-$strings['plugin_comment'] = 'این افزونه نحوه استفاده از Chamilo LMS شما را به افراد نشان می‌دهد. باید یک منطقه (مثل «header-right») را فعال کنید تا دکمه شروع تور نمایش داده شود.';
+$strings['plugin_comment'] = 'این افزونه نحوه استفاده از LiveLMS LMS شما را به افراد نشان می‌دهد. باید یک منطقه (مثل «header-right») را فعال کنید تا دکمه شروع تور نمایش داده شود.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'نمایش تور';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'شروع تور';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'به <b>Chamilo LMS 1.9.x</b> خوش آمدید';
+$strings['TheLogoStep'] = 'به <b>LiveLMS LMS 1.9.x</b> خوش آمدید';
 $strings['TheNavbarStep'] = 'نوار منو با لینک به بخش‌های اصلی پورتال';
 $strings['TheRightPanelStep'] = 'پنل نوار کناری';
 $strings['TheUserImageBlock'] = 'عکس پروفایل شما';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'برای فعال کردن پنل‌های داشبورد، ابتدا پنل‌های ممکن را در بخش مدیریت افزونه‌ها فعال کنید، سپس به اینجا برگردید و پنل‌هایی را که *شما* می‌خواهید در داشبورد ببینید انتخاب کنید.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'پنل مدیریت به شما اجازه مدیریت تمام منابع پورتال Chamilo را می‌دهد.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'پنل مدیریت به شما اجازه مدیریت تمام منابع پورتال LiveLMS را می‌دهد.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'بلوک کاربران به شما اجازه مدیریت تمام موارد مرتبط با کاربران را می‌دهد.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'بلوک دوره‌ها به شما دسترسی به ایجاد، ویرایش دوره و غیره می‌دهد. بلوک‌های دیگر نیز به کاربردهای خاص اختصاص دارند.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'این بلوک به ویژگی‌های
 $strings['tour_admin_security_title'] = 'امنیت';
 $strings['tour_admin_security_content'] = 'از این بخش برای بررسی تلاش‌های ورود، گزارش‌های مرتبط با امنیت و ابزارهای امنیتی اضافی موجود در پلتفرم استفاده کنید.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'این بلوک مراجع رسمی Chamilo، راهنماهای کاربر، انجمن‌ها، منابع نصب و لینک‌های ارائه‌دهندگان خدمات و اطلاعات پروژه را فراهم می‌کند.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'این بلوک مراجع رسمی LiveLMS، راهنماهای کاربر، انجمن‌ها، منابع نصب و لینک‌های ارائه‌دهندگان خدمات و اطلاعات پروژه را فراهم می‌کند.';
 
 $strings['tour_admin_health_check_title'] = 'بررسی سلامت';
 $strings['tour_admin_health_check_content'] = 'این بخش با فهرست کردن بررسی‌های محیطی، مسیرهای قابل نوشتن و هشدارهای مهم نصب، به شما در بررسی سلامت فنی پلتفرم کمک می‌کند.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'بررسی نسخه';
 $strings['tour_admin_version_check_content'] = 'از این بلوک برای ثبت پورتال خود و فعال‌سازی ویژگی‌های بررسی نسخه و گزینه‌های فهرست‌بندی عمومی پلتفرم استفاده کنید.';
 
 $strings['tour_admin_professional_support_title'] = 'پشتیبانی حرفه‌ای';
-$strings['tour_admin_professional_support_content'] = 'این بلوک نحوه تماس با ارائه‌دهندگان رسمی Chamilo برای مشاوره، میزبانی، آموزش و پشتیبانی توسعه سفارشی را توضیح می‌دهد.';
+$strings['tour_admin_professional_support_content'] = 'این بلوک نحوه تماس با ارائه‌دهندگان رسمی LiveLMS برای مشاوره، میزبانی، آموزش و پشتیبانی توسعه سفارشی را توضیح می‌دهد.';
 
-$strings['tour_admin_news_title'] = 'اخبار Chamilo';
-$strings['tour_admin_news_content'] = 'این بخش اخبار و اطلاعیه‌های اخیر پروژه Chamilo را نمایش می‌دهد.';
+$strings['tour_admin_news_title'] = 'اخبار LiveLMS';
+$strings['tour_admin_news_content'] = 'این بخش اخبار و اطلاعیه‌های اخیر پروژه LiveLMS را نمایش می‌دهد.';
 
 $strings['tour_home_topbar_logo_title'] = 'لوگوی پلتفرم';
 $strings['tour_home_topbar_logo_content'] = 'این لوگو شما را به صفحهٔ اصلی پلتفرم بازمی‌گرداند.';

@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Login;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,7 +23,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class LoginInitUserTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -43,7 +43,7 @@ final class LoginInitUserTest extends KernelTestCase
         self::getContainer()->get('security.token_storage')->setToken(
             new UsernamePasswordToken($user, 'main', $user->getRoles())
         );
-        ChamiloSession::write('_user', ['user_id' => $user->getId(), 'status' => $user->getStatus(), 'uidReset' => true]);
+        LiveLMSSession::write('_user', ['user_id' => $user->getId(), 'status' => $user->getStatus(), 'uidReset' => true]);
     }
 
     public function testTheLegacySessionIsFilledWithTheDataOfTheUser(): void
@@ -56,12 +56,12 @@ final class LoginInitUserTest extends KernelTestCase
 
         Login::init_user($user->getId(), true);
 
-        $sessionUser = ChamiloSession::read('_user');
+        $sessionUser = LiveLMSSession::read('_user');
         $this->assertSame($user->getId(), $sessionUser['user_id']);
         $this->assertSame($user->getFirstname(), $sessionUser['firstName']);
         $this->assertSame($user->getLastname(), $sessionUser['lastName']);
         $this->assertSame(1, (int) $sessionUser['status']);
-        $this->assertFalse(ChamiloSession::read('is_platformAdmin'));
+        $this->assertFalse(LiveLMSSession::read('is_platformAdmin'));
     }
 
     public function testAUserWithoutAnyLoginIsStillInitialised(): void
@@ -71,7 +71,7 @@ final class LoginInitUserTest extends KernelTestCase
 
         Login::init_user($user->getId(), true);
 
-        $this->assertSame($user->getFirstname(), ChamiloSession::read('_user')['firstName']);
+        $this->assertSame($user->getFirstname(), LiveLMSSession::read('_user')['firstName']);
     }
 
     public function testAnAdministratorIsFlaggedAsPlatformAdmin(): void
@@ -81,6 +81,6 @@ final class LoginInitUserTest extends KernelTestCase
 
         Login::init_user($admin->getId(), true);
 
-        $this->assertTrue(ChamiloSession::read('is_platformAdmin'));
+        $this->assertTrue(LiveLMSSession::read('is_platformAdmin'));
     }
 }

@@ -1,13 +1,13 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMSSession as Session;
 use Doctrine\ORM\NoResultException;
 use Doctrine\ORM\QueryBuilder;
 use Knp\Component\Pager\Paginator;
@@ -807,7 +807,7 @@ function getQuestions(
 
         $existsQuestionLink = $entityManager->createQueryBuilder();
         $existsQuestionLink->select('1')
-            ->from(\Chamilo\CoreBundle\Entity\ResourceLink::class, 'rl')
+            ->from(\LiveLMS\CoreBundle\Entity\ResourceLink::class, 'rl')
             ->where('rl.resourceNode = rn')
             ->andWhere('IDENTITY(rl.course) = :courseId');
         applyActiveResourceLinkConstraints($existsQuestionLink, 'rl', $sessionId, true);

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -14,17 +14,17 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\Controller\Api\CreateCGlossaryCategoryAction;
-use Chamilo\CoreBundle\Controller\Api\DeleteCGlossaryCategoryAction;
-use Chamilo\CoreBundle\Controller\Api\GetGlossaryCategoryCollectionController;
-use Chamilo\CoreBundle\Controller\Api\UpdateCGlossaryCategoryAction;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CourseBundle\Repository\CGlossaryCategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateCGlossaryCategoryAction;
+use LiveLMS\CoreBundle\Controller\Api\DeleteCGlossaryCategoryAction;
+use LiveLMS\CoreBundle\Controller\Api\GetGlossaryCategoryCollectionController;
+use LiveLMS\CoreBundle\Controller\Api\UpdateCGlossaryCategoryAction;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CourseBundle\Repository\CGlossaryCategoryRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Uid\Uuid;
@@ -68,7 +68,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Delete(
             uriTemplate: '/glossary_categories/{iid}',
             controller: DeleteCGlossaryCategoryAction::class,
-            security: 'is_granted(\'DELETE\', object."resourceNode")',
+            security: 'is_granted(\'DELETE\', object.resourceNode)',
             deserialize: false,
             write: false,
         ),

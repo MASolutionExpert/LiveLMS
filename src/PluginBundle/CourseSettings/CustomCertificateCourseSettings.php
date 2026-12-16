@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CourseSettings;
+namespace LiveLMS\PluginBundle\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\State\CourseSettings\AbstractCourseSettingsPlugin;
-use Chamilo\CoreBundle\State\CourseSettings\CourseSettingsPluginStore;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\State\CourseSettings\AbstractCourseSettingsPlugin;
+use LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsPluginStore;
 
 final class CustomCertificateCourseSettings extends AbstractCourseSettingsPlugin
 {

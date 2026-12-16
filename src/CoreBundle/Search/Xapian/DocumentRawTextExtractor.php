@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Search\Xapian;
+namespace LiveLMS\CoreBundle\Search\Xapian;
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\AiProvider\AiSearchMediaTextProviderInterface;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\AiProvider\AiSearchMediaTextProviderInterface;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Symfony\Component\Process\Process;
 use Throwable;
 use ZipArchive;

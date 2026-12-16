@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Uzdevumi';
 $strings['KeySetUrlJwks'] = 'Atslēgu kopas URL (jwks)';
 $strings['NoData'] = 'Nav datu';
 $strings['ToolProvider'] = 'Rīka sniedzējs';
-$strings['ConnectionDetailsHelp'] = 'Izmantojiet šīs vērtības, lai reģistrētu šo Chamilo rīku savā ārējā LTI 1.3 platformā.';
+$strings['ConnectionDetailsHelp'] = 'Izmantojiet šīs vērtības, lai reģistrētu šo LiveLMS rīku savā ārējā LTI 1.3 platformā.';

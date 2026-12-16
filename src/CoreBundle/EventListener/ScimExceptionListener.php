@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Controller\Scim\AbstractScimController;
-use Chamilo\CoreBundle\Exception\ScimException;
+use LiveLMS\CoreBundle\Controller\Scim\AbstractScimController;
+use LiveLMS\CoreBundle\Exception\ScimException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;

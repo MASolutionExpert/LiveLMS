@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Api;
+namespace LiveLMS\Tests\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Controller\Api\ExportCLinksAction;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Controller\Api\ExportCLinksAction;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use ReflectionProperty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -25,7 +25,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 final class ExportCLinksActionTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const MARKER = 'LINK_CATEGORY_LOCAL_FILE_MARKER';
 

@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\GradebookResult;
-use Chamilo\LtiBundle\Entity\LineItem;
+use LiveLMS\CoreBundle\Entity\GradebookResult;
+use LiveLMS\LtiBundle\Entity\LineItem;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
 use Doctrine\ORM\TransactionRequiredException;
@@ -101,7 +101,7 @@ class LtiResultsResource extends LtiAdvantageServiceResource
         $limit = (int) $limit;
         $page = (int) $page;
 
-        $dql = 'SELECT r FROM Chamilo\CoreBundle\Entity\GradebookResult r WHERE r.evaluation = :id';
+        $dql = 'SELECT r FROM LiveLMS\CoreBundle\Entity\GradebookResult r WHERE r.evaluation = :id';
         $parameters = ['id' => $this->lineItem->getEvaluation()->getId()];
 
         if ($userId) {
@@ -176,7 +176,7 @@ class LtiResultsResource extends LtiAdvantageServiceResource
 
         $em = Database::getManager();
 
-        $dql = 'SELECT COUNT(r) FROM Chamilo\CoreBundle\Entity\GradebookResult r WHERE r.evaluation = :id';
+        $dql = 'SELECT COUNT(r) FROM LiveLMS\CoreBundle\Entity\GradebookResult r WHERE r.evaluation = :id';
         $parameters = ['id' => $this->lineItem->getEvaluation()->getId()];
 
         if ($userId) {

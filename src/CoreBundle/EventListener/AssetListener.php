@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
 use Vich\UploaderBundle\Event\Event;
 
 class AssetListener

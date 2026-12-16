@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
 use LegalManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -26,7 +26,7 @@ use const STDERR;
  */
 final class LegalTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const LANG_A = 900001;
     private const LANG_B = 900002;
@@ -213,7 +213,7 @@ final class LegalTier3CharacterizationTest extends KernelTestCase
             '1',
             (string) $this->conn()->fetchOne('SELECT profile_completed FROM user WHERE id = ?', [$user->getId()])
         );
-        $this->assertSame([], ChamiloSession::read('profile_completed_result'));
+        $this->assertSame([], LiveLMSSession::read('profile_completed_result'));
     }
 
     public function testSendLegalLeavesTheProfileAloneWhenTheSettingIsOff(): void

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Installer;
+namespace LiveLMS\CoreBundle\Installer;
 
 use Doctrine\DBAL\Connection;
 use Throwable;
 
 use const PHP_VERSION;
 
-/** PostgreSQL-only database requirements and checks for the Chamilo installer. */
+/** PostgreSQL-only database requirements and checks for the LiveLMS installer. */
 final class InstallerDatabase
 {
     public const POSTGRESQL = 'postgresql';
@@ -34,7 +34,7 @@ final class InstallerDatabase
 
     public static function packageHint(string $phpVersion = PHP_VERSION): string
     {
-        $branch = implode('.', array_slice(explode('.', $phpVersion), 0, 2));
+        $branch = implode('.', \array_slice(explode('.', $phpVersion), 0, 2));
 
         return 'php'.$branch.'-pgsql';
     }
@@ -51,7 +51,7 @@ final class InstallerDatabase
             return null;
         }
 
-        return sprintf(
+        return \sprintf(
             'The PHP extension pdo_pgsql is not available. On Debian or Ubuntu, install %s and restart the web server.',
             self::packageHint($phpVersion)
         );
@@ -59,7 +59,7 @@ final class InstallerDatabase
 
     public static function citextRequiredMessage(string $detail = ''): string
     {
-        return 'The PostgreSQL citext extension is required. Install the PostgreSQL contrib package and allow the Chamilo database owner to run CREATE EXTENSION citext.'
+        return 'The PostgreSQL citext extension is required. Install the PostgreSQL contrib package and allow the LiveLMS database owner to run CREATE EXTENSION citext.'
             .('' !== $detail ? ' Server answer: '.$detail : '');
     }
 

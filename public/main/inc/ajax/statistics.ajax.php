@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
 use League\Flysystem\FilesystemOperator;
 
 /**
@@ -226,7 +226,7 @@ switch ($action) {
         // Give a JSON array to the stats page main/admin/statistics/index.php
         // for global tools usage (number of clicks)
         $list = [];
-        $palette = ChamiloHelper::getColorPalette(true, true);
+        $palette = LiveLMSHelper::getColorPalette(true, true);
         if ('tools_usage' == $action) {
             $statsName = 'Tools';
             $all = Statistics::getToolsStats();
@@ -237,7 +237,7 @@ switch ($action) {
             // total amount of courses
             $all = [];
             foreach ($categories as $category) {
-                /* @var Chamilo\CoreBundle\Entity\CourseCategory $category */
+                /* @var LiveLMS\CoreBundle\Entity\CourseCategory $category */
                 $all[$category->getTitle()] = $category->getCourses()->count();
             }
         } elseif ('courses_by_language' == $action) {
@@ -262,7 +262,7 @@ switch ($action) {
             $countInvisible = isset($_GET['count_invisible']) ? (int) $_GET['count_invisible'] : null;
             $all = [];
             foreach ($categories as $category) {
-                /* @var Chamilo\CoreBundle\Entity\CourseCategory $category */
+                /* @var LiveLMS\CoreBundle\Entity\CourseCategory $category */
                 $code = $category->getCode();
                 $name = $category->getTitle();
                 $name = str_replace(get_lang('Department'), '', $name);
@@ -280,7 +280,7 @@ switch ($action) {
             $countInvisible = isset($_GET['count_invisible']) ? (int) $_GET['count_invisible'] : null;
             $all = [];
             foreach ($categories as $category) {
-                /* @var Chamilo\CoreBundle\Entity\CourseCategory $category */
+                /* @var LiveLMS\CoreBundle\Entity\CourseCategory $category */
                 $code = $category->getCode();
                 $name = $category->getTitle();
                 $name = str_replace(get_lang('Department'), '', $name);
@@ -312,7 +312,7 @@ switch ($action) {
         break;
     case 'users_active':
         $list = [];
-        $palette = ChamiloHelper::getColorPalette(true, true);
+        $palette = LiveLMSHelper::getColorPalette(true, true);
 
         $statsName = 'Number of users';
         $filter = isset($_REQUEST['filter']) && in_array($_REQUEST['filter'], ['active', 'status', 'language', 'language_cible', 'age', 'career', 'contract', 'certificate'], true)
@@ -635,7 +635,7 @@ switch ($action) {
         // Close the session as we don't need it any further
         session_write_close();
         $list = [];
-        $palette = ChamiloHelper::getColorPalette(true, true);
+        $palette = LiveLMSHelper::getColorPalette(true, true);
 
         $statsName = 'Number of users';
         $filter = isset($_REQUEST['filter']) && in_array($_REQUEST['filter'], ['category', 'status', 'language', 'course_in_session'], true)

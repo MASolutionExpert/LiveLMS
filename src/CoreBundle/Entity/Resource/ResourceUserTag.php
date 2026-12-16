@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity\Resource;
+namespace LiveLMS\CoreBundle\Entity\Resource;
 
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use LiveLMS\CoreBundle\Entity\User;
 
 #[ORM\Table(name: 'resource_user_tag')]
 #[ORM\Entity]

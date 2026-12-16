@@ -7,7 +7,7 @@ export const usePlatformConfig = defineStore("platformConfig", () => {
   const settings = ref([])
   const studentView = ref("teacherview")
   const plugins = ref([])
-  const visualTheme = ref("chamilo")
+  const visualTheme = ref("livelms")
   // The image at the bottom of the pages of each slot, null when the administrator removed it
   const pageBackgrounds = ref({})
   const oauth2Providers = ref([])

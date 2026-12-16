@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\ErrorHandler\ErrorRenderer\ErrorRendererInterface;
@@ -55,7 +55,7 @@ class ErrorController
             if ('html' === $format) {
                 try {
                     $content = $this->twig->render(
-                        '@ChamiloCore/Layout/no_layout.html.twig',
+                        '@LiveLMSCore/Layout/no_layout.html.twig',
                         [
                             'exception' => $exception,
                             'content' => '',
@@ -68,7 +68,7 @@ class ErrorController
                     error_log('Falling back to the minimal error page: '.$renderFailure->getMessage());
 
                     $content = $this->twig->render(
-                        '@ChamiloCore/Exception/minimal.html.twig',
+                        '@LiveLMSCore/Exception/minimal.html.twig',
                         ['status_code' => $statusCode]
                     );
                 }

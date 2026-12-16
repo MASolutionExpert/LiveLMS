@@ -1,8 +1,8 @@
 <?php
 /* See license terms in /license.txt */
 
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\Finder\Finder;
 use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
@@ -179,7 +179,7 @@ class AppPlugin
     }
 
     /**
-     * Returns a list of all official (delivered with the Chamilo package)
+     * Returns a list of all official (delivered with the LiveLMS package)
      * plugins. This list is maintained manually and updated with every new
      * release to avoid hacking.
      *
@@ -205,7 +205,7 @@ class AppPlugin
             'Dictionary',
             'EmbedRegistry',
             'ExerciseSignature',
-            'ExtAuthChamiloLogoutButtonBehaviour',
+            'ExtAuthLiveLMSLogoutButtonBehaviour',
             'ExternalNotificationConnect',
             'ExtraMenuFromWebservice',
             'GoogleMaps',

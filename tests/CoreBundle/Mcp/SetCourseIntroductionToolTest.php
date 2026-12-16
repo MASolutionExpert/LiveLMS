@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Mcp;
+namespace LiveLMS\Tests\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\CToolIntroHelper;
-use Chamilo\CoreBundle\Mcp\SetCourseIntroductionTool;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Service\Document\CourseDocumentContentService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CToolIntro;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\CToolIntroHelper;
+use LiveLMS\CoreBundle\Mcp\SetCourseIntroductionTool;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Service\Document\CourseDocumentContentService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Mcp\Exception\ToolCallException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -25,7 +25,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class SetCourseIntroductionToolTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreatesTheIntroductionThenReplacesItInPlace(): void
     {
@@ -124,7 +124,7 @@ final class SetCourseIntroductionToolTest extends KernelTestCase
         self::assertSame(
             '<p>Session</p>',
             $helper->getCurrentIntro($course, 'course_homepage', $session)->getIntroText(),
-            'Inside the session, the session introduction is the one Chamilo shows.'
+            'Inside the session, the session introduction is the one LiveLMS shows.'
         );
         self::assertSame('<p>Base</p>', $helper->getCurrentIntro($course, 'course_homepage', null)->getIntroText());
     }

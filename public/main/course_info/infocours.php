@@ -2,17 +2,17 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Helpers\FormatHelper;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Helpers\FormatHelper;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
-use Chamilo\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Course;
 
 /**
  * Code to display the course settings form (for the course admin)
@@ -292,7 +292,7 @@ $form->applyFilter('department_url', 'html_filter');
 
 // Room.
 $em = Database::getManager();
-$roomCount = $em->getRepository(\Chamilo\CoreBundle\Entity\Room::class)->count([]);
+$roomCount = $em->getRepository(\LiveLMS\CoreBundle\Entity\Room::class)->count([]);
 if ($roomCount > 0) {
     $roomOptions = [];
     $courseEntity = api_get_course_entity();
@@ -2495,7 +2495,7 @@ if ($form->validate()) {
                 Display::addFlash(
                     Display::return_message(
                         get_lang(
-                            'Sorry, this installation has an active courses limit, which has now been reached. You can still create new courses, but only if you hide/disable at least one existing active course. To do this, edit a course from the administration courses list, and change the visibility to \'hidden\', then try creating this course again. To increase the maximum number of active courses allowed on this Chamilo installation, please contact your hosting provider or, if available, upgrade to a superior hosting plan.'
+                            'Sorry, this installation has an active courses limit, which has now been reached. You can still create new courses, but only if you hide/disable at least one existing active course. To do this, edit a course from the administration courses list, and change the visibility to \'hidden\', then try creating this course again. To increase the maximum number of active courses allowed on this LiveLMS installation, please contact your hosting provider or, if available, upgrade to a superior hosting plan.'
                         )
                     )
                 );
@@ -2568,9 +2568,9 @@ if ($form->validate()) {
     // Persist main course entity
     $courseLanguageId = (int) api_get_language_id($updateValues['course_language']);
     $courseLanguage = $courseLanguageId > 0
-        ? Database::getManager()->find(\Chamilo\CoreBundle\Entity\Language::class, $courseLanguageId)
+        ? Database::getManager()->find(\LiveLMS\CoreBundle\Entity\Language::class, $courseLanguageId)
         : null;
-    if ($courseLanguage instanceof \Chamilo\CoreBundle\Entity\Language) {
+    if ($courseLanguage instanceof \LiveLMS\CoreBundle\Entity\Language) {
         $courseEntity->setCourseLanguageEntity($courseLanguage);
     }
 
@@ -2586,7 +2586,7 @@ if ($form->validate()) {
         ->setRegistrationCode($updateValues['course_registration_password']);
 
     if (!empty($updateValues['room_id'])) {
-        $room = $em->find(\Chamilo\CoreBundle\Entity\Room::class, (int) $updateValues['room_id']);
+        $room = $em->find(\LiveLMS\CoreBundle\Entity\Room::class, (int) $updateValues['room_id']);
         $courseEntity->setRoom($room ?: null);
     } else {
         $courseEntity->setRoom(null);

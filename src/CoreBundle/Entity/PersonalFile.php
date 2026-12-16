@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -22,15 +22,15 @@ use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\Serializer\Filter\PropertyFilter;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CreatePersonalFileAction;
-use Chamilo\CoreBundle\Controller\Api\UpdatePersonalFileAction;
-use Chamilo\CoreBundle\Entity\Listener\ResourceListener;
-use Chamilo\CoreBundle\Repository\Node\PersonalFileRepository;
-use Chamilo\CoreBundle\State\CopyDocumentToPersonalFileProcessor;
-use Chamilo\CoreBundle\State\DocumentProvider;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use LiveLMS\CoreBundle\Controller\Api\CreatePersonalFileAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdatePersonalFileAction;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceListener;
+use LiveLMS\CoreBundle\Repository\Node\PersonalFileRepository;
+use LiveLMS\CoreBundle\State\CopyDocumentToPersonalFileProcessor;
+use LiveLMS\CoreBundle\State\DocumentProvider;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -48,7 +48,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             deserialize: false
         ),
         new Get(security: "is_granted('VIEW', object.resourceNode)"),
-        new Delete(security: 'is_granted(\'DELETE\', object."resourceNode")'),
+        new Delete(security: 'is_granted(\'DELETE\', object.resourceNode)'),
         new Post(
             controller: CreatePersonalFileAction::class,
             openapi: new Operation(

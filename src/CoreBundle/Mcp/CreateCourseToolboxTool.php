@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
-use Chamilo\CoreBundle\Service\Toolbox\ToolboxApplicationService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
+use LiveLMS\CoreBundle\Service\Toolbox\ToolboxApplicationService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -30,7 +30,7 @@ final readonly class CreateCourseToolboxTool
      */
     #[McpTool(
         name: 'create_course_toolbox',
-        description: 'Create an AI-generated interactive educational application in a course Toolbox. Chamilo generates a sandboxed SCORM 1.2 package, stores version 1 and keeps it draft unless publish is true.',
+        description: 'Create an AI-generated interactive educational application in a course Toolbox. LiveLMS generates a sandboxed SCORM 1.2 package, stores version 1 and keeps it draft unless publish is true.',
     )]
     public function createCourseToolbox(
         int $courseId,
@@ -77,7 +77,7 @@ final readonly class CreateCourseToolboxTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The Toolbox application could not be created because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The Toolbox application could not be created because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 

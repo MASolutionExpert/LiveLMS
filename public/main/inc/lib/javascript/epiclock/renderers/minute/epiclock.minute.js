@@ -2,7 +2,7 @@
  *  minute countdown renderer for epiclock
  *
  *  Copyright (c) Eric Garside
- *  Copyright (c) Chamilo team
+ *  Copyright (c) LiveLMS team
  *  Dual licensed under:
  *      MIT: http://www.opensource.org/licenses/mit-license.php
  *      GPLv3: http://www.opensource.org/licenses/gpl-3.0.html

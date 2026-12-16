@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Interfaces;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Interfaces;
 
 /**
  * Interface ExtractorInterface.

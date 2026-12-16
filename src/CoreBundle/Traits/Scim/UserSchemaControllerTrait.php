@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Traits\Scim;
+namespace LiveLMS\CoreBundle\Traits\Scim;
 
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -27,7 +27,7 @@ trait UserSchemaControllerTrait
                     'name' => 'id',
                     'type' => 'string',
                     'multiValued' => false,
-                    'description' => 'Unique identifier for the resource as defined by Chamilo.',
+                    'description' => 'Unique identifier for the resource as defined by LiveLMS.',
                     'required' => true,
                     'caseExact' => true,
                     'mutability' => 'readOnly',
@@ -49,7 +49,7 @@ trait UserSchemaControllerTrait
                     'name' => 'userName',
                     'type' => 'string',
                     'multiValued' => false,
-                    'description' => 'Unique identifier for the User, typically used by the user to directly authenticate to Chamilo.',
+                    'description' => 'Unique identifier for the User, typically used by the user to directly authenticate to LiveLMS.',
                     'required' => true,
                     'caseExact' => false,
                     'mutability' => 'readWrite',

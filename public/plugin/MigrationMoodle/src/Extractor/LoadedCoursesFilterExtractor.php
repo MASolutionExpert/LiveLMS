@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Extractor;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Extractor;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\CoursesTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CoursesTask;
 
 /**
  * Class LoadedCoursesFilterExtractor.
  *
  * Extractor for course already extracted and loaded.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Extractor
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Extractor
  */
 class LoadedCoursesFilterExtractor extends FilterExtractor
 {

@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\LtiBundle\Entity;
+namespace LiveLMS\LtiBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
 
 #[ORM\Table(name: 'lti_lineitem')]
 #[ORM\Entity]

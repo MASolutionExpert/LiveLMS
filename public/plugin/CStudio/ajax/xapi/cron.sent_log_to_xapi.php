@@ -10,7 +10,7 @@ if ('cli' !== \PHP_SAPI) {
 
 require_once __DIR__.'/../../0_dal/dal.global_lib.php';
 
-require_once __DIR__.'/../../0_dal/dal.chamilo_object.php';
+require_once __DIR__.'/../../0_dal/dal.livelms_object.php';
 
 require_once __DIR__.'/../../0_dal/dal.vdatabase.php';
 $VDB = new VirtualDatabase();

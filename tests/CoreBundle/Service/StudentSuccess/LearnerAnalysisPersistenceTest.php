@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\Tests\CoreBundle\Service\StudentSuccess;
 
-use Chamilo\CoreBundle\Controller\StudentSuccessLearnerUsageController;
-use Chamilo\CoreBundle\Repository\StudentSuccessLearnerAnalysisRepository as History;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Controller\StudentSuccessLearnerUsageController;
+use LiveLMS\CoreBundle\Repository\StudentSuccessLearnerAnalysisRepository as History;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -20,7 +20,7 @@ use const PHP_URL_HOST;
 
 final class LearnerAnalysisPersistenceTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     public function testAcceptingTheNoticeAgainReplacesTheVersionAndDateOfTheSameContext(): void

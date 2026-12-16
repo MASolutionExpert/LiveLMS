@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataTransformer;
+namespace LiveLMS\CoreBundle\DataTransformer;
 
-use Chamilo\CoreBundle\ApiResource\CourseTool;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Service\CourseToolCustomizationService;
-use Chamilo\CoreBundle\Tool\AbstractTool;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\CoreBundle\Traits\CourseFromRequestTrait;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\CourseTool;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Service\CourseToolCustomizationService;
+use LiveLMS\CoreBundle\Tool\AbstractTool;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\CoreBundle\Traits\CourseFromRequestTrait;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 class CourseToolDataTranformer

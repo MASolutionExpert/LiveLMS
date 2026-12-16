@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\PluginBundle\UserRemoteService\UserRemoteService;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\PluginBundle\UserRemoteService\UserRemoteService;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Types\Types;
 

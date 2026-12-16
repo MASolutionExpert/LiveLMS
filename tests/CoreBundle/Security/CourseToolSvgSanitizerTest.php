@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Security\CourseToolSvgSanitizer;
 use DOMDocument;
+use LiveLMS\CoreBundle\Security\CourseToolSvgSanitizer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

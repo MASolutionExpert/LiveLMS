@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\CoreBundle\ApiResource\Mobile;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\State\Mobile\MobileMessageRecipientProvider;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\State\Mobile\MobileMessageRecipientProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

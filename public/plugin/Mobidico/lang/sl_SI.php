@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Nazaj na predmet';
 $strings['OpenMobidico'] = 'Odpri Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico je pripravljen';
 $strings['MobidicoReadySubtitle'] = 'Vaša seja zunanjega slovarja je pripravljena.';
-$strings['MobidicoLaunchDescription'] = 'Uporabite gumb za odprtje Mobidico v novem zavihku. Seja je ustvarjena za vašega uporabnika Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Uporabite gumb za odprtje Mobidico v novem zavihku. Seja je ustvarjena za vašega uporabnika LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Če se nov zavihek ne odpre samodejno, dovolite pojavna okna za to spletno mesto ali uporabite zgornji gumb.';

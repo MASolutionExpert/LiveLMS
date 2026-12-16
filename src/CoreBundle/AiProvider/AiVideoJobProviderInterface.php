@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
 interface AiVideoJobProviderInterface extends AiVideoProviderInterface
 {

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * A manager role grants access to another user's tracking only for the users that
@@ -18,7 +18,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 final class UserTrackingMetricApiSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const string URI = '/api/tracking/user_gradebook_result_in_course_and_session';
 

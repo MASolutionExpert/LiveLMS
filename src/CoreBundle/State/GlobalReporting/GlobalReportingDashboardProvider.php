@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\GlobalReporting;
+namespace LiveLMS\CoreBundle\State\GlobalReporting;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\GlobalReporting\GlobalReportingDashboard;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingContextResolver;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingQueryService;
+use LiveLMS\CoreBundle\ApiResource\GlobalReporting\GlobalReportingDashboard;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingContextResolver;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingQueryService;
 
 use const PHP_SESSION_ACTIVE;
 

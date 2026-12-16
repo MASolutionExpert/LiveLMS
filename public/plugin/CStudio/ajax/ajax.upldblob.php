@@ -8,8 +8,8 @@ declare(strict_types=1);
  * @version 18/05/2024
  */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Upload\AntivirusGuard;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusGuard;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use League\Flysystem\FilesystemOperator;
 

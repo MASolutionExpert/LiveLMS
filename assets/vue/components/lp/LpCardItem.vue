@@ -24,7 +24,7 @@ const props = defineProps({
   canReorder: { type: Boolean, default: false },
   canExportScorm: { type: Boolean, default: false },
   canExportPdf: { type: Boolean, default: false },
-  canExportChamilo: { type: Boolean, default: false },
+  canExportLiveLMS: { type: Boolean, default: false },
   canAutoLaunch: { type: Boolean, default: false },
   canCopy: { type: Boolean, default: false },
   canCopyScorm: { type: Boolean, default: false },
@@ -33,7 +33,7 @@ const props = defineProps({
   ringValue: { type: Function, required: true },
   buildDates: { type: Function, required: true },
 })
-const emit = defineEmits(["export-chamilo", "export-pdf", "management-changed", "visibility-changed"])
+const emit = defineEmits(["export-livelms", "export-pdf", "management-changed", "visibility-changed"])
 
 const routeCtx = computed(() => ({
   cid: Number(route.query?.cid ?? 0) || undefined,
@@ -582,12 +582,12 @@ const progressTextClass = computed(() =>
                   {{ t("Export as SCORM (offline)") }}
                 </BaseAppLink>
                 <button
-                  v-if="canExportChamilo"
+                  v-if="canExportLiveLMS"
                   class="block w-full whitespace-nowrap rounded px-3 py-2 text-start hover:bg-gray-15 md:hidden"
                   type="button"
-                  @click="emit('export-chamilo', lp)"
+                  @click="emit('export-livelms', lp)"
                 >
-                  {{ t("Export to Chamilo format") }}
+                  {{ t("Export to LiveLMS format") }}
                 </button>
                 <button
                   v-if="canUpdateScorm && !isCStudioLearningPath"
@@ -772,13 +772,13 @@ const progressTextClass = computed(() =>
         />
 
         <BaseButton
-          v-if="canExportChamilo"
-          :label="t('Export to Chamilo format')"
+          v-if="canExportLiveLMS"
+          :label="t('Export to LiveLMS format')"
           icon="download"
           only-icon
           size="small"
           type="tertiary-alternative-text"
-          @click="emit('export-chamilo', lp)"
+          @click="emit('export-livelms', lp)"
         />
 
         <BaseButton

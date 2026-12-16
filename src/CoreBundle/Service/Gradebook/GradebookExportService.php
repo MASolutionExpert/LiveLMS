@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookEvaluationResults;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookLearnerReport;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookReport;
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DOMDocument;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookEvaluationResults;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookLearnerReport;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookReport;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;

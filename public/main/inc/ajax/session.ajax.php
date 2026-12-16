@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Responses to AJAX calls.
@@ -338,7 +338,7 @@ switch ($action) {
                     $row = [];
                     $row[] = DocumentManager::build_document_icon_tag($documentData['filetype'], $documentData['path']);
                     $row[] = Display::url($documentData['title'], $downloadUrl);
-                    $row[] = \Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize($documentData['size']);
+                    $row[] = \LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize($documentData['size']);
                     $row[] = date_to_str_ago($documentData['lastedit_date']).PHP_EOL
                         .'<div class="muted"><small>'
                         .api_get_local_time($documentData['lastedit_date'])

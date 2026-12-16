@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
-use Chamilo\CoreBundle\Service\Security\AtRestKeyVerifier;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\AtRestKeyVerifier;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -16,7 +16,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:security:initialize-at-rest-key',
+    name: 'livelms:security:initialize-at-rest-key',
     description: 'Provision the private data-at-rest encryption key without replacing existing keys.',
 )]
 final class InitializeAtRestKeyCommand extends Command

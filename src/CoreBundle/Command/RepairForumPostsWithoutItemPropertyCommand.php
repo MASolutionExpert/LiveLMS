@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -25,7 +25,7 @@ use const ENT_HTML5;
 use const ENT_QUOTES;
 
 #[AsCommand(
-    name: 'chamilo:migration:repair-forum-posts-without-item-property',
+    name: 'livelms:migration:repair-forum-posts-without-item-property',
     description: 'Repairs visible legacy forum posts that still have no resource node but have a valid migrated thread.',
 )]
 final class RepairForumPostsWithoutItemPropertyCommand extends Command

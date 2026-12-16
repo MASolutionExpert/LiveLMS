@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Entity\OAuthAccessToken;
-use Chamilo\CoreBundle\Entity\OAuthAuthorizationCode;
-use Chamilo\CoreBundle\Entity\OAuthClient;
-use Chamilo\CoreBundle\Entity\OAuthRefreshToken;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\OAuthAccessTokenRepository;
-use Chamilo\CoreBundle\Repository\OAuthAuthorizationCodeRepository;
-use Chamilo\CoreBundle\Repository\OAuthRefreshTokenRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\OAuthAccessToken;
+use LiveLMS\CoreBundle\Entity\OAuthAuthorizationCode;
+use LiveLMS\CoreBundle\Entity\OAuthClient;
+use LiveLMS\CoreBundle\Entity\OAuthRefreshToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\OAuthAccessTokenRepository;
+use LiveLMS\CoreBundle\Repository\OAuthAuthorizationCodeRepository;
+use LiveLMS\CoreBundle\Repository\OAuthRefreshTokenRepository;
 
 /**
  * The /oauth/token and /oauth/revoke logic: PKCE verification, authorization
@@ -27,8 +27,8 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final readonly class OAuthTokenService
 {
-    public const string ACCESS_TOKEN_PREFIX = 'chamilo_oauth_at_';
-    public const string REFRESH_TOKEN_PREFIX = 'chamilo_oauth_rt_';
+    public const string ACCESS_TOKEN_PREFIX = 'livelms_oauth_at_';
+    public const string REFRESH_TOKEN_PREFIX = 'livelms_oauth_rt_';
     public const int ACCESS_TOKEN_TTL_SECONDS = 3600;
     public const int REFRESH_TOKEN_TTL_SECONDS = 2_592_000;
     public const int REFRESH_TOKEN_ABSOLUTE_TTL_SECONDS = 7_776_000;

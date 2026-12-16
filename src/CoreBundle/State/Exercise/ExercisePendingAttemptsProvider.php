@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Exercise;
+namespace LiveLMS\CoreBundle\State\Exercise;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExercisePendingAttempts;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Service\Reporting\ReportIpVisibility;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use CourseManager;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExercisePendingAttempts;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Service\Reporting\ReportIpVisibility;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -357,7 +357,7 @@ INNER JOIN resource_link rl
     ON rl.resource_node_id = rn.id
 INNER JOIN course c
     ON c.id = te.c_id
-INNER JOIN \"user\" u
+INNER JOIN \\"user\\" u
     ON u.id = te.exe_user_id
 WHERE {$whereSql}
     AND rl.c_id = te.c_id

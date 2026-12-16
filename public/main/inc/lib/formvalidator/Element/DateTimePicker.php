@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Form element to select a date and hour.
@@ -199,7 +199,7 @@ class DateTimePicker extends HTML_QuickForm_text
     {
         $raw = '';
 
-        if (class_exists('\Chamilo\CoreBundle\Framework\Container')) {
+        if (class_exists('\LiveLMS\CoreBundle\Framework\Container')) {
             $req = Container::getRequest();
             if ($req && $req->getLocale()) {
                 $raw = $req->getLocale();

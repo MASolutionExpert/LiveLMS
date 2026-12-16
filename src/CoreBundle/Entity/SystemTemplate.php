@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\SystemTemplateRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\SystemTemplateRepository;
 
 /**
  * SystemTemplate.
@@ -16,7 +16,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: SystemTemplateRepository::class)]
 class SystemTemplate
 {
-    public const DEFAULT_CERTIFICATE_TITLE = 'Chamilo certificate';
+    public const DEFAULT_CERTIFICATE_TITLE = 'LiveLMS certificate';
 
     #[ORM\Column(name: 'id', type: 'integer')]
     #[ORM\Id]

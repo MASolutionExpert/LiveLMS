@@ -9,7 +9,7 @@ $strings['plugin_comment'] = '외부(또는 내부) 학습 기록 저장소(LRS)
 
 $strings['uuid_namespace'] = 'UUID Namespace';
 $strings['uuid_namespace_help'] = 'Namespace for universally unique identifiers used as statement IDs.'
-    .'<br>This is generated automatically by Chamilo LMS. <strong>Don\'t replace it.</strong>';
+    .'<br>This is generated automatically by LiveLMS LMS. <strong>Don\'t replace it.</strong>';
 $strings['lrs_url'] = 'LRS 엔드포인트';
 $strings['lrs_url_help'] = 'LRS 기본 URL';
 $strings['lrs_auth_username'] = 'LRS 사용자';

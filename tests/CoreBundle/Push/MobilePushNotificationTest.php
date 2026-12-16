@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Push;
+namespace LiveLMS\Tests\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Push\MobilePushNotification;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Push\MobilePushNotification;
 use PHPUnit\Framework\TestCase;
 
 final class MobilePushNotificationTest extends TestCase
@@ -48,7 +48,7 @@ final class MobilePushNotificationTest extends TestCase
         $notification = MobilePushNotification::fromMessage($message);
 
         self::assertNotNull($notification);
-        self::assertSame('Chamilo', $notification->title);
+        self::assertSame('LiveLMS', $notification->title);
         self::assertStringStartsWith('teacher · Long message', $notification->body);
         self::assertLessThanOrEqual(183, mb_strwidth($notification->body));
     }

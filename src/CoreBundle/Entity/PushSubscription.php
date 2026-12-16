@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Metadata\ApiFilter;
@@ -13,11 +13,11 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Repository\PushSubscriptionRepository;
-use Chamilo\CoreBundle\State\PushSubscriptionStateProcessor;
-use Chamilo\CoreBundle\State\PushSubscriptionStateProvider;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\PushSubscriptionRepository;
+use LiveLMS\CoreBundle\State\PushSubscriptionStateProcessor;
+use LiveLMS\CoreBundle\State\PushSubscriptionStateProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 

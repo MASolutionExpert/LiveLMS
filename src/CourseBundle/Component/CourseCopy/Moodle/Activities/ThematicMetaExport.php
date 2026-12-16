@@ -3,12 +3,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
 /**
  * ThematicMetaExport
  *
- * Writes Chamilo-only metadata for Thematic into:
+ * Writes LiveLMS-only metadata for Thematic into:
  *   chamilo/thematic/thematic_{moduleId}.json
  * and indexes it from chamilo/manifest.json. Moodle ignores this directory.
  *

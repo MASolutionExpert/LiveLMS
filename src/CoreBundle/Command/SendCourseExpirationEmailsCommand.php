@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -136,11 +136,11 @@ class SendCourseExpirationEmailsCommand extends Command
     ): void {
         $siteName = $this->settingsManager->getSetting('platform.site_name');
 
-        $subject = $this->twig->render('@ChamiloCore/Mailer/Legacy/cron_course_finished_subject.html.twig', [
+        $subject = $this->twig->render('@LiveLMSCore/Mailer/Legacy/cron_course_finished_subject.html.twig', [
             'session_name' => $session->getTitle(),
         ]);
 
-        $body = $this->twig->render('@ChamiloCore/Mailer/Legacy/cron_course_finished_body.html.twig', [
+        $body = $this->twig->render('@LiveLMSCore/Mailer/Legacy/cron_course_finished_body.html.twig', [
             'complete_user_name' => UserManager::formatUserFullName($user),
             'session_name' => $session->getTitle(),
             'site_name' => $siteName,

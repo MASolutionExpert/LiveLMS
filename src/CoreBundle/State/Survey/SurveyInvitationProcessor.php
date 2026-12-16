@@ -4,30 +4,30 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Survey;
+namespace LiveLMS\CoreBundle\State\Survey;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Survey\SurveyInvitation;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\SurveyHelper;
-use Chamilo\CoreBundle\Service\Survey\SurveyInvitationDelivery;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyExternalInvitation;
-use Chamilo\CourseBundle\Entity\CSurveyInvitation;
-use Chamilo\CourseBundle\Entity\CSurveyInvitationHistory;
-use Chamilo\CourseBundle\Repository\CGroupRepository;
 use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Survey\SurveyInvitation;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\SurveyHelper;
+use LiveLMS\CoreBundle\Service\Survey\SurveyInvitationDelivery;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyExternalInvitation;
+use LiveLMS\CourseBundle\Entity\CSurveyInvitation;
+use LiveLMS\CourseBundle\Entity\CSurveyInvitationHistory;
+use LiveLMS\CourseBundle\Repository\CGroupRepository;
 use MessageManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

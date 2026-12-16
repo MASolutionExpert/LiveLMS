@@ -1,19 +1,19 @@
 CleanDeletedFiles maintenance plugin
 ===
 
-This plugin helps a platform administrator remove physical files that are safe to clean from local Chamilo 2 storage.
+This plugin helps a platform administrator remove physical files that are safe to clean from local LiveLMS 2 storage.
 
-Chamilo 2 compatibility notes
+LiveLMS 2 compatibility notes
 ---
 
-Chamilo 2 does not manage modern document files like Chamilo 1.11.x. Current files are managed through Symfony/API Platform entities and Vich/Flysystem storage:
+LiveLMS 2 does not manage modern document files like LiveLMS 1.11.x. Current files are managed through Symfony/API Platform entities and Vich/Flysystem storage:
 
 - resource files: `var/upload/resource`, tracked by the `resource_file` table.
 - asset files: `var/upload/assets`, tracked by the `asset` table.
 
-Obsolete Chamilo 1.x paths such as `app/courses`, `app/upload`, `public/courses` and `public/upload` are not scanned by this version because they are not part of a normal Chamilo 2 storage layout.
+Obsolete LiveLMS 1.x paths such as `app/courses`, `app/upload`, `public/courses` and `public/upload` are not scanned by this version because they are not part of a normal LiveLMS 2 storage layout.
 
-Documents in the Vue/Symfony interface must be deleted through the normal Chamilo 2 Documents tool or API. This allows Doctrine, security voters, ResourceNode/ResourceLink handling and Vich/Flysystem cleanup to run.
+Documents in the Vue/Symfony interface must be deleted through the normal LiveLMS 2 Documents tool or API. This allows Doctrine, security voters, ResourceNode/ResourceLink handling and Vich/Flysystem cleanup to run.
 
 This plugin does **not** delete:
 
@@ -33,12 +33,12 @@ The plugin lists and allows deleting only these physical files:
 1. **Orphan resource files**
    - Located under `var/upload/resource`.
    - Not referenced by any `resource_file.title`.
-   - Path resolution follows Chamilo 2's `resources` Vich mapping using `SubdirDirectoryNamer` with `chars_per_dir=1` and `dirs=3`.
+   - Path resolution follows LiveLMS 2's `resources` Vich mapping using `SubdirDirectoryNamer` with `chars_per_dir=1` and `dirs=3`.
 
 2. **Orphan asset files**
    - Located under `var/upload/assets`.
    - Not referenced by any `asset.title` + `asset.category`.
-   - Path resolution follows `Chamilo\CoreBundle\Component\VichUploader\AssetDirectoryNamer`.
+   - Path resolution follows `LiveLMS\CoreBundle\Component\VichUploader\AssetDirectoryNamer`.
 
 Expected empty result
 ---
@@ -73,9 +73,9 @@ Recommended production workflow
 
 Run a backup before deleting files permanently.
 
-On a production site, first review the list without selecting anything. If a file does not appear, it is either still referenced by Chamilo metadata, outside the allowed local storage directories, or on a non-local Flysystem backend.
+On a production site, first review the list without selecting anything. If a file does not appear, it is either still referenced by LiveLMS metadata, outside the allowed local storage directories, or on a non-local Flysystem backend.
 
-This plugin is intentionally not a generic "delete everything not visible in the UI" tool. Chamilo 2 may use resources and assets from multiple tools. When in doubt, delete content through the normal tool interface first.
+This plugin is intentionally not a generic "delete everything not visible in the UI" tool. LiveLMS 2 may use resources and assets from multiple tools. When in doubt, delete content through the normal tool interface first.
 
 Performance note
 ---

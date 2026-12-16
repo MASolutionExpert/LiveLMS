@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Service\Admin\UserExportFile;
-use Chamilo\CoreBundle\Service\Admin\UserExportService;
 use Doctrine\ORM\EntityManagerInterface;
 use League\Csv\Reader;
+use LiveLMS\CoreBundle\Service\Admin\UserExportFile;
+use LiveLMS\CoreBundle\Service\Admin\UserExportService;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PHPUnit\Framework\TestCase;

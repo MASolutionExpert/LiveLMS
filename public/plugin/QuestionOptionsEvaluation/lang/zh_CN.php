@@ -16,5 +16,5 @@ $strings['Formula3'] = '(正确数 - 错误数) / 3';
 $strings['QuestionsEvaluated'] = '已评估题目';
 $strings['RecalculateQuestionScores'] = '重新计算题目分数';
 $strings['FormulaSavedForExerciseX'] = '练习“%s”的公式已保存。';
-$strings['NoFormulaHelp'] = '对此测试保留默认的 Chamilo 评分行为。';
+$strings['NoFormulaHelp'] = '对此测试保留默认的 LiveLMS 评分行为。';
 $strings['enable'] = '启用';

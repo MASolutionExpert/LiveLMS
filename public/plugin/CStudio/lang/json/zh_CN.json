@@ -128,7 +128,7 @@
   "Edition findwords": "编辑查找单词",
   "Edition markwords": "编辑标记单词",
   "Edition sorttheparagraphs": "编辑排序段落",
-  "tpl_demo_content_note": "这是 Chamilo Studio 的演示内容。开发时，您不应编辑此文件，而是可以修改并重命名它。",
+  "tpl_demo_content_note": "这是 LiveLMS Studio 的演示内容。开发时，您不应编辑此文件，而是可以修改并重命名它。",
   "tpl_start": "开始",
   "tpl_put_your_title_here": "在此输入您的标题",
   "tpl_title_a": "标题 A",

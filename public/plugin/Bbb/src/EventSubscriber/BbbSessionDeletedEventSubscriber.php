@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\ConferenceRecording;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionDeletedEvent;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\ConferenceRecording;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionDeletedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class BbbSessionDeletedEventSubscriber implements EventSubscriberInterface

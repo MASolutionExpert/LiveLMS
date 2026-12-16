@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Framework\Container;
 use Gedmo\Translatable\Entity\Translation;
 
 $cidReset = true;

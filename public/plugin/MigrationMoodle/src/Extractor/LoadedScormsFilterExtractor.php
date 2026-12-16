@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Extractor;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Extractor;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\CourseModulesScormTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CourseModulesScormTask;
 
 /**
  * Class LoadedScormsFilterExtractor.
  *
  * Extractor for scorms already extracted and loaded.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Extractor
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Extractor
  */
 class LoadedScormsFilterExtractor extends FilterExtractor
 {

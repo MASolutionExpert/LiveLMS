@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Api;
+namespace LiveLMS\Tests\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\SocialPost;
-use Chamilo\CoreBundle\Entity\SocialPostAttachment;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\SocialPost;
+use LiveLMS\CoreBundle\Entity\SocialPostAttachment;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * An attachment becomes part of the post its sender and recipients see, so only
@@ -19,7 +19,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 class CreateSocialPostAttachmentActionTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testSenderCanAttachToOwnPost(): void
     {

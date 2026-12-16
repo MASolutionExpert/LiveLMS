@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuthServer;
+namespace LiveLMS\CoreBundle\Controller\OAuthServer;
 
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthMetadataService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthMetadataService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\AsController;

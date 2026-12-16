@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Welfare;
+namespace LiveLMS\Tests\CoreBundle\Service\Welfare;
 
-use Chamilo\CoreBundle\Service\Welfare\WelfareCrypto;
-use Chamilo\CoreBundle\Service\Welfare\WelfareEvidenceStorage;
+use LiveLMS\CoreBundle\Service\Welfare\WelfareCrypto;
+use LiveLMS\CoreBundle\Service\Welfare\WelfareEvidenceStorage;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -20,7 +20,7 @@ final class WelfareEvidenceStorageTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir().'/chamilo-welfare-test-'.bin2hex(random_bytes(8));
+        $this->directory = sys_get_temp_dir().'/livelms-welfare-test-'.bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->directory, 0700));
         $this->storage = new WelfareEvidenceStorage(
             new WelfareCrypto(base64_encode(random_bytes(32))),

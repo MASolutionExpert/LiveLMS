@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Survey;
+namespace LiveLMS\CoreBundle\Service\Survey;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Service\Mcp\McpTextAiService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
-use Chamilo\CourseBundle\Repository\CSurveyRepository;
 use DateInterval;
 use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Service\Mcp\McpTextAiService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CourseBundle\Repository\CSurveyRepository;
 use RuntimeException;
 
 final readonly class TrainingSatisfactionSurveyCreator
@@ -170,7 +170,7 @@ final readonly class TrainingSatisfactionSurveyCreator
         ;
 
         if (!$verifiedInCourse) {
-            throw new RuntimeException('Chamilo created the survey but it could not be verified in the selected course.');
+            throw new RuntimeException('LiveLMS created the survey but it could not be verified in the selected course.');
         }
 
         if (null !== $providerUsed) {

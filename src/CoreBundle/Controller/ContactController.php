@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Form\ContactType;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Form\ContactType;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\MailerInterface;
@@ -53,7 +53,7 @@ class ContactController extends AbstractController
 
         // Render the form view
         return $this->render(
-            '@ChamiloCore/Contact/index.html.twig',
+            '@LiveLMSCore/Contact/index.html.twig',
             [
                 'form' => $form,
                 'termsContent' => $termsContent,

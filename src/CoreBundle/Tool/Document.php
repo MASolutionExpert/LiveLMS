@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CDocument;
 
 class Document extends AbstractTool implements ToolInterface
 {

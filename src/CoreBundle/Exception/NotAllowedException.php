@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Exception;
+namespace LiveLMS\CoreBundle\Exception;
 
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;

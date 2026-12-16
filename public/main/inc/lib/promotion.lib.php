@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Promotion as PromotionEntity;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Entity\Promotion as PromotionEntity;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 /**
  * Class Promotion
@@ -275,10 +275,10 @@ class Promotion extends Model
      */
     public function save($params, $showQuery = false)
     {
-        $promotion = new \Chamilo\CoreBundle\Entity\Promotion();
+        $promotion = new \LiveLMS\CoreBundle\Entity\Promotion();
 
         $em = Database::getManager();
-        $repo = $em->getRepository(\Chamilo\CoreBundle\Entity\Career::class);
+        $repo = $em->getRepository(\LiveLMS\CoreBundle\Entity\Career::class);
         $promotion
             ->setTitle($params['title'])
             ->setStatus($params['status'])

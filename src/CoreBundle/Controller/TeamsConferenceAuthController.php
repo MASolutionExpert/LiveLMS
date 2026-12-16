@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ConferenceMeetingRepository;
-use Chamilo\CoreBundle\Service\Conference\MicrosoftTeamsJoinAuthenticationService;
-use Chamilo\CoreBundle\Service\Conference\TeamsMeetingAccessHelper;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
+use LiveLMS\CoreBundle\Service\Conference\MicrosoftTeamsJoinAuthenticationService;
+use LiveLMS\CoreBundle\Service\Conference\TeamsMeetingAccessHelper;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -114,10 +114,10 @@ final class TeamsConferenceAuthController extends BaseController
     private function isMeetingOrganizer(ConferenceMeeting $meeting, User $user): bool
     {
         $expectedOrganizer = strtolower(trim((string) $meeting->getAccountEmail()));
-        $currentChamiloEmail = strtolower(trim($user->getEmail()));
+        $currentLiveLMSEmail = strtolower(trim($user->getEmail()));
 
         return $meeting->getUser()?->getId() === $user->getId()
-            || ('' !== $expectedOrganizer && $expectedOrganizer === $currentChamiloEmail);
+            || ('' !== $expectedOrganizer && $expectedOrganizer === $currentLiveLMSEmail);
     }
 
     private function findPendingMeeting(

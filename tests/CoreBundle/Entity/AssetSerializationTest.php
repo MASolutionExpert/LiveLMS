@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Asset;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\File;
 

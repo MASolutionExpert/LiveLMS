@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Λειτουργία συντήρησης';
-$strings['plugin_comment'] = 'Ενεργοποίηση λειτουργίας συντήρησης του Chamilo';
+$strings['plugin_comment'] = 'Ενεργοποίηση λειτουργίας συντήρησης του LiveLMS';
 
 $strings['IPAdmin'] = 'IP του διαχειριστή';
 $strings['MaintenanceModeIsOff'] = 'Η λειτουργία συντήρησης είναι απενεργοποιημένη';

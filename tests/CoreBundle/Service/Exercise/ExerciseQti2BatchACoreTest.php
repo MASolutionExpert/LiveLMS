@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
-use Chamilo\CoreBundle\Service\Exercise\Qti2TrueFalseItem;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use DOMDocument;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2TrueFalseItem;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -28,7 +28,7 @@ use ZipArchive;
 use const LIBXML_NONET;
 
 /**
- * Type 11/12/22 matchInteraction and type 29 multiple choice preserve Chamilo scoring and type.
+ * Type 11/12/22 matchInteraction and type 29 multiple choice preserve LiveLMS scoring and type.
  */
 final class ExerciseQti2BatchACoreTest extends KernelTestCase
 {
@@ -164,7 +164,7 @@ final class ExerciseQti2BatchACoreTest extends KernelTestCase
     public function testMultipleDropdownRoundTripPreservesAnswersAndPoints(): void
     {
         $xml = $this->export($this->dropdownQuestion());
-        self::assertStringContainsString('chamilo:multiple-answer-dropdown', $xml);
+        self::assertStringContainsString('livelms:multiple-answer-dropdown', $xml);
         self::assertStringContainsString('cardinality="multiple"', $xml);
         self::assertStringContainsString('maxChoices="0"', $xml);
         self::assertStringContainsString('<mapResponse identifier="QST_788"/>', $xml);
@@ -176,7 +176,7 @@ final class ExerciseQti2BatchACoreTest extends KernelTestCase
 
     public function testUnmarkedDropdownFallsBackToMultipleAnswer(): void
     {
-        $xml = str_replace('chamilo:multiple-answer-dropdown', 'unmarked', $this->export($this->dropdownQuestion()));
+        $xml = str_replace('livelms:multiple-answer-dropdown', 'unmarked', $this->export($this->dropdownQuestion()));
         $this->import($xml);
         self::assertSame(2, $this->onlyQuestion()->getType());
     }

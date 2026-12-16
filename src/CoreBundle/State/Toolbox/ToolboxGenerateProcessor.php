@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Toolbox;
+namespace LiveLMS\CoreBundle\State\Toolbox;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Toolbox\ToolboxGenerateInput;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Service\Toolbox\ToolboxApplicationService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CToolbox;
-use Chamilo\CourseBundle\Repository\CToolboxRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\ApiResource\Toolbox\ToolboxGenerateInput;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Service\Toolbox\ToolboxApplicationService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CToolbox;
+use LiveLMS\CourseBundle\Repository\CToolboxRepository;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;

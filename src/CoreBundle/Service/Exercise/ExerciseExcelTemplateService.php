@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -101,7 +101,7 @@ final readonly class ExerciseExcelTemplateService
 
     private function createTemporaryFilePath(): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo_exercise_excel_template_');
+        $path = tempnam(sys_get_temp_dir(), 'livelms_exercise_excel_template_');
         if (false === $path) {
             throw new BadRequestHttpException('The Excel template file could not be created.');
         }

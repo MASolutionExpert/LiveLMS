@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\MessageHandler;
+namespace LiveLMS\CoreBundle\MessageHandler;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Message\MobileMessagePushRequested;
-use Chamilo\CoreBundle\Push\MobileMessagePushSender;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Message\MobileMessagePushRequested;
+use LiveLMS\CoreBundle\Push\MobileMessagePushSender;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

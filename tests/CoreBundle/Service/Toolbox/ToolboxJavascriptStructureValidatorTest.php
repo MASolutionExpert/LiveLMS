@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Toolbox;
+namespace LiveLMS\Tests\CoreBundle\Service\Toolbox;
 
-use Chamilo\CoreBundle\Service\Toolbox\ToolboxJavascriptStructureValidator;
+use LiveLMS\CoreBundle\Service\Toolbox\ToolboxJavascriptStructureValidator;
 use PHPUnit\Framework\TestCase;
 
 final class ToolboxJavascriptStructureValidatorTest extends TestCase

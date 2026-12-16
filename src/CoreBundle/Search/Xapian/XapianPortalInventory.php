@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Search\Xapian;
+namespace LiveLMS\CoreBundle\Search\Xapian;
 
-use Chamilo\CoreBundle\Entity\SearchEngineRef;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\SearchEngineRef;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 
 /**
  * Candidate resources for the index inventory, based on live course/session

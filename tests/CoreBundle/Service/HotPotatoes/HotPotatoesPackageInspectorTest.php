@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesPackageInspector;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesPackageInspector;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -151,7 +151,7 @@ final class HotPotatoesPackageInspectorTest extends TestCase
 
     private function temporaryFile(string $suffix): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo-hotpotatoes-');
+        $path = tempnam(sys_get_temp_dir(), 'livelms-hotpotatoes-');
         self::assertIsString($path);
         $renamed = $path.$suffix;
         self::assertTrue(rename($path, $renamed));

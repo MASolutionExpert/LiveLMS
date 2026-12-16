@@ -2,15 +2,15 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
-use Chamilo\CoreBundle\Service\Exercise\Qti2MatchingTypeMarker;
-use Chamilo\CoreBundle\Service\Exercise\Qti2TrueFalseItem;
-use Chamilo\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
-use Chamilo\CoreBundle\Service\Exercise\Qti2OrderingItem;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CoreBundle\Service\Exercise\QtiImportHtmlSanitizer;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2MatchingTypeMarker;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2TrueFalseItem;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2OrderingItem;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CoreBundle\Service\Exercise\QtiImportHtmlSanitizer;
 use PhpZip\ZipFile;
 
 /**
@@ -294,7 +294,7 @@ function import_exercise($file)
                 if (in_array($question->type, [MULTIPLE_ANSWER_TRUE_FALSE, MULTIPLE_ANSWER_COMBINATION_TRUE_FALSE, MULTIPLE_ANSWER_TRUE_FALSE_DEGREE_CERTAINTY], true)) {
                     $data = $question_array['true_false_items'];
                     $em = Database::getManager();
-                    $questionEntity = $em->getRepository(\Chamilo\CourseBundle\Entity\CQuizQuestion::class)->find($last_question_id);
+                    $questionEntity = $em->getRepository(\LiveLMS\CourseBundle\Entity\CQuizQuestion::class)->find($last_question_id);
                     if (null === $questionEntity) {
                         Display::addFlash(Display::return_message('QTI import: the True/False question could not be loaded.', 'error'));
 
@@ -338,7 +338,7 @@ function import_exercise($file)
                     $question->updateWeighting($weight);
                     $question->save($exercise);
                     $em = Database::getManager();
-                    $questionEntity = $em->getRepository(\Chamilo\CourseBundle\Entity\CQuizQuestion::class)->find($last_question_id);
+                    $questionEntity = $em->getRepository(\LiveLMS\CourseBundle\Entity\CQuizQuestion::class)->find($last_question_id);
                     if (null === $questionEntity) {
                         Display::addFlash(Display::return_message('QTI import: failed to load the sequence ordering question.', 'error'));
                         continue;
@@ -525,7 +525,7 @@ function qti_parse_file($data)
 
     //parse XML question file
     //$data = str_replace(array('<p>', '</p>', '<front>', '</front>'), '', $data);
-    $data = ChamiloHelper::stripGivenTags($data, ['p', 'front']);
+    $data = LiveLMSHelper::stripGivenTags($data, ['p', 'front']);
     $qtiVersion = [];
     $match = preg_match('/ims_qtiasiv(\d)p(\d)/', $data, $qtiVersion);
     $qtiMainVersion = 2; //by default, assume QTI version 2
@@ -608,7 +608,7 @@ function parseQti2($xmlData)
                     'type' => '',
                     'matching_draggable' => Qti2MatchingTypeMarker::isDraggable($node->getAttribute('label')),
                     'unique_unknown' => Qti2UniqueAnswerUnknownMarker::isMarked($node->getAttribute('label')),
-                    'multiple_dropdown' => 'chamilo:multiple-answer-dropdown' === $node->getAttribute('label'),
+                    'multiple_dropdown' => 'livelms:multiple-answer-dropdown' === $node->getAttribute('label'),
                     'true_false_type' => Qti2TrueFalseItem::type($node->getAttribute('label')),
                     'subtype' => null,
                     'tempdir' => $questionTempDir,
@@ -635,7 +635,7 @@ function parseQti2($xmlData)
                 $cardinalityAttr = $node->getAttribute('cardinality');
                 $cardinality = $cardinalityAttr;
 
-                // Legacy Chamilo/Claroline FIB: responseDeclaration id like "fill_1", "fill_2", ...
+                // Legacy LiveLMS/Claroline FIB: responseDeclaration id like "fill_1", "fill_2", ...
                 if (!empty($currentAnswerId) && 0 === strpos($currentAnswerId, 'fill_')) {
                     $exerciseInfo['question'][$currentQuestionIdent]['type'] = FIB;
                     $exerciseInfo['question'][$currentQuestionIdent]['subtype'] = 'TEXTFIELD_FILL';
@@ -799,7 +799,7 @@ function parseQti2($xmlData)
                         continue;
                     }
 
-                    // A span without attributes only wraps text (Chamilo exports the text around the blanks that way).
+                    // A span without attributes only wraps text (LiveLMS exports the text around the blanks that way).
                     if ('span' === $childNode->nodeName && !$childNode->hasAttributes()) {
                         $currentQuestionItemBody .= $childNode->nodeValue;
                         continue;
@@ -973,7 +973,7 @@ function parseQti2($xmlData)
         }
     }
 
-    // Post-process FIB placeholders (markers) into Chamilo's "[...]" format.
+    // Post-process FIB placeholders (markers) into LiveLMS's "[...]" format.
     foreach ($exerciseInfo['question'] as $ident => &$q) {
         if (!isset($q['type']) || FIB != $q['type']) {
             continue;
@@ -1040,9 +1040,9 @@ function parseQti2($xmlData)
  * Builds the answer rows of a Matching question from a parsed matchInteraction.
  *
  * The first simpleMatchSet holds the items to match and the second one the options. Associations come
- * as "<item> <option>" directed pairs in correctResponse, with their score in the mapping. Chamilo stores
+ * as "<item> <option>" directed pairs in correctResponse, with their score in the mapping. LiveLMS stores
  * the options first (correct = 0), then each item with "correct" set to the position of its option.
- * Items without a correct option cannot be stored in Chamilo and are dropped.
+ * Items without a correct option cannot be stored in LiveLMS and are dropped.
  * The texts are entity-decoded and sanitized, because matching answers are displayed without filtering.
  *
  * @return array<int, array{answer: string, correct: int, weight: float}> empty if no association was found
@@ -1206,7 +1206,7 @@ function parseExistingFibMeta(string $text): ?array
 }
 
 /**
- * Build Chamilo FillBlanks answer string (single row in c_quiz_answer).
+ * Build LiveLMS FillBlanks answer string (single row in c_quiz_answer).
  *
  * Format:
  *   <html with [blank]...>::w1,w2:sz1,sz2:separator@switchable

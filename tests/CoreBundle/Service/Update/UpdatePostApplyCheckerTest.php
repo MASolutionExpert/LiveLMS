@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update;
+namespace LiveLMS\Tests\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationPolicy;
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationPolicy;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyChecker;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\IdentityTranslator;
 
@@ -23,7 +23,7 @@ final class UpdatePostApplyCheckerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->projectDir = sys_get_temp_dir().'/chamilo-post-apply-'.bin2hex(random_bytes(8));
+        $this->projectDir = sys_get_temp_dir().'/livelms-post-apply-'.bin2hex(random_bytes(8));
         $this->stagingPath = $this->projectDir.'/var/update/staging/test-package';
         $this->applicationPath = $this->stagingPath.'/chamilo';
         $this->backupPath = $this->projectDir.'/var/update/backups/test-package';
@@ -37,7 +37,7 @@ final class UpdatePostApplyCheckerTest extends TestCase
             mkdir($directory, 0777, true);
         }
 
-        file_put_contents($this->applicationPath.'/composer.json', '{"name":"chamilo/release"}');
+        file_put_contents($this->applicationPath.'/composer.json', '{"name":"livelms/release"}');
         file_put_contents($this->applicationPath.'/composer.lock', '{"packages":[]}');
         file_put_contents($this->applicationPath.'/assets/vue/main.js', 'export default {}');
         file_put_contents($this->applicationPath.'/public/build/entrypoints.json', '{"entrypoints":{}}');
@@ -117,7 +117,7 @@ final class UpdatePostApplyCheckerTest extends TestCase
     private function checker(): UpdatePostApplyChecker
     {
         return new UpdatePostApplyChecker(
-            new UpdateConfiguration('prod'),
+            new UpdateConfiguration('prod', null, 'https://raw.githubusercontent.com/MASolutionExpert/LiveLMS/main/updates/latest-stable.json'),
             new UpdateMigrationPolicy(),
             $this->projectDir,
             new IdentityTranslator(),

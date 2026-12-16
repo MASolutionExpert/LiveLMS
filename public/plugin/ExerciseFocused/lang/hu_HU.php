@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Feladatra fókuszálva';
-$strings['plugin_comment'] = 'Üzenet megjelenítése a felhasználó számára, hogy térjen vissza a feladathoz, ha kilép a Chamilo ablakból/fülből.';
+$strings['plugin_comment'] = 'Üzenet megjelenítése a felhasználó számára, hogy térjen vissza a feladathoz, ha kilép a LiveLMS ablakból/fülből.';
 
 $strings['tool_enable'] = 'Eszköz engedélyezése';
 $strings['enable_time_limit'] = 'Időkorlát engedélyezése';

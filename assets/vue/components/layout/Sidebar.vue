@@ -32,7 +32,7 @@
           {{ institutionAddress }}
         </p>
 
-        <p v-html="t('Created with Chamilo copyright year', [currentYear])" />
+        <p v-html="t('Created with LiveLMS copyright year', [currentYear])" />
       </div>
       <a
         v-if="securityStore.isAuthenticated && !isAnonymous && !hideLogoutButton"
@@ -110,7 +110,7 @@ const expandingDueToPanelClick = ref(false)
 const externalLogoutBehaviour = ref(null)
 
 const externalLogoutPluginEnabled = computed(
-  () => platformConfigStore.plugins?.extauthchamilologoutbuttonbehaviour?.enabled === true,
+  () => platformConfigStore.plugins?.extauthlivelmslogoutbuttonbehaviour?.enabled === true,
 )
 
 const currentYear = new Date().getFullYear()
@@ -185,7 +185,7 @@ function normalizeExternalLogoutBehaviour(data) {
 
 async function fetchExternalLogoutBehaviour() {
   try {
-    const response = await fetch("/plugin/ExtAuthChamiloLogoutButtonBehaviour/logout-config.php", {
+    const response = await fetch("/plugin/ExtAuthLiveLMSLogoutButtonBehaviour/logout-config.php", {
       credentials: "same-origin",
       headers: {
         Accept: "application/json",
@@ -198,7 +198,7 @@ async function fetchExternalLogoutBehaviour() {
 
     return normalizeExternalLogoutBehaviour(await response.json())
   } catch (e) {
-    console.warn("[ExtAuthChamiloLogoutButtonBehaviour] Unable to load logout behavior", e)
+    console.warn("[ExtAuthLiveLMSLogoutButtonBehaviour] Unable to load logout behavior", e)
 
     return null
   }

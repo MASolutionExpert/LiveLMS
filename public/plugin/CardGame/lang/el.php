@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Καθημερινό widget συλλεκτικής
 
 
 $strings['cardGameTitle'] = 'Παιχνίδι καρτών';
-$strings['openDeckCardGame'] = 'Κερδίσατε μια κάρτα Chamilo. Αποκαλύψτε το σημερινό κομμάτι για να την ανακαλύψετε.';
+$strings['openDeckCardGame'] = 'Κερδίσατε μια κάρτα LiveLMS. Αποκαλύψτε το σημερινό κομμάτι για να την ανακαλύψετε.';
 $strings['engageDeckCardGame'] = 'Επιστρέψτε κάθε μέρα για να αποκαλύψετε ένα νέο κομμάτι.';
 $strings['cardgameloose'] = 'Αυτό το κομμάτι έχει ήδη αποκαλυφθεί. Επιστρέψτε αύριο για άλλη μια προσπάθεια.';
 $strings['revealPieceCardGame'] = 'Αποκάλυψη σημερινού κομματιού';

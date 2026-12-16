@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Page;
-use Chamilo\CoreBundle\Entity\PageCategory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\PageCategoryRepository;
-use Chamilo\CoreBundle\Repository\PageRepository;
-use Chamilo\CoreBundle\Repository\SysAnnouncementRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Page;
+use LiveLMS\CoreBundle\Entity\PageCategory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\PageCategoryRepository;
+use LiveLMS\CoreBundle\Repository\PageRepository;
+use LiveLMS\CoreBundle\Repository\SysAnnouncementRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -115,7 +115,7 @@ class PageHelper
 
         $page = (new Page())
             ->setTitle($this->translator->trans('Welcome'))
-            ->setContent($this->translator->trans('Welcome to Chamilo'))
+            ->setContent($this->translator->trans('Welcome to LiveLMS'))
             ->setCategory($category)
             ->setCreator($user)
             ->setLocale($locale)
@@ -126,7 +126,7 @@ class PageHelper
 
         $indexPage = (new Page())
             ->setTitle($this->translator->trans('Welcome'))
-            ->setContent('<img src="/img/document/images/mr_chamilo/svg/teaching.svg" />')
+            ->setContent('<img src="/img/document/images/mr_livelms/svg/teaching.svg" />')
             ->setCategory($indexCategory)
             ->setCreator($user)
             ->setLocale($locale)

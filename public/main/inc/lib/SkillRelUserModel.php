@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge2;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge2;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
 
 class SkillRelUserModel extends Model
 {

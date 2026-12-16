@@ -91,7 +91,7 @@ import { usePlatformConfig } from "../../store/platformConfig"
 const { t } = useI18n()
 const platformConfigStore = usePlatformConfig()
 
-const storageKey = "chamiloFontResizeStep"
+const storageKey = "livelmsFontResizeStep"
 const minStep = -2
 const maxStep = 4
 const stepPercent = 10

@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathItemViewedEvent;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathItemViewedEvent;
+use LiveLMSSession as Session;
 
 class ScormApi
 {
@@ -733,7 +733,7 @@ class ScormApi
         /*
         if ($mylpi->get_type() == 'asset') {
             // Temporary measure to save completion of an asset. Later on,
-            // Chamilo should trigger something on unload, maybe...
+            // LiveLMS should trigger something on unload, maybe...
             // (even though that would mean the last item cannot be completed)
             $mylesson_status = 'completed';
             $mylpi->set_status('completed');

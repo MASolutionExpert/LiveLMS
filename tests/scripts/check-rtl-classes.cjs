@@ -3,7 +3,7 @@
  * logical (start/end) properties instead, so RTL languages (Arabic, Hebrew, Persian,
  * Pashto, Dari) render mirrored instead of staying left-to-right.
  *
- * Chamilo's RTL support relies on `dir="rtl"` being set on <html> (see LanguageHelper::
+ * LiveLMS's RTL support relies on `dir="rtl"` being set on <html> (see LanguageHelper::
  * getTextDirection()) plus Tailwind's logical utilities (ms-/me-/ps-/pe-/start-/end-/
  * text-start/text-end/border-s/border-e/rounded-s/rounded-e) and the rtl:/ltr: variants,
  * all built into Tailwind 3.4 with no plugin. A `left-4` or `text-right` never mirrors

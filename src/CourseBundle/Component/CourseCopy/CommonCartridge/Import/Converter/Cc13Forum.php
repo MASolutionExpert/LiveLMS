@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
 use Database;
 
 use const DIRECTORY_SEPARATOR;
 
 /**
- * CC 1.3 -> Forum importer for Chamilo 2 (entity-based, no legacy helpers).
+ * CC 1.3 -> Forum importer for LiveLMS 2 (entity-based, no legacy helpers).
  */
 class Cc13Forum extends Cc13Entities
 {
@@ -71,7 +71,7 @@ class Cc13Forum extends Cc13Entities
     }
 
     /**
-     * Store forums using Chamilo 2 entities (no legacy array mapping).
+     * Store forums using LiveLMS 2 entities (no legacy array mapping).
      *
      * @param mixed $forums
      */
@@ -99,7 +99,7 @@ class Cc13Forum extends Cc13Entities
                 ->addCourseLink($course, $session)
             ;
 
-            // Use repository create() to stay consistent with Chamilo 2 style
+            // Use repository create() to stay consistent with LiveLMS 2 style
             $catRepo->create($existing);
             $em->flush();
         }
@@ -141,7 +141,7 @@ class Cc13Forum extends Cc13Entities
      */
     private function findCategoryUnderCourse($catRepo, string $title, $courseEntity, $sessionEntity): ?CForumCategory
     {
-        // 1) Preferred: repository helper present in Chamilo 2 stacks
+        // 1) Preferred: repository helper present in LiveLMS 2 stacks
         if ($catRepo && \is_callable([$catRepo, 'findCourseResourceByTitle'])) {
             // signature: (title, parentNode, courseEntity, sessionEntity, groupEntity)
             return $catRepo->findCourseResourceByTitle(

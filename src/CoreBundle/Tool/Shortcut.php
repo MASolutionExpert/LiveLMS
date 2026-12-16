@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 class Shortcut extends AbstractTool implements ToolInterface
 {

@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Mcp;
+namespace LiveLMS\Tests\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Mcp\CreateCourseTool;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Mcp\CreateCourseTool;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -30,8 +30,6 @@ final class CreateCourseToolLanguageTest extends KernelTestCase
         }
 
         $reflection = new ReflectionMethod($tool, 'resolveCourseLanguage');
-        $reflection->setAccessible(true);
-
         // No language requested: defaults to the user's own locale.
         $user->setLocale('en_US');
         self::assertSame('en_US', $reflection->invoke($tool, null, $user));

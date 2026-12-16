@@ -56,7 +56,7 @@ $htmlHeadXtra[] = '<script>
 $tool_name = get_lang('Create sub-language');
 // setting breadcrumbs
 $interbreadcrumb[] = ['url' => 'index.php', 'name' => get_lang('Administration')];
-$interbreadcrumb[] = ['url' => 'languages.php', 'name' => get_lang('Chamilo Portal Languages')];
+$interbreadcrumb[] = ['url' => 'languages.php', 'name' => get_lang('LiveLMS Portal Languages')];
 
 $sublanguage_folder_error = false;
 

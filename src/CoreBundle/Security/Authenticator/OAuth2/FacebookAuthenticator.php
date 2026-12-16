@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authenticator\OAuth2;
+namespace LiveLMS\CoreBundle\Security\Authenticator\OAuth2;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\FederatedIdentityHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Badge\OAuth2Badge;
 use Cocur\Slugify\SlugifyInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
 use League\OAuth2\Client\Provider\FacebookUser;
 use League\OAuth2\Client\Token\AccessToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\FederatedIdentityHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Badge\OAuth2Badge;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
@@ -51,7 +51,7 @@ class FacebookAuthenticator extends AbstractAuthenticator
 
     public function supports(Request $request): ?bool
     {
-        return 'chamilo.oauth2_facebook_check' === $request->attributes->get('_route');
+        return 'livelms.oauth2_facebook_check' === $request->attributes->get('_route');
     }
 
     protected function userLoader(AccessToken $accessToken): User
@@ -87,7 +87,7 @@ class FacebookAuthenticator extends AbstractAuthenticator
         ;
 
         // A changed e-mail may give a username that belongs to another account: keep the current one.
-        $username = $this->changeToValidChamiloLogin((string) $resourceOwner->getEmail());
+        $username = $this->changeToValidLiveLMSLogin((string) $resourceOwner->getEmail());
         $usernameHolder = $this->userRepository->findOneBy(['username' => $username]);
 
         if (null === $usernameHolder || $usernameHolder === $user) {
@@ -116,7 +116,7 @@ class FacebookAuthenticator extends AbstractAuthenticator
     }
 
     /**
-     * The e-mail is not unique in Chamilo and Facebook may not return it. Among several
+     * The e-mail is not unique in LiveLMS and Facebook may not return it. Among several
      * accounts with the e-mail, only the one enrolled in Facebook may be linked.
      */
     private function findClaimMatch(?string $email): ?User
@@ -144,7 +144,7 @@ class FacebookAuthenticator extends AbstractAuthenticator
         return $enrolled[0] ?? $users[0];
     }
 
-    private function changeToValidChamiloLogin(string $email): string
+    private function changeToValidLiveLMSLogin(string $email): string
     {
         return $this->slugify->slugify($email);
     }

@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Mcp;
+namespace LiveLMS\CoreBundle\Service\Mcp;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\TicketCategory;
-use Chamilo\CoreBundle\Entity\TicketMessage;
-use Chamilo\CoreBundle\Entity\TicketMessageAttachment;
-use Chamilo\CoreBundle\Entity\TicketPriority;
-use Chamilo\CoreBundle\Entity\TicketProject;
-use Chamilo\CoreBundle\Entity\TicketStatus;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Repository\Node\TicketMessageAttachmentRepository;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\TicketCategory;
+use LiveLMS\CoreBundle\Entity\TicketMessage;
+use LiveLMS\CoreBundle\Entity\TicketMessageAttachment;
+use LiveLMS\CoreBundle\Entity\TicketPriority;
+use LiveLMS\CoreBundle\Entity\TicketProject;
+use LiveLMS\CoreBundle\Entity\TicketStatus;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Repository\Node\TicketMessageAttachmentRepository;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -71,7 +71,7 @@ final readonly class McpTicketService
     {
         $user = $this->security->getUser();
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         if (!$this->security->isGranted('ROLE_ADMIN')) {
@@ -276,7 +276,7 @@ final readonly class McpTicketService
     {
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (!$accessUrl instanceof AccessUrl || null === $accessUrl->getId()) {
-            throw new RuntimeException('The current Chamilo portal could not be resolved.');
+            throw new RuntimeException('The current LiveLMS portal could not be resolved.');
         }
 
         return $accessUrl;

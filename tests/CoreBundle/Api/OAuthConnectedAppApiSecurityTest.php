@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\OAuthClient;
-use Chamilo\CoreBundle\Entity\OAuthRefreshToken;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\OAuthClient;
+use LiveLMS\CoreBundle\Entity\OAuthRefreshToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -25,7 +25,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class OAuthConnectedAppApiSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private function seedClient(string $suffix): OAuthClient
     {
@@ -33,7 +33,7 @@ final class OAuthConnectedAppApiSecurityTest extends AbstractApiTest
         $em = self::getContainer()->get(EntityManagerInterface::class);
 
         $client = (new OAuthClient())
-            ->setClientId('chamilo_oauth_client_test_'.$suffix)
+            ->setClientId('livelms_oauth_client_test_'.$suffix)
             ->setTokenEndpointAuthMethod('none')
             ->setClientName('Test Client '.$suffix)
             ->setRedirectUris(['https://client.example/callback'])

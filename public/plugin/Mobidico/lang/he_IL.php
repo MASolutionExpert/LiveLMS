@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'חזרה לקורס';
 $strings['OpenMobidico'] = 'פתח את Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico מוכן';
 $strings['MobidicoReadySubtitle'] = 'הפעלת מילון חיצוני שלך הוכנה.';
-$strings['MobidicoLaunchDescription'] = 'השתמש בלחצן כדי לפתוח את Mobidico בכרטיסייה חדשה. ההפעלה נוצרה עבור משתמש Chamilo שלך.';
+$strings['MobidicoLaunchDescription'] = 'השתמש בלחצן כדי לפתוח את Mobidico בכרטיסייה חדשה. ההפעלה נוצרה עבור משתמש LiveLMS שלך.';
 $strings['MobidicoPopupHelp'] = 'אם הכרטיסייה החדשה לא נפתחת באופן אוטומטי, אפשר חלונות קופצים עבור אתר זה או השתמש בלחצן שלמעלה.';

@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraFieldSavedSearch;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\ExtraFieldSavedSearch;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMSSession as Session;
 
 $cidReset = true;
 
@@ -777,7 +777,7 @@ if ($form->validate()) {
                 continue;
             }
 
-            $extraFieldObj = $em->getRepository(\Chamilo\CoreBundle\Entity\ExtraField::class)->find(
+            $extraFieldObj = $em->getRepository(\LiveLMS\CoreBundle\Entity\ExtraField::class)->find(
                 $extraFieldInfo['id']
             );
 

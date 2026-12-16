@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\SupportBot;
+namespace LiveLMS\CoreBundle\ApiResource\SupportBot;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\SupportBot\SupportBotConversationListProvider;
+use LiveLMS\CoreBundle\State\SupportBot\SupportBotConversationListProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

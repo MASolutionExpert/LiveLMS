@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
-use Chamilo\CoreBundle\Service\Toolbox\ToolboxApplicationService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CToolbox;
-use Chamilo\CourseBundle\Repository\CToolboxRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
+use LiveLMS\CoreBundle\Service\Toolbox\ToolboxApplicationService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CToolbox;
+use LiveLMS\CourseBundle\Repository\CToolboxRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -33,7 +33,7 @@ final readonly class UpdateCourseToolboxTool
      */
     #[McpTool(
         name: 'update_course_toolbox',
-        description: 'Improve an existing course Toolbox application with AI. Chamilo creates a new immutable version, keeps older versions available for restore and optionally publishes the selected version.',
+        description: 'Improve an existing course Toolbox application with AI. LiveLMS creates a new immutable version, keeps older versions available for restore and optionally publishes the selected version.',
     )]
     public function updateCourseToolbox(
         int $courseId,
@@ -86,7 +86,7 @@ final readonly class UpdateCourseToolboxTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The Toolbox application could not be updated because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The Toolbox application could not be updated because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 

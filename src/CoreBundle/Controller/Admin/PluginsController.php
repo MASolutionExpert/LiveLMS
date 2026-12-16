@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
 use AppPlugin;
-use Chamilo\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Controller\BaseController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -16,14 +16,14 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class PluginsController extends BaseController
 {
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/', name: 'chamilo_core_plugins_index', methods: ['GET', 'POST'])]
+    #[Route('/', name: 'livelms_core_plugins_index', methods: ['GET', 'POST'])]
     public function index(): Response
     {
         $appPlugin = new AppPlugin();
         $installedPlugins = $appPlugin->getInstalledPlugins();
 
         return $this->render(
-            '@ChamiloCore/Admin/Settings/plugins.html.twig',
+            '@LiveLMSCore/Admin/Settings/plugins.html.twig',
             [
                 'plugins' => $installedPlugins,
             ]
@@ -31,7 +31,7 @@ class PluginsController extends BaseController
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/add', name: 'chamilo_core_plugins_add', methods: ['GET', 'POST'])]
+    #[Route('/add', name: 'livelms_core_plugins_add', methods: ['GET', 'POST'])]
     public function pluginsAdd(): Response
     {
         $appPlugin = new AppPlugin();
@@ -49,7 +49,7 @@ class PluginsController extends BaseController
         $installedPlugins = $appPlugin->getInstalledPlugins();
 
         return $this->render(
-            '@ChamiloCore/Admin/Settings/pluginsAdd.html.twig',
+            '@LiveLMSCore/Admin/Settings/pluginsAdd.html.twig',
             [
                 'plugins' => $allPluginsList,
                 'installed_plugins' => $installedPlugins,

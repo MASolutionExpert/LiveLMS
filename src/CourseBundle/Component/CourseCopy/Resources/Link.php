@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Resources;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Resources;
 
 /**
- * A WWW-link from the Links-module in a Chamilo-course.
+ * A WWW-link from the Links-module in a LiveLMS-course.
  *
  * @author Bart Mollet <bart.mollet@hogent.be>
  */
@@ -46,7 +46,7 @@ class Link extends Resource
     /**
      * Create a new Link.
      *
-     * @param int    $id          The id of this link in the Chamilo-course
+     * @param int    $id          The id of this link in the LiveLMS-course
      * @param string $title
      * @param string $url
      * @param string $description

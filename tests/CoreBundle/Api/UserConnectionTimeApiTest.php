@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * GET /api/users/{id}/connection-time replaces the 1.11.x get_user_total_connexion_time
@@ -20,7 +20,7 @@ use DateTimeZone;
  */
 class UserConnectionTimeApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testTotalIsSummedOverAllConnectionsOrThePeriodAsked(): void
     {

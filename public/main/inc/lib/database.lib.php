@@ -12,9 +12,9 @@ use Doctrine\ORM\Configuration;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\ORMSetup;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Chamilo\CoreBundle\Doctrine\Type\CitextType;
-use Chamilo\CoreBundle\Doctrine\Type\PostgreSqlJsonbType;
-use Chamilo\CoreBundle\Doctrine\Schema\ReservedWordQuotingListener;
+use LiveLMS\CoreBundle\Doctrine\Type\CitextType;
+use LiveLMS\CoreBundle\Doctrine\Type\PostgreSqlJsonbType;
+use LiveLMS\CoreBundle\Doctrine\Schema\ReservedWordQuotingListener;
 use SimPod\DoctrineUtcDateTime\UTCDateTimeImmutableType;
 use SimPod\DoctrineUtcDateTime\UTCDateTimeType;
 use Symfony\Bridge\Doctrine\Types\UuidType;
@@ -36,8 +36,8 @@ class Database
         $config->setAutoGenerateProxyClasses(true);
         $config->setEntityNamespaces(
             [
-                'ChamiloCoreBundle' => 'Chamilo\CoreBundle\Entity',
-                'ChamiloCourseBundle' => 'Chamilo\CourseBundle\Entity',
+                'LiveLMSCoreBundle' => 'LiveLMS\CoreBundle\Entity',
+                'LiveLMSCourseBundle' => 'LiveLMS\CourseBundle\Entity',
             ]
         );
 
@@ -467,7 +467,7 @@ class Database
         $savepoint = null;
         try {
             if ($connection->isTransactionActive()) {
-                $savepoint = 'chamilo_insert_if_absent';
+                $savepoint = 'livelms_insert_if_absent';
                 $connection->createSavepoint($savepoint);
             }
 

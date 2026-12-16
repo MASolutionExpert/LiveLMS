@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Page;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Page;
 
 /**
  * @extends ServiceEntityRepository<Page>
@@ -297,7 +297,7 @@ final class PageRepository extends ServiceEntityRepository
     }
 
     /**
-     * Build locale candidates compatible with Symfony locales and Chamilo language names.
+     * Build locale candidates compatible with Symfony locales and LiveLMS language names.
      *
      * Examples:
      * - es
@@ -382,7 +382,7 @@ final class PageRepository extends ServiceEntityRepository
             $exactCandidates[] = $shortLocale;
             $prefixCandidates[] = $shortLocale;
 
-            $isoToChamiloLanguage = [
+            $isoToLiveLMSLanguage = [
                 'en' => 'english',
                 'es' => 'spanish',
                 'fr' => 'french',
@@ -392,8 +392,8 @@ final class PageRepository extends ServiceEntityRepository
                 'nl' => 'dutch',
             ];
 
-            if (isset($isoToChamiloLanguage[$shortLocale])) {
-                $exactCandidates[] = $isoToChamiloLanguage[$shortLocale];
+            if (isset($isoToLiveLMSLanguage[$shortLocale])) {
+                $exactCandidates[] = $isoToLiveLMSLanguage[$shortLocale];
             }
         }
     }

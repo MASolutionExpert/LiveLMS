@@ -1,17 +1,17 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Traits\LearnPathTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\LearnPathTrait;
 
 /**
  * Class CourseSectionsLoader.
  *
- * Loader for create a Chamilo learning path coming from a Moodle course section.
+ * Loader for create a LiveLMS learning path coming from a Moodle course section.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class CourseSectionsLoader implements LoaderInterface
 {
@@ -32,7 +32,7 @@ class CourseSectionsLoader implements LoaderInterface
             $incomingData['course_code'],
             $incomingData['name'],
             '',
-            'chamilo',
+            'livelms',
             'manual'
         );
 

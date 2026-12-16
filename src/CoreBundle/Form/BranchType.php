@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form;
+namespace LiveLMS\CoreBundle\Form;
 
-use Chamilo\CoreBundle\Entity\Branch;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Branch;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\FormBuilderInterface;

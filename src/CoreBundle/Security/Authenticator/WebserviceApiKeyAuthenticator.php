@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authenticator;
+namespace LiveLMS\CoreBundle\Security\Authenticator;
 
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -40,7 +40,7 @@ final class WebserviceApiKeyAuthenticator extends AbstractAuthenticator
             throw new CustomUserMessageAuthenticationException('Missing API key.');
         }
 
-        $request->attributes->set('_chamilo_webservice_api_key', true);
+        $request->attributes->set('_livelms_webservice_api_key', true);
 
         return new SelfValidatingPassport(
             new UserBadge($apiKey, function () use ($apiKey): User {
@@ -64,7 +64,7 @@ final class WebserviceApiKeyAuthenticator extends AbstractAuthenticator
 
     public function onAuthenticationSuccess(Request $request, $token, string $firewallName): ?Response
     {
-        $request->attributes->set('_chamilo_webservice_api_key', true);
+        $request->attributes->set('_livelms_webservice_api_key', true);
 
         return null;
     }
@@ -83,6 +83,6 @@ final class WebserviceApiKeyAuthenticator extends AbstractAuthenticator
          * Do not read Authorization: Bearer here.
          * The API firewall already uses JWT and Bearer tokens.
          */
-        return trim((string) $request->headers->get('X-Chamilo-Api-Key', ''));
+        return trim((string) $request->headers->get('X-LiveLMS-Api-Key', ''));
     }
 }

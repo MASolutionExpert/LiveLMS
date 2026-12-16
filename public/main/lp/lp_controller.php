@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\LpAdvancedAccessHelper;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LpAdvancedAccessHelper;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMSSession as Session;
 
 /**
  * Controller script. Prepares the common background variables to give to the scripts corresponding to
@@ -96,8 +96,8 @@ $buildContentPdfUrl = static function (int $targetLpId, array $itemIds = []) use
 
     return api_get_path(WEB_PATH).'api/learning_paths/'.$targetLpId.'/content.pdf?'.http_build_query($pdfParams);
 };
-$buildChamiloBackupUrl = static function (int $targetLpId) use ($qs): string {
-    return api_get_path(WEB_PATH).'api/learning_paths/'.$targetLpId.'/chamilo-backup.zip?'.http_build_query($qs);
+$buildLiveLMSBackupUrl = static function (int $targetLpId) use ($qs): string {
+    return api_get_path(WEB_PATH).'api/learning_paths/'.$targetLpId.'/livelms-backup.zip?'.http_build_query($qs);
 };
 $glossaryExtraTools = api_get_setting('glossary.show_glossary_in_extra_tools');
 $showGlossary = in_array(
@@ -440,7 +440,7 @@ $isAdvancedAccessAllowed = static function (
 
     $sessionEntity = null;
     if ($sessionId > 0) {
-        $sessionEntity = $entityManager->getReference(Chamilo\CoreBundle\Entity\Session::class, $sessionId);
+        $sessionEntity = $entityManager->getReference(LiveLMS\CoreBundle\Entity\Session::class, $sessionId);
     }
 
     $advancedAccessHelper = Container::$container->get(LpAdvancedAccessHelper::class);
@@ -743,12 +743,12 @@ switch ($action) {
         header('Location: '.$buildContentPdfUrl($lpId, $selectedItems));
         exit;
     case 'export_to_course_build':
-        $allowExport = ('true' === api_get_setting('lp.allow_lp_chamilo_export'));
+        $allowExport = ('true' === api_get_setting('lp.allow_lp_livelms_export'));
         if (!$is_allowed_to_edit || !$allowExport || !$lp_found) {
             $goList();
         }
 
-        header('Location: '.$buildChamiloBackupUrl($lpId));
+        header('Location: '.$buildLiveLMSBackupUrl($lpId));
         exit;
     case 'delete':
         if (!$is_allowed_to_edit) {

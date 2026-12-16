@@ -193,7 +193,7 @@
           <div class="min-w-64">
             <div class="flex items-center gap-2">
               <span
-                :class="chamiloIconToClass[data.surveyType === 3 ? 'calendar-plus' : 'multiple-marked']"
+                :class="livelmsIconToClass[data.surveyType === 3 ? 'calendar-plus' : 'multiple-marked']"
                 class="ch-tool-icon"
                 aria-hidden="true"
               />
@@ -475,7 +475,7 @@ import { useRoute, useRouter } from "vue-router"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import { useConfirmation } from "../../composables/useConfirmation"
 import { useTranslatedHtml } from "../../composables/useTranslatedHtml"
 import surveyService from "../../services/surveyService"

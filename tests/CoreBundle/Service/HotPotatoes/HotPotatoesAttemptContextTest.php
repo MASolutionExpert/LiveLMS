@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\HotPotatoesAttempt;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptService;
-use Chamilo\CourseBundle\Entity\CGroup;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\HotPotatoesAttempt;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesAttemptService;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use PHPUnit\Framework\TestCase;
 
 final class HotPotatoesAttemptContextTest extends TestCase

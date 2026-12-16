@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\GlobalReporting;
+namespace LiveLMS\Tests\CoreBundle\Service\GlobalReporting;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -22,7 +22,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class GlobalReportingSessionLearnerCountTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCountsSessionLearnersLikeTheLegacyTrackingGrid(): void
     {

@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Framework\Container;
 use Database;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Framework\Container;
 use SkillRelGradebookModel;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 

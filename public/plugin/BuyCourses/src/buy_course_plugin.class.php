@@ -3,21 +3,21 @@
 declare(strict_types=1);
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\BuyCoursesExpiryHelper;
-use Chamilo\CoreBundle\Helpers\BuyCoursesPurchaseReminderHelper;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\BuyCoursesExpiryHelper;
+use LiveLMS\CoreBundle\Helpers\BuyCoursesPurchaseReminderHelper;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
@@ -2936,7 +2936,7 @@ class BuyCoursesPlugin extends Plugin
             }
 
             Stripe::setApiKey($secretKey);
-            Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+            Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
             $subscription = Subscription::retrieve($subscriptionId);
             $subscriptionPeriodEnd = $this->getStripeSubscriptionPeriodEnd($subscription);
@@ -8031,7 +8031,7 @@ class BuyCoursesPlugin extends Plugin
         }
 
         Stripe::setApiKey($secretKey);
-        Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+        Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
         $subscription = Subscription::retrieve($subscriptionId);
         $subscriptionItem = $subscription->items->data[0] ?? null;
@@ -8613,7 +8613,7 @@ class BuyCoursesPlugin extends Plugin
                     \CURLOPT_TIMEOUT => 15,
                     \CURLOPT_HTTPHEADER => [
                         'Accept: application/json',
-                        'User-Agent: Chamilo-BuyCourses/1.0',
+                        'User-Agent: LiveLMS-BuyCourses/1.0',
                     ],
                 ]);
 
@@ -8643,7 +8643,7 @@ class BuyCoursesPlugin extends Plugin
                 'method' => 'GET',
                 'timeout' => 15,
                 'ignore_errors' => true,
-                'header' => "Accept: application/json\r\nUser-Agent: Chamilo-BuyCourses/1.0\r\n",
+                'header' => "Accept: application/json\r\nUser-Agent: LiveLMS-BuyCourses/1.0\r\n",
             ],
         ]);
 
@@ -12508,7 +12508,7 @@ class BuyCoursesPlugin extends Plugin
 
     /**
      * Return timestamp columns available on extra_field_values.
-     * Some Chamilo 2 installations enforce NOT NULL created_at/updated_at.
+     * Some LiveLMS 2 installations enforce NOT NULL created_at/updated_at.
      *
      * @return string[]
      */

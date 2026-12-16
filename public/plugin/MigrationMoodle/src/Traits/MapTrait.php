@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Traits\MapTrait;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Traits\MapTrait;
 
 trait MapTrait
 {

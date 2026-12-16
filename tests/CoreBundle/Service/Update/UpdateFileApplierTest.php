@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update;
+namespace LiveLMS\Tests\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\UpdateApplyPlanner;
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateFileApplier;
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationPolicy;
-use Chamilo\CoreBundle\Service\Update\UpdateOperationLogger;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageRemovalManifest;
+use LiveLMS\CoreBundle\Service\Update\UpdateApplyPlanner;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateFileApplier;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationPolicy;
+use LiveLMS\CoreBundle\Service\Update\UpdateOperationLogger;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageRemovalManifest;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\IdentityTranslator;
 
@@ -27,7 +27,7 @@ final class UpdateFileApplierTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->projectDir = sys_get_temp_dir().'/chamilo-update-apply-'.bin2hex(random_bytes(8));
+        $this->projectDir = sys_get_temp_dir().'/livelms-update-apply-'.bin2hex(random_bytes(8));
         $this->stagingPath = $this->projectDir.'/var/update/staging/test-package';
         $this->applicationPath = $this->stagingPath.'/chamilo';
         $this->packageRemovalManifest = new UpdatePackageRemovalManifest(new IdentityTranslator());
@@ -36,9 +36,9 @@ final class UpdateFileApplierTest extends TestCase
         mkdir($this->applicationPath.'/src', 0777, true);
         mkdir($this->applicationPath.'/public', 0777, true);
 
-        file_put_contents($this->projectDir.'/composer.json', "{\"name\":\"chamilo/current\"}\n");
+        file_put_contents($this->projectDir.'/composer.json', "{\"name\":\"livelms/current\"}\n");
         file_put_contents($this->projectDir.'/config/packages/mcp.yaml', "mcp: {}\n");
-        file_put_contents($this->applicationPath.'/composer.json', "{\"name\":\"chamilo/target\"}\n");
+        file_put_contents($this->applicationPath.'/composer.json', "{\"name\":\"livelms/target\"}\n");
         file_put_contents(
             $this->applicationPath.'/'.UpdatePackageRemovalManifest::FILE_NAME,
             json_encode([
@@ -71,7 +71,7 @@ final class UpdateFileApplierTest extends TestCase
         $result = $applier->apply($this->stagingPath, true);
 
         self::assertTrue($result->isValid(), implode("\n", $result->getErrors()));
-        self::assertSame("{\"name\":\"chamilo/target\"}\n", file_get_contents($this->projectDir.'/composer.json'));
+        self::assertSame("{\"name\":\"livelms/target\"}\n", file_get_contents($this->projectDir.'/composer.json'));
         self::assertFileDoesNotExist($this->projectDir.'/config/packages/mcp.yaml');
 
         $backupPath = $result->getBackupPath();
@@ -109,7 +109,7 @@ final class UpdateFileApplierTest extends TestCase
                     'channel' => 'test',
                     'version' => '3.0.1',
                 ],
-                'package_path' => '/tmp/chamilo-update-test.zip',
+                'package_path' => '/tmp/livelms-update-test.zip',
                 'application_path' => $this->applicationPath,
                 'package_metadata' => $packageMetadata,
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) ?: '{}'

@@ -53,7 +53,7 @@
 # The underlying flakiness is a REAL, pre-existing product race, not a test
 # bug: TinyEditor.php queues each editor's config on DOMContentLoaded and
 # App.vue drains that queue, so a config queued after App.vue's one-time drain
-# is only picked up via the 'chamilo:editor-queued' event — narrow enough that
+# is only picked up via the 'livelms:editor-queued' event — narrow enough that
 # a loaded CI runner can still lose it. Raising the budget lets the retry that
 # already exists for this actually run, rather than papering over the race.
 @slow-scenario

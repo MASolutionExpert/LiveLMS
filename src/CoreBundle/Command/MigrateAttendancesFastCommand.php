@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception as DbalException;
@@ -22,7 +22,7 @@ use Symfony\Component\Uid\Uuid;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:migration:migrate-attendances-fast',
+    name: 'livelms:migration:migrate-attendances-fast',
     description: 'Fast SQL migration for attendances (resource_node/resource_link) not migrated during Doctrine migrations.',
 )]
 final class MigrateAttendancesFastCommand extends Command

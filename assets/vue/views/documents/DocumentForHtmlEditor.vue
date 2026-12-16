@@ -789,7 +789,7 @@ export default {
       try {
         const qs = new URLSearchParams(window.location.search)
         const cbId = qs.get("cbId")
-        const registry = window.parent?.__chamiloTinyPickerCallbacks
+        const registry = window.parent?.__livelmsTinyPickerCallbacks
 
         if (cbId && registry && typeof registry[cbId] === "function") {
           registry[cbId](url)

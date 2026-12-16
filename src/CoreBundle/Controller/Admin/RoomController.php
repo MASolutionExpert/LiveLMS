@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\RoomAccessUrlHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\RoomAccessUrlHelper;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
@@ -29,9 +29,9 @@ class RoomController extends BaseController
         }
         $qb = $em->createQueryBuilder();
         $qb->select('r.id, r.title, r.description, r.floorNumber, r.capacity, b.id AS branchId, b.title AS branchTitle, COUNT(c.id) AS courseCount')
-            ->from('Chamilo\CoreBundle\Entity\Room', 'r')
+            ->from('LiveLMS\CoreBundle\Entity\Room', 'r')
             ->leftJoin('r.branch', 'b')
-            ->leftJoin('Chamilo\CoreBundle\Entity\Course', 'c', Join::ON, 'c.room = r.id')
+            ->leftJoin('LiveLMS\CoreBundle\Entity\Course', 'c', Join::ON, 'c.room = r.id')
             ->where('IDENTITY(b.url) = :accessUrlId')
             ->setParameter('accessUrlId', $accessUrlId)
             ->groupBy('r.id')
@@ -67,7 +67,7 @@ class RoomController extends BaseController
         }
         $qb = $em->createQueryBuilder();
         $qb->select('c.id, c.title, c.code')
-            ->from('Chamilo\CoreBundle\Entity\Course', 'c')
+            ->from('LiveLMS\CoreBundle\Entity\Course', 'c')
             ->where('c.room = :roomId')
             ->setParameter('roomId', $room->getId())
             ->orderBy('c.title', 'ASC')

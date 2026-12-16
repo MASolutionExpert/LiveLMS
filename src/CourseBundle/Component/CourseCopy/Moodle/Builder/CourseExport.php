@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\CalendarEvent;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\CalendarEvent;
 use Exception;
 
 use const PHP_EOL;

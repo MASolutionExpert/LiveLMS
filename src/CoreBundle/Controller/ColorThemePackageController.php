@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelColorTheme;
-use Chamilo\CoreBundle\Entity\ColorTheme;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Service\ColorTheme\ColorThemeArchive;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CLp;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelColorTheme;
+use LiveLMS\CoreBundle\Entity\ColorTheme;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Service\ColorTheme\ColorThemeArchive;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CLp;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -68,7 +68,7 @@ final class ColorThemePackageController extends AbstractController
             }
         }
 
-        $temporary = tempnam(sys_get_temp_dir(), 'chamilo_color_theme_');
+        $temporary = tempnam(sys_get_temp_dir(), 'livelms_color_theme_');
         if (false === $temporary) {
             throw new HttpException(Response::HTTP_SERVICE_UNAVAILABLE, 'Cannot create temporary theme archive.');
         }
@@ -201,7 +201,7 @@ final class ColorThemePackageController extends AbstractController
         $theme = $this->getTheme($id);
         $slug = $theme->getSlug();
         if (null === $slug || !preg_match('/^[a-z0-9][a-z0-9_-]{0,254}$/D', $slug)
-            || \in_array($slug, ['chamilo', 'chamilo3', $this->themeFallback], true)) {
+            || \in_array($slug, ['livelms', 'livelms3', $this->themeFallback], true)) {
             throw new HttpException(Response::HTTP_CONFLICT, 'Built-in or invalid themes cannot be deleted.');
         }
         $currentUrlId = $this->accessUrlHelper->getCurrent()->getId();

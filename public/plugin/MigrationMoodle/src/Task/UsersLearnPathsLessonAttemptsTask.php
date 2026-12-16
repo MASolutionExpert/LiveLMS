@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\UserLearnPathLessonAttemptLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\UserLearnPathLessonAttemptLoader;
 
 /**
  * Class UsersLearnPathsLessonAttemptsTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class UsersLearnPathsLessonAttemptsTask extends UsersLearnPathsLessonBranchTask
 {

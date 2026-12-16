@@ -4,13 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BlockCourse;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\ExerciseFocused\Traits\ReportingFilterTrait;
-use Chamilo\PluginBundle\H5pImport\H5pImporter\H5pImplementation;
-use ChamiloSession;
 use CheckExtraFieldAuthorsCompanyPlugin;
 use CourseLegalPlugin;
 use CustomCertificatePlugin;
@@ -19,6 +15,10 @@ use ExerciseMonitoringPlugin;
 use ExtraField;
 use GradingElectronicPlugin;
 use Justification;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\ExerciseFocused\Traits\ReportingFilterTrait;
+use LiveLMS\PluginBundle\H5pImport\H5pImporter\H5pImplementation;
+use LiveLMSSession;
 use PauseTraining;
 use PENSPlugin;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -617,13 +617,13 @@ final class PluginQueriesW6Test extends PluginCharacterizationTestCase
         $this->exerciseAttempt(2, null, $quizId);
         $this->exerciseAttempt(1, null, $otherQuizId);
 
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('sid', 0);
         $this->assertSame([$withoutSession], array_map('intval', $reader->attemptIds($quizId)), 'out of any session: this course, this exercise');
 
         $inSession = $this->exerciseAttempt(1, $sessionId, $quizId);
         $this->exerciseAttempt(1, $this->neutralRow('session', ['title' => 'w6 other session']), $quizId);
-        ChamiloSession::write('sid', $sessionId);
+        LiveLMSSession::write('sid', $sessionId);
         $this->assertSame([$inSession], array_map('intval', $reader->attemptIds($quizId)), 'in a session: only the attempts of that session');
     }
 
@@ -638,7 +638,6 @@ final class PluginQueriesW6Test extends PluginCharacterizationTestCase
         ]);
         $fieldId = (int) $this->conn->fetchOne("SELECT id FROM extra_field WHERE variable = 'w6_grading'");
         $upsert = new ReflectionMethod(GradingElectronicPlugin::class, 'upsertExtraFieldValue');
-        $upsert->setAccessible(true);
         $plugin = GradingElectronicPlugin::create();
         $count = fn (int $item): int => (int) $this->conn->fetchOne('SELECT COUNT(*) FROM extra_field_values WHERE field_id = ? AND item_id = ?', [$fieldId, $item]);
         $value = fn (int $item): string => (string) $this->conn->fetchOne('SELECT field_value FROM extra_field_values WHERE field_id = ? AND item_id = ?', [$fieldId, $item]);

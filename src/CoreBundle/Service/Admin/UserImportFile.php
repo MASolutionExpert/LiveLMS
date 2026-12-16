@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
 use DOMDocument;
 use DOMElement;

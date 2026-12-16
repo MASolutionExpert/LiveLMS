@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Metadata\ApiFilter;
@@ -15,11 +15,11 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use Chamilo\CoreBundle\Entity\Listener\UserRelUserListener;
-use Chamilo\CoreBundle\State\UserRelUserStateProcessor;
-use Chamilo\CoreBundle\Traits\TimestampableTypedEntity;
-use Chamilo\CoreBundle\Traits\UserTrait;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\Listener\UserRelUserListener;
+use LiveLMS\CoreBundle\State\UserRelUserStateProcessor;
+use LiveLMS\CoreBundle\Traits\TimestampableTypedEntity;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;

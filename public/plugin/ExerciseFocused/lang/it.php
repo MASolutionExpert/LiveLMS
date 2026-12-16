@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Esercizio focalizzato';
-$strings['plugin_comment'] = "Mostra un messaggio per tornare all'esercizio quando l'utente esce dalla finestra/scheda di Chamilo.";
+$strings['plugin_comment'] = "Mostra un messaggio per tornare all'esercizio quando l'utente esce dalla finestra/scheda di LiveLMS.";
 
 $strings['tool_enable'] = 'Attiva strumento';
 $strings['enable_time_limit'] = 'Attiva limite di tempo';

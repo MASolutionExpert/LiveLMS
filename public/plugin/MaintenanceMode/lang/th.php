@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'โหมดบำรุงรักษา';
-$strings['plugin_comment'] = 'เปิดโหมดบำรุงรักษาของ Chamilo';
+$strings['plugin_comment'] = 'เปิดโหมดบำรุงรักษาของ LiveLMS';
 
 $strings['IPAdmin'] = 'IP ของผู้ดูแลระบบ';
 $strings['MaintenanceModeIsOff'] = 'โหมดบำรุงรักษาปิดอยู่';

@@ -2,7 +2,7 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpFoundation\Response;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';

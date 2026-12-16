@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyChecker;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -19,7 +19,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:post-apply',
+    name: 'livelms:update:post-apply',
     description: 'Inspect a staged update after file application and report recommended manual follow-up actions.',
 )]
 final class UpdatePostApplyCheckCommand extends Command
@@ -42,7 +42,7 @@ This command does not run Composer, Yarn, database migrations or cache commands.
 It only reports recommended manual commands based on the staged package contents.
 
 Example:
-  php bin/console chamilo:update:post-apply var/update/staging/2.1.0-20260603163014-bc4b52a8
+  php bin/console livelms:update:post-apply var/update/staging/2.1.0-20260603163014-bc4b52a8
 HELP
             )
         ;

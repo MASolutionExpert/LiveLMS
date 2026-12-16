@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 // Deprecated file left here to redirect old links to the forum tool in Vue. Should be removed before the next major version.
 require_once __DIR__.'/../inc/global.inc.php';

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
 use Symfony\Contracts\EventDispatcher\Event;
 

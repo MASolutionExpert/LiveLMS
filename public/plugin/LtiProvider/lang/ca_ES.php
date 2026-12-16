@@ -33,4 +33,4 @@ $strings['Quizzes'] = 'Exercicis';
 $strings['KeySetUrlJwks'] = 'URL del conjunt de claus (jwks)';
 $strings['NoData'] = 'Sense dades';
 $strings['ToolProvider'] = "Proveïdor d'eines";
-$strings['ConnectionDetailsHelp'] = 'Utilitzeu aquests valors per registrar aquesta eina Chamilo a la vostra plataforma LTI 1.3 externa.';
+$strings['ConnectionDetailsHelp'] = 'Utilitzeu aquests valors per registrar aquesta eina LiveLMS a la vostra plataforma LTI 1.3 externa.';

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\Career;
-use Chamilo\CoreBundle\Entity\Promotion;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Career;
+use LiveLMS\CoreBundle\Entity\Promotion;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * The 1.11.x update_session webservice let integrations (EFC) attach a session to a promotion.
@@ -19,7 +19,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 class SessionPromotionApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testAdminAttachesAndDetachesAPromotion(): void
     {

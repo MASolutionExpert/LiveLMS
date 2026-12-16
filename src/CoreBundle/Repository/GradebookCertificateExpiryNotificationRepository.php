@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificateExpiryNotification;
-use Chamilo\CoreBundle\Enums\CertificateExpiryNotificationType;
 use DateTime;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateExpiryNotification;
+use LiveLMS\CoreBundle\Enums\CertificateExpiryNotificationType;
 
 /**
  * @extends ServiceEntityRepository<GradebookCertificateExpiryNotification>

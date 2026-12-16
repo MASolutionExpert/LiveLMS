@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingContextResolver;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingHeaderTranslator;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingQueryService;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingContextResolver;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingHeaderTranslator;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingQueryService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpFoundation\StreamedResponse;

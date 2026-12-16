@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\ExtraField;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use JsonException;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -23,7 +23,7 @@ use Throwable;
 use const JSON_THROW_ON_ERROR;
 
 #[AsCommand(
-    name: 'chamilo:migration:repair-gradebook-structure',
+    name: 'livelms:migration:repair-gradebook-structure',
     description: 'Repair gradebook links from persisted course completion rules.'
 )]
 final class RepairGradebookStructureCommand extends Command
@@ -45,7 +45,7 @@ final class RepairGradebookStructureCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('course-id', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Limit processing to one or more Chamilo 2 course IDs.')
+            ->addOption('course-id', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Limit processing to one or more LiveLMS 2 course IDs.')
             ->addOption('category-id', null, InputOption::VALUE_REQUIRED, 'Use this gradebook category. Valid only with one --course-id.')
         ;
         $this->addApplyOptions();

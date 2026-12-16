@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Reporting;
+namespace LiveLMS\Tests\CoreBundle\Service\Reporting;
 
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
 use PHPUnit\Framework\TestCase;
 
 final class ReportSqlDialectTest extends TestCase
@@ -63,6 +63,7 @@ final class ReportSqlDialectTest extends TestCase
     public function testSqlExpressionsRejectUntrustedIdentifiersAndFormats(): void
     {
         $dialect = $this->dialect();
+
         try {
             $dialect->secondsBetween('a', 'b); DROP TABLE user; --');
             self::fail('Unexpected SQL identifier was accepted.');

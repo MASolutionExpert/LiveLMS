@@ -7,11 +7,11 @@ Version 2.x
 - PHP OpenSSL extension enabled. This plugin uses OpenSSL to generate and export the LTI 1.3 platform key pair when the plugin is enabled or when platform keys are created.
 
 
-This plugin adds **IMS/LTI client** capabilities to Chamilo 2.
+This plugin adds **IMS/LTI client** capabilities to LiveLMS 2.
 
-It allows Chamilo to register and launch **external LTI tools** from other platforms, providers, or services. In this setup, **Chamilo acts as the LTI platform/client**, while the remote service acts as the **LTI tool/provider**.
+It allows LiveLMS to register and launch **external LTI tools** from other platforms, providers, or services. In this setup, **LiveLMS acts as the LTI platform/client**, while the remote service acts as the **LTI tool/provider**.
 
-Depending on the tool configuration and supported protocol version, the plugin can be used to integrate external learning activities into Chamilo courses.
+Depending on the tool configuration and supported protocol version, the plugin can be used to integrate external learning activities into LiveLMS courses.
 
 ---
 
@@ -23,16 +23,16 @@ Once installed and enabled, the plugin allows administrators to:
 2. Configure platform keys for LTI 1.3 flows
 3. Register launch endpoints and client credentials for remote tools
 4. Add an external tool to one or more courses
-5. Launch external activities from Chamilo course home
+5. Launch external activities from LiveLMS course home
 6. Reuse a global external tool across multiple courses through course shortcuts
 
-This means Chamilo can consume external LTI tools and expose them inside course pages as direct course access items.
+This means LiveLMS can consume external LTI tools and expose them inside course pages as direct course access items.
 
 ---
 
 ## Installation and activation
 
-In Chamilo 2, the plugin lifecycle is managed from the **Plugins** administration page.
+In LiveLMS 2, the plugin lifecycle is managed from the **Plugins** administration page.
 
 ### Typical steps
 
@@ -45,7 +45,7 @@ In Chamilo 2, the plugin lifecycle is managed from the **Plugins** administratio
 7. Add each external tool to one or more courses
 
 > No manual database table creation is required.
-> No manual SQL upgrade instructions are needed in the README for normal Chamilo 2 usage.
+> No manual SQL upgrade instructions are needed in the README for normal LiveLMS 2 usage.
 
 ---
 
@@ -64,11 +64,11 @@ The plugin administration page provides actions such as:
 
 This section is used for the platform-side key material required by LTI 1.3 integrations.
 
-These keys identify Chamilo as the client/platform when communicating with external LTI 1.3 tools.
+These keys identify LiveLMS as the client/platform when communicating with external LTI 1.3 tools.
 
 ### Add external tool
 
-This form is used to register a remote LTI tool in Chamilo.
+This form is used to register a remote LTI tool in LiveLMS.
 
 An external tool can later be added to one or more courses.
 
@@ -76,7 +76,7 @@ An external tool can later be added to one or more courses.
 
 This action allows assigning an existing external tool to one or more courses.
 
-In the current Chamilo 2 model, a global external tool can be reused across multiple courses without duplicating the base tool definition.
+In the current LiveLMS 2 model, a global external tool can be reused across multiple courses without duplicating the base tool definition.
 
 ---
 
@@ -87,7 +87,7 @@ When creating or editing an external tool, the exact fields may vary depending o
 Common values include:
 
 ### Name
-Administrative and visible name of the tool inside Chamilo.
+Administrative and visible name of the tool inside LiveLMS.
 
 Example:
 
@@ -111,7 +111,7 @@ https://provider.example.com/lti/launch
 ```
 
 ### Client ID
-Client identifier assigned to Chamilo by the remote LTI 1.3 provider.
+Client identifier assigned to LiveLMS by the remote LTI 1.3 provider.
 
 Example:
 
@@ -134,7 +134,7 @@ Redirect or callback URL used in the LTI authentication flow.
 Example:
 
 ```text
-<CHAMILO_REDIRECT_URL>
+<LIVELMS_REDIRECT_URL>
 ```
 
 ### Public key / platform keys
@@ -170,7 +170,7 @@ The following example uses placeholders instead of real values.
 | Launch URL | `<REMOTE_TOOL_LAUNCH_URL>` |
 | Client ID | `<REMOTE_TOOL_CLIENT_ID>` |
 | Login URL | `<REMOTE_TOOL_LOGIN_URL>` |
-| Redirect URL | `<CHAMILO_REDIRECT_URL>` |
+| Redirect URL | `<LIVELMS_REDIRECT_URL>` |
 | Version | `LTI 1.3` |
 
 Example:
@@ -180,7 +180,7 @@ Name:         Demo LTI Provider
 Launch URL:   https://provider.example.com/lti/launch
 Client ID:    client-id-generated-by-provider
 Login URL:    https://provider.example.com/lti/login
-Redirect URL: https://your-chamilo.example.com/plugin/ImsLti/redirect.php
+Redirect URL: https://your-livelms.example.com/plugin/ImsLti/redirect.php
 Version:      LTI 1.3
 ```
 
@@ -190,7 +190,7 @@ Version:      LTI 1.3
 
 ## Course assignment model
 
-In the current Chamilo 2 implementation, an external tool can be defined once and then assigned to multiple courses.
+In the current LiveLMS 2 implementation, an external tool can be defined once and then assigned to multiple courses.
 
 This means:
 
@@ -231,8 +231,8 @@ If an LTI launch fails in iframe mode, verify the hosting environment and browse
 
 ## Notes
 
-- This plugin is used to consume **external LTI tools from Chamilo**
-- Chamilo acts as the **platform/client**
+- This plugin is used to consume **external LTI tools from LiveLMS**
+- LiveLMS acts as the **platform/client**
 - The remote service acts as the **tool/provider**
 - Available options depend on the selected LTI version and current implementation
 - Some advanced behaviors such as deep linking, grading, launch presentation, or replacements depend on the tool definition and platform compatibility
@@ -241,11 +241,11 @@ If an LTI launch fails in iframe mode, verify the hosting environment and browse
 
 ## Summary
 
-This plugin turns Chamilo 2 into an **IMS/LTI client/platform** for external tools.
+This plugin turns LiveLMS 2 into an **IMS/LTI client/platform** for external tools.
 
 It allows administrators to:
 
 - register external LTI tools,
 - configure LTI 1.3 platform keys,
 - assign tools to one or more courses,
-- and make those tools available from Chamilo course pages.
+- and make those tools available from LiveLMS course pages.

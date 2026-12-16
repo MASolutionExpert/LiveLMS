@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security\Authenticator;
+namespace LiveLMS\Tests\CoreBundle\Security\Authenticator;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Ldap\Exception\LdapException;

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Serializer\Normalizer;
+namespace LiveLMS\CoreBundle\Serializer\Normalizer;
 
-use Chamilo\CoreBundle\Entity\SocialPost;
+use LiveLMS\CoreBundle\Entity\SocialPost;
 use Security;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;

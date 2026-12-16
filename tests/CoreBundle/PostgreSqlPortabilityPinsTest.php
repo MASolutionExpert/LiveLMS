@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle;
+namespace LiveLMS\Tests\CoreBundle;
 
-use Chamilo\CoreBundle\Controller\Admin\RoomController;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Controller\Admin\RoomController;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

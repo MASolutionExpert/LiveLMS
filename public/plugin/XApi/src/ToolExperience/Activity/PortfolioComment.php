@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Activity;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Activity;
 
-use Chamilo\CoreBundle\Entity\PortfolioComment as PortfolioCommentEntity;
+use LiveLMS\CoreBundle\Entity\PortfolioComment as PortfolioCommentEntity;
 
 /**
  * Class PortfolioComment.

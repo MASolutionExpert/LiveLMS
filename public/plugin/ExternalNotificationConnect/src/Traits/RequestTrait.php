@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExternalNotificationConnect\Traits\RequestTrait;
+namespace LiveLMS\PluginBundle\ExternalNotificationConnect\Traits\RequestTrait;
 
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;

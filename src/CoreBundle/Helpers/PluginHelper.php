@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Plugin as PluginEntity;
-use Chamilo\CoreBundle\Repository\AccessUrlRelPluginRepository;
-use Chamilo\CoreBundle\Repository\PluginRepository;
 use Event;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Plugin as PluginEntity;
+use LiveLMS\CoreBundle\Repository\AccessUrlRelPluginRepository;
+use LiveLMS\CoreBundle\Repository\PluginRepository;
 use Positioning;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 

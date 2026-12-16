@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Search\Xapian;
+namespace LiveLMS\CoreBundle\Search\Xapian;
 
 use Doctrine\DBAL\Connection;
 use RuntimeException;
@@ -18,7 +18,7 @@ use XapianQueryParser;
 use XapianStem;
 
 /**
- * High-level Xapian search service for Chamilo 2.
+ * High-level Xapian search service for LiveLMS 2.
  */
 final class XapianSearchService
 {

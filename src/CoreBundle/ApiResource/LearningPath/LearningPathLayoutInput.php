@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use Symfony\Component\Serializer\Attribute\Groups;
 

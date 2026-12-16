@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\CourseDescription;
+namespace LiveLMS\CoreBundle\Service\CourseDescription;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Service\Document\CourseDocumentContentService;
-use Chamilo\CoreBundle\Service\Html\TranslateHtmlLanguageService;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Repository\CCourseDescriptionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Service\Document\CourseDocumentContentService;
+use LiveLMS\CoreBundle\Service\Html\TranslateHtmlLanguageService;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Repository\CCourseDescriptionRepository;
 
 /**
  * Shared lookup + create/edit/delete mechanics for the MCP course description
@@ -533,7 +533,7 @@ final readonly class CourseDescriptionContentService
 
         $resolved = $this->languageRepository->findOneAvailableByTitleOrCode($language);
         if (!$resolved instanceof Language) {
-            throw new InvalidArgumentException(\sprintf('Unknown language "%s". Provide a language name (e.g. "Spanish") or an existing Chamilo language code (e.g. "es").', $language));
+            throw new InvalidArgumentException(\sprintf('Unknown language "%s". Provide a language name (e.g. "Spanish") or an existing LiveLMS language code (e.g. "es").', $language));
         }
 
         return $resolved->getIsocode();

@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Ekzercoj';
 $strings['KeySetUrlJwks'] = 'Ŝlosiloj-url (jwks)';
 $strings['NoData'] = 'Neniu datumoj';
 $strings['ToolProvider'] = 'Ilo-provizanto';
-$strings['ConnectionDetailsHelp'] = 'Uzu ĉi tiujn valorojn por registri ĉi tiun Chamilo-ilon en via eksterlanda LTI 1.3 platformo.';
+$strings['ConnectionDetailsHelp'] = 'Uzu ĉi tiujn valorojn por registri ĉi tiun LiveLMS-ilon en via eksterlanda LTI 1.3 platformo.';

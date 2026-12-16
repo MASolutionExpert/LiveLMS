@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * This page aims at requesting a password from a user to access a course

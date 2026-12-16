@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Helpers\LanguageHelper;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Helpers\LanguageHelper;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -20,7 +20,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 class LanguageHelperTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testKnownRtlLanguageReturnsRtl(): void
     {
@@ -67,7 +67,7 @@ class LanguageHelperTest extends KernelTestCase
     }
 
     /**
-     * A Chamilo sub-language (an admin-created variant of an existing language, e.g.
+     * A LiveLMS sub-language (an admin-created variant of an existing language, e.g.
      * "ar_42" derived from "ar") only overrides a handful of translation strings and
      * has no 'direction' entry of its own in LanguageFixtures -- it must inherit its
      * parent's direction, exactly like LanguageHelper::getWcagIso() already resolves

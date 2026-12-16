@@ -212,7 +212,7 @@ const { t } = useI18n()
 const platformConfigStore = usePlatformConfig()
 const { visualTheme } = storeToRefs(platformConfigStore)
 
-const DEFAULT_THEME = 'chamilo'
+const DEFAULT_THEME = 'livelms'
 const slug = computed(() => visualTheme.value || DEFAULT_THEME)
 
 const cacheBust = ref(Date.now())

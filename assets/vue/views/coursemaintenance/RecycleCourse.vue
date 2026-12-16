@@ -105,7 +105,7 @@ const node = ref(Number(route.params.node || 0))
 watch(() => route.params.node, (v) => { node.value = Number(v || 0) })
 
 /** Current course code (only for placeholder confirmation) */
-const courseCode = ref(window?.chamilo?.course?.code || "")
+const courseCode = ref(window?.livelms?.course?.code || "")
 
 /** UI state */
 const step = ref(1)

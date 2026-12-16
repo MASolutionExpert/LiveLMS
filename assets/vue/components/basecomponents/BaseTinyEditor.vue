@@ -1,7 +1,7 @@
 <template>
   <div
     class="field"
-    data-chamilo-editor="BaseTinyEditor"
+    data-livelms-editor="BaseTinyEditor"
   >
     <FloatLabel variant="on">
       <div
@@ -67,7 +67,7 @@ const props = defineProps({
   title: { type: String, default: "", required: true },
   editorConfig: { type: Object, default: () => ({}) },
   helpText: { type: String, default: "" },
-  // If true: use Chamilo file manager; if false: use system file picker.
+  // If true: use LiveLMS file manager; if false: use system file picker.
   useFileManager: { type: Boolean, default: false },
   // When true, includes TinyMCE "fullpage" plugin/button.
   fullPage: { type: Boolean, default: true },
@@ -166,7 +166,7 @@ function getLanguageConfig(locale) {
 const languageConfig = getLanguageConfig(appLocale.value)
 const editorDirectionality = document.documentElement.dir === "rtl" ? "rtl" : "ltr"
 
-const base = (typeof window !== "undefined" ? window.CHAMILO_TINYMCE_BASE_CONFIG : {}) || {}
+const base = (typeof window !== "undefined" ? window.LIVELMS_TINYMCE_BASE_CONFIG : {}) || {}
 
 const RESPONSIVE_IMAGE_CLASS = "ch-img-responsive"
 const TINYMCE_CONTENT_SPACING_RULE = [
@@ -183,7 +183,7 @@ const TINYMCE_FIREFOX_FOCUS_RULE = [
   "body.mce-content-body:focus-visible",
   "{ outline: none !important; box-shadow: none !important; }",
 ].join(" ")
-const HOOK_GUARD_KEY = "__chamiloBaseTinyEditorHooksAttached"
+const HOOK_GUARD_KEY = "__livelmsBaseTinyEditorHooksAttached"
 const EDITOR_IMAGE_ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "gif", "webp", "bmp"]
 
 function normalizeImageClassListItem(item) {
@@ -367,7 +367,7 @@ const WORKSPACE_FULLSCREEN_STYLE_PROPERTIES = [
   "z-index",
 ]
 
-const WORKSPACE_FULLSCREEN_BODY_CLASS = "chamilo-tiny-workspace-fullscreen"
+const WORKSPACE_FULLSCREEN_BODY_CLASS = "livelms-tiny-workspace-fullscreen"
 
 function captureInlineStyles(element, properties) {
   return properties.reduce((styles, property) => {
@@ -548,7 +548,7 @@ function attachWorkspaceFullscreen(editor) {
   window.addEventListener("resize", handleResize)
 }
 
-function attachChamiloHooks(editor) {
+function attachLiveLMSHooks(editor) {
   try {
     if (editor && editor[HOOK_GUARD_KEY]) return
     if (editor) editor[HOOK_GUARD_KEY] = true
@@ -558,8 +558,8 @@ function attachChamiloHooks(editor) {
 
   editor.on("init", () => {
     try {
-      window.__chamiloTinyEditorLoaded = true
-      window.__chamiloTinyEditorAppliedConfig = {
+      window.__livelmsTinyEditorLoaded = true
+      window.__livelmsTinyEditorAppliedConfig = {
         image_advtab: editor?.settings?.image_advtab,
         image_class_list: editor?.settings?.image_class_list,
         extended_valid_elements: editor?.settings?.extended_valid_elements,
@@ -624,9 +624,9 @@ const GEOGEBRA_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" xmlns="ht
 </svg>`
 
 function registerGeogebraButton(editor) {
-  editor.ui.registry.addIcon("chamiloGeogebra", GEOGEBRA_ICON)
-  editor.ui.registry.addButton("chamiloGeogebra", {
-    icon: "chamiloGeogebra",
+  editor.ui.registry.addIcon("livelmsGeogebra", GEOGEBRA_ICON)
+  editor.ui.registry.addButton("livelmsGeogebra", {
+    icon: "livelmsGeogebra",
     text: "GeoGebra",
     tooltip: t("Insert GeoGebra"),
     onAction: () => openGeogebraDialog(editor),
@@ -902,15 +902,15 @@ const COMPACT_EXTRA_TOOLBAR =
  */
 function setupCompactToolbar(editor) {
   editor.on("init", () => {
-    if (!editor.getParam("chamiloToolbarApplied")) {
+    if (!editor.getParam("livelmsToolbarApplied")) {
       return
     }
 
     const container = editor.getContainer()
-    container.classList.add("chamilo-tiny-compact")
+    container.classList.add("livelms-tiny-compact")
     container.querySelectorAll(".tox-toolbar__group").forEach((group, index) => {
       if (index >= COMPACT_TOOLBAR_GROUPS) {
-        group.classList.add("chamilo-tiny-extra-group")
+        group.classList.add("livelms-tiny-extra-group")
       }
     })
   })
@@ -939,7 +939,7 @@ const editorConfig = computed(() => {
     ...defaultEditorConfig,
     // The shared theme config is applied again by the global TinyMCE init wrapper.
     // Keep this marker so Vue-specific toolbar/plugin policy survives that second merge.
-    chamiloVueEditor: true,
+    livelmsVueEditor: true,
     ...(enableUploadImageInEditor.value && !callerHasImagesUploadHandler
       ? {
           automatic_uploads: true,
@@ -950,8 +950,8 @@ const editorConfig = computed(() => {
         }
       : {}),
     ...safeCallerConfig,
-    chamiloEditorFeatures: editorFeatureFlags.value,
-    chamiloGeogebra: showGeogebra.value,
+    livelmsEditorFeatures: editorFeatureFlags.value,
+    livelmsGeogebra: showGeogebra.value,
     file_picker_types: safeCallerConfig.file_picker_types || "file image media",
     ...(callerHasPicker
       ? {}
@@ -981,13 +981,13 @@ const editorConfig = computed(() => {
   }
 
   if (props.compactToolbar) {
-    local.chamiloToolbar = `${COMPACT_TOOLBAR} | ${COMPACT_EXTRA_TOOLBAR}`
+    local.livelmsToolbar = `${COMPACT_TOOLBAR} | ${COMPACT_EXTRA_TOOLBAR}`
   }
 
   const built = builder ? builder(local) : local
 
   if (showGeogebra.value) {
-    built.toolbar = appendToolbarItem(built.toolbar, "chamiloGeogebra")
+    built.toolbar = appendToolbarItem(built.toolbar, "livelmsGeogebra")
   }
 
   if (translateHtmlEnabled.value) {
@@ -1024,7 +1024,7 @@ const editorConfig = computed(() => {
 
   const prevSetup = built.setup
   built.setup = (editor) => {
-    attachChamiloHooks(editor)
+    attachLiveLMSHooks(editor)
 
     if (props.compactToolbar) {
       setupCompactToolbar(editor)
@@ -1090,13 +1090,13 @@ function createCbId() {
 }
 
 function registerTinyPickerCallback(cbId, cb) {
-  window.__chamiloTinyPickerCallbacks = window.__chamiloTinyPickerCallbacks || {}
-  window.__chamiloTinyPickerCallbacks[cbId] = cb
+  window.__livelmsTinyPickerCallbacks = window.__livelmsTinyPickerCallbacks || {}
+  window.__livelmsTinyPickerCallbacks[cbId] = cb
 }
 
 function unregisterTinyPickerCallback(cbId) {
-  if (window.__chamiloTinyPickerCallbacks && window.__chamiloTinyPickerCallbacks[cbId]) {
-    delete window.__chamiloTinyPickerCallbacks[cbId]
+  if (window.__livelmsTinyPickerCallbacks && window.__livelmsTinyPickerCallbacks[cbId]) {
+    delete window.__livelmsTinyPickerCallbacks[cbId]
   }
 }
 
@@ -1264,19 +1264,19 @@ onBeforeUnmount(() => {
  * content via visibility instead of moving editor nodes to <body>; descendants
  * can opt back into visibility while hidden branches stop intercepting input.
  */
-body.chamilo-tiny-workspace-fullscreen .app-main {
+body.livelms-tiny-workspace-fullscreen .app-main {
   visibility: hidden;
 }
 
-body.chamilo-tiny-workspace-fullscreen .app-main .tox.tox-tinymce.tox-fullscreen,
-body.chamilo-tiny-workspace-fullscreen .app-main .tox.tox-tinymce.tox-fullscreen *,
-body.chamilo-tiny-workspace-fullscreen .app-main .tox.tox-tinymce-aux,
-body.chamilo-tiny-workspace-fullscreen .app-main .tox.tox-tinymce-aux * {
+body.livelms-tiny-workspace-fullscreen .app-main .tox.tox-tinymce.tox-fullscreen,
+body.livelms-tiny-workspace-fullscreen .app-main .tox.tox-tinymce.tox-fullscreen *,
+body.livelms-tiny-workspace-fullscreen .app-main .tox.tox-tinymce-aux,
+body.livelms-tiny-workspace-fullscreen .app-main .tox.tox-tinymce-aux * {
   visibility: visible;
 }
 
 /* Compact toolbar: the extra groups are for fullscreen only. */
-.tox.tox-tinymce.chamilo-tiny-compact:not(.tox-fullscreen) .tox-toolbar__group.chamilo-tiny-extra-group {
+.tox.tox-tinymce.livelms-tiny-compact:not(.tox-fullscreen) .tox-toolbar__group.livelms-tiny-extra-group {
   display: none;
 }
 </style>

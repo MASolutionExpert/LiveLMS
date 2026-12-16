@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Event\CourseAccessCheckEvent;
-use Chamilo\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\CourseAccessCheckEvent;
+use LiveLMS\CoreBundle\Event\Events;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class BuyCoursesCourseAccessEventSubscriber implements EventSubscriberInterface

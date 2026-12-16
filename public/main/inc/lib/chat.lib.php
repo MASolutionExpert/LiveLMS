@@ -1,11 +1,11 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Chat as ChatEntity;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Chat as ChatEntity;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMSSession as Session;
 use Doctrine\ORM\QueryBuilder;
 
 /**
@@ -16,7 +16,7 @@ use Doctrine\ORM\QueryBuilder;
  * - Some methods historically echo JSON/text directly. Keep that behavior for backward compatibility.
  * - Symfony controllers should call methods with $printResult = false to avoid exit().
  *
- * @todo Use ChamiloSession instead of $_SESSION everywhere.
+ * @todo Use LiveLMSSession instead of $_SESSION everywhere.
  */
 class Chat extends Model
 {

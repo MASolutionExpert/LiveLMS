@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
 
 /**
  * Class Matching
@@ -274,7 +274,7 @@ class Matching extends Question
 
     public function processAnswersCreation($form, $exercise)
     {
-        if (\Chamilo\CoreBundle\Service\Exercise\SelectWordsQuestion::MARKER === $this->extra) {
+        if (\LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion::MARKER === $this->extra) {
             throw new \Symfony\Component\HttpKernel\Exception\BadRequestHttpException('Edit this word selection question using the modern exercise editor.');
         }
         $nb_matches = $form->getSubmitValue('nb_matches');

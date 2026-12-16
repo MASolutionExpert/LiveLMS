@@ -6,7 +6,7 @@
         href="index.php"
       >
         <img
-          alt="Chamilo"
+          alt="LiveLMS"
           src="/main/install/header-logo.svg"
         />
       </a>
@@ -49,12 +49,12 @@
       />
       <h1
         v-else-if="'update' === installerData.installType"
-        v-text="t('Update from Chamilo ' + (installerData.old_version || installerData.upgradeFromVersion[0]).split('.').slice(0, 2).join('.'))"
+        v-text="t('Update from LiveLMS ' + (installerData.old_version || installerData.upgradeFromVersion[0]).split('.').slice(0, 2).join('.'))"
         class="mb-4"
       />
       <h1
         v-else
-        v-text="t('Chamilo installation wizard')"
+        v-text="t('LiveLMS installation wizard')"
         class="mb-4"
       />
 

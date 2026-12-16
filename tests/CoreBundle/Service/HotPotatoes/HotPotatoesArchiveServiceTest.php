@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\Common\Collections\ArrayCollection;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use PHPUnit\Framework\TestCase;
 
 final class HotPotatoesArchiveServiceTest extends TestCase
@@ -39,7 +39,7 @@ final class HotPotatoesArchiveServiceTest extends TestCase
     {
         $file = $this->createStub(ResourceFile::class);
         $file->method('getMetadata')->willReturn([
-            'chamilo_hotpotatoes' => [
+            'livelms_hotpotatoes' => [
                 'version' => 1,
                 'entrypoints' => ['index.htm', 'jquiz.htm'],
             ],

@@ -16,5 +16,5 @@ $strings['Formula3'] = 'ความสำเร็จ - ความล้ม�
 $strings['QuestionsEvaluated'] = 'คำถามที่ประเมิน';
 $strings['RecalculateQuestionScores'] = 'คำนวณคะแนนคำถามใหม่';
 $strings['FormulaSavedForExerciseX'] = 'บันทึกสูตรสำหรับแบบฝึกหัด "%s" แล้ว';
-$strings['NoFormulaHelp'] = 'รักษาพฤติกรรมการให้คะแนนเริ่มต้นของ Chamilo สำหรับแบบทดสอบนี้';
+$strings['NoFormulaHelp'] = 'รักษาพฤติกรรมการให้คะแนนเริ่มต้นของ LiveLMS สำหรับแบบทดสอบนี้';
 $strings['enable'] = 'เปิดใช้งาน';

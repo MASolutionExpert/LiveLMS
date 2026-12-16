@@ -17,5 +17,5 @@ $strings['BackToCourse'] = '返回课程';
 $strings['OpenMobidico'] = '打开 Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico 已就绪';
 $strings['MobidicoReadySubtitle'] = '您的外部词典会话已准备好。';
-$strings['MobidicoLaunchDescription'] = '使用按钮在新标签页中打开 Mobidico。该会话是为您的 Chamilo 用户生成的。';
+$strings['MobidicoLaunchDescription'] = '使用按钮在新标签页中打开 Mobidico。该会话是为您的 LiveLMS 用户生成的。';
 $strings['MobidicoPopupHelp'] = '如果新标签页没有自动打开，请允许此网站的弹出窗口或使用上方按钮。';

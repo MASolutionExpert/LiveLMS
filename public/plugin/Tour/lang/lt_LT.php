@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Ekskursija';
-$strings['plugin_comment'] = 'Šis įskiepis rodo žmonėms, kaip naudotis jūsų Chamilo LMS. Turite suaktyvinti vieną regioną (pvz., „header-right“), kad būtų rodomas mygtukas, leidžiantis pradėti ekskursiją.';
+$strings['plugin_comment'] = 'Šis įskiepis rodo žmonėms, kaip naudotis jūsų LiveLMS LMS. Turite suaktyvinti vieną regioną (pvz., „header-right“), kad būtų rodomas mygtukas, leidžiantis pradėti ekskursiją.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Rodyti ekskursiją';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Pradėti ekskursiją';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Sveiki atvykę į <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Sveiki atvykę į <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Meniu juosta su nuorodomis į portalo pagrindines dalis';
 $strings['TheRightPanelStep'] = 'Šoninis skydelis';
 $strings['TheUserImageBlock'] = 'Jūsų profilio nuotrauka';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Norėdami įjungti prietaisų skydo skydelius, pirmiausia turite suaktyvinti galimus skydelius administravimo skyriuje skirtame įskiepiams, tada grįžkite čia ir pasirinkite, kurie skydeliai *jūs* norite matyti savo prietaisų skydelyje.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administravimo skydelis leidžia valdyti visus išteklius jūsų Chamilo portale.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administravimo skydelis leidžia valdyti visus išteklius jūsų LiveLMS portale.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Vartotojų blokas leidžia valdyti viską, kas susiję su vartotojais.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Kursų blokas suteikia prieigą prie kurso kūrimo, redagavimo ir kt. Kiti blokai taip pat skirti specifiniams naudojimams.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Šis blokas suteikia prieigą prie kamba
 $strings['tour_admin_security_title'] = 'Sauga';
 $strings['tour_admin_security_content'] = 'Naudokite šią sritį prisijungimo bandymams peržiūrėti, saugai susijusioms ataskaitoms ir papildomoms platformoje prieinamoms saugumo priemonėms.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Šis blokas teikia oficialias Chamilo nuorodas, vartotojo vadovus, forumus, diegimo išteklius ir nuorodas į paslaugų teikėjus bei projekto informaciją.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Šis blokas teikia oficialias LiveLMS nuorodas, vartotojo vadovus, forumus, diegimo išteklius ir nuorodas į paslaugų teikėjus bei projekto informaciją.';
 
 $strings['tour_admin_health_check_title'] = 'Sveikatos patikra';
 $strings['tour_admin_health_check_content'] = 'Ši sritis padeda peržiūrėti platformos techninę būklę, išvardindama aplinkos patikras, rašomų kelių ir svarbius diegimo įspėjimus.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Versijos patikra';
 $strings['tour_admin_version_check_content'] = 'Naudokite šį bloką portalui registruoti ir versijų tikrinimo funkcijų bei viešojo platformos sąrašo parinkčių įjungimui.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesionalus palaikymas';
-$strings['tour_admin_professional_support_content'] = 'Šis blokas paaiškina, kaip susisiekti su oficialiais Chamilo teikėjais konsultacijoms, talpinimui, mokymams ir nestandartinio kūrimo palaikymui.';
+$strings['tour_admin_professional_support_content'] = 'Šis blokas paaiškina, kaip susisiekti su oficialiais LiveLMS teikėjais konsultacijoms, talpinimui, mokymams ir nestandartinio kūrimo palaikymui.';
 
-$strings['tour_admin_news_title'] = 'Naujienos iš Chamilo';
-$strings['tour_admin_news_content'] = 'Ši dalis rodo naujausias Chamilo projekto naujienas ir pranešimus.';
+$strings['tour_admin_news_title'] = 'Naujienos iš LiveLMS';
+$strings['tour_admin_news_content'] = 'Ši dalis rodo naujausias LiveLMS projekto naujienas ir pranešimus.';
 
 $strings['tour_home_topbar_logo_title'] = 'Platformos logotipas';
 $strings['tour_home_topbar_logo_content'] = 'Šis logotipas grąžina jus į pagrindinį platformos puslapį.';

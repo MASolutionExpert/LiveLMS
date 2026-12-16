@@ -4,40 +4,40 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Entity\Legal;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageAttachment;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Helpers\DateTimeHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ExtraFieldOptionsRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\LegalRepository;
-use Chamilo\CoreBundle\Repository\MessageRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\MessageAttachmentRepository;
-use Chamilo\CoreBundle\Repository\Node\UsergroupRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\TrackEOnlineRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\UsergroupVoter;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
-use Chamilo\CoreBundle\Serializer\UserToJsonNormalizer;
-use Chamilo\CoreBundle\Service\Social\SocialMapService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Repository\CForumThreadRepository;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use ExtraFieldValue;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Entity\Legal;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageAttachment;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Helpers\DateTimeHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ExtraFieldOptionsRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\LegalRepository;
+use LiveLMS\CoreBundle\Repository\MessageRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\MessageAttachmentRepository;
+use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\TrackEOnlineRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\UsergroupVoter;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
+use LiveLMS\CoreBundle\Serializer\UserToJsonNormalizer;
+use LiveLMS\CoreBundle\Service\Social\SocialMapService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Repository\CForumThreadRepository;
 use MessageManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -69,7 +69,7 @@ class SocialController extends AbstractController
         8 => ['title' => 'Personal data queries', 'subtitle' => 'Who can consult the personal data? For what purpose?'],
         9 => ['title' => 'Personal data use', 'subtitle' => 'How and for what can we use the personal data?'],
         10 => ['title' => 'Personal data communication and sharing', 'subtitle' => 'With whom can we share them?'],
-        11 => ['title' => 'Personal data interconnection', 'subtitle' => 'Do we have another system with which Chamilo interacts?'],
+        11 => ['title' => 'Personal data interconnection', 'subtitle' => 'Do we have another system with which LiveLMS interacts?'],
         12 => ['title' => 'Personal data limitation', 'subtitle' => 'What are the limits that we will always respect?'],
         13 => ['title' => 'Personal data deletion', 'subtitle' => 'After how long do we erase the data?'],
         14 => ['title' => 'Personal data destruction', 'subtitle' => 'What happens if the data is destroyed?'],
@@ -81,19 +81,19 @@ class SocialController extends AbstractController
         private readonly DateTimeHelper $dateTimeHelper,
     ) {}
 
-    #[Route('/map/config', name: 'chamilo_core_social_map_config', methods: ['GET'])]
+    #[Route('/map/config', name: 'livelms_core_social_map_config', methods: ['GET'])]
     public function getMapConfig(#[CurrentUser] User $viewer, SocialMapService $mapService): JsonResponse
     {
         return $this->json($mapService->getConfiguration($viewer), Response::HTTP_OK, ['Cache-Control' => 'private, no-store']);
     }
 
-    #[Route('/map/markers', name: 'chamilo_core_social_map_markers', methods: ['GET'])]
+    #[Route('/map/markers', name: 'livelms_core_social_map_markers', methods: ['GET'])]
     public function getMapMarkers(#[CurrentUser] User $viewer, SocialMapService $mapService): JsonResponse
     {
         return $this->json($mapService->getMarkers($viewer), Response::HTTP_OK, ['Cache-Control' => 'private, no-store']);
     }
 
-    #[Route('/personal-data/{userId}', name: 'chamilo_core_social_personal_data', requirements: ['userId' => '\d+'])]
+    #[Route('/personal-data/{userId}', name: 'livelms_core_social_personal_data', requirements: ['userId' => '\d+'])]
     public function getPersonalData(
         int $userId,
         #[CurrentUser]
@@ -122,7 +122,7 @@ class SocialController extends AbstractController
         return $this->json($dataForVue);
     }
 
-    #[Route('/terms-and-conditions/{userId}', name: 'chamilo_core_social_terms')]
+    #[Route('/terms-and-conditions/{userId}', name: 'livelms_core_social_terms')]
     public function getLegalTerms(
         int $userId,
         Request $request,
@@ -212,7 +212,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/legal-status/{userId}', name: 'chamilo_core_social_legal_status')]
+    #[Route('/legal-status/{userId}', name: 'livelms_core_social_legal_status')]
     public function getLegalStatus(
         int $userId,
         #[CurrentUser]
@@ -280,7 +280,7 @@ class SocialController extends AbstractController
             'message' => '',
         ]);
     }
-    #[Route('/send-legal-term', name: 'chamilo_core_social_send_legal_term', methods: ['POST'])]
+    #[Route('/send-legal-term', name: 'livelms_core_social_send_legal_term', methods: ['POST'])]
     public function sendLegalTerm(
         Request $request,
         #[CurrentUser]
@@ -367,7 +367,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/delete-legal', name: 'chamilo_core_social_delete_legal', methods: ['POST'])]
+    #[Route('/delete-legal', name: 'livelms_core_social_delete_legal', methods: ['POST'])]
     public function deleteLegal(
         #[CurrentUser]
         User $currentUser,
@@ -411,7 +411,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/handle-privacy-request', name: 'chamilo_core_social_handle_privacy_request', methods: ['POST'])]
+    #[Route('/handle-privacy-request', name: 'livelms_core_social_handle_privacy_request', methods: ['POST'])]
     public function handlePrivacyRequest(
         Request $request,
         #[CurrentUser]
@@ -498,7 +498,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/groups/{userId}', name: 'chamilo_core_social_groups')]
+    #[Route('/groups/{userId}', name: 'livelms_core_social_groups')]
     public function getGroups(
         int $userId,
         #[CurrentUser]
@@ -559,7 +559,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/group/{groupId}/discussion/{discussionId}/messages', name: 'chamilo_core_social_group_discussion_messages')]
+    #[Route('/group/{groupId}/discussion/{discussionId}/messages', name: 'livelms_core_social_group_discussion_messages')]
     public function getDiscussionMessages(
         $groupId,
         $discussionId,
@@ -607,7 +607,7 @@ class SocialController extends AbstractController
         return $this->json(['go_to' => $goToLink]);
     }
 
-    #[Route('/invite-friends/{userId}/{groupId}', name: 'chamilo_core_social_invite_friends')]
+    #[Route('/invite-friends/{userId}/{groupId}', name: 'livelms_core_social_invite_friends')]
     public function inviteFriends(
         int $userId,
         int $groupId,
@@ -645,7 +645,7 @@ class SocialController extends AbstractController
         return $this->json(['friends' => $friendsList]);
     }
 
-    #[Route('/add-users-to-group/{groupId}', name: 'chamilo_core_social_add_users_to_group')]
+    #[Route('/add-users-to-group/{groupId}', name: 'livelms_core_social_add_users_to_group')]
     public function addUsersToGroup(
         Request $request,
         int $groupId,
@@ -691,7 +691,7 @@ class SocialController extends AbstractController
         }
     }
 
-    #[Route('/group/{groupId}/invited-users', name: 'chamilo_core_social_group_invited_users')]
+    #[Route('/group/{groupId}/invited-users', name: 'livelms_core_social_group_invited_users')]
     public function groupInvitedUsers(int $groupId, UsergroupRepository $usergroupRepository, IllustrationRepository $illustrationRepository): JsonResponse
     {
         $group = $usergroupRepository->find($groupId);
@@ -714,7 +714,7 @@ class SocialController extends AbstractController
         return $this->json(['invitedUsers' => $invitedUsersList]);
     }
 
-    #[Route('/user-profile/{userId}', name: 'chamilo_core_social_user_profile')]
+    #[Route('/user-profile/{userId}', name: 'livelms_core_social_user_profile')]
     public function getUserProfile(
         int $userId,
         SettingsManager $settingsManager,
@@ -837,7 +837,7 @@ class SocialController extends AbstractController
         return $extraFieldsFormatted;
     }
 
-    #[Route('/invitations/{userId}', name: 'chamilo_core_social_invitations')]
+    #[Route('/invitations/{userId}', name: 'livelms_core_social_invitations')]
     public function getInvitations(
         int $userId,
         MessageRepository $messageRepository,
@@ -911,7 +911,7 @@ class SocialController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/invitations/count/{userId}', name: 'chamilo_core_social_invitations_count')]
+    #[Route('/invitations/count/{userId}', name: 'livelms_core_social_invitations_count')]
     public function getInvitationsCount(
         int $userId,
         MessageRepository $messageRepository,
@@ -929,7 +929,7 @@ class SocialController extends AbstractController
         return $this->json(['totalInvitationsCount' => $totalInvitationsCount]);
     }
 
-    #[Route('/search', name: 'chamilo_core_social_search')]
+    #[Route('/search', name: 'livelms_core_social_search')]
     public function search(
         Request $request,
         UserRepository $userRepository,
@@ -1003,7 +1003,7 @@ class SocialController extends AbstractController
         return $this->json(['results' => $formattedResults]);
     }
 
-    #[Route('/group-details/{groupId}', name: 'chamilo_core_social_group_details')]
+    #[Route('/group-details/{groupId}', name: 'livelms_core_social_group_details')]
     public function groupDetails(
         int $groupId,
         UsergroupRepository $usergroupRepository,
@@ -1053,7 +1053,7 @@ class SocialController extends AbstractController
         return $this->json($groupDetails);
     }
 
-    #[Route('/group-action', name: 'chamilo_core_social_group_action')]
+    #[Route('/group-action', name: 'livelms_core_social_group_action')]
     public function group(
         Request $request,
         #[CurrentUser]
@@ -1190,7 +1190,7 @@ class SocialController extends AbstractController
         }
     }
 
-    #[Route('/user-action', name: 'chamilo_core_social_user_action')]
+    #[Route('/user-action', name: 'livelms_core_social_user_action')]
     public function user(
         Request $request,
         #[CurrentUser]
@@ -1354,7 +1354,7 @@ class SocialController extends AbstractController
         return \in_array($setting, ['1', 'true', 'yes', 'on'], true);
     }
 
-    #[Route('/user-relation/{currentUserId}/{profileUserId}', name: 'chamilo_core_social_get_user_relation')]
+    #[Route('/user-relation/{currentUserId}/{profileUserId}', name: 'livelms_core_social_get_user_relation')]
     public function getUserRelation(int $currentUserId, int $profileUserId, EntityManagerInterface $em): JsonResponse
     {
         $isAllowed = $this->checkUserRelationship($currentUserId, $profileUserId, $em);
@@ -1364,7 +1364,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/online-status', name: 'chamilo_core_social_get_online_status', methods: ['POST'])]
+    #[Route('/online-status', name: 'livelms_core_social_get_online_status', methods: ['POST'])]
     public function getOnlineStatus(Request $request, TrackEOnlineRepository $trackOnlineRepository): JsonResponse
     {
         $data = json_decode($request->getContent(), true);
@@ -1378,7 +1378,7 @@ class SocialController extends AbstractController
         return $this->json($onlineStatuses);
     }
 
-    #[Route('/upload-group-picture/{groupId}', name: 'chamilo_core_social_upload_group_picture')]
+    #[Route('/upload-group-picture/{groupId}', name: 'livelms_core_social_upload_group_picture')]
     public function uploadGroupPicture(
         Request $request,
         int $groupId,
@@ -1406,7 +1406,7 @@ class SocialController extends AbstractController
         return new JsonResponse(['success' => 'Group and image saved successfully'], Response::HTTP_OK);
     }
 
-    #[Route('/terms-restrictions/{userId}', name: 'chamilo_core_social_terms_restrictions')]
+    #[Route('/terms-restrictions/{userId}', name: 'livelms_core_social_terms_restrictions')]
     public function checkTermsRestrictions(
         int $userId,
         UserRepository $userRepo,

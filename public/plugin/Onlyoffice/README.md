@@ -1,8 +1,8 @@
-﻿# ONLYOFFICE plugin for Chamilo
+﻿# ONLYOFFICE plugin for LiveLMS
 
-This plugin enables users to edit office documents from [Chamilo](https://chamilo.org) using ONLYOFFICE Docs packaged as Document Server - [Community or Enterprise Edition](#onlyoffice-docs-editions).
+This plugin enables users to edit office documents from [LiveLMS](https://github.com/MASolutionExpert/LiveLMS) using ONLYOFFICE Docs packaged as Document Server - [Community or Enterprise Edition](#onlyoffice-docs-editions).
 
-The plugin is compatible with Chamilo v1.11.16 or newer. 
+The plugin is compatible with LiveLMS v1.11.16 or newer.
 
 ## Features
 
@@ -17,14 +17,14 @@ Supported formats:
 
 ## Installing ONLYOFFICE Docs
 
-You will need an instance of ONLYOFFICE Docs (Document Server) that is resolvable and connectable both from Chamilo 
-and any end clients. ONLYOFFICE Document Server must also be able to POST to Chamilo directly.
+You will need an instance of ONLYOFFICE Docs (Document Server) that is resolvable and connectable both from LiveLMS
+and any end clients. ONLYOFFICE Document Server must also be able to POST to LiveLMS directly.
 
-ONLYOFFICE Document Server and Chamilo can be installed either on different computers, or on the same machine. 
+ONLYOFFICE Document Server and LiveLMS can be installed either on different computers, or on the same machine.
 If you use one machine, set up a custom port for Document Server as by default both ONLYOFFICE Document Server and 
-Chamilo work on port 80.
+LiveLMS work on port 80.
 
-The ONLYOFFICE server needs to be able to resolve your Chamilo portal's URL.
+The ONLYOFFICE server needs to be able to resolve your LiveLMS portal's URL.
 
 You can install the free Community version of ONLYOFFICE Docs or scalable Enterprise Edition with pro features.
 
@@ -36,10 +36,10 @@ The Community Edition vs Enterprise Edition comparison can be found [here](#only
 
 To use ONLYOFFICE behind a proxy, please refer to [this article](https://helpcenter.onlyoffice.com/installation/docs-community-proxy.aspx).
 
-## Download a more recent version of the Chamilo-ONLYOFFICE integration plugin
+## Download a more recent version of the LiveLMS-ONLYOFFICE integration plugin
 
-When approved by Chamilo and integrated as official plugin, the Chamilo team strives to provide the latest 
-stable version of the plugin within the Chamilo package. Downloading another version of the plugin might have
+When approved by LiveLMS and integrated as official plugin, the LiveLMS team strives to provide the latest
+stable version of the plugin within the LiveLMS package. Downloading another version of the plugin might have
 negative effects on your installation. However, if you believe you need to download a more recent version from
 the third party, here is the recommended procedure:
 
@@ -75,9 +75,9 @@ the third party, here is the recommended procedure:
     zip onlyoffice.zip -r onlyoffice
     ```
 
-## Installing ONLYOFFICE plugin for Chamilo
+## Installing ONLYOFFICE plugin for LiveLMS
 
-The plugin has been integrated into Chamilo since version 1.11.16.
+The plugin has been integrated into LiveLMS since version 1.11.16.
 
 Important: If you use Apache + PHP-FPM, this line has to be added to your Apache vhost block before your reload the Apache configuration:
 
@@ -89,24 +89,24 @@ To enable, go to the plugins list, select the ONLYOFFICE plugin, and click _Enab
 
 If you want more up-to-date versions of the plugin, you need to replace the pre-installed default plugin folder with the newly collected plugin: 
 
-`/var/www/html/chamilo-1.11.16/plugin/onlyoffice`
+`/var/www/html/livelms-1.11.16/plugin/onlyoffice`
 
-where `chamilo-1.11.16` is your current Chamilo version.
+where `livelms-1.11.16` is your current LiveLMS version.
 
-If your Chamilo version is lower than 1.11.16, go to Chamilo Administration -> Plugins -> Upload plugin.
+If your LiveLMS version is lower than 1.11.16, go to LiveLMS Administration -> Plugins -> Upload plugin.
 
 Upload `onlyoffice.zip` (you'll find it in the Releases section). You'll see the plugin list.
 
-Then launch `composer install` from the Chamilo root folder. 
+Then launch `composer install` from the LiveLMS root folder.
 
 Return to the plugin list, select the ONLYOFFICE plugin, and click "Enable".
 
-## Configuring ONLYOFFICE plugin for Chamilo
+## Configuring ONLYOFFICE plugin for LiveLMS
 
 On the Plugins page, find ONLYOFFICE and click _Configure_. You'll see the _Settings_ page. Enable the plugin and specify the _Document Server address_. 
 
 Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict the access to ONLYOFFICE Docs and for security reasons and data integrity.
-Specify your own **Secret key** on the Chamilo **Settings** page. The key can be found on your OnlyOffice server, depending on the type of server. See the ONLYOFFICE Docs [config file](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/) page for more details.
+Specify your own **Secret key** on the LiveLMS **Settings** page. The key can be found on your OnlyOffice server, depending on the type of server. See the ONLYOFFICE Docs [config file](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/) page for more details.
 Specify the same secret key (search for a long hash string next to "secret") and save.
 
 The plugin will tell you if anything is wrong.
@@ -121,7 +121,7 @@ The plugin will tell you if anything is wrong.
 * The request is being sent to `/plugin/onlyoffice/editor.php?docId=«document identificator»`. The server processes the request, generates the editor initialization configuration with the properties:
 
   * **url** - the URL that ONLYOFFICE Document Server uses to download the document;
-  * **callbackUrl** - the URL at which ONLYOFFICE Document Server informs Chamilo about the status of the document editing;
+  * **callbackUrl** - the URL at which ONLYOFFICE Document Server informs LiveLMS about the status of the document editing;
   * **documentServerUrl** - the URL that the client needs to respond to ONLYOFFICE Document Server (can be set at the administrative settings page);
   * **key** - the etag to instruct ONLYOFFICE Document Server whether to download the document again or not;
 
@@ -129,15 +129,15 @@ The plugin will tell you if anything is wrong.
 * The browser opens this page and loads the editor.
 * The browser makes a request to Document Server and passes the document configuration to it.
 * Document Server loads the document and the user starts editing. 
-* Document Server sends a POST request to **callbackUrl** to inform Chamilo that the user is editing the document.
+* Document Server sends a POST request to **callbackUrl** to inform LiveLMS that the user is editing the document.
 * When all users have finished editing, they close the editor window.
 * After 10 seconds, Document Server makes a POST request to **callbackUrl** with the information that editing has ended and sends a link to the new document version.
-* Chamilo loads a new version of the document and overwrites the file.
+* LiveLMS loads a new version of the document and overwrites the file.
 
 ### For learners
 
 * Learners have access to a new ONLYOFFICE icon next to all documents supported by ONLYOFFICE in the documents tool.
-* In the learning paths, the viewer seamlessly integrates with Chamilo to open the supported documents.
+* In the learning paths, the viewer seamlessly integrates with LiveLMS to open the supported documents.
 
 More information on integration ONLYOFFICE Docs can be found in the [API documentation](https://api.onlyoffice.com/docs/docs-api/get-started/basic-concepts/).
 
@@ -152,8 +152,8 @@ The table below will help you to make the right choice.
 
 | Pricing and licensing | Community Edition | Enterprise Edition |
 | ------------- | ------------- | ------------- |
-| | [Get it now](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubChamilo#docs-community)  | [Start Free Trial](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubChamilo#docs-enterprise)  |
-| Cost  | FREE  | [Go to the pricing page](https://www.onlyoffice.com/docs-enterprise-prices.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubChamilo)  |
+| | [Get it now](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubLiveLMS#docs-community)  | [Start Free Trial](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubLiveLMS#docs-enterprise)  |
+| Cost  | FREE  | [Go to the pricing page](https://www.onlyoffice.com/docs-enterprise-prices.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubLiveLMS)  |
 | Simultaneous connections | up to 20 maximum  | As in chosen pricing plan |
 | Number of users | up to 20 recommended | As in chosen pricing plan |
 | License | GNU AGPL v.3 | Proprietary |
@@ -217,6 +217,6 @@ The table below will help you to make the right choice.
 | Comments                        | + | + |
 | Freehand drawings               | + | + |
 | Form filling                    | + | + |
-| | [Get it now](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubChamilo#docs-community)  | [Start Free Trial](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubChamilo#docs-enterprise)  |
+| | [Get it now](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubLiveLMS#docs-community)  | [Start Free Trial](https://www.onlyoffice.com/download-docs.aspx?utm_source=github&utm_medium=cpc&utm_campaign=GitHubLiveLMS#docs-enterprise)  |
 
 \* If supported by DMS.

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Service\Admin\CourseCsvImportFile;
-use Chamilo\CoreBundle\Service\Admin\CourseCsvImportValidator;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Admin\CourseCsvImportFile;
+use LiveLMS\CoreBundle\Service\Admin\CourseCsvImportValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

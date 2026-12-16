@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Command;
+namespace LiveLMS\Tests\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\PseudonymizeAllUsersCommand;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Command\PseudonymizeAllUsersCommand;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -22,7 +22,7 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 final class PseudonymizeAllUsersCommandTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * @var array<string, int>

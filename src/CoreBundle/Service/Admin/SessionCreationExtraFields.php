@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\ExtraField as Field;
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Helpers\CreateUploadedFileHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Security\Upload\AntivirusGuard;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraField;
 use finfo;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\ExtraField as Field;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Helpers\CreateUploadedFileHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusGuard;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;

@@ -1,11 +1,11 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\CourseBundle\Repository\CShortcutRepository;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\CourseBundle\Repository\CShortcutRepository;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 $cidReset = true;
 

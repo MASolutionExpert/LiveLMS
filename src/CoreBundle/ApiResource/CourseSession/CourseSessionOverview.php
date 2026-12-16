@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseSession;
+namespace LiveLMS\CoreBundle\ApiResource\CourseSession;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -12,7 +12,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\CourseSession\CourseSessionOverviewProvider;
+use LiveLMS\CoreBundle\State\CourseSession\CourseSessionOverviewProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

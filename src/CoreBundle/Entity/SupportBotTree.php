@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\SupportBotTreeRepository;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Repository\SupportBotTreeRepository;
 
 #[ORM\Entity(repositoryClass: SupportBotTreeRepository::class)]
 #[ORM\Table(name: 'support_bot_tree')]

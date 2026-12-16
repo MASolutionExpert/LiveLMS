@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Migrations;
+namespace LiveLMS\Tests\CoreBundle\Migrations;
 
-use Chamilo\CoreBundle\Migrations\MigrationIssueReporter;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Migrations\MigrationIssueReporter;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
@@ -23,7 +23,7 @@ final class MigrationIssueReporterTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir().'/chamilo-migration-report-'.bin2hex(random_bytes(8));
+        $this->directory = sys_get_temp_dir().'/livelms-migration-report-'.bin2hex(random_bytes(8));
         $this->reporter = new MigrationIssueReporter($this->directory);
         $this->connection = $this->connectionFor('test_database');
     }

@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Poskytuje podporu pre štandard výmeny balíkov PENS. Preferovaný endpoint: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Táto stránka zobrazuje balíky prijaté cez PENS endpoint v Chamilo 2.';
+$strings['PensAdminIntro'] = 'Táto stránka zobrazuje balíky prijaté cez PENS endpoint v LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Späť na zásuvné moduly';
 $strings['PensNoPackages'] = 'Zatiaľ neboli prijaté žiadne PENS balíky.';
 

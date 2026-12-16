@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Trình kết nối ONLYOFFICE cho phép bạn xem, chỉnh sửa và cộng tác trên tài liệu văn bản, bảng tính và bài thuyết trình trong Chamilo bằng ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'Trình kết nối ONLYOFFICE cho phép bạn xem, chỉnh sửa và cộng tác trên tài liệu văn bản, bảng tính và bài thuyết trình trong LiveLMS bằng ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Bật';
 $strings['document_server_url'] = 'Địa chỉ ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Khóa bí mật (để trống để tắt)';

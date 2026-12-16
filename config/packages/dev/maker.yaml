@@ -1,2 +1,2 @@
 maker:
-    root_namespace: 'Chamilo\CoreBundle'
+    root_namespace: 'LiveLMS\CoreBundle'

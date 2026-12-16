@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Credential;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Jwt;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Png;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3StatusList;
-use Chamilo\CoreBundle\Component\Badge\OpenBadgePng;
 use DateTimeImmutable;
 use Firebase\JWT\JWT;
 use Firebase\JWT\SignatureInvalidException;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Credential;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Jwt;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Png;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3StatusList;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadgePng;
 use OpenSSLAsymmetricKey;
 use PHPUnit\Framework\TestCase;
 

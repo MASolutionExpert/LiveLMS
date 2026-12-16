@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = '演習集中';
-$strings['plugin_comment'] = 'ユーザーがChamiloのウィンドウ/タブを離脱した際に演習に戻るメッセージを表示します。';
+$strings['plugin_comment'] = 'ユーザーがLiveLMSのウィンドウ/タブを離脱した際に演習に戻るメッセージを表示します。';
 
 $strings['tool_enable'] = 'ツールを有効化';
 $strings['enable_time_limit'] = '時間制限を有効化';

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Entity;
+namespace LiveLMS\Tests\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use DateTimeZone;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionProperty;
 
 /**
@@ -21,7 +21,7 @@ use ReflectionProperty;
  */
 final class CSurveyAnswerUpdatedAtPersistenceTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testAnUpdateSetsUpdatedAtFromTheApplication(): void
     {

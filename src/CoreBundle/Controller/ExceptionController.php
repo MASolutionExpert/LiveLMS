@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ErrorHandler\Exception\FlattenException;
 use Symfony\Component\HttpFoundation\Request;
@@ -38,14 +38,14 @@ class ExceptionController extends AbstractController
         $code = $exception->getCode();
         $format = 'html';
         $loader = $this->container->get('twig')->getLoader();
-        $templateToLoad = \sprintf('@ChamiloCore/Exception/%s.html.twig', 'exception_full');
+        $templateToLoad = \sprintf('@LiveLMSCore/Exception/%s.html.twig', 'exception_full');
 
-        $candidate = \sprintf('@ChamiloCore/Exception/%s%s.%s.twig', $name, $code, $format);
+        $candidate = \sprintf('@LiveLMSCore/Exception/%s%s.%s.twig', $name, $code, $format);
         if ($loader->exists($candidate)) {
             $templateToLoad = $candidate;
         }
 
-        $candidate = \sprintf('@ChamiloCore/Exception/%s.%s.twig', $name, $format);
+        $candidate = \sprintf('@LiveLMSCore/Exception/%s.%s.twig', $name, $format);
         if ($loader->exists($candidate)) {
             $templateToLoad = $candidate;
         }
@@ -77,7 +77,7 @@ class ExceptionController extends AbstractController
             $logoUrl = $baseHost.$path;
         }
 
-        return $this->render('@ChamiloCore/Exception/undefined_url.html.twig', [
+        return $this->render('@LiveLMSCore/Exception/undefined_url.html.twig', [
             'host' => $host,
             'cssUrl' => $cssUrl,
             'logoUrl' => $logoUrl,

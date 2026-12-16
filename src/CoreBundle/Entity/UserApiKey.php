@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\UserApiKeyRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\UserApiKeyRepository;
 
 /**
- * API keys associated with Chamilo users.
+ * API keys associated with LiveLMS users.
  *
  * Legacy services continue to use rows with api_service = "default".
  * MCP rows use api_service = "mcp" and store a SHA-256 hash instead of the

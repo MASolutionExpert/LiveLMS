@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\State\Forum;
+namespace LiveLMS\Tests\CoreBundle\State\Forum;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * Some courses ask each learner to give their own answer before reading the answers of the
@@ -30,7 +30,7 @@ use DateTime;
  */
 final class ForumThreadParticipationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * The expectations below depend on these settings, so they must not come from the configuration
@@ -48,7 +48,7 @@ final class ForumThreadParticipationTest extends AbstractApiTest
     }
 
     /**
-     * Inside a learning path, Chamilo 1.11 showed the opening post first, then the latest replies of
+     * Inside a learning path, LiveLMS 1.11 showed the opening post first, then the latest replies of
      * each level, so that a learner sees their reply right under the opening post. A post without a
      * shown parent goes under the opening post.
      */
@@ -73,7 +73,7 @@ final class ForumThreadParticipationTest extends AbstractApiTest
 
     /**
      * The limit applies to each reply level, in the order of the view: inside a learning path it
-     * keeps the latest replies, for administrators too, as Chamilo 1.11 did for Ricky Rescue.
+     * keeps the latest replies, for administrators too, as LiveLMS 1.11 did for Ricky Rescue.
      */
     public function testPostLimitKeepsTheLatestRepliesInsideALearningPath(): void
     {
@@ -327,7 +327,7 @@ final class ForumThreadParticipationTest extends AbstractApiTest
 
     /**
      * The opening post, a reply of the teacher to it and a reply to that reply, the classmate answer
-     * left without parent (as a post migrated from Chamilo 1.11 can be), and the latest reply of the
+     * left without parent (as a post migrated from LiveLMS 1.11 can be), and the latest reply of the
      * learner to the opening post.
      *
      * @return array<string, mixed>

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\GlobalReporting;
+namespace LiveLMS\Tests\CoreBundle\Service\GlobalReporting;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;

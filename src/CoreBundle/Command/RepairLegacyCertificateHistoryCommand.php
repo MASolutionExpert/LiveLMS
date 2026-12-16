@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Helpers\InsertIfAbsentHelper;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Helpers\InsertIfAbsentHelper;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -23,7 +23,7 @@ use Throwable;
 use const DIRECTORY_SEPARATOR;
 
 #[AsCommand(
-    name: 'chamilo:migration:repair-legacy-certificate-history',
+    name: 'livelms:migration:repair-legacy-certificate-history',
     description: 'Preserve legacy certificate references and archive certificates missing after an upgrade.'
 )]
 final class RepairLegacyCertificateHistoryCommand extends Command
@@ -43,13 +43,13 @@ final class RepairLegacyCertificateHistoryCommand extends Command
                 'source-database',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'Legacy Chamilo database containing gradebook_certificate.'
+                'Legacy LiveLMS database containing gradebook_certificate.'
             )
             ->addOption(
                 'legacy-root',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'Legacy Chamilo root containing app/upload/users.'
+                'Legacy LiveLMS root containing app/upload/users.'
             )
         ;
         $this->addApplyOptions();

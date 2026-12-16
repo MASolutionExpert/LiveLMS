@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Exerciții';
 $strings['KeySetUrlJwks'] = 'URL set chei (jwks)';
 $strings['NoData'] = 'Fără date';
 $strings['ToolProvider'] = 'Furnizor instrumente';
-$strings['ConnectionDetailsHelp'] = 'Utilizați aceste valori pentru a înregistra acest instrument Chamilo în platforma dvs. externă LTI 1.3.';
+$strings['ConnectionDetailsHelp'] = 'Utilizați aceste valori pentru a înregistra acest instrument LiveLMS în platforma dvs. externă LTI 1.3.';

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Exercise;
+namespace LiveLMS\Tests\CoreBundle\State\Exercise;
 
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\State\Exercise\ExerciseRuntimeResultProvider;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\State\Exercise\ExerciseRuntimeResultProvider;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;

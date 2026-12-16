@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateManifestClient;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageDownloader;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageVerifier;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateManifestClient;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageDownloader;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageVerifier;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -23,8 +23,8 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:verify',
-    description: 'Download or read a Chamilo update package and verify hash, signature and archive safety.',
+    name: 'livelms:update:verify',
+    description: 'Download or read a LiveLMS update package and verify hash, signature and archive safety.',
 )]
 final class UpdateVerifyPackageCommand extends Command
 {
@@ -48,7 +48,7 @@ final class UpdateVerifyPackageCommand extends Command
             ->addOption('skip-signature', null, InputOption::VALUE_NONE, 'Skip signature verification. Intended only for local development tests.')
             ->setHelp(
                 <<<'HELP'
-Verifies a Chamilo update package without applying it.
+Verifies a LiveLMS update package without applying it.
 
 The command checks:
   - manifest format;
@@ -57,8 +57,8 @@ The command checks:
   - ZIP archive safety, including path traversal and symlink rejection.
 
 Examples:
-  php bin/console chamilo:update:verify /tmp/chamilo-update.json --package-path=/tmp/chamilo.zip --signature-path=/tmp/chamilo.zip.minisig --trusted-public-key=RW...
-  php bin/console chamilo:update:verify https://download.example.org/chamilo/stable.json
+  php bin/console livelms:update:verify /tmp/livelms-update.json --package-path=/tmp/livelms.zip --signature-path=/tmp/livelms.zip.minisig --trusted-public-key=RW...
+  php bin/console livelms:update:verify https://download.example.org/livelms/stable.json
 HELP
             )
         ;

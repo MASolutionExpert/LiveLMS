@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
 use DOMElement;
 use InvalidArgumentException;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use ZipArchive;
 
 use const ENT_QUOTES;
@@ -28,10 +28,10 @@ final class Qti2SpecialQuestionItem
     public const UPLOAD = 23;
 
     private const LABELS = [
-        self::HOTSPOT => 'chamilo:hotspot',
-        self::GRAPHIC_ORDER => 'chamilo:hotspot-order',
-        self::ORAL => 'chamilo:oral-expression',
-        self::UPLOAD => 'chamilo:upload-answer',
+        self::HOTSPOT => 'livelms:hotspot',
+        self::GRAPHIC_ORDER => 'livelms:hotspot-order',
+        self::ORAL => 'livelms:oral-expression',
+        self::UPLOAD => 'livelms:upload-answer',
     ];
 
     public static function label(int $type): string
@@ -273,7 +273,7 @@ final class Qti2SpecialQuestionItem
                 return ['rect', implode(',', [self::number($x), self::number($y), self::number($x + $w), self::number($y + $h)])];
             }
             if (abs($w - $h) > 0.00001) {
-                throw new InvalidArgumentException('Elliptical Chamilo hotspots cannot be exported as QTI circles without changing their geometry.');
+                throw new InvalidArgumentException('Elliptical LiveLMS hotspots cannot be exported as QTI circles without changing their geometry.');
             }
 
             return ['circle', implode(',', [self::number($x + $w / 2), self::number($y + $h / 2), self::number($w / 2)])];

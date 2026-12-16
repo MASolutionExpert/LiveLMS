@@ -9,7 +9,7 @@ $strings['plugin_comment'] = 'बाहरी (या आंतरिक) लर
 
 $strings['uuid_namespace'] = 'UUID Namespace';
 $strings['uuid_namespace_help'] = 'Namespace for universally unique identifiers used as statement IDs.'
-    .'<br>This is generated automatically by Chamilo LMS. <strong>Don\'t replace it.</strong>';
+    .'<br>This is generated automatically by LiveLMS LMS. <strong>Don\'t replace it.</strong>';
 $strings['lrs_url'] = 'LRS एंडपॉइंट';
 $strings['lrs_url_help'] = 'LRS का आधार URL';
 $strings['lrs_auth_username'] = 'LRS उपयोगकर्ता';

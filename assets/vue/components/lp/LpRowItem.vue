@@ -25,7 +25,7 @@ const props = defineProps({
   canReorder: { type: Boolean, default: false },
   canExportScorm: { type: Boolean, default: false },
   canExportPdf: { type: Boolean, default: false },
-  canExportChamilo: { type: Boolean, default: false },
+  canExportLiveLMS: { type: Boolean, default: false },
   canAutoLaunch: { type: Boolean, default: false },
   canCopy: { type: Boolean, default: false },
   canCopyScorm: { type: Boolean, default: false },
@@ -36,9 +36,9 @@ const props = defineProps({
   ringValue: { type: Function, required: true },
 })
 
-const emit = defineEmits(["export-chamilo", "export-pdf", "management-changed", "visibility-changed"])
+const emit = defineEmits(["export-livelms", "export-pdf", "management-changed", "visibility-changed"])
 
-// Only SCORM packages (type = 2 in Chamilo legacy)
+// Only SCORM packages (type = 2 in LiveLMS legacy)
 const canUpdateScorm = computed(() => {
   if (!props.canEdit) {
     return false
@@ -395,10 +395,10 @@ const buttonActions = computed(() =>
       styleClass: "hidden md:flex",
     },
     {
-      label: t("Export to Chamilo format"),
+      label: t("Export to LiveLMS format"),
       icon: "download",
-      command: () => emit("export-chamilo", props.lp),
-      visible: props.canExportChamilo,
+      command: () => emit("export-livelms", props.lp),
+      visible: props.canExportLiveLMS,
       styleClass: "hidden md:flex",
     },
     {
@@ -453,9 +453,9 @@ const itemActionsMobile = computed(() =>
       visible: canDownloadScormPackage.value,
     },
     {
-      label: t("Export to Chamilo format"),
-      command: () => emit("export-chamilo", props.lp),
-      visible: props.canExportChamilo,
+      label: t("Export to LiveLMS format"),
+      command: () => emit("export-livelms", props.lp),
+      visible: props.canExportLiveLMS,
     },
     {
       label: t("Update SCORM"),

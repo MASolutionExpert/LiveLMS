@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\ExternalApi\ExternalApiKeyManager;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\ExternalApi\ExternalApiKeyManager;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -27,7 +27,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * screen); an admin/developer with console access runs this once per portal.
  */
 #[AsCommand(
-    name: 'chamilo:security:generate-external-api-key',
+    name: 'livelms:security:generate-external-api-key',
     description: "Generate (or revoke) a user's external API key for server-to-server integrations.",
 )]
 class GenerateExternalApiKeyCommand extends Command

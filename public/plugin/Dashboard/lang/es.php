@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Dashboard';
-$strings['plugin_comment'] = 'Panel administrativo con estadísticas seguras de la plataforma Chamilo 2.';
+$strings['plugin_comment'] = 'Panel administrativo con estadísticas seguras de la plataforma LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'El plugin Dashboard no está activado.';
 $strings['DashboardIntro'] = 'Este panel muestra un resumen compacto de la plataforma.';
 $strings['BackToAdministration'] = 'Volver a administración';

@@ -4,29 +4,29 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UsergroupRelUser;
-use Chamilo\CoreBundle\Helpers\AccessUrlHierarchyHelper;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
-use Chamilo\CoreBundle\Service\Update\InstalledChamiloVersionProvider;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
 use Exception;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHierarchyHelper;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
+use LiveLMS\CoreBundle\Service\Update\InstalledLiveLMSVersionProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -55,7 +55,7 @@ class AccessUrlListController extends AbstractController
 {
     public function __construct(
         private readonly EntityManagerInterface $em,
-        private readonly InstalledChamiloVersionProvider $versionProvider,
+        private readonly InstalledLiveLMSVersionProvider $versionProvider,
         private readonly AccessUrlScopeHelper $accessUrlScope,
         private readonly AccessUrlHierarchyHelper $accessUrlHierarchy,
         private readonly UserHelper $userHelper,
@@ -238,7 +238,7 @@ class AccessUrlListController extends AbstractController
 
         return $this->json([
             'system' => [
-                'chamiloVersion' => $this->versionProvider->getInstalledVersion(),
+                'livelmsVersion' => $this->versionProvider->getInstalledVersion(),
                 'phpVersion' => PHP_VERSION,
                 'totalUsers' => $totalUsers,
                 'totalCourses' => $totalCourses,

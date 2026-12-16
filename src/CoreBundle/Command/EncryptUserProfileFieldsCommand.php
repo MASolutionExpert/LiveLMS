@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
-use Chamilo\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,7 +18,7 @@ use Symfony\Component\Uid\Uuid;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:security:encrypt-user-profile-fields',
+    name: 'livelms:security:encrypt-user-profile-fields',
     description: 'Backfill user phone or address data in small batches (dry run by default).',
 )]
 final class EncryptUserProfileFieldsCommand extends Command
@@ -68,7 +68,7 @@ final class EncryptUserProfileFieldsCommand extends Command
         try {
             // Field comes exclusively from the allowlist above, never raw user-supplied SQL.
             $predicate = $field.' IS NOT NULL AND '.$field." <> '' AND ".$field.' NOT LIKE :prefix';
-            $params = ['prefix' => 'chamilo-encrypted:%'];
+            $params = ['prefix' => 'livelms-encrypted:%'];
             if (null !== $userId) {
                 $predicate .= ' AND id = :userId';
                 $params['userId'] = $userId;
@@ -78,8 +78,8 @@ final class EncryptUserProfileFieldsCommand extends Command
                 'SELECT COUNT(*) FROM "user" WHERE '.$field.' LIKE :prefix'
                 .(null === $userId ? '' : ' AND id = :userId'),
                 null === $userId
-                    ? ['prefix' => 'chamilo-encrypted:%']
-                    : ['prefix' => 'chamilo-encrypted:%', 'userId' => $userId],
+                    ? ['prefix' => 'livelms-encrypted:%']
+                    : ['prefix' => 'livelms-encrypted:%', 'userId' => $userId],
             );
             $output->writeln(\sprintf('Field: %s; pending: %d; encrypted: %d.', $field, $pending, $already));
 

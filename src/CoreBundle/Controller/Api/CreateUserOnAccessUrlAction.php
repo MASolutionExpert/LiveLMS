@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
 use ApiPlatform\Validator\ValidatorInterface;
-use Chamilo\CoreBundle\Dto\CreateUserOnAccessUrlInput;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\LoginOnlyUrlAccessHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Dto\CreateUserOnAccessUrlInput;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\LoginOnlyUrlAccessHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -128,7 +128,7 @@ readonly class CreateUserOnAccessUrlAction
             $baseUrl = $request->getSchemeAndHttpHost().$request->getBasePath();
             $platformName = $this->settingsManager->getSetting('platform.site_name', true);
             $password = $data->getPassword();
-            // $body below is sent both as a stored Chamilo message (rendered as HTML
+            // $body below is sent both as a stored LiveLMS message (rendered as HTML
             // in the recipient's/staff's Messages UI) and as an HTML email — firstname/
             // lastname/username ultimately come from the API caller (for the WordPress
             // storefront integration, straight from a buyer's own WooCommerce billing

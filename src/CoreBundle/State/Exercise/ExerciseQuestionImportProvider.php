@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Exercise;
+namespace LiveLMS\CoreBundle\State\Exercise;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionImport;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionImport;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -168,7 +168,7 @@ Supported import:
 - Fill in blanks questions.
 - Free answer questions.
 - Matching questions.
-- Matching draggable questions exported by Chamilo (requires the Chamilo QTI item label; otherwise imported as Matching).
+- Matching draggable questions exported by LiveLMS (requires the LiveLMS QTI item label; otherwise imported as Matching).
 
 Unsupported QTI entries are skipped, matching the previous importer behavior.
 TEXT;
@@ -177,7 +177,7 @@ TEXT;
     private function getExcelSample(): string
     {
         return <<<'TEXT'
-The Excel file must follow the Chamilo quiz template:
+The Excel file must follow the LiveLMS quiz template:
 
 Column A: row label
 Column B: text/title/content

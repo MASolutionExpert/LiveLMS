@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../inc/global.inc.php';
 
@@ -49,7 +49,7 @@ if ($form->validate()) {
         api_not_allowed(true);
     }
 
-    /** @var \Chamilo\CoreBundle\Entity\User $user */
+    /** @var \LiveLMS\CoreBundle\Entity\User $user */
     $user = Container::getUserRepository()->findOneBy(['confirmationToken' => $token]);
     if ($user) {
         if (!$user->isPasswordRequestNonExpired($ttl)) {

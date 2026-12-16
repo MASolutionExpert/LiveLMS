@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI klijent';
-$strings['plugin_comment'] = 'Dodaje podršku za integraciju IMS/LTI aktivnosti, gde Chamilo deluje kao IMS/LTI klijent';
+$strings['plugin_comment'] = 'Dodaje podršku za integraciju IMS/LTI aktivnosti, gde LiveLMS deluje kao IMS/LTI klijent';
 $strings['enabled'] = 'Omogućeno';
 $strings['client_id'] = 'ID klijenta';
 $strings['client_id_help'] = 'ID klijenta koji se koristi za alate po podrazumevanoj vrednosti. Možete prilagoditi client_id za svaki alat.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Osnovni alati se mogu dodati sa
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Promene će se primeniti na sve dodeljene kurseve';
 $strings['NoData'] = 'Nema podataka';
 $strings['LinkTarget'] = 'Meta linka';
-$strings['WarningLaunchUrl'] = 'Za LTI 1.3, Launch URL može biti dopunjen kasnije nakon registracije Chamilo-a na eksternom provajderu. Za LTI 1.0 / 1.1, Launch URL je i dalje obavezan.';
+$strings['WarningLaunchUrl'] = 'Za LTI 1.3, Launch URL može biti dopunjen kasnije nakon registracije LiveLMS-a na eksternom provajderu. Za LTI 1.0 / 1.1, Launch URL je i dalje obavezan.';
 $strings['Tool'] = 'Alat';
 $strings['SelectCoursesForExternalTool'] = 'Izaberite jedan ili više kurseva za dodavanje ovog eksternog alata.';
 $strings['ExternalToolWithoutResourceNode'] = 'Eksterni alat još uvek nema resursni čvor.';

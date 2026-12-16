@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 
 /**
  * Class LearnPathItemViewQuizStatus.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LearnPathItemViewQuizStatus extends LoadedQuizLookup
 {
@@ -45,7 +45,7 @@ class LearnPathItemViewQuizStatus extends LoadedQuizLookup
      * @throws \Doctrine\ORM\OptimisticLockException
      * @throws \Doctrine\ORM\TransactionRequiredException
      *
-     * @return \Chamilo\CourseBundle\Entity\CQuiz
+     * @return \LiveLMS\CourseBundle\Entity\CQuiz
      */
     private function findQuiz($quizId = 0)
     {

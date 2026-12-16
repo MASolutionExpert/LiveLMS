@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
 
 use Answer;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
 use DOMDocument;
 use DOMXPath;
 use Exercise;
@@ -40,7 +40,7 @@ class Cc13Quiz extends Cc13Entities
     }
 
     /**
-     * Creates a Chamilo quiz (Exercise) and inserts questions/answers.
+     * Creates a LiveLMS quiz (Exercise) and inserts questions/answers.
      *
      * @param array $quiz
      */
@@ -77,7 +77,7 @@ class Cc13Quiz extends Cc13Entities
             foreach ($quiz['questions'] as $question) {
                 $qtype = $question['type'];
 
-                // Map our internal string types to Chamilo constants.
+                // Map our internal string types to LiveLMS constants.
                 $types = [
                     'unique_answer' => UNIQUE_ANSWER,
                     'multiple_answer' => MULTIPLE_ANSWER,
@@ -102,7 +102,7 @@ class Cc13Quiz extends Cc13Entities
                 ));
 
                 $questionText = Security::remove_XSS(strip_tags_blacklist($question['title'], ['br', 'p']));
-                // Replace placeholder to real Chamilo path inside question text.
+                // Replace placeholder to real LiveLMS path inside question text.
                 $questionText = preg_replace($token, $replacementPath, $questionText);
                 $questionInstance->updateDescription($questionText);
 

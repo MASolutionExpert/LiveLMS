@@ -1,7 +1,7 @@
 Search courses plugin
 ===
 
-This plugin provides a course catalogue search page and can also be rendered as a portal/home block through Chamilo plugin regions.
+This plugin provides a course catalogue search page and can also be rendered as a portal/home block through LiveLMS plugin regions.
 
 Usage
 ---

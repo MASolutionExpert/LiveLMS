@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container as LegacyContainer;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use ChamiloSession;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container as LegacyContainer;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMSSession;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -43,10 +43,10 @@ final class DemoCoursesFixtures extends Fixture implements FixtureGroupInterface
             'visible_tool' => 'learnpath',
         ],
         [
-            'title' => 'Using Chamilo',
-            'code' => 'USINGCHAMILO',
-            'archive' => 'usingchamilo.mbz',
-            'illustration' => 'usingchamilo.png',
+            'title' => 'Using LiveLMS',
+            'code' => 'USINGLIVELMS',
+            'archive' => 'usinglivelms.mbz',
+            'illustration' => 'usinglivelms.png',
             'visible_tool' => 'learnpath',
         ],
     ];
@@ -77,7 +77,7 @@ final class DemoCoursesFixtures extends Fixture implements FixtureGroupInterface
 
     public static function getGroups(): array
     {
-        return ['install'];
+        return ['demo'];
     }
 
     public function load(ObjectManager $manager): void
@@ -123,7 +123,7 @@ final class DemoCoursesFixtures extends Fixture implements FixtureGroupInterface
 
     /**
      * CourseRestorer and part of the legacy course API still resolve Symfony services
-     * through Chamilo\CoreBundle\Framework\Container. HTTP requests initialize that
+     * through LiveLMS\CoreBundle\Framework\Container. HTTP requests initialize that
      * bridge in LegacyListener, but Doctrine fixtures run from Console and do not.
      */
     private function initializeLegacyBridge(): void
@@ -147,7 +147,7 @@ final class DemoCoursesFixtures extends Fixture implements FixtureGroupInterface
         }
 
         foreach (['cid', '_real_cid', '_cid', '_course', 'sid', 'gid'] as $key) {
-            ChamiloSession::erase($key);
+            LiveLMSSession::erase($key);
         }
     }
 
@@ -169,9 +169,9 @@ final class DemoCoursesFixtures extends Fixture implements FixtureGroupInterface
         ];
 
         // Modern services read Symfony's session, while legacy api_get_user_id()
-        // still reads ChamiloSession ($_SESSION). Keep both stores in sync.
+        // still reads LiveLMSSession ($_SESSION). Keep both stores in sync.
         $session->set('_user', $userInfo);
-        ChamiloSession::write('_user', $userInfo);
+        LiveLMSSession::write('_user', $userInfo);
     }
 
     /**
@@ -200,12 +200,12 @@ final class DemoCoursesFixtures extends Fixture implements FixtureGroupInterface
         $session->remove('gid');
 
         // Mirror CidReqListener: legacy helpers such as DocumentManager use
-        // ChamiloSession directly instead of Symfony's session service.
-        ChamiloSession::write('cid', $courseId);
-        ChamiloSession::write('_real_cid', $courseId);
-        ChamiloSession::write('_course', $courseInfo);
-        ChamiloSession::erase('sid');
-        ChamiloSession::erase('gid');
+        // LiveLMSSession directly instead of Symfony's session service.
+        LiveLMSSession::write('cid', $courseId);
+        LiveLMSSession::write('_real_cid', $courseId);
+        LiveLMSSession::write('_course', $courseInfo);
+        LiveLMSSession::erase('sid');
+        LiveLMSSession::erase('gid');
     }
 
     /**

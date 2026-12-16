@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 require_once __DIR__.'/OAuth1.php';
@@ -98,7 +98,7 @@ $params['context_label'] = $course->getCode();
 $params['context_title'] = $course->getTitle();
 $params['launch_presentation_locale'] = api_get_language_isocode();
 $params['launch_presentation_document_target'] = $tool->getDocumentTarget();
-$params['tool_consumer_info_product_family_code'] = 'Chamilo LMS';
+$params['tool_consumer_info_product_family_code'] = 'LiveLMS LMS';
 $params['tool_consumer_info_version'] = api_get_version();
 $params['tool_consumer_instance_guid'] = $platformDomain;
 $params['tool_consumer_instance_name'] = api_get_setting('siteName');

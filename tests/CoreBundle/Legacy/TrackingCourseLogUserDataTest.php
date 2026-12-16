@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
 use ExtraField;
 use FormValidator;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use SortableTable;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -33,7 +33,7 @@ use TrackingCourseLog;
  */
 class TrackingCourseLogUserDataTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -366,7 +366,7 @@ class TrackingCourseLogUserDataTest extends AbstractApiTest
 
         $rows = TrackingCourseLog::getUserData(0, 10, 3, 'ASC', ['include_invited_users' => false], true, true, $this->code(), $this->sessionId, true, [$this->u['ann']]);
         $this->assertSame('A&B', $rows[0][4], 'raw, not escaped');
-        $csv = ChamiloSession::read('csv_content');
+        $csv = LiveLMSSession::read('csv_content');
         $this->assertCount(1, $csv);
         $this->assertSame('A&B', $csv[0]['official_code']);
         $this->assertSame($this->nameOf['ann'], $csv[0]['username']);

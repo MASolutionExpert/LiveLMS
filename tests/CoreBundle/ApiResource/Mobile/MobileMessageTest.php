@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\Tests\CoreBundle\ApiResource\Mobile;
 
-use Chamilo\CoreBundle\ApiResource\Mobile\MobileMessage;
+use LiveLMS\CoreBundle\ApiResource\Mobile\MobileMessage;
 use PHPUnit\Framework\TestCase;
 
 final class MobileMessageTest extends TestCase

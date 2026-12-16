@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelHigh;
 use Endroid\QrCode\Writer\PngWriter;
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authentication\Token\JWTUserToken;
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\Token\JWTPostAuthenticationToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use OTPHP\TOTP;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -54,7 +54,7 @@ final class TwoFactorController extends AbstractController
         $token = $this->tokens->getToken();
         // Voluntary enrolment stays on the existing password-confirmed profile form.
         if (!$this->policy->required($user, $token)) {
-            return $this->redirectToRoute('chamilo_core_account_change_password');
+            return $this->redirectToRoute('livelms_core_account_change_password');
         }
         if ($user->getMfaEnabled()) {
             return $this->redirectToRoute('account_two_factor_verify');
@@ -63,22 +63,22 @@ final class TwoFactorController extends AbstractController
             throw $this->createAccessDeniedException();
         }
         $session = $request->getSession();
-        $pending = $session->get('_chamilo_required_mfa_setup');
+        $pending = $session->get('_livelms_required_mfa_setup');
         if (!\is_array($pending) || ($pending['id'] ?? null) !== $user->getId() || ($pending['expires'] ?? 0) <= $this->clock->now()->getTimestamp()) {
             $pending = ['id' => $user->getId(), 'secret' => TOTP::create(clock: $this->clock)->getSecret(), 'expires' => $this->clock->now()->getTimestamp() + 600];
-            $session->set('_chamilo_required_mfa_setup', $pending);
+            $session->set('_livelms_required_mfa_setup', $pending);
         }
         $error = null;
         if ($request->isMethod('POST')) {
             if ('postpone' === $request->request->get('action') && $this->policy->mayPostpone($user)) {
                 $token->setAttribute(TwoFactorPolicy::POSTPONED, $this->policy->urlId());
 
-                return $this->redirectToRoute('chamilo_core_account_home');
+                return $this->redirectToRoute('livelms_core_account_home');
             }
             if (!$this->allowAttempt($user)) {
                 $error = 'Too many authentication attempts. Try again later.';
             } elseif (null !== ($codes = $this->credentials->enrol($user, $pending['secret'], (string) $request->request->get('code', '')))) {
-                $session->remove('_chamilo_required_mfa_setup');
+                $session->remove('_livelms_required_mfa_setup');
                 $this->policy->markVerified($user, $token);
 
                 return $this->page('codes', ['codes' => $codes]);
@@ -101,7 +101,7 @@ final class TwoFactorController extends AbstractController
         $user = $this->current($request);
         $token = $this->tokens->getToken();
         if (!$this->policy->required($user, $token) || $this->policy->verified($user, $token)) {
-            return $this->redirectToRoute('chamilo_core_account_home');
+            return $this->redirectToRoute('livelms_core_account_home');
         }
         if (!$user->getMfaEnabled()) {
             return $this->redirectToRoute('account_two_factor_setup');
@@ -116,7 +116,7 @@ final class TwoFactorController extends AbstractController
             } elseif ($this->credentials->verify($user, (string) $request->request->get('code', ''))) {
                 $this->policy->markVerified($user, $token);
 
-                return $this->redirectToRoute('chamilo_core_account_home');
+                return $this->redirectToRoute('livelms_core_account_home');
             } else {
                 $error = 'The 2FA code is invalid or expired.';
             }
@@ -156,7 +156,7 @@ final class TwoFactorController extends AbstractController
         if (!$user instanceof User || !$token || $user->mustChangePassword() || $token instanceof SwitchUserToken
             || $token instanceof JWTUserToken || $token instanceof JWTPostAuthenticationToken
             || '' !== trim((string) $request->headers->get('Authorization', ''))
-            || '' !== trim((string) $request->headers->get('X-Chamilo-Api-Key', ''))) {
+            || '' !== trim((string) $request->headers->get('X-LiveLMS-Api-Key', ''))) {
             throw $this->createAccessDeniedException();
         }
 
@@ -175,7 +175,7 @@ final class TwoFactorController extends AbstractController
 
     private function page(string $mode, array $data): Response
     {
-        $response = $this->render('@ChamiloCore/Account/two_factor.html.twig', ['mode' => $mode] + $data);
+        $response = $this->render('@LiveLMSCore/Account/two_factor.html.twig', ['mode' => $mode] + $data);
         $response->headers->set('Cache-Control', 'private, no-store');
         $response->headers->set('Referrer-Policy', 'no-referrer');
 

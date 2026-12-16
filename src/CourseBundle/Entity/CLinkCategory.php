@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -21,19 +21,19 @@ use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CreateCLinkCategoryAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateCLinkCategoryAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateVisibilityLinkCategory;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Listener\ResourceListener;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CoreBundle\Filter\CidFilter;
-use Chamilo\CoreBundle\Filter\SidFilter;
-use Chamilo\CourseBundle\Repository\CLinkCategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateCLinkCategoryAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateCLinkCategoryAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateVisibilityLinkCategory;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceListener;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CoreBundle\Filter\CidFilter;
+use LiveLMS\CoreBundle\Filter\SidFilter;
+use LiveLMS\CourseBundle\Repository\CLinkCategoryRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -59,7 +59,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             deserialize: false
         ),
         new Get(security: "is_granted('VIEW', object.resourceNode)"),
-        new Delete(security: 'is_granted(\'DELETE\', object."resourceNode")'),
+        new Delete(security: 'is_granted(\'DELETE\', object.resourceNode)'),
         new Post(
             controller: CreateCLinkCategoryAction::class,
             openapi: new Operation(

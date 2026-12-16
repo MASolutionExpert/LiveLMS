@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Az ONLYOFFICE csatlakozó lehetővé teszi szöveges dokumentumok, táblázatok és prezentációk megtekintését, szerkesztését és együttműködő munkát a Chamilo-ban az ONLYOFFICE Docs használatával.';
+$strings['plugin_comment'] = 'Az ONLYOFFICE csatlakozó lehetővé teszi szöveges dokumentumok, táblázatok és prezentációk megtekintését, szerkesztését és együttműködő munkát a LiveLMS-ban az ONLYOFFICE Docs használatával.';
 $strings['enable_onlyoffice_plugin'] = 'Engedélyezés';
 $strings['document_server_url'] = 'ONLYOFFICE Docs cím';
 $strings['jwt_secret'] = 'Titkos kulcs (hagyja üresen a letiltáshoz)';

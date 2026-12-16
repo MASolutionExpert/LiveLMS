@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Serializer\Normalizer;
+namespace LiveLMS\CoreBundle\Serializer\Normalizer;
 
-use Chamilo\CoreBundle\ApiResource\CalendarEvent;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CoreBundle\ApiResource\CalendarEvent;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use Security;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;

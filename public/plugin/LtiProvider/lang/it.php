@@ -33,4 +33,4 @@ $strings['Quizzes'] = 'Esercizi';
 $strings['KeySetUrlJwks'] = 'URL keyset (jwks)';
 $strings['NoData'] = 'Nessun dato';
 $strings['ToolProvider'] = 'Fornitore strumento';
-$strings['ConnectionDetailsHelp'] = 'Usa questi valori per registrare questo strumento Chamilo nella tua piattaforma LTI 1.3 esterna.';
+$strings['ConnectionDetailsHelp'] = 'Usa questi valori per registrare questo strumento LiveLMS nella tua piattaforma LTI 1.3 esterna.';

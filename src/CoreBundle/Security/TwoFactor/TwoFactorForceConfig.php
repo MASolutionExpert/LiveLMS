@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\CoreBundle\Security\TwoFactor;
 
 use InvalidArgumentException;
 use JsonException;

@@ -3,9 +3,9 @@
 declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\CourseCategory as CourseCategoryEntity;
-use Chamilo\CoreBundle\Entity\CourseRequest;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\CourseCategory as CourseCategoryEntity;
+use LiveLMS\CoreBundle\Entity\CourseRequest;
+use LiveLMS\CoreBundle\Entity\User;
 use Doctrine\ORM\AbstractQuery;
 
 /**
@@ -14,7 +14,7 @@ use Doctrine\ORM\AbstractQuery;
  * @author José Manuel Abuin Mosquera <chema@cesga.es>, 2010
  * @author Bruno Rubio Gayo <brubio@cesga.es>, 2010
  * Centro de Supercomputacion de Galicia (CESGA)
- * @author Ivan Tcholakov <ivantcholakov@gmail.com> (technical adaptation for Chamilo 1.8.8), 2010
+ * @author Ivan Tcholakov <ivantcholakov@gmail.com> (technical adaptation for LiveLMS 1.8.8), 2010
  */
 class CourseRequestManager
 {
@@ -546,7 +546,7 @@ class CourseRequestManager
         }
 
         $course = CourseManager::create_course($params);
-        if ($course instanceof \Chamilo\CoreBundle\Entity\Course) {
+        if ($course instanceof \LiveLMS\CoreBundle\Entity\Course) {
             // Mark the request as accepted.
             self::updateColumn($id, 'status', COURSE_REQUEST_ACCEPTED);
 

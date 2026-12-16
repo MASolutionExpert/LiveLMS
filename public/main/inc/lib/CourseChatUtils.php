@@ -2,20 +2,20 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\RowLock;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CChatConnected;
-use Chamilo\CourseBundle\Entity\CChatConversation;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CChatConnected;
+use LiveLMS\CourseBundle\Entity\CChatConversation;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\LockMode;
@@ -553,7 +553,7 @@ class CourseChatUtils
         $rows = Database::getManager()
             ->createQuery("
             SELECT ccc.\"userId\" AS uid
-            FROM ChamiloCourseBundleEntityCChatConnected ccc
+            FROM LiveLMSCourseBundleEntityCChatConnected ccc
             WHERE ccc.\"lastConnection\" > :date
               AND ccc.\"cId\" = :course
               $extraCondition
@@ -657,7 +657,7 @@ class CourseChatUtils
         foreach ($listCourse as $course) {
             Database::getManager()
                 ->createQuery('
-                    DELETE FROM Chamilo\\CourseBundle\\Entity\\CChatConnected ccc
+                    DELETE FROM LiveLMS\\CourseBundle\\Entity\\CChatConnected ccc
                     WHERE ccc."cId" = :course AND ccc."userId" = :user
                 ')
                 ->execute([
@@ -677,7 +677,7 @@ class CourseChatUtils
 
         $connectedUsers = $em
             ->createQuery("
-                SELECT ccc FROM ChamiloCourseBundleEntityCChatConnected ccc
+                SELECT ccc FROM LiveLMSCourseBundleEntityCChatConnected ccc
                 WHERE ccc.\"cId\" = :course $extraCondition
             ")
             ->setParameter('course', $this->courseId)
@@ -697,7 +697,7 @@ class CourseChatUtils
             }
 
             $em->createQuery('
-                DELETE FROM Chamilo\\CourseBundle\\Entity\\CChatConnected ccc
+                DELETE FROM LiveLMS\\CourseBundle\\Entity\\CChatConnected ccc
                 WHERE ccc."cId" = :course
                   AND ccc."userId" = :user
                   AND ccc."sessionId" = :sid
@@ -724,7 +724,7 @@ class CourseChatUtils
         /** @var CChatConnected|null $connection */
         $connection = $em
             ->createQuery("
-                SELECT ccc FROM ChamiloCourseBundleEntityCChatConnected ccc
+                SELECT ccc FROM LiveLMSCourseBundleEntityCChatConnected ccc
                 WHERE ccc.\"userId\" = :user AND ccc.\"cId\" = :course $extraCondition
             ")
             ->setParameters([
@@ -781,7 +781,7 @@ class CourseChatUtils
 
         $number = Database::getManager()
             ->createQuery("
-                SELECT COUNT(ccc.\"userId\") FROM ChamiloCourseBundleEntityCChatConnected ccc
+                SELECT COUNT(ccc.\"userId\") FROM LiveLMSCourseBundleEntityCChatConnected ccc
                 WHERE ccc.\"lastConnection\" > :date AND ccc.\"cId\" = :course $extraCondition
             ")
             ->setParameters([
@@ -857,8 +857,8 @@ class CourseChatUtils
         if ($this->groupId) {
             $students = $em
                 ->createQuery(
-                    'SELECT u FROM Chamilo\\CoreBundle\\Entity\\User u
-                     INNER JOIN Chamilo\\CourseBundle\\Entity\\CGroupRelUser gru
+                    'SELECT u FROM LiveLMS\\CoreBundle\\Entity\\User u
+                     INNER JOIN LiveLMS\\CourseBundle\\Entity\\CGroupRelUser gru
                         ON u.id = gru."userId" AND gru."cId" = :course
                      WHERE u.id != :user AND gru."groupId" = :group
                        AND u.active = true'
@@ -868,8 +868,8 @@ class CourseChatUtils
 
             $tutors = $em
                 ->createQuery(
-                    'SELECT u FROM Chamilo\\CoreBundle\\Entity\\User u
-                     INNER JOIN Chamilo\\CourseBundle\\Entity\\CGroupRelTutor grt
+                    'SELECT u FROM LiveLMS\\CoreBundle\\Entity\\User u
+                     INNER JOIN LiveLMS\\CourseBundle\\Entity\\CGroupRelTutor grt
                         ON u.id = grt."userId" AND grt."cId" = :course
                      WHERE u.id != :user AND grt."groupId" = :group
                        AND u.active = true'
@@ -924,7 +924,7 @@ class CourseChatUtils
 
         $number = Database::getManager()
             ->createQuery("
-                SELECT COUNT(ccc.\"userId\") FROM ChamiloCourseBundleEntityCChatConnected ccc
+                SELECT COUNT(ccc.\"userId\") FROM LiveLMSCourseBundleEntityCChatConnected ccc
                 WHERE ccc.\"lastConnection\" > :date AND ccc.\"cId\" = :course AND ccc.\"userId\" = :user $extraCondition
             ")
             ->setParameters([

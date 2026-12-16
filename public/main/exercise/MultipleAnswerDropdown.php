@@ -21,7 +21,7 @@ class MultipleAnswerDropdown extends Question
 
         parent::createForm($form, $exercise);
 
-        $objExe  = ChamiloSession::read('objExercise');
+        $objExe  = LiveLMSSession::read('objExercise');
         $course  = api_get_course_info();
         $courseId = (int)($course['real_id'] ?? 0);
 

@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = '測驗專注模式';
-$strings['plugin_comment'] = '當使用者離開 Chamilo 視窗/分頁時，顯示訊息要求返回測驗。';
+$strings['plugin_comment'] = '當使用者離開 LiveLMS 視窗/分頁時，顯示訊息要求返回測驗。';
 
 $strings['tool_enable'] = '啟用工具';
 $strings['enable_time_limit'] = '啟用時間限制';

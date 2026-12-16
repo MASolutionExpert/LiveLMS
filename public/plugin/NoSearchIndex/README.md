@@ -1,8 +1,8 @@
 # NoSearchIndex
 
-This Chamilo 2 version is intentionally simple.
+This LiveLMS 2 version is intentionally simple.
 
-When the plugin is active from **Administration > Plugins**, Chamilo renders this tag inside the global HTML `<head>`:
+When the plugin is active from **Administration > Plugins**, LiveLMS renders this tag inside the global HTML `<head>`:
 
 ```html
 <meta name="robots" content="noindex, nofollow, noarchive" data-plugin="NoSearchIndex">
@@ -10,4 +10,4 @@ When the plugin is active from **Administration > Plugins**, Chamilo renders thi
 
 The plugin does not edit `robots.txt`, does not register dynamic plugin subscribers, and does not change web server configuration.
 
-This only affects HTML pages rendered by Chamilo. Static files served directly by Apache/Nginx are not modified by the plugin.
+This only affects HTML pages rendered by LiveLMS. Static files served directly by Apache/Nginx are not modified by the plugin.

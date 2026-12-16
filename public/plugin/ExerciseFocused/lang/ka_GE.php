@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'ვარჯიშზე ორიენტირებული';
-$strings['plugin_comment'] = 'მაჩვენეთ შეტყობინება ვარჯიშში დაბრუნებისთვის, როდესაც მომხმარებელი ტოვებს Chamilo-ს ფანჯარას/ტაბს.';
+$strings['plugin_comment'] = 'მაჩვენეთ შეტყობინება ვარჯიშში დაბრუნებისთვის, როდესაც მომხმარებელი ტოვებს LiveLMS-ს ფანჯარას/ტაბს.';
 
 $strings['tool_enable'] = 'ხელსაწყოს ჩართვა';
 $strings['enable_time_limit'] = 'დროის ლიმიტის ჩართვა';

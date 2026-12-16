@@ -4,59 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use Agenda;
 use AnnouncementManager;
 use Answer;
 use AppPlugin;
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\Ticket;
-use Chamilo\CoreBundle\Entity\TrackEAccess;
-use Chamilo\CoreBundle\Entity\TrackECourseAccess;
-use Chamilo\CoreBundle\Entity\TrackEDownloads;
-use Chamilo\CoreBundle\Entity\TrackEHotpotatoes;
-use Chamilo\CoreBundle\Entity\TrackELastaccess;
-use Chamilo\CoreBundle\Entity\TrackELinks;
-use Chamilo\CoreBundle\Entity\TrackEOnline;
-use Chamilo\CoreBundle\Entity\TrackEUploads;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UsergroupRelCourse;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseCreatedEvent;
-use Chamilo\CoreBundle\Event\CourseDeletedEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Repository\CourseCategoryRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
-use Chamilo\CoreBundle\Search\Xapian\XapianIndexService;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManager;
@@ -68,6 +22,52 @@ use ExtraFieldValue;
 use GroupManager;
 use InvalidArgumentException;
 use Link;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\Ticket;
+use LiveLMS\CoreBundle\Entity\TrackEAccess;
+use LiveLMS\CoreBundle\Entity\TrackECourseAccess;
+use LiveLMS\CoreBundle\Entity\TrackEDownloads;
+use LiveLMS\CoreBundle\Entity\TrackEHotpotatoes;
+use LiveLMS\CoreBundle\Entity\TrackELastaccess;
+use LiveLMS\CoreBundle\Entity\TrackELinks;
+use LiveLMS\CoreBundle\Entity\TrackEOnline;
+use LiveLMS\CoreBundle\Entity\TrackEUploads;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UsergroupRelCourse;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseCreatedEvent;
+use LiveLMS\CoreBundle\Event\CourseDeletedEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Repository\CourseCategoryRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
+use LiveLMS\CoreBundle\Search\Xapian\XapianIndexService;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use LogicException;
 use MultipleAnswer;
 use RuntimeException;
@@ -846,7 +846,7 @@ class CourseHelper
             $html = '<table width="100%" border="0" cellpadding="0" cellspacing="0">
                         <tr>
                         <td width="220" valign="top" align="left">
-                            <img src="'.$baseUrl.'/public/img/document/images/mr_chamilo/doubts.png">
+                            <img src="'.$baseUrl.'/public/img/document/images/mr_livelms/doubts.png">
                         </td>
                         <td valign="top" align="left">'.$this->translator->trans('Irony').'</td></tr>
                     </table>';
@@ -1843,13 +1843,13 @@ class CourseHelper
     private function getExclusiveResourceFilesForCourse(Course $course): array
     {
         $dql = 'SELECT DISTINCT rf
-            FROM Chamilo\\CoreBundle\\Entity\\ResourceFile rf
+            FROM LiveLMS\CoreBundle\Entity\ResourceFile rf
             JOIN rf."resourceNode" rn
             JOIN rn."resourceLinks" rl
             WHERE rl.course = :course
                 AND NOT EXISTS (
                     SELECT 1
-                    FROM Chamilo\\CoreBundle\\Entity\\ResourceLink rl2
+                    FROM LiveLMS\CoreBundle\Entity\ResourceLink rl2
                     WHERE rl2."resourceNode" = rn
                     AND rl2.course != :course
                 )

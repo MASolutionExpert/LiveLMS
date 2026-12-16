@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseInvitation;
+namespace LiveLMS\CoreBundle\ApiResource\CourseInvitation;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,10 +13,10 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\Entity\CourseInvitation;
-use Chamilo\CoreBundle\State\CourseInvitation\CourseInvitationProvider;
-use Chamilo\CoreBundle\State\CourseInvitation\CourseInvitationRevokeProcessor;
-use Chamilo\CoreBundle\State\CourseInvitation\CourseInvitationSendProcessor;
+use LiveLMS\CoreBundle\Entity\CourseInvitation;
+use LiveLMS\CoreBundle\State\CourseInvitation\CourseInvitationProvider;
+use LiveLMS\CoreBundle\State\CourseInvitation\CourseInvitationRevokeProcessor;
+use LiveLMS\CoreBundle\State\CourseInvitation\CourseInvitationSendProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 use const DATE_ATOM;

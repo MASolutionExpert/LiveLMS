@@ -2,7 +2,7 @@
 /**
  * Generate a file with the undefined terms of one language and another file with the existing English terms.
  * Copy-paste the resulting page in an Excel spreasheet to have it ready to go for translators
- * @package chamilo.cron
+ * @package livelms.cron
  */
 /**
  * Includes and declarations
@@ -26,7 +26,7 @@ $definedTerms = array_keys($referenceTerms);
 //print_r($definedTerms);
 //$referenceTerms = null;
 
-// now get all terms found in the destination language files of Chamilo (this takes some time and memory)
+// now get all terms found in the destination language files of LiveLMS (this takes some time and memory)
 $missingTerms = array();
 $nonMissingTerms = array();
 $l = strlen(api_get_path(SYS_PATH));

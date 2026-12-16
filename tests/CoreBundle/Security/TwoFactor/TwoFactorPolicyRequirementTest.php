@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\Tests\CoreBundle\Security\TwoFactor;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -19,7 +19,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class TwoFactorPolicyRequirementTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private TwoFactorPolicy $policy;

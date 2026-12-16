@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQuestionBankMetrics;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQuestionBankMutationGuard;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQuestionBankMetrics;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQuestionBankMutationGuard;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use LegalManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -37,7 +37,7 @@ class LegalAgreementController extends AbstractController
         private readonly TranslatorInterface $translator,
     ) {}
 
-    #[Route('/send', name: 'chamilo_core_legal_agreement_send', methods: ['POST'])]
+    #[Route('/send', name: 'livelms_core_legal_agreement_send', methods: ['POST'])]
     public function send(int $userId, Request $request, #[CurrentUser] User $currentUser): Response
     {
         $denied = $this->denyUnlessAllowed($userId, $request, $currentUser);
@@ -50,7 +50,7 @@ class LegalAgreementController extends AbstractController
         return $this->respond($request, $userId, $this->translator->trans('Sent'));
     }
 
-    #[Route('/delete', name: 'chamilo_core_legal_agreement_delete', methods: ['POST'])]
+    #[Route('/delete', name: 'livelms_core_legal_agreement_delete', methods: ['POST'])]
     public function delete(int $userId, Request $request, #[CurrentUser] User $currentUser): Response
     {
         $denied = $this->denyUnlessAllowed($userId, $request, $currentUser);

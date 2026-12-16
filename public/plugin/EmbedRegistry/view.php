@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\PluginBundle\EmbedRegistry\Entity\Embed;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\PluginBundle\EmbedRegistry\Entity\Embed;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 

@@ -1,6 +1,6 @@
 // Only the native exercise runtime embedded by the Vue learning path player
 // can reuse its parent's already loaded, read-only course context.
-export const LP_EXERCISE_CONTEXT_PROVIDER = "chamiloLpExerciseContext"
+export const LP_EXERCISE_CONTEXT_PROVIDER = "livelmsLpExerciseContext"
 
 function readId(params, key, { optional = false } = {}) {
   const values = params.getAll(key)

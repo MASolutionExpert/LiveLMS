@@ -1,7 +1,7 @@
-Chamilo Tour Plugin
+LiveLMS Tour Plugin
 ===================
 
-Shows people how to use your Chamilo LMS
+Shows people how to use your LiveLMS LMS
 
 # Set the blocks for the tour
 

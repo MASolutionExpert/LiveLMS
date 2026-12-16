@@ -2,17 +2,17 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\TrackEExerciseConfirmation;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Event\ExerciseQuestionAnsweredEvent;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptLogService;
-use Chamilo\CourseBundle\Entity\CDocument;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\TrackEExerciseConfirmation;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Event\ExerciseQuestionAnsweredEvent;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptLogService;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMSSession as Session;
 use Doctrine\Persistence\ObjectRepository;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -1212,9 +1212,9 @@ switch ($action) {
                 }
 
                 $key     = 'upload_answer_assets_'.$questionId;
-                $current = (array) ChamiloSession::read($key);
+                $current = (array) LiveLMSSession::read($key);
                 $current[] = (int) $node->getId();
-                ChamiloSession::write($key, array_values(array_unique($current)));
+                LiveLMSSession::write($key, array_values(array_unique($current)));
 
                 $relativeUrl = '';
                 try {
@@ -1229,7 +1229,7 @@ switch ($action) {
                     'name'     => api_htmlentities($originalName),
                     'asset_id' => (string) $node->getId(),
                     'url'      => $url,
-                    'size'     => isset($file['size']) ? \Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize((int) $file['size']) : '',
+                    'size'     => isset($file['size']) ? \LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize((int) $file['size']) : '',
                     'type'     => api_htmlentities($file['type'] ?? ''),
                     'result'   => Display::return_icon('accept.png', get_lang('Uploaded')),
                 ];

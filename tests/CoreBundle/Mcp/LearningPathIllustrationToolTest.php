@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Mcp;
+namespace LiveLMS\Tests\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Helpers\CreateUploadedFileHelper;
-use Chamilo\CoreBundle\Mcp\CourseDocumentCreator;
-use Chamilo\CoreBundle\Mcp\CreateCourseLearningPathTool;
-use Chamilo\CoreBundle\Mcp\Dto\CourseDocumentInput;
-use Chamilo\CoreBundle\Mcp\ManageCourseLearningPathTool;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Helpers\CreateUploadedFileHelper;
+use LiveLMS\CoreBundle\Mcp\CourseDocumentCreator;
+use LiveLMS\CoreBundle\Mcp\CreateCourseLearningPathTool;
+use LiveLMS\CoreBundle\Mcp\Dto\CourseDocumentInput;
+use LiveLMS\CoreBundle\Mcp\ManageCourseLearningPathTool;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Mcp\Exception\ToolCallException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -26,7 +26,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class LearningPathIllustrationToolTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testAWideImageBecomesACentredSquareJpegOfAtMost600Pixels(): void
     {

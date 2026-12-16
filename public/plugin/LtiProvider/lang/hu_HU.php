@@ -33,4 +33,4 @@ $strings['Quizzes'] = 'Feladatok';
 $strings['KeySetUrlJwks'] = 'Kulcskészlet url (jwks)';
 $strings['NoData'] = 'Nincs adat';
 $strings['ToolProvider'] = 'Eszközszolgáltató';
-$strings['ConnectionDetailsHelp'] = 'Használja ezeket az értékeket ehhez a Chamilo eszköz regisztrálásához a külső LTI 1.3 platformján.';
+$strings['ConnectionDetailsHelp'] = 'Használja ezeket az értékeket ehhez a LiveLMS eszköz regisztrálásához a külső LTI 1.3 platformján.';

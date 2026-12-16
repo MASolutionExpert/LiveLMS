@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Installer;
+namespace LiveLMS\Tests\CoreBundle\Installer;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -41,7 +41,7 @@ final class MigrationMetadataConfigurationTest extends TestCase
         foreach (glob($migrationsRoot.'/V*/Version*.php') ?: [] as $migrationFile) {
             $versionDirectory = basename(\dirname($migrationFile));
             $className = pathinfo($migrationFile, PATHINFO_FILENAME);
-            $identifier = 'Chamilo\CoreBundle\Migrations\Schema\\'.$versionDirectory.'\\'.$className;
+            $identifier = 'LiveLMS\CoreBundle\Migrations\Schema\\'.$versionDirectory.'\\'.$className;
             $longest = max($longest, \strlen($identifier));
         }
 

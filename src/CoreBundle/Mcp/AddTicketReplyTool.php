@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Mcp\McpTicketService;
-use Chamilo\CoreBundle\Service\Ticket\TicketWorkflowService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Mcp\McpTicketService;
+use LiveLMS\CoreBundle\Service\Ticket\TicketWorkflowService;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -27,7 +27,7 @@ final readonly class AddTicketReplyTool
      */
     #[McpTool(
         name: 'add_ticket_reply',
-        description: 'Post a reply message on a support ticket on the current Chamilo portal, visible to the reporter and any subscribed users. Only available to administrators who manage this portal. Use update_ticket to change status/priority/assignee without posting a visible reply, and close_ticket to close the ticket.',
+        description: 'Post a reply message on a support ticket on the current LiveLMS portal, visible to the reporter and any subscribed users. Only available to administrators who manage this portal. Use update_ticket to change status/priority/assignee without posting a visible reply, and close_ticket to close the ticket.',
     )]
     public function addTicketReply(int $ticketId, string $content, ?string $subject = null): array
     {
@@ -55,7 +55,7 @@ final readonly class AddTicketReplyTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The reply could not be added because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The reply could not be added because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

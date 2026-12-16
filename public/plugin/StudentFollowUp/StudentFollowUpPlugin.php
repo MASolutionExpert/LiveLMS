@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\PluginBundle\StudentFollowUp\Entity\CarePost;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\PluginBundle\StudentFollowUp\Entity\CarePost;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Types\Types;

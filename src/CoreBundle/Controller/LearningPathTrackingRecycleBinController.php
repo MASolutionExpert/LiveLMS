@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CourseFromRequestHelper;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathTrackingRecycleBin;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReportingProvider;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
-use Chamilo\CourseBundle\Entity\CLp;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathTrackingRecycleBin;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReportingProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
+use LiveLMS\CourseBundle\Entity\CLp;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\ExpressionLanguage\Expression;

@@ -2,16 +2,16 @@
 /* For licensing terms, see /license.txt */
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
 /**
  * GradebookMetaExport
  *
- * Writes Chamilo-only metadata for the Gradebook into:
+ * Writes LiveLMS-only metadata for the Gradebook into:
  *   {exportDir}/chamilo/gradebook/gradebook_{moduleId}.json
  * and indexes it from {exportDir}/chamilo/manifest.json.
  *
- * Moodle ignores the "chamilo/" directory; this is for Chamilo re-import only.
+ * Moodle ignores the "chamilo/" directory; this is for LiveLMS re-import only.
  *
  * Primary data source (CourseBuilder wrapper):
  *   - GradeBookBackup-like resource exposing a "categories" array (already serialized by the builder).
@@ -139,7 +139,7 @@ class GradebookMetaExport extends ActivityExport
             'sectionid'     => $sectionId,
             'title'         => 'Gradebook',
             'categories'    => $categories,     // structure as produced by serializeGradebookCategory()
-            'assessed_refs' => $assessed,       // best-effort references for Chamilo re-import
+            'assessed_refs' => $assessed,       // best-effort references for LiveLMS re-import
             '_exportedAt'   => \date('c'),
         ];
     }

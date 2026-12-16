@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'โฟกัสที่แบบฝึกหัด';
-$strings['plugin_comment'] = 'แสดงข้อความเพื่อกลับไปที่แบบฝึกหัดเมื่อผู้ใช้ปิดหน้าต่าง/แท็บ Chamilo';
+$strings['plugin_comment'] = 'แสดงข้อความเพื่อกลับไปที่แบบฝึกหัดเมื่อผู้ใช้ปิดหน้าต่าง/แท็บ LiveLMS';
 
 $strings['tool_enable'] = 'เปิดใช้งานเครื่องมือ';
 $strings['enable_time_limit'] = 'เปิดใช้งานขีดจำกัดเวลา';

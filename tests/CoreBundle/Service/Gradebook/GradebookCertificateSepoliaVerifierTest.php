@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateCredentialSigner;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateSepoliaVerifier;
-use Chamilo\CoreBundle\Service\Gradebook\IssuerSigningKey;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateCredentialSigner;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateSepoliaVerifier;
+use LiveLMS\CoreBundle\Service\Gradebook\IssuerSigningKey;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -58,7 +58,7 @@ final class GradebookCertificateSepoliaVerifierTest extends TestCase
             ]], JSON_THROW_ON_ERROR)),
         ];
         $verifier = new GradebookCertificateSepoliaVerifier(new MockHttpClient($responses), $signer);
-        $key = 'CHAMILO_CERTIFICATE_SEPOLIA_RPC_URL';
+        $key = 'LIVELMS_CERTIFICATE_SEPOLIA_RPC_URL';
         $original = $_SERVER[$key] ?? null;
         $_SERVER[$key] = 'https://rpc.example.test';
 

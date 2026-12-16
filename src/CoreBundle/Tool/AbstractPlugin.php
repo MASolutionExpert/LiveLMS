@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
 abstract class AbstractPlugin extends AbstractCourseTool implements ToolInterface
 {

@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Kojelauta';
-$strings['plugin_comment'] = 'Hallintakojelauta, jossa turvallisen Chamilo 2 -alustan tilastot.';
+$strings['plugin_comment'] = 'Hallintakojelauta, jossa turvallisen LiveLMS 2 -alustan tilastot.';
 $strings['PluginIsNotEnabled'] = 'Kojelauta-lisäosaa ei ole otettu käyttöön.';
 $strings['DashboardIntro'] = 'Tämä kojelauta näyttää tiiviin yhteenvedon alustasta.';
 $strings['BackToAdministration'] = 'Takaisin hallintaan';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktiiviset ja passiiviset alustatilit.';
 $strings['ContentOverview'] = 'Sisällön yhteenveto';
 $strings['ContentOverviewSubtitle'] = 'Alustalla saatavilla olevat keskeiset oppimiskohteet.';
 $strings['StorageOverview'] = 'Tallennustilan metatiedot';
-$strings['StorageOverviewSubtitle'] = 'Chamilon resurssi- ja aineistotaulukoissa seurattavat tiedostot.';
+$strings['StorageOverviewSubtitle'] = 'LiveLMSn resurssi- ja aineistotaulukoissa seurattavat tiedostot.';
 $strings['LearningPathsDescription'] = 'Kurssien oppimispolut';
 $strings['ExercisesDescription'] = 'Kurssien harjoitukset';
 $strings['CoursesDescription'] = 'Saatavilla olevat kurssit';

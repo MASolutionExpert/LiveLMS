@@ -2,7 +2,7 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\PluginBundle\Zoom\Meeting;
+use LiveLMS\PluginBundle\Zoom\Meeting;
 
 $course_plugin = 'zoom'; // needed in order to load the plugin lang variables
 

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service;
+namespace LiveLMS\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CWiki;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CWiki;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -65,7 +65,7 @@ final readonly class EtherpadClient
         $requestPort = $this->resolvePort($requestParts);
 
         if ($baseScheme !== $requestScheme || $baseHost !== $requestHost || $basePort !== $requestPort) {
-            throw new RuntimeException('Etherpad must be exposed on the same origin as Chamilo for secure embedded Wiki sessions.');
+            throw new RuntimeException('Etherpad must be exposed on the same origin as LiveLMS for secure embedded Wiki sessions.');
         }
 
         $this->getApiKey();
@@ -207,7 +207,7 @@ final readonly class EtherpadClient
 
     private function buildMapperPrefix(): string
     {
-        return 'chamilo-'.substr(hash('sha256', $this->getBaseUrl()), 0, 12);
+        return 'livelms-'.substr(hash('sha256', $this->getBaseUrl()), 0, 12);
     }
 
     /**

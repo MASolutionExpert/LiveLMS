@@ -10,7 +10,7 @@ framework:
             # Uses whatever backend is configured for cache.app above (filesystem by default;
             # switch cache.app to cache.adapter.apcu to use APCu on systems where it is available).
             # The cache key includes the access_url ID so multi-portal instances never share entries.
-            chamilo.document_list:
+            livelms.document_list:
                 adapter: cache.app
                 default_lifetime: 120
 
@@ -19,7 +19,7 @@ framework:
             # reloads or navigates back to this page many times in a short session.
             # The cache key includes the access_url ID, the viewer's own user ID, and their
             # locale, so caching is strictly per-user (no sharing across admins).
-            chamilo.admin_index_blocks:
+            livelms.admin_index_blocks:
                 adapter: cache.app
                 default_lifetime: 120
         # Unique name of your app: used to compute stable namespaces for cache keys.

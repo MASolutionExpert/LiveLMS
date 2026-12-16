@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Plugin;
+namespace LiveLMS\Tests\CoreBundle\Plugin;
 
-use Chamilo\PluginBundle\CampusConnect\CourseExchange;
-use Chamilo\PluginBundle\CampusConnect\EcsClient;
 use InvalidArgumentException;
+use LiveLMS\PluginBundle\CampusConnect\CourseExchange;
+use LiveLMS\PluginBundle\CampusConnect\EcsClient;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -25,7 +25,7 @@ final class CampusConnectEcsClientTest extends TestCase
 {
     public function testMembershipDiscoveryOnlyReturnsRequiredFields(): void
     {
-        $body = '[{"community":{"cid":1,"name":"Network"},"participants":[{"mid":2,"pid":3,"name":"Chamilo","itsyou":true,"email":"private@example.org"}]}]';
+        $body = '[{"community":{"cid":1,"name":"Network"},"participants":[{"mid":2,"pid":3,"name":"LiveLMS","itsyou":true,"email":"private@example.org"}]}]';
         $http = new MockHttpClient(function (string $method, string $url, array $options) use ($body): MockResponse {
             self::assertSame('GET', $method);
             self::assertSame('https://ecs.example.org/service/sys/memberships', $url);
@@ -35,7 +35,7 @@ final class CampusConnectEcsClientTest extends TestCase
         });
         $client = new EcsClient($http, 'https://ecs.example.org/service/', 'participant', 'secret');
         self::assertSame([[
-            'community' => 'Network', 'cid' => 1, 'participant' => 'Chamilo',
+            'community' => 'Network', 'cid' => 1, 'participant' => 'LiveLMS',
             'mid' => 2, 'pid' => 3, 'self' => true,
         ]], $client->memberships());
     }

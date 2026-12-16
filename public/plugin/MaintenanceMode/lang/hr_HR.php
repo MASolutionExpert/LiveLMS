@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Način održavanja';
-$strings['plugin_comment'] = 'Stavite Chamilo u način održavanja';
+$strings['plugin_comment'] = 'Stavite LiveLMS u način održavanja';
 
 $strings['IPAdmin'] = 'IP administratora';
 $strings['MaintenanceModeIsOff'] = 'Način održavanja je isključen';

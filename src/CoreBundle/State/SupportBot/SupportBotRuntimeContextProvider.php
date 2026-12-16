@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State\SupportBot;
+namespace LiveLMS\CoreBundle\State\SupportBot;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\SupportBot\SupportBotRuntimeContext;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SupportBotTree;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\SupportBotTreeRepository;
-use Chamilo\CoreBundle\Service\SupportBot\SupportBotEngine;
+use LiveLMS\CoreBundle\ApiResource\SupportBot\SupportBotRuntimeContext;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SupportBotTree;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\SupportBotTreeRepository;
+use LiveLMS\CoreBundle\Service\SupportBot\SupportBotEngine;
 
 /**
  * @implements ProviderInterface<SupportBotRuntimeContext>

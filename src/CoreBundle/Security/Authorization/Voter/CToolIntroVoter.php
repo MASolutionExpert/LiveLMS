@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authorization\Voter;
+namespace LiveLMS\CoreBundle\Security\Authorization\Voter;
 
-use Chamilo\CoreBundle\Helpers\CourseFromRequestHelper;
-use Chamilo\CourseBundle\Entity\CToolIntro;
+use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;

@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Framgångar - Misslyckanden / 3';
 $strings['QuestionsEvaluated'] = 'Utvärderade frågor';
 $strings['RecalculateQuestionScores'] = 'Ombekäkna frågpoäng';
 $strings['FormulaSavedForExerciseX'] = 'Formel sparad för övningen "%s".';
-$strings['NoFormulaHelp'] = 'Behåll Chamilos standardbeteende för poängsättning för detta test.';
+$strings['NoFormulaHelp'] = 'Behåll LiveLMSs standardbeteende för poängsättning för detta test.';
 $strings['enable'] = 'Aktivera';

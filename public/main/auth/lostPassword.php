@@ -15,7 +15,7 @@
  * @todo refactor, move relevant functions to code libraries
  */
 
-use Chamilo\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

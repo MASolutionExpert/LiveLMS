@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-// This script completes translations for Chamilo LMS using the Grok (or other AI) API.
+// This script completes translations for LiveLMS LMS using the Grok (or other AI) API.
 // Run from tests/scripts/lang/ with access to ../../../translations/
 // Requires curl and JSON extensions.
 // Set the $apiKey variable with your Grok API key.
@@ -33,7 +33,7 @@ if ($timeoutSeconds < 30) {
 } 
 
 /**
- * Chamilo Gettext auto-translator using the Grok chat-completions API.
+ * LiveLMS Gettext auto-translator using the Grok chat-completions API.
  *
  * grok-4.6 defaults to reasoning_effort=high (~30–45s time-to-first-token).
  * This script therefore sends reasoning_effort=low (overridable in config.php)
@@ -525,7 +525,7 @@ function needsTranslationUpdate(string $msgid, string $msgstr, string $targetLan
     }
 
     if ('F d, Y' === $msgid) {
-        // The "F d, Y" format is used in the Chamilo LMS for dates, e.g. "March 10, 2001", but it is not well auto-translated.
+        // The "F d, Y" format is used in the LiveLMS LMS for dates, e.g. "March 10, 2001", but it is not well auto-translated.
         return false;
     }
 
@@ -785,7 +785,7 @@ function callGrokTranslateBatch(
     }
 
     $systemPrompt = <<<EOT
-You are a translation assistant for Chamilo, an open source Learning Management System (LMS).
+You are a translation assistant for LiveLMS, an open source Learning Management System (LMS).
 Your task is to translate user interface strings used in web and mobile applications.
 
 Requirements:
@@ -806,7 +806,7 @@ EOT;
         ];
     }
 
-    $userPrompt = "Translate the following Chamilo LMS interface strings from English (source_language: en) "
+    $userPrompt = "Translate the following LiveLMS LMS interface strings from English (source_language: en) "
         ."into {$targetLangName} (target_language code: {$targetLangCode}).\n"
         ."Do not change or remove any placeholders (e.g., %s, %d, {name}) or HTML tags.\n\n"
         ."Input:\n"
@@ -822,7 +822,7 @@ EOT;
         'response_format' => [
             'type' => 'json_schema',
             'json_schema' => [
-                'name' => 'chamilo_translations',
+                'name' => 'livelms_translations',
                 'strict' => true,
                 'schema' => [
                     'type' => 'object',
@@ -871,7 +871,7 @@ EOT;
                 'Content-Type: application/json',
                 'Accept: application/json',
                 'Authorization: Bearer '.$apiKey,
-                'x-grok-conv-id: chamilo-po-translate-v1',
+                'x-grok-conv-id: livelms-po-translate-v1',
             ],
             CURLOPT_POSTFIELDS     => $payloadJson,
             CURLOPT_CONNECTTIMEOUT => 15,

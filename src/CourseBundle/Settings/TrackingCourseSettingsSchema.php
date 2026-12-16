@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Settings;
+namespace LiveLMS\CourseBundle\Settings;
 
-use Chamilo\CoreBundle\Form\Type\YesNoNumericType;
-use Chamilo\CoreBundle\Settings\AbstractSettingsSchema;
+use LiveLMS\CoreBundle\Form\Type\YesNoNumericType;
+use LiveLMS\CoreBundle\Settings\AbstractSettingsSchema;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\FormBuilderInterface;
 

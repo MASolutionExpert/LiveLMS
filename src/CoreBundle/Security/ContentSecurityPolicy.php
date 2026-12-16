@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 /**
- * Optional CSP for documents rendered through Chamilo's shared application layout.
+ * Optional CSP for documents rendered through LiveLMS's shared application layout.
  * The request owns the policy and nonce, including during the legacy Twig bridge.
  */
 final readonly class ContentSecurityPolicy
@@ -25,7 +25,7 @@ final readonly class ContentSecurityPolicy
     public const int MAX_POLICY_LENGTH = 8192;
     public const string POLICY_PATTERN = '/\A[\x20-\x7E]*\z/D';
 
-    private const string STATE = '_chamilo_content_security_policy';
+    private const string STATE = '_livelms_content_security_policy';
     private const string ENFORCE_HEADER = 'Content-Security-Policy';
     private const string REPORT_HEADER = 'Content-Security-Policy-Report-Only';
 

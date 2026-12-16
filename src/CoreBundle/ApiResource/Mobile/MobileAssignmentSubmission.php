@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\CoreBundle\ApiResource\Mobile;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\Mobile\MobileAssignmentSubmissionDeleteProcessor;
-use Chamilo\CoreBundle\State\Mobile\MobileAssignmentSubmissionProcessor;
-use Chamilo\CoreBundle\State\Mobile\MobileAssignmentSubmissionUpdateProcessor;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CoreBundle\State\Mobile\MobileAssignmentSubmissionDeleteProcessor;
+use LiveLMS\CoreBundle\State\Mobile\MobileAssignmentSubmissionProcessor;
+use LiveLMS\CoreBundle\State\Mobile\MobileAssignmentSubmissionUpdateProcessor;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 use LogicException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;

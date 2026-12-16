@@ -2,7 +2,7 @@
 
 // Needed in order to show the plugin title.
 $strings['plugin_title'] = 'Mobidico';
-$strings['plugin_comment'] = 'Conecta cursos de Chamilo con el servicio Mobidico';
+$strings['plugin_comment'] = 'Conecta cursos de LiveLMS con el servicio Mobidico';
 $strings['mobidico_url'] = 'URL de Mobidico';
 $strings['mobidico_url_help'] = 'URL base del servicio Mobidico, sin barra final.';
 $strings['api_key'] = 'Clave API';
@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Volver al curso';
 $strings['OpenMobidico'] = 'Abrir Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico está listo';
 $strings['MobidicoReadySubtitle'] = 'La sesión del diccionario externo está preparada.';
-$strings['MobidicoLaunchDescription'] = 'Use el botón para abrir Mobidico en una nueva pestaña. La sesión se genera para su usuario de Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Use el botón para abrir Mobidico en una nueva pestaña. La sesión se genera para su usuario de LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Si la nueva pestaña no se abre automáticamente, permita ventanas emergentes para este sitio o use el botón superior.';

@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\SessionUserImportUsernameHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Service\Admin\SessionMembershipImportFile;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\SessionUserImportUsernameHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\Admin\SessionMembershipImportFile;
 use Psr\Log\LoggerInterface;
 use SessionManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -283,12 +283,12 @@ final class SessionHrmController extends AbstractController
     {
         $lock = new PostgreSqlAdvisoryLock($this->em->getConnection());
         $acquire = static fn (string $scope): bool => $lock->acquire($scope);
-        if (!$acquire('chamilo:session-hrm')) {
+        if (!$acquire('livelms:session-hrm')) {
             return $this->response(['error' => 'Another session enrollment is in progress. Please try again later.'], 409);
         }
 
         try {
-            return $operation(static fn (int $sessionId): bool => $acquire('chamilo:session-enrollment:'.$sessionId));
+            return $operation(static fn (int $sessionId): bool => $acquire('livelms:session-enrollment:'.$sessionId));
         } finally {
             $lock->releaseAll();
         }

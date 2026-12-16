@@ -365,7 +365,7 @@ function loadGoogleMapsApi(apiKey) {
     return Promise.resolve()
   }
 
-  const existingScript = document.querySelector("script[data-chamilo-google-maps-api]")
+  const existingScript = document.querySelector("script[data-livelms-google-maps-api]")
 
   if (existingScript) {
     return new Promise((resolve, reject) => {
@@ -378,7 +378,7 @@ function loadGoogleMapsApi(apiKey) {
     const script = document.createElement("script")
     script.async = true
     script.defer = true
-    script.dataset.chamiloGoogleMapsApi = "true"
+    script.dataset.livelmsGoogleMapsApi = "true"
     script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}`
     script.addEventListener("load", resolve, { once: true })
     script.addEventListener("error", (error) => {

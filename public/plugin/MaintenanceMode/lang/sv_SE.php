@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Underhållsläge';
-$strings['plugin_comment'] = 'Sätt Chamilo i underhållsläge';
+$strings['plugin_comment'] = 'Sätt LiveLMS i underhållsläge';
 
 $strings['IPAdmin'] = 'Administratörens IP';
 $strings['MaintenanceModeIsOff'] = 'Underhållsläge är avstängt';

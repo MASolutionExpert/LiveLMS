@@ -11,7 +11,7 @@ $strings['system_password'] = 'PENS system password';
 $strings['system_password_help'] = 'The system-password that the authoring tool must send.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'This page shows the packages received by the PENS endpoint in Chamilo 2.';
+$strings['PensAdminIntro'] = 'This page shows the packages received by the PENS endpoint in LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Back to plugins';
 $strings['PensNoPackages'] = 'No PENS packages have been received yet.';
 

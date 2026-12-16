@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SidebarMenuBuildEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SidebarMenuBuildEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**

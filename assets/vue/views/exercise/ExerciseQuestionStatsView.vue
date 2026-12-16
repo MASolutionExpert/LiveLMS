@@ -187,7 +187,7 @@ import { useRoute } from "vue-router"
 import { useTranslatedHtml } from "../../composables/useTranslatedHtml"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import exerciseService from "../../services/exerciseService"
 
 const { t } = useI18n()
@@ -201,7 +201,7 @@ const description = ref("")
 const questions = ref([])
 const summary = ref({})
 const actionUrls = ref({})
-const availableIcons = Object.keys(chamiloIconToClass)
+const availableIcons = Object.keys(livelmsIconToClass)
 
 function safeIcon(icon, fallback = "information") {
   if (icon && availableIcons.includes(icon)) {

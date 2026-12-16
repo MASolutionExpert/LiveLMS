@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -19,7 +19,7 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  */
 class ApiPasswordLoginMfaListenerTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const MFA_MESSAGE = 'Two-factor authentication is required for this account.';
 

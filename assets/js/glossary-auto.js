@@ -6,7 +6,7 @@
   console.log("[Glossary] glossary_auto.js bundle loaded")
 
   function getConfig() {
-    const cfg = window.chamiloGlossaryConfig || {}
+    const cfg = window.livelmsGlossaryConfig || {}
     console.log("[Glossary] Loaded with config:", cfg)
     return cfg
   }
@@ -16,7 +16,7 @@
   }
 
   /**
-   * Normalize ApiPlatform/Chamilo glossary payload into:
+   * Normalize ApiPlatform/LiveLMS glossary payload into:
    *   [{ term: "AFP", definition: "..." }, ...]
    */
   function normalizeTermsPayload(data) {
@@ -63,7 +63,7 @@
     const cfg = getConfig()
 
     if (!cfg.termsEndpoint) {
-      console.warn("[Glossary] No termsEndpoint configured in chamiloGlossaryConfig")
+      console.warn("[Glossary] No termsEndpoint configured in livelmsGlossaryConfig")
       return []
     }
 

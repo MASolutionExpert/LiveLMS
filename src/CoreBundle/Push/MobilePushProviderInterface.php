@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Push;
+namespace LiveLMS\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\MobilePushInstallation;
+use LiveLMS\CoreBundle\Entity\MobilePushInstallation;
 
 interface MobilePushProviderInterface
 {

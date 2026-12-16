@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Stops a request that changes data unless it is a POST request.

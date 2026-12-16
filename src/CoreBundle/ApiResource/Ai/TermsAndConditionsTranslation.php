@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Ai;
+namespace LiveLMS\CoreBundle\ApiResource\Ai;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\Ai\TermsAndConditionsTranslationProcessor;
-use Chamilo\CoreBundle\State\Ai\TermsAndConditionsTranslationProvider;
+use LiveLMS\CoreBundle\State\Ai\TermsAndConditionsTranslationProcessor;
+use LiveLMS\CoreBundle\State\Ai\TermsAndConditionsTranslationProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

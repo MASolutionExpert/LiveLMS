@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CategorizedExerciseResult;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Event;
 use Exception;
 use Exercise;
 use ExerciseLib;
+use LiveLMS\CoreBundle\ApiResource\CategorizedExerciseResult;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
 use Question;
 use QuestionOptionsEvaluationPlugin;
 use Symfony\Component\HttpFoundation\RequestStack;

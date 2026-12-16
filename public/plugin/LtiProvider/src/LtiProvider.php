@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMSSession as Session;
 use Firebase\JWT\JWT;
 use GuzzleHttp\Client;
 use Packback\Lti1p3\LtiMessageLaunch;
 use Packback\Lti1p3\LtiOidcLogin;
 use Packback\Lti1p3\LtiServiceConnector;
-use Chamilo\PluginBundle\LtiProvider\Entity\Result;
+use LiveLMS\PluginBundle\LtiProvider\Entity\Result;
 
 /**
  * Class LtiProvider.

@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
 use Doctrine\DBAL\Connection;
 use learnpath;
 use learnpathItem;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -36,7 +36,7 @@ use Throwable;
  */
 final class LearnpathItemCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE_ID = 1;
     private const USER_ID = 1;
@@ -179,7 +179,7 @@ final class LearnpathItemCharacterizationTest extends KernelTestCase
     }
 
     /**
-     * One lp (type 1 = Chamilo, 2 = SCORM) with a single item of $type, a view and one item view (attempt 1).
+     * One lp (type 1 = LiveLMS, 2 = SCORM) with a single item of $type, a view and one item view (attempt 1).
      *
      * @return array{lp: int, item: int, view: int, iv: int}
      */
@@ -510,7 +510,7 @@ final class LearnpathItemCharacterizationTest extends KernelTestCase
 
     // ---------------------------------------------------------------- write_to_db / save / close / restart
 
-    public function testWriteToDbUpdatesTheChamiloItemViewAndAddsTheViewingTimeToTheTotal(): void
+    public function testWriteToDbUpdatesTheLiveLMSItemViewAndAddsTheViewingTimeToTheTotal(): void
     {
         $s = $this->scene('document', 1, ['total_time' => 100, 'status' => 'incomplete']);
         $item = $this->item($s['item'], $s['view']);
@@ -1089,7 +1089,7 @@ final class LearnpathItemCharacterizationTest extends KernelTestCase
         $this->assertEquals(6, $row['score'], 'the other columns are still written');
     }
 
-    public function testWriteToDbWithSeveralAttemptsInAChamiloLpAddsTimeAndWritesTheStatus(): void
+    public function testWriteToDbWithSeveralAttemptsInALiveLMSLpAddsTimeAndWritesTheStatus(): void
     {
         $s = $this->scene('document', 1, ['total_time' => 100, 'status' => 'incomplete']);
         $item = $this->item($s['item'], $s['view']);

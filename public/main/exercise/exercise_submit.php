@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\Exercise\FinalExamAccessRule;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Component\Exercise\FinalExamAccessRule;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMSSession as Session;
 
 /**
  * Exercise submission
@@ -139,7 +139,7 @@ if (isset($zoomOptions['options']) && !in_array($origin, ['embeddable', 'mobilea
 }
 
 $template = new Template();
-$embeddedLegacyTemplate = '@ChamiloCore/Layout/blank.html.twig';
+$embeddedLegacyTemplate = '@LiveLMSCore/Layout/blank.html.twig';
 
 // General parameters passed via POST/GET
 $learnpath_id = $requestedLearnpathId;

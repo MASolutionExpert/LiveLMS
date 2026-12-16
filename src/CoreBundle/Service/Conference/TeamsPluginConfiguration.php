@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
 
 final readonly class TeamsPluginConfiguration implements TeamsPluginConfigurationInterface
 {

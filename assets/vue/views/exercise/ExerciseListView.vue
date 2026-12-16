@@ -206,7 +206,7 @@
             <div class="min-w-64">
               <div class="flex items-center gap-2">
                 <span
-                  :class="chamiloIconToClass['multiple-marked']"
+                  :class="livelmsIconToClass['multiple-marked']"
                   class="ch-tool-icon"
                   aria-hidden="true"
                 />
@@ -611,7 +611,7 @@ import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
 import { useConfirmation } from "../../composables/useConfirmation"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import exerciseService from "../../services/exerciseService"
 import { useStudentViewRefresh } from "../../composables/useStudentViewRefresh"
 import SectionHeader from "../../components/layout/SectionHeader.vue"
@@ -693,7 +693,7 @@ const studentExerciseGroups = computed(() => {
 
   return groups
 })
-const availableIcons = Object.keys(chamiloIconToClass)
+const availableIcons = Object.keys(livelmsIconToClass)
 
 function safeIcon(icon, fallback = "information") {
   if (icon && availableIcons.includes(icon)) {

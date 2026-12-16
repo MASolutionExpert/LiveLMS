@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Security\Authorization\Voter\SessionVoter;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\CourseBundle\Entity\CGroup;
-use ChamiloSession;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMSSession;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -283,7 +283,7 @@ final readonly class TeamsMeetingAccessHelper
         }
 
         if ($this->courseAccessResolver->requiresRegistrationPassword($course, $user, $session)
-            && !(bool) ChamiloSession::read('course_password_'.$course->getId(), false)
+            && !(bool) LiveLMSSession::read('course_password_'.$course->getId(), false)
         ) {
             throw new AccessDeniedHttpException('The course registration password is required.');
         }

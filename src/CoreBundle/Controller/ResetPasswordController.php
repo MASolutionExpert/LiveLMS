@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Form\ChangePasswordFormType;
-use Chamilo\CoreBundle\Form\ResetPasswordRequestFormType;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Form\ChangePasswordFormType;
+use LiveLMS\CoreBundle\Form\ResetPasswordRequestFormType;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
@@ -59,7 +59,7 @@ class ResetPasswordController extends AbstractController
             );
         }
 
-        return $this->render('@ChamiloCore/reset_password/request.html.twig', [
+        return $this->render('@LiveLMSCore/reset_password/request.html.twig', [
             'requestForm' => $form,
         ]);
     }
@@ -76,7 +76,7 @@ class ResetPasswordController extends AbstractController
             $resetToken = $this->resetPasswordHelper->generateFakeResetToken();
         }
 
-        return $this->render('@ChamiloCore/reset_password/check_email.html.twig', [
+        return $this->render('@LiveLMSCore/reset_password/check_email.html.twig', [
             'resetToken' => $resetToken,
         ]);
     }
@@ -141,7 +141,7 @@ class ResetPasswordController extends AbstractController
             return $this->redirectToRoute('home');
         }
 
-        return $this->render('@ChamiloCore/reset_password/reset.html.twig', [
+        return $this->render('@LiveLMSCore/reset_password/reset.html.twig', [
             'resetForm' => $form,
         ]);
     }
@@ -176,7 +176,7 @@ class ResetPasswordController extends AbstractController
             ->from($this->mailHelper->getPlatformFromAddress())
             ->to($user->getEmail())
             ->subject('Your password reset request')
-            ->htmlTemplate('@ChamiloCore/reset_password/email.html.twig')
+            ->htmlTemplate('@LiveLMSCore/reset_password/email.html.twig')
             ->context([
                 'resetToken' => $resetToken,
                 'resetUrl' => rtrim($this->accessUrlHelper->getCurrentBaseUrl(), '/')

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CoreBundle\Entity\Portfolio as PortfolioEntity;
-use Chamilo\CoreBundle\Entity\PortfolioComment;
-use Chamilo\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Entity\Portfolio as PortfolioEntity;
+use LiveLMS\CoreBundle\Entity\PortfolioComment;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
 
 class Portfolio extends AbstractTool implements ToolInterface
 {

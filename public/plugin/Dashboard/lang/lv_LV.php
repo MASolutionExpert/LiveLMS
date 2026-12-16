@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Informācijas panelis';
-$strings['plugin_comment'] = 'Administrācijas informācijas panelis ar drošām Chamilo 2 platformas statistikām.';
+$strings['plugin_comment'] = 'Administrācijas informācijas panelis ar drošām LiveLMS 2 platformas statistikām.';
 $strings['PluginIsNotEnabled'] = 'Informācijas paneļa spraudnis nav aktivizēts.';
 $strings['DashboardIntro'] = 'Šis informācijas panelis rāda platformas kompaktu pārskatu.';
 $strings['BackToAdministration'] = 'Atpakaļ uz administrāciju';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktīvie un neaktīvie platformas konti.';
 $strings['ContentOverview'] = 'Satura pārskats';
 $strings['ContentOverviewSubtitle'] = 'Galvenie mācību objekti, kas pieejami platformā.';
 $strings['StorageOverview'] = 'Krātuves metadati';
-$strings['StorageOverviewSubtitle'] = 'Faili, kurus izseko Chamilo resursu un aktīvu tabulas.';
+$strings['StorageOverviewSubtitle'] = 'Faili, kurus izseko LiveLMS resursu un aktīvu tabulas.';
 $strings['LearningPathsDescription'] = 'Kursu mācību ceļi';
 $strings['ExercisesDescription'] = 'Kursu uzdevumi';
 $strings['CoursesDescription'] = 'Pieejamie kursi';

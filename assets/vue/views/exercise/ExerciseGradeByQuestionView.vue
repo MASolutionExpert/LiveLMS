@@ -249,7 +249,7 @@ import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseCheckbox from "../../components/basecomponents/BaseCheckbox.vue"
 import BaseInputNumber from "../../components/basecomponents/BaseInputNumber.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import { useNotification } from "../../composables/notification"
 import exerciseService from "../../services/exerciseService"
 import ScratchProjectPreview from "./components/ScratchProjectPreview.vue"
@@ -273,7 +273,7 @@ const onlyUnscored = ref(false)
 const page = ref(1)
 const scores = ref({})
 const savingAttemptId = ref(null)
-const availableIcons = Object.keys(chamiloIconToClass)
+const availableIcons = Object.keys(livelmsIconToClass)
 
 const sortOptions = computed(() => [
   { label: t("Submission date"), value: "date" },

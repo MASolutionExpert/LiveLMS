@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Terug naar cursus';
 $strings['OpenMobidico'] = 'Mobidico openen';
 $strings['MobidicoReadyTitle'] = 'Mobidico is klaar';
 $strings['MobidicoReadySubtitle'] = 'Uw externe woordenboeksessie is voorbereid.';
-$strings['MobidicoLaunchDescription'] = 'Gebruik de knop om Mobidico in een nieuw tabblad te openen. De sessie is gegenereerd voor uw Chamilo-gebruiker.';
+$strings['MobidicoLaunchDescription'] = 'Gebruik de knop om Mobidico in een nieuw tabblad te openen. De sessie is gegenereerd voor uw LiveLMS-gebruiker.';
 $strings['MobidicoPopupHelp'] = 'Als het nieuwe tabblad niet automatisch opent, sta pop-ups toe voor deze site of gebruik de knop hierboven.';

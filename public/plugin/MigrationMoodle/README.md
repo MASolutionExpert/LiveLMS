@@ -6,7 +6,7 @@ Allow migrating course contents and user progress from a Moodle platform.
 
 ## What this plugin does
 
-MigrationMoodle reads data from an external Moodle database and Moodle `moodledata` directory, then loads courses, users, learning paths, quizzes, SCORM data and progress into Chamilo.
+MigrationMoodle reads data from an external Moodle database and Moodle `moodledata` directory, then loads courses, users, learning paths, quizzes, SCORM data and progress into LiveLMS.
 
 The plugin creates two tracking tables:
 
@@ -17,7 +17,7 @@ It also creates the user extra field `moodle_password`, used by the login subscr
 
 ## Configuration
 
-Configure the plugin from the Chamilo plugin administration page.
+Configure the plugin from the LiveLMS plugin administration page.
 
 Required for migration tasks:
 
@@ -34,7 +34,7 @@ Other settings:
 - User filter: imports only users whose username starts with this prefix.
 - URL ID: access URL where courses, users and sessions are assigned. Defaults to `1`.
 
-The plugin activation status is controlled from the Chamilo plugin list. There is no additional `active` setting inside the plugin configuration.
+The plugin activation status is controlled from the LiveLMS plugin list. There is no additional `active` setting inside the plugin configuration.
 
 ## Running tasks from the browser
 
@@ -46,7 +46,7 @@ Open the plugin administration page:
 
 Tasks are shown in dependency order. A task becomes clickable only when its parent task has been completed.
 
-Task links include a Chamilo security token and ask for confirmation before execution.
+Task links include a LiveLMS security token and ask for confirmation before execution.
 
 ## Running tasks from CLI
 
@@ -61,5 +61,5 @@ The CLI runner stops if the plugin is disabled or the required Moodle database c
 - Always test on a copy of the target platform first.
 - Run tasks in order.
 - Do not run the same task manually twice unless you have reviewed the data already imported.
-- Check if an index exists on `c_lp_item_view.status` in Chamilo DB to optimize `UserScormProgressLoader`.
+- Check if an index exists on `c_lp_item_view.status` in LiveLMS DB to optimize `UserScormProgressLoader`.
 - Some tasks require a Moodle DB with MySQL 8 or MariaDB 10.2.2.

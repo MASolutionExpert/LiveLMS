@@ -7,7 +7,7 @@
 
   <?php
 
-  use Chamilo\CoreBundle\Framework\Container;
+  use LiveLMS\CoreBundle\Framework\Container;
 
   error_reporting(\E_ERROR | \E_PARSE);
 

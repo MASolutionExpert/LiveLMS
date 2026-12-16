@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\CourseInvitation;
+namespace LiveLMS\CoreBundle\Service\CourseInvitation;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseInvitation;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\EventLoggerHelper;
-use Chamilo\CoreBundle\Helpers\ValidationTokenHelper;
-use Chamilo\CoreBundle\Repository\CourseInvitationRepository;
-use Chamilo\CoreBundle\Repository\ValidationTokenRepository;
 use DateInterval;
 use DateTime;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseInvitation;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\EventLoggerHelper;
+use LiveLMS\CoreBundle\Helpers\ValidationTokenHelper;
+use LiveLMS\CoreBundle\Repository\CourseInvitationRepository;
+use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
 
 /**
  * Creates, resolves and confirms one-time course/session invitations.

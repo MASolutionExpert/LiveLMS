@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -77,7 +77,7 @@ final class InstallerSettingsQueriesTest extends KernelTestCase
             '',
             'null://null',
             'from@example.test',
-            "Chamilo 'mailer'",
+            "LiveLMS 'mailer'",
             'Europe/Madrid'
         );
 
@@ -90,7 +90,7 @@ final class InstallerSettingsQueriesTest extends KernelTestCase
         $this->assertSame('english', $this->setting('platform_language'));
         $this->assertSame('1', $this->setting('allow_registration'), 'true is stored the way the old interpolation stored it');
         $this->assertSame('false', $this->setting('allow_registration_as_teacher'));
-        $this->assertSame('Chamilo \'mailer\'', $this->setting('mailer_from_name'));
+        $this->assertSame('LiveLMS \'mailer\'', $this->setting('mailer_from_name'));
         $this->assertSame('Europe/Madrid', $this->setting('timezone'));
         $this->assertSame(1, (int) $this->conn->fetchOne('SELECT COUNT(*) FROM settings WHERE variable = ?', ['institution']), 'one row per setting is written, never several');
     }

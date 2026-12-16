@@ -4,18 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyInvitation;
 use DateTime;
-use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyInvitation;
 
 /**
  * @extends ResourceRepository<CSurveyInvitation>
@@ -42,7 +41,7 @@ final class CSurveyInvitationRepository extends ResourceRepository
             ->andWhere('s.answered = 0')
             ->setParameter('now', new DateTime(), Types::DATETIME_MUTABLE)
             ->setParameter('u', (int) $user->getId())
-            ->orderBy('s.availTill', Criteria::ASC)
+            ->orderBy('s.availTill', 'ASC')
         ;
 
         return $qb->getQuery()->getResult();

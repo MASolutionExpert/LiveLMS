@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\State\CourseSettings\CourseSettingsPluginStore;
-use Chamilo\PluginBundle\CourseSettings\BuyCoursesCourseSettings;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsPluginStore;
+use LiveLMS\PluginBundle\CourseSettings\BuyCoursesCourseSettings;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -22,7 +22,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class BuyCoursesActivePaidCourseWindowTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE_ID = 990001;
 

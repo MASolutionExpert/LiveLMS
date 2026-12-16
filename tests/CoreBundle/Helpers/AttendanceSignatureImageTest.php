@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\AttendanceSignatureImage;
+use LiveLMS\CoreBundle\Helpers\AttendanceSignatureImage;
 use PHPUnit\Framework\TestCase;
 
 use const IMAGETYPE_PNG;

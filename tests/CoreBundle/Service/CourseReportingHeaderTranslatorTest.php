@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingHeaderTranslator;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingHeaderTranslator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -14,7 +14,7 @@ final class CourseReportingHeaderTranslatorTest extends TestCase
 {
     public function testFallsBackToVueCatalogueWhenSymfonyDoesNotTranslate(): void
     {
-        $root = sys_get_temp_dir().'/chamilo-reporting-'.bin2hex(random_bytes(8));
+        $root = sys_get_temp_dir().'/livelms-reporting-'.bin2hex(random_bytes(8));
         mkdir($root.'/assets/locales', 0700, true);
         file_put_contents($root.'/assets/locales/fr_FR.json', json_encode(['Last name' => 'Nom', 'First name' => 'Prénom']));
 

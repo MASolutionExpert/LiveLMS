@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Exception;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use MigrationMoodlePlugin;
 use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -29,7 +29,7 @@ use const PHP_BINARY;
  */
 final class MigrationMoodleSourceDbTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const TABLES = [
         'mdl_role' => 'id INT, archetype VARCHAR(50)',
@@ -51,7 +51,7 @@ final class MigrationMoodleSourceDbTest extends AbstractApiTest
                 'mysql:host=%s;port=%s;dbname=%s',
                 $_SERVER['DATABASE_HOST'] ?? '127.0.0.1',
                 $_SERVER['DATABASE_PORT'] ?? '3306',
-                ($_SERVER['DATABASE_NAME'] ?? 'chamilo').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
+                ($_SERVER['DATABASE_NAME'] ?? 'livelms').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
             ),
             $_SERVER['DATABASE_USER'] ?? 'root',
             $_SERVER['DATABASE_PASSWORD'] ?? ''
@@ -114,7 +114,6 @@ final class MigrationMoodleSourceDbTest extends AbstractApiTest
     protected function tearDown(): void
     {
         $property = (new ReflectionClass(Plugin::class))->getProperty('settings');
-        $property->setAccessible(true);
         $property->setValue(MigrationMoodlePlugin::create(), []);
         parent::tearDown();
     }
@@ -122,12 +121,11 @@ final class MigrationMoodleSourceDbTest extends AbstractApiTest
     private function pointThePluginAtTheTestDatabase(): void
     {
         $property = (new ReflectionClass(Plugin::class))->getProperty('settings');
-        $property->setAccessible(true);
         $property->setValue(MigrationMoodlePlugin::create(), [
             'db_host' => $_SERVER['DATABASE_HOST'] ?? '127.0.0.1',
             'db_user' => $_SERVER['DATABASE_USER'] ?? 'root',
             'db_password' => $_SERVER['DATABASE_PASSWORD'] ?? '',
-            'db_name' => ($_SERVER['DATABASE_NAME'] ?? 'chamilo').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? ''),
+            'db_name' => ($_SERVER['DATABASE_NAME'] ?? 'livelms').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? ''),
         ]);
     }
 
@@ -141,7 +139,7 @@ final class MigrationMoodleSourceDbTest extends AbstractApiTest
         $file = api_get_path(SYS_PLUGIN_PATH).'MigrationMoodle/src/Transformer/Property/'.$class.'.php';
 
         require_once $file;
-        $class = 'Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\\'.$class;
+        $class = 'LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\\'.$class;
 
         return new $class();
     }

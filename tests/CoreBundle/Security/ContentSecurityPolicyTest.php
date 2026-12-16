@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\EventSubscriber\ContentSecurityPolicySubscriber;
-use Chamilo\CoreBundle\Security\ContentSecurityPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Twig\Extension\ContentSecurityPolicyExtension;
+use LiveLMS\CoreBundle\EventSubscriber\ContentSecurityPolicySubscriber;
+use LiveLMS\CoreBundle\Security\ContentSecurityPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Twig\Extension\ContentSecurityPolicyExtension;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\HttpFoundation\Request;

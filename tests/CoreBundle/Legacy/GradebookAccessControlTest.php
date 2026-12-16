@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use AbstractLink;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use GradebookUtils;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -32,7 +32,7 @@ use Symfony\Component\Uid\UuidV4;
  */
 final class GradebookAccessControlTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const GRADEBOOK_DIR = __DIR__.'/../../../public/main/gradebook/';
 
@@ -53,13 +53,13 @@ final class GradebookAccessControlTest extends KernelTestCase
         $this->conn = $container->get('doctrine')->getConnection();
         $_GET = [];
         $_POST = [];
-        ChamiloSession::write('_user', ['id' => 1, 'user_id' => 1]);
+        LiveLMSSession::write('_user', ['id' => 1, 'user_id' => 1]);
         Container::getEntityManager()->clear();
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         $_GET = [];
         $_POST = [];
         parent::tearDown();
@@ -154,7 +154,7 @@ final class GradebookAccessControlTest extends KernelTestCase
     public function testProtectElementInCurrentCourseStopsTheRequestForElementsOfAnotherCourse(): void
     {
         // The page guard every gradebook page calls: without a token the viewer is not a platform admin.
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $mineCat = $this->cat(1);
         $theirCat = $this->cat(2);
         $mineEval = $this->evaluation($mineCat, 1);
@@ -177,7 +177,7 @@ final class GradebookAccessControlTest extends KernelTestCase
                 }
             }
         } finally {
-            ChamiloSession::erase('_real_cid');
+            LiveLMSSession::erase('_real_cid');
         }
     }
 
@@ -190,8 +190,8 @@ final class GradebookAccessControlTest extends KernelTestCase
         $baseCat = $this->cat(1);
         $catA = $this->cat(1, $sessionA);
         $catB = $this->cat(1, $sessionB);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('sid', $sessionA);
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('sid', $sessionA);
 
         try {
             GradebookUtils::protectElementInCurrentCourse('CATE', $catA);
@@ -207,8 +207,8 @@ final class GradebookAccessControlTest extends KernelTestCase
                 }
             }
         } finally {
-            ChamiloSession::erase('_real_cid');
-            ChamiloSession::erase('sid');
+            LiveLMSSession::erase('_real_cid');
+            LiveLMSSession::erase('sid');
         }
     }
 
@@ -266,14 +266,14 @@ final class GradebookAccessControlTest extends KernelTestCase
     {
         $admin = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $theirCat = $this->cat(2);
 
         try {
             GradebookUtils::protectElementInCurrentCourse('CATE', $theirCat);
             $this->addToAssertionCount(1);
         } finally {
-            ChamiloSession::erase('_real_cid');
+            LiveLMSSession::erase('_real_cid');
         }
     }
 

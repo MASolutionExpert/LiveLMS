@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
 use DOMElement;
 
@@ -16,7 +16,7 @@ use const SORT_NUMERIC;
 
 /**
  * QTI 2.1 orderInteraction markup and strict reading shared by both import/export paths.
- * Chamilo stores one zero-weight option row per position and weighted item rows whose
+ * LiveLMS stores one zero-weight option row per position and weighted item rows whose
  * "correct" value is the target position; position-specific credit is preserved.
  */
 final class Qti2OrderingItem
@@ -196,7 +196,7 @@ final class Qti2OrderingItem
             }
         }
 
-        // All-zero Chamilo questions carry an explicit SCORE=0 initialization but no rules.
+        // All-zero LiveLMS questions carry an explicit SCORE=0 initialization but no rules.
         // Other QTI items without our processing keep the conservative unit-score fallback.
         if ([] === $weights) {
             $initial = self::children($processing, 'setOutcomeValue')[0] ?? null;

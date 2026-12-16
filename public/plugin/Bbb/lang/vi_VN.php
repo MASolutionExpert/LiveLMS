@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Hội nghị truyền hình';
-$strings['plugin_comment'] = 'Thêm phòng hội nghị truyền hình vào khóa học Chamilo bằng BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Thêm phòng hội nghị truyền hình vào khóa học LiveLMS bằng BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Hội nghị truyền hình';
 $strings['MeetingOpened'] = 'Cuộc họp đã mở';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Đây là tên máy chủ nơi máy chủ BigBlueButton
 Có thể là localhost, địa chỉ IP (ví dụ: http://192.168.13.54) hoặc tên miền (ví dụ: http://my.video.com).';
 
 $strings['salt'] = 'Khóa bảo mật BigBlueButton';
-$strings['salt_help'] = 'Đây là khóa bảo mật của máy chủ BigBlueButton, cho phép máy chủ xác thực cài đặt Chamilo. Tham khảo tài liệu BigBlueButton để tìm vị trí. Thử bbb-conf --salt';
+$strings['salt_help'] = 'Đây là khóa bảo mật của máy chủ BigBlueButton, cho phép máy chủ xác thực cài đặt LiveLMS. Tham khảo tài liệu BigBlueButton để tìm vị trí. Thử bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Thông điệp chào mừng';
 $strings['enable_global_conference'] = 'Bật hội nghị toàn cục';

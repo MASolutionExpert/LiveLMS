@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Doctrine\Type;
+namespace LiveLMS\Tests\CoreBundle\Doctrine\Type;
 
-use Chamilo\CoreBundle\Doctrine\Type\CitextType;
-use Chamilo\CoreBundle\Doctrine\Type\PostgreSqlJsonbType;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use LiveLMS\CoreBundle\Doctrine\Type\CitextType;
+use LiveLMS\CoreBundle\Doctrine\Type\PostgreSqlJsonbType;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 
-/** Native PostgreSQL database types used by the Chamilo schema. */
+/** Native PostgreSQL database types used by the LiveLMS schema. */
 final class PostgreSqlNativeTypesTest extends TestCase
 {
     public function testStructuredDataUsesNativeJsonb(): void

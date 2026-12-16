@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AiRequestsRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
 use DateTimeImmutable;
 use DateTimeInterface;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AiRequestsRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Process\Process;
 use Throwable;
@@ -870,7 +870,7 @@ Return plain text only.',
             return '';
         }
 
-        $tmp = tempnam(sys_get_temp_dir(), 'chamilo_ai_pdf_');
+        $tmp = tempnam(sys_get_temp_dir(), 'livelms_ai_pdf_');
         if (false === $tmp || '' === $tmp) {
             return '';
         }
@@ -1009,7 +1009,7 @@ Return plain text only.',
      */
     private function debugPdfSanityCheck(string $pdfBytes): array
     {
-        $tmp = tempnam(sys_get_temp_dir(), 'chamilo_ai_pdf_');
+        $tmp = tempnam(sys_get_temp_dir(), 'livelms_ai_pdf_');
         if (false === $tmp || '' === $tmp) {
             return [
                 'sanityCheck' => 'failed',

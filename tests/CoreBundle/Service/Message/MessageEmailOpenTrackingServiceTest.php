@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Message;
+namespace LiveLMS\Tests\CoreBundle\Service\Message;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Repository\MessageRepository;
-use Chamilo\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Repository\MessageRepository;
+use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 
 final class MessageEmailOpenTrackingServiceTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testTrackingPixelMarksRecipientAsOpened(): void
     {

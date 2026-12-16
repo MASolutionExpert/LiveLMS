@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Tour';
-$strings['plugin_comment'] = 'This plugin shows people how to use your Chamilo LMS. You must activar one region (e.g. "header-right") to show the button that allows the tour to start.';
+$strings['plugin_comment'] = 'This plugin shows people how to use your LiveLMS LMS. You must activar one region (e.g. "header-right") to show the button that allows the tour to start.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Show the tour';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Start the tour';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Welcome to <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Welcome to <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Menu bar with links to the main sections of the portal';
 $strings['TheRightPanelStep'] = 'Sidebar panel';
 $strings['TheUserImageBlock'] = 'Your profile photo';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'To enable Dashboard panels, you must first activate the possible panels in the admin section for plugins, then come back here and choose which panels *you* want to see on your dashboard';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'The administration panel allows you to manage all resources in your Chamilo portal';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'The administration panel allows you to manage all resources in your LiveLMS portal';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'The users block allows you to manage all things related to users.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'The courses block gives you access to course creation, edition, etc. Other blocks are dedicated to specific uses as well.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'This block gives access to room manageme
 $strings['tour_admin_security_title'] = 'Security';
 $strings['tour_admin_security_content'] = 'Use this area to review login attempts, security-related reports and additional security tools available on the platform.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'This block provides official Chamilo references, user guides, forums, installation resources and links to service providers and project information.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'This block provides official LiveLMS references, user guides, forums, installation resources and links to service providers and project information.';
 
 $strings['tour_admin_health_check_title'] = 'Health check';
 $strings['tour_admin_health_check_content'] = 'This area helps you review the technical health of the platform by listing environment checks, writable paths and important installation warnings.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Version check';
 $strings['tour_admin_version_check_content'] = 'Use this block to register your portal and enable version checking features and public platform listing options.';
 
 $strings['tour_admin_professional_support_title'] = 'Professional support';
-$strings['tour_admin_professional_support_content'] = 'This block explains how to contact official Chamilo providers for consulting, hosting, training and custom development support.';
+$strings['tour_admin_professional_support_content'] = 'This block explains how to contact official LiveLMS providers for consulting, hosting, training and custom development support.';
 
-$strings['tour_admin_news_title'] = 'News from Chamilo';
-$strings['tour_admin_news_content'] = 'This section displays recent news and announcements from the Chamilo project.';
+$strings['tour_admin_news_title'] = 'News from LiveLMS';
+$strings['tour_admin_news_content'] = 'This section displays recent news and announcements from the LiveLMS project.';
 
 $strings['tour_home_topbar_logo_title'] = 'Platform logo';
 $strings['tour_home_topbar_logo_content'] = 'This logo takes you back to the platform homepage.';

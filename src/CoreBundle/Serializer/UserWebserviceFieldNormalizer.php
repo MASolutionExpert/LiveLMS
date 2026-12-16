@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Serializer;
+namespace LiveLMS\CoreBundle\Serializer;
 
 use ArrayObject;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
@@ -19,7 +19,7 @@ final class UserWebserviceFieldNormalizer implements NormalizerInterface, Normal
 {
     use NormalizerAwareTrait;
 
-    private const string ALREADY_CALLED = 'chamilo_user_webservice_field_normalizer_already_called';
+    private const string ALREADY_CALLED = 'livelms_user_webservice_field_normalizer_already_called';
 
     /**
      * @var array<string, int|null>
@@ -75,7 +75,7 @@ final class UserWebserviceFieldNormalizer implements NormalizerInterface, Normal
         $request = $this->requestStack->getCurrentRequest();
 
         return null !== $request
-            && true === $request->attributes->get('_chamilo_webservice_api_key');
+            && true === $request->attributes->get('_livelms_webservice_api_key');
     }
 
     public function getSupportedTypes(?string $format): array

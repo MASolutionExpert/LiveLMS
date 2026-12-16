@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\CoreBundle\Service\StudentSuccess;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 use const FILTER_VALIDATE_INT;
 

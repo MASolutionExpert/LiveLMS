@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Search\Xapian;
+namespace LiveLMS\CoreBundle\Search\Xapian;
 
-use Chamilo\CoreBundle\Entity\SearchEngineRef;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\SearchEngineRef;
 use RuntimeException;
 use Throwable;
 use Xapian;
@@ -44,7 +44,7 @@ final class XapianIndexService
 
         $fields = [
             'title' => 'Demo test document',
-            'content' => 'This is a test document indexed from XapianIndexService in Chamilo 2.',
+            'content' => 'This is a test document indexed from XapianIndexService in LiveLMS 2.',
             'created_at' => $now->format(DATE_ATOM),
         ];
 

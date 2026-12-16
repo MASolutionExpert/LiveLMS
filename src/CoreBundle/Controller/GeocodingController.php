@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Service\Geocoding\NominatimGeocoder;
+use LiveLMS\CoreBundle\Service\Geocoding\NominatimGeocoder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,13 +28,13 @@ final class GeocodingController extends AbstractController
      * Whether a geocoding provider (currently: Nominatim) is available, so
      * the frontend knows whether to offer the "find coordinates" action.
      */
-    #[Route('/status', name: 'chamilo_core_geocoding_status', methods: ['GET'])]
+    #[Route('/status', name: 'livelms_core_geocoding_status', methods: ['GET'])]
     public function status(): JsonResponse
     {
         return $this->json(['available' => $this->geocoder->isAvailable()]);
     }
 
-    #[Route('/lookup', name: 'chamilo_core_geocoding_lookup', methods: ['GET'])]
+    #[Route('/lookup', name: 'livelms_core_geocoding_lookup', methods: ['GET'])]
     public function lookup(Request $request): JsonResponse
     {
         if (!$this->geocoder->isAvailable()) {

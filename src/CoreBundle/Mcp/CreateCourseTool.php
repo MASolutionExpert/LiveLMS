@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
 use Mcp\Capability\Attribute\McpTool;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -45,7 +45,7 @@ final readonly class CreateCourseTool
      */
     #[McpTool(
         name: 'create_course',
-        description: 'Create a Chamilo course for the authenticated teacher using the platform course-creation rules. If language is omitted, the authenticated user\'s own language is used; otherwise provide either a language name (e.g. "Spanish") or an existing Chamilo language code (e.g. "es").',
+        description: 'Create a LiveLMS course for the authenticated teacher using the platform course-creation rules. If language is omitted, the authenticated user\'s own language is used; otherwise provide either a language name (e.g. "Spanish") or an existing LiveLMS language code (e.g. "es").',
     )]
     public function createCourse(
         string $title,
@@ -55,7 +55,7 @@ final readonly class CreateCourseTool
         $user = $this->security->getUser();
 
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         if (
@@ -102,7 +102,7 @@ final readonly class CreateCourseTool
         );
 
         if (!$course instanceof Course || null === $course->getId()) {
-            throw new RuntimeException('Chamilo could not create the course.');
+            throw new RuntimeException('LiveLMS could not create the course.');
         }
 
         return [
@@ -115,7 +115,7 @@ final readonly class CreateCourseTool
                 'language' => $course->getCourseLanguage(),
                 'visibility' => $course->getVisibility(),
                 'url' => $this->urlGenerator->generate(
-                    'chamilo_core_course_home',
+                    'livelms_core_course_home',
                     ['cid' => $course->getId()],
                     UrlGeneratorInterface::ABSOLUTE_URL,
                 ),
@@ -142,7 +142,7 @@ final readonly class CreateCourseTool
 
             $language = $this->languageRepository->findOneAvailableByTitleOrCode($requestedLanguage);
             if (!$language instanceof Language) {
-                throw new InvalidArgumentException(\sprintf('The course language "%s" is not available in Chamilo. Use an available ISO code or language name.', $requestedLanguage));
+                throw new InvalidArgumentException(\sprintf('The course language "%s" is not available in LiveLMS. Use an available ISO code or language name.', $requestedLanguage));
             }
 
             return $language->getIsocode();
@@ -162,6 +162,6 @@ final readonly class CreateCourseTool
             return $platformLanguage->getIsocode();
         }
 
-        throw new RuntimeException('Chamilo has no valid, available language configured for course creation (checked the current user\'s language and the platform default).');
+        throw new RuntimeException('LiveLMS has no valid, available language configured for course creation (checked the current user\'s language and the platform default).');
     }
 }

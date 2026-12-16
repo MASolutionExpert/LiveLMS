@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\UserConnectionTimeStateProvider;
+use LiveLMS\CoreBundle\State\UserConnectionTimeStateProvider;
 
 /**
  * Port of the 1.11.x get_user_total_connexion_time webservice: the time a user spent

@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
 
 /**
  * Class QuestionsTrueFalseTask.
  *
- * Task to convert Moodle question answers of truefalse type in Chamilo unique answers.
+ * Task to convert Moodle question answers of truefalse type in LiveLMS unique answers.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class QuestionsTrueFalseTask extends QuestionMultiChoiceSingleTask
 {

@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\LearningPath\ScormRuntimeManager;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathRuntimeProvider;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormRuntimeManager;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -130,7 +130,7 @@ final readonly class LearningPathScormRuntimePackageAction
         $response->headers->set('Content-Type', 'application/zip');
         $response->headers->set('Content-Length', (string) $fileSize);
         $response->headers->set(
-            'X-Chamilo-Scorm-Fingerprint',
+            'X-LiveLMS-Scorm-Fingerprint',
             (string) ($runtime->scorm['packageFingerprint'] ?? ''),
         );
         $response->headers->set('X-Content-Type-Options', 'nosniff');

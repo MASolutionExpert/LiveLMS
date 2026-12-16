@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ScheduledAnnouncementHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
-use Chamilo\CoreBundle\State\Announcement\ScheduledCourseAnnouncementProcessor;
 use Database;
 use Doctrine\ORM\EntityManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ScheduledAnnouncementHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
+use LiveLMS\CoreBundle\State\Announcement\ScheduledCourseAnnouncementProcessor;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Twig;
+namespace LiveLMS\Tests\CoreBundle\Twig;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -25,7 +25,7 @@ use Twig\Environment;
  */
 final class WorkViewDescriptionEscapingTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testLearnerDescriptionStaysInertOnTheReviewPage(): void
     {
@@ -60,7 +60,7 @@ final class WorkViewDescriptionEscapingTest extends AbstractApiTest
         /** @var Environment $twig */
         $twig = self::getContainer()->get('twig');
 
-        return $twig->render('@ChamiloCore/Work/view.html.twig', [
+        return $twig->render('@LiveLMSCore/Work/view.html.twig', [
             'work' => $work,
             'score_label' => '-',
             'is_reviewed' => false,

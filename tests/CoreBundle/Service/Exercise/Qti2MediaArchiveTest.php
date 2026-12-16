@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2MediaArchive;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2MediaArchive;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 

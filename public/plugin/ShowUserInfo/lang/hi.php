@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'चयनित प्लगइन क्षेत
 $strings['UserInformation'] = 'उपयोगकर्ता जानकारी';
 $strings['SignedInAs'] = 'प्लेटफ़ॉर्म पर साइन इन किया गया';
 $strings['WelcomeUserX'] = 'स्वागत है, %s';
-$strings['WelcomeToChamiloUserX'] = 'चमिलो %s में आपका स्वाग्य है!';
+$strings['WelcomeToLiveLMSUserX'] = 'चमिलो %s में आपका स्वाग्य है!';

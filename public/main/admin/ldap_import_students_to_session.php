@@ -11,6 +11,6 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) {
     exit;
 }
 
-$ou = \Chamilo\CoreBundle\Framework\Container::getRequest()->query->get('annee');
+$ou = \LiveLMS\CoreBundle\Framework\Container::getRequest()->query->get('annee');
 header('Location: /admin/session-ldap-import'.(is_string($ou) && '' !== $ou ? '?'.http_build_query(['ou' => $ou]) : ''));
 exit;

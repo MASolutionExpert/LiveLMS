@@ -49,7 +49,7 @@ Feature: Link tool
     When I press "Add a link"
     And I wait up to 30 seconds for the element "input[name='url']" to appear
     And I fill in the following:
-      | url   | http://www.chamilo.org |
+      | url   | http://example.org |
       | title | Chamilo Link Test      |
     And I press "Save link"
     Then I wait up to 30 seconds for the element "h6:has-text('Chamilo Link Test')" to appear
@@ -59,7 +59,7 @@ Feature: Link tool
     When I press "Add a link"
     And I wait up to 30 seconds for the element "input[name='url']" to appear
     And I fill in the following:
-      | url   | http://www.chamilo.org        |
+      | url   | http://example.org        |
       | title | Chamilo Categorized Link Test |
     And I press "Advanced settings"
     And I select the dropdown option "Link Category Test" in "link-category"

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Welfare;
+namespace LiveLMS\CoreBundle\Service\Welfare;
 
 use finfo;
 use RuntimeException;

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form\Type;
+namespace LiveLMS\CoreBundle\Form\Type;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -61,22 +61,22 @@ class CourseType extends AbstractType
                 ]
             )
             /* ->add('general_coach', 'entity', array(
-                 'class' => 'Chamilo\CoreBundle\Entity\User',
+                 'class' => 'LiveLMS\CoreBundle\Entity\User',
                  'property' => 'username',
              ))
              ->add('session_admin_id',  'entity', array(
-                 'class' => 'Chamilo\CoreBundle\Entity\User',
+                 'class' => 'LiveLMS\CoreBundle\Entity\User',
                  'property' => 'username',
              ))
              ->add('visibility', 'choice',
                  array('choices' => Session::getStatusList())
              )
              ->add('session_category_id', 'entity', array(
-                 'class' => 'Chamilo\CoreBundle\Entity\SessionCategory',
+                 'class' => 'LiveLMS\CoreBundle\Entity\SessionCategory',
                  'property' => 'name',
              ))
              ->add('promotion_id', 'entity', array(
-                 'class' => 'Chamilo\CoreBundle\Entity\Promotion',
+                 'class' => 'LiveLMS\CoreBundle\Entity\Promotion',
                  'property' => 'name',
              ))*/
             /*

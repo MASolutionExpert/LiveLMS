@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
 use Database;
 use Doctrine\DBAL\Connection;
 use ExerciseLib;
 use FillBlanks;
 use GradebookUtils;
 use learnpath_processor;
+use LiveLMS\CoreBundle\Framework\Container;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -261,8 +261,6 @@ final class W6WorkExerciseQueriesTest extends KernelTestCase
         $courseCode = (string) $this->conn()->fetchOne('SELECT code FROM course WHERE id = ?', [self::COURSE_ID]);
         $processor = new learnpath_processor([]);
         $method = new ReflectionMethod($processor, 'get_information');
-        $method->setAccessible(true);
-
         [$thumbnail, $image, $name, $author] = $method->invoke($processor, $courseCode, $lp, true);
         $this->assertStringEndsWith('/document/w6x_pic_thumb.png', $thumbnail);
         $this->assertStringEndsWith('/document/w6x_pic.png', $image);

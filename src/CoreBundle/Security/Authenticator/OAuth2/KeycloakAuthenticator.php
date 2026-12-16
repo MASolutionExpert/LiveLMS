@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authenticator\OAuth2;
+namespace LiveLMS\CoreBundle\Security\Authenticator\OAuth2;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\FederatedIdentityHelper;
-use Chamilo\CoreBundle\Security\Badge\OAuth2Badge;
 use League\OAuth2\Client\Token\AccessToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\FederatedIdentityHelper;
+use LiveLMS\CoreBundle\Security\Badge\OAuth2Badge;
 use Stevenmaguire\OAuth2\Client\Provider\KeycloakResourceOwner;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\BadgeInterface;
@@ -21,7 +21,7 @@ class KeycloakAuthenticator extends AbstractAuthenticator
 
     public function supports(Request $request): ?bool
     {
-        return 'chamilo.oauth2_keycloak_check' === $request->attributes->get('_route');
+        return 'livelms.oauth2_keycloak_check' === $request->attributes->get('_route');
     }
 
     protected function userLoader(AccessToken $accessToken): User

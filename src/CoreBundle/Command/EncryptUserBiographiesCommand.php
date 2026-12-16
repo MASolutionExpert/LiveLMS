@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
-use Chamilo\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -19,7 +19,7 @@ use Symfony\Component\Uid\Uuid;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:security:encrypt-user-biographies',
+    name: 'livelms:security:encrypt-user-biographies',
     description: 'Backfill encrypted user biographies in small batches (dry run by default).',
 )]
 final class EncryptUserBiographiesCommand extends Command
@@ -65,7 +65,7 @@ final class EncryptUserBiographiesCommand extends Command
 
         try {
             $predicate = 'biography IS NOT NULL AND biography <> \'\' AND biography NOT LIKE :prefix';
-            $params = ['prefix' => 'chamilo-encrypted:%'];
+            $params = ['prefix' => 'livelms-encrypted:%'];
             if (null !== $userId) {
                 $predicate .= ' AND id = :userId';
                 $params['userId'] = $userId;
@@ -75,8 +75,8 @@ final class EncryptUserBiographiesCommand extends Command
             $alreadyEncrypted = (int) $this->connection->fetchOne(
                 'SELECT COUNT(*) FROM "user" WHERE biography LIKE :prefix'.(null === $userId ? '' : ' AND id = :userId'),
                 null === $userId
-                    ? ['prefix' => 'chamilo-encrypted:%']
-                    : ['prefix' => 'chamilo-encrypted:%', 'userId' => $userId]
+                    ? ['prefix' => 'livelms-encrypted:%']
+                    : ['prefix' => 'livelms-encrypted:%', 'userId' => $userId]
             );
             $output->writeln(\sprintf('Pending: %d; encrypted/versioned values: %d.', $pending, $alreadyEncrypted));
 

@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use Exercise;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use SortableTableFromArrayConfig;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +28,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class ExerciseGridResourceTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const TOTAL = Exercise::PAGINATION_ITEMS_PER_PAGE + 5;
 
@@ -125,7 +125,7 @@ final class ExerciseGridResourceTest extends KernelTestCase
 
     /**
      * Each user starts from a fresh session, as the table keeps its sort column there
-     * (legacy ChamiloSession mirrors it into $_SESSION).
+     * (legacy LiveLMSSession mirrors it into $_SESSION).
      */
     private function setCourseContext(Course $course, User $user, int $status): void
     {

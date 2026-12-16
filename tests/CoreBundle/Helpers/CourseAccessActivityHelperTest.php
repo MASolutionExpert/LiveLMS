@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\CourseAccessActivityHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Helpers\CourseAccessActivityHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -22,10 +22,10 @@ class CourseAccessActivityHelperTest extends TestCase
         $helper = new CourseAccessActivityHelper($this->createStub(SettingsManager::class));
 
         foreach ([
-            'chamilo_core_chat_api_contacts',
-            'chamilo_core_chat_api_heartbeat',
-            'chamilo_core_chat_api_history_since',
-            'chamilo_core_chat_api_video_signals',
+            'livelms_core_chat_api_contacts',
+            'livelms_core_chat_api_heartbeat',
+            'livelms_core_chat_api_history_since',
+            'livelms_core_chat_api_video_signals',
         ] as $route) {
             $this->assertTrue($helper->isBackgroundRequest($this->requestForRoute($route)), $route);
         }
@@ -38,8 +38,8 @@ class CourseAccessActivityHelperTest extends TestCase
     {
         $helper = new CourseAccessActivityHelper($this->createStub(SettingsManager::class));
 
-        $this->assertFalse($helper->isBackgroundRequest($this->requestForRoute('chamilo_core_chat_api_send')));
-        $this->assertFalse($helper->isBackgroundRequest($this->requestForRoute('chamilo_core_chat_api_ack')));
+        $this->assertFalse($helper->isBackgroundRequest($this->requestForRoute('livelms_core_chat_api_send')));
+        $this->assertFalse($helper->isBackgroundRequest($this->requestForRoute('livelms_core_chat_api_ack')));
     }
 
     /**
@@ -50,7 +50,7 @@ class CourseAccessActivityHelperTest extends TestCase
     {
         $helper = new CourseAccessActivityHelper($this->createStub(SettingsManager::class));
 
-        $this->assertTrue($helper->isBackgroundRequest($this->requestForRoute('chamilo_core_course_time_spent_clock')));
+        $this->assertTrue($helper->isBackgroundRequest($this->requestForRoute('livelms_core_course_time_spent_clock')));
     }
 
     private function requestForRoute(string $route): Request

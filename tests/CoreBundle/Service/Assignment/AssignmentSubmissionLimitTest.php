@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Assignment;
+namespace LiveLMS\Tests\CoreBundle\Service\Assignment;
 
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSubmissionLimit;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSubmissionLimit;
 use PHPUnit\Framework\TestCase;
 
 final class AssignmentSubmissionLimitTest extends TestCase

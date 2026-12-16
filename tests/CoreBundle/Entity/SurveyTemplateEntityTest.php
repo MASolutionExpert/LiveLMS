@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyTemplate;
-use Chamilo\CourseBundle\Entity\CSurveyTemplateQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyTemplateQuestionOption;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplate;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplateQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplateQuestionOption;
 use PHPUnit\Framework\TestCase;
 
 final class SurveyTemplateEntityTest extends TestCase

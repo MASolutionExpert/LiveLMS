@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
 use GroupManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -34,7 +34,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class GroupManagerCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $userSeq = 0;
 
@@ -53,11 +53,11 @@ final class GroupManagerCharacterizationTest extends KernelTestCase
         Database::setManager($this->getEntityManager());
         Database::setConnection($this->getEntityManager()->getConnection());
 
-        ChamiloSession::write('_user', ['id' => 1]);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
-        ChamiloSession::write('_course', api_get_course_info('AIACT'));
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('_user', ['id' => 1]);
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
+        LiveLMSSession::write('_course', api_get_course_info('AIACT'));
+        LiveLMSSession::write('sid', 0);
     }
 
     private function setSetting(string $name, string $value): void
@@ -265,7 +265,7 @@ final class GroupManagerCharacterizationTest extends KernelTestCase
         $this->assertSame('gm_cat_title', $row['title']);
         $this->assertSame((string) $mine, (string) GroupManager::getCategoryByTitle('  gm_cat_title ')['iid'], 'title is trimmed');
         $this->assertSame([], GroupManager::getCategoryByTitle('gm_cat_other_course'), 'linked to another course only');
-        $this->assertSame((string) $elsewhere, (string) GroupManager::getCategoryByTitle('gm_cat_other_course', 'USINGCHAMILO')['iid'], 'explicit course code');
+        $this->assertSame((string) $elsewhere, (string) GroupManager::getCategoryByTitle('gm_cat_other_course', 'USINGLIVELMS')['iid'], 'explicit course code');
         $this->assertSame([], GroupManager::getCategoryByTitle('gm_cat_unlinked'), 'no resource link: in no course');
         $this->assertSame([], GroupManager::getCategoryByTitle("gm_cat_title' OR '1'='1"), 'title is bound, never interpolated');
         $this->assertGreaterThan(0, $unlinked);
@@ -295,9 +295,9 @@ final class GroupManagerCharacterizationTest extends KernelTestCase
     public function testGetCategoryFromGroupWithoutCourseContextReturnsFalse(): void
     {
         $g = $this->makeGroup('g_nocontext');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_course');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_course');
 
         // By design, not a bug: no course context means nothing to look in, so false (not []) comes back before any
         // SQL. Every caller (group pages, CourseGroupManager, exercise.lib) runs in a course or passes its code.
@@ -346,9 +346,9 @@ final class GroupManagerCharacterizationTest extends KernelTestCase
     public function testDeleteCategoryWithoutCourseContextReturnsFalseAndKeepsRow(): void
     {
         $cat = $this->makeCategory('cat_nocontext');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_course');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_course');
 
         // By design, not a bug: no course context means nothing may be deleted. Every caller (group.php,
         // course deletion, CourseGroupManager) has a course or passes its code, so the guard only fails closed.
@@ -908,7 +908,7 @@ final class GroupManagerCharacterizationTest extends KernelTestCase
         $this->assertTrue(GroupManager::subscribeUsers([], $group));
         $this->assertSame([], $this->memberIds($g));
 
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_real_cid');
         $this->assertFalse(GroupManager::subscribeUsers([$u], $group), 'no course context and no course id => false');
         $this->assertSame([], $this->memberIds($g));
         $this->assertTrue(GroupManager::subscribeUsers([$u], $group, 2), 'explicit course id works without context');
@@ -1059,7 +1059,7 @@ final class GroupManagerCharacterizationTest extends KernelTestCase
         $this->assertSame([$t2], $this->memberIds($g), 'members untouched');
         $this->assertFalse(GroupManager::unsubscribe_all_tutors(0));
 
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_real_cid');
         $this->assertFalse(GroupManager::unsubscribe_all_tutors($g2), 'needs a course context');
         $this->assertSame([$t1], $this->tutorIds($g2));
     }

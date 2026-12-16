@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Push;
+namespace LiveLMS\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\MobilePushInstallation;
 use Firebase\JWT\JWT;
+use LiveLMS\CoreBundle\Entity\MobilePushInstallation;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Contracts\Cache\CacheInterface;
@@ -19,7 +19,7 @@ use const FILTER_VALIDATE_EMAIL;
 
 final readonly class FcmV1MobilePushProvider implements MobilePushProviderInterface
 {
-    private const string CREDENTIALS_ENV = 'CHAMILO_MOBILE_FCM_SERVICE_ACCOUNT';
+    private const string CREDENTIALS_ENV = 'LIVELMS_MOBILE_FCM_SERVICE_ACCOUNT';
     private const string OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
     private const string OAUTH_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
 
@@ -142,7 +142,7 @@ final readonly class FcmV1MobilePushProvider implements MobilePushProviderInterf
      */
     private function getAccessToken(array $credentials): string
     {
-        $cacheKey = 'chamilo.mobile.fcm.'.hash('sha256', $credentials['client_email']);
+        $cacheKey = 'livelms.mobile.fcm.'.hash('sha256', $credentials['client_email']);
 
         return $this->cache->get(
             $cacheKey,

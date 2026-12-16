@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseAutomation;
+namespace LiveLMS\CoreBundle\State\CourseAutomation;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\CourseAutomation\CourseAutomationConfiguration;
-use Chamilo\CoreBundle\Service\CourseAutomation\CourseAutomationManager;
+use LiveLMS\CoreBundle\ApiResource\CourseAutomation\CourseAutomationConfiguration;
+use LiveLMS\CoreBundle\Service\CourseAutomation\CourseAutomationManager;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /** @implements ProcessorInterface<CourseAutomationConfiguration, CourseAutomationConfiguration> */

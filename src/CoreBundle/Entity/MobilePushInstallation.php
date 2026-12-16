@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\MobilePushInstallationRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\MobilePushInstallationRepository;
 
 #[ORM\Table(name: 'mobile_push_installation')]
 #[ORM\Index(name: 'idx_mobile_push_installation_user_url', columns: ['user_id', 'access_url_id'])]

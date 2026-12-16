@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SkillRelCourse;
-use Chamilo\CoreBundle\Entity\SkillRelItem;
-use Chamilo\CoreBundle\Entity\SkillRelItemRelUser;
+use LiveLMS\CoreBundle\Entity\SkillRelCourse;
+use LiveLMS\CoreBundle\Entity\SkillRelItem;
+use LiveLMS\CoreBundle\Entity\SkillRelItemRelUser;
 
 /**
  * Responses to AJAX calls.
@@ -489,7 +489,7 @@ switch ($action) {
         if (!empty($typeId) && !empty($itemId) && !empty($skillId) && !empty($userId) && !empty($courseId)) {
             $em = Database::getManager();
             $user = api_get_user_entity($userId);
-            $skill = $em->getRepository(\Chamilo\CoreBundle\Entity\Skill::class)->find($skillId);
+            $skill = $em->getRepository(\LiveLMS\CoreBundle\Entity\Skill::class)->find($skillId);
             if (empty($user) || empty($skill)) {
                 exit;
             }
@@ -557,7 +557,7 @@ switch ($action) {
         }
 
         $em = Database::getManager();
-        $skillRepo = $em->getRepository(\Chamilo\CoreBundle\Entity\Skill::class);
+        $skillRepo = $em->getRepository(\LiveLMS\CoreBundle\Entity\Skill::class);
         $skill = $skillRepo->find($skillId);
         $user = api_get_user_entity($userId);
 
@@ -578,7 +578,7 @@ switch ($action) {
             }
         }
 
-        $skillUserRepo = $em->getRepository(\Chamilo\CoreBundle\Entity\SkillRelUser::class);
+        $skillUserRepo = $em->getRepository(\LiveLMS\CoreBundle\Entity\SkillRelUser::class);
         $criteria = [
             'user' => $user,
             'skill' => $skill,
@@ -587,7 +587,7 @@ switch ($action) {
         ];
         $skillRelUsers = $skillUserRepo->findBy($criteria);
         if (empty($skillRelUsers)) {
-            $skillUser = new \Chamilo\CoreBundle\Entity\SkillRelUser();
+            $skillUser = new \LiveLMS\CoreBundle\Entity\SkillRelUser();
             $skillUser->setUser($user);
             $skillUser->setSkill($skill);
             /*if ($showLevels) {

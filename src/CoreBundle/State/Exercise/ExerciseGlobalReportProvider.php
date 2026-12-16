@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Exercise;
+namespace LiveLMS\CoreBundle\State\Exercise;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseGlobalReport;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseGlobalReport;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

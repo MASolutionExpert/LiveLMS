@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\CourseSettings\CourseSettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsManager;
 use Sylius\Bundle\SettingsBundle\Registry\ServiceRegistryInterface;
 use Sylius\Bundle\SettingsBundle\Schema\SettingsBuilder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -30,11 +30,11 @@ final class CourseSettingPolicyController extends AbstractController
         private readonly CourseSettingPolicyManager $policyManager,
         private readonly AccessUrlHelper $accessUrlHelper,
         private readonly SettingsManager $settingsManager,
-        #[Autowire(service: 'chamilo_course.registry.settings_schema')]
+        #[Autowire(service: 'livelms_course.registry.settings_schema')]
         private readonly ServiceRegistryInterface $courseSchemas,
     ) {}
 
-    #[Route('/admin/settings/course-settings', name: 'chamilo_course_settings_policies', methods: ['GET', 'POST'], priority: 10)]
+    #[Route('/admin/settings/course-settings', name: 'livelms_course_settings_policies', methods: ['GET', 'POST'], priority: 10)]
     public function __invoke(Request $request): Response
     {
         // These policies apply to every URL; only administrators of the main URL may change them.
@@ -48,7 +48,7 @@ final class CourseSettingPolicyController extends AbstractController
         $namedCategories = [];
 
         foreach ($this->courseSchemas->all() as $namespace => $schema) {
-            $category = str_replace('chamilo_course.settings.', '', (string) $namespace);
+            $category = str_replace('livelms_course.settings.', '', (string) $namespace);
             if (!preg_match('/^[a-z][a-z0-9_]*$/', $category)) {
                 continue;
             }
@@ -152,10 +152,10 @@ final class CourseSettingPolicyController extends AbstractController
             $this->policyManager->savePolicies($updated);
             $this->addFlash('success', 'Course settings policies updated.');
 
-            return $this->redirectToRoute('chamilo_course_settings_policies', ['q' => $search]);
+            return $this->redirectToRoute('livelms_course_settings_policies', ['q' => $search]);
         }
 
-        return $this->render('@ChamiloCore/Admin/Settings/course_policies.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Settings/course_policies.html.twig', [
             'schemas' => $this->settingsManager->getSchemas(),
             'definitions' => $visibleDefinitions,
             'search' => $search,

@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\LtiProvider\Form;
+namespace LiveLMS\PluginBundle\LtiProvider\Form;
 
-use Chamilo\PluginBundle\LtiProvider\Entity\Platform;
+use LiveLMS\PluginBundle\LtiProvider\Entity\Platform;
 use Exception;
 use FormValidator;
 use LtiProviderPlugin;

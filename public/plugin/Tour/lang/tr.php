@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Tanıtım Turu';
-$strings['plugin_comment'] = "Bu eklenti, Chamilo LMS'in nasıl kullanılacağını kullanıcılara gösterir. Turu başlatan butonu göstermek için bir bölge (ör. \"header-right\") etkinleştirmeniz gerekir.";
+$strings['plugin_comment'] = "Bu eklenti, LiveLMS LMS'in nasıl kullanılacağını kullanıcılara gösterir. Turu başlatan butonu göstermek için bir bölge (ör. \"header-right\") etkinleştirmeniz gerekir.";
 
 /* Strings for settings */
 $strings['show_tour'] = 'Turu göster';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Turu başlat';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = '<b>Chamilo LMS 1.9.x</b> Hoş Geldiniz';
+$strings['TheLogoStep'] = '<b>LiveLMS LMS 1.9.x</b> Hoş Geldiniz';
 $strings['TheNavbarStep'] = 'Portalın ana bölümlerine bağlantılar içeren menü çubuğu';
 $strings['TheRightPanelStep'] = 'Kenar çubuğu paneli';
 $strings['TheUserImageBlock'] = 'Profil fotoğrafınız';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Kontrol Paneli panellerini etkinleştirmek için önce yönetici bölümündeki eklentiler kısmından olası panelleri etkinleştirmeli, ardından buraya dönüp kontrol panelinizde görmek istediğiniz panelleri seçmelisiniz';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Yönetim paneli, Chamilo portalınızdaki tüm kaynakları yönetmenizi sağlar';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Yönetim paneli, LiveLMS portalınızdaki tüm kaynakları yönetmenizi sağlar';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Kullanıcılar bloğu, kullanıcılarla ilgili tüm işlemleri yönetmenizi sağlar.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Kurslar bloğu, kurs oluşturma, düzenleme vb. işlemlere erişim sağlar. Diğer bloklar da belirli kullanımlar için ayrılmıştır.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Bu blok şubeler, odalar ve oda kullanı
 $strings['tour_admin_security_title'] = 'Güvenlik';
 $strings['tour_admin_security_content'] = 'Bu alanı giriş denemelerini incelemek, güvenlik raporlarını gözden geçirmek ve platformda mevcut ek güvenlik araçlarını kullanmak için kullanın.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Bu blok resmi Chamilo referanslarını, kullanıcı kılavuzlarını, forumları, kurulum kaynaklarını ve hizmet sağlayıcılara ve proje bilgilerine bağlantıları sağlar.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Bu blok resmi LiveLMS referanslarını, kullanıcı kılavuzlarını, forumları, kurulum kaynaklarını ve hizmet sağlayıcılara ve proje bilgilerine bağlantıları sağlar.';
 
 $strings['tour_admin_health_check_title'] = 'Sağlık kontrolü';
 $strings['tour_admin_health_check_content'] = 'Bu alan, ortam kontrollerini, yazılabilir yolları ve önemli kurulum uyarılarını listeleyerek platformun teknik sağlığını incelemenize yardımcı olur.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Sürüm kontrolü';
 $strings['tour_admin_version_check_content'] = 'Bu bloğu portalınızı kaydetmek ve sürüm kontrolü özelliklerini ve genel platform listeleme seçeneklerini etkinleştirmek için kullanın.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesyonel destek';
-$strings['tour_admin_professional_support_content'] = 'Bu blok, danışmanlık, barındırma, eğitim ve özel geliştirme desteği için resmi Chamilo sağlayıcılarıyla nasıl iletişime geçileceğini açıklar.';
+$strings['tour_admin_professional_support_content'] = 'Bu blok, danışmanlık, barındırma, eğitim ve özel geliştirme desteği için resmi LiveLMS sağlayıcılarıyla nasıl iletişime geçileceğini açıklar.';
 
-$strings['tour_admin_news_title'] = "Chamilo'dan haberler";
-$strings['tour_admin_news_content'] = 'Bu bölüm Chamilo projesinden son haberleri ve duyuruları görüntüler.';
+$strings['tour_admin_news_title'] = "LiveLMS'dan haberler";
+$strings['tour_admin_news_content'] = 'Bu bölüm LiveLMS projesinden son haberleri ve duyuruları görüntüler.';
 
 $strings['tour_home_topbar_logo_title'] = 'Platform logosu';
 $strings['tour_home_topbar_logo_content'] = 'Bu logo sizi platformun ana sayfasına geri götürür.';

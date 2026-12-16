@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Zurück zum Kurs';
 $strings['OpenMobidico'] = 'Mobidico öffnen';
 $strings['MobidicoReadyTitle'] = 'Mobidico ist bereit';
 $strings['MobidicoReadySubtitle'] = 'Ihre externe Wörterbuch-Sitzung wurde vorbereitet.';
-$strings['MobidicoLaunchDescription'] = 'Verwenden Sie die Schaltfläche, um Mobidico in einem neuen Tab zu öffnen. Die Sitzung wird für Ihren Chamilo-Benutzer generiert.';
+$strings['MobidicoLaunchDescription'] = 'Verwenden Sie die Schaltfläche, um Mobidico in einem neuen Tab zu öffnen. Die Sitzung wird für Ihren LiveLMS-Benutzer generiert.';
 $strings['MobidicoPopupHelp'] = 'Falls der neue Tab nicht automatisch geöffnet wird, erlauben Sie Pop-ups für diese Website oder verwenden Sie die Schaltfläche oben.';

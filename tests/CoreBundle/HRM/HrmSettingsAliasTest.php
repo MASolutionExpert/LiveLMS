@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\HRM;
+namespace LiveLMS\Tests\CoreBundle\HRM;
 
-use Chamilo\CoreBundle\DataFixtures\SettingsCurrentFixtures;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\DataFixtures\SettingsCurrentFixtures;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;

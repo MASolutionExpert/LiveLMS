@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Ai;
+namespace LiveLMS\CoreBundle\Service\Ai;
 
-use Chamilo\CoreBundle\AiProvider\AbstractAudioProvider;
-use Chamilo\CoreBundle\AiProvider\AiAudioProviderInterface;
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Mcp\CourseDocumentCreator;
-use Chamilo\CoreBundle\Mcp\Dto\CourseDocumentInput;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\AiProvider\AbstractAudioProvider;
+use LiveLMS\CoreBundle\AiProvider\AiAudioProviderInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Mcp\CourseDocumentCreator;
+use LiveLMS\CoreBundle\Mcp\Dto\CourseDocumentInput;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -145,7 +145,7 @@ final readonly class LearningPathNarrationService
             throw new RuntimeException('The course resource node is missing.');
         }
         $filename = \sprintf('ai-narration-lp-%d-item-%d-%s.%s', $item->getLp()->getIid(), $item->getIid(), bin2hex(random_bytes(4)), $audio['extension']);
-        $temporaryPath = tempnam(sys_get_temp_dir(), 'chamilo_lp_audio_');
+        $temporaryPath = tempnam(sys_get_temp_dir(), 'livelms_lp_audio_');
         if (false === $temporaryPath) {
             throw new RuntimeException('Cannot create a temporary audio file.');
         }

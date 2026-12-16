@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\Tests\CoreBundle\Service\PersonalDataExport;
 
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportSigner;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportSigner;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 
 final class PersonalDataExportSignerTest extends TestCase
@@ -18,7 +18,7 @@ final class PersonalDataExportSignerTest extends TestCase
         $settings->method('getSetting')->with(PersonalDataExportSigner::SETTING_SECRET, true)->willReturn('unit-test-secret');
 
         $signer = new PersonalDataExportSigner($settings);
-        $body = '{"format":"chamilo-personal-data"}';
+        $body = '{"format":"livelms-personal-data"}';
         $signed = $signer->sign($body, 1_700_000_000, 'deadbeef');
 
         $expected = hash_hmac('sha256', "1700000000\ndeadbeef\n".hash('sha256', $body), 'unit-test-secret');

@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI klientas';
-$strings['plugin_comment'] = 'Prideda palaikymą IMS/LTI veiklų integracijai, kur Chamilo veikia kaip IMS/LTI klientas';
+$strings['plugin_comment'] = 'Prideda palaikymą IMS/LTI veiklų integracijai, kur LiveLMS veikia kaip IMS/LTI klientas';
 $strings['enabled'] = 'Įjungta';
 $strings['client_id'] = 'Kliento ID';
 $strings['client_id_help'] = 'Kliento ID, naudojamas įrankiams pagal numatytuosius nustatymus. Galite pritaikyti client_id kiekvienam įrankiui.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Pagrindiniai įrankiai gali bū
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Pakeitimai bus taikomi visiems priskirtiems kursams';
 $strings['NoData'] = 'Nėra duomenų';
 $strings['LinkTarget'] = 'Nuorodos taikinys';
-$strings['WarningLaunchUrl'] = 'LTI 1.3 atveju paleidimo URL galima užpildyti vėliau po Chamilo registracijos išoriniame tiekėjyje. LTI 1.0 / 1.1 atveju paleidimo URL vis tiek reikalingas.';
+$strings['WarningLaunchUrl'] = 'LTI 1.3 atveju paleidimo URL galima užpildyti vėliau po LiveLMS registracijos išoriniame tiekėjyje. LTI 1.0 / 1.1 atveju paleidimo URL vis tiek reikalingas.';
 $strings['Tool'] = 'Įrankis';
 $strings['SelectCoursesForExternalTool'] = 'Pasirinkite vieną ar daugiau kursų, kad pridėtumėte šį išorinį įrankį.';
 $strings['ExternalToolWithoutResourceNode'] = 'Išoriniam įrankiui dar nėra išteklių mazgo.';

@@ -1,4 +1,4 @@
-{% extends "@ChamiloCore/Layout/no_layout.html.twig" %}
+{% extends "@LiveLMSCore/Layout/no_layout.html.twig" %}
 
 {% block content %}
     {% autoescape false %}
@@ -149,7 +149,7 @@
             };
 
             // ---------- helpers ----------
-            const ajaxUrl = '{{ url('chamilo_core_chat_ajax') ~ '?' ~ course_url_params }}';
+            const ajaxUrl = '{{ url('livelms_core_chat_ajax') ~ '?' ~ course_url_params }}';
             const myUserId = {{ user.user_id }};
             const restrictToCoach = {{ restrict_to_coach ? 'true' : 'false' }};
             const parentNodeId = {{ chat_parent_node_id|default('0') }};

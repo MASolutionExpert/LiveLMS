@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Command\SendSurveyInvitationsCommand;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Service\Survey\SurveyInvitationDelivery;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyAutoInvitation;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Command\SendSurveyInvitationsCommand;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Service\Survey\SurveyInvitationDelivery;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyAutoInvitation;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final class SurveyInvitationDeliveryApiTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testExternalAddressNormalization(): void
     {
@@ -146,7 +146,7 @@ final class SurveyInvitationDeliveryApiTest extends AbstractApiTest
         $em = $this->getEntityManager();
         $db = $em->getConnection();
         // Never run against a real database: the test environment always appends "_test" to the configured name
-        // (CI ends up with "chamilo_test_test", a local .env.test.local pointing at "chamilo" with "chamilo_test").
+        // (CI ends up with "livelms_test_test", a local .env.test.local pointing at "livelms" with "livelms_test").
         self::assertStringEndsWith('_test', (string) $db->fetchOne('SELECT DATABASE()'));
         $suffix = bin2hex(random_bytes(4));
         $course = $this->createCourse('Scheduled survey '.$suffix);

@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
-use Chamilo\CoreBundle\Service\Exercise\SimpleTrueFalseQuestion;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
+use LiveLMS\CoreBundle\Service\Exercise\SimpleTrueFalseQuestion;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

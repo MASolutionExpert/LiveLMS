@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathCreatedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemAddedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemDeletedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemEditedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemVisibilityChangedEvent;
-use Chamilo\PluginBundle\ExternalNotificationConnect\Traits\RequestTrait\RequestTrait;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathCreatedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemAddedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemDeletedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemEditedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemVisibilityChangedEvent;
+use LiveLMS\PluginBundle\ExternalNotificationConnect\Traits\RequestTrait\RequestTrait;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class ExternalNotificationConnectEventSubscriber implements EventSubscriberInterface

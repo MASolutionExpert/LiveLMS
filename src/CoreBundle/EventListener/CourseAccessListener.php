@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\TrackECourseAccess;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseAccessActivityHelper;
-use Chamilo\CoreBundle\Helpers\CourseToolAccessTracker;
-use Chamilo\CoreBundle\Helpers\UserHelper;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\TrackECourseAccess;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseAccessActivityHelper;
+use LiveLMS\CoreBundle\Helpers\CourseToolAccessTracker;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -59,7 +59,7 @@ class CourseAccessListener
             return;
         }
 
-        // only log access for the Doctrine-backed Chamilo User entity with a valid ID.
+        // only log access for the Doctrine-backed LiveLMS User entity with a valid ID.
         if (!$user instanceof User || (int) $user->getId() <= 0) {
             return;
         }

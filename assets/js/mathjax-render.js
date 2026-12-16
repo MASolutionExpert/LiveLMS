@@ -187,5 +187,5 @@
   // nothing inserted), so the observer above has nothing to react to and would
   // otherwise never trigger the load, leaving the dialog's live preview
   // without a working `MathJax.typesetPromise`.
-  window.__chamiloEnsureMathJaxLoaded = ensureMathJaxLoaded
+  window.__livelmsEnsureMathJaxLoaded = ensureMathJaxLoaded
 })()

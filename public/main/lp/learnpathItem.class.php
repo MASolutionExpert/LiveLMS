@@ -2,16 +2,16 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpIvInteraction;
-use Chamilo\CourseBundle\Entity\CLpIvObjective;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpIvInteraction;
+use LiveLMS\CourseBundle\Entity\CLpIvObjective;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use Doctrine\ORM\QueryBuilder;
 
 /**
@@ -375,7 +375,7 @@ class learnpathItem
 
         if ('true' == api_get_setting('search_enabled')) {
             if (null !== $this->search_did) {
-                $di = new ChamiloIndexer();
+                $di = new LiveLMSIndexer();
                 $di->remove_document($this->search_did);
             }
         }
@@ -425,7 +425,7 @@ class learnpathItem
 
     /**
      * Gets the credit information (rather scorm-stuff) based on current status
-     * and reinit autorization. Credit tells the sco(content) if Chamilo will
+     * and reinit autorization. Credit tells the sco(content) if LiveLMS will
      * record the data it is sent (credit) or not (no-credit).
      *
      * @return string 'credit' or 'no-credit'. Defaults to 'credit'
@@ -520,7 +520,7 @@ class learnpathItem
             return '-1';
         }
         if ($path == (string) ((int) $path)) {
-            // The path is numeric, so it is a reference to a Chamilo object.
+            // The path is numeric, so it is a reference to a LiveLMS object.
             switch ($type) {
                 case 'dir':
                     return '';
@@ -699,7 +699,7 @@ class learnpathItem
      * AICC-related, really).
      *
      * @return string Launch data as found in imsmanifest and stored in
-     *                Chamilo (read only). Defaults to ''.
+     *                LiveLMS (read only). Defaults to ''.
      */
     public function get_launch_data()
     {
@@ -735,10 +735,10 @@ class learnpathItem
 
     /**
      * Gets the lesson_mode (scorm feature, but might be used by aicc as well
-     * as chamilo paths).
+     * as LiveLMS paths).
      *
      * The "browse" mode is not supported yet (because there is no such way of
-     * seeing a sco in Chamilo)
+     * seeing a sco in LiveLMS)
      *
      * @return string 'browse','normal' or 'review'. Defaults to 'normal'
      */
@@ -975,7 +975,7 @@ class learnpathItem
      * current item. The current item is expected to be an HTML file. If it
      * is not, then the function will return and empty list.
      *
-     * @param string $type        (one of the Chamilo tools) - optional (otherwise takes the current item's type)
+     * @param string $type        (one of the LiveLMS tools) - optional (otherwise takes the current item's type)
      * @param string $abs_path    absolute file path - optional (otherwise takes the current item's path)
      * @param int    $recursivity level of recursivity we're in
      *
@@ -1982,7 +1982,7 @@ class learnpathItem
      * @param array  $refs_list      list of references
      *                               (the "ref" column in the lp_item table) that are strings used in the
      *                               expression of prerequisites
-     * @param int    $user_id        The user ID. In some cases like Chamilo quizzes,
+     * @param int    $user_id        The user ID. In some cases like LiveLMS quizzes,
      *                               it's necessary to have the user ID to query other tables (like the results of quizzes)
      *
      * @return bool True if the list of prerequisites given is entirely satisfied, false otherwise
@@ -2764,7 +2764,7 @@ class learnpathItem
         $seriousGame = $this->get_seriousgame_mode();
         // For serious game  : We reuse same attempt_id
         if (1 == $seriousGame && 'sco' == $this->type) {
-            // If this is a sco, Chamilo can't update the time without an
+            // If this is a sco, LiveLMS can't update the time without an
             //  explicit scorm call
             $this->current_start_time = 0;
             $this->current_stop_time = 0; // Those 0 value have this effect
@@ -3361,7 +3361,7 @@ class learnpathItem
             ->execute();
         // Save it to search engine.
         if ('true' == api_get_setting('search_enabled')) {
-            $di = new ChamiloIndexer();
+            $di = new LiveLMSIndexer();
             $di->update_terms($this->get_search_did(), $new_terms, 'T');
         }
 
@@ -3976,7 +3976,7 @@ class learnpathItem
             return [$total_time, $my_status];
         }
 
-        // 1=Chamilo LP, 2=SCORM, 3=AICC
+        // 1=LiveLMS LP, 2=SCORM, 3=AICC
         $lpType = learnpath::get_type_static($this->lp_id);
 
         // Serious game SCO: always accumulate time and update status.
@@ -4024,7 +4024,7 @@ class learnpathItem
                     error_log("total_time time changed case 2: $total_time");
                 }
             } elseif ((3 == $lpType && 'au' === $this->type) || (1 == $lpType && 'dir' !== $this->type)) {
-                // AICC or Chamilo LP
+                // AICC or LiveLMS LP
                 $total_time = ' total_time = total_time + '.(int) $this->get_total_time().', ';
                 $my_status = " status = '".$this->get_status(false)."' ,";
                 if ($debug) {
@@ -4049,7 +4049,7 @@ class learnpathItem
                 error_log("total_time time changed Multiple attempt case 2: $total_time");
             }
         } else {
-            // Chamilo LP
+            // LiveLMS LP
             $total_time = ' total_time = total_time + '.(int) $this->get_total_time().', ';
             $my_status = " status = '".$this->get_status(false)."' ,";
             if ($debug) {
@@ -4195,7 +4195,7 @@ class learnpathItem
     }
 
     /**
-     * Transform the SCORM status to a string that can be translated by Chamilo
+     * Transform the SCORM status to a string that can be translated by LiveLMS
      * in different user languages.
      *
      * @param bool   $decorate

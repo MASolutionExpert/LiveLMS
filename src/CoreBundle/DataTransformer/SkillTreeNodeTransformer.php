@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataTransformer;
+namespace LiveLMS\CoreBundle\DataTransformer;
 
-use Chamilo\CoreBundle\ApiResource\SkillTreeNode;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\ApiResource\SkillTreeNode;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 readonly class SkillTreeNodeTransformer
 {

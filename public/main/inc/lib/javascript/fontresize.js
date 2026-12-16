@@ -1,5 +1,5 @@
 (function () {
-  var storageKey = "chamiloFontResizeStep";
+  var storageKey = "livelmsFontResizeStep";
   var minStep = -2;
   var maxStep = 4;
   var stepPercent = 10;

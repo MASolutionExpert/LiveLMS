@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\Tests\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthResourceRegistry;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthResourceRegistry;
 use PHPUnit\Framework\TestCase;
 
 final class OAuthResourceRegistryTest extends TestCase

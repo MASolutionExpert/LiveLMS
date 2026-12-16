@@ -1776,7 +1776,7 @@ async function applySessionFilter() {
 function setUserSessionLastWeek() {
   const today = new Date()
   // Only the first segment is a real BCP-47 primary language subtag (e.g.
-  // "fr" out of "fr_61"). Some accounts carry a Chamilo sub-language isocode
+  // "fr" out of "fr_61"). Some accounts carry a LiveLMS sub-language isocode
   // (e.g. "fr_61" instead of "fr_FR"), and passing that whole string to
   // Intl.Locale would otherwise be silently swallowed by the try/catch below
   // but still miss the real week-start info.
@@ -2276,7 +2276,7 @@ function formatLegacyShortDate(value) {
     return String(value)
   }
   // Only the first segment is a real BCP-47 primary language subtag (e.g.
-  // "fr" out of "fr_61"). Some accounts carry a Chamilo sub-language isocode
+  // "fr" out of "fr_61"). Some accounts carry a LiveLMS sub-language isocode
   // (e.g. "fr_61" instead of "fr_FR"), and passing that whole string to
   // Intl.DateTimeFormat throws a RangeError that would otherwise crash this
   // component's render with no visible error.
@@ -2298,7 +2298,7 @@ function formatDateTime(value) {
     return String(value)
   }
   // Only the first segment is a real BCP-47 primary language subtag (e.g.
-  // "fr" out of "fr_61"). Some accounts carry a Chamilo sub-language isocode
+  // "fr" out of "fr_61"). Some accounts carry a LiveLMS sub-language isocode
   // (e.g. "fr_61" instead of "fr_FR"), and passing that whole string to
   // Intl.DateTimeFormat throws a RangeError that would otherwise crash this
   // component's render with no visible error.
@@ -2318,7 +2318,7 @@ function formatNumber(value) {
     return value
   }
   // Only the first segment is a real BCP-47 primary language subtag (e.g.
-  // "fr" out of "fr_61"). Some accounts carry a Chamilo sub-language isocode
+  // "fr" out of "fr_61"). Some accounts carry a LiveLMS sub-language isocode
   // (e.g. "fr_61" instead of "fr_FR"), and passing that whole string to
   // Intl.NumberFormat throws a RangeError that would otherwise crash this
   // component's render with no visible error.

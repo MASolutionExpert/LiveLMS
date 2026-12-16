@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -18,7 +18,7 @@ use const PHP_URL_SCHEME;
 
 final class SessionMembershipImportTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testImportAndHrmAssignmentsRespectSessionAndPortalScope(): void
     {
@@ -150,7 +150,7 @@ final class SessionMembershipImportTest extends WebTestCase
 
     private function upload(KernelBrowser $client, string $path, string $csv, array $options, array $server): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'chamilo-session-import-');
+        $file = tempnam(sys_get_temp_dir(), 'livelms-session-import-');
         file_put_contents($file, $csv);
 
         try {

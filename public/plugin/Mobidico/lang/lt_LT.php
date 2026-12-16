@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Grįžti į kursą';
 $strings['OpenMobidico'] = 'Atidaryti Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico paruoštas';
 $strings['MobidicoReadySubtitle'] = 'Jūsų išorinio žodyno sesija paruošta.';
-$strings['MobidicoLaunchDescription'] = 'Naudokite mygtuką, kad atidarytumėte Mobidico naujame skirtuke. Sesija sugeneruota jūsų Chamilo vartotojui.';
+$strings['MobidicoLaunchDescription'] = 'Naudokite mygtuką, kad atidarytumėte Mobidico naujame skirtuke. Sesija sugeneruota jūsų LiveLMS vartotojui.';
 $strings['MobidicoPopupHelp'] = 'Jei naujas skirtukas neatsidaro automatiškai, leiskite iššokančius langus šiai svetainei arba naudokite mygtuką aukščiau.';

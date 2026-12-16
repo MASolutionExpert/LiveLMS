@@ -1,20 +1,20 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\CourseIntroductionLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\ReplaceFilePaths;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\CourseIntroductionLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\ReplaceFilePaths;
 
 /**
  * Class CourseIntroductionsTask.
  *
  * Migrate the first section (section 0) from a moodle course as introduction for a chamilo course.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class CourseIntroductionsTask extends BaseTask
 {

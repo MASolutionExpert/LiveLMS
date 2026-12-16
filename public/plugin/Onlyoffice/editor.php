@@ -17,17 +17,17 @@
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\AttemptFile;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\AttemptFile;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMSSession as Session;
 
 const ONLYOFFICE_EDITOR_LOG_ENABLED = false;
 
@@ -762,10 +762,10 @@ onlyofficeEditorLog('DEBUG', 'Final config summary', [
 
 sendOnlyofficeEditorNoCacheHeaders();
 
-$hideChamiloLayout = $isLearnpathEmbedded
+$hideLiveLMSLayout = $isLearnpathEmbedded
     || (isset($_GET['nh']) && '1' === (string) $_GET['nh']);
 
-if ($hideChamiloLayout) {
+if ($hideLiveLMSLayout) {
     ?>
     <!DOCTYPE html>
     <html lang="<?php echo htmlspecialchars((string) $langCode, ENT_QUOTES, 'UTF-8'); ?>">
@@ -1250,7 +1250,7 @@ if ($hideChamiloLayout) {
         })();
     </script>
 <?php
-if ($hideChamiloLayout) {
+if ($hideLiveLMSLayout) {
     ?>
     </body>
     </html>
@@ -1725,8 +1725,8 @@ function getResourceNodeRepositoryForOnlyofficeEditor(): ?ResourceNodeRepository
             }
 
             $serviceIds = [
-                'Chamilo\\CoreBundle\\Repository\\ResourceNodeRepository',
-                'chamilo.repository.resource_node',
+                'LiveLMS\\CoreBundle\\Repository\\ResourceNodeRepository',
+                'livelms.repository.resource_node',
             ];
 
             foreach ($serviceIds as $serviceId) {

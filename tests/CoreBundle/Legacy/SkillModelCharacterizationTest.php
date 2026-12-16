@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use SkillModel;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,11 +28,11 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  * The remaining methods (tree building, add/edit/delete, saveSkills*, getItemInfo, ...) go through Doctrine entities, not raw SQL.
  *
  * Fixtures: skills (title sk_...) and their relations, gradebook categories, sessions and acquired
- * skills are raw INSERTs; users 1 (admin) and 2 (anonymous), courses 1 (AIACT) and 2 (USINGCHAMILO).
+ * skills are raw INSERTs; users 1 (admin) and 2 (anonymous), courses 1 (AIACT) and 2 (USINGLIVELMS).
  */
 final class SkillModelCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -54,7 +54,7 @@ final class SkillModelCharacterizationTest extends KernelTestCase
         $request->setSession($httpSession);
         Container::setRequest($request);
         $this->conn = $container->get('doctrine')->getConnection();
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
     }
 
     protected function tearDown(): void
@@ -62,7 +62,7 @@ final class SkillModelCharacterizationTest extends KernelTestCase
         foreach ($this->originalSettings as $name => $value) {
             Container::getSettingsManager()->updateSetting($name, $value);
         }
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -266,7 +266,7 @@ final class SkillModelCharacterizationTest extends KernelTestCase
         // Session gradebooks are listed by getSessionsBySkill() instead.
         $codes = array_column($rows, 'code');
         sort($codes);
-        $this->assertSame(['AIACT', 'USINGCHAMILO'], $codes);
+        $this->assertSame(['AIACT', 'USINGLIVELMS'], $codes);
         $this->assertSame([], (new SkillModel())->getCoursesBySkill(999999));
         $this->assertSame(['AIACT'], array_column((new SkillModel())->getCoursesBySkill($other), 'code'));
     }
@@ -470,7 +470,7 @@ final class SkillModelCharacterizationTest extends KernelTestCase
     public function testIsAllowedForAStudentIsLimitedToOwnSkillsAndNeverBlocksWhenAskedNotTo(): void
     {
         $this->setSetting('skill.allow_skills_tool', 'true');
-        ChamiloSession::write('_user', ['id' => 5]);
+        LiveLMSSession::write('_user', ['id' => 5]);
 
         $this->assertTrue(SkillModel::isAllowed(5, false));
         $this->assertFalse(SkillModel::isAllowed(6, false));

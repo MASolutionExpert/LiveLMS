@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Ai;
+namespace LiveLMS\Tests\CoreBundle\Service\Ai;
 
-use Chamilo\CoreBundle\Service\Ai\LearningPathNarrationService;
+use LiveLMS\CoreBundle\Service\Ai\LearningPathNarrationService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

@@ -5,7 +5,7 @@
  * Add form.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 // Resetting the course id.
 $cidReset = true;
@@ -28,7 +28,7 @@ $interbreadcrumb[] = [
     'name' => get_lang('Administration'),
 ];
 $interbreadcrumb[] = [
-    'url' => $router->generate('chamilo_platform_settings', ['namespace' => 'search']),
+    'url' => $router->generate('livelms_platform_settings', ['namespace' => 'search']),
     'name' => get_lang('Configuration settings'),
 ];
 $interbreadcrumb[] = [

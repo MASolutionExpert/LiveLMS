@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use DocumentManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -33,7 +33,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class DocumentLibCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -52,17 +52,17 @@ final class DocumentLibCharacterizationTest extends KernelTestCase
         $request = Request::create('/main/document/document.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('id_session');
-        ChamiloSession::erase('_gid');
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('id_session');
+        LiveLMSSession::erase('_gid');
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -80,7 +80,7 @@ final class DocumentLibCharacterizationTest extends KernelTestCase
     {
         $this->conn()->executeStatement('UPDATE course SET disk_quota = NULL WHERE id = 2');
 
-        $this->assertSame(DEFAULT_DOCUMENT_QUOTA, DocumentManager::get_course_quota('USINGCHAMILO'));
+        $this->assertSame(DEFAULT_DOCUMENT_QUOTA, DocumentManager::get_course_quota('USINGLIVELMS'));
         $this->assertSame(DEFAULT_DOCUMENT_QUOTA, DocumentManager::get_course_quota('DL_NO_SUCH_COURSE'));
     }
 

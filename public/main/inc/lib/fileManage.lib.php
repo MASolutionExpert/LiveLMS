@@ -59,7 +59,7 @@ function copyDirTo($source, $destination, $move = true)
     if (is_dir($source)) {
         $fs->mkdir($destination);
         if (!is_dir($destination)) {
-            error_log("Chamilo copyDirTo cannot mkdir $destination\n");
+            error_log("LiveLMS copyDirTo cannot mkdir $destination\n");
 
             return false; // could not create destination dir
         }

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Badge;
+namespace LiveLMS\CoreBundle\Component\Badge;
 
-use Chamilo\Tests\CoreBundle\Component\Badge\OpenBadge2Test;
+use LiveLMS\Tests\CoreBundle\Component\Badge\OpenBadge2Test;
 
 // Override only this component's legacy configuration calls, without booting a portal.
 function api_get_path($type): string

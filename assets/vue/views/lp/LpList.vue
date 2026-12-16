@@ -86,14 +86,14 @@
                 :canEdit="canEdit"
                 :canReorder="canReorder"
                 :canExportPdf="canExportPdf"
-                :canExportChamilo="canExportChamilo"
+                :canExportLiveLMS="canExportLiveLMS"
                 :canExportScorm="canExportScorm"
                 :canSeriousGame="canSeriousGame"
                 :legacyContext="legacyContext"
                 :lp="element"
                 :ringDash="ringDash"
                 :ringValue="ringValue"
-                @export-chamilo="onExportChamilo"
+                @export-livelms="onExportLiveLMS"
                 @export-pdf="onExportPdf"
                 @management-changed="load"
                 @visibility-changed="load"
@@ -134,7 +134,7 @@
               :canReorder="canReorder"
               :can-order-category="canOrderCategories && group.category?.reorderable === true"
               :canExportPdf="canExportPdf"
-              :canExportChamilo="canExportChamilo"
+              :canExportLiveLMS="canExportLiveLMS"
               :canExportScorm="canExportScorm"
               :canSeriousGame="canSeriousGame"
               :category="group.category"
@@ -209,7 +209,7 @@ const layoutBusy = ref(false)
 const layoutSaveQueued = ref(false)
 
 const rawCanEdit = ref(false)
-const allowChamiloExport = ref(false)
+const allowLiveLMSExport = ref(false)
 const isStudentView = computed(() => platformConfig.isStudentViewActive)
 const canEdit = computed(() => rawCanEdit.value && !isStudentView.value)
 const managementQuery = computed(() =>
@@ -240,7 +240,7 @@ function syncCStudioCreateButtonVisibility() {
   }
 
   document.dispatchEvent(
-    new CustomEvent("chamilo:lp-student-view-changed", {
+    new CustomEvent("livelms:lp-student-view-changed", {
       detail: {
         isStudentView: isStudentView.value,
         canEdit: isEditorVisible,
@@ -341,8 +341,8 @@ const canExportScorm = computed(() => {
 
 const canExportPdf = computed(() => !isTruthy(platformConfig.getSetting("lp.hide_scorm_pdf_link")))
 
-const canExportChamilo = computed(
-  () => canEdit.value && Number(legacyContext.value.gid ?? 0) === 0 && allowChamiloExport.value,
+const canExportLiveLMS = computed(
+  () => canEdit.value && Number(legacyContext.value.gid ?? 0) === 0 && allowLiveLMSExport.value,
 )
 
 // Uses a click handler instead of :to-url so the URL (including cid/sid) is
@@ -594,13 +594,13 @@ const onExportPdf = (lp) => {
   showExportDialog.value = true
 }
 
-const onExportChamilo = async (lp) => {
-  if (!canExportChamilo.value || !lp?.iid) {
+const onExportLiveLMS = async (lp) => {
+  if (!canExportLiveLMS.value || !lp?.iid) {
     return
   }
 
   try {
-    const { blob, filename } = await lpService.downloadChamiloBackup(lp.iid, {
+    const { blob, filename } = await lpService.downloadLiveLMSBackup(lp.iid, {
       cid: legacyContext.value.cid || 0,
       sid: legacyContext.value.sid || 0,
       gid: legacyContext.value.gid || 0,
@@ -725,7 +725,7 @@ const load = async (notifyOnError = true) => {
     }
 
     rawCanEdit.value = !!allowed
-    allowChamiloExport.value = false
+    allowLiveLMSExport.value = false
     serverCanAutoLaunch.value = false
 
     if (rawCanEdit.value) {
@@ -734,7 +734,7 @@ const load = async (notifyOnError = true) => {
         sid: legacyContext.value.sid ?? 0,
         gid: legacyContext.value.gid ?? 0,
       })
-      allowChamiloExport.value = settingsResult?.allowChamiloExport === true
+      allowLiveLMSExport.value = settingsResult?.allowLiveLMSExport === true
       serverCanAutoLaunch.value = settingsResult?.canAutoLaunch === true
     }
   } catch (error) {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -22,17 +22,17 @@ use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CreateCGlossaryAction;
-use Chamilo\CoreBundle\Controller\Api\ExportCGlossaryAction;
-use Chamilo\CoreBundle\Controller\Api\ExportGlossaryToDocumentsAction;
-use Chamilo\CoreBundle\Controller\Api\GetGlossaryCollectionController;
-use Chamilo\CoreBundle\Controller\Api\ImportCGlossaryAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateCGlossaryAction;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CourseBundle\Repository\CGlossaryRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateCGlossaryAction;
+use LiveLMS\CoreBundle\Controller\Api\ExportCGlossaryAction;
+use LiveLMS\CoreBundle\Controller\Api\ExportGlossaryToDocumentsAction;
+use LiveLMS\CoreBundle\Controller\Api\GetGlossaryCollectionController;
+use LiveLMS\CoreBundle\Controller\Api\ImportCGlossaryAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateCGlossaryAction;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CourseBundle\Repository\CGlossaryRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Uid\Uuid;
@@ -61,7 +61,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             deserialize: false
         ),
         new Get(security: "is_granted('VIEW', object.resourceNode)"),
-        new Delete(security: 'is_granted(\'DELETE\', object."resourceNode")'),
+        new Delete(security: 'is_granted(\'DELETE\', object.resourceNode)'),
         new Post(
             controller: CreateCGlossaryAction::class,
             openapi: new Operation(

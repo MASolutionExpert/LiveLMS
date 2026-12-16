@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Builder;
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Database;
 use Doctrine\ORM\EntityManagerInterface;
 use DOMDocument;
@@ -33,7 +33,7 @@ use const PATHINFO_EXTENSION;
 use const PHP_EOL;
 
 /**
- * Common Cartridge 1.3 exporter for Chamilo 2.
+ * Common Cartridge 1.3 exporter for LiveLMS 2.
  *
  * - Inputs: legacy Course bag from CourseBuilder.
  * - Exports:
@@ -571,7 +571,7 @@ class Cc13Export
     }
 
     /**
-     * Collect Discussion Topics from legacy bag (Chamilo-friendly).
+     * Collect Discussion Topics from legacy bag (LiveLMS-friendly).
      * - Prefer explicit topic buckets: forum_topic | ForumTopic | thread | Thread
      * - Pull body from the first post in post/forum_post if topic has no text
      * - Fallback: if no topics, create one topic per forum using forum title/description.
@@ -622,7 +622,7 @@ class Cc13Export
                 }
                 $t = $this->unwrap($tWrap);
 
-                // Title fields typical in Chamilo forum topics/threads
+                // Title fields typical in LiveLMS forum topics/threads
                 $title = (string) ($t->thread_title ?? $t->title ?? $t->subject ?? '');
                 if ('' === $title) {
                     $title = 'Discussion';
@@ -869,7 +869,7 @@ class Cc13Export
     private function absolutePathFromResourceFile(object $resourceFile, ?array &$log = null, string $tag = 'rf'): ?string
     {
         try {
-            // Most Chamilo builds: repository returns a stored relative filename like "/ab/cd/ef123.bin"
+            // Most LiveLMS builds: repository returns a stored relative filename like "/ab/cd/ef123.bin"
             $storedRel = (string) $this->rnRepo->getFilename($resourceFile);
             $this->appendAttempt($log, $tag.'_storedRel', ['storedRel' => $storedRel]);
 

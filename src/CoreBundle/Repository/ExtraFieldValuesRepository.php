@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldItemInterface;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CourseBundle\Entity\CLp;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldItemInterface;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 /**
  * @extends ServiceEntityRepository<ExtraFieldValues>
@@ -51,7 +51,7 @@ class ExtraFieldValuesRepository extends ServiceEntityRepository
                 $qb->expr()->andX(
                     $qb->expr()->eq('f.itemType', $extraFieldType),
                     $qb->expr()->eq('fv.itemId', $itemId),
-                    $qb->expr()->eq('f.visibleToSelf', true)
+                    'f.visibleToSelf = true'
                 )
             )
         ;
@@ -70,10 +70,9 @@ class ExtraFieldValuesRepository extends ServiceEntityRepository
         $qb
             ->innerJoin('v.field', 'f')
             ->andWhere('v.itemId = :id')
-            ->andWhere(
-                $qb->expr()->eq('f.visibleToSelf', true),
-                $qb->expr()->eq('f.itemType', $type)
-            )
+            ->andWhere('f.visibleToSelf = true')
+            ->andWhere('f.itemType = :type')
+            ->setParameter('type', $type)
             ->setParameter(
                 'id',
                 $item->getResourceIdentifier()

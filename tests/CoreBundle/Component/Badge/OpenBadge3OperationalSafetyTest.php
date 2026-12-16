@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3IssuerService;
 use DateTimeImmutable;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3IssuerService;
 use PHPUnit\Framework\TestCase;
 
 final class OpenBadge3OperationalSafetyTest extends TestCase

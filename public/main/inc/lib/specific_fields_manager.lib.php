@@ -1,9 +1,9 @@
 <?php
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\SearchEngineField;
-use Chamilo\CoreBundle\Entity\SearchEngineFieldValue;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\SearchEngineField;
+use LiveLMS\CoreBundle\Entity\SearchEngineFieldValue;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 
 /**

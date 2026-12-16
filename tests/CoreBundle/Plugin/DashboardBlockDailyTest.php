@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Plugin;
+namespace LiveLMS\Tests\CoreBundle\Plugin;
 
 use BlockDaily;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionClass;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +30,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class DashboardBlockDailyTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private BlockDaily $block;
 
@@ -271,7 +271,6 @@ final class DashboardBlockDailyTest extends KernelTestCase
     private function setCourses(array $courses): void
     {
         $property = (new ReflectionClass(BlockDaily::class))->getProperty('courses');
-        $property->setAccessible(true);
         $property->setValue($this->block, $courses);
     }
 }

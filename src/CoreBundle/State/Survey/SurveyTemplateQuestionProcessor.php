@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Survey;
+namespace LiveLMS\CoreBundle\State\Survey;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Survey\SurveyTemplateQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyTemplate;
-use Chamilo\CourseBundle\Entity\CSurveyTemplateQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyTemplateQuestionOption;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Survey\SurveyTemplateQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplate;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplateQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplateQuestionOption;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

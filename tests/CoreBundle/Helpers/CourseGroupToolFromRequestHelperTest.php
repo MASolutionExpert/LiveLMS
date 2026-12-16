@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Enums\CourseGroupTool;
-use Chamilo\CoreBundle\Helpers\CourseGroupToolFromRequestHelper;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Enums\CourseGroupTool;
+use LiveLMS\CoreBundle\Helpers\CourseGroupToolFromRequestHelper;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -36,7 +36,7 @@ final class CourseGroupToolFromRequestHelperTest extends KernelTestCase
     public function testResourceRoutesResolveToTheirToolParameter(): void
     {
         $request = Request::create('/r/document/files/abc/view');
-        $request->attributes->set('_route', 'chamilo_core_resource_view');
+        $request->attributes->set('_route', 'livelms_core_resource_view');
         $request->attributes->set('tool', 'document');
 
         $this->assertSame(CourseGroupTool::DOCUMENTS, $this->helper()->getTool($request));

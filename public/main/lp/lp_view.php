@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CourseBundle\Entity\CLp;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMSSession as Session;
 
 /**
  * This file was originally the copy of document.php, but many modifications happened since then ;
@@ -182,7 +182,7 @@ $(function() {
         $("div#log_content").empty();
     });
 });
-var chamilo_xajax_handler = window.oxajax;
+var livelms_xajax_handler = window.oxajax;
 </script>';
 
 $zoomOptions = api_get_setting('exercise.quiz_image_zoom', true);
@@ -318,7 +318,7 @@ if (isset($exerciseResult) || isset($_SESSION['exerciseResult'])) {
 
 // additional APIs
 $htmlHeadXtra[] = '<script>
-chamilo_courseCode = "'.$course_code.'";
+livelms_courseCode = "'.$course_code.'";
 </script>';
 
 $get_toc_list = $oLP->get_toc();
@@ -808,7 +808,7 @@ $frameReady = Display::getFrameReadyBlock(
     }'
 );
 $template->assign('frame_ready', $frameReady);
-$template->displayTemplate('@ChamiloCore/LearnPath/view.html.twig');
+$template->displayTemplate('@LiveLMSCore/LearnPath/view.html.twig');
 
 // Restore a global setting.
 //$_setting['show_navigation_menu'] = $save_setting;

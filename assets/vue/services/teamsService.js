@@ -59,15 +59,15 @@ const downloadCalendarFile = (meeting) => {
   }
 
   const title = String(meeting?.title || "Microsoft Teams")
-  const hostname = window.location.hostname || "chamilo"
-  const uid = `chamilo-teams-${meetingId}@${hostname}`
+  const hostname = window.location.hostname || "livelms"
+  const uid = `livelms-teams-${meetingId}@${hostname}`
   const now = new Date()
   const description = `Microsoft Teams\n${joinUrl}`
 
   const content = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Chamilo//Microsoft Teams//EN",
+    "PRODID:-//LiveLMS//Microsoft Teams//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

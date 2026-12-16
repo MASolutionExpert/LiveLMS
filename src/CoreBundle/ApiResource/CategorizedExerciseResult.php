@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\State\CategorizedExerciseResultStateProvider;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\State\CategorizedExerciseResultStateProvider;
 use Symfony\Component\Serializer\Attribute\Ignore;
 
 #[ApiResource(

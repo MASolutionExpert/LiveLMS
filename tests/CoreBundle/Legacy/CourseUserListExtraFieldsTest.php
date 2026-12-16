@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use CourseManager;
 use Database;
 use Doctrine\DBAL\Connection;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -31,7 +31,7 @@ use UserManager;
  */
 class CourseUserListExtraFieldsTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -79,7 +79,7 @@ class CourseUserListExtraFieldsTest extends AbstractApiTest
         // model.ajax.php is a script that runs when included: the grid functions are extracted from its source
         if (!\function_exists('getUserReportGridOptions')) {
             $source = (string) file_get_contents(__DIR__.'/../../../public/main/inc/ajax/model.ajax.php');
-            $uses = 'use Chamilo\CoreBundle\Helpers\GridFilter; use Chamilo\CoreBundle\Helpers\ExtraFieldFilter; ';
+            $uses = 'use LiveLMS\CoreBundle\Helpers\GridFilter; use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter; ';
             $start = strpos($source, "/**\n * The options of the user report lists");
             $end = strpos($source, '// If there is no search request sent by jqgrid');
             $this->assertNotFalse($start);

@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Ticket\TicketWorkflowService;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Ticket\TicketWorkflowService;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -37,7 +37,7 @@ use const UPLOAD_ERR_PARTIAL;
  */
 final class TicketManagerCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -75,8 +75,8 @@ final class TicketManagerCharacterizationTest extends KernelTestCase
     {
         $token = new UsernamePasswordToken($user, 'main', $user->getRoles());
         self::getContainer()->get('security.token_storage')->setToken($token);
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::erase('login_as');
         $this->getEntityManager()->clear();
     }
 
@@ -1034,7 +1034,7 @@ final class TicketManagerCharacterizationTest extends KernelTestCase
     public function testListingsReturnNothingWithoutCurrentUser(): void
     {
         $this->listFixture();
-        ChamiloSession::write('_user', null);
+        LiveLMSSession::write('_user', null);
         self::getContainer()->get('security.token_storage')->setToken(null);
 
         $this->assertSame([], TicketManager::getTicketsByCurrentUser(0, 50, 0, 'ASC'));

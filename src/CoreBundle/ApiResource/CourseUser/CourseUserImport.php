@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseUser;
+namespace LiveLMS\CoreBundle\ApiResource\CourseUser;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -15,8 +15,8 @@ use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\State\CourseUser\CourseUserImportProcessor;
-use Chamilo\CoreBundle\State\CourseUser\CourseUserImportProvider;
+use LiveLMS\CoreBundle\State\CourseUser\CourseUserImportProcessor;
+use LiveLMS\CoreBundle\State\CourseUser\CourseUserImportProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

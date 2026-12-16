@@ -4,26 +4,26 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Symfony\Component\HttpFoundation\File\File;
 use Throwable;
 use ZipArchive;
@@ -1125,7 +1125,7 @@ final class AiCourseAnalyzerService
         $text = $extracted['text'];
 
         if ('' === $text) {
-            $metadata['notice'] = 'The document content could not be read from Chamilo storage.';
+            $metadata['notice'] = 'The document content could not be read from LiveLMS storage.';
 
             return $metadata;
         }
@@ -1212,7 +1212,7 @@ final class AiCourseAnalyzerService
     }
 
     /**
-     * Read through the Chamilo repository first so Flysystem/Vich-backed
+     * Read through the LiveLMS repository first so Flysystem/Vich-backed
      * resources and editable text content are available outside a file upload
      * request. Fall back to the direct ResourceFile path for legacy files.
      *
@@ -1249,7 +1249,7 @@ final class AiCourseAnalyzerService
 
                     return [
                         'text' => $this->truncateText($cleanContent, $maxCharacters),
-                        'source' => 'chamilo_repository',
+                        'source' => 'livelms_repository',
                         'truncated' => $truncated,
                     ];
                 }
@@ -1829,7 +1829,7 @@ final class AiCourseAnalyzerService
                 'role' => 'system',
                 'content' => implode("\n", array_merge([
                     'You are an expert instructional designer and e-learning quality reviewer.',
-                    'Analyze the Chamilo course by prioritizing its learning path structure and respecting each resource visibility state.',
+                    'Analyze the LiveLMS course by prioritizing its learning path structure and respecting each resource visibility state.',
                     'Review each lesson as an ordered pedagogical sequence, and explain the purpose and quality of each lesson item when possible.',
                     'When a document includes text, base your feedback on that text rather than its title or generation topic.',
                     'When an exercise includes questions and answers, analyze wording, answer quality, correct-answer alignment, feedback comments and scoring.',

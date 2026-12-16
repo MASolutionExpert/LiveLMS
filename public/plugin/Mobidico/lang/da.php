@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Tilbage til kurset';
 $strings['OpenMobidico'] = 'Åbn Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico er klar';
 $strings['MobidicoReadySubtitle'] = 'Din eksterne ordbogssession er forberedt.';
-$strings['MobidicoLaunchDescription'] = 'Brug knappen til at åbne Mobidico i en ny fane. Sessionen er genereret til din Chamilo-bruger.';
+$strings['MobidicoLaunchDescription'] = 'Brug knappen til at åbne Mobidico i en ny fane. Sessionen er genereret til din LiveLMS-bruger.';
 $strings['MobidicoPopupHelp'] = 'Hvis den nye fane ikke åbner automatisk, skal du tillade pop-ups for dette websted eller bruge knappen ovenfor.';

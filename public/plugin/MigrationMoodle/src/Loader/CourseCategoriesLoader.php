@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class CourseCategoriesLoader.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class CourseCategoriesLoader implements LoaderInterface
 {

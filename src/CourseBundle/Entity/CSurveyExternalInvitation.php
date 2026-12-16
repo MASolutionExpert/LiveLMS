@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
 
 /** External recipients are deliberately separate from anonymous answers. */
 #[ORM\Entity]

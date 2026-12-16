@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 require_once '../../inc/global.inc.php';

@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Dnevni widget s kolekcionarskim kartama za autenti
 
 
 $strings['cardGameTitle'] = 'Kartaška igra';
-$strings['openDeckCardGame'] = 'Dobili ste Chamilo kartu. Otkrijte današnji komad da biste je otkrili.';
+$strings['openDeckCardGame'] = 'Dobili ste LiveLMS kartu. Otkrijte današnji komad da biste je otkrili.';
 $strings['engageDeckCardGame'] = 'Vraćajte se svaki dan da otkrijete novi komad.';
 $strings['cardgameloose'] = 'Taj komad je već otkriven. Vratite se sutra za novi pokušaj.';
 $strings['revealPieceCardGame'] = 'Otkrij današnji komad';

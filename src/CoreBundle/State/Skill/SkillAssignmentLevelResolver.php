@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Skill;
+namespace LiveLMS\CoreBundle\State\Skill;
 
-use Chamilo\CoreBundle\Entity\Level;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelSkill;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Level;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelSkill;
 
 final readonly class SkillAssignmentLevelResolver
 {

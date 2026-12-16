@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE savienotājs ļauj skatīt, rediģēt un sadarboties ar teksta dokumentiem, izklājlapiem un prezentācijām Chamilo, izmantojot ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'ONLYOFFICE savienotājs ļauj skatīt, rediģēt un sadarboties ar teksta dokumentiem, izklājlapiem un prezentācijām LiveLMS, izmantojot ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Ieslēgt';
 $strings['document_server_url'] = 'ONLYOFFICE Docs adrese';
 $strings['jwt_secret'] = 'Secret key (aizstāj tukšumu, lai atspējotu)';

@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\Gradebook\GradebookEvaluationResultsHelper;
-use Chamilo\CoreBundle\Helpers\Gradebook\GradebookLearnerReportHelper;
-use Chamilo\CoreBundle\Helpers\Gradebook\GradebookReportHelper;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookExportService;
-use Chamilo\CoreBundle\State\Gradebook\GradebookContextResolver;
-use Chamilo\CoreBundle\State\Gradebook\GradebookCriteriaFactory;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\Gradebook\GradebookEvaluationResultsHelper;
+use LiveLMS\CoreBundle\Helpers\Gradebook\GradebookLearnerReportHelper;
+use LiveLMS\CoreBundle\Helpers\Gradebook\GradebookReportHelper;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookExportService;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookContextResolver;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookCriteriaFactory;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

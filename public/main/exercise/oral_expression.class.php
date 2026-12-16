@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\AttemptFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\AttemptFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -109,8 +109,8 @@ class OralExpression extends Question
         $questionId = (int) $attempt->getQuestionId();
         $assetKey = 'oral_expression_asset_'.$questionId;
         $exeKey   = 'oral_expression_asset_exe_id_'.$questionId;
-        $resourceNodeId = ChamiloSession::read($assetKey);
-        $resourceNodeExeId = ChamiloSession::read($exeKey);
+        $resourceNodeId = LiveLMSSession::read($assetKey);
+        $resourceNodeExeId = LiveLMSSession::read($exeKey);
 
         if (empty($resourceNodeId)) {
             return;
@@ -124,8 +124,8 @@ class OralExpression extends Question
 
             if ((int) $resourceNodeExeId !== $attemptExeId) {
                 // Clear stale keys to keep the session clean and avoid future wrong attachments.
-                ChamiloSession::erase($assetKey);
-                ChamiloSession::erase($exeKey);
+                LiveLMSSession::erase($assetKey);
+                LiveLMSSession::erase($exeKey);
 
                 return;
             }

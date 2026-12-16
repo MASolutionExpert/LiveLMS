@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /*
  * This file contains the functions used by the Chamidoc plugin.

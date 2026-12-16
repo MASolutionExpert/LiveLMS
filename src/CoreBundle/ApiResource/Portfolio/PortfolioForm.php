@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Portfolio;
+namespace LiveLMS\CoreBundle\ApiResource\Portfolio;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,9 +13,9 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\Controller\Api\PortfolioFormAction;
-use Chamilo\CoreBundle\State\Portfolio\PortfolioFormProcessor;
-use Chamilo\CoreBundle\State\Portfolio\PortfolioFormProvider;
+use LiveLMS\CoreBundle\Controller\Api\PortfolioFormAction;
+use LiveLMS\CoreBundle\State\Portfolio\PortfolioFormProcessor;
+use LiveLMS\CoreBundle\State\Portfolio\PortfolioFormProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

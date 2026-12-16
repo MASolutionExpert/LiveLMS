@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRegressionFixtureCreator;
-use Chamilo\CoreBundle\Service\Mcp\McpCourseAiFeatureManager;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRegressionFixtureCreator;
+use LiveLMS\CoreBundle\Service\Mcp\McpCourseAiFeatureManager;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use Mcp\Server\RequestContext;
@@ -31,7 +31,7 @@ final readonly class CreateCourseTestRegressionSuiteTool
      */
     #[McpTool(
         name: 'create_course_test_regression_suite',
-        description: 'Create a complete Chamilo Exercises regression suite in a course managed by the authenticated teacher. Without topic, it keeps the deterministic QA fixtures. With topic, Chamilo uses its configured AI exercise generator to create realistic topic-related visible content while preserving the exact 30 current question-type structures and deterministic regression assets. Hotspot delineation remains in a separate adaptive test. In topic mode the MCP tool enables the course exercise_generator feature when platform policy allows it, matching Chamilo\'s existing AI test-creation behavior. All modes require the existing OnlyOffice and quiz-scenario prerequisites so no supported type is silently skipped.',
+        description: 'Create a complete LiveLMS Exercises regression suite in a course managed by the authenticated teacher. Without topic, it keeps the deterministic QA fixtures. With topic, LiveLMS uses its configured AI exercise generator to create realistic topic-related visible content while preserving the exact 30 current question-type structures and deterministic regression assets. Hotspot delineation remains in a separate adaptive test. In topic mode the MCP tool enables the course exercise_generator feature when platform policy allows it, matching LiveLMS\'s existing AI test-creation behavior. All modes require the existing OnlyOffice and quiz-scenario prerequisites so no supported type is silently skipped.',
     )]
     public function createCourseTestRegressionSuite(
         int $courseId,
@@ -82,7 +82,7 @@ final readonly class CreateCourseTestRegressionSuiteTool
         } catch (AccessDeniedException|HttpExceptionInterface|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The exercise question-type regression suite could not be created because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The exercise question-type regression suite could not be created because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

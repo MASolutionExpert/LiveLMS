@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Search;
+namespace LiveLMS\Tests\CoreBundle\Search;
 
-use Chamilo\CoreBundle\Search\Xapian\SearchIndexPathResolver;
-use Chamilo\CoreBundle\Search\Xapian\XapianIndexService;
-use Chamilo\CoreBundle\Search\Xapian\XapianSearchService;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Search\Xapian\SearchIndexPathResolver;
+use LiveLMS\CoreBundle\Search\Xapian\XapianIndexService;
+use LiveLMS\CoreBundle\Search\Xapian\XapianSearchService;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use XapianDatabase;
@@ -24,7 +24,7 @@ final class XapianSpecificFieldsTest extends TestCase
             self::markTestSkipped('Xapian PHP bindings are not loaded.');
         }
 
-        $directory = sys_get_temp_dir().'/chamilo-xapian-test-'.bin2hex(random_bytes(8));
+        $directory = sys_get_temp_dir().'/livelms-xapian-test-'.bin2hex(random_bytes(8));
         $resolver = new SearchIndexPathResolver($directory);
         $indexer = new XapianIndexService($resolver, $this->createMock(EntityManagerInterface::class));
         $connection = $this->createMock(Connection::class);
@@ -52,7 +52,7 @@ final class XapianSpecificFieldsTest extends TestCase
             self::markTestSkipped('Xapian PHP bindings are not loaded.');
         }
 
-        $directory = sys_get_temp_dir().'/chamilo-xapian-scope-test-'.bin2hex(random_bytes(8));
+        $directory = sys_get_temp_dir().'/livelms-xapian-scope-test-'.bin2hex(random_bytes(8));
         $resolver = new SearchIndexPathResolver($directory);
         $indexer = new XapianIndexService($resolver, $this->createMock(EntityManagerInterface::class));
         $connection = $this->createMock(Connection::class);

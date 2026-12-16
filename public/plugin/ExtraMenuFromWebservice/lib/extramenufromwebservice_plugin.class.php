@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMSSession as Session;
 
 /**
- * Extra menu integration for Chamilo 2.
+ * Extra menu integration for LiveLMS 2.
  *
  * The plugin no longer injects arbitrary HTML/CSS/JS returned by a remote
- * service. It exposes a small JSON endpoint consumed by the Chamilo 2 Vue
+ * service. It exposes a small JSON endpoint consumed by the LiveLMS 2 Vue
  * sidebar. The remote service is expected to return API Platform style JSON
  * or a plain array of menu items.
  */
@@ -44,7 +44,7 @@ class ExtraMenuFromWebservicePlugin extends Plugin
 
         parent::__construct(
             '0.2',
-            'Chamilo',
+            'LiveLMS',
             $settings
         );
     }

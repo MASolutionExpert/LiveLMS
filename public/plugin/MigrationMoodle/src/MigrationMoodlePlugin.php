@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
@@ -118,7 +118,7 @@ class MigrationMoodlePlugin extends Plugin
         }
 
         Container::getTokenStorage()->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()));
-        ChamiloSession::write('_user', api_get_user_info(1));
+        LiveLMSSession::write('_user', api_get_user_info(1));
     }
 
     public function hasRequiredDatabaseConfiguration(): bool

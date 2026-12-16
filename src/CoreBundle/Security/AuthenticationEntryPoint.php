@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Helpers\ForcedLoginRedirectHelper;
-use Chamilo\CoreBundle\Helpers\RequestExpectsJsonHelper;
+use LiveLMS\CoreBundle\Helpers\ForcedLoginRedirectHelper;
+use LiveLMS\CoreBundle\Helpers\RequestExpectsJsonHelper;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;

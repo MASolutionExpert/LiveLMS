@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Instrumentpanel';
-$strings['plugin_comment'] = 'Administrationsinstrumentpanel med säkra statistikuppgifter för Chamilo 2-plattformen.';
+$strings['plugin_comment'] = 'Administrationsinstrumentpanel med säkra statistikuppgifter för LiveLMS 2-plattformen.';
 $strings['PluginIsNotEnabled'] = 'Dashboard-pluginen är inte aktiverad.';
 $strings['DashboardIntro'] = 'Denna instrumentpanel visar en kompakt översikt av plattformen.';
 $strings['BackToAdministration'] = 'Tillbaka till administration';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktiva och inaktiva plattformskonton.';
 $strings['ContentOverview'] = 'Innehållsöversikt';
 $strings['ContentOverviewSubtitle'] = 'Huvudsakliga lärandeobjekt som är tillgängliga på plattformen.';
 $strings['StorageOverview'] = 'Lagringsmetadata';
-$strings['StorageOverviewSubtitle'] = 'Filer som spåras av Chamilos resurs- och tillgångstabeller.';
+$strings['StorageOverviewSubtitle'] = 'Filer som spåras av LiveLMSs resurs- och tillgångstabeller.';
 $strings['LearningPathsDescription'] = 'Kurslärstigar';
 $strings['ExercisesDescription'] = 'Kursövningar';
 $strings['CoursesDescription'] = 'Tillgängliga kurser';

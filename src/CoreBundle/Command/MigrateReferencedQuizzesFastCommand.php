@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -24,7 +24,7 @@ use const ENT_HTML5;
 use const ENT_QUOTES;
 
 #[AsCommand(
-    name: 'chamilo:migration:repair-referenced-quizzes',
+    name: 'livelms:migration:repair-referenced-quizzes',
     description: 'Creates draft resource nodes for referenced legacy quizzes that still have no resource node.',
 )]
 final class MigrateReferencedQuizzesFastCommand extends Command

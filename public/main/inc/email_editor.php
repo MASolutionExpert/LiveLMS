@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * This script contains the code to edit and send an e-mail to one of

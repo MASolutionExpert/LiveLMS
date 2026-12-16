@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Forum;
+namespace LiveLMS\CoreBundle\State\Forum;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Forum\ForumThreadWriteInput;
+use LiveLMS\CoreBundle\ApiResource\Forum\ForumThreadWriteInput;
 
 /**
  * Provides a dummy input object for manual multipart processing.

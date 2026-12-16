@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -17,7 +17,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-#[AsCommand(name: 'chamilo:2fa:reset', description: 'Reset two-factor authentication for one user')]
+#[AsCommand(name: 'livelms:2fa:reset', description: 'Reset two-factor authentication for one user')]
 final class ResetTwoFactorCommand extends Command
 {
     public function __construct(

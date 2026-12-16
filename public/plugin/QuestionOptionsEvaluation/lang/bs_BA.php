@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Uspjesi - Neuspjesi / 3';
 $strings['QuestionsEvaluated'] = 'Evaluirana pitanja';
 $strings['RecalculateQuestionScores'] = 'Ponovno izračunaj ocjene pitanja';
 $strings['FormulaSavedForExerciseX'] = 'Formula spremljena za vježbu "%s".';
-$strings['NoFormulaHelp'] = 'Zadrži zadano ponašanje bodovanja Chamilo za ovaj test.';
+$strings['NoFormulaHelp'] = 'Zadrži zadano ponašanje bodovanja LiveLMS za ovaj test.';
 $strings['enable'] = 'Omogući';

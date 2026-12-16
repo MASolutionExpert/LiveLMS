@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Search\Xapian\LpXapianIndexer;
-use Chamilo\CourseBundle\Entity\CLp;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Search\Xapian\LpXapianIndexer;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMSSession as Session;
 
 /*
  * Script allowing simple edition of learnpath information (title, description, etc).
@@ -504,7 +504,7 @@ if ($form->validate()) {
     if ('true' === api_get_setting('search_enabled')) {
         try {
             /** @var LpXapianIndexer $lpIndexer */
-            $lpIndexer = Container::$container->get('chamilo_core.search.lp_xapian_indexer');
+            $lpIndexer = Container::$container->get('livelms_core.search.lp_xapian_indexer');
 
             if ($request->request->get('search_index_enabled')) {
                 $lpIndexer->indexLp($lp);

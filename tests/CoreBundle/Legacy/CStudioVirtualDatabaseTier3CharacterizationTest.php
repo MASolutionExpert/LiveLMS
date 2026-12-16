@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use ChamiloSession;
+use LiveLMSSession;
 use VirtualDatabase;
 
 /**
@@ -23,9 +23,9 @@ final class CStudioVirtualDatabaseTier3CharacterizationTest extends PluginCharac
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_course');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_course');
         parent::tearDown();
     }
 
@@ -35,9 +35,9 @@ final class CStudioVirtualDatabaseTier3CharacterizationTest extends PluginCharac
         $this->assertGreaterThan(0, $languageId);
         $this->conn->executeStatement('UPDATE course SET language_id = ? WHERE id = 1', [$languageId]);
         $code = (string) $this->conn->fetchOne('SELECT code FROM course WHERE id = 1');
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', $code);
-        ChamiloSession::write('_course', api_get_course_info($code));
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', $code);
+        LiveLMSSession::write('_course', api_get_course_info($code));
         self::getContainer()->get('doctrine')->getManager()->clear();
     }
 

@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\GlobalReporting;
+namespace LiveLMS\CoreBundle\ApiResource\GlobalReporting;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\State\GlobalReporting\GlobalReportingDashboardProvider;
-use Chamilo\CoreBundle\State\GlobalReporting\GlobalReportingLandingProvider;
+use LiveLMS\CoreBundle\State\GlobalReporting\GlobalReportingDashboardProvider;
+use LiveLMS\CoreBundle\State\GlobalReporting\GlobalReportingLandingProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

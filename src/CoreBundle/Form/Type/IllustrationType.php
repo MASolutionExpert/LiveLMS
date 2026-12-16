@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form\Type;
+namespace LiveLMS\CoreBundle\Form\Type;
 
-use Chamilo\CoreBundle\Entity\Illustration;
+use LiveLMS\CoreBundle\Entity\Illustration;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\OptionsResolver\OptionsResolver;

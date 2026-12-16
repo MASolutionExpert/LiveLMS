@@ -27,7 +27,7 @@ const items = ref([])
 const totalItems = ref(0)
 const errorMessage = ref("")
 const system = ref({
-  chamiloVersion: "",
+  livelmsVersion: "",
   phpVersion: "",
   totalUsers: 0,
   totalCourses: 0,
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
       <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         <div>
           <dt class="text-sm text-gray-500">{{ t("Installed version") }}</dt>
-          <dd class="text-lg font-medium">{{ isLoading ? "—" : system.chamiloVersion }}</dd>
+          <dd class="text-lg font-medium">{{ isLoading ? "—" : system.livelmsVersion }}</dd>
         </div>
         <div>
           <dt class="text-sm text-gray-500">{{ t("PHP version") }}</dt>

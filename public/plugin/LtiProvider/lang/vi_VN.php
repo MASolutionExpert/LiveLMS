@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Bài tập';
 $strings['KeySetUrlJwks'] = 'URL bộ khóa (jwks)';
 $strings['NoData'] = 'Không có dữ liệu';
 $strings['ToolProvider'] = 'Nhà cung cấp công cụ';
-$strings['ConnectionDetailsHelp'] = 'Sử dụng các giá trị này để đăng ký công cụ Chamilo này trên nền tảng LTI 1.3 bên ngoài của bạn.';
+$strings['ConnectionDetailsHelp'] = 'Sử dụng các giá trị này để đăng ký công cụ LiveLMS này trên nền tảng LTI 1.3 bên ngoài của bạn.';

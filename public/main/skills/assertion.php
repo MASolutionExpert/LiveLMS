@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge2;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge2;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 require_once __DIR__.'/../inc/global.inc.php';

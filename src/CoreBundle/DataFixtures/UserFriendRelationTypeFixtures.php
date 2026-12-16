@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\UserFriendRelationType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\UserFriendRelationType;
 
 class UserFriendRelationTypeFixtures extends Fixture
 {

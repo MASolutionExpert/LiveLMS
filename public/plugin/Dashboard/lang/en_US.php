@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Dashboard';
-$strings['plugin_comment'] = 'Administration dashboard with safe Chamilo 2 platform statistics.';
+$strings['plugin_comment'] = 'Administration dashboard with safe LiveLMS 2 platform statistics.';
 $strings['PluginIsNotEnabled'] = 'The Dashboard plugin is not enabled.';
 $strings['DashboardIntro'] = 'This dashboard shows a compact overview of the platform.';
 $strings['BackToAdministration'] = 'Back to administration';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Active and inactive platform accounts.';
 $strings['ContentOverview'] = 'Content overview';
 $strings['ContentOverviewSubtitle'] = 'Main learning objects available on the platform.';
 $strings['StorageOverview'] = 'Storage metadata';
-$strings['StorageOverviewSubtitle'] = 'Files tracked by Chamilo resource and asset tables.';
+$strings['StorageOverviewSubtitle'] = 'Files tracked by LiveLMS resource and asset tables.';
 $strings['LearningPathsDescription'] = 'Course learning paths';
 $strings['ExercisesDescription'] = 'Course exercises';
 $strings['CoursesDescription'] = 'Available courses';

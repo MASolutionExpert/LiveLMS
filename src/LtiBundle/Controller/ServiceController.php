@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Controller;
+namespace LiveLMS\LtiBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\LtiBundle\Component\OutcomeDeleteRequest;
-use Chamilo\LtiBundle\Component\OutcomeReadRequest;
-use Chamilo\LtiBundle\Component\OutcomeReplaceRequest;
-use Chamilo\LtiBundle\Component\OutcomeResponse;
-use Chamilo\LtiBundle\Component\OutcomeUnsupportedRequest;
-use Chamilo\LtiBundle\Entity\ExternalTool;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\LtiBundle\Component\OutcomeDeleteRequest;
+use LiveLMS\LtiBundle\Component\OutcomeReadRequest;
+use LiveLMS\LtiBundle\Component\OutcomeReplaceRequest;
+use LiveLMS\LtiBundle\Component\OutcomeResponse;
+use LiveLMS\LtiBundle\Component\OutcomeUnsupportedRequest;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use OAuthUtil;
 use SimpleXMLElement;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +30,7 @@ class ServiceController extends BaseController
         private TranslatorInterface $translator,
     ) {}
 
-    #[Route(path: '/lti/os', name: 'chamilo_lti_os')]
+    #[Route(path: '/lti/os', name: 'livelms_lti_os')]
     public function outcomeService(Request $request): Response
     {
         $em = $this->managerRegistry->getManager();
@@ -52,7 +52,7 @@ class ServiceController extends BaseController
         $tools = $toolRepo->findBy([
             'consumerKey' => $authParams['oauth_consumer_key'],
         ]);
-        $url = $this->generateUrl('chamilo_lti_os', [
+        $url = $this->generateUrl('livelms_lti_os', [
             'code' => $course->getCode(),
         ]);
 

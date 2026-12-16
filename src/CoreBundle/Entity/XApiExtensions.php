@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\XApiExtensionsRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\XApiExtensionsRepository;
 
 #[ORM\Entity(repositoryClass: XApiExtensionsRepository::class)]
 class XApiExtensions

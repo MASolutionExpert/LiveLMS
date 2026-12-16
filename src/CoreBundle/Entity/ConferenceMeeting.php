@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\ConferenceMeetingRepository;
-use Chamilo\CoreBundle\Traits\CourseTrait;
-use Chamilo\CoreBundle\Traits\SessionTrait;
-use Chamilo\CoreBundle\Traits\UserTrait;
-use Chamilo\CourseBundle\Entity\CGroup;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
+use LiveLMS\CoreBundle\Traits\CourseTrait;
+use LiveLMS\CoreBundle\Traits\SessionTrait;
+use LiveLMS\CoreBundle\Traits\UserTrait;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 /**
  * Conference Meeting entity.

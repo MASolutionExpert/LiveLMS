@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Form\Type\YesNoType;
-use Chamilo\CoreBundle\Security\ContentSecurityPolicy;
-use Chamilo\CoreBundle\Security\RememberMeLifetime;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
-use Chamilo\CoreBundle\Transformer\ArrayToIdentifierTransformer;
+use LiveLMS\CoreBundle\Form\Type\YesNoType;
+use LiveLMS\CoreBundle\Security\ContentSecurityPolicy;
+use LiveLMS\CoreBundle\Security\RememberMeLifetime;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Transformer\ArrayToIdentifierTransformer;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;

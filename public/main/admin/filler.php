@@ -5,13 +5,13 @@
  * Index of the admin tools.
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 // resetting the course id
 $cidReset = true;
 
-// including some necessary chamilo files
+// including some necessary LiveLMS files
 require_once __DIR__.'/../inc/global.inc.php';
 
 // setting the section (for the tabs)

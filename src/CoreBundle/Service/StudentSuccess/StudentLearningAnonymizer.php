@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\CoreBundle\Service\StudentSuccess;
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 
 /**
  * Removes known learner identifiers from data before it can be sent to an

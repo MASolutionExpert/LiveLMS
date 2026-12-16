@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
-use Chamilo\CoreBundle\Entity\User;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
 
 use const PHP_URL_HOST;
 use const PHP_URL_SCHEME;

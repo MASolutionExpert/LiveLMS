@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
 use Mcp\Capability\Attribute\McpTool;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -36,19 +36,19 @@ final readonly class TeacherCoursesTool
      */
     #[McpTool(
         name: 'list_my_teacher_courses',
-        description: 'List courses the authenticated Chamilo user manages as a teacher on the current portal.',
+        description: 'List courses the authenticated LiveLMS user manages as a teacher on the current portal.',
     )]
     public function listMyTeacherCourses(): array
     {
         $user = $this->security->getUser();
 
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (null === $accessUrl) {
-            throw new RuntimeException('The current Chamilo access URL could not be resolved.');
+            throw new RuntimeException('The current LiveLMS access URL could not be resolved.');
         }
 
         $rows = $this->courseRelUserRepository->findTeacherCoursesForUserAndAccessUrl($user, $accessUrl);

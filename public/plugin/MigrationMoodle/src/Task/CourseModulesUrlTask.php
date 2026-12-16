@@ -1,20 +1,20 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\CourseModulesUrlLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseCodeLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseSectionLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\CourseModulesUrlLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseCodeLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseSectionLookup;
 
 /**
  * Class CourseModulesUrlTask.
  *
- * Task to create a Chamilo Link from a Moodle URL module.
+ * Task to create a LiveLMS Link from a Moodle URL module.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class CourseModulesUrlTask extends BaseTask
 {

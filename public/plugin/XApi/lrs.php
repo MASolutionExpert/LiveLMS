@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\PluginBundle\XApi\Lrs\LrsRequest;
+use LiveLMS\PluginBundle\XApi\Lrs\LrsRequest;
 
 $cidReset = true;
 

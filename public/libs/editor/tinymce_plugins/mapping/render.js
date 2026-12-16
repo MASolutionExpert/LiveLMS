@@ -14,8 +14,8 @@
   }
 
   function referenceSize(map, image) {
-    const width = positive(map.getAttribute("data-chamilo-map-width"))
-    const height = positive(map.getAttribute("data-chamilo-map-height"))
+    const width = positive(map.getAttribute("data-livelms-map-width"))
+    const height = positive(map.getAttribute("data-livelms-map-height"))
     if (width && height) return [width, height]
 
     // Legacy Mapping authored coordinates at the configured image size, or the intrinsic size.

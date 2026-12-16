@@ -1,4 +1,4 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
 
 {% block content %}
     <h1>{{ "Contact category"|trans }}</h1>
@@ -20,9 +20,9 @@
         </tbody>
     </table>
 
-    <a href="{{ path('chamilo_contact_category_index') }}">{{ "Back to list"|trans }}</a>
+    <a href="{{ path('livelms_contact_category_index') }}">{{ "Back to list"|trans }}</a>
 
-    <a href="{{ path('chamilo_contact_category_edit', {'id': contact_category.id}) }}">{{ "edit"|trans }}</a>
+    <a href="{{ path('livelms_contact_category_edit', {'id': contact_category.id}) }}">{{ "edit"|trans }}</a>
 
-    {{ include('@ChamiloCore/ContactCategory/_delete_form.html.twig') }}
+    {{ include('@LiveLMSCore/ContactCategory/_delete_form.html.twig') }}
 {% endblock %}

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\Tests\CoreBundle\ApiResource\Mobile;
 
-use Chamilo\CoreBundle\ApiResource\Mobile\MobilePushInstallation;
+use LiveLMS\CoreBundle\ApiResource\Mobile\MobilePushInstallation;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use Symfony\Component\Validator\Constraints\Choice;

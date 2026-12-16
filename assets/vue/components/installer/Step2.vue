@@ -23,7 +23,7 @@
       v-if="'update' === installerData.installType"
       class="mb-4"
     >
-      {{ t("If you plan to upgrade from an older version of Chamilo, you might want to") }}
+      {{ t("If you are upgrading an existing LiveLMS installation, you might want to") }}
       <a
         href="../../documentation/changelog.html"
         target="_blank"
@@ -44,7 +44,7 @@
     >
       {{
         t(
-          "We have detected that your PHP installation does not define the date.timezone setting. This is a requirement of Chamilo. Please make sure it is configured by checking your php.ini configuration, otherwise you will run into problems. We warned you!",
+          "We have detected that your PHP installation does not define the date.timezone setting. This is a requirement of LiveLMS. Please make sure it is configured by checking your php.ini configuration, otherwise you will run into problems. We warned you!",
         )
       }}
     </Message>
@@ -157,7 +157,7 @@
     <p
       v-text="
         t(
-          'Some directories and the files they include must be writable by the web server in order for Chamilo to run (user uploaded files, homepage html files, ...). This might imply a manual change on your server (outside of this interface).',
+          'Some directories and the files they include must be writable by the web server in order for LiveLMS to run (user uploaded files, homepage html files, ...). This might imply a manual change on your server (outside of this interface).',
         )
       "
       class="mb-4"
@@ -207,7 +207,7 @@
         severity="warn"
       >
         <strong v-text="t('Error')" /><br />
-        Chamilo {{ installerData.upgradeFromVersion[0].split(".").slice(0, 2).join(".") }}
+        LiveLMS {{ installerData.upgradeFromVersion[0].split(".").slice(0, 2).join(".") }}
         {{ t("has not been found in that directory") }}
       </Message>
 
@@ -274,7 +274,7 @@
         <p class="text-error">
           {{
             t(
-              "Some files or folders don't have writing permission. To be able to install Chamilo you should first change their permissions (using CHMOD). Please read the",
+              "Some files or folders don't have writing permission. To be able to install LiveLMS you should first change their permissions (using CHMOD). Please read the",
             )
           }}
           <a
@@ -295,12 +295,12 @@
       </div>
 
       <div v-else-if="installerData.stepData.existsConfigurationFile">
-        <!-- Check wether a Chamilo configuration file already exists -->
+        <!-- Check whether a LiveLMS configuration file already exists -->
         <Message
           :closable="false"
           severity="warn"
         >
-          {{ t("Warning! The installer has detected an existing Chamilo platform on your system") }}
+          {{ t("Warning! The installer has detected an existing LiveLMS installation on your system") }}
         </Message>
       </div>
 
@@ -347,7 +347,7 @@
           />
         </div>
         <BaseButton
-          :label="t('Upgrade Chamilo LMS version')"
+          :label="t('Upgrade LiveLMS installation')"
           icon="next"
           name="step2_update_8"
           type="secondary"

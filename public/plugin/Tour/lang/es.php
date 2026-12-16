@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Empezar el recorrido';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Bienvenido/a en <b>Chamilo LMS</b>.';
+$strings['TheLogoStep'] = 'Bienvenido/a en <b>LiveLMS LMS</b>.';
 $strings['TheNavbarStep'] = 'Barra de herramientas con enlaces a las principales secciones';
 $strings['TheRightPanelStep'] = 'Pane lateral';
 $strings['TheUserImageBlock'] = 'Tu foto de perfil.';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'To enable Dashboard panels, you must first activate the possible panels in the admin section for plugins, then come back here and choose which panels *you* want to see on your dashboard';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'The administration panel allows you to manage all resources in your Chamilo portal';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'The administration panel allows you to manage all resources in your LiveLMS portal';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'The users block allows you to manage all things related to users.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'The courses block gives you access to course creation, edition, etc. Other blocks are dedicated to specific uses as well.';
 
@@ -133,16 +133,16 @@ $strings['tour_admin_rooms_title'] = 'Salas';
 $strings['tour_admin_rooms_content'] = 'Este bloque da acceso a funcionalidades de gestión de salas, incluyendo sedes, salas y búsqueda de disponibilidad de salas.';
 $strings['tour_admin_security_title'] = 'Seguridad';
 $strings['tour_admin_security_content'] = 'Usa esta área para revisar intentos de inicio de sesión, reportes relacionados con seguridad y otras herramientas de seguridad disponibles en la plataforma.';
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Este bloque proporciona referencias oficiales de Chamilo, guías de usuario, foros, recursos de instalación y enlaces a proveedores de servicios e información del proyecto.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Este bloque proporciona referencias oficiales de LiveLMS, guías de usuario, foros, recursos de instalación y enlaces a proveedores de servicios e información del proyecto.';
 $strings['tour_admin_health_check_title'] = 'Chequeo de salud';
 $strings['tour_admin_health_check_content'] = 'Esta área te ayuda a revisar la salud técnica de la plataforma mostrando verificaciones del entorno, rutas con permisos de escritura y advertencias importantes de instalación.';
 $strings['tour_admin_version_check_title'] = 'Verificación de versión';
 $strings['tour_admin_version_check_content'] = 'Usa este bloque para registrar tu portal y habilitar funciones de verificación de versión y opciones de listado público de la plataforma.';
 $strings['tour_admin_professional_support_title'] = 'Soporte profesional';
-$strings['tour_admin_professional_support_content'] = 'Este bloque explica cómo contactar a proveedores oficiales de Chamilo para consultoría, hosting, formación y soporte de desarrollos personalizados.';
-$strings['tour_admin_news_title'] = 'Noticias de Chamilo';
-$strings['tour_admin_news_content'] = 'Esta sección muestra noticias y anuncios recientes del proyecto Chamilo.';
+$strings['tour_admin_professional_support_content'] = 'Este bloque explica cómo contactar a proveedores oficiales de LiveLMS para consultoría, hosting, formación y soporte de desarrollos personalizados.';
+$strings['tour_admin_news_title'] = 'Noticias de LiveLMS';
+$strings['tour_admin_news_content'] = 'Esta sección muestra noticias y anuncios recientes del proyecto LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logo de la plataforma';
 $strings['tour_home_topbar_logo_content'] = 'Este logo te lleva de vuelta a la página principal de la plataforma.';

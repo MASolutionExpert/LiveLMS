@@ -4,8 +4,8 @@
 // @todo add setting to add xapian.php
 // require_once 'xapian.php';
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Search\Xapian\SearchIndexPathResolver;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Search\Xapian\SearchIndexPathResolver;
 
 /**
  * Abstract helper class.
@@ -46,7 +46,7 @@ abstract class XapianIndexer
      * Generates a list of languages Xapian manages.
      *
      * This method enables the definition of more matches between
-     * Chamilo languages and Xapian languages (through hardcoding)
+     * LiveLMS languages and Xapian languages (through hardcoding)
      *
      * @return array Array of languages codes -> Xapian languages
      */
@@ -78,7 +78,7 @@ abstract class XapianIndexer
     /**
      * Connect to the database, and create it if it does not exist.
      *
-     * In Chamilo 2, this will prefer the Symfony SearchIndexPathResolver
+     * In LiveLMS 2, this will prefer the Symfony SearchIndexPathResolver
      * (var/search) and fall back to the legacy upload path when needed.
      */
     public function connectDb($path = null, $dbMode = null, $lang = 'english')
@@ -92,10 +92,10 @@ abstract class XapianIndexer
         }
 
         if ($path === null) {
-            // Legacy default path (Chamilo 1)
+            // Legacy default path (LiveLMS 1)
             $path = api_get_path(SYS_UPLOAD_PATH) . 'plugins/xapian/searchdb/';
 
-            // If running under Chamilo 2, prefer the Symfony resolver and var/search
+            // If running under LiveLMS 2, prefer the Symfony resolver and var/search
             if (class_exists(Container::class)) {
                 try {
                     /** @var SearchIndexPathResolver $resolver */

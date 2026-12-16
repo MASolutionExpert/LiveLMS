@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\DelineationThresholds;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\DelineationThresholds;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

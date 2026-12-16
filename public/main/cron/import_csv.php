@@ -4,16 +4,16 @@
 // WARNING: This script has not been updated to work on 2.* yet.
 // It uses deprecated tables, functions and settings.
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CGroupRelTutor;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Entity\CItemProperty;
-use Chamilo\PluginBundle\StudentFollowUp\Entity\CarePost;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CGroupRelTutor;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Entity\CItemProperty;
+use LiveLMS\PluginBundle\StudentFollowUp\Entity\CarePost;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\AbstractQuery;
@@ -368,7 +368,7 @@ class ImportCsv
                 $userInfo = api_get_user_entity($userId);
 
                 if (empty($userInfo)) {
-                    $this->logger->addInfo("Chamilo user does not found: #".$userId."' ");
+                    $this->logger->addInfo("LiveLMS user does not found: #".$userId."' ");
                     continue;
                 }
 
@@ -383,7 +383,7 @@ class ImportCsv
                     $criteria = [
                         'externalCareId' => $parentId,
                     ];
-                    $parent = $em->getRepository('ChamiloPluginBundle:StudentFollowUp\CarePost')->findOneBy($criteria);
+                    $parent = $em->getRepository('LiveLMSPluginBundle:StudentFollowUp\CarePost')->findOneBy($criteria);
                 }
 
                 // Tags
@@ -393,7 +393,7 @@ class ImportCsv
                 $criteria = [
                     'externalCareId' => $row['External_care_id'],
                 ];
-                $post = $em->getRepository('ChamiloPluginBundle:StudentFollowUp\CarePost')->findOneBy($criteria);
+                $post = $em->getRepository('LiveLMSPluginBundle:StudentFollowUp\CarePost')->findOneBy($criteria);
 
                 if (empty($post)) {
                     $post = new CarePost();
@@ -1309,7 +1309,7 @@ class ImportCsv
                             'ref' => $item['item_id'],
                         ];
                         /** @var CItemProperty $itemProperty */
-                        $itemProperty = $em->getRepository('Chamilo\CourseBundle\Entity\CItemProperty')->findOneBy($criteria);
+                        $itemProperty = $em->getRepository('LiveLMS\CourseBundle\Entity\CItemProperty')->findOneBy($criteria);
                         $courseEntity = $em->getRepository(Course::class)->find($courseInfo['real_id']);
                         if ($itemProperty && $courseEntity) {
                             $itemProperty->setCourse($courseEntity);
@@ -1592,7 +1592,7 @@ class ImportCsv
                     if (empty($eventInfo)) {
                         // Means that agenda external id exists but the event doesn't exist
                         $this->logger->addInfo("external event id exists: $externalEventId");
-                        $this->logger->addInfo("but Chamilo event doesn't exists: ".$item['item_id']);
+                        $this->logger->addInfo("but LiveLMS event doesn't exists: ".$item['item_id']);
 
                         $eventId = $agenda->addEvent(
                             $event['start'],
@@ -1610,7 +1610,7 @@ class ImportCsv
                         );
 
                         if (!empty($eventId)) {
-                            $this->logger->addInfo("Chamilo event created: ".$eventId);
+                            $this->logger->addInfo("LiveLMS event created: ".$eventId);
                             $extraFieldValueItem = $extraFieldValue->get_values_by_handler_and_field_id(
                                 $item['item_id'],
                                 $extraFieldInfo['id']
@@ -1868,36 +1868,36 @@ class ImportCsv
             $this->logger->addInfo(count($data)." records found.");
             $userIdList = [];
             foreach ($data as $row) {
-                $chamiloUserName = $row['UserName'];
-                $chamiloCourseCode = $row['CourseCode'];
+                $livelmsUserName = $row['UserName'];
+                $livelmsCourseCode = $row['CourseCode'];
                 $externalSessionId = $row['ExtSessionID'];
                 $status = $row['Status'];
 
-                $chamiloSessionId = null;
+                $livelmsSessionId = null;
                 if (!empty($externalSessionId)) {
-                    $chamiloSessionId = SessionManager::getSessionIdFromOriginalId(
+                    $livelmsSessionId = SessionManager::getSessionIdFromOriginalId(
                         $externalSessionId,
                         $this->extraFieldIdNameList['session']
                     );
                 }
 
-                $sessionInfo = api_get_session_info($chamiloSessionId);
+                $sessionInfo = api_get_session_info($livelmsSessionId);
 
                 if (empty($sessionInfo)) {
-                    $this->logger->addError('Session does not exists: '.$chamiloSessionId);
+                    $this->logger->addError('Session does not exists: '.$livelmsSessionId);
                     continue;
                 }
 
-                $courseInfo = api_get_course_info($chamiloCourseCode);
+                $courseInfo = api_get_course_info($livelmsCourseCode);
                 if (empty($courseInfo)) {
                     $this->logger->addError('Course does not exists: '.$courseInfo);
                     continue;
                 }
 
-                $userId = UserManager::get_user_id_from_username($chamiloUserName);
+                $userId = UserManager::get_user_id_from_username($livelmsUserName);
 
                 if (empty($userId)) {
-                    $this->logger->addError('User does not exists: '.$chamiloUserName);
+                    $this->logger->addError('User does not exists: '.$livelmsUserName);
                     continue;
                 }
 
@@ -1905,14 +1905,14 @@ class ImportCsv
                     case 'student':
                         SessionManager::subscribe_users_to_session_course(
                             [$userId],
-                            $chamiloSessionId,
+                            $livelmsSessionId,
                             $courseInfo['code']
                         );
                         break;
                     case 'teacher':
                         SessionManager::set_coach_to_course_session(
                             $userId,
-                            $chamiloSessionId,
+                            $livelmsSessionId,
                             $courseInfo['code']
                         );
                         break;
@@ -1927,7 +1927,7 @@ class ImportCsv
                         $userInfo = api_get_user_info($userId);
                         SessionManager::subscribeSessionsToDrh(
                             $userInfo,
-                            [$chamiloSessionId],
+                            [$livelmsSessionId],
                             false,
                             $removeAllSessionsFromUser
                         );
@@ -1935,7 +1935,7 @@ class ImportCsv
                 }
 
                 $this->logger->addError(
-                    "User '$chamiloUserName' was added as '$status' to Session: #$chamiloSessionId - Course: ".$courseInfo['code']
+                    "User '$livelmsUserName' was added as '$status' to Session: #$livelmsSessionId - Course: ".$courseInfo['code']
                 );
             }
         }
@@ -1956,47 +1956,47 @@ class ImportCsv
         if (!empty($data)) {
             $this->logger->addInfo(count($data)." records found.");
             foreach ($data as $row) {
-                $chamiloUserName = $row['UserName'];
-                $chamiloCourseCode = $row['CourseCode'];
+                $livelmsUserName = $row['UserName'];
+                $livelmsCourseCode = $row['CourseCode'];
                 $externalSessionId = $row['ExtSessionID'];
                 $dateStop = $row['DateStop'];
 
-                $chamiloSessionId = null;
+                $livelmsSessionId = null;
                 if (!empty($externalSessionId)) {
-                    $chamiloSessionId = SessionManager::getSessionIdFromOriginalId(
+                    $livelmsSessionId = SessionManager::getSessionIdFromOriginalId(
                         $externalSessionId,
                         $this->extraFieldIdNameList['session']
                     );
                 }
 
-                $sessionInfo = api_get_session_info($chamiloSessionId);
+                $sessionInfo = api_get_session_info($livelmsSessionId);
 
                 if (empty($sessionInfo)) {
-                    $this->logger->addError('Session does not exists: '.$chamiloSessionId);
+                    $this->logger->addError('Session does not exists: '.$livelmsSessionId);
                     continue;
                 }
 
-                $courseInfo = api_get_course_info($chamiloCourseCode);
+                $courseInfo = api_get_course_info($livelmsCourseCode);
                 if (empty($courseInfo)) {
                     $this->logger->addError('Course does not exists: '.$courseInfo);
                     continue;
                 }
 
-                $userId = UserManager::get_user_id_from_username($chamiloUserName);
+                $userId = UserManager::get_user_id_from_username($livelmsUserName);
 
                 if (empty($userId)) {
-                    $this->logger->addError('User does not exists: '.$chamiloUserName);
+                    $this->logger->addError('User does not exists: '.$livelmsUserName);
                     continue;
                 }
 
                 SessionManager::removeUsersFromCourseSession(
                     [$userId],
-                    $chamiloSessionId,
+                    $livelmsSessionId,
                     $courseInfo
                 );
 
                 $this->logger->addError(
-                    "User '$chamiloUserName' was remove from Session: #$chamiloSessionId - Course: ".$courseInfo['code']
+                    "User '$livelmsUserName' was remove from Session: #$livelmsSessionId - Course: ".$courseInfo['code']
                 );
             }
         }
@@ -2016,43 +2016,43 @@ class ImportCsv
         if (!empty($data)) {
             $this->logger->addInfo(count($data)." records found.");
             foreach ($data as $row) {
-                $chamiloUserName = $row['UserName'];
-                $chamiloCourseCode = $row['CourseCode'];
+                $livelmsUserName = $row['UserName'];
+                $livelmsCourseCode = $row['CourseCode'];
                 $externalSessionId = $row['ExtSessionID'];
                 $type = $row['Type'];
 
-                $chamiloSessionId = null;
+                $livelmsSessionId = null;
                 if (!empty($externalSessionId)) {
-                    $chamiloSessionId = SessionManager::getSessionIdFromOriginalId(
+                    $livelmsSessionId = SessionManager::getSessionIdFromOriginalId(
                         $externalSessionId,
                         $this->extraFieldIdNameList['session']
                     );
                 }
 
-                $sessionInfo = api_get_session_info($chamiloSessionId);
+                $sessionInfo = api_get_session_info($livelmsSessionId);
 
                 if (empty($sessionInfo)) {
-                    $this->logger->addError('Session does not exists: '.$chamiloSessionId);
+                    $this->logger->addError('Session does not exists: '.$livelmsSessionId);
                     continue;
                 }
 
-                $courseInfo = api_get_course_info($chamiloCourseCode);
+                $courseInfo = api_get_course_info($livelmsCourseCode);
                 if (empty($courseInfo)) {
                     $this->logger->addError('Course does not exists: '.$courseInfo);
                     continue;
                 }
 
-                $userId = UserManager::get_user_id_from_username($chamiloUserName);
+                $userId = UserManager::get_user_id_from_username($livelmsUserName);
 
                 if (empty($userId)) {
-                    $this->logger->addError('User does not exists: '.$chamiloUserName);
+                    $this->logger->addError('User does not exists: '.$livelmsUserName);
                     continue;
                 }
                 switch ($type) {
                     case 'student':
                         SessionManager::subscribe_users_to_session_course(
                             [$userId],
-                            $chamiloSessionId,
+                            $livelmsSessionId,
                             $courseInfo['code'],
                             null,
                             false
@@ -2061,14 +2061,14 @@ class ImportCsv
                     case 'teacher':
                         SessionManager::set_coach_to_course_session(
                             $userId,
-                            $chamiloSessionId,
+                            $livelmsSessionId,
                             $courseInfo['code']
                         );
                         break;
                 }
 
                 $this->logger->addError(
-                    "User '$chamiloUserName' with status $type was added to session: #$chamiloSessionId - Course: ".$courseInfo['code']
+                    "User '$livelmsUserName' with status $type was added to session: #$livelmsSessionId - Course: ".$courseInfo['code']
                 );
             }
         }
@@ -2423,28 +2423,28 @@ class ImportCsv
         if (!empty($data)) {
             $this->logger->addInfo(count($data)." records found.");
             foreach ($data as $row) {
-                $chamiloUserName = $row['UserName'];
-                $chamiloCourseCode = $row['CourseCode'];
-                $chamiloSessionId = $row['SessionID'];
+                $livelmsUserName = $row['UserName'];
+                $livelmsCourseCode = $row['CourseCode'];
+                $livelmsSessionId = $row['SessionID'];
                 $type = $row['Type'];
 
-                $sessionInfo = api_get_session_info($chamiloSessionId);
+                $sessionInfo = api_get_session_info($livelmsSessionId);
 
                 if (empty($sessionInfo)) {
-                    $this->logger->addError('Session does not exists: '.$chamiloSessionId);
+                    $this->logger->addError('Session does not exists: '.$livelmsSessionId);
                     continue;
                 }
 
-                $courseInfo = api_get_course_info($chamiloCourseCode);
+                $courseInfo = api_get_course_info($livelmsCourseCode);
                 if (empty($courseInfo)) {
                     $this->logger->addError('Course does not exists: '.$courseInfo);
                     continue;
                 }
 
-                $userId = UserManager::get_user_id_from_username($chamiloUserName);
+                $userId = UserManager::get_user_id_from_username($livelmsUserName);
 
                 if (empty($userId)) {
-                    $this->logger->addError('User does not exists: '.$chamiloUserName);
+                    $this->logger->addError('User does not exists: '.$livelmsUserName);
                     continue;
                 }
 
@@ -2452,7 +2452,7 @@ class ImportCsv
                     case 'student':
                         SessionManager::subscribe_users_to_session_course(
                             [$userId],
-                            $chamiloSessionId,
+                            $livelmsSessionId,
                             $courseInfo['code'],
                             null,
                             false
@@ -2461,14 +2461,14 @@ class ImportCsv
                     case 'teacher':
                         SessionManager::set_coach_to_course_session(
                             $userId,
-                            $chamiloSessionId,
+                            $livelmsSessionId,
                             $courseInfo['real_id']
                         );
                         break;
                 }
 
                 $this->logger->addError(
-                    "User '$chamiloUserName' with status $type was added to session: #$chamiloSessionId - Course: ".$courseInfo['code']
+                    "User '$livelmsUserName' with status $type was added to session: #$livelmsSessionId - Course: ".$courseInfo['code']
                 );
             }
         }
@@ -2489,26 +2489,26 @@ class ImportCsv
         if (!empty($data)) {
             $this->logger->addInfo(count($data)." records found.");
             foreach ($data as $row) {
-                $chamiloUserName = $row['UserName'];
-                $chamiloCourseCode = $row['CourseCode'];
+                $livelmsUserName = $row['UserName'];
+                $livelmsCourseCode = $row['CourseCode'];
                 $status = $row['Status'];
 
-                $courseInfo = api_get_course_info($chamiloCourseCode);
+                $courseInfo = api_get_course_info($livelmsCourseCode);
 
                 if (empty($courseInfo)) {
                     $this->logger->addError(
-                        'Course does not exists: '.$chamiloCourseCode
+                        'Course does not exists: '.$livelmsCourseCode
                     );
                     continue;
                 }
 
                 $userId = UserManager::get_user_id_from_username(
-                    $chamiloUserName
+                    $livelmsUserName
                 );
 
                 if (empty($userId)) {
                     $this->logger->addError(
-                        'User does not exists: '.$chamiloUserName
+                        'User does not exists: '.$livelmsUserName
                     );
                     continue;
                 }
@@ -2725,9 +2725,9 @@ class ImportCsv
 
                 $careerId = $row['CareerId'];
 
-                //$careerChamiloId = 0;
+                //$careerLiveLMSId = 0;
                 if (isset($careerIdList[$careerId])) {
-                    $careerChamiloId = $careerIdList[$careerId];
+                    $careerLiveLMSId = $careerIdList[$careerId];
                 } else {
                     $item = $extraFieldValue->get_item_id_from_field_variable_and_field_value(
                         $extraFieldName,
@@ -2740,8 +2740,8 @@ class ImportCsv
                         continue;
                     } else {
                         if (isset($item['item_id'])) {
-                            $careerChamiloId = $item['item_id'];
-                            $careerIdList[$careerId] = $careerChamiloId;
+                            $careerLiveLMSId = $item['item_id'];
+                            $careerIdList[$careerId] = $careerLiveLMSId;
                         } else {
                             $careerIdList[$careerId] = 0;
                             //$this->logger->addInfo("Career not found: $careerId case 2");
@@ -2750,16 +2750,16 @@ class ImportCsv
                     }
                 }
 
-                if (empty($careerChamiloId)) {
+                if (empty($careerLiveLMSId)) {
                     $this->logger->addInfo("Career not found: $careerId ");
                     continue;
                 }
 
-                $userCareerData = UserManager::getUserCareer($studentId, $careerChamiloId);
+                $userCareerData = UserManager::getUserCareer($studentId, $careerLiveLMSId);
 
                 if (empty($userCareerData)) {
                     $this->logger->addInfo(
-                        "User chamilo id # $studentId (".$row['StudentId'].") has no career #$careerChamiloId (ext #$careerId)"
+                        "LiveLMS user ID # $studentId (".$row['StudentId'].") has no career #$careerLiveLMSId (ext #$careerId)"
                     );
                     continue;
                 }
@@ -2788,7 +2788,7 @@ class ImportCsv
                 UserManager::updateUserCareer($userCareerData['id'], $serializedValue);
 
                 $this->logger->addInfo(
-                    "Saving graph for user chamilo # $studentId (".$row['StudentId'].") with career #$careerChamiloId (ext #$careerId)"
+                    "Saving graph for LiveLMS user # $studentId (".$row['StudentId'].") with career #$careerLiveLMSId (ext #$careerId)"
                 );
             }
         }
@@ -2843,7 +2843,7 @@ class ImportCsv
             $careerList = [];
             $careerNameList = [];
             ksort($values);
-            $careerChamiloIdList = [];
+            $careerLiveLMSIdList = [];
             // 1. First create all items
             foreach ($values as $column => $rowList) {
                 foreach ($rowList as $row) {
@@ -2861,18 +2861,18 @@ class ImportCsv
                         continue;
                     } else {
                         if (isset($item['item_id'])) {
-                            $careerChamiloId = $item['item_id'];
+                            $careerLiveLMSId = $item['item_id'];
                             $career = new Career();
-                            $career = $career->find($careerChamiloId);
-                            $chamiloCareerName = $career['name'];
-                            $careerNameList[$careerId] = $chamiloCareerName;
-                            $careerChamiloIdList[$careerId] = $careerChamiloId;
+                            $career = $career->find($careerLiveLMSId);
+                            $livelmsCareerName = $career['name'];
+                            $careerNameList[$careerId] = $livelmsCareerName;
+                            $careerLiveLMSIdList[$careerId] = $careerLiveLMSId;
                         } else {
                             continue;
                         }
                     }
 
-                    if (empty($chamiloCareerName)) {
+                    if (empty($livelmsCareerName)) {
                         $this->logger->addInfo("Career not found: $careerId");
                         continue;
                     }
@@ -2955,9 +2955,9 @@ class ImportCsv
 
             /** @var Graph $graph */
             foreach ($careerList as $id => $graph) {
-                if (isset($careerChamiloIdList[$id])) {
+                if (isset($careerLiveLMSIdList[$id])) {
                     $params = [
-                        'item_id' => $careerChamiloIdList[$id],
+                        'item_id' => $careerLiveLMSIdList[$id],
                         'extra_'.$careerDiagramExtraFieldName => serialize($graph),
                         'extra_'.$extraFieldName => $id,
                     ];
@@ -2984,27 +2984,27 @@ class ImportCsv
         if (!empty($data)) {
             $this->logger->addInfo(count($data)." records found.");
             foreach ($data as $row) {
-                $chamiloUserName = $row['UserName'];
-                $chamiloCourseCode = $row['CourseCode'];
-                $chamiloSessionId = $row['SessionID'];
+                $livelmsUserName = $row['UserName'];
+                $livelmsCourseCode = $row['CourseCode'];
+                $livelmsSessionId = $row['SessionID'];
 
-                $sessionInfo = api_get_session_info($chamiloSessionId);
+                $sessionInfo = api_get_session_info($livelmsSessionId);
 
                 if (empty($sessionInfo)) {
-                    $this->logger->addError('Session does not exists: '.$chamiloSessionId);
+                    $this->logger->addError('Session does not exists: '.$livelmsSessionId);
                     continue;
                 }
 
-                $courseInfo = api_get_course_info($chamiloCourseCode);
+                $courseInfo = api_get_course_info($livelmsCourseCode);
                 if (empty($courseInfo)) {
                     $this->logger->addError('Course does not exists: '.$courseInfo);
                     continue;
                 }
 
-                $userId = UserManager::get_user_id_from_username($chamiloUserName);
+                $userId = UserManager::get_user_id_from_username($livelmsUserName);
 
                 if (empty($userId)) {
-                    $this->logger->addError('User does not exists: '.$chamiloUserName);
+                    $this->logger->addError('User does not exists: '.$livelmsUserName);
                     continue;
                 }
 
@@ -3024,11 +3024,11 @@ class ImportCsv
                 CourseManager::unsubscribe_user(
                     $userId,
                     $courseInfo['code'],
-                    $chamiloSessionId
+                    $livelmsSessionId
                 );
 
                 $this->logger->addError(
-                    "User '$chamiloUserName' was removed from session: #$chamiloSessionId, Course: ".$courseInfo['code']
+                    "User '$livelmsUserName' was removed from session: #$livelmsSessionId, Course: ".$courseInfo['code']
                 );
             }
         }
@@ -3160,7 +3160,7 @@ class ImportCsv
     }
 
     /**
-     * Truncates the given tables that still exist (the 1.11 tables of the list that Chamilo 2
+     * Truncates the given tables that still exist (the 1.11 tables of the list that LiveLMS 2
      * dropped are skipped instead of failing the whole reset).
      *
      * PostgreSQL uses TRUNCATE ... RESTART IDENTITY CASCADE so related rows and their identity sequences are reset
@@ -3188,7 +3188,7 @@ class ImportCsv
     }
 
     /**
-     * Deletes the resource links of every calendar event (Chamilo 2 replacement of the
+     * Deletes the resource links of every calendar event (LiveLMS 2 replacement of the
      * c_item_property rows with tool = 'calendar_event').
      */
     private function deleteCalendarEventLinks(): void
@@ -3210,7 +3210,7 @@ class ImportCsv
     }
 
     /**
-     * Deletes a calendar event and its resource links (Chamilo 2 keeps no c_item_property for it).
+     * Deletes a calendar event and its resource links (LiveLMS 2 keeps no c_item_property for it).
      */
     private function deleteCalendarEvent(int $eventId): void
     {

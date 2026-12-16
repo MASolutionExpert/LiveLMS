@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Asset;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\LearnPathCategory;
-use Chamilo\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Asset;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\LearnPathCategory;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\PersistentCollection;
 use Fhaculty\Graph\Edge\Directed;
@@ -44,36 +44,36 @@ class UnserializeApi
 
             case 'course':
                 $allowedClasses = [
-                    \Chamilo\CourseBundle\Component\CourseCopy\Course::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Announcement::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Course::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Announcement::class,
                     Asset::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Attendance::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\CalendarEvent::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseCopyLearnpath::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseCopyTestCategory::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseDescription::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseSession::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Document::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Forum::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\ForumCategory::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\ForumPost::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\ForumTopic::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Glossary::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\GradeBookBackup::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Attendance::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\CalendarEvent::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseCopyLearnpath::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseCopyTestCategory::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseDescription::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseSession::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Forum::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\ForumCategory::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\ForumPost::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\ForumTopic::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Glossary::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\GradeBookBackup::class,
                     LearnPathCategory::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Link::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\LinkCategory::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Quiz::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\QuizQuestion::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\QuizQuestionOption::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\ScormDocument::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Survey::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\SurveyInvitation::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\SurveyQuestion::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Thematic::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\ToolIntro::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Wiki::class,
-                    \Chamilo\CourseBundle\Component\CourseCopy\Resources\Work::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Link::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\LinkCategory::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Quiz::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\QuizQuestion::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\QuizQuestionOption::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\ScormDocument::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Survey::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\SurveyInvitation::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\SurveyQuestion::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Thematic::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\ToolIntro::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Wiki::class,
+                    \LiveLMS\CourseBundle\Component\CourseCopy\Resources\Work::class,
                     CLpCategory::class,
                     PersistentCollection::class,
                     ArrayCollection::class,

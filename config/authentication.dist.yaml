@@ -1,5 +1,5 @@
-# This YAML file defines the configuration for the available user authentication methods in Chamilo LMS v2, organized by access URL.
-# Read more https://github.com/chamilo/chamilo-lms/wiki/External-Authentication-configuration
+# This YAML file defines the configuration for the available user authentication methods in LiveLMS LMS v2, organized by access URL.
+# Read more https://github.com/MASolutionExpert/LiveLMS/tree/main/docs
 parameters:
     authentication:
         default:
@@ -116,14 +116,14 @@ parameters:
                 tls_options: {}
                 dn_string: '{user_identifier}'
                 query_string: null
-                base_dn: 'DC=chamilo,DC=org'
-                search_dn: 'CN=admin,dc=chamilo,dc=org'
+                base_dn: 'DC=livelms,DC=local'
+                search_dn: 'CN=admin,dc=livelms,dc=local'
                 search_password: 'pass'
                 filter: null
                 uid_key: 'uid'
                 password_attribute: 'userPassword'
-                # When true (default), the LDAP role is synced to Chamilo on every update (sync command, login, admin import).
-                # When false, the role is only applied when creating a new user; existing users keep their current Chamilo role.
+                # When true (default), the LDAP role is synced to LiveLMS on every update (sync command, login, admin import).
+                # When false, the role is only applied when creating a new user; existing users keep their current LiveLMS role.
                 synch_user_role_on_update: true
                 data_correspondence:
                     # Each value is either:
@@ -137,7 +137,7 @@ parameters:
                     phone: null
                     active: null
                     admin: null
-                    # Extra user fields: prefix the Chamilo field variable with "extra_".
+                    # Extra user fields: prefix the LiveLMS field variable with "extra_".
                     # The value is the LDAP attribute name to read from (or a hardcoded "=VALUE").
                     # Example — sync the extra field "oauth2id" from the LDAP attribute "employeeID":
                     #   extra_oauth2id: 'employeeID'

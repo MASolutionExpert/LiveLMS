@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -20,7 +20,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:run-post-apply',
+    name: 'livelms:update:run-post-apply',
     description: 'Run controlled post-apply update commands recommended by the post-apply checks report.',
 )]
 final class UpdateRunPostApplyCommand extends Command
@@ -55,8 +55,8 @@ Database migration actions require --confirm-advanced.
 Database migration actions also require --confirm-database-backup and --confirm-database-migrations.
 
 Examples:
-  php bin/console chamilo:update:run-post-apply var/update/staging/2.1.0-20260603163014-bc4b52a8 --action=cache_clear --confirm
-  php bin/console chamilo:update:run-post-apply var/update/staging/2.1.0-20260603163014-bc4b52a8 --all --confirm --confirm-advanced --confirm-database-backup --confirm-database-migrations
+  php bin/console livelms:update:run-post-apply var/update/staging/2.1.0-20260603163014-bc4b52a8 --action=cache_clear --confirm
+  php bin/console livelms:update:run-post-apply var/update/staging/2.1.0-20260603163014-bc4b52a8 --all --confirm --confirm-advanced --confirm-database-backup --confirm-database-migrations
 HELP
             )
         ;

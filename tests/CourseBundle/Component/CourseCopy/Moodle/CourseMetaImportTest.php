@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use stdClass;
@@ -19,7 +19,7 @@ final class CourseMetaImportTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->workDir = sys_get_temp_dir().'/chamilo_course_meta_'.bin2hex(random_bytes(4));
+        $this->workDir = sys_get_temp_dir().'/livelms_course_meta_'.bin2hex(random_bytes(4));
         mkdir($this->workDir.'/chamilo/course', 0775, true);
         mkdir($this->workDir.'/files/ab', 0775, true);
     }
@@ -164,7 +164,7 @@ final class CourseMetaImportTest extends TestCase
     public function testImportDocumentMetaResolvesFileFolderPathCollisionFromFilesXml(): void
     {
         $hash = str_repeat('aa', 20);
-        $title = 'Module 1: Finding Your Way Around Chamilo 3.0';
+        $title = 'Module 1: Finding Your Way Around LiveLMS 3.0';
         $filename = $title.'.html';
 
         mkdir($this->workDir.'/chamilo/document', 0775, true);
@@ -221,7 +221,7 @@ XML);
         }
 
         // The path on disk drops the colon Windows refuses; the title keeps it.
-        $portableTitle = 'Module 1- Finding Your Way Around Chamilo 3.0';
+        $portableTitle = 'Module 1- Finding Your Way Around LiveLMS 3.0';
 
         self::assertArrayHasKey(322, $bySourceId);
         self::assertSame('/document/'.$portableTitle.'.html', (string) $bySourceId[322]->path);
@@ -275,7 +275,6 @@ XML);
         $import = new MoodleImport(false);
         $ref = new ReflectionClass($import);
         $m = $ref->getMethod($method);
-        $m->setAccessible(true);
 
         return $m->invokeArgs($import, $args);
     }

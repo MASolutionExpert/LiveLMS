@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\PushSubscriptionRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\PushSubscriptionRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Minishlink\WebPush\Subscription;
 use Minishlink\WebPush\WebPush;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -30,7 +30,7 @@ class PushNotificationController extends AbstractController
         private readonly TranslatorInterface $translator
     ) {}
 
-    #[Route('/send/{userId}', name: 'chamilo_core_push_notification_send', methods: ['GET'])]
+    #[Route('/send/{userId}', name: 'livelms_core_push_notification_send', methods: ['GET'])]
     public function send(int $userId, UserRepository $userRepository, Request $request): JsonResponse
     {
         $currentUser = $this->userHelper->getCurrent();

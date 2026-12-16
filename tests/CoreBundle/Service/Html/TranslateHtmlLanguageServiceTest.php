@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Html;
+namespace LiveLMS\Tests\CoreBundle\Service\Html;
 
-use Chamilo\CoreBundle\Service\Html\TranslateHtmlLanguageService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Html\TranslateHtmlLanguageService;
 use PHPUnit\Framework\TestCase;
 
 final class TranslateHtmlLanguageServiceTest extends TestCase

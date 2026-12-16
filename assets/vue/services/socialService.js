@@ -214,7 +214,7 @@ export default {
       )
 
       const disposition = response.headers["content-disposition"] || response.headers["Content-Disposition"] || ""
-      let filename = format === "xml" ? "chamilo-personal-data.xml" : "chamilo-personal-data.json"
+      let filename = format === "xml" ? "livelms-personal-data.xml" : "livelms-personal-data.json"
       const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition)
       if (match) {
         filename = decodeURIComponent(match[1])

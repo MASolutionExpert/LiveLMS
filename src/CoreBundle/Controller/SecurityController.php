@@ -4,37 +4,37 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Legal;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\ValidationToken;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Helpers\ValidationTokenHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\TrackELoginRecordRepository;
-use Chamilo\CoreBundle\Repository\TrackELoginRepository;
-use Chamilo\CoreBundle\Repository\TrackEOnlineRepository;
-use Chamilo\CoreBundle\Repository\ValidationTokenRepository;
-use Chamilo\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
-use Chamilo\CoreBundle\Security\Authenticator\LoginTokenAuthenticator;
-use Chamilo\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator as OAuth2Authenticator;
-use Chamilo\CoreBundle\Security\LoginRedirectResolver;
-use Chamilo\CoreBundle\Security\RememberMeLifetime;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Legal;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Helpers\ValidationTokenHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\TrackELoginRecordRepository;
+use LiveLMS\CoreBundle\Repository\TrackELoginRepository;
+use LiveLMS\CoreBundle\Repository\TrackEOnlineRepository;
+use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
+use LiveLMS\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
+use LiveLMS\CoreBundle\Security\Authenticator\LoginTokenAuthenticator;
+use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator as OAuth2Authenticator;
+use LiveLMS\CoreBundle\Security\LoginRedirectResolver;
+use LiveLMS\CoreBundle\Security\RememberMeLifetime;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -178,7 +178,7 @@ class SecurityController extends AbstractController
             && 'login' === $this->settingsManager->getSetting('workflows.load_term_conditions_section', true)
         ) {
             // Do not block login if there is no usable legal content to display.
-            if (!ChamiloHelper::hasRenderableTermsConditionsContent()) {
+            if (!LiveLMSHelper::hasRenderableTermsConditionsContent()) {
                 $request->getSession()->remove('term_and_condition');
             } else {
                 $termAndConditionStatus = false;
@@ -217,7 +217,7 @@ class SecurityController extends AbstractController
             return $this->json([
                 'force_password_change' => true,
                 'temporary_password' => true,
-                'redirect' => $this->generateUrl('chamilo_core_account_change_password'),
+                'redirect' => $this->generateUrl('livelms_core_account_change_password'),
             ]);
         }
 
@@ -228,7 +228,7 @@ class SecurityController extends AbstractController
                 'message' => $translator->trans(
                     'This is your first login. Please update your password to something you will remember.'
                 ),
-                'redirect' => $this->generateUrl('chamilo_core_account_change_password', [
+                'redirect' => $this->generateUrl('livelms_core_account_change_password', [
                     'first_login' => 1,
                 ]),
             ]);
@@ -237,7 +237,7 @@ class SecurityController extends AbstractController
         if ($this->mustRenewPasswordOnRequest($user)) {
             return $this->json([
                 'force_password_change' => true,
-                'redirect' => $this->generateUrl('chamilo_core_account_change_password'),
+                'redirect' => $this->generateUrl('livelms_core_account_change_password'),
             ]);
         }
 
@@ -245,7 +245,7 @@ class SecurityController extends AbstractController
             return $this->json([
                 'force_password_change' => true,
                 'rotate_password' => true,
-                'redirect' => $this->generateUrl('chamilo_core_account_change_password', [
+                'redirect' => $this->generateUrl('livelms_core_account_change_password', [
                     'rotate' => 1,
                 ]),
             ]);
@@ -580,7 +580,7 @@ class SecurityController extends AbstractController
             $error = $translator->trans('The 2FA code is invalid or expired.');
         }
 
-        return $this->render('@ChamiloCore/Security/login_2fa.html.twig', [
+        return $this->render('@LiveLMSCore/Security/login_2fa.html.twig', [
             'error' => $error,
         ]);
     }

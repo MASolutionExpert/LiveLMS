@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'العودة إلى المقرر';
 $strings['OpenMobidico'] = 'فتح Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico جاهز';
 $strings['MobidicoReadySubtitle'] = 'تم إعداد جلسة القاموس الخارجي الخاصة بك.';
-$strings['MobidicoLaunchDescription'] = 'استخدم الزر لفتح Mobidico في علامة تبويب جديدة. تم إنشاء الجلسة لحسابك في Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'استخدم الزر لفتح Mobidico في علامة تبويب جديدة. تم إنشاء الجلسة لحسابك في LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'إذا لم تفتح علامة التبويب الجديدة تلقائياً، يرجى السماح بالنوافذ المنبثقة لهذا الموقع أو استخدام الزر أعلاه.';

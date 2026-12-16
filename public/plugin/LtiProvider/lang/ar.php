@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'تمارين';
 $strings['KeySetUrlJwks'] = 'رابط مجموعة المفاتيح (jwks)';
 $strings['NoData'] = 'لا توجد بيانات';
 $strings['ToolProvider'] = 'مزود الأداة';
-$strings['ConnectionDetailsHelp'] = 'استخدم هذه القيم لتسجيل أداة Chamilo هذه في منصتك الخارجية LTI 1.3.';
+$strings['ConnectionDetailsHelp'] = 'استخدم هذه القيم لتسجيل أداة LiveLMS هذه في منصتك الخارجية LTI 1.3.';

@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Kierros';
-$strings['plugin_comment'] = 'Tämä lisäosa näyttää ihmisille, miten Chamilo LMS:ää käytetään. Sinun täytyy aktivoida yksi alue (esim. "header-right"), jotta näytetään painike, jolla kierros käynnistyy.';
+$strings['plugin_comment'] = 'Tämä lisäosa näyttää ihmisille, miten LiveLMS LMS:ää käytetään. Sinun täytyy aktivoida yksi alue (esim. "header-right"), jotta näytetään painike, jolla kierros käynnistyy.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Näytä kierros';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Käynnistä kierros';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Tervetuloa <b>Chamilo LMS 1.9.x</b>:ään';
+$strings['TheLogoStep'] = 'Tervetuloa <b>LiveLMS LMS 1.9.x</b>:ään';
 $strings['TheNavbarStep'] = 'Valikkopalkki, jossa on linkkejä portaalin pääosioihin';
 $strings['TheRightPanelStep'] = 'Sivupaneeli';
 $strings['TheUserImageBlock'] = 'Profiilikuvasi';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Yhteenvetonäkymän paneelien aktivoimiseksi sinun täytyy ensin aktivoida mahdolliset paneelit lisäosien hallinnassa, minkä jälkeen palaa tänne ja valitse, mitkä paneelit *sinä* haluat nähdä yhteenvetonäkymässäsi.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Ylläpitopaneeli mahdollistaa kaikkien Chamilo-portaalisi resurssien hallinnan.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Ylläpitopaneeli mahdollistaa kaikkien LiveLMS-portaalisi resurssien hallinnan.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Käyttäjälohko mahdollistaa kaikkiin käyttäjiin liittyvien asioiden hallinnan.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Kurssilohko antaa pääsyn kurssien luomiseen, muokkaamiseen jne. Muut lohkot on omistettu erityiskäyttöön.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Tämä lohko antaa pääsyn huoneiden ha
 $strings['tour_admin_security_title'] = 'Turvallisuus';
 $strings['tour_admin_security_content'] = 'Käytä tätä aluetta kirjautumisyritysten tarkistamiseen, turvallisuusraportteihin ja alustalla saatavilla oleviin lisätyökaluihin.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Tämä lohko tarjoaa viralliset Chamilo-viitteet, käyttöoppaat, foorumit, asennusresurssit ja linkit palveluntarjoajiin sekä projektitietoihin.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Tämä lohko tarjoaa viralliset LiveLMS-viitteet, käyttöoppaat, foorumit, asennusresurssit ja linkit palveluntarjoajiin sekä projektitietoihin.';
 
 $strings['tour_admin_health_check_title'] = 'Terveyden tarkistus';
 $strings['tour_admin_health_check_content'] = 'Tämä alue auttaa tarkistamaan alustan teknistä terveyttä listaamalla ympäristötarkistukset, kirjoitettavat polut ja tärkeät asennusvaroitukset.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Version tarkistus';
 $strings['tour_admin_version_check_content'] = 'Käytä tätä lohkoa portaalin rekisteröintiin ja version tarkistustoimintojen sekä julkisen alustalistauksen mahdollistamiseen.';
 
 $strings['tour_admin_professional_support_title'] = 'Ammattimainen tuki';
-$strings['tour_admin_professional_support_content'] = 'Tämä lohko selittää, miten ottaa yhteyttä virallisiin Chamilo-palveluntarjoajiin konsultointia, isännöintiä, koulutusta ja räätälöityä kehitystukea varten.';
+$strings['tour_admin_professional_support_content'] = 'Tämä lohko selittää, miten ottaa yhteyttä virallisiin LiveLMS-palveluntarjoajiin konsultointia, isännöintiä, koulutusta ja räätälöityä kehitystukea varten.';
 
-$strings['tour_admin_news_title'] = 'Uutisia Chamiloselta';
-$strings['tour_admin_news_content'] = 'Tämä osio näyttää viimeisimmät uutiset ja tiedotteet Chamilo-projektista.';
+$strings['tour_admin_news_title'] = 'Uutisia LiveLMSselta';
+$strings['tour_admin_news_content'] = 'Tämä osio näyttää viimeisimmät uutiset ja tiedotteet LiveLMS-projektista.';
 
 $strings['tour_home_topbar_logo_title'] = 'Alustan logo';
 $strings['tour_home_topbar_logo_content'] = 'Tämä logo vie sinut takaisin alustan etusivulle.';

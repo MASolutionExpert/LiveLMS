@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateManifestClient;
-use Chamilo\CoreBundle\Service\Update\UpdatePreflightChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateManifestClient;
+use LiveLMS\CoreBundle\Service\Update\UpdatePreflightChecker;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -21,8 +21,8 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:preflight',
-    description: 'Run environment checks before applying a Chamilo update package.',
+    name: 'livelms:update:preflight',
+    description: 'Run environment checks before applying a LiveLMS update package.',
 )]
 final class UpdatePreflightCommand extends Command
 {
@@ -40,7 +40,7 @@ final class UpdatePreflightCommand extends Command
             ->addOption('package-path', null, InputOption::VALUE_REQUIRED, 'Local update package path used for package and disk-space checks.')
             ->setHelp(
                 <<<'HELP'
-Runs preflight checks for a Chamilo update without applying it.
+Runs preflight checks for a LiveLMS update without applying it.
 
 The command checks:
   - update directory permissions;
@@ -52,7 +52,7 @@ The command checks:
   - project metadata needed by later update stages.
 
 Example:
-  php bin/console chamilo:update:preflight /tmp/chamilo-update.json --package-path=/tmp/chamilo.zip
+  php bin/console livelms:update:preflight /tmp/livelms-update.json --package-path=/tmp/livelms.zip
 HELP
             )
         ;

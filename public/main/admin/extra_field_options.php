@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';
@@ -13,7 +13,7 @@ $type = isset($_REQUEST['type']) ? $_REQUEST['type'] : null;
 api_protect_admin_script();
 
 if ('session' === $type) {
-    $request = \Chamilo\CoreBundle\Framework\Container::getRequest();
+    $request = \LiveLMS\CoreBundle\Framework\Container::getRequest();
     $action = $request->query->getString('action');
     if (!in_array($request->getMethod(), ['GET', 'HEAD'], true) || !in_array($action, ['', 'add', 'edit'], true)) {
         http_response_code(405);

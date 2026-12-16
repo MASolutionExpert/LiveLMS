@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
 use ReflectionMethod;
@@ -18,7 +18,6 @@ final class BuyCoursesTier4CharacterizationTest extends BuyCoursesCharacterizati
     private function ensure(): void
     {
         $m = new ReflectionMethod(BuyCoursesPlugin::class, 'ensureBtcPayAccountTable');
-        $m->setAccessible(true);
         $m->invoke($this->plugin);
     }
 

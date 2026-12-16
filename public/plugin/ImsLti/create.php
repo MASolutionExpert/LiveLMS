@@ -1,8 +1,8 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\PluginBundle\ImsLti\Form\FrmAdd;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\PluginBundle\ImsLti\Form\FrmAdd;
 
 $cidReset = true;
 

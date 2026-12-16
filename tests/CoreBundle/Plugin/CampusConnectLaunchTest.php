@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Plugin;
+namespace LiveLMS\Tests\CoreBundle\Plugin;
 
-use Chamilo\PluginBundle\CampusConnect\EcsClient;
-use Chamilo\PluginBundle\CampusConnect\FederatedLaunch;
-use Chamilo\PluginBundle\CampusConnect\LaunchTicket;
+use LiveLMS\PluginBundle\CampusConnect\EcsClient;
+use LiveLMS\PluginBundle\CampusConnect\FederatedLaunch;
+use LiveLMS\PluginBundle\CampusConnect\LaunchTicket;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -25,7 +25,7 @@ require_once \dirname(__DIR__, 3).'/public/plugin/CampusConnect/src/EcsClient.ph
 
 final class CampusConnectLaunchTest extends TestCase
 {
-    private const DESTINATION = 'https://localhost:9444/local/campusconnect/chamilo_lab_launch.php';
+    private const DESTINATION = 'https://localhost:9444/local/campusconnect/livelms_lab_launch.php';
     private const NOW = 1796500000;
     private const PROOF = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
     private const HASH = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';

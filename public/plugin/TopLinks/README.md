@@ -2,13 +2,13 @@
 
 Top Links lets a platform administrator create links that are replicated as course tools in every course. These tools are shown at the top of the course tools list.
 
-## Chamilo 2 behavior
+## LiveLMS 2 behavior
 
 - The plugin is managed from the plugin list.
 - The administration page is available through the plugin `Open` action.
 - New links are replicated to existing courses.
 - New courses receive the configured links through the plugin event subscriber.
-- Links can point to an internal Chamilo path starting with `/` or to an external `http://` / `https://` URL.
+- Links can point to an internal LiveLMS path starting with `/` or to an external `http://` / `https://` URL.
 - The plugin keeps its data in the existing `toplinks_link` and `toplinks_link_rel_tool` tables.
 
 ## Technical notes

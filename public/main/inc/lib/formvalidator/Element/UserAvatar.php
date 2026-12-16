@@ -1,13 +1,13 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Class UserAvatar
  * FormValidator element to add an user avatar wrapping a hidden input with its user ID
- * Is necessary set an instance of Chamilo\CoreBundle\Entity\User as value. The exported value is the user ID.
+ * Is necessary set an instance of LiveLMS\CoreBundle\Entity\User as value. The exported value is the user ID.
  */
 class UserAvatar extends HTML_QuickForm_input
 {
@@ -45,7 +45,7 @@ class UserAvatar extends HTML_QuickForm_input
      */
     public function setValue($value)
     {
-        $this->user = !is_a($value, 'Chamilo\CoreBundle\Entity\User')
+        $this->user = !is_a($value, 'LiveLMS\CoreBundle\Entity\User')
             ? Container::getUserRepository()->find($value)
             : $value;
 

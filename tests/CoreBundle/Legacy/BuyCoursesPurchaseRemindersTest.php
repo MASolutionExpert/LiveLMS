@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Helpers\BuyCoursesPurchaseReminderHelper;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\BuyCoursesPurchaseReminderHelper;
 
 /**
  * Purchase-attempt reminders of the BuyCourses plugin (issue #2627).

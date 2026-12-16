@@ -2,15 +2,15 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CThematic;
-use Chamilo\CourseBundle\Entity\CThematicAdvance;
-use Chamilo\CourseBundle\Entity\CThematicPlan;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CThematicAdvance;
+use LiveLMS\CourseBundle\Entity\CThematicPlan;
 
 /**
  * Provides functions for thematic option inside attendance tool.

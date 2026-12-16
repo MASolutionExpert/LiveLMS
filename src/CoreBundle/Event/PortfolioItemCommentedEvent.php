@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
-use Chamilo\CoreBundle\Entity\PortfolioComment;
+use LiveLMS\CoreBundle\Entity\PortfolioComment;
 
 class PortfolioItemCommentedEvent extends AbstractEvent
 {

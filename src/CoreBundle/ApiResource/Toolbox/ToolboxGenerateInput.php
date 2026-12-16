@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Toolbox;
+namespace LiveLMS\CoreBundle\ApiResource\Toolbox;
 
 use Symfony\Component\Serializer\Attribute\Groups;
 

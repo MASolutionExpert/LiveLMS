@@ -262,8 +262,8 @@
       },
       {
         "elementSelector": ".admin-index > .admin-index__block-container:nth-of-type(11)",
-        "titleMessage": "tour_admin_chamilo_org_title",
-        "message": "tour_admin_chamilo_org_content",
+        "titleMessage": "tour_admin_livelms_org_title",
+        "message": "tour_admin_livelms_org_content",
         "position": "top"
       },
       {

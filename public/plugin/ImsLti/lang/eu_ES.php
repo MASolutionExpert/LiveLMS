@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI bezeroa';
-$strings['plugin_comment'] = 'IMS/LTI jardueren integratzeko euskarria gehitzen du, non Chamilo IMS/LTI bezero gisa jarduten duen';
+$strings['plugin_comment'] = 'IMS/LTI jardueren integratzeko euskarria gehitzen du, non LiveLMS IMS/LTI bezero gisa jarduten duen';
 $strings['enabled'] = 'Gaituta';
 $strings['client_id'] = 'Bezeroaren ID';
 $strings['client_id_help'] = 'Tresnetarako lehenetsitako bezeroaren ID. Pertsonaliza dezakezu client_id tresna bakoitzarentzat.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Oinarrizko tresnak saioetan soi
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Aldaketak esleitutako ikastaro guztietan aplikatuko dira';
 $strings['NoData'] = 'Ez dago daturik';
 $strings['LinkTarget'] = 'Esteka xedea';
-$strings['WarningLaunchUrl'] = 'LTI 1.3rentzat, Abiarazpen URL osatu daiteke geroago Chamilo kanpoko hornitzailean erregistratu ondoren. LTI 1.0 / 1.1rentzat, Abiarazpen URL beharrezkoa da oraindik.';
+$strings['WarningLaunchUrl'] = 'LTI 1.3rentzat, Abiarazpen URL osatu daiteke geroago LiveLMS kanpoko hornitzailean erregistratu ondoren. LTI 1.0 / 1.1rentzat, Abiarazpen URL beharrezkoa da oraindik.';
 $strings['Tool'] = 'Tresna';
 $strings['SelectCoursesForExternalTool'] = 'Hautatu ikastaro bat edo gehiago tresna kanpokoa gehitzeko.';
 $strings['ExternalToolWithoutResourceNode'] = 'Tresna kanpoak ez du oraindik baliabide nodoa.';

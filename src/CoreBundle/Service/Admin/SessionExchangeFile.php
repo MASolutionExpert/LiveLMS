@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Helpers\XmlEscaper;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Helpers\XmlEscaper;
 use RuntimeException;
 use SensitiveParameter;
 use SimpleXMLElement;

@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\LdapAuthenticatorHelper;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\LdapAuthenticatorHelper;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Ldap\Entry;
 

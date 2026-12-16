@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use MySpace;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class MySpaceTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -138,7 +138,7 @@ final class MySpaceTier3CharacterizationTest extends KernelTestCase
         $this->conn()->executeStatement('UPDATE user SET creator_id = ? WHERE id = ?', [$me->getId(), $mine->getId()]);
         $this->conn()->executeStatement('UPDATE user SET creator_id = ? WHERE id = ?', [$other->getId(), $theirs->getId()]);
         $this->conn()->executeStatement('UPDATE user SET creator_id = NULL WHERE id = ?', [$orphan->getId()]);
-        ChamiloSession::write('_user', ['id' => $me->getId()]);
+        LiveLMSSession::write('_user', ['id' => $me->getId()]);
 
         $errors = MySpace::get_user_creator([
             ['UserName' => 'msp3_mine'],
@@ -159,7 +159,7 @@ final class MySpaceTier3CharacterizationTest extends KernelTestCase
         $other = $this->createUser('msp3_other2');
         $theirs = $this->createUser('msp3_theirs2');
         $this->conn()->executeStatement('UPDATE user SET creator_id = ? WHERE id = ?', [$other->getId(), $theirs->getId()]);
-        ChamiloSession::write('_user', ['id' => $me->getId()]);
+        LiveLMSSession::write('_user', ['id' => $me->getId()]);
 
         $this->assertSame([], MySpace::get_user_creator([['UserName' => "x' OR '1'='1"]]));
     }

@@ -1,7 +1,7 @@
 /*
  * Decorative, client-side password castle. The score is illustrative only;
  * it does not validate passwords, replace the configured policy or transmit input.
- * Based on the existing password-castle concept in Chamilo (KEEP-inspired).
+ * Based on the existing password-castle concept in LiveLMS (KEEP-inspired).
  */
 (function () {
   'use strict';

@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'מציג הודעת ברוך הבא עם שם המ
 $strings['UserInformation'] = 'מידע על המשתמש';
 $strings['SignedInAs'] = 'מחובר לפלטפורמה';
 $strings['WelcomeUserX'] = 'ברוך הבא, %s';
-$strings['WelcomeToChamiloUserX'] = 'ברוכים הבאים ל-Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'ברוכים הבאים ל-LiveLMS %s!';

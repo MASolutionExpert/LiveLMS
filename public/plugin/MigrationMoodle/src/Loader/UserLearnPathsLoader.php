@@ -1,22 +1,22 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class UserLearnPathsLoader.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class UserLearnPathsLoader implements LoaderInterface
 {

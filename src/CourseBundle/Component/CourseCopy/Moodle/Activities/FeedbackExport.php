@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
 
 use const ENT_QUOTES;
 use const ENT_XML1;
 use const PHP_EOL;
 
 /**
- * Exports Chamilo surveys into a single Moodle "feedback" activity.
+ * Exports LiveLMS surveys into a single Moodle "feedback" activity.
  *
  * NOTE:
  * - Relies on $this->course structure injected via ActivityExport constructor.
@@ -25,7 +25,7 @@ class FeedbackExport extends ActivityExport
     /**
      * Export a survey to Moodle Feedback format.
      *
-     * @param int    $activityId survey ID in Chamilo
+     * @param int    $activityId survey ID in LiveLMS
      * @param string $exportDir  destination root for the export (course temp dir)
      * @param int    $moduleId   module ID for Moodle backup structure
      * @param int    $sectionId  target section ID within the course
@@ -35,7 +35,7 @@ class FeedbackExport extends ActivityExport
         // Prepare the activity folder: .../activities/feedback_<moduleId>
         $feedbackDir = $this->prepareActivityDirectory($exportDir, 'feedback', (int) $moduleId);
 
-        // Gather normalized survey data from Chamilo resources
+        // Gather normalized survey data from LiveLMS resources
         $surveyData = $this->getData((int) $activityId, (int) $sectionId);
 
         // Produce all required XML artifacts for Moodle backup
@@ -53,7 +53,7 @@ class FeedbackExport extends ActivityExport
     }
 
     /**
-     * Collect survey data, including questions and options, from Chamilo.
+     * Collect survey data, including questions and options, from LiveLMS.
      */
     public function getData(int $surveyId, int $sectionId): array
     {
@@ -71,7 +71,7 @@ class FeedbackExport extends ActivityExport
             $qo = (isset($q->obj) && is_object($q->obj)) ? $q->obj : $q;
 
             $rawType = (string)($qo->type ?? $qo->survey_question_type ?? '');
-            $normalizedType = $this->normalizeChamiloType($rawType);
+            $normalizedType = $this->normalizeLiveLMSType($rawType);
 
             $options = $this->normalizeOptions($qo, $normalizedType);
 
@@ -105,8 +105,8 @@ class FeedbackExport extends ActivityExport
         ];
     }
 
-    /** Converts types used multiple times in Chamilo to the 6–7 we export to Moodle. */
-    private function normalizeChamiloType(string $t): string
+    /** Converts types used multiple times in LiveLMS to the 6–7 we export to Moodle. */
+    private function normalizeLiveLMSType(string $t): string
     {
         $t = strtolower(trim($t));
         return match ($t) {

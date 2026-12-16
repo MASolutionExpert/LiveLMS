@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Ikdienas kolekcionējamu karšu sīkrīks autentif
 
 
 $strings['cardGameTitle'] = 'Kāršu spēle';
-$strings['openDeckCardGame'] = 'Jūs esat ieguvis Chamilo karti. Atklājiet šodienas gabalu, lai to atklātu.';
+$strings['openDeckCardGame'] = 'Jūs esat ieguvis LiveLMS karti. Atklājiet šodienas gabalu, lai to atklātu.';
 $strings['engageDeckCardGame'] = 'Atgriezieties katru dienu, lai atklātu jaunu gabalu.';
 $strings['cardgameloose'] = 'Šis gabals jau ir atklāts. Atgriezieties rīt, lai mēģinātu vēlreiz.';
 $strings['revealPieceCardGame'] = 'Atklāt šodienas gabalu';

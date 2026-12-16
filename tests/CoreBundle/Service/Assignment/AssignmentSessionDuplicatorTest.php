@@ -4,23 +4,23 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Assignment;
+namespace LiveLMS\Tests\CoreBundle\Service\Assignment;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationAssignment;
-use Chamilo\CourseBundle\Entity\CStudentPublicationRelUser;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationAssignment;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationRelUser;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 final class AssignmentSessionDuplicatorTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCopiesAreSessionScopedIdempotentAndNotSubmissions(): void
     {

@@ -4,30 +4,30 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Entity\CatalogueSessionRelAccessUrlRelUsergroup;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UsergroupRelUser;
-use Chamilo\CoreBundle\Entity\UserRelCourseVote;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
-use Chamilo\CoreBundle\Repository\TrackECourseAccessRepository;
-use Chamilo\CoreBundle\Repository\UserRelCourseVoteRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
 use ExtraField;
+use LiveLMS\CoreBundle\Entity\CatalogueSessionRelAccessUrlRelUsergroup;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
+use LiveLMS\CoreBundle\Entity\UserRelCourseVote;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Repository\TrackECourseAccessRepository;
+use LiveLMS\CoreBundle\Repository\UserRelCourseVoteRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use stdClass;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -71,7 +71,7 @@ class CatalogueController extends AbstractController
         return $this->json(['visits' => $count]);
     }
 
-    #[Route('/api/course-subscription-statuses', name: 'chamilo_core_catalogue_course_subscription_statuses', methods: ['GET'])]
+    #[Route('/api/course-subscription-statuses', name: 'livelms_core_catalogue_course_subscription_statuses', methods: ['GET'])]
     public function courseSubscriptionStatuses(Request $request): JsonResponse
     {
         $ids = array_values(array_filter(array_map('intval', explode(',', (string) $request->query->get('ids', '')))));
@@ -85,7 +85,7 @@ class CatalogueController extends AbstractController
         return $this->json($infoMap);
     }
 
-    #[Route('/sessions-list', name: 'chamilo_core_catalogue_sessions_list', methods: ['GET'])]
+    #[Route('/sessions-list', name: 'livelms_core_catalogue_sessions_list', methods: ['GET'])]
     public function listSessions(SettingsManager $settingsManager, ExtraFieldRepository $extraFieldRepository): JsonResponse
     {
         $user = $this->userHelper->getCurrent();
@@ -230,7 +230,7 @@ class CatalogueController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/course-extra-fields', name: 'chamilo_core_catalogue_course_extra_fields', methods: ['GET'])]
+    #[Route('/course-extra-fields', name: 'livelms_core_catalogue_course_extra_fields', methods: ['GET'])]
     public function getCourseExtraFields(SettingsManager $settingsManager): JsonResponse
     {
         $settings = $this->readCatalogueSettings($settingsManager);
@@ -310,7 +310,7 @@ class CatalogueController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/course-extra-field-values', name: 'chamilo_core_catalogue_course_extra_field_values', methods: ['GET'])]
+    #[Route('/course-extra-field-values', name: 'livelms_core_catalogue_course_extra_field_values', methods: ['GET'])]
     public function getCourseExtraFieldValues(Request $request, SettingsManager $settingsManager): JsonResponse
     {
         $ids = array_filter(array_map('intval', explode(',', (string) $request->query->get('ids', ''))));
@@ -376,7 +376,7 @@ class CatalogueController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/auto-subscribe-course/{courseId}', name: 'chamilo_core_catalogue_auto_subscribe_course', methods: ['POST'])]
+    #[Route('/auto-subscribe-course/{courseId}', name: 'livelms_core_catalogue_auto_subscribe_course', methods: ['POST'])]
     public function autoSubscribeCourse(int $courseId, SettingsManager $settings): JsonResponse
     {
         $user = $this->userHelper->getCurrent();

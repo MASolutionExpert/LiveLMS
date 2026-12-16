@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'აჩვენებს მისალმებ�
 $strings['UserInformation'] = 'მომხმარებლის ინფორმაცია';
 $strings['SignedInAs'] = 'პლატფორმაზე შესული';
 $strings['WelcomeUserX'] = 'მოგესალმებით, %s';
-$strings['WelcomeToChamiloUserX'] = 'კეთილი იყოს თქვენი მობრძანება Chamilo %s-ში!';
+$strings['WelcomeToLiveLMSUserX'] = 'კეთილი იყოს თქვენი მობრძანება LiveLMS %s-ში!';

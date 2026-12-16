@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
-use Chamilo\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
 use Database;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityRepository;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**

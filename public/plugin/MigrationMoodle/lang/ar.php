@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'استيراد من Moodle';
-$strings['plugin_comment'] = 'تنفيذ عملية استيراد من قاعدة بيانات وملفات Moodle إلى Chamilo.';
+$strings['plugin_comment'] = 'تنفيذ عملية استيراد من قاعدة بيانات وملفات Moodle إلى LiveLMS.';
 
 $strings['MoodlePassword'] = 'كلمة مرور Moodle';
 $strings['UninstallError'] = 'حدث خطأ أثناء إلغاء تثبيت الإضافة.';

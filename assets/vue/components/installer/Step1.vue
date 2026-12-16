@@ -3,16 +3,14 @@
     <img
       :alt="t('Step 1 - Installation Language')"
       class="install-icon w-36 mx-auto mb-4"
-      src="/main/install/chamilo-install.svg"
+      src="/main/install/livelms-install.svg"
     />
     <SectionHeader :title="t('Step 1 - Installation Language')" />
 
     <BaseSelect
       v-model="installerData.langIso"
       :message-text="
-        t('Cannot find your language in the list? Contact us at {0} to contribute as a translator', [
-          'info@chamilo.org',
-        ])
+        t('Cannot find your language in the list? Suggest a translation through the LiveLMS GitHub project.')
       "
       :label="t('Please select installation language')"
       :options="availableLanguages"

@@ -3,11 +3,11 @@
 declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\ExerciseEndedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\ExerciseEndedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMSSession as Session;
 
 /**
  * Exercise result

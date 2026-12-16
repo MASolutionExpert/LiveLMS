@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Framework\Container;
 /**
  * Definition of the Accessurleditsessiontourl class.
  */

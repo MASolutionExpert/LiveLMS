@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
 use DOMDocument;
 use DOMElement;

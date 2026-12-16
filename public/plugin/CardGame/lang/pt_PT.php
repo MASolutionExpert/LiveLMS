@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Widget de carta colecionável diária para utiliza
 
 
 $strings['cardGameTitle'] = 'Jogo de cartas';
-$strings['openDeckCardGame'] = 'Ganhou uma carta Chamilo. Revele a peça de hoje para a descobrir.';
+$strings['openDeckCardGame'] = 'Ganhou uma carta LiveLMS. Revele a peça de hoje para a descobrir.';
 $strings['engageDeckCardGame'] = 'Regresse todos os dias para revelar uma nova peça.';
 $strings['cardgameloose'] = 'Essa peça já foi revelada. Regresse amanhã para outra tentativa.';
 $strings['revealPieceCardGame'] = 'Revelar a peça de hoje';

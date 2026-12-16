@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookCertificateExpiryNotification;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\CertificateExpiryNotificationType;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Repository\GradebookCertificateExpiryNotificationRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateExpiryNotification;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\CertificateExpiryNotificationType;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateExpiryNotificationRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Psr\Log\LoggerInterface;
 use Throwable;
 

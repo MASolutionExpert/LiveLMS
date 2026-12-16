@@ -2,30 +2,30 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\PluginBundle\Zoom\API\Client;
-use Chamilo\PluginBundle\Zoom\API\JWTClient;
-use Chamilo\PluginBundle\Zoom\API\OAuthClient;
-use Chamilo\PluginBundle\Zoom\API\MeetingInfoGet;
-use Chamilo\PluginBundle\Zoom\API\MeetingRegistrant;
-use Chamilo\PluginBundle\Zoom\API\MeetingSettings;
-use Chamilo\PluginBundle\Zoom\API\RecordingFile;
-use Chamilo\PluginBundle\Zoom\API\RecordingList;
-use Chamilo\PluginBundle\Zoom\Meeting;
-use Chamilo\PluginBundle\Zoom\MeetingActivity;
-use Chamilo\PluginBundle\Zoom\MeetingRepository;
-use Chamilo\PluginBundle\Zoom\Recording;
-use Chamilo\PluginBundle\Zoom\RecordingRepository;
-use Chamilo\PluginBundle\Zoom\Registrant;
-use Chamilo\PluginBundle\Zoom\RegistrantRepository;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\PluginBundle\Zoom\API\Client;
+use LiveLMS\PluginBundle\Zoom\API\JWTClient;
+use LiveLMS\PluginBundle\Zoom\API\OAuthClient;
+use LiveLMS\PluginBundle\Zoom\API\MeetingInfoGet;
+use LiveLMS\PluginBundle\Zoom\API\MeetingRegistrant;
+use LiveLMS\PluginBundle\Zoom\API\MeetingSettings;
+use LiveLMS\PluginBundle\Zoom\API\RecordingFile;
+use LiveLMS\PluginBundle\Zoom\API\RecordingList;
+use LiveLMS\PluginBundle\Zoom\Meeting;
+use LiveLMS\PluginBundle\Zoom\MeetingActivity;
+use LiveLMS\PluginBundle\Zoom\MeetingRepository;
+use LiveLMS\PluginBundle\Zoom\Recording;
+use LiveLMS\PluginBundle\Zoom\RecordingRepository;
+use LiveLMS\PluginBundle\Zoom\Registrant;
+use LiveLMS\PluginBundle\Zoom\RegistrantRepository;
+use LiveLMS\CoreBundle\Entity\User;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\OptimisticLockException;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 use Doctrine\ORM\Tools\ToolsException;
 
 require_once __DIR__.'/API/Client.php';
@@ -512,7 +512,7 @@ class ZoomPlugin extends Plugin
         $em = Database::getManager();
         try {
             // No need to delete an instant meeting.
-            if (\Chamilo\PluginBundle\Zoom\API\Meeting::TYPE_INSTANT != $meeting->getMeetingInfoGet()->type) {
+            if (\LiveLMS\PluginBundle\Zoom\API\Meeting::TYPE_INSTANT != $meeting->getMeetingInfoGet()->type) {
                 $meeting->getMeetingInfoGet()->delete();
             }
 
@@ -939,7 +939,7 @@ class ZoomPlugin extends Plugin
                         foreach ($form->getSubmitValue('groupIds') as $groupId) {
                             $userIds = array_unique(array_merge($userIds, GroupManager::get_users($groupId)));
                         }
-                        $users = Database::getManager()->getRepository('ChamiloUserBundle:User')->findBy(['id' => $userIds]);
+                        $users = Database::getManager()->getRepository('LiveLMSUserBundle:User')->findBy(['id' => $userIds]);
                         $this->registerUsers($newMeeting, $users);
                         Display::addFlash(
                             Display::return_message($this->get_lang('GroupUsersWereRegistered'))
@@ -1111,7 +1111,7 @@ class ZoomPlugin extends Plugin
         }
 
         if (
-            \Chamilo\PluginBundle\Zoom\API\Meeting::TYPE_INSTANT == $meetingInfo->type
+            \LiveLMS\PluginBundle\Zoom\API\Meeting::TYPE_INSTANT == $meetingInfo->type
             || !$meeting->requiresRegistration()
         ) {
             return $meetingInfo->join_url;

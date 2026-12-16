@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension;
 use RuntimeException;
@@ -28,7 +28,7 @@ trait PluginDdlScenarioTrait
     protected static function runDdlScenario(string $scenario, string $argument = ''): array
     {
         $script = __DIR__.'/PluginDdlScenario.php';
-        exec('APP_ENV=test APP_INSTALLED=1 DATABASE_NAME=chamilo_pg_migration '.escapeshellarg(PHP_BINARY).' -d memory_limit=2G '.escapeshellarg($script).' '.escapeshellarg($scenario).('' !== $argument ? ' '.escapeshellarg($argument) : '').' 2>&1', $out, $status);
+        exec('APP_ENV=test APP_INSTALLED=1 DATABASE_NAME=livelms_pg_migration '.escapeshellarg(PHP_BINARY).' -d memory_limit=2G '.escapeshellarg($script).' '.escapeshellarg($scenario).('' !== $argument ? ' '.escapeshellarg($argument) : '').' 2>&1', $out, $status);
         $output = implode("\n", $out);
         // The updater of a plugin may render a page and exit: the report is what counts, not the exit status.
         if (1 !== preg_match('/##JSON##(.*)$/m', $output, $matches)) {

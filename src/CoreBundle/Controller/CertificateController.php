@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
 use League\Flysystem\FilesystemException;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use Mpdf\Output\Destination;
@@ -53,7 +53,7 @@ class CertificateController extends AbstractController
         private readonly string $projectDir,
     ) {}
 
-    #[Route('/index.php', name: 'chamilo_certificate_legacy_public_view', methods: ['GET'])]
+    #[Route('/index.php', name: 'livelms_certificate_legacy_public_view', methods: ['GET'])]
     public function legacyView(Request $request): Response
     {
         $certificateId = $request->query->getInt('id');
@@ -138,7 +138,7 @@ SQL,
         );
     }
 
-    #[Route('/{hash}.html', name: 'chamilo_certificate_public_view', methods: ['GET'])]
+    #[Route('/{hash}.html', name: 'livelms_certificate_public_view', methods: ['GET'])]
     public function view(string $hash, Request $request): Response
     {
         // Resolve certificate row (keeps legacy path logic working)
@@ -157,7 +157,7 @@ SQL,
         ]);
     }
 
-    #[Route('/{hash}.pdf', name: 'chamilo_certificate_public_pdf', methods: ['GET'])]
+    #[Route('/{hash}.pdf', name: 'livelms_certificate_public_pdf', methods: ['GET'])]
     public function downloadPdf(string $hash, Request $request): Response
     {
         // Resolve certificate row
@@ -188,7 +188,7 @@ SQL,
             return $html;
         }
         $url = htmlspecialchars($request->getSchemeAndHttpHost().'/certificates/verify/'.$proof->getToken(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $meta = '<meta name="chamilo-credential-verification" content="'.$url.'">';
+        $meta = '<meta name="livelms-credential-verification" content="'.$url.'">';
         $link = '<div style="font-size:10px;text-align:center"><a href="'.$url.'">Verify signed certificate credential</a></div>';
         // PDF generators do not universally retain custom metadata; include a link as well.
         if (false !== stripos($html, '</head>')) {
@@ -238,7 +238,7 @@ SQL,
     /**
      * Rewrites same-platform public asset URLs to verified local files before
      * mPDF renders the certificate. This keeps the SSRF-safe HTTP client in
-     * place while allowing images from the local Chamilo installation.
+     * place while allowing images from the local LiveLMS installation.
      */
     private function localizePublicAssetsForPdf(string $html, Request $request): string
     {

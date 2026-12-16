@@ -1,5 +1,5 @@
 <html>
-{% include "@ChamiloCore/Layout/head.html.twig" %}
+{% include "@LiveLMSCore/Layout/head.html.twig" %}
 <body>
 {% autoescape false %}
 <script>
@@ -41,7 +41,7 @@
     </div>
 {% endif %}
 
-{{ grid(grid, '@ChamiloCore/Editor/grid.html.twig') }}
+{{ grid(grid, '@LiveLMSCore/Editor/grid.html.twig') }}
 
 {% if allow_course %}
     <div class="tab-content" id="myTabContent">
@@ -56,6 +56,6 @@
 {% endif %}
 {% endautoescape %}
 
-{% include "@ChamiloCore/Layout/foot.html.twig" %}
+{% include "@LiveLMSCore/Layout/foot.html.twig" %}
 </body>
 </html>

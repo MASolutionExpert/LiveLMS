@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQuestionReportPdfService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQuestionReportPdfService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -21,7 +21,7 @@ final class ExerciseQuestionReportPdfController extends AbstractController
 
     #[Route(
         '/api/exercise/runtime/{exerciseId}/report-by-question.pdf',
-        name: 'chamilo_core_exercise_report_by_question_pdf',
+        name: 'livelms_core_exercise_report_by_question_pdf',
         requirements: ['exerciseId' => '\d+'],
         methods: ['GET']
     )]
@@ -32,7 +32,7 @@ final class ExerciseQuestionReportPdfController extends AbstractController
 
     #[Route(
         '/api/exercise/runtime/{exerciseId}/question-stats.pdf',
-        name: 'chamilo_core_exercise_question_stats_pdf',
+        name: 'livelms_core_exercise_question_stats_pdf',
         requirements: ['exerciseId' => '\d+'],
         methods: ['GET']
     )]

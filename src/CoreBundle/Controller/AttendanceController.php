@@ -2,33 +2,33 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AttendanceSignatureImage;
-use Chamilo\CoreBundle\Helpers\CourseFromRequestHelper;
-use Chamilo\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CAttendanceResult;
-use Chamilo\CourseBundle\Entity\CAttendanceResultComment;
-use Chamilo\CourseBundle\Entity\CAttendanceSheet;
-use Chamilo\CourseBundle\Entity\CAttendanceSheetLog;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Repository\CAttendanceCalendarRepository;
-use Chamilo\CourseBundle\Repository\CAttendanceRepository;
-use Chamilo\CourseBundle\Repository\CAttendanceSheetRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Endroid\QrCode\Builder\Builder;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AttendanceSignatureImage;
+use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
+use LiveLMS\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CAttendanceResult;
+use LiveLMS\CourseBundle\Entity\CAttendanceResultComment;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheet;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheetLog;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Repository\CAttendanceCalendarRepository;
+use LiveLMS\CourseBundle\Repository\CAttendanceRepository;
+use LiveLMS\CourseBundle\Repository\CAttendanceSheetRepository;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use Mpdf\Output\Destination;
@@ -65,7 +65,7 @@ class AttendanceController extends AbstractController
         private readonly CourseFromRequestHelper $courseFromRequest,
     ) {}
 
-    #[Route('/full-data', name: 'chamilo_core_attendance_get_full_data', methods: ['GET'])]
+    #[Route('/full-data', name: 'livelms_core_attendance_get_full_data', methods: ['GET'])]
     public function getFullAttendanceData(Request $request): JsonResponse
     {
         $attendanceId = (int) $request->query->get('attendanceId', '0');
@@ -86,7 +86,7 @@ class AttendanceController extends AbstractController
         return $this->json($data, 200);
     }
 
-    #[Route('/{id}/users/context', name: 'chamilo_core_get_users_with_faults', methods: ['GET'])]
+    #[Route('/{id}/users/context', name: 'livelms_core_get_users_with_faults', methods: ['GET'])]
     public function getUsersWithFaults(
         int $id,
         Request $request,
@@ -501,7 +501,7 @@ class AttendanceController extends AbstractController
         return new Response($result->getString(), 200, ['Content-Type' => $result->getMimeType()]);
     }
 
-    #[Route('/sheet/save', name: 'chamilo_core_attendance_sheet_save', methods: ['POST'])]
+    #[Route('/sheet/save', name: 'livelms_core_attendance_sheet_save', methods: ['POST'])]
     public function saveAttendanceSheet(
         Request $request,
         UserRepository $userRepository,
@@ -665,7 +665,7 @@ class AttendanceController extends AbstractController
         ]);
     }
 
-    #[Route('/sign-self', name: 'chamilo_core_attendance_sign_self', methods: ['POST'])]
+    #[Route('/sign-self', name: 'livelms_core_attendance_sign_self', methods: ['POST'])]
     public function signSelf(
         Request $request,
         CAttendanceSheetRepository $sheetRepository,
@@ -716,7 +716,7 @@ class AttendanceController extends AbstractController
         return $this->json(['message' => $this->translator->trans('Signature saved successfully')]);
     }
 
-    #[Route('/validate-self', name: 'chamilo_core_attendance_validate_self', methods: ['POST'])]
+    #[Route('/validate-self', name: 'livelms_core_attendance_validate_self', methods: ['POST'])]
     public function validateSelf(
         Request $request,
         CAttendanceSheetRepository $sheetRepository,

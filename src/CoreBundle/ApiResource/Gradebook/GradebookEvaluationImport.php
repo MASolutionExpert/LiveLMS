@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Gradebook;
+namespace LiveLMS\CoreBundle\ApiResource\Gradebook;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -14,7 +14,7 @@ use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\State\Gradebook\GradebookEvaluationImportProcessor;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookEvaluationImportProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

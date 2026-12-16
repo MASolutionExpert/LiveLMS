@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Øving fokusert';
-$strings['plugin_comment'] = 'Vis ein melding for å gå tilbake til øvinga når brukaren forlèt Chamilo-vindauge/fane.';
+$strings['plugin_comment'] = 'Vis ein melding for å gå tilbake til øvinga når brukaren forlèt LiveLMS-vindauge/fane.';
 
 $strings['tool_enable'] = 'Aktiver verktøy';
 $strings['enable_time_limit'] = 'Aktiver tidsgrense';

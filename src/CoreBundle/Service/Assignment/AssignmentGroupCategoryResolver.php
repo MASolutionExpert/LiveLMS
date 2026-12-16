@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Assignment;
+namespace LiveLMS\CoreBundle\Service\Assignment;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\CourseBundle\Repository\CGroupCategoryRepository;
-use Chamilo\CourseBundle\Repository\CGroupRepository;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\CourseBundle\Repository\CGroupCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CGroupRepository;
 
 final readonly class AssignmentGroupCategoryResolver
 {

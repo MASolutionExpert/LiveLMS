@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use League\Flysystem\FilesystemException;
 
 require_once __DIR__.'/../../0_dal/dal.global_lib.php';

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -15,10 +15,10 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\State\CBlogAssignAuthorProcessor;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\State\CBlogAssignAuthorProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(
@@ -30,7 +30,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
             processor: CBlogAssignAuthorProcessor::class
         ),
         new Patch(security: "(object.getBlog() != null and is_granted('EDIT', object.getBlog().resourceNode)) or (object.getAuthor() != null and object.getAuthor() === user and object.getBlog() != null and is_granted('VIEW', object.getBlog().resourceNode))"),
-        new Delete(security: '(object.getBlog() != null and is_granted(\'DELETE\', object.getBlog()."resourceNode")) or (object.getAuthor() != null and object.getAuthor() === user and object.getBlog() != null and is_granted(\'VIEW\', object.getBlog()."resourceNode"))'),
+        new Delete(security: '(object.getBlog() != null and is_granted(\'DELETE\', object.getBlog().resourceNode)) or (object.getAuthor() != null and object.getAuthor() === user and object.getBlog() != null and is_granted(\'VIEW\', object.getBlog().resourceNode))'),
     ],
     normalizationContext: ['groups' => ['blog_comment:read']],
     denormalizationContext: ['groups' => ['blog_comment:write']],

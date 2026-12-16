@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Security;
+namespace LiveLMS\Tests\CoreBundle\Service\Security;
 
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -16,7 +16,7 @@ final class AtRestCryptoTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir().'/chamilo-at-rest-'.bin2hex(random_bytes(8));
+        $this->directory = sys_get_temp_dir().'/livelms-at-rest-'.bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->directory.'/var', 0700, true));
     }
 
@@ -74,11 +74,11 @@ final class AtRestCryptoTest extends TestCase
     public function testUnsupportedVersionFailsClosed(): void
     {
         $crypto = $this->initializedCrypto();
-        self::assertTrue($crypto->isEncrypted('chamilo-encrypted:v2:anything'));
+        self::assertTrue($crypto->isEncrypted('livelms-encrypted:v2:anything'));
         self::assertFalse($crypto->isEncrypted('Plain biography'));
 
         $this->expectException(RuntimeException::class);
-        $crypto->decrypt('chamilo-encrypted:v2:anything', 'test');
+        $crypto->decrypt('livelms-encrypted:v2:anything', 'test');
     }
 
     public function testMissingKeyFailsWithoutGeneratingReplacement(): void

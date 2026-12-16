@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingQueryService;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingQueryService;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -20,7 +20,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class GlobalReportingScopeTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private const TEACHER = 1;

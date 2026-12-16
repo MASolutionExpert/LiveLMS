@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security\Authenticator\Cas;
+namespace LiveLMS\Tests\CoreBundle\Security\Authenticator\Cas;
 
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 

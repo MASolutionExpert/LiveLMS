@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service;
+namespace LiveLMS\CoreBundle\Service;
 
 use InvalidArgumentException;
 

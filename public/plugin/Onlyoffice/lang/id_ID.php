@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Konektor ONLYOFFICE memungkinkan Anda melihat, mengedit, dan berkolaborasi pada dokumen teks, spreadsheet, dan presentasi dalam Chamilo menggunakan ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'Konektor ONLYOFFICE memungkinkan Anda melihat, mengedit, dan berkolaborasi pada dokumen teks, spreadsheet, dan presentasi dalam LiveLMS menggunakan ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Aktifkan';
 $strings['document_server_url'] = 'Alamat ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Kunci rahasia (kosongkan untuk menonaktifkan)';

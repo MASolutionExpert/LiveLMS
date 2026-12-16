@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Service\LearningPath\ScormPackageImporter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Component\CourseCopy\Course as LegacyCourse;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\LearnpathMetaExport;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormPackageImporter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course as LegacyCourse;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\LearnpathMetaExport;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionProperty;
 use stdClass;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -31,14 +31,14 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use ZipArchive;
 
 /**
- * A SCORM learning path only runs from its package, which Chamilo 2 keeps as an asset of the learning
+ * A SCORM learning path only runs from its package, which LiveLMS 2 keeps as an asset of the learning
  * path. A course export must carry that package, and a course import or copy must attach it again:
  * a learning path restored without it fails with "The SCORM package asset is missing" as soon as a
  * learner opens it, so the import leaves such a learning path out and reports it instead.
  */
 final class ScormPackageCourseTransferTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * No learning path of the test database has this id, so no lookup falls back to a local one.
@@ -246,7 +246,7 @@ final class ScormPackageCourseTransferTest extends KernelTestCase
     }
 
     /**
-     * The shape MoodleImport gives a SCORM learning path read from the Chamilo sidecars.
+     * The shape MoodleImport gives a SCORM learning path read from the LiveLMS sidecars.
      */
     private function backupWithScormLearningPath(Course $course, string $zip, int $sourceLpId = self::SOURCE_LP_ID): LegacyCourse
     {

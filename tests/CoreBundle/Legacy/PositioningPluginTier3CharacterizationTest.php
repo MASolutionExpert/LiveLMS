@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use PDO;
 use Positioning;
@@ -25,7 +25,7 @@ final class PositioningPluginTier3CharacterizationTest extends PluginCharacteriz
             'mysql:host=%s;port=%s;dbname=%s',
             $_SERVER['DATABASE_HOST'] ?? '127.0.0.1',
             $_SERVER['DATABASE_PORT'] ?? '3306',
-            ($_SERVER['DATABASE_NAME'] ?? 'chamilo').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
+            ($_SERVER['DATABASE_NAME'] ?? 'livelms').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
         );
         $pdo = new PDO($dsn, $_SERVER['DATABASE_USER'] ?? 'root', $_SERVER['DATABASE_PASSWORD'] ?? '');
         $pdo->exec(

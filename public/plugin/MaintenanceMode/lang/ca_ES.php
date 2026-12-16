@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Mode de manteniment';
-$strings['plugin_comment'] = 'Posar Chamilo en mode de manteniment';
+$strings['plugin_comment'] = 'Posar LiveLMS en mode de manteniment';
 
 $strings['IPAdmin'] = "IP de l'administrador";
 $strings['MaintenanceModeIsOff'] = 'El mode de manteniment està desactivat';

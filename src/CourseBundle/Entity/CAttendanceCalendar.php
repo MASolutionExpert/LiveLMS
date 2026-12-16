@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
@@ -14,13 +14,13 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Filter\CidFilter;
-use Chamilo\CoreBundle\Filter\SidFilter;
-use Chamilo\CoreBundle\State\RoomAssignmentStateProcessor;
 use DateTime;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Filter\CidFilter;
+use LiveLMS\CoreBundle\Filter\SidFilter;
+use LiveLMS\CoreBundle\State\RoomAssignmentStateProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

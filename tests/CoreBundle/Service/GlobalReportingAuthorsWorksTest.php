@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingContext;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -26,8 +26,8 @@ use const SORT_STRING;
  */
 final class GlobalReportingAuthorsWorksTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
     use ReportingResourceFixturesTrait;
 

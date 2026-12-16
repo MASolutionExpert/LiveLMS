@@ -128,7 +128,7 @@
   "Edition findwords": "편집 단어찾기",
   "Edition markwords": "편집 단어표시",
   "Edition sorttheparagraphs": "편집 단락정렬",
-  "tpl_demo_content_note": "이것은 Chamilo Studio의 데모 콘텐츠입니다. 개발 시 이 파일을 편집하지 말고, 대신 수정하여 이름을 변경하세요.",
+  "tpl_demo_content_note": "이것은 LiveLMS Studio의 데모 콘텐츠입니다. 개발 시 이 파일을 편집하지 말고, 대신 수정하여 이름을 변경하세요.",
   "tpl_start": "시작",
   "tpl_put_your_title_here": "여기에 제목을 입력하세요",
   "tpl_title_a": "제목 A",

@@ -1,7 +1,7 @@
 {
-  "name": "chamilo",
-  "version": "2.0.0",
-  "description": "E-learning and collaboration software",
+  "name": "livelms",
+  "version": "0.1.0",
+  "description": "LiveLMS — a PostgreSQL-first learning management platform",
   "scripts": {
     "dev-server": "encore dev-server",
     "dev": "encore dev",
@@ -61,7 +61,7 @@
     "easy-pie-chart": "^2.1.7",
     "easytimer.js": "^1.3.2",
     "flag-icons": "^6.15.0",
-    "free-jqgrid": "git+https://github.com/chamilo/jqGrid.git#bs4",
+    "free-jqgrid": "4.15.5",
     "full-icu": "^1.6.0",
     "highlight.js": "^11.12.0",
     "hljs": "^6.2.3",

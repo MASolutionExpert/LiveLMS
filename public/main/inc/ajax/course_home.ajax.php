@@ -6,7 +6,7 @@
 /**
  * Responses to AJAX calls.
  */
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 $action = $_GET['a'];
 

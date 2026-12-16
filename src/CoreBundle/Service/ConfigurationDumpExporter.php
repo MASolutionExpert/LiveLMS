@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service;
+namespace LiveLMS\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelPlugin;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelPlugin;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
 
 use const DATE_ATOM;
 
@@ -101,7 +101,7 @@ final readonly class ConfigurationDumpExporter
         usort($pluginDump, static fn (array $a, array $b): int => strcmp((string) $a['name'], (string) $b['name']));
 
         return [
-            'format' => 'chamilo-configuration-dump',
+            'format' => 'livelms-configuration-dump',
             'version' => 1,
             'exported_at' => (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format(DATE_ATOM),
             'scope' => 'current_access_url_only',

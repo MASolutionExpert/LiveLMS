@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\LearningPath;
+namespace LiveLMS\CoreBundle\State\LearningPath;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathEndedEvent;
-use Chamilo\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathEndedEvent;
+use LiveLMS\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final readonly class LearningPathRuntimeProgressManager
@@ -502,7 +502,7 @@ final readonly class LearningPathRuntimeProgressManager
 
     private function isGenericScormContentMaker(string $contentMaker): bool
     {
-        return \in_array(strtolower(trim($contentMaker)), ['', 'scorm', 'chamilo'], true);
+        return \in_array(strtolower(trim($contentMaker)), ['', 'scorm', 'livelms'], true);
     }
 
     /**

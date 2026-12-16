@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\Forum;
+namespace LiveLMS\CoreBundle\ApiResource\Forum;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Forum\ForumGradingOptionsProvider;
+use LiveLMS\CoreBundle\State\Forum\ForumGradingOptionsProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

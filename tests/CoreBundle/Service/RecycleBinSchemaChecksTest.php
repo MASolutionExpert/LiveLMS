@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptRecycleBin;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathTrackingRecycleBin;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Types\Types;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptRecycleBin;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathTrackingRecycleBin;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -23,7 +23,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class RecycleBinSchemaChecksTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {

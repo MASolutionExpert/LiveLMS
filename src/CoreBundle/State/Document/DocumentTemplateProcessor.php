@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State\Document;
+namespace LiveLMS\CoreBundle\State\Document;
 
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Service\Document\DocumentTemplateManager;
+use LiveLMS\CoreBundle\Service\Document\DocumentTemplateManager;
 
 /** @implements ProcessorInterface<mixed, void> */
 final readonly class DocumentTemplateProcessor implements ProcessorInterface

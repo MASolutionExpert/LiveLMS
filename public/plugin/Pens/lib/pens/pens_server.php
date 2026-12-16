@@ -25,7 +25,7 @@
  * @licence http://www.gnu.org/licenses/gpl.txt
  */
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
 require_once __DIR__.'/pens_controller.php';

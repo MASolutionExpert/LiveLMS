@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videoconferință';
-$strings['plugin_comment'] = 'Adăugați o sală de videoconferință într-un curs Chamilo folosind BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Adăugați o sală de videoconferință într-un curs LiveLMS folosind BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Videoconferință';
 $strings['MeetingOpened'] = 'Întâlnire deschisă';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Acesta este numele serverului unde rulează serverul dv
 Poate fi localhost, o adresă IP (ex. http://192.168.13.54) sau un nume de domeniu (ex. http://my.video.com).';
 
 $strings['salt'] = 'Sare BigBlueButton';
-$strings['salt_help'] = 'Aceasta este cheia de securitate a serverului dvs. BigBlueButton, care va permite serverului să autentifice instalarea Chamilo. Consultați documentația BigBlueButton pentru a o localiza. Încercați bbb-conf --salt';
+$strings['salt_help'] = 'Aceasta este cheia de securitate a serverului dvs. BigBlueButton, care va permite serverului să autentifice instalarea LiveLMS. Consultați documentația BigBlueButton pentru a o localiza. Încercați bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Mesaj de bun venit';
 $strings['enable_global_conference'] = 'Activați conferința globală';

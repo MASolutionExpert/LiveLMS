@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

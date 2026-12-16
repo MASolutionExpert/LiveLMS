@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Plugin as PluginEntity;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Entity\XApiLrsAuth;
-use Chamilo\CoreBundle\Entity\XApiToolLaunch;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
-use Chamilo\CourseBundle\Entity\CTool;
+use LiveLMS\CoreBundle\Entity\Plugin as PluginEntity;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Entity\XApiLrsAuth;
+use LiveLMS\CoreBundle\Entity\XApiToolLaunch;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\Driver\SimplifiedXmlDriver;
 use Doctrine\ORM\ORMException;
@@ -39,7 +39,7 @@ class XApiPlugin extends Plugin
     public const STATE_LAST_LAUNCH = 'last_launch';
 
     // User name of the per-launch credentials given to TinCan content for the platform LRS.
-    public const LAUNCH_AUTH_USER = 'chamilo-launch';
+    public const LAUNCH_AUTH_USER = 'livelms-launch';
     private const LAUNCH_AUTH_TTL = 86400;
 
     public $isAdminPlugin = true;
@@ -809,7 +809,7 @@ class XApiPlugin extends Plugin
             // The content receives these credentials in its URL, so the platform LRS gets ones limited to this
             // launch. An external LRS is not ours to scope: it keeps the credentials configured for it. The
             // platform LRS can be reached through another host name, so its own credentials are never handed out.
-            $queryData['auth'] = $this->isLocalChamiloUrl($lrsUrl)
+            $queryData['auth'] = $this->isLocalLiveLMSUrl($lrsUrl)
                 || $this->isPlatformLrsCredential((string) $lrsAuthUsername, (string) $lrsAuthPassword)
                 ? self::createLaunchAuthorization(
                     (array) json_decode($actorJson, true),
@@ -835,8 +835,8 @@ class XApiPlugin extends Plugin
 
         $finalUrl = $this->appendQueryToUrl($launchUrl, $queryData);
 
-        // When the AU URL is local to Chamilo, preserve the course/session context.
-        if ($this->isLocalChamiloUrl($launchUrl)) {
+        // When the AU URL is local to LiveLMS, preserve the course/session context.
+        if ($this->isLocalLiveLMSUrl($launchUrl)) {
             $finalUrl = $this->appendQueryToUrl($finalUrl, $courseContext);
         }
 
@@ -884,7 +884,7 @@ class XApiPlugin extends Plugin
     }
 
     /**
-     * Build the current Chamilo course context query params.
+     * Build the current LiveLMS course context query params.
      */
     private function getCourseContextQuery(): array
     {
@@ -926,9 +926,9 @@ class XApiPlugin extends Plugin
     }
 
     /**
-     * Detect whether the launch URL points to this Chamilo instance.
+     * Detect whether the launch URL points to this LiveLMS instance.
      */
-    private function isLocalChamiloUrl(string $url): bool
+    private function isLocalLiveLMSUrl(string $url): bool
     {
         $url = trim($url);
 
@@ -1336,7 +1336,7 @@ class XApiPlugin extends Plugin
 
         return $em->createQuery(
             'SELECT ct
-             FROM Chamilo\CourseBundle\Entity\CTool ct
+             FROM LiveLMS\CourseBundle\Entity\CTool ct
              LEFT JOIN ct.tool t
              WHERE ct.course = :course
                AND ct.session IS NULL

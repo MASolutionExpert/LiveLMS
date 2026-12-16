@@ -4,61 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\CourseRequest;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseCatalogueHelper;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Helpers\CourseStudentInfoHelper;
-use Chamilo\CoreBundle\Helpers\RoomAccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\LegalRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
-use Chamilo\CoreBundle\Repository\TagRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\CourseBundle\Controller\ToolBaseController;
-use Chamilo\CourseBundle\Entity\CBlog;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\CourseBundle\Entity\CThematicAdvance;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\CourseBundle\Repository\CCourseDescriptionRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\CourseBundle\Repository\CShortcutRepository;
-use Chamilo\CourseBundle\Repository\CThematicRepository;
-use Chamilo\CourseBundle\Repository\CToolRepository;
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
-use Chamilo\CourseBundle\Settings\SettingsFormFactory;
-use Chamilo\LtiBundle\Entity\ExternalTool;
 use CourseManager;
 use DateTimeInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -70,6 +17,59 @@ use ExtraFieldValue;
 use Graphp\GraphViz\GraphViz;
 use IntlDateFormatter;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\CourseRequest;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseCatalogueHelper;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Helpers\CourseStudentInfoHelper;
+use LiveLMS\CoreBundle\Helpers\RoomAccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\LegalRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
+use LiveLMS\CoreBundle\Repository\TagRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\CourseBundle\Controller\ToolBaseController;
+use LiveLMS\CourseBundle\Entity\CBlog;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\CourseBundle\Entity\CThematicAdvance;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\CourseBundle\Repository\CCourseDescriptionRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\CourseBundle\Repository\CShortcutRepository;
+use LiveLMS\CourseBundle\Repository\CThematicRepository;
+use LiveLMS\CourseBundle\Repository\CToolRepository;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
+use LiveLMS\CourseBundle\Settings\SettingsFormFactory;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use RuntimeException;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -121,7 +121,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{cid}/checkLegal.json', name: 'chamilo_core_course_check_legal_json')]
+    #[Route('/{cid}/checkLegal.json', name: 'livelms_core_course_check_legal_json')]
     public function checkTermsAndConditionJson(
         Request $request,
         LegalRepository $legalTermsRepo,
@@ -205,7 +205,7 @@ class CourseController extends ToolBaseController
         return new JsonResponse($responseData);
     }
 
-    #[Route('/{cid}/home.json', name: 'chamilo_core_course_home_json')]
+    #[Route('/{cid}/home.json', name: 'livelms_core_course_home_json')]
     public function indexJson(
         Request $request,
         CShortcutRepository $shortcutRepository,
@@ -338,7 +338,7 @@ class CourseController extends ToolBaseController
                 && $pluginConfiguration
                 && $pluginConfiguration->isActive();
 
-            $topLinksRelationClass = 'Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelShortcut';
+            $topLinksRelationClass = 'LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelShortcut';
             $topLinksEntityPath = \dirname(__DIR__, 3).'/public/plugin/TopLinks/src/Entity/TopLinkRelShortcut.php';
             $topLinksRepositoryPath = \dirname(__DIR__, 3).'/public/plugin/TopLinks/src/Entity/Repository/TopLinkRelShortcutRepository.php';
 
@@ -625,7 +625,7 @@ class CourseController extends ToolBaseController
         );
     }
 
-    #[Route('/{cid}/thematic_progress.json', name: 'chamilo_core_course_thematic_progress_json', methods: ['GET'])]
+    #[Route('/{cid}/thematic_progress.json', name: 'livelms_core_course_thematic_progress_json', methods: ['GET'])]
     public function thematicProgressJson(
         Request $request,
         CThematicRepository $thematicRepository,
@@ -789,7 +789,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{courseId}/next-course', name: 'chamilo_course_next_course')]
+    #[Route('/{courseId}/next-course', name: 'livelms_course_next_course')]
     public function getNextCourse(
         int $courseId,
         Request $request,
@@ -857,7 +857,7 @@ class CourseController extends ToolBaseController
     /**
      * Redirects the page to a tool, following the tools settings.
      */
-    #[Route('/{cid}/tool/{toolName}', name: 'chamilo_core_course_redirect_tool')]
+    #[Route('/{cid}/tool/{toolName}', name: 'livelms_core_course_redirect_tool')]
     public function redirectTool(
         Request $request,
         string $toolName,
@@ -904,7 +904,7 @@ class CourseController extends ToolBaseController
     /**
      * Edit configuration with given namespace.
      */
-    #[Route('/{course}/settings/{namespace}', name: 'chamilo_core_course_settings')]
+    #[Route('/{course}/settings/{namespace}', name: 'livelms_core_course_settings')]
     public function updateSettings(
         Request $request,
         #[MapEntity(expr: 'repository.find(course)')]
@@ -964,7 +964,7 @@ class CourseController extends ToolBaseController
         $schemas = $manager->getSchemas();
 
         return $this->render(
-            '@ChamiloCore/Course/settings.html.twig',
+            '@LiveLMSCore/Course/settings.html.twig',
             [
                 'course' => $course,
                 'schemas' => $schemas,
@@ -974,7 +974,7 @@ class CourseController extends ToolBaseController
         );
     }
 
-    #[Route('/{id}/about', name: 'chamilo_core_course_about')]
+    #[Route('/{id}/about', name: 'livelms_core_course_about')]
     public function about(
         Course $course,
         IllustrationRepository $illustrationRepository,
@@ -1145,7 +1145,7 @@ class CourseController extends ToolBaseController
         $htmlHeadXtra[] = $metaInfo;
         $htmlHeadXtra[] = api_get_asset('readmore-js/readmore.js');
 
-        return $this->render('@ChamiloCore/Course/about.html.twig', $params);
+        return $this->render('@LiveLMSCore/Course/about.html.twig', $params);
     }
 
     private function canViewCatalogueRoomFloorPlan(
@@ -1297,25 +1297,25 @@ class CourseController extends ToolBaseController
      * Short direct link to a course: /course/{cid} redirects to the course home (no session).
      * Access control is still enforced by the course home route it redirects to.
      */
-    #[Route('/{cid}', name: 'chamilo_core_course_direct', requirements: ['cid' => '\d+'], methods: ['GET'])]
+    #[Route('/{cid}', name: 'livelms_core_course_direct', requirements: ['cid' => '\d+'], methods: ['GET'])]
     public function direct(int $cid): RedirectResponse
     {
         if (null === $this->em->find(Course::class, $cid)) {
             throw $this->createNotFoundException('Course does not exist');
         }
 
-        return $this->redirectToRoute('chamilo_core_course_home', ['cid' => $cid, 'sid' => 0]);
+        return $this->redirectToRoute('livelms_core_course_home', ['cid' => $cid, 'sid' => 0]);
     }
 
-    #[Route('/{id}/welcome', name: 'chamilo_core_course_welcome')]
+    #[Route('/{id}/welcome', name: 'livelms_core_course_welcome')]
     public function welcome(Course $course): Response
     {
-        return $this->render('@ChamiloCore/Course/welcome.html.twig', [
+        return $this->render('@LiveLMSCore/Course/welcome.html.twig', [
             'course' => $course,
         ]);
     }
 
-    #[Route('/check-enrollments', name: 'chamilo_core_check_enrollments', methods: ['GET'])]
+    #[Route('/check-enrollments', name: 'livelms_core_check_enrollments', methods: ['GET'])]
     public function checkEnrollments(Request $request, EntityManagerInterface $em, SettingsManager $settingsManager): JsonResponse
     {
         $user = $this->userHelper->getCurrent();
@@ -1343,7 +1343,7 @@ class CourseController extends ToolBaseController
         ]);
     }
 
-    #[Route('/search_templates', name: 'chamilo_core_course_search_templates')]
+    #[Route('/search_templates', name: 'livelms_core_course_search_templates')]
     public function searchCourseTemplates(
         Request $request,
         AccessUrlHelper $accessUrlUtil,
@@ -1396,7 +1396,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/create', name: 'chamilo_core_course_create', methods: ['POST'])]
+    #[Route('/create', name: 'livelms_core_course_create', methods: ['POST'])]
     public function createCourse(
         Request $request,
         TranslatorInterface $translator,
@@ -1880,7 +1880,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/create-capability', name: 'chamilo_core_course_create_capability', methods: ['GET'])]
+    #[Route('/create-capability', name: 'livelms_core_course_create_capability', methods: ['GET'])]
     public function createCourseCapability(
         TranslatorInterface $translator,
         CourseHelper $courseHelper,
@@ -2046,7 +2046,7 @@ class CourseController extends ToolBaseController
         }
     }
 
-    #[Route('/{id}/getAutoLaunchExerciseId', name: 'chamilo_core_course_get_auto_launch_exercise_id', methods: ['GET'])]
+    #[Route('/{id}/getAutoLaunchExerciseId', name: 'livelms_core_course_get_auto_launch_exercise_id', methods: ['GET'])]
     public function getAutoLaunchExerciseId(
         Request $request,
         Course $course,
@@ -2068,7 +2068,7 @@ class CourseController extends ToolBaseController
         return new JsonResponse(['exerciseId' => $autoLaunchExerciseId], Response::HTTP_OK);
     }
 
-    #[Route('/{id}/getAutoLaunchLPId', name: 'chamilo_core_course_get_auto_launch_lp_id', methods: ['GET'])]
+    #[Route('/{id}/getAutoLaunchLPId', name: 'livelms_core_course_get_auto_launch_lp_id', methods: ['GET'])]
     public function getAutoLaunchLPId(
         Request $request,
         Course $course,
@@ -2091,7 +2091,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{cid}/student-info.json', name: 'chamilo_core_course_student_info_json', methods: ['GET'])]
+    #[Route('/{cid}/student-info.json', name: 'livelms_core_course_student_info_json', methods: ['GET'])]
     public function studentInfoJson(
         Request $request,
         #[MapEntity(expr: 'repository.find(cid)')]
@@ -2131,7 +2131,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/student-info-batch.json', name: 'chamilo_core_course_student_info_batch_json', methods: ['POST'])]
+    #[Route('/student-info-batch.json', name: 'livelms_core_course_student_info_batch_json', methods: ['POST'])]
     public function studentInfoBatchJson(
         Request $request,
         CourseStudentInfoHelper $studentInfoHelper
@@ -2225,7 +2225,7 @@ class CourseController extends ToolBaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{cid}/new-content-tools.json', name: 'chamilo_core_course_new_content_tools_json', methods: ['GET'])]
+    #[Route('/{cid}/new-content-tools.json', name: 'livelms_core_course_new_content_tools_json', methods: ['GET'])]
     public function newContentToolsJson(
         Request $request,
         #[MapEntity(expr: 'repository.find(cid)')]

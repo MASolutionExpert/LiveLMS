@@ -2,17 +2,17 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\CourseBundle\Repository\CShortcutRepository;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Entity\LineItem;
-use Chamilo\LtiBundle\Entity\Platform;
-use Chamilo\LtiBundle\Entity\Token;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\CourseBundle\Repository\CShortcutRepository;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\LineItem;
+use LiveLMS\LtiBundle\Entity\Platform;
+use LiveLMS\LtiBundle\Entity\Token;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 use Firebase\JWT\JWK;
 
 /**

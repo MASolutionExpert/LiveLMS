@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use DocumentManager;
 use Exception;
 use FillBlanks;
@@ -958,7 +958,7 @@ class QuizExport extends ActivityExport
             return ['content' => '', 'files' => []];
         }
 
-        $fileExport = new \Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\FileExport($this->course);
+        $fileExport = new \LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\FileExport($this->course);
         $files = [];
         $seenDocIds = [];
 
@@ -989,7 +989,7 @@ class QuizExport extends ActivityExport
                 'component' => 'question',
                 'filearea' => $fileArea,
                 'itemid' => $itemId,
-                'filepath' => $this->buildQuestionPluginFileDirectoryFromChamiloDocumentPath($docPath),
+                'filepath' => $this->buildQuestionPluginFileDirectoryFromLiveLMSDocumentPath($docPath),
                 'documentpath' => 'document/'.ltrim($docPath, '/'),
                 'filename' => $filename,
                 'userid' => $adminId,
@@ -1110,19 +1110,19 @@ class QuizExport extends ActivityExport
             return $url;
         }
 
-        return '@@PLUGINFILE@@'.$this->buildQuestionPluginFilePathFromChamiloDocumentPath($documentPath);
+        return '@@PLUGINFILE@@'.$this->buildQuestionPluginFilePathFromLiveLMSDocumentPath($documentPath);
     }
 
     /**
-     * Build the pluginfile directory path from a Chamilo document path.
+     * Build the pluginfile directory path from a LiveLMS document path.
      *
      * Example:
      * - /folder/image.jpg -> /folder/
      * - image.jpg         -> /
      */
-    private function buildQuestionPluginFileDirectoryFromChamiloDocumentPath(string $documentPath): string
+    private function buildQuestionPluginFileDirectoryFromLiveLMSDocumentPath(string $documentPath): string
     {
-        $relative = $this->stripChamiloDocumentPrefix($documentPath);
+        $relative = $this->stripLiveLMSDocumentPrefix($documentPath);
         $relative = ltrim(str_replace('\\', '/', $relative), '/');
 
         $dir = dirname($relative);
@@ -1136,9 +1136,9 @@ class QuizExport extends ActivityExport
     /**
      * Build the pluginfile full path used in question HTML.
      */
-    private function buildQuestionPluginFilePathFromChamiloDocumentPath(string $documentPath): string
+    private function buildQuestionPluginFilePathFromLiveLMSDocumentPath(string $documentPath): string
     {
-        $relative = $this->stripChamiloDocumentPrefix($documentPath);
+        $relative = $this->stripLiveLMSDocumentPrefix($documentPath);
         $relative = ltrim(str_replace('\\', '/', $relative), '/');
 
         return '/'.$relative;
@@ -1396,9 +1396,9 @@ class QuizExport extends ActivityExport
     }
 
     /**
-     * Remove the internal Chamilo document prefix from a path.
+     * Remove the internal LiveLMS document prefix from a path.
      */
-    private function stripChamiloDocumentPrefix(string $path): string
+    private function stripLiveLMSDocumentPrefix(string $path): string
     {
         $path = str_replace('\\', '/', trim($path));
 

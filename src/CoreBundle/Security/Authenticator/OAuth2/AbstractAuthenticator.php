@@ -4,17 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authenticator\OAuth2;
+namespace LiveLMS\CoreBundle\Security\Authenticator\OAuth2;
 
-use Chamilo\CoreBundle\Controller\SecurityController;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\FederatedIdentityHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\LoginRedirectResolver;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
@@ -22,6 +13,15 @@ use KnpU\OAuth2ClientBundle\Client\OAuth2ClientInterface;
 use KnpU\OAuth2ClientBundle\Security\Authenticator\OAuth2Authenticator;
 use KnpU\OAuth2ClientBundle\Security\Exception\InvalidStateAuthenticationException;
 use League\OAuth2\Client\Token\AccessToken;
+use LiveLMS\CoreBundle\Controller\SecurityController;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\FederatedIdentityHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\LoginRedirectResolver;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LogicException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -46,7 +46,7 @@ abstract class AbstractAuthenticator extends OAuth2Authenticator implements Auth
      *
      * @see SecurityController::loginTwoFactor()
      */
-    public const string PENDING_2FA_SESSION_KEY = '_chamilo_oauth2_pending_2fa';
+    public const string PENDING_2FA_SESSION_KEY = '_livelms_oauth2_pending_2fa';
 
     /**
      * Seconds the user has to enter the TOTP code after the provider sent them back.
@@ -230,7 +230,7 @@ abstract class AbstractAuthenticator extends OAuth2Authenticator implements Auth
         );
 
         $response = new RedirectResponse(
-            $this->router->generate('chamilo.oauth2_'.$this->providerName.'_start')
+            $this->router->generate('livelms.oauth2_'.$this->providerName.'_start')
         );
         $response->headers->setCookie(
             Cookie::create($cookieName)

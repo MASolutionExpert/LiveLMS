@@ -1,10 +1,10 @@
-{% extends '@ChamiloPage/base_layout.html.twig' %}
+{% extends '@LiveLMSPage/base_layout.html.twig' %}
 
 {% block page_content %}
     {% autoescape false %}
 
         {% if show_welcome_course %}
-            {% include '@ChamiloCore/Layout/welcome_to_course.html.twig' %}
+            {% include '@LiveLMSCore/Layout/welcome_to_course.html.twig' %}
         {% endif %}
 
         {% if html_courses is not empty or html_sessions is not empty %}

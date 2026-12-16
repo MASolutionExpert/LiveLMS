@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videoneuvottelu';
-$strings['plugin_comment'] = 'Lisää videoneuvotteluhuone Chamilo-kurssille käyttäen BigBlueButtonia (BBB)';
+$strings['plugin_comment'] = 'Lisää videoneuvotteluhuone LiveLMS-kurssille käyttäen BigBlueButtonia (BBB)';
 
 $strings['Videoconference'] = 'Videoneuvottelu';
 $strings['MeetingOpened'] = 'Kokous avattu';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Tämä on palvelimen nimi, jossa BigBlueButton-palvelim
 Se voi olla localhost, IP-osoite (esim. http://192.168.13.54) tai verkkotunnus (esim. http://my.video.com).';
 
 $strings['salt'] = 'BigBlueButton-suolat';
-$strings['salt_help'] = 'Tämä on BigBlueButton-palvelimesi turvallisuusavain, joka mahdollistaa palvelimesi Chamilo-asennuksen tunnistautumisen. Katso BigBlueButton-dokumentaatiosta sen sijainti. Kokeile bbb-conf --salt';
+$strings['salt_help'] = 'Tämä on BigBlueButton-palvelimesi turvallisuusavain, joka mahdollistaa palvelimesi LiveLMS-asennuksen tunnistautumisen. Katso BigBlueButton-dokumentaatiosta sen sijainti. Kokeile bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Tervetuloviesti';
 $strings['enable_global_conference'] = 'Ota käyttöön globaali konferenssi';

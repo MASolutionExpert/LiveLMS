@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +30,7 @@ use const PREG_SET_ORDER;
  */
 final class TrackingTier3C6CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE = 1;
     private const COURSE_TWO = 2;
@@ -352,8 +352,6 @@ final class TrackingTier3C6CharacterizationTest extends KernelTestCase
         $untouchedBefore = $this->conn->fetchAssociative('SELECT * FROM resource_link WHERE id = ?', [$untouched['link']]);
 
         $method = new ReflectionMethod(Tracking::class, 'moveResourceLinksToSession');
-        $method->setAccessible(true);
-
         $this->assertSame(0, $method->invoke(null, [], $to));
         // A row without a usable resource_link_id is skipped and not counted.
         $this->assertSame(2, $method->invoke(null, [
@@ -397,7 +395,6 @@ final class TrackingTier3C6CharacterizationTest extends KernelTestCase
     private function rows(string $table, int $courseId, int $userId, int $sessionId, string $owner): array
     {
         $method = new ReflectionMethod(Tracking::class, 'getSessionResourceRows');
-        $method->setAccessible(true);
 
         return $method->invoke(null, $table, 'resource_link', 'resource_node', $courseId, $userId, $sessionId, $owner);
     }

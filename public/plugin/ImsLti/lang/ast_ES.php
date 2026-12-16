@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'Cli ent IMS/LTI';
-$strings['plugin_comment'] = "Amesta soporte pa la integración d'actividaes IMS/LTI, onde Chamilo actúa como client IMS/LTI";
+$strings['plugin_comment'] = "Amesta soporte pa la integración d'actividaes IMS/LTI, onde LiveLMS actúa como client IMS/LTI";
 $strings['enabled'] = 'Activáu';
 $strings['client_id'] = 'ID del client';
 $strings['client_id_help'] = 'ID del client a usar por defeutu pa les tooles. Pues personalizar el client_id pa cada tool.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Les ferramientes base nun pues 
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Los cambéos aplicaranse a tolos cursos asignaos';
 $strings['NoData'] = 'Denguna dada';
 $strings['LinkTarget'] = 'Destinación del enllace';
-$strings['WarningLaunchUrl'] = "Pa LTI 1.3, l'URL de Llanamientu pue completase más tarde depués de rexistrar Chamilo nel proveedor esternu. Pa LTI 1.0 / 1.1, l'URL de Llanamientu sigui obligatoria.";
+$strings['WarningLaunchUrl'] = "Pa LTI 1.3, l'URL de Llanamientu pue completase más tarde depués de rexistrar LiveLMS nel proveedor esternu. Pa LTI 1.0 / 1.1, l'URL de Llanamientu sigui obligatoria.";
 $strings['Tool'] = 'Herramienta';
 $strings['SelectCoursesForExternalTool'] = 'Seleiciona un o más cursos pa amestar esta herramienta esterna.';
 $strings['ExternalToolWithoutResourceNode'] = 'La herramienta esterna nun tien un nodu de recursu encamiáu.';

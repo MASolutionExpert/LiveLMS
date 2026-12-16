@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authenticator\Cas;
+namespace LiveLMS\CoreBundle\Security\Authenticator\Cas;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\ForcedLoginRedirectHelper;
-use Chamilo\CoreBundle\Security\Badge\CasBadge;
-use Chamilo\CoreBundle\Security\LoginRedirectResolver;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\ForcedLoginRedirectHelper;
+use LiveLMS\CoreBundle\Security\Badge\CasBadge;
+use LiveLMS\CoreBundle\Security\LoginRedirectResolver;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -43,7 +43,7 @@ final class CasAuthenticator extends AbstractAuthenticator implements Interactiv
 
     public function supports(Request $request): ?bool
     {
-        if ('chamilo.cas_check' !== $request->attributes->get('_route') || !$request->isMethod('GET')) {
+        if ('livelms.cas_check' !== $request->attributes->get('_route') || !$request->isMethod('GET')) {
             return false;
         }
         $current = $this->tokens->getToken()?->getUser();
@@ -71,14 +71,14 @@ final class CasAuthenticator extends AbstractAuthenticator implements Interactiv
         $identity = $this->validator->validate($config, $service, $ticket);
         $user = $this->users->resolve($identity, $portal, $config);
         $passport = new SelfValidatingPassport(new UserBadge($user->getUserIdentifier(), static fn (): User => $user), [new CasBadge()]);
-        $request->attributes->set('_chamilo_cas_logout', ['portal' => $portal->getId(), 'base' => $config['base'], 'user' => $user->getId()]);
+        $request->attributes->set('_livelms_cas_logout', ['portal' => $portal->getId(), 'base' => $config['base'], 'user' => $user->getId()]);
 
         return $passport;
     }
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        $token->setAttribute(CasLoginFlow::LOGOUT_KEY, $request->attributes->get('_chamilo_cas_logout'));
+        $token->setAttribute(CasLoginFlow::LOGOUT_KEY, $request->attributes->get('_livelms_cas_logout'));
 
         $user = $token->getUser();
         if ($user instanceof User) {

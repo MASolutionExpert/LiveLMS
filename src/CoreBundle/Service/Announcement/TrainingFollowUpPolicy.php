@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Announcement;
+namespace LiveLMS\CoreBundle\Service\Announcement;
 
 use DateTimeImmutable;
 use DateTimeZone;

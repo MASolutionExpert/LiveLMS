@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Component\Exercise;
 
-use Chamilo\CoreBundle\Component\Exercise\FinalExamAccessRule;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Exercise\FinalExamAccessRule;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -33,7 +33,7 @@ class FinalExamAccessRuleTest extends TestCase
     }
 
     /**
-     * A rule written by chamilo:migration:migrate-final-exam-access keeps the keys the form does
+     * A rule written by livelms:migration:migrate-final-exam-access keeps the keys the form does
      * not edit, so its origin stays traceable.
      */
     public function testMigratedRuleKeepsKeysTheFormDoesNotEdit(): void

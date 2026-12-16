@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3IssuerService;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3OperationService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3IssuerService;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3OperationService;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -21,7 +21,7 @@ use Throwable;
 
 use const FILTER_VALIDATE_INT;
 
-#[AsCommand(name: 'chamilo:open-badges3:issuer', description: 'Operate an explicitly configured Open Badges 3 issuer pilot.')]
+#[AsCommand(name: 'livelms:open-badges3:issuer', description: 'Operate an explicitly configured Open Badges 3 issuer pilot.')]
 final class OpenBadge3IssuerCommand extends Command
 {
     public function __construct(

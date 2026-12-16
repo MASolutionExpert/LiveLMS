@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';
@@ -89,7 +89,7 @@ foreach ($course_list as $current_course) {
     foreach ($lp_list as $lp_id => $lp) {
         $exercise_list = Event::get_all_exercises_from_lp($lp_id);
 
-        // Loop Chamilo exercises inside the learning path
+        // Loop LiveLMS exercises inside the learning path
         foreach ($exercise_list as $exercise) {
             $exercise_stats = Event::get_all_exercise_event_from_lp(
                 $exercise['path'],

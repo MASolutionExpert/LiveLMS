@@ -1,20 +1,20 @@
 <?php
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\RoleAssignmentsLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\CourseUserStatus;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseCodeLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\RoleAssignmentsLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\CourseUserStatus;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseCodeLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
 
 /**
  * Class RoleAssignmentsTask.
  *
- * Task to convert the Moodle role assigment in a Chamilo's user course subscription.
+ * Task to convert the Moodle role assigment in a LiveLMS's user course subscription.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class RoleAssignmentsTask extends BaseTask
 {

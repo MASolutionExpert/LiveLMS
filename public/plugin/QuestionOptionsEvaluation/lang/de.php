@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Erfolge - Fehlschläge / 3';
 $strings['QuestionsEvaluated'] = 'Bewertete Fragen';
 $strings['RecalculateQuestionScores'] = 'Fragenpunktzahlen neu berechnen';
 $strings['FormulaSavedForExerciseX'] = 'Formel für die Übung „%s“ gespeichert.';
-$strings['NoFormulaHelp'] = 'Das Standard-Bewertungsverhalten von Chamilo für diesen Test beibehalten.';
+$strings['NoFormulaHelp'] = 'Das Standard-Bewertungsverhalten von LiveLMS für diesen Test beibehalten.';
 $strings['enable'] = 'Aktivieren';

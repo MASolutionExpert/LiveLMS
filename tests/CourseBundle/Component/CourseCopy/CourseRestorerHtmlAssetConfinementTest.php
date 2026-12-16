@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -30,7 +30,7 @@ final class CourseRestorerHtmlAssetConfinementTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->root = sys_get_temp_dir().'/chamilo_restorer_html_'.uniqid('', true);
+        $this->root = sys_get_temp_dir().'/livelms_restorer_html_'.uniqid('', true);
 
         mkdir($this->root.'/backup/document', 0777, true);
         file_put_contents($this->root.'/backup/document/asset.png', 'legitimate');
@@ -92,7 +92,6 @@ final class CourseRestorerHtmlAssetConfinementTest extends TestCase
         $restorer->course = (object) ['backup_path' => $this->root.'/backup'];
 
         $call = $reflection->getMethod($method);
-        $call->setAccessible(true);
 
         return $call->invoke($restorer, $argument);
     }

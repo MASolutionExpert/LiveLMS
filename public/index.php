@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\Kernel;
+use LiveLMS\Kernel;
 use Symfony\Component\HttpFoundation\RedirectResponse as HttpRedirectResponse;
 
 require_once dirname(__DIR__).'/vendor/autoload_runtime.php';

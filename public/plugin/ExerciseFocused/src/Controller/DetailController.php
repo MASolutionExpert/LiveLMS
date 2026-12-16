@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Controller;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Controller;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository;
-use Chamilo\PluginBundle\ExerciseFocused\Traits\DetailControllerTrait;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository;
+use LiveLMS\PluginBundle\ExerciseFocused\Traits\DetailControllerTrait;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\TransactionRequiredException;

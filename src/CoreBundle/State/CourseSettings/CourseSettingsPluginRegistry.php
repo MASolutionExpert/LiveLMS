@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseSettings;
+namespace LiveLMS\CoreBundle\State\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
@@ -24,7 +24,7 @@ final readonly class CourseSettingsPluginRegistry
      * @param iterable<CourseSettingsPluginInterface> $plugins
      */
     public function __construct(
-        #[AutowireIterator('chamilo.course_settings_plugin')]
+        #[AutowireIterator('livelms.course_settings_plugin')]
         private iterable $plugins,
         private CourseSettingPolicyManager $policies,
     ) {}

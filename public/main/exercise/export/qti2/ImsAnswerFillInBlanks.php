@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2FillBlanksWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2FillBlanksWriter;
 
 /**
  * Exports a Fill in blanks question: typed blanks as textEntryInteraction and drop-down menus as

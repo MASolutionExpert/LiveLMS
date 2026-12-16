@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authenticator\Cas;
+namespace LiveLMS\CoreBundle\Security\Authenticator\Cas;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
@@ -15,8 +15,8 @@ use const PHP_QUERY_RFC3986;
 
 final readonly class CasLoginFlow
 {
-    public const string SESSION_KEY = 'chamilo.cas.pending';
-    public const string LOGOUT_KEY = 'chamilo.cas.session';
+    public const string SESSION_KEY = 'livelms.cas.pending';
+    public const string LOGOUT_KEY = 'livelms.cas.session';
     private const int TTL = 300;
 
     public function __construct(
@@ -26,7 +26,7 @@ final readonly class CasLoginFlow
     public function start(Request $request, AccessUrl $portal, array $config): string
     {
         $state = bin2hex(random_bytes(32));
-        $service = $request->getSchemeAndHttpHost().$this->router->generate('chamilo.cas_check', ['state' => $state]);
+        $service = $request->getSchemeAndHttpHost().$this->router->generate('livelms.cas_check', ['state' => $state]);
         $session = $request->getSession();
         $session->set(self::SESSION_KEY, [
             'state' => $state,
@@ -56,7 +56,7 @@ final readonly class CasLoginFlow
         }
 
         // Exact same service value used at initiation, including the one-time state.
-        $expected = $request->getSchemeAndHttpHost().$this->router->generate('chamilo.cas_check', ['state' => $state]);
+        $expected = $request->getSchemeAndHttpHost().$this->router->generate('livelms.cas_check', ['state' => $state]);
         if (!hash_equals($pending['service'], $expected)) {
             throw new CustomUserMessageAuthenticationException('Authentication failed.');
         }

@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Repository\CStudentPublicationFollowRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationFollowRepository;
 
 /**
  * A teacher (or session coach) following an assignment: followers are the only

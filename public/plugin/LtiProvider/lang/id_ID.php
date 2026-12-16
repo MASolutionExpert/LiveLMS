@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Latihan';
 $strings['KeySetUrlJwks'] = 'URL keyset (jwks)';
 $strings['NoData'] = 'Tidak ada data';
 $strings['ToolProvider'] = 'Penyedia alat';
-$strings['ConnectionDetailsHelp'] = 'Gunakan nilai-nilai ini untuk mendaftarkan alat Chamilo ini di platform LTI 1.3 eksternal Anda.';
+$strings['ConnectionDetailsHelp'] = 'Gunakan nilai-nilai ini untuk mendaftarkan alat LiveLMS ini di platform LTI 1.3 eksternal Anda.';

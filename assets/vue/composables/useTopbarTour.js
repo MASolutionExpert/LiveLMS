@@ -224,8 +224,8 @@ export function useTopbarTour({ isAnonymous }) {
       return
     }
 
-    if (window.ChamiloTour && typeof window.ChamiloTour.hasSteps === "function") {
-      tourAvailableForCurrentPage.value = !!window.ChamiloTour.hasSteps()
+    if (window.LiveLMSTour && typeof window.LiveLMSTour.hasSteps === "function") {
+      tourAvailableForCurrentPage.value = !!window.LiveLMSTour.hasSteps()
       return
     }
 
@@ -366,8 +366,8 @@ export function useTopbarTour({ isAnonymous }) {
     tourBusy.value = true
 
     try {
-      if (window.ChamiloTour && typeof window.ChamiloTour.start === "function") {
-        await window.ChamiloTour.start()
+      if (window.LiveLMSTour && typeof window.LiveLMSTour.start === "function") {
+        await window.LiveLMSTour.start()
         return
       }
 

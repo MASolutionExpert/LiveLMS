@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI klijent';
-$strings['plugin_comment'] = 'Dodaje podršku za integraciju IMS/LTI aktivnosti, gdje Chamilo djeluje kao IMS/LTI klijent';
+$strings['plugin_comment'] = 'Dodaje podršku za integraciju IMS/LTI aktivnosti, gdje LiveLMS djeluje kao IMS/LTI klijent';
 $strings['enabled'] = 'Omogućeno';
 $strings['client_id'] = 'ID klijenta';
 $strings['client_id_help'] = 'ID klijenta koji se koristi za alate po defaultu. Možete prilagoditi client_id za svaki alat.';

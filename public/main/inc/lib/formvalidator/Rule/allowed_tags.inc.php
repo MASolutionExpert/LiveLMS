@@ -3,7 +3,7 @@
 
 /**
  * This page defines all HTML-tages and their attributes that are allowed in
- * Chamilo. 2 arrays are defined, one contains the allowed HTML for students and
+ * LiveLMS. 2 arrays are defined, one contains the allowed HTML for students and
  * the other the allowed HTML for teachers.
  *
  * Modifying this page:

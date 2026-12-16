@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Installer;
+namespace LiveLMS\CoreBundle\Installer;
 
 /**
  * The state the web installer finds the platform in.

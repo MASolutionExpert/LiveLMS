@@ -7,7 +7,7 @@
  * @author Jose Angel Ruiz <desarrollo@nosolored.com>
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 require_once __DIR__.'/src/test2pdf.lib.php';
@@ -32,7 +32,7 @@ function test2pdf_is_plugin_active(): bool
 }
 
 /**
- * Build the current course home URL in Chamilo 2 style.
+ * Build the current course home URL in LiveLMS 2 style.
  */
 function test2pdf_get_course_home_url(): string
 {

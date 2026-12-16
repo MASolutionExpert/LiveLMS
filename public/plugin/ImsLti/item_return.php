@@ -1,8 +1,8 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 require_once __DIR__.'/OAuth1.php';
@@ -19,7 +19,7 @@ $toolId = str_replace('tool:', '', $_POST['data']);
 $plugin = ImsLtiPlugin::create();
 $em = Database::getManager();
 /** @var Course $course */
-$course = $em->find('Chamilo\CoreBundle\Entity\Course', api_get_course_int_id());
+$course = $em->find('LiveLMS\CoreBundle\Entity\Course', api_get_course_int_id());
 /** @var ExternalTool|null $ltiTool */
 $ltiTool = $em->find(ExternalTool::class, $toolId);
 

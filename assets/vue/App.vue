@@ -234,7 +234,7 @@ const isLearnpathEmbeddedRoute = computed(() => {
   const hasLpId = qp.has("lp_id")
 
   // LP player/runtime screens are rendered inside the learning path player.
-  // They must use EmptyLayout to avoid duplicated Chamilo header/sidebar.
+  // They must use EmptyLayout to avoid duplicated LiveLMS header/sidebar.
   if (
     hasLpId &&
     ("view" === lpAction || isTruthyQueryValue(qp.get("embedded")) || isTruthyQueryValue(qp.get("isStudentView")))
@@ -449,12 +449,12 @@ onMounted(async () => {
   document.addEventListener("paste", blockCopyPasteEvent, true)
   document.addEventListener("contextmenu", blockCopyPasteEvent, true)
   document.addEventListener("keydown", blockCopyPasteShortcut, true)
-  window.addEventListener("chamilo:editor-queued", drainChEditors)
+  window.addEventListener("livelms:editor-queued", drainChEditors)
 
   const { loader } = useMediaElementLoader()
   loader()
 
-  Object.defineProperty(window, "chamiloCidReq", {
+  Object.defineProperty(window, "livelmsCidReq", {
     get: () => {
       const course = cidReqStore.course ? Object.freeze({ ...cidReqStore.course }) : null
       const session = cidReqStore.session ? Object.freeze({ ...cidReqStore.session }) : null
@@ -584,7 +584,7 @@ onBeforeUnmount(() => {
   document.removeEventListener("paste", blockCopyPasteEvent, true)
   document.removeEventListener("contextmenu", blockCopyPasteEvent, true)
   document.removeEventListener("keydown", blockCopyPasteShortcut, true)
-  window.removeEventListener("chamilo:editor-queued", drainChEditors)
-  delete window.chamiloCidReq
+  window.removeEventListener("livelms:editor-queued", drainChEditors)
+  delete window.livelmsCidReq
 })
 </script>

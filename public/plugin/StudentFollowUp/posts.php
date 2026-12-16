@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\PluginBundle\StudentFollowUp\Entity\CarePost;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\PluginBundle\StudentFollowUp\Entity\CarePost;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';

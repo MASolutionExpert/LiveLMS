@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Dagligt samlekort-widget for autentificerede bruge
 
 
 $strings['cardGameTitle'] = 'Kortspil';
-$strings['openDeckCardGame'] = 'Du har vundet et Chamilo-kort. Afslør dagens brikke for at opdage det.';
+$strings['openDeckCardGame'] = 'Du har vundet et LiveLMS-kort. Afslør dagens brikke for at opdage det.';
 $strings['engageDeckCardGame'] = 'Kom tilbage hver dag for at afsløre en ny brikke.';
 $strings['cardgameloose'] = 'Den brikke er allerede afsløret. Kom tilbage i morgen for et nyt forsøg.';
 $strings['revealPieceCardGame'] = 'Afslør dagens brikke';

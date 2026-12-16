@@ -1,5 +1,5 @@
 /**
- * Wrapper to the SCORM API provided by Chamilo
+ * Wrapper to the SCORM API provided by LiveLMS
  * The complete set of functions and variables are in this file to avoid unnecessary file
  * accesses.
  * Only event triggers and answer data are inserted into the final document.
@@ -10,7 +10,7 @@
 /**
  * Initialisation of the SCORM API section.
  * Find the SCO functions (startTimer, computeTime, etc in the second section)
- * Find the Chamilo-proper functions (checkAnswers, etc in the third section)
+ * Find the LiveLMS-proper functions (checkAnswers, etc in the third section)
  */
 
 var _debug = true;

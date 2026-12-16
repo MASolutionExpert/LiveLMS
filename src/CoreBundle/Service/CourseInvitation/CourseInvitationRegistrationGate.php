@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\CourseInvitation;
+namespace LiveLMS\CoreBundle\Service\CourseInvitation;
 
-use Chamilo\CoreBundle\Entity\CourseInvitation;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\ValidationToken;
+use LiveLMS\CoreBundle\Entity\CourseInvitation;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\ValidationToken;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
 

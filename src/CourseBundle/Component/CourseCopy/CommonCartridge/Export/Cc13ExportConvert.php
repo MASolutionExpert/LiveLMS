@@ -3,18 +3,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
 use Exception;
-use Chamilo\CoreBundle\Helpers\DateTimeHelper;
+use LiveLMS\CoreBundle\Helpers\DateTimeHelper;
 
 class Cc13ExportConvert
 {
     /**
      * Export the CommonCartridge object to the app/cache/course_backups/CourseCC13Archiver_[hash] directory.
      *
-     * @param \Chamilo\CourseBundle\Component\CourseCopy\Course $objCourse
+     * @param \LiveLMS\CourseBundle\Component\CourseCopy\Course $objCourse
      *
      * @return false|string
      */

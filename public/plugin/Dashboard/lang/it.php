@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Cruscotto';
-$strings['plugin_comment'] = 'Cruscotto di amministrazione con statistiche sicure della piattaforma Chamilo 2.';
+$strings['plugin_comment'] = 'Cruscotto di amministrazione con statistiche sicure della piattaforma LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Il plugin Cruscotto non è abilitato.';
 $strings['DashboardIntro'] = 'Questo cruscotto mostra una panoramica compatta della piattaforma.';
 $strings['BackToAdministration'] = "Torna all'amministrazione";
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Account della piattaforma attivi e inattivi.';
 $strings['ContentOverview'] = 'Panoramica dei contenuti';
 $strings['ContentOverviewSubtitle'] = 'Principali oggetti di apprendimento disponibili sulla piattaforma.';
 $strings['StorageOverview'] = 'Metadati di archiviazione';
-$strings['StorageOverviewSubtitle'] = 'File tracciati dalle tabelle di risorse e asset di Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'File tracciati dalle tabelle di risorse e asset di LiveLMS.';
 $strings['LearningPathsDescription'] = 'Percorsi di apprendimento dei corsi';
 $strings['ExercisesDescription'] = 'Esercizi dei corsi';
 $strings['CoursesDescription'] = 'Corsi disponibili';

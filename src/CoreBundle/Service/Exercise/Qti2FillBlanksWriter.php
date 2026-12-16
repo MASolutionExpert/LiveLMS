@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
 use const ENT_HTML5;
 use const ENT_QUOTES;
@@ -13,9 +13,9 @@ use const ENT_XML1;
 use const PREG_OFFSET_CAPTURE;
 
 /**
- * Writes a Chamilo "Fill in blanks" answer as QTI 2.1 markup, shared by the legacy and the API exporters.
+ * Writes a LiveLMS "Fill in blanks" answer as QTI 2.1 markup, shared by the legacy and the API exporters.
  *
- * Chamilo stores the whole question in one answer row:
+ * LiveLMS stores the whole question in one answer row:
  *   "<html with [blank]...>::w1,w2:size1,size2:separator@switchable"
  * where a blank is "[word]", "[word||alternative]" (any of them is accepted) or "[correct|wrong1|wrong2]"
  * (drop-down menu, the first option being the correct one), and the separator number selects the
@@ -23,8 +23,8 @@ use const PREG_OFFSET_CAPTURE;
  *
  * Typed blanks become a textEntryInteraction with a string response, menus an inlineChoiceInteraction.
  * Every blank has its own "fill_N" responseDeclaration with its score in the mapping, which is what
- * the Chamilo QTI2 importers read. Texts are written as CDATA holding HTML-escaped text, like the other
- * texts of Chamilo QTI2 exports, so the importers get the stored HTML back.
+ * the LiveLMS QTI2 importers read. Texts are written as CDATA holding HTML-escaped text, like the other
+ * texts of LiveLMS QTI2 exports, so the importers get the stored HTML back.
  */
 final class Qti2FillBlanksWriter
 {
@@ -79,7 +79,7 @@ final class Qti2FillBlanksWriter
                 continue;
             }
 
-            // The correct response keeps the Chamilo alternatives ("a||b") so the importers can rebuild
+            // The correct response keeps the LiveLMS alternatives ("a||b") so the importers can rebuild
             // the blank; the mapping lists each accepted answer, which is what QTI scoring uses.
             $declarations .= '  <responseDeclaration identifier="'.$responseId.'" cardinality="single" baseType="string">'."\n";
             $declarations .= '    <correctResponse>'."\n";
@@ -109,7 +109,7 @@ final class Qti2FillBlanksWriter
     }
 
     /**
-     * The regular expression matching one blank, with its markers, for a Chamilo separator number
+     * The regular expression matching one blank, with its markers, for a LiveLMS separator number
      * (0 = [], 1 = {}, 2 = (), 3 = **, 4 = ##, 5 = %%, 6 = $$), as FillBlanks::getAnswerInfo() reads it.
      */
     public static function blankPattern(int $separatorNumber): string

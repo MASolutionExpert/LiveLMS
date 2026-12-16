@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Entity\LineItem;
-use Chamilo\LtiBundle\Entity\Token;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\LineItem;
+use LiveLMS\LtiBundle\Entity\Token;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
 use Doctrine\ORM\TransactionRequiredException;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
 /**
- * Translates Chamilo plugin language files using the Grok API.
+ * Translates LiveLMS plugin language files using the Grok API.
  *
  * Plugin lang files live at: public/plugin/<PluginName>/lang/<language>.php
  * Each file defines a $strings array:  $strings['key'] = 'value';
@@ -438,7 +438,7 @@ function callGrokTranslateBatch(
     }
 
     $systemPrompt = <<<'EOT'
-You are a translation assistant for Chamilo, an open source Learning Management System (LMS).
+You are a translation assistant for LiveLMS, an open source Learning Management System (LMS).
 Your task is to translate user interface strings used in web and mobile applications.
 
 Requirements:
@@ -457,7 +457,7 @@ EOT;
     }
 
     $userPrompt =
-        "Translate the following Chamilo LMS interface strings from English (source_language: en) "
+        "Translate the following LiveLMS LMS interface strings from English (source_language: en) "
         ."into {$targetLangName} (target_language code: {$targetLangCode}).\n"
         ."Do not change or remove any placeholders (e.g. %s, %d, {name}) or HTML tags.\n\n"
         ."Input:\n"
@@ -473,7 +473,7 @@ EOT;
         'response_format' => [
             'type' => 'json_schema',
             'json_schema' => [
-                'name' => 'chamilo_translations',
+                'name' => 'livelms_translations',
                 'strict' => true,
                 'schema' => [
                     'type' => 'object',
@@ -522,7 +522,7 @@ EOT;
                 'Content-Type: application/json',
                 'Accept: application/json',
                 'Authorization: Bearer '.$apiKey,
-                'x-grok-conv-id: chamilo-plugin-translate-v1',
+                'x-grok-conv-id: livelms-plugin-translate-v1',
             ],
             CURLOPT_POSTFIELDS     => $payloadJson,
             CURLOPT_CONNECTTIMEOUT => 15,

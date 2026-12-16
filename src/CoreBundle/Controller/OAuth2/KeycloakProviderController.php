@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuth2;
+namespace LiveLMS\CoreBundle\Controller\OAuth2;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class KeycloakProviderController extends AbstractOAuth2ProviderController
 {
-    #[Route('/connect/keycloak', name: 'chamilo.oauth2_keycloak_start')]
+    #[Route('/connect/keycloak', name: 'livelms.oauth2_keycloak_start')]
     public function connect(
         ClientRegistry $clientRegistry,
         AuthenticationConfigHelper $authenticationConfigHelper,
@@ -21,6 +21,6 @@ class KeycloakProviderController extends AbstractOAuth2ProviderController
         return $this->getStartResponse('keycloak', $clientRegistry, $authenticationConfigHelper);
     }
 
-    #[Route('/connect/keycloak/check', name: 'chamilo.oauth2_keycloak_check')]
+    #[Route('/connect/keycloak/check', name: 'livelms.oauth2_keycloak_check')]
     public function connectCheck(): void {}
 }

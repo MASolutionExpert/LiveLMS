@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CourseSettings;
+namespace LiveLMS\PluginBundle\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\State\CourseSettings\AbstractCourseSettingsPlugin;
-use Chamilo\CoreBundle\State\CourseSettings\CourseSettingsPluginStore;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\State\CourseSettings\AbstractCourseSettingsPlugin;
+use LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsPluginStore;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
@@ -204,7 +204,7 @@ final class CourseLegalCourseSettings extends AbstractCourseSettingsPlugin
             $courseParameters['sid'] = $sessionId;
         }
         $courseUrl = $this->router->generate(
-            'chamilo_core_course_home',
+            'livelms_core_course_home',
             $courseParameters,
             UrlGeneratorInterface::ABSOLUTE_URL,
         );

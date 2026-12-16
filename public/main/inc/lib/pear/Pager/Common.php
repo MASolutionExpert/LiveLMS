@@ -40,7 +40,7 @@
  * Two constants used to guess the path- and file-name of the page
  * when the user doesn't set any other value
  */
-// Modified by Chamilo team, 16-MAR-2010.
+// Modified by LiveLMS team, 16-MAR-2010.
 //if (substr($_SERVER['PHP_SELF'], -1) == '/') {
 //    $http = (isset($_SERVER['HTTPS']) && ('on' == strtolower($_SERVER['HTTPS']))) ? 'https://' : 'http://';
 //    define('PAGER_CURRENT_FILENAME', '');

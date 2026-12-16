@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
 use RuntimeException;
 use Throwable;
 
@@ -20,7 +20,7 @@ use const JSON_UNESCAPED_UNICODE;
 /**
  * Signs certificate credentials with the institution issuer key (see IssuerSigningKey).
  *
- * Chamilo Certificate Credential v1 is NOT advertised as W3C VC/Data Integrity.
+ * LiveLMS Certificate Credential v1 is NOT advertised as W3C VC/Data Integrity.
  */
 final readonly class GradebookCertificateCredentialSigner
 {
@@ -50,7 +50,7 @@ final readonly class GradebookCertificateCredentialSigner
         $token = bin2hex(random_bytes(32));
         $public = $this->issuerKey->publicKeyHex();
         $payload = [
-            'format' => 'chamilo-certificate-credential-v1',
+            'format' => 'livelms-certificate-credential-v1',
             'id' => $token,
             'issuer' => $issuerUrl,
             'publicKeyFingerprint' => hash('sha256', hex2bin($public)),

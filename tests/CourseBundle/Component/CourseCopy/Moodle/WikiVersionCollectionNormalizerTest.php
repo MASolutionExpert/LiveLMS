@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\WikiVersionCollectionNormalizer;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\WikiVersionCollectionNormalizer;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 

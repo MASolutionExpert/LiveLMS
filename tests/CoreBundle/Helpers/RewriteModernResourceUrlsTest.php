@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
 use PHPUnit\Framework\TestCase;
 
 final class RewriteModernResourceUrlsTest extends TestCase
@@ -20,7 +20,7 @@ final class RewriteModernResourceUrlsTest extends TestCase
             .'<div style="background:url(/r/document/files/'.$oldUuid.'/view)"></div>'
             .'<img src="/r/document/files/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/view">';
 
-        $result = ChamiloHelper::rewriteModernResourceUrlsWithMap($html, [
+        $result = LiveLMSHelper::rewriteModernResourceUrlsWithMap($html, [
             $oldUuid => $newUrl,
         ]);
 
@@ -38,7 +38,7 @@ final class RewriteModernResourceUrlsTest extends TestCase
         $newUrl = '/r/document/files/99999999-aaaa-bbbb-cccc-ddddeeeeffff/view';
         $html = '<img src="/r/document/files/'.$oldUuid.'/view">';
 
-        $result = ChamiloHelper::rewriteLegacyCourseUrlsWithMap(
+        $result = LiveLMSHelper::rewriteLegacyCourseUrlsWithMap(
             $html,
             'COURSECODE',
             [],

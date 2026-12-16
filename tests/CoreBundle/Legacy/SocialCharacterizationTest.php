@@ -4,18 +4,18 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use DateTime;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use SocialManager;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,7 +39,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class SocialCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -52,12 +52,12 @@ final class SocialCharacterizationTest extends KernelTestCase
         $request = Request::create('/main/social/home.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -116,7 +116,7 @@ final class SocialCharacterizationTest extends KernelTestCase
     public function testTeachersAreFriendsWithEveryoneSettingGrantsAdministratorsGoodFriendStatus(): void
     {
         $this->setSetting('social.social_make_teachers_friend_all', 'true');
-        ChamiloSession::write('_user', ['id' => 1]);
+        LiveLMSSession::write('_user', ['id' => 1]);
 
         $this->assertSame(
             UserRelUser::USER_RELATION_TYPE_GOODFRIEND,

@@ -1,25 +1,25 @@
 {
-    "name": "chamilo/chamilo-lms",
-    "description": "E-learning and collaboration software",
+    "name": "livelms/platform",
+    "description": "LiveLMS — a PostgreSQL-first learning management platform",
     "type": "project",
-    "homepage": "http://www.chamilo.org",
+    "homepage": "https://github.com/MASolutionExpert/LiveLMS",
     "license": "GPL-3.0-or-later",
     "support": {
-        "forum": "https://chamilo.org/forum",
-        "source": "https://github.com/chamilo/chamilo-lms",
-        "docs": "https://github.com/chamilo/docs",
-        "issues": "https://github.com/chamilo/chamilo-lms/issues"
+        "source": "https://github.com/MASolutionExpert/LiveLMS",
+        "issues": "https://github.com/MASolutionExpert/LiveLMS/issues"
     },
     "repositories": [
         {
-            "type": "github",
-            "url": "https://github.com/chamilo/OhGoogleMapFormTypeBundle.git",
-            "no-api": true
+            "type": "path",
+            "url": "packages/*",
+            "options": {
+                "symlink": false
+            }
         }
     ],
     "autoload": {
         "psr-4": {
-            "Chamilo\\": "src/"
+            "LiveLMS\\": "src/"
         },
         "files": [
             "public/legacy.php"
@@ -40,11 +40,11 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Chamilo\\Tests\\": "tests/"
+            "LiveLMS\\Tests\\": "tests/"
         }
     },
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "ext-bcmath": "*",
         "ext-ctype": "*",
         "ext-curl": "*",
@@ -71,8 +71,6 @@
         "api-platform/core": "^4.2",
         "azure-oss/storage-blob-flysystem": "^2.2",
         "bigbluebutton/bigbluebutton-api-php": "^2.0",
-        "chamilo/google-map-form-type-bundle": "^1.7",
-        "chamilo/settings-bundle": "^1.5",
         "clue/graph": "^0.9.2",
         "cocur/slugify": "^4.0",
         "doctrine/doctrine-bundle": "^2.12",
@@ -179,7 +177,9 @@
         "twig/intl-extra": "^3.0",
         "twig/twig": "^3.0",
         "vich/uploader-bundle": "^2.8",
-        "webit/eval-math": "^1.0"
+        "webit/eval-math": "^1.0",
+        "livelms/google-map-form-type-bundle": "^1.7",
+        "livelms/settings-bundle": "^1.5"
     },
     "extra": {
         "symfony": {
@@ -236,16 +236,16 @@
         },
         "post-install-cmd": [
             "@auto-scripts",
-            "Chamilo\\CoreBundle\\Component\\Composer\\ScriptHandler::installGitHooks",
+            "LiveLMS\\CoreBundle\\Component\\Composer\\ScriptHandler::installGitHooks",
             "find var/cache -mindepth 1 -delete 2>/dev/null || true"
         ],
         "post-update-cmd": [
             "@auto-scripts",
-            "Chamilo\\CoreBundle\\Component\\Composer\\ScriptHandler::installGitHooks",
+            "LiveLMS\\CoreBundle\\Component\\Composer\\ScriptHandler::installGitHooks",
             "find var/cache -mindepth 1 -delete 2>/dev/null || true"
         ],
         "pre-install-cmd": [
-            "Chamilo\\CoreBundle\\Component\\Composer\\ScriptHandler::deleteOldFilesFrom19x"
+            "LiveLMS\\CoreBundle\\Component\\Composer\\ScriptHandler::deleteOldFilesFrom19x"
         ],
         "pre-update-cmd": [],
         "phpcs": "@php vendor/bin/ecs check --no-blink --no-interaction",

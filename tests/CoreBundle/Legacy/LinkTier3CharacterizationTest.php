@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Link;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class LinkTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -38,17 +38,17 @@ final class LinkTier3CharacterizationTest extends KernelTestCase
         $request = Request::create('/main/link/link.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('sid');
-        ChamiloSession::erase('_gid');
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('sid');
+        LiveLMSSession::erase('_gid');
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -101,7 +101,7 @@ final class LinkTier3CharacterizationTest extends KernelTestCase
         $this->assertSame([], Link::getLinkInfo(0));
         $this->assertSame([], Link::getLinkInfo('not a number'));
 
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_real_cid');
         $this->assertSame([], Link::getLinkInfo($link), 'Without a course context nothing is read.');
     }
 
@@ -125,7 +125,7 @@ final class LinkTier3CharacterizationTest extends KernelTestCase
         $this->assertFalse(Link::getCategory(999999));
         $this->assertSame([], Link::getCategory(0));
 
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_real_cid');
         $this->assertSame([], Link::getCategory($category));
     }
 

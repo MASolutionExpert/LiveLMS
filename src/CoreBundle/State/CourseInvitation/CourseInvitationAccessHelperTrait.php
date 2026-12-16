@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseInvitation;
+namespace LiveLMS\CoreBundle\State\CourseInvitation;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseInvitation;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseInvitation;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
@@ -36,7 +36,7 @@ trait CourseInvitationAccessHelperTrait
     }
 
     /**
-     * Chamilo cannot subscribe a user to "this course within this session"
+     * LiveLMS cannot subscribe a user to "this course within this session"
      * as a distinct action — only to a base course or to a whole session.
      * So, unlike most other course-scoped contextual checks in this
      * codebase, a plain course-teacher/course-coach is deliberately NOT

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdatePostApplyCheckResult;
 use FilesystemIterator;
 use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdatePostApplyCheckResult;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -64,7 +64,7 @@ final readonly class UpdatePostApplyChecker
         try {
             $stagingPath = $this->resolveSafeStagingPath($stagingPath);
             $details['staging_path'] = $stagingPath;
-            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the Chamilo update staging directory.'), [
+            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the LiveLMS update staging directory.'), [
                 'staging_path' => $stagingPath,
             ]);
 
@@ -150,7 +150,7 @@ final readonly class UpdatePostApplyChecker
         $stagingBasePath = realpath($this->projectDir.'/var/update/staging');
 
         if (false === $stagingBasePath) {
-            throw new RuntimeException($this->translator->trans('Chamilo update staging base directory does not exist.'));
+            throw new RuntimeException($this->translator->trans('LiveLMS update staging base directory does not exist.'));
         }
 
         if (!$this->isPathInside($realStagingPath, $stagingBasePath)) {

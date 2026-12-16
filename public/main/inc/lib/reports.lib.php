@@ -1197,7 +1197,7 @@ class ReportRegistry
 
         if (!empty($courseIds)) {
             $courseEntities = Database::getManager()
-                ->getRepository(\Chamilo\CoreBundle\Entity\Course::class)
+                ->getRepository(\LiveLMS\CoreBundle\Entity\Course::class)
                 ->findBy(['id' => $courseIds]);
 
             foreach ($courseEntities as $courseEntity) {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Decorator;
+namespace LiveLMS\Tests\CoreBundle\Decorator;
 
-use Chamilo\CoreBundle\Decorator\SendmailTransportFactoryDecorator;
+use LiveLMS\CoreBundle\Decorator\SendmailTransportFactoryDecorator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mailer\Exception\InvalidArgumentException;

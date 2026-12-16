@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseSettings;
+namespace LiveLMS\CoreBundle\State\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
 
 /**
  * Default persistence for third-party course settings sections.

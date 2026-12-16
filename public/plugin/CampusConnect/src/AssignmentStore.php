@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
-use Chamilo\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Helpers\RowLock;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;

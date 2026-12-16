@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\UserActivityStatusArchiveRepository;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\UserActivityStatusArchiveRepository;
 
 #[ORM\Table(name: 'user_activity_status_archive')]
 #[ORM\Index(name: 'idx_user_activity_archive_user_time', columns: ['user_id', 'session_time_at'])]

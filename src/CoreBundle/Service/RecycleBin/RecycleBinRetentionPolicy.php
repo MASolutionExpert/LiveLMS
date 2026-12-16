@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\RecycleBin;
+namespace LiveLMS\CoreBundle\Service\RecycleBin;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec;
 use DateTimeImmutable;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec;
 use RuntimeException;
 
 /**

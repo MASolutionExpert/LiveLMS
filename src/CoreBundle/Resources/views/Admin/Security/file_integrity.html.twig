@@ -1,4 +1,4 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
 
 {% block content %}
     <div class="space-y-6">
@@ -308,7 +308,7 @@
 
         <p class="text-caption text-gray-50">
             {{ 'Schedule the scan from a system crontab, for example'|trans }}:
-            <code class="rounded bg-support-2 px-1 py-0.5">0 3 * * *  cd {{ project_dir|default('/var/www/chamilo') }} && php bin/console app:file-integrity:scan</code>
+            <code class="rounded bg-support-2 px-1 py-0.5">0 3 * * *  cd {{ project_dir|default('/srv/livelms') }} && php bin/console app:file-integrity:scan</code>
             &middot;
             <a href="{{ settings_search_url }}" class="text-primary underline">{{ 'Configure'|trans }}</a>
         </p>

@@ -23,7 +23,7 @@ function initializeCStudioLpTools() {
         if (teachdocLstIds == '') {
             getOelToolsId();
         } else {
-            document.addEventListener('chamilo:lp-list-loaded', function () {
+            document.addEventListener('livelms:lp-list-loaded', function () {
                 cstudioProcessTeachdocIds(teachdocLstIds);
                 getOelToolsId();
             });
@@ -77,8 +77,8 @@ function startCStudioLpRouteWatcher() {
 
     window.addEventListener('popstate', refresh);
     window.addEventListener('hashchange', refresh);
-    document.addEventListener('chamilo:lp-list-loaded', refresh);
-    document.addEventListener('chamilo:lp-student-view-changed', function (event) {
+    document.addEventListener('livelms:lp-list-loaded', refresh);
+    document.addEventListener('livelms:lp-student-view-changed', function (event) {
         forcedCStudioStudentViewState = !!(event.detail && event.detail.isStudentView);
 
         if (forcedCStudioStudentViewState) {
@@ -256,7 +256,7 @@ function cstudioTranslateUiLabel(label) {
 
 function buildCStudioEditorRedirectUrl(lpId) {
     var href = '/main/lp/lp_controller.php?action=add_item';
-    var cidQueryParams = getChamiloCidQueryParamsForCStudio();
+    var cidQueryParams = getLiveLMSCidQueryParamsForCStudio();
 
     if (cidQueryParams != '') {
         if (cidQueryParams.charAt(0) != '&') {
@@ -305,7 +305,7 @@ function removeCStudioEditorButtons() {
 }
 
 function cstudioBuildLearningPathListUrl() {
-    var cidQueryParams = getChamiloCidQueryParamsForCStudio();
+    var cidQueryParams = getLiveLMSCidQueryParamsForCStudio();
     var href = '/main/lp/lp_controller.php';
 
     if (cidQueryParams !== '') {
@@ -625,7 +625,7 @@ function installCStudioCreateButton(retries) {
         return false;
     }
 
-    var cidQueryParams = getChamiloCidQueryParamsForCStudio();
+    var cidQueryParams = getLiveLMSCidQueryParamsForCStudio();
 
     if (cidQueryParams == '') {
         if (retries > 0) {
@@ -662,7 +662,7 @@ function installCStudioCreateButton(retries) {
 }
 
 function refreshCStudioCreateButtonUrl() {
-    var cidQueryParams = getChamiloCidQueryParamsForCStudio();
+    var cidQueryParams = getLiveLMSCidQueryParamsForCStudio();
 
     if (cidQueryParams == '') {
         return false;
@@ -786,7 +786,7 @@ function installExtrasToolsOelTools(teachdocLstIds) {
 
             setTimeout(function(){
                 var href = '/plugin/CStudio/oel_tools_teachdoc_link.php?action=redir&idLudiLP=' + parseInt(lpId);
-                var cidQueryParams = getChamiloCidQueryParamsForCStudio();
+                var cidQueryParams = getLiveLMSCidQueryParamsForCStudio();
 
                 if (cidQueryParams != '') {
                     if (cidQueryParams.charAt(0) != '&') {
@@ -887,27 +887,27 @@ function installExtrasToolsLp(teachdocLstIds) {
     }
 }
 
-function getChamiloCidQueryParamsForCStudio() {
-    if (window.chamiloCidReq && window.chamiloCidReq.queryParams) {
-        return window.chamiloCidReq.queryParams;
+function getLiveLMSCidQueryParamsForCStudio() {
+    if (window.livelmsCidReq && window.livelmsCidReq.queryParams) {
+        return window.livelmsCidReq.queryParams;
     }
 
     if (
         window.parent
         && window.parent !== window
-        && window.parent.chamiloCidReq
-        && window.parent.chamiloCidReq.queryParams
+        && window.parent.livelmsCidReq
+        && window.parent.livelmsCidReq.queryParams
     ) {
-        return window.parent.chamiloCidReq.queryParams;
+        return window.parent.livelmsCidReq.queryParams;
     }
 
     if (
         window.top
         && window.top !== window
-        && window.top.chamiloCidReq
-        && window.top.chamiloCidReq.queryParams
+        && window.top.livelmsCidReq
+        && window.top.livelmsCidReq.queryParams
     ) {
-        return window.top.chamiloCidReq.queryParams;
+        return window.top.livelmsCidReq.queryParams;
     }
 
     var params = new URLSearchParams(window.location.search);
@@ -1021,7 +1021,7 @@ function processExtraPour() {
 
         var lk = '/plugin/CStudio/ajax/sco/scorm-save-location.php';
         $.ajax({
-            url: lk + '?loc=0&id=' + mem_idstudio + '&pour=' + mem_pourcstudio + '&' + getChamiloCidQueryParamsForCStudio()
+            url: lk + '?loc=0&id=' + mem_idstudio + '&pour=' + mem_pourcstudio + '&' + getLiveLMSCidQueryParamsForCStudio()
         }).done(function(){
             window.localStorage.setItem('idstudio',0);
             window.localStorage.setItem('pourcstudio',0);

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Repository\CForumThreadFeedbackRepository;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Repository\CForumThreadFeedbackRepository;
 
 #[ORM\Table(name: 'c_forum_thread_feedback')]
 #[ORM\Index(name: 'idx_cft_feedback_thread_user', columns: ['thread_id', 'user_id'])]

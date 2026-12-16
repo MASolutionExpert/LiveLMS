@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
 use Doctrine\DBAL\Exception as DBALException;
 
@@ -10,7 +10,7 @@ use Doctrine\DBAL\Exception as DBALException;
  *
  * Lookup for a course ID loaded based on the context from a Moodle question category.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedCourseFromQuestionCategoryLookup extends LoadedCourseLookup
 {

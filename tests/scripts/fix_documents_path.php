@@ -4,11 +4,11 @@
 /**
  * This script will find paths with:
  *
- * https://example.fr/../../../../../../../LOLOS/CHAMILO/document/Chamilo/Fonctionalite_de_groupe.html
+ * https://example.fr/../../../../../../../LOLOS/CHAMILO/document/LiveLMS/Fonctionalite_de_groupe.html
  *
  * And will be transformed to:
  *
- * /NEWFOLDER/courses/CHAMILO/document/Chamilo/Fonctionalite_de_groupe.html
+ * /NEWFOLDER/courses/CHAMILO/document/LiveLMS/Fonctionalite_de_groupe.html
  *
  * You need to choose the /NEWFOLDER in the $newUrlAppend variable
  *
@@ -20,8 +20,8 @@ die('Remove the "die()" statement on line '.__LINE__.' to execute this script'.P
 require_once __DIR__.'/../../public/main/inc/global.inc.php';
 
 /*$test = '
-https://example.fr/../../../../../../../LOLOS/CHAMILO/document/Chamilo/Fonctionalite_de_groupe.html
-http://example.fr/../../../../../../../LOLOS/CHAMILO/document/Chamilo/Fonctionalite_de_groupe.html
+https://example.fr/../../../../../../../LOLOS/CHAMILO/document/LiveLMS/Fonctionalite_de_groupe.html
+http://example.fr/../../../../../../../LOLOS/CHAMILO/document/LiveLMS/Fonctionalite_de_groupe.html
 ';*/
 
 $courses = CourseManager::get_courses_list();

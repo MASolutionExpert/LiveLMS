@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Course;
+namespace LiveLMS\CoreBundle\Controller\Course;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpRelUser;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpRelUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -31,7 +31,7 @@ use Throwable;
 #[Route('/resources/lp/{lpId}/advanced-access')]
 final class LpAdvancedAccessController extends AbstractController
 {
-    #[Route('-data', name: 'chamilo_core_lp_advanced_access_data', methods: ['GET'])]
+    #[Route('-data', name: 'livelms_core_lp_advanced_access_data', methods: ['GET'])]
     public function data(
         int $lpId,
         Request $request,
@@ -79,7 +79,7 @@ final class LpAdvancedAccessController extends AbstractController
         ]);
     }
 
-    #[Route('/user', name: 'chamilo_core_lp_advanced_access_save_user', methods: ['POST'])]
+    #[Route('/user', name: 'livelms_core_lp_advanced_access_save_user', methods: ['POST'])]
     public function saveUser(
         int $lpId,
         Request $request,
@@ -141,7 +141,7 @@ final class LpAdvancedAccessController extends AbstractController
         return $this->json(['success' => true]);
     }
 
-    #[Route('/user/{userId}', name: 'chamilo_core_lp_advanced_access_delete_user', methods: ['DELETE'])]
+    #[Route('/user/{userId}', name: 'livelms_core_lp_advanced_access_delete_user', methods: ['DELETE'])]
     public function deleteUser(
         int $lpId,
         int $userId,
@@ -179,7 +179,7 @@ final class LpAdvancedAccessController extends AbstractController
         return $this->json(['success' => true]);
     }
 
-    #[Route('/group', name: 'chamilo_core_lp_advanced_access_save_group', methods: ['POST'])]
+    #[Route('/group', name: 'livelms_core_lp_advanced_access_save_group', methods: ['POST'])]
     public function saveGroup(
         int $lpId,
         Request $request,
@@ -250,7 +250,7 @@ final class LpAdvancedAccessController extends AbstractController
         return $this->json(['success' => true]);
     }
 
-    #[Route('/group/{groupId}', name: 'chamilo_core_lp_advanced_access_delete_group', methods: ['DELETE'])]
+    #[Route('/group/{groupId}', name: 'livelms_core_lp_advanced_access_delete_group', methods: ['DELETE'])]
     public function deleteGroup(
         int $lpId,
         int $groupId,
@@ -301,7 +301,7 @@ final class LpAdvancedAccessController extends AbstractController
         return $this->json(['success' => true]);
     }
 
-    #[Route('/usergroups', name: 'chamilo_core_lp_advanced_access_save_usergroups', methods: ['POST'])]
+    #[Route('/usergroups', name: 'livelms_core_lp_advanced_access_save_usergroups', methods: ['POST'])]
     public function saveUserGroups(
         int $lpId,
         Request $request,
@@ -360,7 +360,7 @@ final class LpAdvancedAccessController extends AbstractController
         return $this->json(['success' => true]);
     }
 
-    #[Route('/clear-dates', name: 'chamilo_core_lp_advanced_access_clear_dates', methods: ['POST'])]
+    #[Route('/clear-dates', name: 'livelms_core_lp_advanced_access_clear_dates', methods: ['POST'])]
     public function clearDates(
         int $lpId,
         Request $request,

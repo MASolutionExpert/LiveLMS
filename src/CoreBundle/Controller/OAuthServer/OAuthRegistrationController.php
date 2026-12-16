@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuthServer;
+namespace LiveLMS\CoreBundle\Controller\OAuthServer;
 
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthClientRegistrar;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use JsonException;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthClientRegistrar;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,7 +24,7 @@ use const JSON_THROW_ON_ERROR;
 
 /**
  * Dynamic Client Registration (RFC 7591). Public, unauthenticated: it
- * registers an application, never a person. No new Chamilo user account is
+ * registers an application, never a person. No new LiveLMS user account is
  * ever created here.
  */
 #[AsController]

@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Denný zbierateľný widget kariet pre overených 
 
 
 $strings['cardGameTitle'] = 'Kartička hra';
-$strings['openDeckCardGame'] = 'Vyhráte Chamilo kartu. Odhaľte dnešný kúsok, aby ste ju objavili.';
+$strings['openDeckCardGame'] = 'Vyhráte LiveLMS kartu. Odhaľte dnešný kúsok, aby ste ju objavili.';
 $strings['engageDeckCardGame'] = 'Prichádzajte každý deň, aby ste odhalili nový kúsok.';
 $strings['cardgameloose'] = 'Tento kúsok bol už odhalený. Príďte zajtra na ďalší pokus.';
 $strings['revealPieceCardGame'] = 'Odhaľ dnešný kúsok';

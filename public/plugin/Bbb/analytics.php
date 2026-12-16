@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\ConferenceBbbAnalytics;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Service\Conference\BbbAnalyticsReport;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\ConferenceBbbAnalytics;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Service\Conference\BbbAnalyticsReport;
 use Doctrine\DBAL\LockMode;
 
 $course_plugin = 'bbb';

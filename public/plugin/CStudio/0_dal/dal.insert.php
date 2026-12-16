@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use PhpZip\ZipFile;
 
 /**
  * chamidoc plugin\CStudio\0_dal\dal.insert.php
- * /sites/formation.chamilo-studio.com/plugin/CStudio/0_dal
- * /sites/formation.chamilo-studio.com/app/courses/CHAMILOSENDBOX/scorm.
+ * /sites/formation.livelms-studio.com/plugin/CStudio/0_dal
+ * /sites/formation.livelms-studio.com/app/courses/CHAMILOSENDBOX/scorm.
  *
  * @author Damien Renou <rxxxx.dxxxxx@gmail.com>
  *

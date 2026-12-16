@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI istemcisi';
-$strings['plugin_comment'] = 'IMS/LTI etkinlik entegrasyonu desteği ekler, burada Chamilo bir IMS/LTI istemcisi olarak davranır';
+$strings['plugin_comment'] = 'IMS/LTI etkinlik entegrasyonu desteği ekler, burada LiveLMS bir IMS/LTI istemcisi olarak davranır';
 $strings['enabled'] = 'Etkin';
 $strings['client_id'] = 'İstemci Kimliği';
 $strings['client_id_help'] = "Araçlar için varsayılan olarak kullanılacak İstemci Kimliği. Her araç için client_id'yi özelleştirebilirsiniz.";
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Temel araçlar sadece oturumlar
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Değişiklikler tüm atanan derslere uygulanacak';
 $strings['NoData'] = 'Veri yok';
 $strings['LinkTarget'] = 'Bağlantı hedefi';
-$strings['WarningLaunchUrl'] = "LTI 1.3 için, Chamilo'yu harici sağlayıcıda kaydettikten sonra Başlatma URL'si daha sonra tamamlanabilir. LTI 1.0 / 1.1 için Başlatma URL'si hala gereklidir.";
+$strings['WarningLaunchUrl'] = "LTI 1.3 için, LiveLMS'yu harici sağlayıcıda kaydettikten sonra Başlatma URL'si daha sonra tamamlanabilir. LTI 1.0 / 1.1 için Başlatma URL'si hala gereklidir.";
 $strings['Tool'] = 'Araç';
 $strings['SelectCoursesForExternalTool'] = 'Bu harici aracı eklemek için bir veya daha fazla ders seçin.';
 $strings['ExternalToolWithoutResourceNode'] = 'Harici aracın henüz bir kaynak düğümü yok.';

@@ -387,7 +387,7 @@ echo '</section>';
 
 echo '<script>
 (function () {
-    const storagePrefix = "chamilo-dashboard-plugin-order:";
+    const storagePrefix = "livelms-dashboard-plugin-order:";
 
     function getWidgetId(widget) {
         return widget ? widget.getAttribute("data-dashboard-widget") : "";

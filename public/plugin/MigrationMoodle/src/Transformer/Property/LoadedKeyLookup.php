@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
 
 /**
  * Class LoadedKeyLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 abstract class LoadedKeyLookup implements TransformPropertyInterface
 {

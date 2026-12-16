@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Settings;
+namespace LiveLMS\Tests\CourseBundle\Settings;
 
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use InvalidArgumentException;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class SettingsCourseManagerTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {

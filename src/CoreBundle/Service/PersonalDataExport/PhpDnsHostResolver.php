@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\CoreBundle\Service\PersonalDataExport;
 
 use const DNS_A;
 use const DNS_AAAA;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\LtiBundle\EventSubscriber;
+namespace LiveLMS\LtiBundle\EventSubscriber;
 
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;

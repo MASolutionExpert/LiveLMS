@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -15,7 +15,7 @@ use const JSON_THROW_ON_ERROR;
 /**
  * The imported document path becomes a directory on the server's disk, so it must not contain
  * a character Windows refuses: the bundled demo courses ("Module 1: Finding Your Way Around
- * Chamilo 3.0", "What's next?.html") made the 3.0 upgrade migration fail on Windows servers.
+ * LiveLMS 3.0", "What's next?.html") made the 3.0 upgrade migration fail on Windows servers.
  */
 final class DocumentImportPathSanitizationTest extends TestCase
 {
@@ -23,7 +23,7 @@ final class DocumentImportPathSanitizationTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->workDir = sys_get_temp_dir().'/chamilo_document_import_'.bin2hex(random_bytes(4));
+        $this->workDir = sys_get_temp_dir().'/livelms_document_import_'.bin2hex(random_bytes(4));
         mkdir($this->workDir.'/chamilo/document', 0775, true);
         mkdir($this->workDir.'/files/ab', 0775, true);
     }
@@ -38,8 +38,8 @@ final class DocumentImportPathSanitizationTest extends TestCase
     public function testReplacesCharactersWindowsRefusesInEverySegment(): void
     {
         self::assertSame(
-            'Learning paths/Module 1- Finding Your Way Around Chamilo 3.0/What\'s next-.html',
-            $this->normalize('document/Learning paths/Module 1: Finding Your Way Around Chamilo 3.0/What\'s next?.html')
+            'Learning paths/Module 1- Finding Your Way Around LiveLMS 3.0/What\'s next-.html',
+            $this->normalize('document/Learning paths/Module 1: Finding Your Way Around LiveLMS 3.0/What\'s next?.html')
         );
         self::assertSame('a-b-c-d-e-f-.txt', $this->normalize('a<b>c"d|e*f?.txt'));
     }
@@ -56,7 +56,7 @@ final class DocumentImportPathSanitizationTest extends TestCase
 
     public function testLeavesPortablePathsUnchanged(): void
     {
-        self::assertSame('Learning paths/Getting Started with Chamilo 3.0/intro.html', $this->normalize('document/Learning paths/Getting Started with Chamilo 3.0/intro.html'));
+        self::assertSame('Learning paths/Getting Started with LiveLMS 3.0/intro.html', $this->normalize('document/Learning paths/Getting Started with LiveLMS 3.0/intro.html'));
     }
 
     public function testImportsTheDocumentUnderAPortablePathAndKeepsItsTitle(): void

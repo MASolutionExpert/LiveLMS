@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Import dari Moodle';
-$strings['plugin_comment'] = 'Laksanakan proses import dari pangkalan data dan fail Moodle ke Chamilo.';
+$strings['plugin_comment'] = 'Laksanakan proses import dari pangkalan data dan fail Moodle ke LiveLMS.';
 
 $strings['MoodlePassword'] = 'Kata laluan Moodle';
 $strings['UninstallError'] = 'Ralat berlaku semasa menyahpasang pemalam.';

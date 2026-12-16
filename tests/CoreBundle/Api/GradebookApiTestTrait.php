@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
  * Plumbing shared by the Gradebook API tests: every Gradebook endpoint wants `cid` and the `node` of the
  * course, and its writes want a token that a previous read handed out.
  *
- * Needs ChamiloTestTrait in the using class.
+ * Needs LiveLMSTestTrait in the using class.
  */
 trait GradebookApiTestTrait
 {

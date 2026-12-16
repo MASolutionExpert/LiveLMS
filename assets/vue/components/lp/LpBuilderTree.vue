@@ -6,7 +6,7 @@ import BaseIcon from "../basecomponents/BaseIcon.vue"
 
 defineOptions({ name: "LpBuilderTree" })
 
-const RESOURCE_MIME_TYPE = "application/x-chamilo-lp-resource"
+const RESOURCE_MIME_TYPE = "application/x-livelms-lp-resource"
 
 const props = defineProps({
   items: { type: Array, required: true },

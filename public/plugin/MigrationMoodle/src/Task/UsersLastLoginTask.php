@@ -1,18 +1,18 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\UserLastLoginLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\DateTimeObject;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\UserLastLoginLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\DateTimeObject;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
 
 /**
  * Class UsersLastLoginTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class UsersLastLoginTask extends BaseTask
 {

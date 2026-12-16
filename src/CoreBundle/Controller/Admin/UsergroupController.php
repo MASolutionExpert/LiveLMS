@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,7 +28,7 @@ class UsergroupController extends AbstractController
 
         $data = $usergroupLib->getUsersAndCoursesSubscribedToAUserGroup($id);
 
-        return $this->render('@ChamiloCore/Usergroup/overview.html.twig', [
+        return $this->render('@LiveLMSCore/Usergroup/overview.html.twig', [
             'usergroupName' => $usergroup['title'],
             'usersSubscribedToUsergroup' => $data['usersSubscribedToUsergroup'],
             'coursesSubscribedToUsergroup' => $data['coursesSubscribedToUsergroup'],

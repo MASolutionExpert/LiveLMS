@@ -1,8 +1,8 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\PluginBundle\LtiProvider\Entity\Platform;
-use Chamilo\PluginBundle\LtiProvider\Form\FrmEdit;
+use LiveLMS\PluginBundle\LtiProvider\Entity\Platform;
+use LiveLMS\PluginBundle\LtiProvider\Form\FrmEdit;
 
 $cidReset = true;
 

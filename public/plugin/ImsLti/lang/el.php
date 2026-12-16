@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'Πελάτης IMS/LTI';
-$strings['plugin_comment'] = 'Προσθέτει υποστήριξη για ενσωμάτωση δραστηριοτήτων IMS/LTI, όπου το Chamilo λειτουργεί ως πελάτης IMS/LTI';
+$strings['plugin_comment'] = 'Προσθέτει υποστήριξη για ενσωμάτωση δραστηριοτήτων IMS/LTI, όπου το LiveLMS λειτουργεί ως πελάτης IMS/LTI';
 $strings['enabled'] = 'Ενεργοποιημένο';
 $strings['client_id'] = 'Ταυτότητα Πελάτη';
 $strings['client_id_help'] = 'Ταυτότητα πελάτη που θα χρησιμοποιείται από προεπιλογή για τα εργαλεία. Μπορείτε να προσαρμόσετε την ταυτότητα πελάτη για κάθε εργαλείο.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Τα βασικά εργαλε�
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Οι αλλαγές θα εφαρμοστούν σε όλα τα ανατεθειμένα μαθήματα';
 $strings['NoData'] = 'Κανένα δεδομένο';
 $strings['LinkTarget'] = 'Στόχος συνδέσμου';
-$strings['WarningLaunchUrl'] = 'Για LTI 1.3, το Launch URL μπορεί να συμπληρωθεί αργότερα μετά την εγγραφή του Chamilo στον εξωτερικό πάροχο. Για LTI 1.0 / 1.1, το Launch URL εξακολουθεί να απαιτείται.';
+$strings['WarningLaunchUrl'] = 'Για LTI 1.3, το Launch URL μπορεί να συμπληρωθεί αργότερα μετά την εγγραφή του LiveLMS στον εξωτερικό πάροχο. Για LTI 1.0 / 1.1, το Launch URL εξακολουθεί να απαιτείται.';
 $strings['Tool'] = 'Εργαλείο';
 $strings['SelectCoursesForExternalTool'] = 'Επιλέξτε ένα ή περισσότερα μαθήματα για να προσθέσετε αυτό το εξωτερικό εργαλείο.';
 $strings['ExternalToolWithoutResourceNode'] = 'Το εξωτερικό εργαλείο δεν έχει ακόμη κόμβο πόρου.';

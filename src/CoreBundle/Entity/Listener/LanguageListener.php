@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity\Listener;
+namespace LiveLMS\CoreBundle\Entity\Listener;
 
-use Chamilo\CoreBundle\Entity\Language;
 use Doctrine\ORM\Event\PostPersistEventArgs;
+use LiveLMS\CoreBundle\Entity\Language;
 
 class LanguageListener
 {

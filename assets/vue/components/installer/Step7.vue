@@ -31,7 +31,7 @@
       >
         {{
           t(
-            "This version of Chamilo comes with one (or more) multi-language course(s) pre-installed. Feel free to review them in the courses list and decide whether they should be public or not.",
+            "This LiveLMS installation may include sample learning content. Review it after installation and decide whether it should be visible to learners.",
           )
         }}
       </Message>

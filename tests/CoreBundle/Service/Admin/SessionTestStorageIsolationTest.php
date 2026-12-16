@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Admin;
+namespace LiveLMS\Tests\CoreBundle\Service\Admin;
 
-use Chamilo\CoreBundle\Repository\AssetRepository;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class SessionTestStorageIsolationTest extends KernelTestCase

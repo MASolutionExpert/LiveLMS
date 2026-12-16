@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Exercise\CourseTestContentEditorService;
-use Chamilo\CoreBundle\Service\Exercise\CourseTestReaderService;
-use Chamilo\CoreBundle\Service\Html\TranslateHtmlLanguageService;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Exercise\CourseTestContentEditorService;
+use LiveLMS\CoreBundle\Service\Exercise\CourseTestReaderService;
+use LiveLMS\CoreBundle\Service\Html\TranslateHtmlLanguageService;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -61,7 +61,7 @@ final readonly class UpsertCourseTestDescriptionLanguageTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The test description language variant could not be saved because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The test description language variant could not be saved because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

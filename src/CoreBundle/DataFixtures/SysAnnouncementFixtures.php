@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SysAnnouncement;
 use DateTime;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SysAnnouncement;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SysAnnouncementFixtures extends Fixture
@@ -23,16 +23,16 @@ class SysAnnouncementFixtures extends Fixture
     {
         $url = $this->getReference(AccessUserFixtures::ACCESS_URL_REFERENCE, AccessUrl::class);
         $content = $this->translator->trans(
-            '<p><img src="/img/document/images/mr_chamilo/svg/collaborative.svg" width="320" height="340" /></p>'
-            .' If this is your first time using Chamilo, make sure you check the side menu to find your way through'
+            '<p><img src="/img/document/images/mr_livelms/svg/collaborative.svg" width="320" height="340" /></p>'
+            .' If this is your first time using LiveLMS, make sure you check the side menu to find your way through'
             .' its many features. If you need help, you will find'
-            .' <a href="https://docs.chamilo.org">our official docs</a> can help for standard documentation, while'
-            .' our <a href="https://github.com/chamilo/chamilo-lms/discussions">online forum</a> can help'
-            .' share ideas and find answers from other Chamilo users.'
+            .' <a href="https://github.com/MASolutionExpert/LiveLMS/tree/main/docs">our official docs</a> can help for standard documentation, while'
+            .' our <a href="https://github.com/MASolutionExpert/LiveLMS/discussions">online forum</a> can help'
+            .' share ideas and find answers from other LiveLMS users.'
         );
 
         $sysAnnouncement = (new SysAnnouncement())
-            ->setTitle($this->translator->trans('Welcome to Chamilo!'))
+            ->setTitle($this->translator->trans('Welcome to LiveLMS!'))
             ->setContent($content)
             ->setUrl($url)
             ->setDateStart(new DateTime())

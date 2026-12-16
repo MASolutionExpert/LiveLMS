@@ -3,7 +3,7 @@ function addLinkBigUpload(){
 
     if (!document.getElementById("file_user_file_bu")){
 
-        var ludiiconplus = _p['web_plugin'] + 'chamilo_upload_large/css/import_scorm.png';
+        var ludiiconplus = _p['web_plugin'] + 'livelms_upload_large/css/import_scorm.png';
         
         var lbu = $('#linkbu').html();
 

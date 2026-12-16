@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Command\OpenBadge3ManagedWorkerCommand;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3IssuerService;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3ManagedKeyStore;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3OperationService;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3SelfServicePolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Command\OpenBadge3ManagedWorkerCommand;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3IssuerService;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3ManagedKeyStore;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3OperationService;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3SelfServicePolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;

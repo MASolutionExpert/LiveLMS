@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI kliento';
-$strings['plugin_comment'] = 'Aldonas subtenon por IMS/LTI agadoj integriĝo, kie Chamilo agas kiel IMS/LTI kliento';
+$strings['plugin_comment'] = 'Aldonas subtenon por IMS/LTI agadoj integriĝo, kie LiveLMS agas kiel IMS/LTI kliento';
 $strings['enabled'] = 'Ŝaltita';
 $strings['client_id'] = 'Klienta ID';
 $strings['client_id_help'] = 'Klienta ID uzenda por iloj defaŭlte. Vi povas kutimigi la client_id por ĉiu ilo.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Bazaj iloj povas esti aldonitaj
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Ŝanĝoj estos aplikotaj al ĉiuj asignitaj kursoj';
 $strings['NoData'] = 'Neniu datumoj';
 $strings['LinkTarget'] = 'Celta ligilo';
-$strings['WarningLaunchUrl'] = 'Por LTI 1.3, Lanĉa URL povas esti kompletigita poste post registado de Chamilo en la eksterna provizanto. Por LTI 1.0 / 1.1, Lanĉa URL ankoraŭ estas bezonata.';
+$strings['WarningLaunchUrl'] = 'Por LTI 1.3, Lanĉa URL povas esti kompletigita poste post registado de LiveLMS en la eksterna provizanto. Por LTI 1.0 / 1.1, Lanĉa URL ankoraŭ estas bezonata.';
 $strings['Tool'] = 'Ilo';
 $strings['SelectCoursesForExternalTool'] = 'Elektu unu aŭ plurajn kursojn por aldoni tiun eksternan ilon.';
 $strings['ExternalToolWithoutResourceNode'] = 'La eksterna ilo ankoraŭ ne havas rimednodon.';

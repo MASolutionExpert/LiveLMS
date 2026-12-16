@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Pens;
+namespace LiveLMS\CoreBundle\Service\Pens;
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
 use Closure;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -18,7 +18,7 @@ use Throwable;
 /**
  * SSRF-safe transport for PENS package downloads and acknowledgement callbacks.
  *
- * The current Chamilo host receives no private-network exemption. A current-host
+ * The current LiveLMS host receives no private-network exemption. A current-host
  * URL is accepted only when it resolves to a public address, exactly like every
  * other destination. Redirects remain disabled to preserve the previous cURL
  * behavior and downloads are never buffered before the byte limit is enforced.

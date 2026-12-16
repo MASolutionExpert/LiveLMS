@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
 
 $course_plugin = 'CustomCertificate';
 require_once __DIR__.'/../config.php';

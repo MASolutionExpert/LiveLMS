@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -23,7 +23,7 @@ final readonly class TranscriptSignatureImage
     private const array EXTENSIONS = ['image/png' => 'png', 'image/jpeg' => 'jpg'];
 
     public function __construct(
-        #[Autowire('%chamilo.certificate_issuer_dir%')]
+        #[Autowire('%livelms.certificate_issuer_dir%')]
         private string $dir,
     ) {}
 

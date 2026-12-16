@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Push;
+namespace LiveLMS\CoreBundle\Push;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 

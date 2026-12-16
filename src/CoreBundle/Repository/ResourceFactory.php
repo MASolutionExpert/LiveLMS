@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Tool\AbstractTool;
-use Chamilo\CoreBundle\Tool\ToolChain;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Tool\AbstractTool;
+use LiveLMS\CoreBundle\Tool\ToolChain;
 
 class ResourceFactory
 {

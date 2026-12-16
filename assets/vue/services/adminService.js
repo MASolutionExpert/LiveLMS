@@ -1,15 +1,6 @@
 import baseService from "./baseService"
 
 export default {
-  registerCampus: async (doNotListCampus) => {
-    await baseService.post("/admin/register-campus", {
-      donotlistcampus: doNotListCampus,
-    })
-  },
-
-  findAnnouncements: () => baseService.get("/main/inc/ajax/admin.ajax.php?a=get_latest_news"),
-  findVersion: () => baseService.get("/main/inc/ajax/admin.ajax.php?a=version"),
-  findSupport: () => baseService.get("/main/inc/ajax/admin.ajax.php?a=get_support"),
   findBlocks: () => baseService.get("/admin/index"),
 
   findSystemUpdateStatus: () => baseService.get("/admin/system-update/status"),

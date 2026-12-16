@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CAttendanceResult;
-use Chamilo\CourseBundle\Entity\CAttendanceSheet;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CAttendanceResult;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheet;
 
 /**
  * Gradebook link to attendance item.

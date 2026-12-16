@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuthServer;
+namespace LiveLMS\CoreBundle\Controller\OAuthServer;
 
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthClientResolver;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthTokenService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthClientResolver;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthTokenService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;

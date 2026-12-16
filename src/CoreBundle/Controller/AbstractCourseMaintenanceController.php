@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use __PHP_Incomplete_Class;
-use Chamilo\CourseBundle\Component\CourseCopy\Course;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseSelectForm;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseSelectForm;
 use stdClass;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

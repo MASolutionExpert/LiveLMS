@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Form\Type\YesNoType;
+use LiveLMS\CoreBundle\Form\Type\YesNoType;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -29,9 +29,7 @@ class AdminSettingsSchema extends AbstractSettingsSchema
                     'show_link_request_hrm_user' => 'false',
                     'max_anonymous_users' => '0',
                     'send_inscription_notification_to_general_admin_only' => 'false',
-                    'chamilo_latest_news' => 'true',
                     'automatic_update_checks' => 'false',
-                    'chamilo_support' => 'true',
                     'user_status_option_only_for_admin_enabled' => 'false',
                     'user_status_option_show_only_for_admin' => '',
                 ]
@@ -50,12 +48,10 @@ class AdminSettingsSchema extends AbstractSettingsSchema
             ->add('show_link_request_hrm_user', YesNoType::class)
             ->add('max_anonymous_users', TextType::class)
             ->add('send_inscription_notification_to_general_admin_only', YesNoType::class)
-            ->add('chamilo_latest_news', YesNoType::class)
             ->add('automatic_update_checks', YesNoType::class, [
                 'label' => 'Automatic update checks',
-                'help' => 'Check the official updater manifest in the Chamilo News block. Independent of portal registration.',
+                'help' => 'Check the configured LiveLMS release manifest. No installation statistics are sent.',
             ])
-            ->add('chamilo_support', YesNoType::class)
             ->add('user_status_option_only_for_admin_enabled', YesNoType::class)
             ->add(
                 'user_status_option_show_only_for_admin',

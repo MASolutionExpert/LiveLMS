@@ -4,19 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository\Node;
+namespace LiveLMS\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CoreBundle\Repository\SessionRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\ArrayParameterType;
@@ -25,6 +14,17 @@ use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\Query\Parameter;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CoreBundle\Repository\SessionRepository;
 use RuntimeException;
 use Throwable;
 
@@ -299,11 +299,11 @@ class CourseRepository extends ResourceRepository
      */
     public function getSubscribedTeachers(Course $course)
     {
-        return $this->getSubscribedUsersByStatus($course, ChamiloHelper::COURSE_MANAGER);
+        return $this->getSubscribedUsersByStatus($course, LiveLMSHelper::COURSE_MANAGER);
     }
 
     /**
-     * @param int $status use legacy chamilo constants COURSEMANAGER|STUDENT
+     * @param int $status use legacy LiveLMS constants COURSEMANAGER|STUDENT
      *
      * @return QueryBuilder
      */

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\Forum;
+namespace LiveLMS\CoreBundle\ApiResource\Forum;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,7 +13,7 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Forum\ForumThreadCollectionStateProvider;
+use LiveLMS\CoreBundle\State\Forum\ForumThreadCollectionStateProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

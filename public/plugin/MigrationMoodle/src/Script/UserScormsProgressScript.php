@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Script;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Script;
 
-use Chamilo\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
 
 /**
  * Class UserScormsProgressScript.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Script
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Script
  */
 class UserScormsProgressScript extends BaseScript
 {

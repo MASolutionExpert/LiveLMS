@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Wiki;
+namespace LiveLMS\Tests\CoreBundle\State\Wiki;
 
-use Chamilo\CoreBundle\State\Wiki\WikiLegacyRouteResolver;
+use LiveLMS\CoreBundle\State\Wiki\WikiLegacyRouteResolver;
 use PHPUnit\Framework\TestCase;
 
 final class WikiLegacyRouteResolverTest extends TestCase

@@ -20,6 +20,6 @@ to be shown to the students. There are other options in the form, like:
 8. Once the form was saved, a new form will appear for the registered users.
    The student has to accept the form.
    When the form is accepted an email will be sent to the user via email and
-   then Chamilo message tool
+   then LiveLMS message tool
 9. The user has to click in the URL. Once the user clicked to the URL the user
    will have access to the course.

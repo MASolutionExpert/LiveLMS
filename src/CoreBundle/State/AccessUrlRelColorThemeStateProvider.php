@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\Entity\AccessUrlRelColorTheme;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
 use Doctrine\Common\Collections\Collection;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelColorTheme;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 
 /**
  * @template-implements ProviderInterface<AccessUrlRelColorTheme>

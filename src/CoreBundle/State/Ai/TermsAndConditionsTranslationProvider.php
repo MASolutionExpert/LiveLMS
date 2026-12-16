@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Ai;
+namespace LiveLMS\CoreBundle\State\Ai;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Ai\TermsAndConditionsTranslation;
-use Chamilo\CoreBundle\Service\Ai\TermsAndConditionsTranslationService;
+use LiveLMS\CoreBundle\ApiResource\Ai\TermsAndConditionsTranslation;
+use LiveLMS\CoreBundle\Service\Ai\TermsAndConditionsTranslationService;
 
 /** @implements ProviderInterface<TermsAndConditionsTranslation> */
 final readonly class TermsAndConditionsTranslationProvider implements ProviderInterface

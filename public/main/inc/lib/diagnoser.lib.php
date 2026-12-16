@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
 
 /**
  * Generates diagnostic information about the system.
@@ -49,9 +49,9 @@ class Diagnoser
     {
         // Section registry (label + short info)
         $sections = [
-            'chamilo' => [
-                'label' => 'Chamilo',
-                'info' => 'State of Chamilo requirements',
+            'livelms' => [
+                'label' => 'LiveLMS',
+                'info' => 'State of LiveLMS requirements',
                 'icon' => 'mdi-cog-outline',
             ],
             'php' => [
@@ -83,7 +83,7 @@ class Diagnoser
 
         $current = isset($_GET['section']) ? trim((string) $_GET['section']) : '';
         if (!array_key_exists($current, $sections)) {
-            $current = 'chamilo';
+            $current = 'livelms';
         }
 
         // Header
@@ -325,11 +325,11 @@ class Diagnoser
     }
 
     /**
-     * Chamilo requirements snapshot.
+     * LiveLMS requirements snapshot.
      *
      * @return array<int,array>
      */
-    public function get_chamilo_data()
+    public function get_livelms_data()
     {
         $array = [];
         $writable_folders = [
@@ -364,7 +364,7 @@ class Diagnoser
         );
 
         // The database state is the last executed Doctrine migration. The former
-        // chamilo_database_version setting is gone: it was a hand-written literal that
+        // livelms_database_version setting is gone: it was a hand-written literal that
         // migrations never raised, so it reported a version the database never had.
         $lastMigration = '-';
         $executedMigrations = 0;
@@ -875,7 +875,7 @@ class Diagnoser
         $em = Database::getManager();
         $connection = $em->getConnection();
 
-        // Chamilo uses PostgreSQL as its only supported database platform.
+        // LiveLMS uses PostgreSQL as its only supported database platform.
         try {
             $platform = $connection->getDatabasePlatform();
             $driver = strtolower(str_replace('Platform', '', (new ReflectionClass($platform))->getShortName()));
@@ -896,7 +896,7 @@ class Diagnoser
         }
 
         $array[] = $this->build_setting(self::STATUS_INFORMATION, '[Database]', 'driver', '', $driver, null, null, get_lang('Driver'));
-        $array[] = $this->build_setting(self::STATUS_INFORMATION, '[Database]', 'host', '', $host, null, null, get_lang('MySQL server host'));
+        $array[] = $this->build_setting(self::STATUS_INFORMATION, '[Database]', 'host', '', $host, null, null, get_lang('Database server host'));
         $array[] = $this->build_setting(self::STATUS_INFORMATION, '[Database]', 'port', '', (string) $port, null, null, get_lang('Port'));
         $array[] = $this->build_setting(self::STATUS_INFORMATION, '[Database]', 'Database name', '', $db, null, null, get_lang('Name'));
 

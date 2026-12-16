@@ -1,17 +1,17 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Traits\LearnPathTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\LearnPathTrait;
 
 /**
  * Class LpDocumentsLoader.
  *
- * Loader to create the items for Chamilo learning paths coming from the list of Moodle lesson pages in a course.
+ * Loader to create the items for LiveLMS learning paths coming from the list of Moodle lesson pages in a course.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class LessonPagesLoader implements LoaderInterface
 {

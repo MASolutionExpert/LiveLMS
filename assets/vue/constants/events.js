@@ -1,1 +1,1 @@
-export const LP_LIST_LOADED = "chamilo:lp-list-loaded"
+export const LP_LIST_LOADED = "livelms:lp-list-loaded"

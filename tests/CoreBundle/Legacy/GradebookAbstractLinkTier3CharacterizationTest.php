@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Category;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use ExerciseLink;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -25,7 +25,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class GradebookAbstractLinkTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -44,13 +44,13 @@ final class GradebookAbstractLinkTier3CharacterizationTest extends KernelTestCas
         $this->conn = $container->get('doctrine')->getConnection();
         $_GET = [];
         $_POST = [];
-        ChamiloSession::write('_user', ['id' => 1, 'user_id' => 1]);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
-        ChamiloSession::write('_course', api_get_course_info('AIACT'));
-        ChamiloSession::write('sid', 0);
-        ChamiloSession::write('gid', 0);
-        ChamiloSession::erase('studentview');
+        LiveLMSSession::write('_user', ['id' => 1, 'user_id' => 1]);
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
+        LiveLMSSession::write('_course', api_get_course_info('AIACT'));
+        LiveLMSSession::write('sid', 0);
+        LiveLMSSession::write('gid', 0);
+        LiveLMSSession::erase('studentview');
         Container::getEntityManager()->clear();
         $user = $this->getUser('admin');
         $container->get('security.token_storage')->setToken(
@@ -61,7 +61,7 @@ final class GradebookAbstractLinkTier3CharacterizationTest extends KernelTestCas
     protected function tearDown(): void
     {
         foreach (['_user', 'sid', '_real_cid', '_cid', '_course'] as $key) {
-            ChamiloSession::erase($key);
+            LiveLMSSession::erase($key);
         }
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();

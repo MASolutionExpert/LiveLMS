@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = "Proporciona suport per l'estàndard d'intercanvi de paquets PENS. Punt d'extrem preferit: /plugin/pens/collect.";
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = "Aquesta pàgina mostra els paquets rebuts pel punt d'extrem PENS a Chamilo 2.";
+$strings['PensAdminIntro'] = "Aquesta pàgina mostra els paquets rebuts pel punt d'extrem PENS a LiveLMS 2.";
 $strings['PensBackToPlugins'] = 'Tornar als plugins';
 $strings['PensNoPackages'] = "Encara no s'ha rebut cap paquet PENS.";
 

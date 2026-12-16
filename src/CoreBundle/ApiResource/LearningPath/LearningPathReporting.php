@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReportingProvider;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReportingRecalculateProcessor;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReportingResetProcessor;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReportingProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReportingRecalculateProcessor;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReportingResetProcessor;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;
 

@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Symfony\Component\HttpFoundation\Response;
 
 $cidReset = true;

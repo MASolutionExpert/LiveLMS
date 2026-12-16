@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\LearningPath;
+namespace LiveLMS\CoreBundle\State\LearningPath;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\LearningPath\LearningPathActionToken;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
+use LiveLMS\CoreBundle\ApiResource\LearningPath\LearningPathActionToken;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
 
 /**
  * @implements ProviderInterface<LearningPathActionToken>
@@ -31,8 +31,8 @@ final readonly class LearningPathActionTokenProvider implements ProviderInterfac
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): LearningPathActionToken
     {
         $result = new LearningPathActionToken();
-        $result->allowChamiloExport = $this->isTruthy(
-            $this->settingsManager->getSetting('lp.allow_lp_chamilo_export', true),
+        $result->allowLiveLMSExport = $this->isTruthy(
+            $this->settingsManager->getSetting('lp.allow_lp_livelms_export', true),
         );
 
         $course = $this->cidReqHelper->getDoctrineCourseEntity();

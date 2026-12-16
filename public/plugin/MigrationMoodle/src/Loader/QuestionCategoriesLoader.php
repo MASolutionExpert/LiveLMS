@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class QuestionCategoriesLoader.
  *
- * Loader for create a category for Chamilo quiz questions coming from a Moodle question category.
+ * Loader for create a category for LiveLMS quiz questions coming from a Moodle question category.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class QuestionCategoriesLoader implements LoaderInterface
 {

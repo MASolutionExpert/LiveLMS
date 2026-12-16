@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Papan Pemuka';
-$strings['plugin_comment'] = 'Papan pemuka pentadbiran dengan statistik selamat platform Chamilo 2.';
+$strings['plugin_comment'] = 'Papan pemuka pentadbiran dengan statistik selamat platform LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Pemalam Papan Pemuka tidak diaktifkan.';
 $strings['DashboardIntro'] = 'Papan pemuka ini menunjukkan gambaran keseluruhan platform yang padat.';
 $strings['BackToAdministration'] = 'Kembali ke pentadbiran';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Akaun platform aktif dan tidak aktif.';
 $strings['ContentOverview'] = 'Gambaran keseluruhan kandungan';
 $strings['ContentOverviewSubtitle'] = 'Objek pembelajaran utama yang tersedia di platform.';
 $strings['StorageOverview'] = 'Metadata storan';
-$strings['StorageOverviewSubtitle'] = 'Fail yang dijejaki oleh jadual sumber dan aset Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Fail yang dijejaki oleh jadual sumber dan aset LiveLMS.';
 $strings['LearningPathsDescription'] = 'Laluan pembelajaran kursus';
 $strings['ExercisesDescription'] = 'Latihan kursus';
 $strings['CoursesDescription'] = 'Kursus yang tersedia';

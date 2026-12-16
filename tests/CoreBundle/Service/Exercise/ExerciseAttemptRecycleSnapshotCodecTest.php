@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 

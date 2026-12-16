@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers\Gradebook;
+namespace LiveLMS\CoreBundle\Helpers\Gradebook;
 
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookLearnerReport;
-use Chamilo\CoreBundle\Dto\Gradebook\GradebookContext;
-use Chamilo\CoreBundle\Dto\Gradebook\GradebookLearnerReportCriteria;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookComment;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\GradebookScoreDisplay;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\Gradebook\GradebookCommentActionProcessor;
-use Chamilo\CoreBundle\State\Gradebook\GradebookContextResolver;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
-use Chamilo\CoreBundle\State\Gradebook\GradebookScoreCalculator;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookLearnerReport;
+use LiveLMS\CoreBundle\Dto\Gradebook\GradebookContext;
+use LiveLMS\CoreBundle\Dto\Gradebook\GradebookLearnerReportCriteria;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookComment;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\GradebookScoreDisplay;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookCommentActionProcessor;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookContextResolver;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookScoreCalculator;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;

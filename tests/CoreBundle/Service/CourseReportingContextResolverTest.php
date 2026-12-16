@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingContext;
-use Chamilo\CoreBundle\Service\CourseReporting\CourseReportingContextResolver;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingContext;
+use LiveLMS\CoreBundle\Service\CourseReporting\CourseReportingContextResolver;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -23,8 +23,8 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class CourseReportingContextResolverTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
     use ReportingResourceFixturesTrait;
 

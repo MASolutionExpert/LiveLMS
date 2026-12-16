@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Welfare;
+namespace LiveLMS\CoreBundle\Service\Welfare;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
@@ -102,7 +102,7 @@ final class WelfareCrypto
 
     public function reporterDigest(int $accessUrlId, int $userId): string
     {
-        $indexKey = hash_hkdf('sha256', $this->key(), 32, 'chamilo-welfare-reporter-v1');
+        $indexKey = hash_hkdf('sha256', $this->key(), 32, 'livelms-welfare-reporter-v1');
 
         return hash_hmac('sha256', $accessUrlId.':'.$userId, $indexKey);
     }
@@ -160,7 +160,7 @@ final class WelfareCrypto
         $firstReport = $this->firstReport();
         // Transitional import: the previous implementation read a key from the
         // process environment. Copy it to private storage once; never rotate it.
-        $legacyEncoded = (string) ($_SERVER['CHAMILO_WELFARE_KEY'] ?? $_ENV['CHAMILO_WELFARE_KEY'] ?? getenv('CHAMILO_WELFARE_KEY') ?: '');
+        $legacyEncoded = (string) ($_SERVER['LIVELMS_WELFARE_KEY'] ?? $_ENV['LIVELMS_WELFARE_KEY'] ?? getenv('LIVELMS_WELFARE_KEY') ?: '');
         if ('' !== $legacyEncoded) {
             $key = $this->decodeKey($legacyEncoded);
             if (null !== $firstReport && !$this->matchesFirstReport($firstReport, $key)) {

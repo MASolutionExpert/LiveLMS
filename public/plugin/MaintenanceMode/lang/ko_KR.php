@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = '유지보수 모드';
-$strings['plugin_comment'] = 'Chamilo를 유지보수 모드로 전환';
+$strings['plugin_comment'] = 'LiveLMS를 유지보수 모드로 전환';
 
 $strings['IPAdmin'] = '관리자 IP';
 $strings['MaintenanceModeIsOff'] = '유지보수 모드가 꺼짐';

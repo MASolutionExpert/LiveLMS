@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Exercise;
+namespace LiveLMS\CoreBundle\State\Exercise;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseRuntimeReportEmail;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRuntimeResultEmailService;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeReportEmail;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRuntimeResultEmailService;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

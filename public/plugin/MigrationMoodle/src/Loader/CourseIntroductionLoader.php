@@ -1,18 +1,18 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CToolIntroHelper;
-use Chamilo\CourseBundle\Entity\CToolIntro;
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CToolIntroHelper;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class CourseIntroductionLoader.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class CourseIntroductionLoader implements LoaderInterface
 {

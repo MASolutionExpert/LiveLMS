@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\UserMergeHelper;
-use Chamilo\CoreBundle\Helpers\UserMergeRefusedException;
-use Chamilo\CoreBundle\Service\AdminStatistics\AdminStatisticsMaintenanceActionService;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\GenericRowInsertTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Helpers\UserMergeHelper;
+use LiveLMS\CoreBundle\Helpers\UserMergeRefusedException;
+use LiveLMS\CoreBundle\Service\AdminStatistics\AdminStatisticsMaintenanceActionService;
+use LiveLMS\Tests\CoreBundle\Service\GenericRowInsertTrait;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClassConstant;
 use ReflectionMethod;
@@ -27,8 +27,8 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class UserMergeHelperHardeningTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private UserMergeHelper $helper;

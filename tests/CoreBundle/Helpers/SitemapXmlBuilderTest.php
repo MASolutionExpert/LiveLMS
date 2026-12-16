@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\SitemapXmlBuilder;
+use LiveLMS\CoreBundle\Helpers\SitemapXmlBuilder;
 use PHPUnit\Framework\TestCase;
 
 class SitemapXmlBuilderTest extends TestCase

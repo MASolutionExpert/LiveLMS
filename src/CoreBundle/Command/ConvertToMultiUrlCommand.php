@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use DateTime;
 use DateTimeZone;
@@ -48,7 +48,7 @@ use const PHP_URL_HOST;
  */
 #[AsCommand(
     name: 'app:multi-url:convert',
-    description: 'Convert a single-URL Chamilo portal to MultiURL. Optionally preserve current access_url ID as admin and move foreign keys.'
+    description: 'Convert a single-URL LiveLMS portal to MultiURL. Optionally preserve current access_url ID as admin and move foreign keys.'
 )]
 class ConvertToMultiUrlCommand extends Command
 {
@@ -195,7 +195,7 @@ class ConvertToMultiUrlCommand extends Command
         $rootCol = isset($accessUrlCols['tree_root']) ? 'tree_root' : (isset($accessUrlCols['root']) ? 'root' : null);
         $hasTree = ($hasLft && $hasRgt && $hasLvl);
 
-        // AccessUrl has resource_node_id in recent Chamilo 2 schema
+        // AccessUrl has resource_node_id in recent LiveLMS 2 schema
         $hasResourceNodeId = isset($accessUrlCols['resource_node_id']);
 
         /**

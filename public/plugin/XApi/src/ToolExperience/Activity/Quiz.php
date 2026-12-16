@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Activity;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Activity;
 
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 
 /**
  * Class Quiz.

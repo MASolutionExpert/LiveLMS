@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Security\RememberMeLifetime;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Security\RememberMeLifetime;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

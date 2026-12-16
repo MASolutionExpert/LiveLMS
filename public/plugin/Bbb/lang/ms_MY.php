@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videokonferens';
-$strings['plugin_comment'] = 'Tambah bilik videokonferens dalam kursus Chamilo menggunakan BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Tambah bilik videokonferens dalam kursus LiveLMS menggunakan BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Videokonferens';
 $strings['MeetingOpened'] = 'Mesyuarat dibuka';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Ini adalah nama pelayan di mana pelayan BigBlueButton a
 Mungkin localhost, alamat IP (contohnya http://192.168.13.54) atau nama domain (contohnya http://my.video.com).';
 
 $strings['salt'] = 'Garam BigBlueButton';
-$strings['salt_help'] = 'Ini adalah kunci keselamatan pelayan BigBlueButton anda, yang akan membolehkan pelayan anda mengesahkan pemasangan Chamilo. Rujuk dokumentasi BigBlueButton untuk mencarinya. Cuba bbb-conf --salt';
+$strings['salt_help'] = 'Ini adalah kunci keselamatan pelayan BigBlueButton anda, yang akan membolehkan pelayan anda mengesahkan pemasangan LiveLMS. Rujuk dokumentasi BigBlueButton untuk mencarinya. Cuba bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Mesej selamat datang';
 $strings['enable_global_conference'] = 'Dayakan persidangan global';

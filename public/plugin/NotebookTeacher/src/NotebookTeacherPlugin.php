@@ -2,7 +2,7 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 
 /**
  * Plugin class for the NotebookTeacher plugin.

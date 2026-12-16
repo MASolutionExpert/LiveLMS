@@ -1,9 +1,9 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\LtiProvider\Entity\Platform as ProviderPlatform;
-use Chamilo\PluginBundle\LtiProvider\Entity\PlatformKey;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\LtiProvider\Entity\Platform as ProviderPlatform;
+use LiveLMS\PluginBundle\LtiProvider\Entity\PlatformKey;
 use Packback\Lti1p3\Interfaces\IDatabase;
 use Packback\Lti1p3\Interfaces\ILtiDeployment;
 use Packback\Lti1p3\Interfaces\ILtiRegistration;

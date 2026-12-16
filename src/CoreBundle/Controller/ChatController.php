@@ -4,36 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\AiProvider\AiTutorChatService;
-use Chamilo\CoreBundle\Entity\Chat as ChatEntity;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\MessageTag;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Helpers\AiHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\LanguageHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ChatRepository;
-use Chamilo\CoreBundle\Repository\MessageTagRepository;
-use Chamilo\CoreBundle\Security\CourseAccessResolver;
-use Chamilo\CoreBundle\Service\Chat\VideoChatSignalService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CoreBundle\Traits\CourseControllerTrait;
-use Chamilo\CoreBundle\Traits\ResourceControllerTrait;
-use Chamilo\CourseBundle\Entity\CChatConversation;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CChatConversationRepository;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
 use Chat;
 use CourseChatUtils;
 use DateTimeImmutable;
@@ -41,6 +13,34 @@ use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Event;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\AiProvider\AiTutorChatService;
+use LiveLMS\CoreBundle\Entity\Chat as ChatEntity;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\MessageTag;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Helpers\AiHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\LanguageHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ChatRepository;
+use LiveLMS\CoreBundle\Repository\MessageTagRepository;
+use LiveLMS\CoreBundle\Security\CourseAccessResolver;
+use LiveLMS\CoreBundle\Service\Chat\VideoChatSignalService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CoreBundle\Traits\CourseControllerTrait;
+use LiveLMS\CoreBundle\Traits\ResourceControllerTrait;
+use LiveLMS\CourseBundle\Entity\CChatConversation;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CChatConversationRepository;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
 use Security;
 use SocialManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -83,7 +83,7 @@ final class ChatController extends AbstractController
         private readonly AiHelper $aiHelper,
     ) {}
 
-    #[Route(path: '/resources/chat/', name: 'chamilo_core_chat_home', options: ['expose' => true])]
+    #[Route(path: '/resources/chat/', name: 'livelms_core_chat_home', options: ['expose' => true])]
     public function index(
         Request $request,
         ManagerRegistry $doctrine,
@@ -125,7 +125,7 @@ final class ChatController extends AbstractController
         $group = $this->cidReqHelper->getGroupEntity();
         $groupId = (int) ($group?->getIid() ?? 0);
 
-        return $this->render('@ChamiloCore/Chat/chat.html.twig', [
+        return $this->render('@LiveLMSCore/Chat/chat.html.twig', [
             'restrict_to_coach' => ('true' === $this->settingsManager->getSetting('chat.course_chat_restrict_to_coach')),
             'user' => api_get_user_info($me, true),
             'emoji_smile' => '<span>&#128522;</span>',
@@ -141,7 +141,7 @@ final class ChatController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/resources/chat/conversations/', name: 'chamilo_core_chat_ajax', options: ['expose' => true])]
+    #[Route(path: '/resources/chat/conversations/', name: 'livelms_core_chat_ajax', options: ['expose' => true])]
     public function ajax(
         Request $request,
         ManagerRegistry $doctrine,
@@ -308,7 +308,7 @@ final class ChatController extends AbstractController
         return new JsonResponse($json);
     }
 
-    #[Route(path: '/account/chat', name: 'chamilo_core_global_chat_home', options: ['expose' => true])]
+    #[Route(path: '/account/chat', name: 'livelms_core_global_chat_home', options: ['expose' => true])]
     public function globalHome(): Response
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -321,7 +321,7 @@ final class ChatController extends AbstractController
         }
 
         // Render a simple container; DockedChat typically lives in the global layout.
-        return $this->render('@ChamiloCore/Chat/chat.html.twig', [
+        return $this->render('@LiveLMSCore/Chat/chat.html.twig', [
             'restrict_to_coach' => false,
             'user' => api_get_user_info($me, true),
             'emoji_smile' => '<span>&#128522;</span>',
@@ -330,7 +330,7 @@ final class ChatController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/account/chat/api/start', name: 'chamilo_core_chat_api_start', options: ['expose' => true], methods: ['GET'])]
+    #[Route(path: '/account/chat/api/start', name: 'livelms_core_chat_api_start', options: ['expose' => true], methods: ['GET'])]
     public function globalStart(): JsonResponse
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -361,7 +361,7 @@ final class ChatController extends AbstractController
         return new JsonResponse($ret);
     }
 
-    #[Route(path: '/account/chat/api/contacts', name: 'chamilo_core_chat_api_contacts', options: ['expose' => true], methods: ['POST'])]
+    #[Route(path: '/account/chat/api/contacts', name: 'livelms_core_chat_api_contacts', options: ['expose' => true], methods: ['POST'])]
     public function globalContacts(): Response
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -379,7 +379,7 @@ final class ChatController extends AbstractController
         return new Response((string) $html, 200, ['Content-Type' => 'text/html; charset=UTF-8']);
     }
 
-    #[Route(path: '/account/chat/api/heartbeat', name: 'chamilo_core_chat_api_heartbeat', options: ['expose' => true], methods: ['GET'])]
+    #[Route(path: '/account/chat/api/heartbeat', name: 'livelms_core_chat_api_heartbeat', options: ['expose' => true], methods: ['GET'])]
     public function globalHeartbeat(Request $req): JsonResponse
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -455,7 +455,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/history_since',
-        name: 'chamilo_core_chat_api_history_since',
+        name: 'livelms_core_chat_api_history_since',
         options: ['expose' => true],
         methods: ['GET']
     )]
@@ -543,7 +543,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/send',
-        name: 'chamilo_core_chat_api_send',
+        name: 'livelms_core_chat_api_send',
         options: ['expose' => true],
         methods: ['POST']
     )]
@@ -616,7 +616,7 @@ final class ChatController extends AbstractController
             $ctx = [
                 'mode' => $mode,
                 'course_id' => 0,
-                'title' => 'Chamilo',
+                'title' => 'LiveLMS',
                 'lang' => $contextLanguage,
             ];
 
@@ -826,7 +826,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/tutor/save',
-        name: 'chamilo_core_chat_api_tutor_save',
+        name: 'livelms_core_chat_api_tutor_save',
         options: ['expose' => true],
         methods: ['POST']
     )]
@@ -947,7 +947,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/tutor/reset',
-        name: 'chamilo_core_chat_api_tutor_reset',
+        name: 'livelms_core_chat_api_tutor_reset',
         options: ['expose' => true],
         methods: ['POST']
     )]
@@ -1052,7 +1052,7 @@ final class ChatController extends AbstractController
         return $tmpLang;
     }
 
-    #[Route(path: '/account/chat/api/status', name: 'chamilo_core_chat_api_status', options: ['expose' => true], methods: ['POST'])]
+    #[Route(path: '/account/chat/api/status', name: 'livelms_core_chat_api_status', options: ['expose' => true], methods: ['POST'])]
     public function globalStatus(Request $req): JsonResponse
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -1072,7 +1072,7 @@ final class ChatController extends AbstractController
         return new JsonResponse(['ok' => true, 'status' => $status]);
     }
 
-    #[Route(path: '/account/chat/api/history', name: 'chamilo_core_chat_api_history', options: ['expose' => true], methods: ['GET'])]
+    #[Route(path: '/account/chat/api/history', name: 'livelms_core_chat_api_history', options: ['expose' => true], methods: ['GET'])]
     public function globalHistory(
         Request $req,
         AiTutorChatService $aiTutorChatService,
@@ -1158,7 +1158,7 @@ final class ChatController extends AbstractController
         return new JsonResponse([]);
     }
 
-    #[Route(path: '/account/chat/api/preview', name: 'chamilo_core_chat_api_preview', options: ['expose' => true], methods: ['POST'])]
+    #[Route(path: '/account/chat/api/preview', name: 'livelms_core_chat_api_preview', options: ['expose' => true], methods: ['POST'])]
     public function globalPreview(Request $req): Response
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -1175,7 +1175,7 @@ final class ChatController extends AbstractController
         return new Response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8']);
     }
 
-    #[Route(path: '/account/chat/api/presence', name: 'chamilo_core_chat_api_presence', options: ['expose' => true], methods: ['POST'])]
+    #[Route(path: '/account/chat/api/presence', name: 'livelms_core_chat_api_presence', options: ['expose' => true], methods: ['POST'])]
     public function globalPresence(Request $req): JsonResponse
     {
         $me = $this->getCurrentUserIdOrNull();
@@ -1197,7 +1197,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/video/signals',
-        name: 'chamilo_core_chat_api_video_signals',
+        name: 'livelms_core_chat_api_video_signals',
         options: ['expose' => true],
         methods: ['GET']
     )]
@@ -1223,7 +1223,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/video/signal',
-        name: 'chamilo_core_chat_api_video_signal',
+        name: 'livelms_core_chat_api_video_signal',
         options: ['expose' => true],
         methods: ['POST']
     )]
@@ -1295,7 +1295,7 @@ final class ChatController extends AbstractController
         return new JsonResponse(['ok' => true, 'signal_id' => $signal['id']]);
     }
 
-    #[Route(path: '/account/chat/api/ack', name: 'chamilo_core_chat_api_ack', options: ['expose' => true], methods: ['POST'])]
+    #[Route(path: '/account/chat/api/ack', name: 'livelms_core_chat_api_ack', options: ['expose' => true], methods: ['POST'])]
     public function globalAck(
         Request $req,
         ManagerRegistry $doctrine,
@@ -1359,7 +1359,7 @@ final class ChatController extends AbstractController
 
     #[Route(
         path: '/account/chat/api/tutor_context',
-        name: 'chamilo_core_chat_api_tutor_context',
+        name: 'livelms_core_chat_api_tutor_context',
         options: ['expose' => true],
         methods: ['GET']
     )]
@@ -1479,7 +1479,7 @@ final class ChatController extends AbstractController
         $ctx = [
             'mode' => $mode,
             'course_id' => $course instanceof Course ? (int) $course->getId() : 0,
-            'title' => $course instanceof Course ? (string) $course->getTitle() : 'Chamilo',
+            'title' => $course instanceof Course ? (string) $course->getTitle() : 'LiveLMS',
             'lang' => $contextLanguage ?: 'en',
         ];
 
@@ -1804,7 +1804,7 @@ final class ChatController extends AbstractController
         );
 
         $html = '<div hidden'
-            .' data-chamilo-source="'.$attr($metadata['source']).'"'
+            .' data-livelms-source="'.$attr($metadata['source']).'"'
             .' data-ai-tutor-mode="'.$attr($metadata['mode']).'"'
             .' data-course-id="'.(int) $metadata['course_id'].'"'
             .' data-session-id="'.(int) $metadata['session_id'].'"'

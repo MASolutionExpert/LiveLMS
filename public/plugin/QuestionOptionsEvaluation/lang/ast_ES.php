@@ -16,5 +16,5 @@ $strings['Formula3'] = '(Éxitos - Fallos) / 3';
 $strings['QuestionsEvaluated'] = 'Preguntes avaloraes';
 $strings['RecalculateQuestionScores'] = 'Recalcular puntuaciones de preguntes';
 $strings['FormulaSavedForExerciseX'] = "Fórmula guardada pa l'exerciciu \"%s\".";
-$strings['NoFormulaHelp'] = 'Mantener el comportamientu predetermináu de puntuación de Chamilo pa esta prueba.';
+$strings['NoFormulaHelp'] = 'Mantener el comportamientu predetermináu de puntuación de LiveLMS pa esta prueba.';
 $strings['enable'] = 'Activar';

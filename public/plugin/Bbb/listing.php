@@ -6,11 +6,11 @@
  * This script initiates a video conference session, calling the BigBlueButton API.
  */
 
-use Chamilo\CoreBundle\Entity\ConferenceActivity;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CGroup;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 $course_plugin = 'bbb'; // Needed to load plugin lang variables.
 $isGlobal = isset($_GET['global']) ? true : false;

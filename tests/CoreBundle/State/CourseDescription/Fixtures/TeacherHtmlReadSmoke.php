@@ -12,7 +12,7 @@ $purifierPath = $root.'/vendor/ezyang/htmlpurifier/library/HTMLPurifier.auto.php
 $securityPath = $root.'/public/main/inc/lib/security.lib.php';
 
 if (!is_file($purifierPath) || !is_file($securityPath)) {
-    fwrite(\STDERR, "ERROR: run this script from the Chamilo checkout with installed dependencies.\n");
+    fwrite(\STDERR, "ERROR: run this script from the LiveLMS checkout with installed dependencies.\n");
 
     exit(2);
 }
@@ -49,7 +49,7 @@ function api_is_allowed_to_edit(): bool
 }
 function api_get_path(mixed $path): string
 {
-    return sys_get_temp_dir().'/chamilo-9436-read-';
+    return sys_get_temp_dir().'/livelms-9436-read-';
 }
 function api_get_permissions_for_new_directories(): int
 {

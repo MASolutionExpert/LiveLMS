@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'ツアー';
-$strings['plugin_comment'] = 'このプラグインは、Chamilo LMSの使い方をユーザーに示します。ツアーを開始するボタンを表示するには、地域（例：「header-right」）を1つ有効化する必要があります。';
+$strings['plugin_comment'] = 'このプラグインは、LiveLMS LMSの使い方をユーザーに示します。ツアーを開始するボタンを表示するには、地域（例：「header-right」）を1つ有効化する必要があります。';
 
 /* Strings for settings */
 $strings['show_tour'] = 'ツアーを表示';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'ツアーを開始';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = '<b>Chamilo LMS 1.9.x</b>へようこそ';
+$strings['TheLogoStep'] = '<b>LiveLMS LMS 1.9.x</b>へようこそ';
 $strings['TheNavbarStep'] = 'ポータルの主要セクションへのリンクがあるメニューバー';
 $strings['TheRightPanelStep'] = 'サイドバー パネル';
 $strings['TheUserImageBlock'] = 'プロフィール写真';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'ダッシュボードパネルを有効にするには、まず管理セクションのプラグインで可能なパネルを有効化し、ここに戻って自分のダッシュボードに表示するパネルを選択してください';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = '管理パネルでChamiloポータルの全リソースを管理できます';
+$strings['AdministrationAllowsYouToManageYourPortal'] = '管理パネルでLiveLMSポータルの全リソースを管理できます';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'ユーザーブロックでユーザー関連の全項目を管理できます';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'コースブロックでコースの作成・編集などを行えます。他のブロックも特定の用途に特化しています';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'このブロックから支店、部屋�
 $strings['tour_admin_security_title'] = 'セキュリティ';
 $strings['tour_admin_security_content'] = 'このエリアでログイン試行、セキュリティ関連レポート、およびプラットフォームで利用可能な追加セキュリティツールを確認します。';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'このブロックは、公式Chamiloリファレンス、ユーザーガイド、フォーラム、インストールリソース、サービスプロバイダおよびプロジェクト情報のリンクを提供します。';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'このブロックは、公式LiveLMSリファレンス、ユーザーガイド、フォーラム、インストールリソース、サービスプロバイダおよびプロジェクト情報のリンクを提供します。';
 
 $strings['tour_admin_health_check_title'] = 'ヘルスチェック';
 $strings['tour_admin_health_check_content'] = 'このエリアで環境チェック、書き込み可能パス、および重要なインストール警告を一覧表示してプラットフォームの技術的な健全性を確認します。';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'バージョン確認';
 $strings['tour_admin_version_check_content'] = 'このブロックを使用してポータルを登録し、バージョン確認機能および公開プラットフォーム一覧オプションを有効にします。';
 
 $strings['tour_admin_professional_support_title'] = 'プロフェッショナルサポート';
-$strings['tour_admin_professional_support_content'] = 'このブロックは、コンサルティング、ホスティング、トレーニング、カスタム開発サポートのために公式Chamiloプロバイダに連絡する方法を説明します。';
+$strings['tour_admin_professional_support_content'] = 'このブロックは、コンサルティング、ホスティング、トレーニング、カスタム開発サポートのために公式LiveLMSプロバイダに連絡する方法を説明します。';
 
-$strings['tour_admin_news_title'] = 'Chamiloからのニュース';
-$strings['tour_admin_news_content'] = 'このセクションでは、Chamiloプロジェクトからの最近のニュースと発表を表示します。';
+$strings['tour_admin_news_title'] = 'LiveLMSからのニュース';
+$strings['tour_admin_news_content'] = 'このセクションでは、LiveLMSプロジェクトからの最近のニュースと発表を表示します。';
 
 $strings['tour_home_topbar_logo_title'] = 'プラットフォームのロゴ';
 $strings['tour_home_topbar_logo_content'] = 'このロゴをクリックすると、プラットフォームのホームページに戻ります。';

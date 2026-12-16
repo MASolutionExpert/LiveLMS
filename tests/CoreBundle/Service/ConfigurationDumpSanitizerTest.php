@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\ConfigurationDumpSanitizer;
+use LiveLMS\CoreBundle\Service\ConfigurationDumpSanitizer;
 use PHPUnit\Framework\TestCase;
 
 final class ConfigurationDumpSanitizerTest extends TestCase

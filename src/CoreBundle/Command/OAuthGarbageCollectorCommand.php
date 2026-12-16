@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Repository\OAuthAccessTokenRepository;
-use Chamilo\CoreBundle\Repository\OAuthAuthorizationCodeRepository;
-use Chamilo\CoreBundle\Repository\OAuthClientRepository;
-use Chamilo\CoreBundle\Repository\OAuthRefreshTokenRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Repository\OAuthAccessTokenRepository;
+use LiveLMS\CoreBundle\Repository\OAuthAuthorizationCodeRepository;
+use LiveLMS\CoreBundle\Repository\OAuthClientRepository;
+use LiveLMS\CoreBundle\Repository\OAuthRefreshTokenRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -24,7 +24,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * is an unbounded row-growth vector even with rate limiting.
  */
 #[AsCommand(
-    name: 'chamilo:oauth:gc',
+    name: 'livelms:oauth:gc',
     description: 'Delete expired OAuth authorization codes/tokens and unused registered clients.',
 )]
 class OAuthGarbageCollectorCommand extends Command

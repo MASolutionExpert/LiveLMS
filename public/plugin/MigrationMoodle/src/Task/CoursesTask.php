@@ -1,20 +1,20 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\CoursesLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\CourseCategoryLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\CourseVisibility;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\DateTimeObject;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\Language;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\CoursesLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\CourseCategoryLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\CourseVisibility;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\DateTimeObject;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\Language;
 
 /**
  * Class CoursesTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class CoursesTask extends BaseTask
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Metadata\ApiFilter;
@@ -18,23 +18,23 @@ use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\ApiResource\LearningPath\LearningPathLayoutInput;
-use Chamilo\CoreBundle\Controller\Api\CreateCLpAction;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CoreBundle\Filter\SidFilter;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathCollectionProvider;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathLayoutProcessor;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReorderProcessor;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathVisibilityProcessor;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use LiveLMS\CoreBundle\ApiResource\LearningPath\LearningPathLayoutInput;
+use LiveLMS\CoreBundle\Controller\Api\CreateCLpAction;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CoreBundle\Filter\SidFilter;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathCollectionProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathLayoutProcessor;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReorderProcessor;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathVisibilityProcessor;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\MaxDepth;
@@ -121,7 +121,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                                 'type' => 'object',
                                 'properties' => [
                                     'title' => ['type' => 'string'],
-                                    'lpType' => ['type' => 'integer', 'description' => 'Type: 1=Chamilo LP, 2=SCORM, 3=AICC. Defaults to 1.', 'default' => 1],
+                                    'lpType' => ['type' => 'integer', 'description' => 'Type: 1=LiveLMS LP, 2=SCORM, 3=AICC. Defaults to 1.', 'default' => 1],
                                     'description' => ['type' => 'string', 'description' => 'Optional description'],
                                     'visibility' => ['type' => 'integer', 'description' => '0=invisible, 1=visible. Defaults to 0.', 'default' => 0],
                                 ],
@@ -457,7 +457,7 @@ class CLp extends AbstractResource implements ResourceInterface, ResourceShowCou
         $this->author = '';
         $this->autolaunch = 0;
         $this->contentLocal = 'local';
-        $this->contentMaker = 'chamilo';
+        $this->contentMaker = 'livelms';
         $this->contentLicense = '';
         $this->defaultEncoding = 'UTF-8';
         $this->defaultViewMod = 'embedded';

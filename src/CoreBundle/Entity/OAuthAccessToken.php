@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\OAuthAccessTokenRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\OAuthAccessTokenRepository;
 
 /**
  * An OAuth 2.1 bearer access token minted for a real, already-existing
- * Chamilo user on behalf of an OAuthClient.
+ * LiveLMS user on behalf of an OAuthClient.
  *
  * Stores only a SHA-256 hash of the plaintext bearer token, same convention
  * as UserApiKey.

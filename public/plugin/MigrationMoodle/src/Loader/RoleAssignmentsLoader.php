@@ -1,15 +1,15 @@
 <?php
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class RoleAssignmentsLoader.
  *
- * Loader to subscribe a Chamilo user in a course according their Moodle role assignment.
+ * Loader to subscribe a LiveLMS user in a course according their Moodle role assignment.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class RoleAssignmentsLoader implements LoaderInterface
 {

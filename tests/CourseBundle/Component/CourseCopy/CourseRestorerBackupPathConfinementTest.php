@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -31,7 +31,7 @@ final class CourseRestorerBackupPathConfinementTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->root = sys_get_temp_dir().'/chamilo_restorer_'.uniqid('', true);
+        $this->root = sys_get_temp_dir().'/livelms_restorer_'.uniqid('', true);
 
         mkdir($this->root.'/backup/upload/calendar', 0777, true);
         mkdir($this->root.'/backup/scorm/package', 0777, true);
@@ -118,7 +118,6 @@ final class CourseRestorerBackupPathConfinementTest extends TestCase
         $restorer->course = (object) ['backup_path' => $this->root.'/backup'];
 
         $call = $reflection->getMethod($method);
-        $call->setAccessible(true);
 
         return $call->invoke($restorer, str_replace('%root%', $this->root, $argument));
     }

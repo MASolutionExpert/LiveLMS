@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/layout_one_col.html.twig' %}
+{% extends '@LiveLMSCore/Layout/layout_one_col.html.twig' %}
 
 {% block content %}
     <style>
@@ -25,7 +25,7 @@
     </style>
     <div class="flex gap-4 ch-course-policies-layout">
         <div class="w-1/5 ch-course-policies-navigation">
-            {% include '@ChamiloCore/Admin/Settings/menu.html.twig' %}
+            {% include '@LiveLMSCore/Admin/Settings/menu.html.twig' %}
         </div>
         <div class="w-4/5 min-w-0 ch-course-policies-main">
             <div class="px-4">
@@ -37,7 +37,7 @@
                 </div>
 
                 <div class="mb-6">
-                    <form method="get" action="{{ path('chamilo_course_settings_policies') }}" class="w-full">
+                    <form method="get" action="{{ path('livelms_course_settings_policies') }}" class="w-full">
                         <div class="mb-4">
                             <label for="course_setting_search" class="block mb-2 text-gray-90 text-body-2 font-semibold">{{ 'Search'|trans }}</label>
                             <input type="search" id="course_setting_search" name="q" value="{{ search }}"
@@ -47,7 +47,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="submit" class="inline-flex items-center justify-center rounded-md border border-primary bg-primary px-4 py-2 font-semibold text-white">{{ 'Search'|trans }}</button>
                             {% if search %}
-                                <a href="{{ path('chamilo_course_settings_policies') }}" class="btn btn-default">{{ 'Reset'|trans }}</a>
+                                <a href="{{ path('livelms_course_settings_policies') }}" class="btn btn-default">{{ 'Reset'|trans }}</a>
                             {% endif %}
                         </div>
                     </form>
@@ -62,7 +62,7 @@
                     {% endif %}
                 </div>
 
-                <form method="post" action="{{ path('chamilo_course_settings_policies', {'q': search}) }}" class="w-full">
+                <form method="post" action="{{ path('livelms_course_settings_policies', {'q': search}) }}" class="w-full">
                     <input type="hidden" name="_token" value="{{ csrf_token('course_settings_policies') }}">
                     {% for variable, originalDefault in definitions %}
                         {% set policy = policies[variable] ?? null %}

@@ -1,9 +1,9 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
-    chamilo.antivirus.socket: 'unix:///run/clamav/clamd.ctl'
-    chamilo.antivirus.timeout: 30
-    chamilo.antivirus.max_bytes: 104857600
+    livelms.antivirus.socket: 'unix:///run/clamav/clamd.ctl'
+    livelms.antivirus.timeout: 30
+    livelms.antivirus.max_bytes: 104857600
     app_env: '%env(APP_ENV)%'
     password_encryption: '%env(APP_ENCRYPT_METHOD)%'
     secret: '%env(APP_SECRET)%'
@@ -20,12 +20,12 @@ parameters:
     scim_token: '%env(SCIM_TOKEN)%'
     # Whether CsrfProtectionListener rejects requests that fail CSRF validation.
     # On by default, so an installation that never updates its .env is still
-    # protected. Set CHAMILO_CSRF_ENFORCE=false to drop back to log-only mode,
+    # protected. Set LIVELMS_CSRF_ENFORCE=false to drop back to log-only mode,
     # where the listener records what it would have rejected instead of
     # answering 403 -- useful to find clients that write with a session cookie
     # but send no Origin before enforcing on them.
-    env(CHAMILO_CSRF_ENFORCE): '1'
-    chamilo.csrf.enforce: '%env(bool:CHAMILO_CSRF_ENFORCE)%'
+    env(LIVELMS_CSRF_ENFORCE): '1'
+    livelms.csrf.enforce: '%env(bool:LIVELMS_CSRF_ENFORCE)%'
     # The kernel resolves trusted_proxies on every boot, so a checkout with no
     # .env yet (a fresh clone running composer install) fails without this
     # default. Empty means "trust no proxy".
@@ -33,10 +33,10 @@ parameters:
     # Keep the native PHP session handler by default. Set SESSION_STORED_IN_DB=true
     # to store sessions in the shared php_session table instead.
     env(SESSION_STORED_IN_DB): '0'
-    chamilo.session.stored_in_db: '%env(bool:SESSION_STORED_IN_DB)%'
+    livelms.session.stored_in_db: '%env(bool:SESSION_STORED_IN_DB)%'
     # Ed25519 issuer key of signed certificate credentials and official transcripts.
     # Outside public/ and to be backed up: losing it loses the institution identity.
-    chamilo.certificate_issuer_dir: '%kernel.project_dir%/var/certificate-issuer'
+    livelms.certificate_issuer_dir: '%kernel.project_dir%/var/certificate-issuer'
     .container.dumper.inline_factories: true
     twig:
         form:
@@ -68,7 +68,7 @@ parameters:
             w: 500
 
 services:
-    Chamilo\CoreBundle\Security\Upload\AntivirusScannerInterface: '@Chamilo\CoreBundle\Security\Upload\ClamAvScanner'
+    LiveLMS\CoreBundle\Security\Upload\AntivirusScannerInterface: '@LiveLMS\CoreBundle\Security\Upload\ClamAvScanner'
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
@@ -77,12 +77,12 @@ services:
         # fetching services directly from the container via $container->get() won't work.
         # The best practice is to be explicit about your dependencies anyway.
 
-    Chamilo\CoreBundle\Service\Conference\MicrosoftTeamsGraphClientInterface:
-        alias: Chamilo\CoreBundle\Service\Conference\MicrosoftTeamsGraphClient
+    LiveLMS\CoreBundle\Service\Conference\MicrosoftTeamsGraphClientInterface:
+        alias: LiveLMS\CoreBundle\Service\Conference\MicrosoftTeamsGraphClient
         public: true
 
-    Chamilo\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface:
-        alias: Chamilo\CoreBundle\Service\Conference\TeamsPluginConfiguration
+    LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface:
+        alias: LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfiguration
         public: true
 
     Vich\UploaderBundle\Naming\SubdirDirectoryNamer:
@@ -97,43 +97,43 @@ services:
         alias: security.csrf.token_manager
         public: true
 
-    Chamilo\CoreBundle\Service\PersonalDataExport\DnsHostResolver:
-        alias: Chamilo\CoreBundle\Service\PersonalDataExport\PhpDnsHostResolver
+    LiveLMS\CoreBundle\Service\PersonalDataExport\DnsHostResolver:
+        alias: LiveLMS\CoreBundle\Service\PersonalDataExport\PhpDnsHostResolver
         public: true
 
-    chamilo.personal_data_export.http_client:
+    livelms.personal_data_export.http_client:
         alias: Symfony\Contracts\HttpClient\HttpClientInterface
         public: true
 
-    chamilo.session.handler.database:
+    livelms.session.handler.database:
         class: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
         lazy: true
-        factory: ['Chamilo\CoreBundle\Session\DatabaseSessionHandlerFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Session\DatabaseSessionHandlerFactory', 'create']
         arguments:
             $host: '%env(DATABASE_HOST)%'
             $port: '%env(DATABASE_PORT)%'
             $name: '%env(DATABASE_NAME)%'
             $user: '%env(DATABASE_USER)%'
             $password: '%env(DATABASE_PASSWORD)%'
-            $nameSuffix: '%chamilo.dbname_suffix%'
+            $nameSuffix: '%livelms.dbname_suffix%'
 
     _instanceof:
-        Chamilo\CoreBundle\State\CourseSettings\CourseSettingsPluginInterface:
-            tags: ['chamilo.course_settings_plugin']
+        LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsPluginInterface:
+            tags: ['livelms.course_settings_plugin']
 
     # Bundled plugins register course-settings sections as tagged Symfony services.
     # Third-party plugins may register their own implementation in config/plugin.yaml.
-    Chamilo\PluginBundle\CourseSettings\:
+    LiveLMS\PluginBundle\CourseSettings\:
         resource: '../src/PluginBundle/CourseSettings/'
 
     # This Settings service is excluded from CoreBundle's automatic service scan.
-    Chamilo\CoreBundle\Settings\CourseSettingPolicyManager: ~
+    LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager: ~
 
-    Chamilo\CoreBundle\Session\ConfigurableSessionHandler:
+    LiveLMS\CoreBundle\Session\ConfigurableSessionHandler:
         arguments:
             $nativeHandler: '@session.handler.native'
-            $databaseHandler: '@chamilo.session.handler.database'
-            $storeInDatabase: '%chamilo.session.stored_in_db%'
+            $databaseHandler: '@livelms.session.handler.database'
+            $storeInDatabase: '%livelms.session.stored_in_db%'
 
     # Doctrine's built-in schema listener normally receives session.handler.
     # That is our configurable wrapper, so it cannot discover the PDO-backed
@@ -142,14 +142,14 @@ services:
     doctrine.orm.listeners.pdo_session_handler_schema_listener:
         class: Symfony\Bridge\Doctrine\SchemaListener\PdoSessionHandlerSchemaListener
         arguments:
-            $sessionHandler: '@chamilo.session.handler.database'
+            $sessionHandler: '@livelms.session.handler.database'
         tags:
             - { name: doctrine.event_listener, event: postGenerateSchema }
 
-    Chamilo\CoreBundle\EventSubscriber\TranslatorFallbackLocaleSubscriber:
+    LiveLMS\CoreBundle\EventSubscriber\TranslatorFallbackLocaleSubscriber:
       arguments:
         $translator: '@translator.default'
-        $languageRepository: '@Chamilo\CoreBundle\Repository\LanguageRepository'
+        $languageRepository: '@LiveLMS\CoreBundle\Repository\LanguageRepository'
       tags:
         - { name: kernel.event_subscriber }
 
@@ -159,28 +159,28 @@ services:
             $listener: '@stof_doctrine_extensions.listener.translatable'
         public: true
 
-    Chamilo\CoreBundle\EventSubscriber\LoginFailureSubscriber:
+    LiveLMS\CoreBundle\EventSubscriber\LoginFailureSubscriber:
         tags:
             - name: kernel.event_subscriber
               dispatcher: security.event_dispatcher.main
 
-    Chamilo\CoreBundle\Serializer\UserSerializerContextBuilder:
+    LiveLMS\CoreBundle\Serializer\UserSerializerContextBuilder:
         decorates: api_platform.serializer.context_builder
         arguments:
             - '@.inner'
             - '@security.helper'
 
-    Chamilo\CoreBundle\State\CStudentPublicationPostStateProcessor:
+    LiveLMS\CoreBundle\State\CStudentPublicationPostStateProcessor:
         bind:
             $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
 
-    Chamilo\CoreBundle\State\CCalendarEventStateProcessor:
+    LiveLMS\CoreBundle\State\CCalendarEventStateProcessor:
         arguments:
             $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
         tags:
             - { name: 'api_platform.state_processor' }
 
-    Chamilo\CoreBundle\State\UsergroupPostStateProcessor:
+    LiveLMS\CoreBundle\State\UsergroupPostStateProcessor:
       arguments:
         $processor: '@api_platform.doctrine.orm.state.persist_processor'
         $entityManager: '@doctrine.orm.entity_manager'
@@ -189,72 +189,72 @@ services:
       tags:
         - { name: 'api_platform.state_processor' }
 
-    Chamilo\CoreBundle\State\CAttendanceStateProcessor:
+    LiveLMS\CoreBundle\State\CAttendanceStateProcessor:
       arguments:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
         $entityManager: '@doctrine.orm.entity_manager'
-        $calendarRepo: '@Chamilo\CourseBundle\Repository\CAttendanceCalendarRepository'
+        $calendarRepo: '@LiveLMS\CourseBundle\Repository\CAttendanceCalendarRepository'
         $requestStack: '@request_stack'
       tags:
         - { name: 'api_platform.state_processor' }
 
-    Chamilo\CoreBundle\State\ColorThemeStateProcessor:
+    LiveLMS\CoreBundle\State\ColorThemeStateProcessor:
       bind:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
 
-    Chamilo\CoreBundle\State\CourseCreationPolicyProcessor:
+    LiveLMS\CoreBundle\State\CourseCreationPolicyProcessor:
       bind:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
 
-    Chamilo\CoreBundle\State\CourseRelUserStateProcessor:
+    LiveLMS\CoreBundle\State\CourseRelUserStateProcessor:
       bind:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
 
-    Chamilo\CoreBundle\State\UserRelUserStateProcessor:
+    LiveLMS\CoreBundle\State\UserRelUserStateProcessor:
       bind:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
         $removeProcessor: '@api_platform.doctrine.orm.state.remove_processor'
 
-    Chamilo\CoreBundle\State\MessageProcessor:
+    LiveLMS\CoreBundle\State\MessageProcessor:
         bind:
             $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
             $removeProcessor: '@api_platform.doctrine.orm.state.remove_processor'
 
-    Chamilo\CoreBundle\Push\FcmV1MobilePushProvider:
+    LiveLMS\CoreBundle\Push\FcmV1MobilePushProvider:
         tags:
-            - { name: 'chamilo.mobile_push_provider' }
+            - { name: 'livelms.mobile_push_provider' }
 
-    Chamilo\CoreBundle\State\CBlogAssignAuthorProcessor:
+    LiveLMS\CoreBundle\State\CBlogAssignAuthorProcessor:
       arguments:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
         $security: '@security.helper'
       tags:
         - { name: 'api_platform.state_processor' }
 
-    Chamilo\CoreBundle\EventSubscriber\RememberMeSubscriber:
+    LiveLMS\CoreBundle\EventSubscriber\RememberMeSubscriber:
       arguments:
         $appSecret: '%kernel.secret%'
       tags: [ 'kernel.event_subscriber' ]
 
-    Chamilo\CoreBundle\Security\Authenticator\RememberMeCookieAuthenticator:
+    LiveLMS\CoreBundle\Security\Authenticator\RememberMeCookieAuthenticator:
       arguments:
         $appSecret: '%env(APP_SECRET)%'
 
-    Chamilo\CoreBundle\EventSubscriber\AnonymousUserSubscriber:
+    LiveLMS\CoreBundle\EventSubscriber\AnonymousUserSubscriber:
       tags:
         - name: kernel.event_subscriber
 
-    Chamilo\CoreBundle\Security\Authorization\Voter\AnonymousVoter:
+    LiveLMS\CoreBundle\Security\Authorization\Voter\AnonymousVoter:
       tags:
         - name: security.voter
 
-    Chamilo\CoreBundle\EventSubscriber\InstallDbGuardSubscriber:
+    LiveLMS\CoreBundle\EventSubscriber\InstallDbGuardSubscriber:
       arguments:
         $connection: '@doctrine.dbal.default_connection'
       tags:
         - { name: kernel.event_subscriber }
 
-    Chamilo\CoreBundle\Helpers\ContainerHelper:
+    LiveLMS\CoreBundle\Helpers\ContainerHelper:
         calls:
             - setAuthorizationChecker: [ '@security.authorization_checker' ]
             - setTokenStorage: [ '@security.token_storage' ]
@@ -263,15 +263,15 @@ services:
             - setValidator: [ '@validator' ]
             - setSessionFactory: [ '@session.factory' ]
 
-    Chamilo\CoreBundle\Helpers\PluginEntityLoaderHelper:
+    LiveLMS\CoreBundle\Helpers\PluginEntityLoaderHelper:
         arguments:
             $pluginDir: '%kernel.project_dir%/public/plugin'
 
     League\Flysystem\AwsS3V3\PortableVisibilityConverter: ~
 
-    chamilo.storage.awss3_client:
+    livelms.storage.awss3_client:
         class: Aws\S3\S3Client
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AwsS3ClientFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AwsS3ClientFactory', 'create']
         arguments:
             - '%env(AWS_S3_STORAGE_VERSION)%'
             - '%env(AWS_S3_STORAGE_REGION)%'
@@ -291,49 +291,49 @@ services:
         arguments:
             - '%env(AZURE_STORAGE_CONNECTION_STRING)%'
 
-    chamilo.storage.azure_asset_adapter:
+    livelms.storage.azure_asset_adapter:
         class: AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
         arguments:
             - '@AzureOss\Storage\Blob\BlobServiceClient'
             - '%env(AZURE_STORAGE_ASSET_CONTAINER)%'
             - '%env(AZURE_STORAGE_ASSET_PREFIX)%'
 
-    chamilo.storage.azure_asset_cache_adapter:
+    livelms.storage.azure_asset_cache_adapter:
         class: AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
         arguments:
             - '@AzureOss\Storage\Blob\BlobServiceClient'
             - '%env(AZURE_STORAGE_ASSET_CACHE_CONTAINER)%'
             - '%env(AZURE_STORAGE_ASSET_CACHE_PREFIX)%'
 
-    chamilo.storage.azure_resource_adapter:
+    livelms.storage.azure_resource_adapter:
         class: AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
         arguments:
             - '@AzureOss\Storage\Blob\BlobServiceClient'
             - '%env(AZURE_STORAGE_RESOURCE_CONTAINER)%'
             - '%env(AZURE_STORAGE_RESOURCE_PREFIX)%'
 
-    chamilo.storage.azure_resource_cache_adapter:
+    livelms.storage.azure_resource_cache_adapter:
         class: AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
         arguments:
             - '@AzureOss\Storage\Blob\BlobServiceClient'
             - '%env(AZURE_STORAGE_RESOURCE_CACHE_CONTAINER)%'
             - '%env(AZURE_STORAGE_RESOURCE_CACHE_PREFIX)%'
 
-    chamilo.storage.azure_themes_adapter:
+    livelms.storage.azure_themes_adapter:
         class: AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
         arguments:
             - '@AzureOss\Storage\Blob\BlobServiceClient'
             - '%env(AZURE_STORAGE_THEMES_CONTAINER)%'
             - '%env(AZURE_STORAGE_THEMES_PREFIX)%'
 
-    chamilo.storage.azure_plugins_adapter:
+    livelms.storage.azure_plugins_adapter:
         class: AzureOss\Storage\BlobFlysystem\AzureBlobStorageAdapter
-        factory: ['Chamilo\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
+        factory: ['LiveLMS\CoreBundle\Storage\Factory\AzureBlobAdapterFactory', 'create']
         arguments:
             - '@AzureOss\Storage\Blob\BlobServiceClient'
             - '%env(AZURE_STORAGE_PLUGINS_CONTAINER)%'
@@ -346,8 +346,8 @@ services:
     # in per-firewall via replaceArgument(3, ...)), just backed by a subclass that
     # narrows supports() to actual JWT-shaped tokens. See StrictJwtAuthenticator's
     # docblock for why.
-    chamilo.security.strict_jwt_authenticator:
-        class: Chamilo\CoreBundle\Security\Authenticator\StrictJwtAuthenticator
+    livelms.security.strict_jwt_authenticator:
+        class: LiveLMS\CoreBundle\Security\Authenticator\StrictJwtAuthenticator
         abstract: true
         arguments:
             - '@lexik_jwt_authentication.jwt_manager'
@@ -357,14 +357,14 @@ services:
             - '@?translator'
 
     # A dedicated, untraced client avoids putting CAS service tickets in HTTP client logs.
-    chamilo.cas_http_client:
+    livelms.cas_http_client:
         class: Symfony\Contracts\HttpClient\HttpClientInterface
         factory: ['Symfony\Component\HttpClient\HttpClient', 'create']
 
-    Chamilo\CoreBundle\Security\Authenticator\Ldap\ExtAdapter: ~
+    LiveLMS\CoreBundle\Security\Authenticator\Ldap\ExtAdapter: ~
 
     Symfony\Component\Ldap\Ldap:
-        arguments: [ '@Chamilo\CoreBundle\Security\Authenticator\Ldap\ExtAdapter' ]
+        arguments: [ '@LiveLMS\CoreBundle\Security\Authenticator\Ldap\ExtAdapter' ]
         tags:
             - ldap
 

@@ -8,7 +8,7 @@ declare(strict_types=1);
  * List of service sales of the Buy Courses plugin.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $cidReset = true;
 

@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Bideokonferentzia';
-$strings['plugin_comment'] = 'Gehitu bideokonferentzia gelak Chamilo ikastaro batean BigBlueButton (BBB) erabiliz';
+$strings['plugin_comment'] = 'Gehitu bideokonferentzia gelak LiveLMS ikastaro batean BigBlueButton (BBB) erabiliz';
 
 $strings['Videoconference'] = 'Bideokonferentzia';
 $strings['MeetingOpened'] = 'Bilera irekita';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Zure BigBlueButton zerbitzaria martxan dagoen zerbitzar
 localhost, IP helbide bat (adib. http://192.168.13.54) edo domeinu izen bat (adib. http://my.video.com) izan daiteke.';
 
 $strings['salt'] = 'BigBlueButton gatz';
-$strings['salt_help'] = 'Zure BigBlueButton zerbitzariaren giltza segurtasuna da, Chamilo instalazioa egiaztatzeko balio duena. Kontsultatu BigBlueButton dokumentazioa hura aurkitzeko. Probatu bbb-conf --salt';
+$strings['salt_help'] = 'Zure BigBlueButton zerbitzariaren giltza segurtasuna da, LiveLMS instalazioa egiaztatzeko balio duena. Kontsultatu BigBlueButton dokumentazioa hura aurkitzeko. Probatu bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Ongi etorri mezu';
 $strings['enable_global_conference'] = 'Gaitu konferentzia globala';

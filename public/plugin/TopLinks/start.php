@@ -2,8 +2,8 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';

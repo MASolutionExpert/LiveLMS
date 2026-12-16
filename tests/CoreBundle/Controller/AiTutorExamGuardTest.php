@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\ChatController;
-use Chamilo\CoreBundle\Helpers\AiHelper;
+use LiveLMS\CoreBundle\Controller\ChatController;
+use LiveLMS\CoreBundle\Helpers\AiHelper;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;

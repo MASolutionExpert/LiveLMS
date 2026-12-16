@@ -22,7 +22,7 @@
 
       <div
         v-if="showContentEditor"
-        class="chamilo-document-tinymce"
+        class="livelms-document-tinymce"
       >
         <BaseTinyEditor
           v-model="item.contentFile"
@@ -395,7 +395,7 @@ export default {
       const config = {
         content_style: this.getDocumentEditorContentStyle(),
         // Preserve the document-specific Save button through the shared TinyMCE config merge.
-        chamiloDocumentSave: true,
+        livelmsDocumentSave: true,
         removeToolbarButtons: "save preview print code fullscreen fullpage visualblocks visualchars ltr rtl",
         visualblocks_default_state: false,
         visualchars_default_state: false,
@@ -404,10 +404,10 @@ export default {
         },
       }
 
-      const toolbarItems = ["preview", "print", "code", "fullscreen", "fullpage", "chamiloSave"]
+      const toolbarItems = ["preview", "print", "code", "fullscreen", "fullpage", "livelmsSave"]
 
       if (this.showAiMediaButton) {
-        toolbarItems.push("chamiloAiMedia")
+        toolbarItems.push("livelmsAiMedia")
       }
 
       return {
@@ -496,7 +496,7 @@ export default {
     },
     getDocumentEditorContentStyle() {
       const baseStyle =
-        typeof window !== "undefined" ? String(window.CHAMILO_TINYMCE_BASE_CONFIG?.content_style || "") : ""
+        typeof window !== "undefined" ? String(window.LIVELMS_TINYMCE_BASE_CONFIG?.content_style || "") : ""
 
       return `${baseStyle}
         body {
@@ -538,7 +538,7 @@ export default {
     patchDocumentFormNativeSubmit() {
       const form = this.$refs.documentForm
 
-      if (!form || form.__chamiloDocumentFormNativeSubmitGuard) {
+      if (!form || form.__livelmsDocumentFormNativeSubmitGuard) {
         return
       }
 
@@ -549,7 +549,7 @@ export default {
       }
 
       try {
-        Object.defineProperty(form, "__chamiloDocumentFormNativeSubmitGuard", {
+        Object.defineProperty(form, "__livelmsDocumentFormNativeSubmitGuard", {
           configurable: true,
           value: guard,
         })
@@ -576,18 +576,18 @@ export default {
     restoreDocumentFormNativeSubmit() {
       const form = this.$refs.documentForm
 
-      if (!form || !form.__chamiloDocumentFormNativeSubmitGuard) {
+      if (!form || !form.__livelmsDocumentFormNativeSubmitGuard) {
         return
       }
 
       try {
         delete form.submit
 
-        if (form.__chamiloDocumentFormNativeSubmitGuard.nativeRequestSubmit) {
+        if (form.__livelmsDocumentFormNativeSubmitGuard.nativeRequestSubmit) {
           delete form.requestSubmit
         }
 
-        delete form.__chamiloDocumentFormNativeSubmitGuard
+        delete form.__livelmsDocumentFormNativeSubmitGuard
       } catch {
         // Ignore native form submit guard cleanup errors.
       }
@@ -598,9 +598,9 @@ export default {
       })
 
       editor.ui.registry.addIcon(
-        "chamiloSave",
+        "livelmsSave",
         `
-        <svg class="chamilo-document-save-icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <svg class="livelms-document-save-icon" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="M5 3H17L21 7V21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3Z" fill="#2563EB"/>
           <path d="M7 5H15V10H7V5Z" fill="#FFFFFF"/>
           <path d="M8 14H16C16.6 14 17 14.4 17 15V21H7V15C7 14.4 7.4 14 8 14Z" fill="#DBEAFE"/>
@@ -608,16 +608,16 @@ export default {
         </svg>
       `,
       )
-      editor.ui.registry.addButton("chamiloSave", {
-        icon: "chamiloSave",
+      editor.ui.registry.addButton("livelmsSave", {
+        icon: "livelmsSave",
         tooltip: this.$t("Save"),
         onAction: () => {
           this.saveFromTinyEditor(editor)
         },
       })
-      editor.ui.registry.addMenuItem("chamiloSave", {
+      editor.ui.registry.addMenuItem("livelmsSave", {
         text: this.$t("Save"),
-        icon: "chamiloSave",
+        icon: "livelmsSave",
         onAction: () => {
           this.saveFromTinyEditor(editor)
         },
@@ -649,7 +649,7 @@ export default {
     },
     registerTinyEditorAiMediaButton(editor) {
       editor.ui.registry.addIcon(
-        "chamiloRobot",
+        "livelmsRobot",
         `
         <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <rect x="7" y="8" width="10" height="8" rx="2.2" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.8"/>
@@ -667,16 +667,16 @@ export default {
         </svg>
       `,
       )
-      editor.ui.registry.addButton("chamiloAiMedia", {
-        icon: "chamiloRobot",
+      editor.ui.registry.addButton("livelmsAiMedia", {
+        icon: "livelmsRobot",
         tooltip: this.$t("Generate AI media"),
         onAction: () => {
           this.openAiMediaFromEditor(editor)
         },
       })
-      editor.ui.registry.addMenuItem("chamiloAiMedia", {
+      editor.ui.registry.addMenuItem("livelmsAiMedia", {
         text: this.$t("Generate AI media"),
-        icon: "chamiloRobot",
+        icon: "livelmsRobot",
         onAction: () => {
           this.openAiMediaFromEditor(editor)
         },
@@ -804,7 +804,7 @@ export default {
       return parts.map((part) => String(part ?? "").replace(/[^a-zA-Z0-9_-]/g, "_")).join(":")
     },
     getEditorDraftStorageKey() {
-      return `chamilo:document-editor-drafts:${this.getEditorDraftUserId()}:${this.getEditorDraftRouteKey()}`
+      return `livelms:document-editor-drafts:${this.getEditorDraftUserId()}:${this.getEditorDraftRouteKey()}`
     },
     normalizeEditorDraftContent(content) {
       return String(content ?? "").trim()
@@ -1271,7 +1271,7 @@ export default {
 
 <style scoped>
 /* Document Save is available in TinyMCE only while fullscreen is active. */
-.chamilo-document-tinymce :deep(.tox.tox-tinymce:not(.tox-fullscreen) .tox-tbtn:has(.chamilo-document-save-icon)) {
+.livelms-document-tinymce :deep(.tox.tox-tinymce:not(.tox-fullscreen) .tox-tbtn:has(.livelms-document-save-icon)) {
   display: none;
 }
 </style>

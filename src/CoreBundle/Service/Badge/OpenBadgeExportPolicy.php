@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Badge;
+namespace LiveLMS\CoreBundle\Service\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge1;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge2;
-use Chamilo\CoreBundle\Component\Badge\OpenBadgePng;
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Entity\OpenBadge3Operation;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge1;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge2;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadgePng;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Operation;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
 use RuntimeException;
 
 final readonly class OpenBadgeExportPolicy

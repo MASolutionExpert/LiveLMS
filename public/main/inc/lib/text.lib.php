@@ -4,7 +4,7 @@ declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
 /*
- * This is the text library for Chamilo.
+ * This is the text library for LiveLMS.
  * It is loaded during the global initialization,
  * so the functions below are available everywhere.
  */
@@ -903,7 +903,7 @@ function api_get_filtered_multilingual_HTML_string($htmlString, $language = null
     $document = new DOMDocument('1.0', 'UTF-8');
     $previous = libxml_use_internal_errors(true);
     $loaded = $document->loadHTML(
-        '<?xml encoding="UTF-8"><div id="__chamilo_multilingual_root">'.$htmlString.'</div>',
+        '<?xml encoding="UTF-8"><div id="__livelms_multilingual_root">'.$htmlString.'</div>',
         \LIBXML_HTML_NOIMPLIED | \LIBXML_HTML_NODEFDTD | \LIBXML_NOERROR | \LIBXML_NOWARNING
     );
     libxml_clear_errors();

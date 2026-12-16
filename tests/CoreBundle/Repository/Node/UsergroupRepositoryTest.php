@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository\Node;
+namespace LiveLMS\Tests\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\UsergroupRelCourse;
-use Chamilo\CoreBundle\Entity\UsergroupRelQuestion;
-use Chamilo\CoreBundle\Entity\UsergroupRelSession;
-use Chamilo\CoreBundle\Entity\UsergroupRelUser;
-use Chamilo\CoreBundle\Entity\UserGroupRelUserGroup;
-use Chamilo\CoreBundle\Repository\Node\UsergroupRepository;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\UsergroupRelCourse;
+use LiveLMS\CoreBundle\Entity\UsergroupRelQuestion;
+use LiveLMS\CoreBundle\Entity\UsergroupRelSession;
+use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
+use LiveLMS\CoreBundle\Entity\UserGroupRelUserGroup;
+use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class UsergroupRepositoryTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {

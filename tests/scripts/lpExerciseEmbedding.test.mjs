@@ -15,7 +15,7 @@ const {
   isInitialLpExerciseOverviewLoad,
 } = helpers
 
-const origin = "https://chamilo.test"
+const origin = "https://livelms.test"
 const contextUrl = `${origin}/resources/exercise/12/34/overview?cid=13&sid=0&gid=0&origin=learnpath&embedded=1&lp_init=1&lp_id=56&item_id=78&learnpath_id=56&learnpath_item_id=78&learnpath_item_view_id=90`
 const parentUrl = `${origin}/resources/lp/12/56/runtime?cid=13&sid=0&gid=0&item_id=78`
 const user = { id: 10, roles: ["ROLE_USER", "ROLE_CURRENT_COURSE_STUDENT"] }

@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'לקוח IMS/LTI';
-$strings['plugin_comment'] = 'מוסיף תמיכה בשילוב פעילויות IMS/LTI, כאשר Chamilo פועל כלקוח IMS/LTI';
+$strings['plugin_comment'] = 'מוסיף תמיכה בשילוב פעילויות IMS/LTI, כאשר LiveLMS פועל כלקוח IMS/LTI';
 $strings['enabled'] = 'מופעל';
 $strings['client_id'] = 'מזהה לקוח';
 $strings['client_id_help'] = 'מזהה לקוח שישמש כברירת מחדל לכלים. ניתן להתאים אישית את client_id לכל כלי.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'כלים בסיסיים נית�
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'השינויים יחולו על כל קורסי ההקצאה';
 $strings['NoData'] = 'אין נתונים';
 $strings['LinkTarget'] = 'יעד קישור';
-$strings['WarningLaunchUrl'] = 'עבור LTI 1.3, כתובת ההשקה יכולה להושלם מאוחר יותר לאחר רישום Chamilo בספק החיצוני. עבור LTI 1.0 / 1.1, כתובת ההשקה נדרשת עדיין.';
+$strings['WarningLaunchUrl'] = 'עבור LTI 1.3, כתובת ההשקה יכולה להושלם מאוחר יותר לאחר רישום LiveLMS בספק החיצוני. עבור LTI 1.0 / 1.1, כתובת ההשקה נדרשת עדיין.';
 $strings['Tool'] = 'כלי';
 $strings['SelectCoursesForExternalTool'] = 'בחר קורס אחד או יותר להוספת הכלי החיצוני זה.';
 $strings['ExternalToolWithoutResourceNode'] = 'לכלי החיצוני אין עדיין צומת משאב.';

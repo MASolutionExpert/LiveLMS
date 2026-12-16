@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpClient\NoPrivateNetworkHttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -33,7 +33,7 @@ final class SafeHttpClientHelper
     }
 
     /**
-     * Merge Chamilo's optional proxy platform setting into request options.
+     * Merge LiveLMS's optional proxy platform setting into request options.
      *
      * curl exposes the proxy as host + port; HttpClient wants a single proxy URL
      * with a scheme (a bare host is parsed as a path and rejected), so normalise
@@ -44,7 +44,7 @@ final class SafeHttpClientHelper
      *
      * @return array<string, mixed>
      */
-    public static function withChamiloProxy(array $options = []): array
+    public static function withLiveLMSProxy(array $options = []): array
     {
         $proxySettings = Container::getSettingsManager()->getSetting('security.proxy_settings', true);
 

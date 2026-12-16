@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Doctrine\Schema;
+namespace LiveLMS\CoreBundle\Doctrine\Schema;
 
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -14,7 +14,7 @@ use Doctrine\ORM\Tools\Event\GenerateSchemaEventArgs;
 use Doctrine\ORM\Tools\ToolEvents;
 use LogicException;
 
-/** PostgreSQL schema naming rules for Chamilo's generated indexes. */
+/** PostgreSQL schema naming rules for LiveLMS's generated indexes. */
 #[AsDoctrineListener(event: ToolEvents::postGenerateSchema)]
 final class PostgreSqlSchemaListener
 {
@@ -44,7 +44,7 @@ final class PostgreSqlSchemaListener
     public static function adapt(Schema $schema, AbstractPlatform $platform): int
     {
         if (!$platform instanceof PostgreSQLPlatform) {
-            throw new LogicException('Chamilo schema generation requires PostgreSQL.');
+            throw new LogicException('LiveLMS schema generation requires PostgreSQL.');
         }
 
         return self::normalizeIndexNames($schema, $platform->getMaxIdentifierLength());
@@ -62,7 +62,7 @@ final class PostgreSqlSchemaListener
             $candidate = $prefix.$name;
         }
 
-        if (strlen($candidate) <= $maxLength) {
+        if (\strlen($candidate) <= $maxLength) {
             return $candidate;
         }
 

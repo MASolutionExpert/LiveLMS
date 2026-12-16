@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
 /**
- * Preserve Chamilo survey data losslessly alongside Moodle feedback.xml.
+ * Preserve LiveLMS survey data losslessly alongside Moodle feedback.xml.
  *
  * Moodle's feedback item <name> is plain text, so translate_html markup in
- * Chamilo survey questions cannot be represented there without changing the
+ * LiveLMS survey questions cannot be represented there without changing the
  * standard Moodle format. The JSON sidecar is ignored by Moodle and is used
- * only by Chamilo when restoring its own backups.
+ * only by LiveLMS when restoring its own backups.
  */
 class SurveyMetaExport extends ActivityExport
 {

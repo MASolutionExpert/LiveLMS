@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CLp;
-use ChamiloSession as Session;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMSSession as Session;
 
 /**
  * Script that displays an error message when no content could be loaded.

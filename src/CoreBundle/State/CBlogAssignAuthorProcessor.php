@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post as PostOp;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Service\Blog\BlogContextAccessChecker;
-use Chamilo\CourseBundle\Entity\CBlog;
-use Chamilo\CourseBundle\Entity\CBlogComment;
-use Chamilo\CourseBundle\Entity\CBlogPost;
-use Chamilo\CourseBundle\Entity\CBlogTask;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Service\Blog\BlogContextAccessChecker;
+use LiveLMS\CourseBundle\Entity\CBlog;
+use LiveLMS\CourseBundle\Entity\CBlogComment;
+use LiveLMS\CourseBundle\Entity\CBlogPost;
+use LiveLMS\CourseBundle\Entity\CBlogTask;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

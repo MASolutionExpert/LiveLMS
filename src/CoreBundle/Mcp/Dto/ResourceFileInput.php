@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp\Dto;
+namespace LiveLMS\CoreBundle\Mcp\Dto;
 
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 

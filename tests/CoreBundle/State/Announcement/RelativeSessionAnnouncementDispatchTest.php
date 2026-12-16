@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Announcement;
+namespace LiveLMS\Tests\CoreBundle\State\Announcement;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 
 /** Database integration: recipient eligibility and durable claims, without calling the mail transport. */
 final class RelativeSessionAnnouncementDispatchTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $sequence = 0;
 

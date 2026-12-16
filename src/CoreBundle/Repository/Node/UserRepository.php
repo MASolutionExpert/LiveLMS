@@ -4,29 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository\Node;
+namespace LiveLMS\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\UsergroupRelUser;
-use Chamilo\CoreBundle\Entity\UserRelTag;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Helpers\QueryCacheHelper;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
 use DateTime;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\Types\Types;
@@ -36,6 +15,27 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Exception;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
+use LiveLMS\CoreBundle\Entity\UserRelTag;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Helpers\QueryCacheHelper;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
@@ -966,8 +966,8 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
             if ('true' === $allowSendMessageToAllUsers || api_is_platform_admin()) {
                 $this->addNotCurrentUserQueryBuilder($currentUserId, $qb);
             /*$dql = "SELECT DISTINCT U
-                    FROM Chamilo\CoreBundle\Entity\User U
-                    LEFT JOIN Chamilo\CoreBundle\Entity\AccessUrlRelUser R
+                    FROM LiveLMS\CoreBundle\Entity\User U
+                    LEFT JOIN LiveLMS\CoreBundle\Entity\AccessUrlRelUser R
                     WITH U = R.user
                     WHERE
                         U.active = 1 AND
@@ -977,8 +977,8 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
             } else {
                 $this->addOnlyMyFriendsQueryBuilder($currentUserId, $qb);
                 /*$dql = 'SELECT DISTINCT U
-                        FROM Chamilo\CoreBundle\Entity\AccessUrlRelUser R, Chamilo\CoreBundle\Entity\UserRelUser UF
-                        INNER JOIN Chamilo\CoreBundle\Entity\User AS U
+                        FROM LiveLMS\CoreBundle\Entity\AccessUrlRelUser R, LiveLMS\CoreBundle\Entity\UserRelUser UF
+                        INNER JOIN LiveLMS\CoreBundle\Entity\User AS U
                         WITH UF.friendUserId = U
                         WHERE
                             U.active = 1 AND
@@ -1001,8 +1001,8 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
                 $online_time = time() - ($time_limit * 60);
                 $limit_date = api_get_utc_datetime($online_time);
                 $dql = "SELECT DISTINCT U
-                        FROM Chamilo\CoreBundle\Entity\User U
-                        INNER JOIN Chamilo\CoreBundle\Entity\TrackEOnline T
+                        FROM LiveLMS\CoreBundle\Entity\User U
+                        INNER JOIN LiveLMS\CoreBundle\Entity\TrackEOnline T
                         ON U.id = T.loginUserId
                         WHERE
                           U.active = 1 AND
@@ -1569,7 +1569,7 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
                 $qb->andWhere(\sprintf(
                     'EXISTS (
                     SELECT 1
-                    FROM Chamilo\\CoreBundle\\Entity\\ExtraFieldValues efv
+                    FROM LiveLMS\CoreBundle\Entity\ExtraFieldValues efv
                     JOIN efv.field ef
                     WHERE efv.itemId = u.id
                       AND ef.variable = :field_%s

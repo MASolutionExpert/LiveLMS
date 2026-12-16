@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Framework\Container;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMSSession;
 use PDO;
 use Plugin;
 use ReflectionProperty;
@@ -53,7 +53,7 @@ abstract class BuyCoursesCharacterizationTestCase extends KernelTestCase
             'mysql:host=%s;port=%s;dbname=%s',
             $_SERVER['DATABASE_HOST'] ?? '127.0.0.1',
             $_SERVER['DATABASE_PORT'] ?? '3306',
-            ($_SERVER['DATABASE_NAME'] ?? 'chamilo').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
+            ($_SERVER['DATABASE_NAME'] ?? 'livelms').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
         );
         $pdo = new PDO($dsn, $_SERVER['DATABASE_USER'] ?? 'root', $_SERVER['DATABASE_PASSWORD'] ?? '');
         $count = (int) $pdo->query(
@@ -125,7 +125,7 @@ abstract class BuyCoursesCharacterizationTestCase extends KernelTestCase
      */
     protected function loginAs(int $userId): void
     {
-        ChamiloSession::write('_user', $userId > 0 ? ['id' => $userId] : null);
+        LiveLMSSession::write('_user', $userId > 0 ? ['id' => $userId] : null);
     }
 
     /**
@@ -134,7 +134,6 @@ abstract class BuyCoursesCharacterizationTestCase extends KernelTestCase
     protected function setPluginSettings(array $settings): void
     {
         $prop = new ReflectionProperty(Plugin::class, 'settings');
-        $prop->setAccessible(true);
         $prop->setValue($this->plugin, $settings);
     }
 

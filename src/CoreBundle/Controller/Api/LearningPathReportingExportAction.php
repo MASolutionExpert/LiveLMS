@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\ApiResource\LearningPath\LearningPathReporting;
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathReportingProvider;
+use LiveLMS\CoreBundle\ApiResource\LearningPath\LearningPathReporting;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathReportingProvider;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use Mpdf\Output\Destination;

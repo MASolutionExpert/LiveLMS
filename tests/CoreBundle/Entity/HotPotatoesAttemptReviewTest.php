@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\HotPotatoesAttemptReview;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\HotPotatoesAttemptReview;
 use PHPUnit\Framework\TestCase;
 
 final class HotPotatoesAttemptReviewTest extends TestCase

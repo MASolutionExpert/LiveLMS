@@ -26,7 +26,7 @@ export function pickUrlForTinyMce(rawUrl, options = {}) {
 
   // Direct callback registry
   try {
-    const registry = window.parent?.__chamiloTinyPickerCallbacks
+    const registry = window.parent?.__livelmsTinyPickerCallbacks
     if (cbId && registry && typeof registry[cbId] === "function") {
       registry[cbId](url)
       delete registry[cbId]

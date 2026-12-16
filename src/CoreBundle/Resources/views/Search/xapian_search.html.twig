@@ -1,4 +1,4 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
 
 {% block content %}
 <section class="space-y-6">
@@ -10,7 +10,7 @@
 
         <form
             method="get"
-            action="{{ path('chamilo_core.search_ui') }}"
+            action="{{ path('livelms_core.search_ui') }}"
             class="flex w-full flex-col gap-2 sm:flex-row lg:w-[520px]"
         >
             <div class="relative flex-1">
@@ -68,7 +68,7 @@
             </p>
 
             {% if total_pages > 1 %}
-                {% include '@ChamiloCore/Search/search_pagination.html.twig' with {
+                {% include '@LiveLMSCore/Search/search_pagination.html.twig' with {
                     current_page: current_page,
                     total_pages: total_pages
                 } only %}
@@ -201,7 +201,7 @@
 
         {% if total_pages > 1 %}
             <div class="flex justify-center">
-                {% include '@ChamiloCore/Search/search_pagination.html.twig' with {
+                {% include '@LiveLMSCore/Search/search_pagination.html.twig' with {
                     current_page: current_page,
                     total_pages: total_pages
                 } only %}

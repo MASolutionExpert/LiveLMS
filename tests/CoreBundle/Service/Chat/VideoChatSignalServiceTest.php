@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Chat;
+namespace LiveLMS\Tests\CoreBundle\Service\Chat;
 
-use Chamilo\CoreBundle\Service\Chat\VideoChatSignalService;
+use LiveLMS\CoreBundle\Service\Chat\VideoChatSignalService;
 use PHPUnit\Framework\TestCase;
 
 final class VideoChatSignalServiceTest extends TestCase
@@ -15,7 +15,7 @@ final class VideoChatSignalServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->cacheDir = sys_get_temp_dir().'/chamilo-video-chat-test-'.bin2hex(random_bytes(6));
+        $this->cacheDir = sys_get_temp_dir().'/livelms-video-chat-test-'.bin2hex(random_bytes(6));
     }
 
     protected function tearDown(): void

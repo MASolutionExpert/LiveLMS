@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\TrackEAttemptLog;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
 use Doctrine\DBAL\Exception\TableNotFoundException;
 use Doctrine\ORM\EntityManagerInterface;
 use JsonException;
+use LiveLMS\CoreBundle\Entity\TrackEAttemptLog;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
 
 use const JSON_INVALID_UTF8_SUBSTITUTE;
 use const JSON_THROW_ON_ERROR;

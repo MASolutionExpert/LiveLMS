@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Auth;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class W2bAuthRemoveUserFromCourseTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -36,15 +36,15 @@ final class W2bAuthRemoveUserFromCourseTest extends AbstractApiTest
         Container::setRequest($request);
         Database::setManager($this->getEntityManager());
         Database::setConnection($this->getEntityManager()->getConnection());
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('sid');
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         parent::tearDown();
     }
 
@@ -86,7 +86,7 @@ final class W2bAuthRemoveUserFromCourseTest extends AbstractApiTest
 
     private function loginAs(int $userId): void
     {
-        ChamiloSession::write('_user', ['id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId]);
     }
 
     public function testAStudentLeavesACourseThatAllowsIt(): void

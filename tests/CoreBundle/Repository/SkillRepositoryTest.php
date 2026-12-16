@@ -4,30 +4,30 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Level;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Entity\SkillLevelProfile;
-use Chamilo\CoreBundle\Entity\SkillProfile;
-use Chamilo\CoreBundle\Entity\SkillRelCourse;
-use Chamilo\CoreBundle\Entity\SkillRelGradebook;
-use Chamilo\CoreBundle\Entity\SkillRelItem;
-use Chamilo\CoreBundle\Entity\SkillRelProfile;
-use Chamilo\CoreBundle\Entity\SkillRelSkill;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\SkillRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Level;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\SkillLevelProfile;
+use LiveLMS\CoreBundle\Entity\SkillProfile;
+use LiveLMS\CoreBundle\Entity\SkillRelCourse;
+use LiveLMS\CoreBundle\Entity\SkillRelGradebook;
+use LiveLMS\CoreBundle\Entity\SkillRelItem;
+use LiveLMS\CoreBundle\Entity\SkillRelProfile;
+use LiveLMS\CoreBundle\Entity\SkillRelSkill;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\SkillRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 class SkillRepositoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreateWithProfile(): void
     {

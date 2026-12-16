@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\BuyCoursesPayPalIpnValidation;
+use LiveLMS\CoreBundle\Service\BuyCoursesPayPalIpnValidation;
 use PHPUnit\Framework\TestCase;
 
 final class BuyCoursesPayPalIpnValidationTest extends TestCase

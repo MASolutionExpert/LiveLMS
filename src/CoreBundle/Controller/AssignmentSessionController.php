@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Helpers\SessionVisibilityHelper;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSessionDuplicator;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -41,7 +41,7 @@ final class AssignmentSessionController extends AbstractController
         private readonly AssignmentSessionDuplicator $duplicator,
     ) {}
 
-    #[Route('/base-course', name: 'chamilo_core_assignment_base_course_list', methods: ['GET'])]
+    #[Route('/base-course', name: 'livelms_core_assignment_base_course_list', methods: ['GET'])]
     public function listBaseAssignments(): JsonResponse
     {
         [$course, $session, $user] = $this->requireManagementContext();
@@ -75,7 +75,7 @@ final class AssignmentSessionController extends AbstractController
         return new JsonResponse(['items' => $items]);
     }
 
-    #[Route('/{assignmentId}/duplicate-to-session', name: 'chamilo_core_assignment_duplicate_to_session', requirements: ['assignmentId' => '\d+'], methods: ['POST'])]
+    #[Route('/{assignmentId}/duplicate-to-session', name: 'livelms_core_assignment_duplicate_to_session', requirements: ['assignmentId' => '\d+'], methods: ['POST'])]
     public function duplicateToSession(int $assignmentId): JsonResponse
     {
         [$course, $session, $user] = $this->requireManagementContext();

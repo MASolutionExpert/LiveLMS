@@ -18,7 +18,7 @@
   </php>
 
   <testsuites>
-    <testsuite name="Chamilo Test Suite">
+    <testsuite name="LiveLMS Test Suite">
       <directory>tests</directory>
       <!-- abstract base class: PHPUnit warns about it, and a PHPUnit warning fails the run -->
       <exclude>tests/AbstractApiTest.php</exclude>
@@ -28,7 +28,7 @@
   <extensions>
     <bootstrap class="Symfony\Bridge\PhpUnit\SymfonyExtension"/>
     <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension"/>
-    <bootstrap class="Chamilo\Tests\ResetLegacySessionExtension"/>
+    <bootstrap class="LiveLMS\Tests\ResetLegacySessionExtension"/>
   </extensions>
 
   <!--

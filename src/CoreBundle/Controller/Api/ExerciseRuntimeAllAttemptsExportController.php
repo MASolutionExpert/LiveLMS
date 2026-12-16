@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRuntimeAllAttemptsExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRuntimeAllAttemptsExportService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,7 +22,7 @@ final class ExerciseRuntimeAllAttemptsExportController extends AbstractControlle
 
     #[Route(
         '/api/exercise/runtime/{exerciseId}/attempts/export-all.zip',
-        name: 'chamilo_core_exercise_runtime_all_attempts_export_zip',
+        name: 'livelms_core_exercise_runtime_all_attempts_export_zip',
         requirements: ['exerciseId' => '\d+'],
         methods: ['GET']
     )]

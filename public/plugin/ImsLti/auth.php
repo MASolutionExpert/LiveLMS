@@ -1,11 +1,11 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Entity\Platform;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\Platform;
 use Firebase\JWT\JWT;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
@@ -62,7 +62,7 @@ try {
         throw LtiAuthException::invalidPrompt();
     }
 
-    $ltiToolLogin = (int) ChamiloSession::read('lti_tool_login');
+    $ltiToolLogin = (int) LiveLMSSession::read('lti_tool_login');
 
     if ($ltiToolLogin <= 0 || (string) $ltiToolLogin !== $ltiMessageHint) {
         throw LtiAuthException::invalidRequest();
@@ -81,7 +81,7 @@ try {
         throw LtiAuthException::accessDenied();
     }
 
-    $launchContext = ChamiloSession::read('ims_lti_launch_context');
+    $launchContext = LiveLMSSession::read('ims_lti_launch_context');
 
     if (
         empty($launchContext) ||
@@ -184,7 +184,7 @@ try {
         'guid' => $platformDomain,
         'contact_email' => api_get_setting('emailAdministrator'),
         'name' => api_get_setting('siteName'),
-        'family_code' => 'Chamilo LMS',
+        'family_code' => 'LiveLMS LMS',
         'version' => api_get_version(),
         'url' => $webPath,
     ];

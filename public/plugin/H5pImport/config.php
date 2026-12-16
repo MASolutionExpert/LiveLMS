@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 
@@ -57,7 +57,7 @@ function h5pimport_is_plugin_active(): bool
 }
 
 /**
- * Build the current course home URL in Chamilo 2 style.
+ * Build the current course home URL in LiveLMS 2 style.
  */
 function h5pimport_get_course_home_url(): string
 {

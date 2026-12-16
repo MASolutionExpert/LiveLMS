@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State\SupportBot;
+namespace LiveLMS\CoreBundle\State\SupportBot;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\SupportBot\SupportBotConversationDetail;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SupportBotConversation;
-use Chamilo\CoreBundle\Entity\SupportBotStep;
-use Chamilo\CoreBundle\Entity\SupportBotTree;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\SupportBot\SupportBotConversationDetail;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SupportBotConversation;
+use LiveLMS\CoreBundle\Entity\SupportBotStep;
+use LiveLMS\CoreBundle\Entity\SupportBotTree;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

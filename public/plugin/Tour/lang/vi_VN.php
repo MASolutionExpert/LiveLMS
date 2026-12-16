@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Hướng dẫn';
-$strings['plugin_comment'] = 'Plugin này hướng dẫn người dùng cách sử dụng Chamilo LMS của bạn. Bạn phải kích hoạt một vùng (ví dụ: "header-right") để hiển thị nút bắt đầu hướng dẫn.';
+$strings['plugin_comment'] = 'Plugin này hướng dẫn người dùng cách sử dụng LiveLMS LMS của bạn. Bạn phải kích hoạt một vùng (ví dụ: "header-right") để hiển thị nút bắt đầu hướng dẫn.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Hiển thị hướng dẫn';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Bắt đầu hướng dẫn';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Chào mừng đến với <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Chào mừng đến với <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Thanh menu với các liên kết đến các phần chính của cổng thông tin';
 $strings['TheRightPanelStep'] = 'Tấm bên';
 $strings['TheUserImageBlock'] = 'Ảnh hồ sơ của bạn';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Để kích hoạt các bảng điều khiển, bạn phải kích hoạt các bảng có thể trong phần quản trị cho plugin, sau đó quay lại đây và chọn các bảng *bạn* muốn xem trên bảng điều khiển của mình';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Tấm điều khiển quản trị cho phép bạn quản lý tất cả tài nguyên trong cổng Chamilo của bạn';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Tấm điều khiển quản trị cho phép bạn quản lý tất cả tài nguyên trong cổng LiveLMS của bạn';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Khối người dùng cho phép bạn quản lý tất cả các vấn đề liên quan đến người dùng.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Khối khóa học cung cấp quyền truy cập vào việc tạo, chỉnh sửa khóa học, v.v. Các khối khác cũng dành cho các mục đích cụ thể.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Khối này cung cấp quyền truy cậ
 $strings['tour_admin_security_title'] = 'Bảo mật';
 $strings['tour_admin_security_content'] = 'Sử dụng khu vực này để xem lại các lần đăng nhập, báo cáo liên quan đến bảo mật và các công cụ bảo mật bổ sung có sẵn trên nền tảng.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Khối này cung cấp các tài liệu tham khảo chính thức của Chamilo, hướng dẫn người dùng, diễn đàn, tài nguyên cài đặt và liên kết đến nhà cung cấp dịch vụ cũng như thông tin dự án.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Khối này cung cấp các tài liệu tham khảo chính thức của LiveLMS, hướng dẫn người dùng, diễn đàn, tài nguyên cài đặt và liên kết đến nhà cung cấp dịch vụ cũng như thông tin dự án.';
 
 $strings['tour_admin_health_check_title'] = 'Kiểm tra sức khỏe';
 $strings['tour_admin_health_check_content'] = 'Khu vực này giúp bạn xem lại tình trạng kỹ thuật của nền tảng bằng cách liệt kê các kiểm tra môi trường, đường dẫn có thể ghi và các cảnh báo cài đặt quan trọng.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Kiểm tra phiên bản';
 $strings['tour_admin_version_check_content'] = 'Sử dụng khối này để đăng ký cổng thông tin của bạn và kích hoạt các tính năng kiểm tra phiên bản cũng như tùy chọn liệt kê nền tảng công khai.';
 
 $strings['tour_admin_professional_support_title'] = 'Hỗ trợ chuyên nghiệp';
-$strings['tour_admin_professional_support_content'] = 'Khối này giải thích cách liên hệ với các nhà cung cấp Chamilo chính thức để được tư vấn, lưu trữ, đào tạo và hỗ trợ phát triển tùy chỉnh.';
+$strings['tour_admin_professional_support_content'] = 'Khối này giải thích cách liên hệ với các nhà cung cấp LiveLMS chính thức để được tư vấn, lưu trữ, đào tạo và hỗ trợ phát triển tùy chỉnh.';
 
-$strings['tour_admin_news_title'] = 'Tin tức từ Chamilo';
-$strings['tour_admin_news_content'] = 'Phần này hiển thị tin tức và thông báo gần đây từ dự án Chamilo.';
+$strings['tour_admin_news_title'] = 'Tin tức từ LiveLMS';
+$strings['tour_admin_news_content'] = 'Phần này hiển thị tin tức và thông báo gần đây từ dự án LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logo nền tảng';
 $strings['tour_home_topbar_logo_content'] = 'Logo này đưa bạn trở lại trang chủ của nền tảng.';

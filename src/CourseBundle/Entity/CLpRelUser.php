@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Traits\CourseTrait;
-use Chamilo\CoreBundle\Traits\SessionTrait;
-use Chamilo\CoreBundle\Traits\UserTrait;
-use Chamilo\CourseBundle\Repository\CLpRelUserRepository;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Traits\CourseTrait;
+use LiveLMS\CoreBundle\Traits\SessionTrait;
+use LiveLMS\CoreBundle\Traits\UserTrait;
+use LiveLMS\CourseBundle\Repository\CLpRelUserRepository;
 
 #[ORM\Table(name: 'c_lp_rel_user')]
 #[ORM\Entity(repositoryClass: CLpRelUserRepository::class)]

@@ -4,22 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Installer\MigrationHistoryAlreadyRecordedException;
-use Chamilo\CoreBundle\Installer\MigrationHistoryRecorder;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Diagnoser;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Installer\MigrationHistoryAlreadyRecordedException;
+use LiveLMS\CoreBundle\Installer\MigrationHistoryRecorder;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Cache\CacheItemPoolInterface;
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpClient\HttpClient;
@@ -47,7 +48,7 @@ final class SystemStatusController extends AbstractController
      *
      * @var list<string>
      */
-    private const array SECTIONS = ['chamilo', 'php', 'database', 'webserver', 'paths', 'courses_space'];
+    private const array SECTIONS = ['livelms', 'php', 'database', 'webserver', 'paths', 'courses_space'];
 
     /**
      * PostgreSQL statistics exposed to the admin UI (hardcoded allowlist).
@@ -74,7 +75,9 @@ final class SystemStatusController extends AbstractController
         'uptime_seconds',
     ];
 
-    /** @var list<string> */
+    /**
+     * @var list<string>
+     */
     private const array DB_VARIABLE_KEYS = [
         'server_version',
         'max_connections',
@@ -129,7 +132,7 @@ final class SystemStatusController extends AbstractController
         private readonly SettingsManager $settingsManager,
         private readonly TranslatorInterface $translator,
         private readonly MigrationHistoryRecorder $migrationHistoryRecorder,
-        #[Autowire(service: 'chamilo.admin_index_blocks')]
+        #[Autowire(service: 'livelms.admin_index_blocks')]
         private readonly CacheItemPoolInterface $adminIndexBlocksCache,
     ) {}
 
@@ -182,9 +185,9 @@ final class SystemStatusController extends AbstractController
             session_write_close();
         }
 
-        $section = trim((string) $request->query->get('section', 'chamilo'));
+        $section = trim((string) $request->query->get('section', 'livelms'));
         if (!\in_array($section, self::SECTIONS, true)) {
-            $section = 'chamilo';
+            $section = 'livelms';
         }
 
         if ('courses_space' === $section) {
@@ -430,6 +433,7 @@ SQL);
         }
 
         $slowQueryCount = null;
+
         try {
             $slowQueryCount = (int) $connection->fetchOne('SELECT COUNT(*) FROM pg_stat_statements WHERE mean_exec_time >= 1000');
         } catch (Throwable) {
@@ -503,7 +507,7 @@ FROM pg_roles AS r
 WHERE r.rolname = current_user
 SQL);
             if (false === $row) {
-                throw new \RuntimeException('Could not resolve PostgreSQL role privileges.');
+                throw new RuntimeException('Could not resolve PostgreSQL role privileges.');
             }
 
             if ($this->isPgBoolean($row['can_read_all_stats'] ?? false) || $this->isPgBoolean($row['can_monitor'] ?? false)) {
@@ -770,7 +774,7 @@ SQL);
             'timeout' => 1.5,
             'max_redirects' => 0,
             'headers' => [
-                'User-Agent' => 'Chamilo-SystemStatus/1.0',
+                'User-Agent' => 'LiveLMS-SystemStatus/1.0',
                 'Accept' => 'text/plain,text/*;q=0.9,*/*;q=0.1',
             ],
         ]);

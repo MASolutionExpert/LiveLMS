@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 /**
  * Class LearnpathList
@@ -85,7 +85,7 @@ class LearnpathList
             $qb->andWhere($categoryFilter);
         }
 
-        /*$dql = "SELECT lp FROM Chamilo\CourseBundle\Entity\CLp as lp
+        /*$dql = "SELECT lp FROM LiveLMS\CourseBundle\Entity\CLp as lp
                 WHERE
                     $time_conditions
                     $condition_session

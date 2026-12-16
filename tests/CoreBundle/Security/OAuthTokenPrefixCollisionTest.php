@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Service\Mcp\McpApiKeyManager;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthTokenService;
+use LiveLMS\CoreBundle\Service\Mcp\McpApiKeyManager;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthTokenService;
 use PHPUnit\Framework\TestCase;
 
 /**

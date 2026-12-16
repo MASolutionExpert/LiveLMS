@@ -141,7 +141,7 @@ class CourseBlockPlugin extends Plugin
             return (int) $courseInfo['real_id'];
         }
 
-        if ($courseInfo instanceof \Chamilo\CoreBundle\Entity\Course) {
+        if ($courseInfo instanceof \LiveLMS\CoreBundle\Entity\Course) {
             return (int) $courseInfo->getId();
         }
 

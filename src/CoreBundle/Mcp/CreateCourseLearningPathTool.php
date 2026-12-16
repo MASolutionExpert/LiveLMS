@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathIllustrationService;
-use Chamilo\CoreBundle\Service\LearningPath\McpCourseLearningPathCreator;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathIllustrationService;
+use LiveLMS\CoreBundle\Service\LearningPath\McpCourseLearningPathCreator;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Capability\Attribute\Schema;
 use Mcp\Exception\ToolCallException;
@@ -47,7 +47,7 @@ final readonly class CreateCourseLearningPathTool
      */
     #[McpTool(
         name: 'create_course_learning_path',
-        description: 'Create a learning path in a base course from pages supplied by the MCP client. The MCP client writes all content — each page\'s HTML and, optionally, a mini-test with its questions — Chamilo only persists what is provided and never generates or expands content itself. The learning path is a draft unless publish is true. Optionally give it a picture, either from an existing course image (illustrationDocumentId) or generated with AI from illustrationPrompt, using the same rules as set_learning_path_illustration; the picture is prepared before anything is created, so a bad image creates no learning path.',
+        description: 'Create a learning path in a base course from pages supplied by the MCP client. The MCP client writes all content — each page\'s HTML and, optionally, a mini-test with its questions — LiveLMS only persists what is provided and never generates or expands content itself. The learning path is a draft unless publish is true. Optionally give it a picture, either from an existing course image (illustrationDocumentId) or generated with AI from illustrationPrompt, using the same rules as set_learning_path_illustration; the picture is prepared before anything is created, so a bad image creates no learning path.',
     )]
     public function createCourseLearningPath(
         int $courseId,
@@ -141,7 +141,7 @@ final readonly class CreateCourseLearningPathTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The learning path could not be created because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The learning path could not be created because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

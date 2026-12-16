@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Visita guiada';
-$strings['plugin_comment'] = 'Esti plugin amosa a les persones cómo usar el Chamilo LMS. Has activar una rexón (es. "header-right") pa amosar el botón que permite iniciar la visita guiada.';
+$strings['plugin_comment'] = 'Esti plugin amosa a les persones cómo usar el LiveLMS LMS. Has activar una rexón (es. "header-right") pa amosar el botón que permite iniciar la visita guiada.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Amosar la visita guiada';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Iniciar la visita guiada';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Bienveníu a <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Bienveníu a <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Barra de menú con enllaces a les seiciones principales del portal';
 $strings['TheRightPanelStep'] = 'Panel lateral';
 $strings['TheUserImageBlock'] = 'La to foto de perfil';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = "Pa activar los paneles del Dashboard, has activar primero los paneles posibles na seición d'admin pa plugins, despué vuelve equí y escueñe qué paneles *tú* quies ver nel to dashboard";
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = "El panel d'administración permítete xestionar tolos recursos del to portal Chamilo";
+$strings['AdministrationAllowsYouToManageYourPortal'] = "El panel d'administración permítete xestionar tolos recursos del to portal LiveLMS";
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = "El blocu d'usuarios permítete xestionar toes les coses relacionaes con usuarios.";
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'El blocu de cursos dáte accesu a la creación, edición de cursos, etc. Otros bloques tan dedicados a usos específicos tamién.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Esti bloqué da accesu a les carauterís
 $strings['tour_admin_security_title'] = 'Seguridad';
 $strings['tour_admin_security_content'] = "Usa esta área pa revisar los intentos d'iniciu de sesión, informes rellacionaos cola seguridá y herramientas adicionales de seguridá disponibles na plataforma.";
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = "Esti cuadru proporciona referencies oficiales de Chamilo, guíes d'usuariu, foros, recursos d'instalación y enllaces a proveedores de serviciu y información del proyectu.";
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = "Esti cuadru proporciona referencies oficiales de LiveLMS, guíes d'usuariu, foros, recursos d'instalación y enllaces a proveedores de serviciu y información del proyectu.";
 
 $strings['tour_admin_health_check_title'] = 'Comprobación de salú';
 $strings['tour_admin_health_check_content'] = "Esta área ayúdati a revisar la salú técnica de la plataforma enumerando comprobaciones del entornu, rutas escribibles y avisos importantes d'instalación.";
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Comprobación de versión';
 $strings['tour_admin_version_check_content'] = 'Usa esti cuadru pa rexistrar el teu portal y activar les funcions de comprobación de versión y opciones de llistáu públicu de la plataforma.';
 
 $strings['tour_admin_professional_support_title'] = 'Soporte profesional';
-$strings['tour_admin_professional_support_content'] = 'Esti cuadru explica cómo ponerse en contautu con proveedores oficiales de Chamilo pa consultoría, aloxamientu, formación y soporte de desendolcu personalizáu.';
+$strings['tour_admin_professional_support_content'] = 'Esti cuadru explica cómo ponerse en contautu con proveedores oficiales de LiveLMS pa consultoría, aloxamientu, formación y soporte de desendolcu personalizáu.';
 
-$strings['tour_admin_news_title'] = 'Noves de Chamilo';
-$strings['tour_admin_news_content'] = 'Esta seición amosa noves recientes y anuncies del proyectu Chamilo.';
+$strings['tour_admin_news_title'] = 'Noves de LiveLMS';
+$strings['tour_admin_news_content'] = 'Esta seición amosa noves recientes y anuncies del proyectu LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logo de la plataforma';
 $strings['tour_home_topbar_logo_content'] = 'Esti logo llévate de vuelta a la páxina principal de la plataforma.';

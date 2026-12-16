@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt. */
 
-namespace Chamilo\CoreBundle\Controller\Plugin;
+namespace LiveLMS\CoreBundle\Controller\Plugin;
 
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
 use GradingElectronicPlugin;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -23,7 +23,7 @@ use Throwable;
  * The "Grading Electronic" export block of the Vue gradebook. The course comes from cid/sid in the
  * query string, the data and the file formats from GradingElectronicPlugin.
  */
-#[Route('/plugin/grading-electronic', name: 'chamilo_core_plugin_grading_electronic_')]
+#[Route('/plugin/grading-electronic', name: 'livelms_core_plugin_grading_electronic_')]
 final class GradingElectronicController extends AbstractController
 {
     private const FORMATS = ['preview', 'txt', 'xlsx'];

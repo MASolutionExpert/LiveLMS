@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\CourseToolAccess;
+namespace LiveLMS\CoreBundle\Security\CourseToolAccess;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 /** User fields are global, so check registration/profile overrides across access URLs. */

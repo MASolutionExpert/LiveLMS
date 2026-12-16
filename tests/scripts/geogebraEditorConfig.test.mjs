@@ -7,7 +7,7 @@ import { preserveGeoGebraIframeSandbox } from "../../assets/vue/utils/geogebraEm
 const commands = (value) => String(value ?? "").split(/[|\s]+/).filter(Boolean)
 const elements = (value) => String(value ?? "").split(",").map((entry) => entry.trim())
 
-for (const theme of ["chamilo", "chamilo3"]) {
+for (const theme of ["livelms", "livelms3"]) {
   const source = readFileSync(new URL(`../../var/themes/${theme}/tiny-settings.js`, import.meta.url), "utf8")
   const load = () => {
     const window = { tinymce: { init: (config) => config } }
@@ -18,17 +18,17 @@ for (const theme of ["chamilo", "chamilo3"]) {
   test(`${theme}: both settings enabled survive the actual wrapped init and keep the toolbar button`, () => {
     const window = load()
     const input = {
-      chamiloVueEditor: true,
-      chamiloGeogebra: true,
+      livelmsVueEditor: true,
+      livelmsGeogebra: true,
       chamiloDocumentSave: true,
-      chamiloEditorFeatures: { enabledInsertHtml: true, enableIframeInclusion: true },
+      livelmsEditorFeatures: { enabledInsertHtml: true, enableIframeInclusion: true },
       extended_valid_elements: preserveGeoGebraIframeSandbox("iframe[src|allowfullscreen],img[src|alt]"),
       plugins: "mathjax translatehtml",
     }
     const first = window.buildTinyMceConfig(input)
     const final = window.tinymce.init(first)
-    assert.equal(final.chamiloEditorFeatures.enabledInsertHtml, true)
-    assert.equal(final.chamiloEditorFeatures.enableIframeInclusion, true)
+    assert.equal(final.livelmsEditorFeatures.enabledInsertHtml, true)
+    assert.equal(final.livelmsEditorFeatures.enableIframeInclusion, true)
     assert.ok(!elements(final.invalid_elements).includes("iframe"))
     assert.ok(elements(final.valid_children).includes("+p[iframe]"))
     assert.ok(elements(final.valid_children).includes("+div[iframe]"))
@@ -37,7 +37,7 @@ for (const theme of ["chamilo", "chamilo3"]) {
     for (const attr of ["src", "sandbox", "allowfullscreen", "referrerpolicy"]) {
       assert.ok(rules[0].slice(7, -1).split("|").includes(attr), attr)
     }
-    for (const name of ["chamiloGeogebra", "chamiloSave", "mathjax", "translatehtml", "image", "media"]) {
+    for (const name of ["livelmsGeogebra", "livelmsSave", "mathjax", "translatehtml", "image", "media"]) {
       assert.equal(commands(final.toolbar).filter((item) => item === name).length, 1, name)
     }
     assert.ok(!commands(final.toolbar).includes("save"))
@@ -48,35 +48,35 @@ for (const theme of ["chamilo", "chamilo3"]) {
     const window = load()
     for (const [enabledInsertHtml, enableIframeInclusion] of [[false, true], [true, false], [false, false]]) {
       const final = window.tinymce.init(window.buildTinyMceConfig({
-        chamiloVueEditor: true,
-        chamiloGeogebra: true,
-        chamiloEditorFeatures: { enabledInsertHtml, enableIframeInclusion },
+        livelmsVueEditor: true,
+        livelmsGeogebra: true,
+        livelmsEditorFeatures: { enabledInsertHtml, enableIframeInclusion },
       }))
       assert.ok(elements(final.invalid_elements).includes("iframe"))
-      assert.ok(!commands(final.toolbar).includes("chamiloGeogebra"))
+      assert.ok(!commands(final.toolbar).includes("livelmsGeogebra"))
     }
   })
 
   test(`${theme}: non-opted-in editors retain iframe policy without exposing GeoGebra`, () => {
     const window = load()
-    for (const chamiloVueEditor of [true, false]) {
+    for (const livelmsVueEditor of [true, false]) {
       const final = window.tinymce.init(window.buildTinyMceConfig({
-        chamiloVueEditor,
-        chamiloEditorFeatures: { enabledInsertHtml: "true", enableIframeInclusion: "true" },
+        livelmsVueEditor,
+        livelmsEditorFeatures: { enabledInsertHtml: "true", enableIframeInclusion: "true" },
       }))
       assert.ok(!elements(final.invalid_elements).includes("iframe"))
-      assert.ok(!commands(final.toolbar).includes("chamiloGeogebra"))
+      assert.ok(!commands(final.toolbar).includes("livelmsGeogebra"))
     }
     const defaultConfig = window.tinymce.init(window.buildTinyMceConfig({}))
     assert.ok(elements(defaultConfig.invalid_elements).includes("iframe"))
-    assert.ok(!commands(defaultConfig.toolbar).includes("chamiloGeogebra"))
+    assert.ok(!commands(defaultConfig.toolbar).includes("livelmsGeogebra"))
   })
 
   test(`${theme}: learner media restriction and copy/paste policy survive the second merge`, () => {
     const window = load()
     const final = window.tinymce.init(window.buildTinyMceConfig({
-      chamiloVueEditor: true,
-      chamiloEditorFeatures: { isLearner: true, youtubeForStudents: false, blockCopyPasteForStudents: true },
+      livelmsVueEditor: true,
+      livelmsEditorFeatures: { isLearner: true, youtubeForStudents: false, blockCopyPasteForStudents: true },
     }))
     assert.ok(!commands(final.plugins).includes("media"))
     assert.ok(!commands(final.toolbar).includes("media"))

@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'El connector ONLYOFFICE us permet visualitzar, editar i col·laborar en documents de text, fulls de càlcul i presentacions dins de Chamilo utilitzant ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'El connector ONLYOFFICE us permet visualitzar, editar i col·laborar en documents de text, fulls de càlcul i presentacions dins de LiveLMS utilitzant ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Activa';
 $strings['document_server_url'] = 'Adreça ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Clau secreta (deixeu en blanc per desactivar)';

@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';

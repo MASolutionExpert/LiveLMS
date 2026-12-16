@@ -6,7 +6,7 @@ This script may be used for non-commercial purposes only. For any
 commercial purposes, please contact the author at
 anant.garg@inscripts.com
 
-Changes and Chamilo Integration: Julio Montoya <gugli100@gmail.com>
+Changes and LiveLMS Integration: Julio Montoya <gugli100@gmail.com>
 
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Mcp\CourseDocumentCreator;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Mcp\CourseDocumentCreator;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Symfony\Component\HttpFoundation\Request;
 
 /**

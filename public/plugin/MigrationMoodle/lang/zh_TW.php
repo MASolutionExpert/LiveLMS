@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = '從 Moodle 匯入';
-$strings['plugin_comment'] = '從 Moodle 資料庫與檔案執行匯入程序至 Chamilo。';
+$strings['plugin_comment'] = '從 Moodle 資料庫與檔案執行匯入程序至 LiveLMS。';
 
 $strings['MoodlePassword'] = 'Moodle 密碼';
 $strings['UninstallError'] = '解除安裝外掛程式時發生錯誤。';

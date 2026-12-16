@@ -2,7 +2,7 @@
 
 ## Purpose
 
-CustomFooter adds configurable HTML content to the platform footer area in Chamilo 2.x.
+CustomFooter adds configurable HTML content to the platform footer area in LiveLMS 2.x.
 
 The plugin renders a two-column block inside the global `pre_footer` plugin region:
 

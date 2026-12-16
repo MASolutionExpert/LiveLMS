@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Conference;
+namespace LiveLMS\Tests\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Service\Conference\BbbAnalyticsReport;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Conference\BbbAnalyticsReport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

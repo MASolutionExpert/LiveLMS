@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Enums\CourseGroupTool;
-use Chamilo\CoreBundle\Helpers\CourseFromRequestHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Helpers\ResourceFileHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\GroupVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\SessionVoter;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLpItem;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Enums\CourseGroupTool;
+use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceFileHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\GroupVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -52,7 +52,7 @@ final readonly class HotPotatoesArchiveService
         }
 
         foreach ($node->getResourceFiles() as $file) {
-            if (isset($file->getMetadata()['chamilo_hotpotatoes']['entrypoints'])) {
+            if (isset($file->getMetadata()['livelms_hotpotatoes']['entrypoints'])) {
                 return true;
             }
         }
@@ -225,7 +225,7 @@ final readonly class HotPotatoesArchiveService
         }
 
         $file = $this->resourceFileHelper->resolveResourceFileByAccessUrl($node);
-        if (!$file instanceof ResourceFile || !isset($file->getMetadata()['chamilo_hotpotatoes']['entrypoints'])) {
+        if (!$file instanceof ResourceFile || !isset($file->getMetadata()['livelms_hotpotatoes']['entrypoints'])) {
             throw new NotFoundHttpException('Hot Potatoes archive is missing.');
         }
 

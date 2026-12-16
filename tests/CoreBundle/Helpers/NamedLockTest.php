@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
 use ArrayObject;
-use Chamilo\CoreBundle\Helpers\NamedLock;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Helpers\NamedLock;
 use PHPUnit\Framework\TestCase;
 
 final class NamedLockTest extends TestCase

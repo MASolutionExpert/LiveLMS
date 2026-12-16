@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Панель управления';
-$strings['plugin_comment'] = 'Панель администрирования с безопасной статистикой платформы Chamilo 2.';
+$strings['plugin_comment'] = 'Панель администрирования с безопасной статистикой платформы LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Плагин «Панель управления» не включён.';
 $strings['DashboardIntro'] = 'Эта панель управления показывает компактный обзор платформы.';
 $strings['BackToAdministration'] = 'Вернуться к администрированию';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Активные и неактивные уч�
 $strings['ContentOverview'] = 'Обзор контента';
 $strings['ContentOverviewSubtitle'] = 'Основные объекты обучения, доступные на платформе.';
 $strings['StorageOverview'] = 'Метаданные хранилища';
-$strings['StorageOverviewSubtitle'] = 'Файлы, отслеживаемые таблицами ресурсов и активов Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Файлы, отслеживаемые таблицами ресурсов и активов LiveLMS.';
 $strings['LearningPathsDescription'] = 'Учебные пути курса';
 $strings['ExercisesDescription'] = 'Упражнения курса';
 $strings['CoursesDescription'] = 'Доступные курсы';

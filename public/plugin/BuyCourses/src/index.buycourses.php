@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 require_once __DIR__.'/public_plan_cards.lib.php';
 

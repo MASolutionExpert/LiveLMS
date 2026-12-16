@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use DateTime;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\NoResultException;
 use ExerciseLib;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,7 +39,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class ExerciseLibCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -73,12 +73,12 @@ final class ExerciseLibCharacterizationTest extends KernelTestCase
 
     private function setContext(User $user, Course $course, int $sessionId = 0): void
     {
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
         self::getContainer()->get('security.token_storage')->setToken(
             new UsernamePasswordToken($user, 'main', $user->getRoles())
         );

@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Режим технічного обслуговування';
-$strings['plugin_comment'] = 'Перевести Chamilo в режим технічного обслуговування';
+$strings['plugin_comment'] = 'Перевести LiveLMS в режим технічного обслуговування';
 
 $strings['IPAdmin'] = 'IP адміністратора';
 $strings['MaintenanceModeIsOff'] = 'Режим технічного обслуговування вимкнено';

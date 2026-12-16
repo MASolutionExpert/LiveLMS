@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Badge;
+namespace LiveLMS\CoreBundle\Service\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Jwt;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Entity\OpenBadge3Operation;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\RowLock;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Jwt;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Operation;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\RowLock;
 use OpenSSLAsymmetricKey;
 use RuntimeException;
 use SensitiveParameter;

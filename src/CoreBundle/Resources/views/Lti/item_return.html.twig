@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/blank.html.twig' %}
+{% extends '@LiveLMSCore/Layout/blank.html.twig' %}
 
 {% block content %}
     <section class="min-h-screen">
@@ -24,6 +24,6 @@
     </section>
 
     <script>
-      window.parent.location.href = '{{ url('chamilo_course_home_home_index', {'course': course.code}) }}';
+      window.parent.location.href = '{{ url('livelms_course_home_home_index', {'course': course.code}) }}';
     </script>
 {% endblock %}

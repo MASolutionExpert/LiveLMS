@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Mailer;
+namespace LiveLMS\Tests\CoreBundle\Service\Mailer;
 
-use Chamilo\CoreBundle\Service\Mailer\MassMailingTransportSelector;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Service\Mailer\MassMailingTransportSelector;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mime\Email;

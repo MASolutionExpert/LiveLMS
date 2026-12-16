@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMSSession as Session;
 
 /**
  * Exercise reminder overview
@@ -102,7 +102,7 @@ if (!$hideHeaderAndFooter) {
     Display::display_header($nameTools, get_lang('Test'));
 } else {
     ob_start();
-    Display::$legacyTemplate = '@ChamiloCore/Layout/blank.html.twig';
+    Display::$legacyTemplate = '@LiveLMSCore/Layout/blank.html.twig';
 }
 
 /* DISPLAY AND MAIN PROCESS */

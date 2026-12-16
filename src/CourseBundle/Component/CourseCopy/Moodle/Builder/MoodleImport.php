@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder;
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CourseBundle\Component\CourseCopy\BackupArchive;
-use Chamilo\CourseBundle\Component\CourseCopy\Course;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CourseBundle\Component\CourseCopy\BackupArchive;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use DocumentManager;
 use DOMDocument;
@@ -37,7 +37,7 @@ use const JSON_UNESCAPED_UNICODE;
 use const PATHINFO_EXTENSION;
 
 /**
- * Moodle importer for Chamilo.
+ * Moodle importer for LiveLMS.
  */
 class MoodleImport
 {
@@ -194,9 +194,9 @@ class MoodleImport
                 if ($this->debug) { error_log("MBZ[$rid] activity #{$i} skip={$modName} reason=module_xml_not_found"); }
             }
 
-            // --- Early mapping: Moodle forum(type=news) -> Chamilo announcements (skip normal forum path)
+            // --- Early mapping: Moodle forum(type=news) -> LiveLMS announcements (skip normal forum path)
             if ($moduleXml && is_file($moduleXml) && strtolower((string)$modName) === 'forum') {
-                if ($this->hasChamiloAnnouncementMeta($workDir)) {
+                if ($this->hasLiveLMSAnnouncementMeta($workDir)) {
                     if ($this->debug) { error_log("MBZ[$rid] forum early-map: announcements meta present -> keep non-news, skip news"); }
                 } else {
                     $forumInfo = $this->readForumHeader($moduleXml);
@@ -326,8 +326,8 @@ class MoodleImport
                 case 'forum': {
                     if (!$moduleXml || !is_file($moduleXml)) { break; }
 
-                    // If there is Chamilo meta for announcements, prefer it and let non-news forums pass through
-                    if ($this->hasChamiloAnnouncementMeta($workDir)) {
+                    // If there is LiveLMS meta for announcements, prefer it and let non-news forums pass through
+                    if ($this->hasLiveLMSAnnouncementMeta($workDir)) {
                         if ($this->debug) { error_log('MOODLE_IMPORT: announcements meta present → keep forum import for non-news'); }
                     }
 
@@ -341,7 +341,7 @@ class MoodleImport
                     }
 
                     // 2) If it's a "news" forum and meta wasn't used → import as announcements (with fallback)
-                    if (!$this->hasChamiloAnnouncementMeta($workDir) && $this->isNewsForum($forumInfo)) {
+                    if (!$this->hasLiveLMSAnnouncementMeta($workDir) && $this->isNewsForum($forumInfo)) {
                         $anns = $this->readAnnouncementsFromForum($moduleXml, $workDir);
                         if ($this->debug) {
                             error_log('MOODLE_IMPORT: news-forum detected, announcements extracted=' . count($anns));
@@ -554,8 +554,8 @@ class MoodleImport
                     if (!$moduleXml || !is_file($moduleXml)) { break; }
 
                     $parsed = $this->readSurveyMetaActivity($workDir, $dir);
-                    $fromChamiloMeta = !empty($parsed);
-                    if (!$fromChamiloMeta) {
+                    $fromLiveLMSMeta = !empty($parsed);
+                    if (!$fromLiveLMSMeta) {
                         $parsed = $this->readSurveyModule($moduleXml, $modName);
                     }
 
@@ -591,7 +591,7 @@ class MoodleImport
                         if ($this->debug) {
                             error_log(
                                 "MBZ[$rid] {$modName} -> surveys id={$sid} questions=".count($questionIds)
-                                .' source='.($fromChamiloMeta ? 'chamilo-meta' : 'moodle-xml')
+                                .' source='.($fromLiveLMSMeta ? 'livelms-meta' : 'moodle-xml')
                             );
                         }
 
@@ -686,7 +686,7 @@ class MoodleImport
 
                 case 'resource': {
                     // Resource files are imported later through document handling:
-                    // - authoritative Chamilo document meta when available
+                    // - authoritative LiveLMS document meta when available
                     // - readDocuments() fallback using resource.xml + inforef.xml
                     if ($this->debug) {
                         error_log(
@@ -699,7 +699,7 @@ class MoodleImport
 
                 case 'folder': {
                     // Folder files are imported later through document handling:
-                    // - authoritative Chamilo document meta when available
+                    // - authoritative LiveLMS document meta when available
                     // - readDocuments() fallback for mod_folder entries from files.xml
                     if ($this->debug) {
                         error_log(
@@ -721,7 +721,7 @@ class MoodleImport
             }
         }
 
-        // 8) Documents: prefer Chamilo sidecar document tree, fallback to Moodle files.xml parsing
+        // 8) Documents: prefer LiveLMS sidecar document tree, fallback to Moodle files.xml parsing
         $docsFromMeta = $this->tryImportDocumentMeta($workDir, $resources);
 
         if (!$docsFromMeta) {
@@ -781,7 +781,7 @@ class MoodleImport
             error_log("MBZ[$rid] after.gradebookMeta counts ".json_encode($counts, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
         }
 
-        // 8.6) Course-level Chamilo metadata (Moodle path only)
+        // 8.6) Course-level LiveLMS metadata (Moodle path only)
         $this->tryImportCourseIllustrationMeta($workDir, $resources);
         $this->tryImportCourseToolsMeta($workDir, $resources);
         $this->tryImportCourseSettingsMeta($workDir, $resources);
@@ -1944,7 +1944,7 @@ class MoodleImport
     /**
      * Fast-path: restore only Documents from a Moodle backup, wiring ResourceFiles directly.
      * CHANGE: We already normalize paths and explicitly strip a leading "Documents/" segment,
-     * so the Moodle top-level "Documents" folder is treated as the document root in Chamilo.
+     * so the Moodle top-level "Documents" folder is treated as the document root in LiveLMS.
      */
     public function restoreDocuments(
         string $archivePath,
@@ -2004,7 +2004,7 @@ class MoodleImport
             error_log('[MOODLE_IMPORT:RESTORE_DOCS] '.$msg.(empty($ctx) ? '' : ' '.json_encode($ctx, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));
         };
 
-        // Path normalizer: keep only the logical relative path that must remain visible in Chamilo.
+        // Path normalizer: keep only the logical relative path that must remain visible in LiveLMS.
         $normalizeMoodleRel = function (string $rawPath): string {
             $relative = $this->normalizeImportedDocumentRelativePath($rawPath);
 
@@ -2253,7 +2253,7 @@ class MoodleImport
             }
 
             try {
-                $maps = ChamiloHelper::buildUrlMapForHtmlFromPackage(
+                $maps = LiveLMSHelper::buildUrlMapForHtmlFromPackage(
                     $html,
                     $courseDir,
                     $srcRoot,
@@ -2451,7 +2451,7 @@ class MoodleImport
             ]);
 
             try {
-                $rew = ChamiloHelper::rewriteLegacyCourseUrlsWithMap(
+                $rew = LiveLMSHelper::rewriteLegacyCourseUrlsWithMap(
                     $raw,
                     $courseDir,
                     $urlMapByRel,
@@ -2525,7 +2525,7 @@ class MoodleImport
         $this->ensureDir($workDir.'/document');
 
         // Small helper: ensure folder chain (legacy snapshot + filesystem) under /document
-        // using only the logical relative path that should remain visible in Chamilo.
+        // using only the logical relative path that should remain visible in LiveLMS.
         $ensureFolderChain = function (string $base, string $fp) use (&$resources, $workDir): string {
             $base = rtrim($base, '/'); // expected "/document"
             $relative = $this->normalizeImportedDocumentRelativePath($fp);
@@ -2849,7 +2849,7 @@ class MoodleImport
 
     /**
      * Normalize a relative document path coming from Moodle XML or sidecar files
-     * so that only the logical Chamilo document tree remains visible.
+     * so that only the logical LiveLMS document tree remains visible.
      */
 
     private function normalizeImportedDocumentRelativePath(string $rawPath): string
@@ -3192,7 +3192,7 @@ class MoodleImport
     }
 
     /**
-     * Read a Chamilo survey sidecar for one Moodle activity directory.
+     * Read a LiveLMS survey sidecar for one Moodle activity directory.
      *
      * Returning an empty array intentionally falls back to Moodle feedback.xml,
      * which keeps third-party Moodle backups fully supported.
@@ -3594,7 +3594,7 @@ class MoodleImport
             return ['imported' => 0, 'notes' => ['No resources to restore for '.implode(',', $allowedBuckets)]];
         }
 
-        $restorerClass = '\\Chamilo\\CourseBundle\\Component\\CourseCopy\\CourseRestorer';
+        $restorerClass = '\\LiveLMS\\CourseBundle\\Component\\CourseCopy\\CourseRestorer';
         if (!\class_exists($restorerClass)) {
             return ['imported' => 0, 'notes' => ['CourseRestorer not available']];
         }
@@ -3762,7 +3762,7 @@ class MoodleImport
     }
 
     /**
-     * Preferred Learnpath importer using Chamilo sidecar JSON under chamilo/learnpath.
+     * Preferred Learnpath importer using LiveLMS sidecar JSON under chamilo/learnpath.
      * Returns true if LPs (and categories) were imported from meta.
      */
     private function tryImportLearnpathMeta(string $workDir, array &$resources): bool
@@ -4255,7 +4255,7 @@ class MoodleImport
         $title = mb_strtolower((string) ($item['title'] ?? ''));
 
         $numericCandidates = [];
-        // In native Chamilo LPs, path/identifierref identify the referenced
+        // In native LiveLMS LPs, path/identifierref identify the referenced
         // resource. ref can be only the LP-local item reference (for example 5, 6,
         // 7) and may collide with sequential import bag keys. Resolve the resource
         // identifiers first and keep ref only as a compatibility fallback.
@@ -4677,14 +4677,14 @@ class MoodleImport
         return is_dir($base) && (is_file($base.'/index.json') || is_file($base.'/categories.json'));
     }
 
-    /** Quick probe: Chamilo-sidecar document index. */
+    /** Quick probe: LiveLMS-sidecar document index. */
     private function hasDocumentMeta(string $workDir): bool
     {
         return is_file(rtrim($workDir, '/').'/chamilo/document/index.json');
     }
 
     /**
-     * Import the authoritative Chamilo document sidecar and materialize files under workDir/document.
+     * Import the authoritative LiveLMS document sidecar and materialize files under workDir/document.
      */
     private function tryImportDocumentMeta(string $workDir, array &$resources): bool
     {
@@ -4877,7 +4877,7 @@ class MoodleImport
     }
 
     /**
-     * Resolve impossible file/folder path collisions in Chamilo document sidecars.
+     * Resolve impossible file/folder path collisions in LiveLMS document sidecars.
      *
      * Older C2 exports can contain a file path without its physical extension while
      * also using that same path as the parent of a folder. The filesystem cannot
@@ -5576,7 +5576,7 @@ class MoodleImport
     }
 
     /**
-     * Import course illustration from Chamilo sidecar or Moodle overviewfiles in files.xml.
+     * Import course illustration from LiveLMS sidecar or Moodle overviewfiles in files.xml.
      *
      * @return bool true when a usable illustration entry was added to resources
      */
@@ -6006,7 +6006,7 @@ class MoodleImport
     }
 
     /** Check if chamilo manifest has any 'announcement' kind to avoid duplicates */
-    private function hasChamiloAnnouncementMeta(string $exportRoot): bool
+    private function hasLiveLMSAnnouncementMeta(string $exportRoot): bool
     {
         $mf = rtrim($exportRoot, '/').'/chamilo/manifest.json';
         if (!is_file($mf)) { return false; }

@@ -17,8 +17,8 @@ declare(strict_types=1);
  * logged-in user and changes course data the test must not touch; its database.php only creates the table.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Kernel;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Kernel;
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;

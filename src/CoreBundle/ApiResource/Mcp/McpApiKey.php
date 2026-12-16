@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Mcp;
+namespace LiveLMS\CoreBundle\ApiResource\Mcp;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\Mcp\McpApiKeyProcessor;
-use Chamilo\CoreBundle\State\Mcp\McpApiKeyProvider;
+use LiveLMS\CoreBundle\State\Mcp\McpApiKeyProcessor;
+use LiveLMS\CoreBundle\State\Mcp\McpApiKeyProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

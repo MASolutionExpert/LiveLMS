@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\CourseBundle\Component\CourseCopy;
 
 use PharData;
 use RecursiveIteratorIterator;
@@ -19,7 +19,7 @@ use const PATHINFO_EXTENSION;
  * Opens a course backup by its bytes, not by the filename.
  *
  * Moodle's .mbz is a gzip-compressed tar (magic 1f 8b). Older Moodle backups
- * and Chamilo's own Moodle export are ZIP (magic PK). The stored name is not
+ * and LiveLMS's own Moodle export are ZIP (magic PK). The stored name is not
  * reliable: uploads used to be renamed to .zip before either check ran.
  */
 final class BackupArchive
@@ -36,7 +36,7 @@ final class BackupArchive
     /**
      * @var list<string>
      */
-    private const CHAMILO_INFO_PATHS = [
+    private const LIVELMS_INFO_PATHS = [
         'course_info.dat',
         'course/course_info.dat',
         'backup/course_info.dat',
@@ -211,7 +211,7 @@ final class BackupArchive
         }
 
         return 'course_info.dat' === $marker
-            && \in_array($normalizedEntry, self::CHAMILO_INFO_PATHS, true);
+            && \in_array($normalizedEntry, self::LIVELMS_INFO_PATHS, true);
     }
 
     private static function extractZip(string $path, string $destination): void
@@ -324,7 +324,7 @@ final class BackupArchive
     private static function stageGzip(string $path): string
     {
         // tempnam creates a private (0600) file before any backup data is written.
-        $temporary = tempnam(sys_get_temp_dir(), 'chamilo_mbz_');
+        $temporary = tempnam(sys_get_temp_dir(), 'livelms_mbz_');
         if (false === $temporary) {
             throw new RuntimeException('Cannot create temporary gzip archive');
         }

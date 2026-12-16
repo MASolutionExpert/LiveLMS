@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionResubscriptionEvent;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionResubscriptionEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class ResubscriptionEventSubscriber implements EventSubscriberInterface

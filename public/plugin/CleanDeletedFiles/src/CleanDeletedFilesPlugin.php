@@ -9,9 +9,9 @@ use Doctrine\DBAL\Connection;
 /**
  * Clean deleted files plugin.
  *
- * Chamilo 2 stores files through resource_file and asset metadata. This plugin
+ * LiveLMS 2 stores files through resource_file and asset metadata. This plugin
  * only removes physical files that are already orphaned from those metadata
- * tables. It does not scan obsolete Chamilo 1.x storage roots.
+ * tables. It does not scan obsolete LiveLMS 1.x storage roots.
  */
 class CleanDeletedFilesPlugin extends Plugin
 {
@@ -37,7 +37,7 @@ class CleanDeletedFilesPlugin extends Plugin
     protected function __construct()
     {
         $version = '1.3';
-        $author = 'José Angel Ruiz (NOSOLORED), Chamilo';
+        $author = 'José Angel Ruiz (NOSOLORED), LiveLMS';
 
         parent::__construct($version, $author, ['enabled' => 'boolean']);
 
@@ -742,7 +742,7 @@ class CleanDeletedFilesPlugin extends Plugin
     }
 
     /**
-     * Mirrors Chamilo\CoreBundle\Component\VichUploader\AssetDirectoryNamer.
+     * Mirrors LiveLMS\CoreBundle\Component\VichUploader\AssetDirectoryNamer.
      *
      * @return array<int, string>
      */

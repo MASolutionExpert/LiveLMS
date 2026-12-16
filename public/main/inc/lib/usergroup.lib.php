@@ -2,26 +2,26 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUserGroup;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\UserGroupRelUserGroup;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Entity\UsergroupRelCourse;
-use Chamilo\CoreBundle\Entity\UsergroupRelSession;
-use Chamilo\CoreBundle\Entity\UsergroupRelUser;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ConditionOptionsAdapter;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CoreBundle\Helpers\GridFilterApplier;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CoreBundle\Service\StandardizationService;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUserGroup;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\UserGroupRelUserGroup;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Entity\UsergroupRelCourse;
+use LiveLMS\CoreBundle\Entity\UsergroupRelSession;
+use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ConditionOptionsAdapter;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilterApplier;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CoreBundle\Service\StandardizationService;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -1457,7 +1457,7 @@ class UserGroupModel extends Model
 
         $qb = $em->createQueryBuilder();
         $qb->select('IDENTITY(rel.group) AS groupId, IDENTITY(rel.course) AS cId')
-            ->from(\Chamilo\CourseBundle\Entity\CGroupRelUsergroup::class, 'rel')
+            ->from(\LiveLMS\CourseBundle\Entity\CGroupRelUsergroup::class, 'rel')
             ->innerJoin('rel.group', 'g')
             ->where('rel.usergroup = :ugId')
             ->andWhere('rel.session = :sid OR (rel.session IS NULL AND :sid = 0)')

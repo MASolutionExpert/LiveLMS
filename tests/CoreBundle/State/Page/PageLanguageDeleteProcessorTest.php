@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Page;
+namespace LiveLMS\Tests\CoreBundle\State\Page;
 
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\ApiResource\Page\PageLanguageDeleteAction;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Page;
-use Chamilo\CoreBundle\Entity\PageCategory;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\State\Page\PageLanguageDeleteProcessor;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Page\PageLanguageDeleteAction;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Page;
+use LiveLMS\CoreBundle\Entity\PageCategory;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\State\Page\PageLanguageDeleteProcessor;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;

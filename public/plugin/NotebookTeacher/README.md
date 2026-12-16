@@ -9,4 +9,4 @@ Teacher-only course tool for private notes linked to learners.
 - Learners cannot access the tool.
 - Notes can be created, edited and deleted by the teacher who created them.
 - Delete actions require a CSRF token.
-- The interface uses Chamilo/Tailwind utility classes and icon-only actions with tooltips.
+- The interface uses LiveLMS/Tailwind utility classes and icon-only actions with tooltips.

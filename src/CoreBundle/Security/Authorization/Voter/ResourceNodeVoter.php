@@ -4,47 +4,47 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authorization\Voter;
+namespace LiveLMS\CoreBundle\Security\Authorization\Voter;
 
-use Chamilo\CoreBundle\Entity\AttemptFeedback;
-use Chamilo\CoreBundle\Entity\AttemptFile;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceRight;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\CourseGroupTool;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseFromRequestHelper;
-use Chamilo\CoreBundle\Helpers\CourseGroupToolAccessHelper;
-use Chamilo\CoreBundle\Helpers\PageHelper;
-use Chamilo\CoreBundle\Helpers\ResourceAclHelper;
-use Chamilo\CoreBundle\Helpers\StudentPublicationCommentVisibilityHelper;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CoreBundle\Security\CourseStudentAccessChecker;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
-use Chamilo\CoreBundle\Security\ResourceAccessResolver;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
-use Chamilo\CoreBundle\Service\Forum\ForumReplyVisibility;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationComment;
-use Chamilo\CourseBundle\Entity\CStudentPublicationRelDocument;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use ChamiloSession;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AttemptFeedback;
+use LiveLMS\CoreBundle\Entity\AttemptFile;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceRight;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\CourseGroupTool;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
+use LiveLMS\CoreBundle\Helpers\CourseGroupToolAccessHelper;
+use LiveLMS\CoreBundle\Helpers\PageHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceAclHelper;
+use LiveLMS\CoreBundle\Helpers\StudentPublicationCommentVisibilityHelper;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CoreBundle\Security\CourseStudentAccessChecker;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
+use LiveLMS\CoreBundle\Security\ResourceAccessResolver;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
+use LiveLMS\CoreBundle\Service\Forum\ForumReplyVisibility;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationComment;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationRelDocument;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMSSession;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -366,9 +366,9 @@ class ResourceNodeVoter extends Voter
                 $groupId = (int) $request->getSession()->get('gid');
 
                 if (0 === $courseId) {
-                    $courseId = (int) ChamiloSession::read('cid');
-                    $sessionId = (int) ChamiloSession::read('sid');
-                    $groupId = (int) ChamiloSession::read('gid');
+                    $courseId = (int) LiveLMSSession::read('cid');
+                    $sessionId = (int) LiveLMSSession::read('sid');
+                    $groupId = (int) LiveLMSSession::read('gid');
                 }
             }
         }

@@ -3,7 +3,7 @@
 
 /**
  * QuickForm rule to check a text field has a minimum of X chars
- * @package chamilo.include
+ * @package livelms.include
  */
 class Html_Quickform_Rule_MinText extends HTML_QuickForm_Rule
 {

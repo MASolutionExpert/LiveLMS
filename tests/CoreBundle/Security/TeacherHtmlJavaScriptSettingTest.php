@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\DataFixtures\SettingsCurrentFixtures;
-use Chamilo\CoreBundle\Settings\SecuritySettingsSchema;
+use LiveLMS\CoreBundle\DataFixtures\SettingsCurrentFixtures;
+use LiveLMS\CoreBundle\Settings\SecuritySettingsSchema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Security;

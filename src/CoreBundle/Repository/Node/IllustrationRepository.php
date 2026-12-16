@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository\Node;
+namespace LiveLMS\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Illustration;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceIllustrationInterface;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CGroup;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Illustration;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceIllustrationInterface;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
@@ -208,7 +208,7 @@ final class IllustrationRepository extends ResourceRepository
                 $params['filter'] = $filter;
             }
 
-            $urls[$keysByNodeId[$parentId]] = $this->getRouter()->generate('chamilo_core_resource_view', $params);
+            $urls[$keysByNodeId[$parentId]] = $this->getRouter()->generate('livelms_core_resource_view', $params);
         }
 
         return $urls;
@@ -229,7 +229,7 @@ final class IllustrationRepository extends ResourceRepository
                 $params['filter'] = $filter;
             }
 
-            return $this->getRouter()->generate('chamilo_core_resource_view', $params);
+            return $this->getRouter()->generate('livelms_core_resource_view', $params);
         }
 
         return '';

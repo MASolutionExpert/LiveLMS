@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Survey;
+namespace LiveLMS\CoreBundle\ApiResource\Survey;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -12,8 +12,8 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\Survey\SurveyTemplateQuestionProcessor;
-use Chamilo\CoreBundle\State\Survey\SurveyTemplateQuestionProvider;
+use LiveLMS\CoreBundle\State\Survey\SurveyTemplateQuestionProcessor;
+use LiveLMS\CoreBundle\State\Survey\SurveyTemplateQuestionProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

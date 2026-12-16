@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\EventListener\HTTPExceptionListener;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\EventListener\HTTPExceptionListener;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\JsonResponse;

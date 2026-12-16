@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Repository\Node;
+namespace LiveLMS\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\SocialPostAttachment;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\SocialPostAttachment;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
 
 /**
  * @extends ResourceRepository<SocialPostAttachment>

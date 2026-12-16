@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Lrs\Util;
+namespace LiveLMS\PluginBundle\XApi\Lrs\Util;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\XApiInternalLog;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\XApiInternalLog;
+use LiveLMS\CoreBundle\Framework\Container;
 use Database;
 use Xabbuh\XApi\Model\Activity;
 use Xabbuh\XApi\Model\Actor;
@@ -18,7 +18,7 @@ use Xabbuh\XApi\Model\Statement;
 use XApiPlugin;
 
 /**
- * Utility used to mirror xAPI statements into Chamilo internal logs.
+ * Utility used to mirror xAPI statements into LiveLMS internal logs.
  */
 class InternalLogUtil
 {

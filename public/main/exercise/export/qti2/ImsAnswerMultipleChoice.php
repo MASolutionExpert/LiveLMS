@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
-use Chamilo\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2UniqueAnswerUnknownMarker;
 
 /**
  * Unique answer, Multiple answer, True/false and Exact combination questions as a QTI2 choiceInteraction.
@@ -123,7 +123,7 @@ class ImsAnswerMultipleChoice extends Answer implements ImsAnswerInterface
     }
 
     /**
-     * The score of an Exact combination question: Chamilo grants the weight of the first answer when the
+     * The score of an Exact combination question: LiveLMS grants the weight of the first answer when the
      * exact set of correct answers is ticked (Exercise::manage_answer()).
      */
     public function getExactCombinationScore(?Question $question = null): float

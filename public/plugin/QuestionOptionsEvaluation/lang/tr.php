@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Başarılar - Başarısızlıklar / 3';
 $strings['QuestionsEvaluated'] = 'Değerlendirilen sorular';
 $strings['RecalculateQuestionScores'] = 'Soru puanlarını yeniden hesapla';
 $strings['FormulaSavedForExerciseX'] = '"%s" egzersizi için formül kaydedildi.';
-$strings['NoFormulaHelp'] = 'Bu test için varsayılan Chamilo puanlama davranışını koru.';
+$strings['NoFormulaHelp'] = 'Bu test için varsayılan LiveLMS puanlama davranışını koru.';
 $strings['enable'] = 'Etkinleştir';

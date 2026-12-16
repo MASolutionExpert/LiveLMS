@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Lib\Assesment;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\PkgResourceDependencies;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\PkgResourceDependencies;
 use RuntimeException;
 
 class CcAssesmentQuestionFib extends CcAssesmentQuestionProcBase

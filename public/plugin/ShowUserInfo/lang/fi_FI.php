@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Näyttää tervetuloviestin, jossa on nykyisen kä
 $strings['UserInformation'] = 'Käyttäjätiedot';
 $strings['SignedInAs'] = 'Kirjautuneena alustalle';
 $strings['WelcomeUserX'] = 'Tervetuloa, %s';
-$strings['WelcomeToChamiloUserX'] = 'Tervetuloa Chamilo %s:iin!';
+$strings['WelcomeToLiveLMSUserX'] = 'Tervetuloa LiveLMS %s:iin!';

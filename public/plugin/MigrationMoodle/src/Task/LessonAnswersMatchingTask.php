@@ -1,23 +1,23 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\LessonAnswersMatchingLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LessonAnswersMatchingScore;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedLessonPageQuizLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedLessonPageQuizQuestionLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\ReplaceFilePaths;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\LessonAnswersMatchingLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LessonAnswersMatchingScore;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedLessonPageQuizLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedLessonPageQuizQuestionLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\ReplaceFilePaths;
 
 /**
  * Class LessonAnswersMatchingTask.
  *
- * Task to convert Matching answers from a lesson page in quiz answers for chamilo.
+ * Task to convert Matching answers from a lesson page in quiz answers for livelms.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class LessonAnswersMatchingTask extends BaseTask
 {

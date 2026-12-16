@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Form element to select a date.
@@ -218,7 +218,7 @@ class DatePicker extends HTML_QuickForm_text
     {
         $raw = '';
 
-        if (class_exists('\Chamilo\CoreBundle\Framework\Container')) {
+        if (class_exists('\LiveLMS\CoreBundle\Framework\Container')) {
             $req = Container::getRequest();
             if ($req && $req->getLocale()) {
                 $raw = $req->getLocale();

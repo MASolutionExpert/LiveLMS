@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\PluginBundle\MigrationMoodle\Script\BaseScript;
-use Chamilo\PluginBundle\MigrationMoodle\Task\BaseTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Script\BaseScript;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\BaseTask;
 
 ini_set('memory_limit', -1);
 ini_set('max_execution_time', 0);
@@ -207,7 +207,7 @@ Display::display_footer();
 
 function executeTask(string $taskName): void
 {
-    $taskClass = 'Chamilo\\PluginBundle\\MigrationMoodle\\Task\\'.$taskName;
+    $taskClass = 'LiveLMS\\PluginBundle\\MigrationMoodle\\Task\\'.$taskName;
 
     if (!class_exists($taskClass)) {
         echo 'Task class not found: '.$taskClass.PHP_EOL;
@@ -226,7 +226,7 @@ function executeTask(string $taskName): void
 
 function executeScript(string $scriptName): void
 {
-    $scriptClass = 'Chamilo\\PluginBundle\\MigrationMoodle\\Script\\'.$scriptName;
+    $scriptClass = 'LiveLMS\\PluginBundle\\MigrationMoodle\\Script\\'.$scriptName;
 
     if (!class_exists($scriptClass)) {
         echo 'Script class not found: '.$scriptClass.PHP_EOL;

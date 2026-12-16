@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Prikaže pozdravno sporočilo z imenom trenutnega 
 $strings['UserInformation'] = 'Informacije o uporabniku';
 $strings['SignedInAs'] = 'Prijavljen na platformo';
 $strings['WelcomeUserX'] = 'Dobrodošli, %s';
-$strings['WelcomeToChamiloUserX'] = 'Dobrodošli v Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Dobrodošli v LiveLMS %s!';

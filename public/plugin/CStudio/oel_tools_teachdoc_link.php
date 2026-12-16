@@ -19,7 +19,7 @@ require_once __DIR__.'/inc/csrf_token.php';
 
 require_once __DIR__.'/0_dal/dal.insert.php';
 
-// A project is not tied to the access URL it was created on: Chamilo grants the course on each
+// A project is not tied to the access URL it was created on: LiveLMS grants the course on each
 // portal, and the plugin only edits on the portals where it is enabled.
 if (!teachdoc_hub::create()->isEnabled()) {
     api_not_allowed(true);
@@ -35,7 +35,7 @@ if (!$VDB->w_api_is_anonymous()) {
 
     /*
      * CStudio can be opened from a learning path rendered in student view
-     * by a teacher. In that context, Chamilo's default edit check may be
+     * by a teacher. In that context, LiveLMS's default edit check may be
      * stricter than the LP toolbar check and redirects teachers to the portal
      * home before the plugin can resolve the CStudio project.
      */
@@ -143,7 +143,7 @@ if (0 == $idLudiLP) {
         $form->addButtonSave('&nbsp;&nbsp;'.get_lang('Add').'&nbsp;&nbsp;');
     }
 } else {
-    // The learning path must belong to the course of the request: Chamilo checked the access to
+    // The learning path must belong to the course of the request: LiveLMS checked the access to
     // that course (cid), not to the course of an identifier typed in the URL.
     $courseId = (int) api_get_course_int_id();
     $sql = 'SELECT COUNT(lp.iid) AS nb FROM c_lp lp ';

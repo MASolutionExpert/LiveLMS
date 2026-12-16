@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SkillRelCourse;
+use LiveLMS\CoreBundle\Entity\SkillRelCourse;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';

@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Toolbox;
+namespace LiveLMS\CoreBundle\Service\Toolbox;
 
-use Chamilo\CoreBundle\ApiResource\Toolbox\ToolboxItem;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CToolbox;
-use Chamilo\CourseBundle\Entity\CToolboxVersion;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Toolbox\ToolboxItem;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CToolbox;
+use LiveLMS\CourseBundle\Entity\CToolboxVersion;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Symfony\Component\Routing\RouterInterface;
 
 use const DATE_ATOM;

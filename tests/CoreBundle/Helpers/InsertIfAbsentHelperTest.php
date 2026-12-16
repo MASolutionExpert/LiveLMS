@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\InsertIfAbsentHelper;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\InsertIfAbsentHelper;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -21,7 +21,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class InsertIfAbsentHelperTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -48,6 +48,7 @@ final class InsertIfAbsentHelperTest extends KernelTestCase
         // Start an explicit caller transaction so the savepoint behavior is tested independently of DAMA setup.
         $connection = $this->conn();
         $connection->beginTransaction();
+
         try {
             try {
                 InsertIfAbsentHelper::insert($connection, 'user_two_factor_requirement', ['user_id' => 2147483000, 'access_url_id' => 1, 'required_since' => 1], ['user_id', 'access_url_id']);

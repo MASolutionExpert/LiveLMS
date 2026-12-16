@@ -46,7 +46,7 @@ if ($serviceSaleId > 0 && '' !== $checkoutSessionId && $currentUserId > 0) {
             if ('' !== $secretKey) {
                 try {
                     \Stripe\Stripe::setApiKey($secretKey);
-                    \Stripe\Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+                    \Stripe\Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
                     $checkoutSession = \Stripe\Checkout\Session::retrieve($checkoutSessionId);
                     $sessionStatus = strtolower(trim((string) ($checkoutSession->status ?? '')));

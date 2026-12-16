@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Html;
+namespace LiveLMS\CoreBundle\Service\Html;
 
 use DOMDocument;
 use DOMElement;
@@ -22,7 +22,7 @@ use const LIBXML_NOWARNING;
 use const PREG_SPLIT_NO_EMPTY;
 
 /**
- * Parse / inventory / upsert Chamilo translatehtml language blocks
+ * Parse / inventory / upsert LiveLMS translatehtml language blocks
  * (<div|span class="mce-translatehtml" lang="…">…</div|span> and legacy span[lang]).
  *
  * Shared by the TinyMCE AI helper and MCP language-upsert tools so merge rules
@@ -616,7 +616,7 @@ final class TranslateHtmlLanguageService
 
     private function appendFragmentTo(DOMDocument $document, DOMElement $parent, string $html): void
     {
-        $fragmentHtml = '<div id="__chamilo_fragment_root">'.$html.'</div>';
+        $fragmentHtml = '<div id="__livelms_fragment_root">'.$html.'</div>';
         $fragmentDocument = new DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
         $fragmentDocument->loadHTML(
@@ -626,7 +626,7 @@ final class TranslateHtmlLanguageService
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
-        $root = $fragmentDocument->getElementById('__chamilo_fragment_root');
+        $root = $fragmentDocument->getElementById('__livelms_fragment_root');
         if (!$root instanceof DOMElement) {
             return;
         }
@@ -717,7 +717,7 @@ final class TranslateHtmlLanguageService
             $element->removeChild($element->firstChild);
         }
 
-        $fragmentHtml = '<div id="__chamilo_fragment_root">'.$innerHtml.'</div>';
+        $fragmentHtml = '<div id="__livelms_fragment_root">'.$innerHtml.'</div>';
         $fragmentDocument = new DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
         $fragmentDocument->loadHTML(
@@ -727,7 +727,7 @@ final class TranslateHtmlLanguageService
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
-        $root = $fragmentDocument->getElementById('__chamilo_fragment_root');
+        $root = $fragmentDocument->getElementById('__livelms_fragment_root');
         if (!$root instanceof DOMElement) {
             // Fallback: import nothing rather than corrupt the node.
             return;
@@ -752,7 +752,7 @@ final class TranslateHtmlLanguageService
             $document->loadHTML('<?xml encoding="UTF-8">'.$html, LIBXML_NOERROR | LIBXML_NOWARNING);
         } else {
             $document->loadHTML(
-                '<?xml encoding="UTF-8"><div id="__chamilo_translate_root">'.$html.'</div>',
+                '<?xml encoding="UTF-8"><div id="__livelms_translate_root">'.$html.'</div>',
                 LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NOERROR | LIBXML_NOWARNING,
             );
         }
@@ -772,7 +772,7 @@ final class TranslateHtmlLanguageService
             return preg_replace('/^<\?xml[^>]*>\s*/i', '', $html) ?? $html;
         }
 
-        $root = $document->getElementById('__chamilo_translate_root');
+        $root = $document->getElementById('__livelms_translate_root');
         if (!$root instanceof DOMElement) {
             // Some libxml builds ignore id on loadHTML fragments — fall back to first div.
             $root = $document->getElementsByTagName('div')->item(0);

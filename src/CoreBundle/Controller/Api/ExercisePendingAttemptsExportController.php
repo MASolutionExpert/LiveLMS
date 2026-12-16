@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\State\Exercise\ExercisePendingAttemptsProvider;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\State\Exercise\ExercisePendingAttemptsProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,7 +25,7 @@ final class ExercisePendingAttemptsExportController extends AbstractController
 
     #[Route(
         '/api/exercise/pending-attempts/export.csv',
-        name: 'chamilo_core_exercise_pending_attempts_export_csv',
+        name: 'livelms_core_exercise_pending_attempts_export_csv',
         methods: ['GET']
     )]
     public function csv(Request $request): StreamedResponse

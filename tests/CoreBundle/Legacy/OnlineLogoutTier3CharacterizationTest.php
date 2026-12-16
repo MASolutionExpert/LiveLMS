@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -27,7 +27,7 @@ use const E_WARNING;
  */
 final class OnlineLogoutTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -40,7 +40,7 @@ final class OnlineLogoutTier3CharacterizationTest extends KernelTestCase
         $request = Request::create('/main/auth/unsubscribe_account.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         unset($_SESSION['login_as']);
     }
 

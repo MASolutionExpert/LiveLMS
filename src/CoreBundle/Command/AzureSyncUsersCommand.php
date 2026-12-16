@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
 use Exception;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,7 +18,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 #[AsCommand(
     name: 'app:azure-sync-users',
-    description: 'Synchronize users accounts registered in Azure with Chamilo user accounts',
+    description: 'Synchronize users accounts registered in Azure with LiveLMS user accounts',
 )]
 class AzureSyncUsersCommand extends AzureSyncAbstractCommand
 {
@@ -113,12 +113,12 @@ class AzureSyncUsersCommand extends AzureSyncAbstractCommand
 
             $users = $this->userRepository->findByAuthsource(UserAuthSource::AZURE);
 
-            $chamiloUserIdList = array_map(
+            $livelmsUserIdList = array_map(
                 fn (User $user) => $user->getId(),
                 $users
             );
 
-            $nonExistingUsers = array_diff($chamiloUserIdList, $azureCreatedUserIdList);
+            $nonExistingUsers = array_diff($livelmsUserIdList, $azureCreatedUserIdList);
 
             $this->userRepository->deactivateUsers($nonExistingUsers);
 

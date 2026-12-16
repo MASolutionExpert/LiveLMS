@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
 use H5pImportPlugin;
 use League\Flysystem\Filesystem;
 use League\Flysystem\Local\LocalFilesystemAdapter;
+use LiveLMS\CoreBundle\Framework\Container;
 use ReflectionClass;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
 /**
- * Uninstalling H5pImport must remove the H5P content where Chamilo 2 stores it (the "H5pImport" prefix of the
+ * Uninstalling H5pImport must remove the H5P content where LiveLMS 2 stores it (the "H5pImport" prefix of the
  * plugins filesystem and the extraction workspace of the cache), and nothing else: other plugins' files stay.
  * It used to read course_sys_path, which no longer exists, so it removed nothing and left every package behind.
  */

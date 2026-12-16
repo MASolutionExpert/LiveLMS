@@ -2,9 +2,9 @@
 
 Redirects specific users to an administrator-defined URL immediately after login.
 
-## Chamilo 2 behavior
+## LiveLMS 2 behavior
 
-Chamilo 2 authenticates through `/login_json` and returns a JSON response that may include a `redirect` key. The plugin updates that login JSON response instead of using `header('Location: ...')`, because the frontend otherwise continues with the default navigation, usually `/course`.
+LiveLMS 2 authenticates through `/login_json` and returns a JSON response that may include a `redirect` key. The plugin updates that login JSON response instead of using `header('Location: ...')`, because the frontend otherwise continues with the default navigation, usually `/course`.
 
 ## Usage
 
@@ -18,4 +18,4 @@ If the user must complete mandatory workflows such as 2FA, terms and conditions,
 
 ## Notes
 
-The EventSubscriber is intentionally not namespaced because the current Chamilo plugin compiler pass registers plugin subscribers by their file basename, matching existing working plugins.
+The EventSubscriber is intentionally not namespaced because the current LiveLMS plugin compiler pass registers plugin subscribers by their file basename, matching existing working plugins.

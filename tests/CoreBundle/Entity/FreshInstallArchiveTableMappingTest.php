@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\ExerciseAttemptRecycleBinEntry;
-use Chamilo\CoreBundle\Entity\GradebookCertificateLegacyReference;
-use Chamilo\CoreBundle\Entity\LearningPathTrackingRecycleBinEntry;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\ExerciseAttemptRecycleBinEntry;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateLegacyReference;
+use LiveLMS\CoreBundle\Entity\LearningPathTrackingRecycleBinEntry;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

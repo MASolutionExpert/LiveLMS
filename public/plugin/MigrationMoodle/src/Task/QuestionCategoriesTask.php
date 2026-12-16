@@ -1,19 +1,19 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\QuestionCategoriesLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseFromQuestionCategoryLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\BaseExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\QuestionCategoriesLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseFromQuestionCategoryLookup;
 
 /**
  * Class QuestionCategoriesTask.
  *
- * Task for create categories for Chamilo quiz questions coming from a Moodle questions categories.
+ * Task for create categories for LiveLMS quiz questions coming from a Moodle questions categories.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class QuestionCategoriesTask extends BaseTask
 {

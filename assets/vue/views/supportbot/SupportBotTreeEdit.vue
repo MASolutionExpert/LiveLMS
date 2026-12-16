@@ -466,7 +466,7 @@ onMounted(loadTree)
           <li>{{ t("Every node must contain at least one option.") }}</li>
           <li>{{ t("A final node must end the conversation or create a support ticket.") }}</li>
           <li>{{ t("Go-to links must not create cycles in v1.") }}</li>
-          <li>{{ t("External URLs are not allowed in v1; link actions must use a relative Chamilo path.") }}</li>
+          <li>{{ t("External URLs are not allowed in v1; link actions must use a relative LiveLMS path.") }}</li>
         </ul>
       </div>
     </div>
@@ -632,7 +632,7 @@ onMounted(loadTree)
                   :id="`support_bot_${selectedNode.ref}_option_${optionIndex}_url`"
                   v-model="option.targetUrl"
                   :disabled="!form.editable"
-                  :help-text="t('Use a relative Chamilo path, for example /tickets.')"
+                  :help-text="t('Use a relative LiveLMS path, for example /tickets.')"
                   :label="t('URL')"
                   :name="`option_${selectedNode.ref}_${optionIndex}_url`"
                 />

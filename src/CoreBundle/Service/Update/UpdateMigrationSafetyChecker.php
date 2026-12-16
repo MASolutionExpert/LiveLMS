@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateMigrationSafetyCheckResult;
 use FilesystemIterator;
 use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateMigrationSafetyCheckResult;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -60,7 +60,7 @@ final readonly class UpdateMigrationSafetyChecker
         try {
             $stagingPath = $this->resolveSafeStagingPath($stagingPath);
             $details['staging_path'] = $stagingPath;
-            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the Chamilo update staging directory.'), [
+            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the LiveLMS update staging directory.'), [
                 'staging_path' => $stagingPath,
             ]);
 
@@ -240,7 +240,7 @@ final readonly class UpdateMigrationSafetyChecker
         $stagingBasePath = realpath($this->projectDir.'/var/update/staging');
 
         if (false === $stagingBasePath) {
-            throw new RuntimeException($this->translator->trans('Chamilo update staging base directory does not exist.'));
+            throw new RuntimeException($this->translator->trans('LiveLMS update staging base directory does not exist.'));
         }
 
         if (!$this->isPathInside($realStagingPath, $stagingBasePath)) {
@@ -725,7 +725,7 @@ final readonly class UpdateMigrationSafetyChecker
             $class = $cells[0] ?? '';
             $status = $cells[1] ?? '';
 
-            if (!str_starts_with($class, 'Chamilo\CoreBundle\Migrations\Schema\\')) {
+            if (!str_starts_with($class, 'LiveLMS\CoreBundle\Migrations\Schema\\')) {
                 continue;
             }
 
@@ -750,7 +750,7 @@ final readonly class UpdateMigrationSafetyChecker
                 continue;
             }
 
-            if (preg_match('/Chamilo\\\CoreBundle\\\Migrations\\\Schema\\\V(?:200|210)\\\Version[0-9]+/', $line, $matches)) {
+            if (preg_match('/LiveLMS\\\CoreBundle\\\Migrations\\\Schema\\\V(?:200|210)\\\Version[0-9]+/', $line, $matches)) {
                 $migrations[] = $matches[0];
             }
         }

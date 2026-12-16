@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Registration;
+namespace LiveLMS\CoreBundle\Service\Registration;
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use ChamiloSession as Session;
 use CourseManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Exercise;
 use ExtraFieldValue;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMSSession as Session;
 use SessionManager;
 use Symfony\Component\HttpFoundation\Request;
 

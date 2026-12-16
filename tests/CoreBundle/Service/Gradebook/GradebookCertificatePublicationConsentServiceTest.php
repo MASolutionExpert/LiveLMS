@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificatePublicationConsentService;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificatePublicationConsentService;
 use PHPUnit\Framework\TestCase;
 
 final class GradebookCertificatePublicationConsentServiceTest extends TestCase

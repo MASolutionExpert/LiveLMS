@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'PENS 패키지 교환 표준을 지원합니다. 선호 엔드포인트: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = '이 페이지는 Chamilo 2의 PENS 엔드포인트가 받은 패키지를 보여줍니다.';
+$strings['PensAdminIntro'] = '이 페이지는 LiveLMS 2의 PENS 엔드포인트가 받은 패키지를 보여줍니다.';
 $strings['PensBackToPlugins'] = '플러그인으로 돌아가기';
 $strings['PensNoPackages'] = '아직 PENS 패키지가 수신되지 않았습니다.';
 

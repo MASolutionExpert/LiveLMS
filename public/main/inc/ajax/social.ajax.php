@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SocialPost;
-use Chamilo\CoreBundle\Entity\SocialPostFeedback;
-use Chamilo\CoreBundle\Framework\Container;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\SocialPost;
+use LiveLMS\CoreBundle\Entity\SocialPostFeedback;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMSSession as Session;
 
 /**
  * Responses to AJAX calls.

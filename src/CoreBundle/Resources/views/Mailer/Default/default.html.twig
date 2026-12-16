@@ -11,7 +11,7 @@
             {
               "@context":       "http://schema.org",
               "@type":          "EmailMessage",
-              "description":    "Chamilo Mail Notification",
+              "description":    "LiveLMS Mail Notification",
               "potentialAction": {
                 "@type": "ViewAction"
             {#        "target": "{{ link }}"#}
@@ -27,7 +27,7 @@
             <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="border-collapse: collapse;">
                 <tr>
                     <td>
-                        {% include '@ChamiloCore/Mailer/Default/header.html.twig' %}
+                        {% include '@LiveLMSCore/Mailer/Default/header.html.twig' %}
                     </td>
                 </tr>
                 <tr>
@@ -43,7 +43,7 @@
                 </tr>
                 <tr>
                     <td>
-                        {% include '@ChamiloCore/Mailer/Default/footer.html.twig' %}
+                        {% include '@LiveLMSCore/Mailer/Default/footer.html.twig' %}
                     </td>
                 </tr>
             </table>

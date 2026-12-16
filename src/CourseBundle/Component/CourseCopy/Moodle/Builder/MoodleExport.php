@@ -4,31 +4,31 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ActivityExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\AnnouncementsForumExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\AssignExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\AttendanceMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\CourseCalendarExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\CourseMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\FeedbackExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ForumExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\GlossaryExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\GradebookMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\LabelExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\LearnpathMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\PageExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ResourceExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\SurveyMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\ThematicMetaExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\UrlExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities\WikiExport;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ActivityExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\AnnouncementsForumExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\AssignExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\AttendanceMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\CourseCalendarExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\CourseMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\FeedbackExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ForumExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\GlossaryExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\GradebookMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\LabelExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\LearnpathMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\PageExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\QuizMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ResourceExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\SurveyMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\ThematicMetaExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\UrlExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities\WikiExport;
 use DocumentManager;
 use Exception;
 use RecursiveDirectoryIterator;
@@ -43,7 +43,7 @@ use const PHP_EOL;
  *
  * Important design:
  * - produce a valid Moodle backup structure
- * - keep Chamilo sidecar metadata under chamilo/* for richer restore/import in C2
+ * - keep LiveLMS sidecar metadata under chamilo/* for richer restore/import in C2
  * - preserve selection-mode semantics
  */
 class MoodleExport
@@ -74,7 +74,7 @@ class MoodleExport
     private const int ANNOUNCEMENTS_MODULE_ID = 48000001;
 
     /**
-     * Synthetic module id for Gradebook Chamilo-only metadata.
+     * Synthetic module id for Gradebook LiveLMS-only metadata.
      */
     private const int GRADEBOOK_MODULE_ID = 48000002;
 
@@ -905,7 +905,7 @@ class MoodleExport
      *
      * This list includes:
      * - real Moodle activities
-     * - Chamilo-only metadata pseudo-activities (attendance/thematic/gradebook)
+     * - LiveLMS-only metadata pseudo-activities (attendance/thematic/gradebook)
      *
      * @return array<int,array<string,mixed>>
      */
@@ -1851,7 +1851,7 @@ class MoodleExport
                 'parent_path' => $parentPath,
             ];
 
-            // Chamilo-only: ResourceLink visibility (0=draft, 1=pending, 2=published).
+            // LiveLMS-only: ResourceLink visibility (0=draft, 1=pending, 2=published).
             // Moodle ignores chamilo/document/index.json entirely.
             $visibility = $this->resolveDocumentVisibility($doc, $wrap);
             if (null !== $visibility) {
@@ -2234,7 +2234,7 @@ class MoodleExport
     }
 
     /**
-     * Export course-level Chamilo sidecars. Course settings are full-export only.
+     * Export course-level LiveLMS sidecars. Course settings are full-export only.
      */
     private function exportCourseMeta(string $exportDir): void
     {
@@ -2316,7 +2316,7 @@ class MoodleExport
     }
 
     /**
-     * Export raw Chamilo survey JSON sidecars without changing Moodle feedback.xml.
+     * Export raw LiveLMS survey JSON sidecars without changing Moodle feedback.xml.
      */
     private function exportSurveyMetaActivities(array $activities, string $exportDir): void
     {

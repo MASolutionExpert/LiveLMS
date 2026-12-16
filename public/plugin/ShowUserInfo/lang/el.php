@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Εμφανίζει ένα μήνυμα καλωσ�
 $strings['UserInformation'] = 'Πληροφορίες χρήστη';
 $strings['SignedInAs'] = 'Συνδεδεμένος στην πλατφόρμα';
 $strings['WelcomeUserX'] = 'Καλώς ήρθες, %s';
-$strings['WelcomeToChamiloUserX'] = 'Καλώς ήρθατε στο Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Καλώς ήρθατε στο LiveLMS %s!';

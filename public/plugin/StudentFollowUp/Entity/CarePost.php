@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\StudentFollowUp\Entity;
+namespace LiveLMS\PluginBundle\StudentFollowUp\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

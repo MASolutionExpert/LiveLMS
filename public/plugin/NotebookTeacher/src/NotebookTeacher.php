@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
 use Doctrine\DBAL\Query\QueryBuilder;
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * This class provides methods for the notebook management.

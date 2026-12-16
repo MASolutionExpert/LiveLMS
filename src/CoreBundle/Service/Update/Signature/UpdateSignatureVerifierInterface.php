@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update\Signature;
+namespace LiveLMS\CoreBundle\Service\Update\Signature;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\Dto\UpdatePackageVerificationResult;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdatePackageVerificationResult;
 
 interface UpdateSignatureVerifierInterface
 {

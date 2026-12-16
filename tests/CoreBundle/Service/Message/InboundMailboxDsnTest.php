@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Message;
+namespace LiveLMS\Tests\CoreBundle\Service\Message;
 
-use Chamilo\CoreBundle\Service\Message\InboundMailboxDsn;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Message\InboundMailboxDsn;
 use PHPUnit\Framework\TestCase;
 
 final class InboundMailboxDsnTest extends TestCase

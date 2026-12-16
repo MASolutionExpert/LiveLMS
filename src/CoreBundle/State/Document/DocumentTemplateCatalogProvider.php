@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\State\Document;
+namespace LiveLMS\CoreBundle\State\Document;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Document\DocumentTemplateCatalog;
-use Chamilo\CoreBundle\Service\Document\DocumentTemplateManager;
+use LiveLMS\CoreBundle\ApiResource\Document\DocumentTemplateCatalog;
+use LiveLMS\CoreBundle\Service\Document\DocumentTemplateManager;
 
 /** @implements ProviderInterface<DocumentTemplateCatalog> */
 final readonly class DocumentTemplateCatalogProvider implements ProviderInterface

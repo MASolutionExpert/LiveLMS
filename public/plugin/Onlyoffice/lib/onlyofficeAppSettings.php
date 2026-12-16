@@ -15,9 +15,9 @@
  * limitations under the License.
  */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelPlugin;
-use Chamilo\CoreBundle\Entity\Plugin as PluginEntity;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelPlugin;
+use LiveLMS\CoreBundle\Entity\Plugin as PluginEntity;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\ORM\Exception\NotSupported;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
@@ -67,7 +67,7 @@ class OnlyofficeAppsettings extends SettingsManager
     public $useDemoName = 'onlyoffice_connect_demo_data';
 
     /**
-     * Chamilo plugin instance (legacy plugin API).
+     * LiveLMS plugin instance (legacy plugin API).
      *
      * @var Plugin
      */
@@ -306,7 +306,7 @@ class OnlyofficeAppsettings extends SettingsManager
     }
 
     /**
-     * Returns the Chamilo server base URL.
+     * Returns the LiveLMS server base URL.
      *
      * @return string
      */

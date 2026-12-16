@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\RuntimeLimitsHelper;
+use LiveLMS\CoreBundle\Helpers\RuntimeLimitsHelper;
 use PHPUnit\Framework\TestCase;
 
 /**

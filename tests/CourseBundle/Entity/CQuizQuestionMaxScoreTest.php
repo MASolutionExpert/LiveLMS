@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Entity;
+namespace LiveLMS\Tests\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Entity\CQuiz;
 use Doctrine\ORM\Mapping\Column;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 

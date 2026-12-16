@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\CoreBundle\Service\PersonalDataExport;
 
-use Chamilo\CoreBundle\Entity\ThirdParty;
-use Chamilo\CoreBundle\Entity\ThirdPartyDataExchange;
-use Chamilo\CoreBundle\Entity\ThirdPartyDataExchangeUser;
-use Chamilo\CoreBundle\Entity\User;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ThirdParty;
+use LiveLMS\CoreBundle\Entity\ThirdPartyDataExchange;
+use LiveLMS\CoreBundle\Entity\ThirdPartyDataExchangeUser;
+use LiveLMS\CoreBundle\Entity\User;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpClient\Exception\TimeoutException;
@@ -33,7 +33,7 @@ final class PersonalDataExportPusher
     public function __construct(
         private readonly PersonalDataExportUrlValidator $urlValidator,
         private readonly PersonalDataExportSigner $signer,
-        #[Autowire(service: 'chamilo.personal_data_export.http_client')]
+        #[Autowire(service: 'livelms.personal_data_export.http_client')]
         private readonly HttpClientInterface $httpClient,
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,

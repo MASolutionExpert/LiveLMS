@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use MigrationMoodlePlugin;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * The learning path and test (quiz) loaders of the MigrationMoodle plugin against the current Chamilo API.
+ * The learning path and test (quiz) loaders of the MigrationMoodle plugin against the current LiveLMS API.
  *
  * Those loaders used the learnpath constructor with a course code (it takes the CLp entity now), add_item() with
  * item ids as parents (it takes the parent CLpItem), learnpath::add_lp() as if it returned an id (it returns the
@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class MigrationMoodleLessonLoadersTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Course $course;
 
@@ -73,7 +73,7 @@ final class MigrationMoodleLessonLoadersTest extends AbstractApiTest
 
     private function load(string $class, array $row): mixed
     {
-        $class = 'Chamilo\PluginBundle\MigrationMoodle\Loader\\'.$class;
+        $class = 'LiveLMS\PluginBundle\MigrationMoodle\Loader\\'.$class;
 
         return (new $class())->load($row);
     }

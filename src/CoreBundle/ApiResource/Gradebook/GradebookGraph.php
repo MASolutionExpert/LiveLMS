@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Gradebook;
+namespace LiveLMS\CoreBundle\ApiResource\Gradebook;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\Gradebook\GradebookGraphProvider;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookGraphProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

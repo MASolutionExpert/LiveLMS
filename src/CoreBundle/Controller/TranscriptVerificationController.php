@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Transcript;
-use Chamilo\CoreBundle\Repository\TranscriptRepository;
-use Chamilo\CoreBundle\Service\Gradebook\TranscriptIssuer;
+use LiveLMS\CoreBundle\Entity\Transcript;
+use LiveLMS\CoreBundle\Repository\TranscriptRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\TranscriptIssuer;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -48,7 +48,7 @@ final class TranscriptVerificationController extends AbstractController
         $verification = $this->getVerification($token);
         $status = $verification['status'];
 
-        $response = $this->render('@ChamiloCore/Transcript/verification.html.twig', [
+        $response = $this->render('@LiveLMSCore/Transcript/verification.html.twig', [
             'statusLabel' => self::LABELS[$status],
             'statusTone' => self::TONES[$status],
             'valid' => $verification['valid'],

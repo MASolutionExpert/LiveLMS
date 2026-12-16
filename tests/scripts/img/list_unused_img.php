@@ -1,7 +1,7 @@
 <?php /* For licensing terms, see /license.txt */
 /**
  * Cron script to list unused images
- * @package chamilo.cron
+ * @package livelms.cron
  */
 /**
  * Includes and declarations

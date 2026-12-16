@@ -618,7 +618,7 @@ import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import { useConfirmation } from "../../composables/useConfirmation"
 import exerciseService from "../../services/exerciseService"
 
@@ -695,7 +695,7 @@ const hasFilters = computed(() =>
     getQueryValue(route.query.group_id),
   ),
 )
-const availableIcons = Object.keys(chamiloIconToClass)
+const availableIcons = Object.keys(livelmsIconToClass)
 
 function safeIcon(icon, fallback = "information") {
   if (icon && availableIcons.includes(icon)) {

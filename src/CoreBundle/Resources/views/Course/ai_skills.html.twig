@@ -1,8 +1,8 @@
-{% extends '@ChamiloCore/Layout/no_layout.html.twig' %}
+{% extends '@LiveLMSCore/Layout/no_layout.html.twig' %}
 
 {% block content %}
-    {% set mapping_url = path('chamilo_core_ai_course_skill_mapping', {courseId: course.id}) %}
-    {% set analyzer_url = path('chamilo_core_ai_course_analyzer', {courseId: course.id}) %}
+    {% set mapping_url = path('livelms_core_ai_course_skill_mapping', {courseId: course.id}) %}
+    {% set analyzer_url = path('livelms_core_ai_course_analyzer', {courseId: course.id}) %}
     {% if session %}
         {% set mapping_url = mapping_url ~ '?sid=' ~ session.id %}
         {% set analyzer_url = analyzer_url ~ '?sid=' ~ session.id %}

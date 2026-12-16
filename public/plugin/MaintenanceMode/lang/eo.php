@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Reĝimo de prizorgado';
-$strings['plugin_comment'] = 'Meti Chamilon en reĝimon de prizorgado';
+$strings['plugin_comment'] = 'Meti LiveLMSn en reĝimon de prizorgado';
 
 $strings['IPAdmin'] = 'IP de administranto';
 $strings['MaintenanceModeIsOff'] = 'Reĝimo de prizorgado estas malŝaltita';

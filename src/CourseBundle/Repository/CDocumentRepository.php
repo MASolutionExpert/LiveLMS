@@ -4,26 +4,26 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -340,14 +340,14 @@ final class CDocumentRepository extends ResourceRepository
         if ($courseNode) {
             $node = $em->createQuery(
                 'SELECT rn
-                   FROM Chamilo\\CoreBundle\\Entity\\ResourceNode rn
-                   JOIN rn."resourceType" rt
-                   JOIN rn."resourceLinks" rl
-              LEFT JOIN Chamilo\\CourseBundle\\Entity\\CDocument "rootDocument" ON "rootDocument"."resourceNode" = rn
+                   FROM LiveLMS\CoreBundle\Entity\ResourceNode rn
+                   JOIN rn.resourceType rt
+                   JOIN rn.resourceLinks rl
+              LEFT JOIN LiveLMS\CourseBundle\Entity\CDocument rootDocument WITH rootDocument.resourceNode = rn
                   WHERE rn.parent = :parent
                     AND rt = :rtype
                     AND rl.course = :course
-                    AND "rootDocument".iid IS NULL
+                    AND rootDocument.iid IS NULL
                ORDER BY rn.id ASC'
             )
                 ->setParameters([
@@ -367,14 +367,14 @@ final class CDocumentRepository extends ResourceRepository
         // Fallback for historical data (Documents root directly under NULL)
         return $em->createQuery(
             'SELECT rn
-               FROM Chamilo\\CoreBundle\\Entity\\ResourceNode rn
-               JOIN rn."resourceType" rt
-               JOIN rn."resourceLinks" rl
-          LEFT JOIN Chamilo\\CourseBundle\\Entity\\CDocument "rootDocument" ON "rootDocument"."resourceNode" = rn
+               FROM LiveLMS\CoreBundle\Entity\ResourceNode rn
+               JOIN rn.resourceType rt
+               JOIN rn.resourceLinks rl
+          LEFT JOIN LiveLMS\CourseBundle\Entity\CDocument rootDocument WITH rootDocument.resourceNode = rn
               WHERE rn.parent IS NULL
                 AND rt = :rtype
                 AND rl.course = :course
-                AND "rootDocument".iid IS NULL
+                AND rootDocument.iid IS NULL
            ORDER BY rn.id ASC'
         )
             ->setParameters(['rtype' => $rt, 'course' => $course])
@@ -1319,7 +1319,7 @@ final class CDocumentRepository extends ResourceRepository
         $published = [];
         foreach ($qb->getQuery()->getArrayResult() as $row) {
             $metadata = $row['fileMetadata'] ?? [];
-            if (\is_array($metadata) && isset($metadata['chamilo_document_format']['source_id'])) {
+            if (\is_array($metadata) && isset($metadata['livelms_document_format']['source_id'])) {
                 continue;
             }
 

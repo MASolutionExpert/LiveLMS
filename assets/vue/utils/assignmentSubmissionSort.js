@@ -1,4 +1,4 @@
-const STORAGE_PREFIX = "chamilo:assignment-submission-sort:v1"
+const STORAGE_PREFIX = "livelms:assignment-submission-sort:v1"
 
 export function getAssignmentSortStorageKey(view, userId, { cid, sid = 0, gid = 0 }) {
   const user = Number(userId)

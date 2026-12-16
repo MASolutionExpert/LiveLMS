@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE コネクタを使用すると、ONLYOFFICE Docs を使用して Chamilo 内でテキスト文書、スプレッドシート、プレゼンテーションを表示、編集、共同作業できます。';
+$strings['plugin_comment'] = 'ONLYOFFICE コネクタを使用すると、ONLYOFFICE Docs を使用して LiveLMS 内でテキスト文書、スプレッドシート、プレゼンテーションを表示、編集、共同作業できます。';
 $strings['enable_onlyoffice_plugin'] = '有効化';
 $strings['document_server_url'] = 'ONLYOFFICE Docs アドレス';
 $strings['jwt_secret'] = 'シークレットキー（無効にする場合は空白のまま）';

@@ -4,7 +4,7 @@ This plugin lets a teacher apply option-based negative marking rules to a test.
 
 ## Formulas
 
-- **No formula**: keep the default Chamilo scoring behavior for the test.
+- **No formula**: keep the default LiveLMS scoring behavior for the test.
 - **Recalculate question scores**: recalculate the option ponderations in the selected test, without applying a custom final score formula.
 - **Successes - Failures**: final score is based on correct answers minus incorrect answers.
 - **Successes - Failures / 2**: final score is based on correct answers minus half of incorrect answers.
@@ -35,20 +35,20 @@ The plugin uses `WEB_PLUGIN_PATH` to build its own URL, so it does not depend on
 
 ## Course context note
 
-The teacher action URL must preserve the current Chamilo course context with `api_get_cidreq()`.
+The teacher action URL must preserve the current LiveLMS course context with `api_get_cidreq()`.
 Without `cid`, `sid`, and `gid`, `evaluation.php` is loaded outside the course environment and
 `api_protect_course_script()` will reject the request.
 
 
-## Chamilo 2 compatibility notes
+## LiveLMS 2 compatibility notes
 
-The teacher action URL must preserve the current course context (`cid`, `sid`, and `gid`) because `evaluation.php` is protected by Chamilo course access checks.
+The teacher action URL must preserve the current course context (`cid`, `sid`, and `gid`) because `evaluation.php` is protected by LiveLMS course access checks.
 
-The formula storage uses the Chamilo 2 exercise identifier returned by `Exercise::getId()`. Do not use the legacy/non-existing `Exercise::$iid` property.
+The formula storage uses the LiveLMS 2 exercise identifier returned by `Exercise::getId()`. Do not use the legacy/non-existing `Exercise::$iid` property.
 
 
 ## Safe scoring behavior
 
 The plugin stores the selected formula in an exercise extra field and does not modify the original question or answer ponderations when saving the configuration.
 
-This is intentional: disabling the plugin must allow Chamilo to return to its original scoring behavior.
+This is intentional: disabling the plugin must allow LiveLMS to return to its original scoring behavior.

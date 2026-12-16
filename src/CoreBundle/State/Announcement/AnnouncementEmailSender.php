@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Announcement;
+namespace LiveLMS\CoreBundle\State\Announcement;
 
 use AnnouncementManager;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Repository\MessageRepository;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAnnouncementAttachment;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Repository\CAnnouncementAttachmentRepository;
 use Doctrine\DBAL\Types\Types;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Repository\MessageRepository;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAnnouncementAttachment;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Repository\CAnnouncementAttachmentRepository;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -243,7 +243,7 @@ final readonly class AnnouncementEmailSender
     }
 
     /**
-     * Optionally store the Chamilo internal message before attempting SMTP delivery.
+     * Optionally store the LiveLMS internal message before attempting SMTP delivery.
      *
      * @param array<string, array{mail: string, name: string}>    $replyTo
      * @param array<int, array{stream: string, filename: string}> $attachments
@@ -318,7 +318,7 @@ final readonly class AnnouncementEmailSender
         }
 
         $marker = \sprintf(
-            'chamilo-announcement-email announcement=%d recipient=%d delivery=%s',
+            'livelms-announcement-email announcement=%d recipient=%d delivery=%s',
             (int) $announcement->getIid(),
             (int) $recipient->getId(),
             $deliveryType,
@@ -593,7 +593,7 @@ final readonly class AnnouncementEmailSender
         }
 
         $courseUrl = $this->router->generate(
-            'chamilo_core_course_home',
+            'livelms_core_course_home',
             $courseParams,
             UrlGeneratorInterface::ABSOLUTE_URL,
         );

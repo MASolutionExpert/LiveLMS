@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
 use RuntimeException;
 
@@ -24,7 +24,7 @@ final class FederatedLaunch
 
     private static function destination(int $portal): string
     {
-        $url = getenv('CHAMILO_CAMPUSCONNECT_'.$portal.'_LAB_LAUNCH_URL');
+        $url = getenv('LIVELMS_CAMPUSCONNECT_'.$portal.'_LAB_LAUNCH_URL');
         if (false === $url || '' === $url) {
             throw new RuntimeException('Federation is disabled.');
         }

@@ -6,9 +6,9 @@
  * @deprecated This file is very likely completely deprecated
  */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\SettingsCurrentRepository;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\SettingsCurrentRepository;
+use LiveLMSSession as Session;
 
 /**
  * With this tool you can easily adjust non-critical configuration settings.
@@ -33,7 +33,7 @@ api_protect_admin_script();
 
 // Keep existing search-settings bookmarks working through the current settings page.
 if ('GET' === ($_SERVER['REQUEST_METHOD'] ?? '') && 'Search' === ($_GET['category'] ?? '')) {
-    header('Location: '.Container::getRouter()->generate('chamilo_platform_settings', ['namespace' => 'search']));
+    header('Location: '.Container::getRouter()->generate('livelms_platform_settings', ['namespace' => 'search']));
     exit;
 }
 

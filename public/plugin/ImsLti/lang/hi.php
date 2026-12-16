@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI क्लायंट';
-$strings['plugin_comment'] = 'IMS/LTI गतिविधियों एकीकरण के लिए समर्थन जोड़ता है, जहाँ Chamilo IMS/LTI क्लायंट के रूप में कार्य करता है';
+$strings['plugin_comment'] = 'IMS/LTI गतिविधियों एकीकरण के लिए समर्थन जोड़ता है, जहाँ LiveLMS IMS/LTI क्लायंट के रूप में कार्य करता है';
 $strings['enabled'] = 'सक्षम';
 $strings['client_id'] = 'क्लायंट आईडी';
 $strings['client_id_help'] = 'उपकरणों के लिए डिफ़ॉल्ट रूप से उपयोग की जाने वाली क्लायंट आईडी। आप प्रत्येक उपकरण के लिए client_id को अनुकूलित कर सकते हैं।';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'बेस टूल्स क�
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'परिवर्तन सभी असाइन किए गए कोर्सों पर लागू होंगे';
 $strings['NoData'] = 'कोई डेटा नहीं';
 $strings['LinkTarget'] = 'लिंक लक्ष्य';
-$strings['WarningLaunchUrl'] = 'LTI 1.3 के लिए, लॉन्च URL को बाहरी प्रदाता में Chamilo रजिस्टर करने के बाद बाद में पूरा किया जा सकता है। LTI 1.0 / 1.1 के लिए, लॉन्च URL अभी भी आवश्यक है।';
+$strings['WarningLaunchUrl'] = 'LTI 1.3 के लिए, लॉन्च URL को बाहरी प्रदाता में LiveLMS रजिस्टर करने के बाद बाद में पूरा किया जा सकता है। LTI 1.0 / 1.1 के लिए, लॉन्च URL अभी भी आवश्यक है।';
 $strings['Tool'] = 'टूल';
 $strings['SelectCoursesForExternalTool'] = 'इस बाहरी टूल को जोड़ने के लिए एक या अधिक कोर्स चुनें।';
 $strings['ExternalToolWithoutResourceNode'] = 'बाहरी टूल के पास अभी तक कोई संसाधन नोड नहीं है।';

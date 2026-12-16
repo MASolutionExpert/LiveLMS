@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI 用戶端';
-$strings['plugin_comment'] = '新增 IMS/LTI 活動整合支援，此時 Chamilo 作為 IMS/LTI 用戶端';
+$strings['plugin_comment'] = '新增 IMS/LTI 活動整合支援，此時 LiveLMS 作為 IMS/LTI 用戶端';
 $strings['enabled'] = '已啟用';
 $strings['client_id'] = '用戶端 ID';
 $strings['client_id_help'] = '預設用於工具的用戶端 ID。您可以自訂每個工具的 client_id。';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = '基礎工具僅可新增至課�
 $strings['ChangesWillApplyToAllAssignedCourses'] = '變更將套用至所有已指派課程';
 $strings['NoData'] = '無資料';
 $strings['LinkTarget'] = '連結目標';
-$strings['WarningLaunchUrl'] = '對於 LTI 1.3，啟動 URL 可在於外部提供者註冊 Chamilo 後稍後完成。對於 LTI 1.0 / 1.1，啟動 URL 仍為必要。';
+$strings['WarningLaunchUrl'] = '對於 LTI 1.3，啟動 URL 可在於外部提供者註冊 LiveLMS 後稍後完成。對於 LTI 1.0 / 1.1，啟動 URL 仍為必要。';
 $strings['Tool'] = '工具';
 $strings['SelectCoursesForExternalTool'] = '選擇一或多個課程以新增此外部工具。';
 $strings['ExternalToolWithoutResourceNode'] = '外部工具尚未有資源節點。';

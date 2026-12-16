@@ -29,7 +29,7 @@ export default class MyUploadAdapter {
     // Prepare the form data.
     const data = new FormData()
 
-    // Chamilo
+    // LiveLMS
     data.append("filetype", "file")
     data.append("parentResourceNodeId", "4")
     data.append("uploadFile", file)

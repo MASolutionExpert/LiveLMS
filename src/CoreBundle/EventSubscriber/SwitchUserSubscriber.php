@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\Authorization\LoginAsAuthorizationChecker;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\Authorization\LoginAsAuthorizationChecker;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
 use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;

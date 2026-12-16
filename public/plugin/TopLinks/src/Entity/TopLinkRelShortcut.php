@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\TopLinks\Entity;
+namespace LiveLMS\PluginBundle\TopLinks\Entity;
 
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\PluginBundle\TopLinks\Entity\Repository\TopLinkRelShortcutRepository;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\PluginBundle\TopLinks\Entity\Repository\TopLinkRelShortcutRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Table(name: 'toplinks_link_rel_shortcut')]

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\LearningPath;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\LearningPathItem as LearningPathItemActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Viewed as ViewedVerb;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\LearningPath;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\LearningPathItem as LearningPathItemActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Viewed as ViewedVerb;
 
 /**
  * Class LearningPathItemViewed.

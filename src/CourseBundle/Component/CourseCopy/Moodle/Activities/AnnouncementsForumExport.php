@@ -3,14 +3,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
 
 use const PHP_EOL;
 
 /**
- * Exports Chamilo announcements as a Moodle News forum activity.
+ * Exports LiveLMS announcements as a Moodle News forum activity.
  */
 class AnnouncementsForumExport extends ActivityExport
 {

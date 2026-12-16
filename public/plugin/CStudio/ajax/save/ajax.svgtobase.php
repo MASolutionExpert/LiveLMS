@@ -20,7 +20,7 @@ require_once '../inc/functions.php';
 
 cstudio_require_post();
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $idPage = get_int_from('id');
 

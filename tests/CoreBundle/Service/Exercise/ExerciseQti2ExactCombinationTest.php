@@ -4,16 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
-use Chamilo\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use DOMDocument;
@@ -23,6 +15,14 @@ use DOMXPath;
 use Ims2Question;
 use ImsAnswerMultipleChoice;
 use ImsAssessmentItem;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;

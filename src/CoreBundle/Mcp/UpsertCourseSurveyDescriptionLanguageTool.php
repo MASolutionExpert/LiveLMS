@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Html\TranslateHtmlLanguageService;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
-use Chamilo\CoreBundle\Service\Survey\CourseSurveyContentService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Html\TranslateHtmlLanguageService;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
+use LiveLMS\CoreBundle\Service\Survey\CourseSurveyContentService;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -59,7 +59,7 @@ final readonly class UpsertCourseSurveyDescriptionLanguageTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The survey description language variant could not be saved because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The survey description language variant could not be saved because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

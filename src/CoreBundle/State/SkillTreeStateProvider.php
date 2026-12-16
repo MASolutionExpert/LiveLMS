@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\SkillTreeNode;
-use Chamilo\CoreBundle\DataTransformer\SkillTreeNodeTransformer;
-use Chamilo\CoreBundle\Entity\Skill;
-use Chamilo\CoreBundle\Repository\SkillRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\ApiResource\SkillTreeNode;
+use LiveLMS\CoreBundle\DataTransformer\SkillTreeNodeTransformer;
+use LiveLMS\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Repository\SkillRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
  * @implements ProviderInterface<Skill>

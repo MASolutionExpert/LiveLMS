@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Mcp\McpTicketService;
-use Chamilo\CoreBundle\Service\Ticket\TicketWorkflowService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Mcp\McpTicketService;
+use LiveLMS\CoreBundle\Service\Ticket\TicketWorkflowService;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -27,7 +27,7 @@ final readonly class UpdateTicketTool
      */
     #[McpTool(
         name: 'update_ticket',
-        description: 'Change the status, priority or assignee of a support ticket on the current Chamilo portal. Only available to administrators who manage this portal. Provide at least one of statusId, priorityId, assignedUserId (0 to unassign) or requestInformation. requestInformation=true moves the ticket to the "Unconfirmed" status to wait for the reporter\'s reply, and cannot be combined with an explicit statusId. This does not post a visible message — use add_ticket_reply to reply, and close_ticket to close the ticket.',
+        description: 'Change the status, priority or assignee of a support ticket on the current LiveLMS portal. Only available to administrators who manage this portal. Provide at least one of statusId, priorityId, assignedUserId (0 to unassign) or requestInformation. requestInformation=true moves the ticket to the "Unconfirmed" status to wait for the reporter\'s reply, and cannot be combined with an explicit statusId. This does not post a visible message — use add_ticket_reply to reply, and close_ticket to close the ticket.',
     )]
     public function updateTicket(
         int $ticketId,
@@ -73,7 +73,7 @@ final readonly class UpdateTicketTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The ticket could not be updated because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The ticket could not be updated because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

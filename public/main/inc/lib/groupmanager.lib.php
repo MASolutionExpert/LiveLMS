@@ -2,23 +2,23 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\CourseBundle\Entity\CGroupRelTutor;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\CourseBundle\Entity\CGroupRelTutor;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Criteria;
-use Chamilo\CourseBundle\Entity\CGroupRelUsergroup;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CGroupRelUsergroup;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\Session;
 
 /**
  * This library contains some functions for group-management.
@@ -493,7 +493,7 @@ class GroupManager
     public static function create_usergroup_consistent_groups($category_id = 0, $classIds = [])
     {
         // check if group is not duplicated in same category
-        /** @var \Chamilo\CourseBundle\Repository\CGroupRelUsergroupRepository $relRepository */
+        /** @var \LiveLMS\CourseBundle\Repository\CGroupRelUsergroupRepository $relRepository */
         $relRepository = Database::getManager()->getRepository(CGroupRelUsergroup::class);
         $filteredClassIds = $classIds;
 
@@ -817,7 +817,7 @@ class GroupManager
 
         $em
             ->createQuery(
-                'DELETE FROM Chamilo\\CourseBundle\\Entity\\CForum f WHERE f."forumOfGroup" = :group'
+                'DELETE FROM LiveLMS\\CourseBundle\\Entity\\CForum f WHERE f.forumOfGroup = :group'
             )
             ->execute(['group' => $groupIid]);
 
@@ -1592,10 +1592,10 @@ class GroupManager
         $em = Database::getManager();
         $subscriptions = $em
             ->createQuery("
-                SELECT u.id FROM Chamilo\CoreBundle\Entity\User u
-                INNER JOIN Chamilo\CourseBundle\Entity\CGroupRelUser gu
+                SELECT u.id FROM LiveLMS\CoreBundle\Entity\User u
+                INNER JOIN LiveLMS\CourseBundle\Entity\CGroupRelUser gu
                 ON u.id = gu.user
-                INNER JOIN Chamilo\CourseBundle\Entity\CGroup g
+                INNER JOIN LiveLMS\CourseBundle\Entity\CGroup g
                 ON gu.group = g.iid
                 WHERE g.iid = :group
                     $activeCondition
@@ -1624,10 +1624,10 @@ class GroupManager
 
         return $em
             ->createQuery("
-                SELECT COUNT(u.id) FROM Chamilo\CoreBundle\Entity\User u
-                INNER JOIN Chamilo\CourseBundle\Entity\CGroupRelUser gu
+                SELECT COUNT(u.id) FROM LiveLMS\CoreBundle\Entity\User u
+                INNER JOIN LiveLMS\CourseBundle\Entity\CGroupRelUser gu
                 ON u.id = gu.user
-                INNER JOIN Chamilo\CourseBundle\Entity\CGroup g
+                INNER JOIN LiveLMS\CourseBundle\Entity\CGroup g
                 ON gu.group = g.iid
                 WHERE g.iid = :group
                     $activeCondition
@@ -3030,7 +3030,7 @@ class GroupManager
         $result = false;
         switch ($documentAccess) {
             case self::DOCUMENT_MODE_SHARE:
-                // Default chamilo behaviour
+                // Default LiveLMS behaviour
                 // Student can upload his own content, cannot modify another content.
                 $isMember = self::is_subscribed($userId, $group);
                 if ($isMember) {

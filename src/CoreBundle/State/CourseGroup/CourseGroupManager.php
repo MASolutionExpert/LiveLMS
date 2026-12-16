@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseGroup;
+namespace LiveLMS\CoreBundle\State\CourseGroup;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CGroupCategory;
-use Chamilo\CourseBundle\Entity\CGroupRelUser;
-use Chamilo\CourseBundle\Repository\CGroupCategoryRepository;
-use Chamilo\CourseBundle\Repository\CGroupRepository;
 use CourseManager;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use GroupManager;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroupCategory;
+use LiveLMS\CourseBundle\Entity\CGroupRelUser;
+use LiveLMS\CourseBundle\Repository\CGroupCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CGroupRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -787,7 +787,7 @@ final readonly class CourseGroupManager
                 'state' => $group->getDocState(),
                 'label' => 'Documents',
                 'icon' => 'folder-generic',
-                'url' => $courseRedirect($this->router->generate('chamilo_core_course_redirect_tool', [
+                'url' => $courseRedirect($this->router->generate('livelms_core_course_redirect_tool', [
                     'toolName' => 'document',
                     'cid' => (int) $course->getId(),
                 ]), $query),
@@ -796,7 +796,7 @@ final readonly class CourseGroupManager
                 'state' => $group->getCalendarState(),
                 'label' => 'Agenda',
                 'icon' => 'agenda-event',
-                'url' => $courseRedirect($this->router->generate('chamilo_core_course_redirect_tool', [
+                'url' => $courseRedirect($this->router->generate('livelms_core_course_redirect_tool', [
                     'toolName' => 'agenda',
                     'cid' => (int) $course->getId(),
                 ]), $query),
@@ -805,7 +805,7 @@ final readonly class CourseGroupManager
                 'state' => $group->getWorkState(),
                 'label' => 'Assignments',
                 'icon' => 'file-text',
-                'url' => $courseRedirect($this->router->generate('chamilo_core_course_redirect_tool', [
+                'url' => $courseRedirect($this->router->generate('livelms_core_course_redirect_tool', [
                     'toolName' => 'student_publication',
                     'cid' => (int) $course->getId(),
                 ]), $query),

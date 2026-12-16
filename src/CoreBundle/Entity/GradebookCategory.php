@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Metadata\ApiFilter;
@@ -15,13 +15,13 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use Chamilo\CoreBundle\Enums\GradebookCalculationMode;
-use Chamilo\CoreBundle\Traits\CourseTrait;
-use Chamilo\CoreBundle\Traits\UserTrait;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Enums\GradebookCalculationMode;
+use LiveLMS\CoreBundle\Traits\CourseTrait;
+use LiveLMS\CoreBundle\Traits\UserTrait;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -234,8 +234,6 @@ class GradebookCategory
 
     /**
      * Get visible.
-     *
-     * @return bool
      */
     public function getVisible(): bool
     {

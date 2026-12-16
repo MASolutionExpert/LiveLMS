@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\ConferenceRecording;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\ConferenceRecording;
 
 /**
  * @extends ServiceEntityRepository<ConferenceRecording>
@@ -43,7 +43,7 @@ class ConferenceRecordingRepository extends ServiceEntityRepository
         $qb = $this->getEntityManager()->createQueryBuilder();
 
         $qb
-            ->delete('Chamilo\CoreBundle\Entity\ConferenceRecording', 'r')
+            ->delete('LiveLMS\CoreBundle\Entity\ConferenceRecording', 'r')
             ->where('r.meetingId = :meetingId')
             ->setParameter('meetingId', $meetingId)
             ->getQuery()

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use Doctrine\DBAL\Connection;
 use RuntimeException;
@@ -17,7 +17,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:migration:configure-forum-word-limits',
+    name: 'livelms:migration:configure-forum-word-limits',
     description: 'Configure minimum word counts for forum replies.'
 )]
 final class ConfigureForumWordLimitsCommand extends Command

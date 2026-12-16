@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'PENS პაკეტის გაცვლის სტანდარტის მხარდაჭერა უზრუნველყოფს. საკვანძო წერტილი: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'ამ გვერდზე ნაჩვენებია Chamilo 2-ში PENS საბოლოო წერტილით მიღებული პაკეტები.';
+$strings['PensAdminIntro'] = 'ამ გვერდზე ნაჩვენებია LiveLMS 2-ში PENS საბოლოო წერტილით მიღებული პაკეტები.';
 $strings['PensBackToPlugins'] = 'უკან პლაგინებზე';
 $strings['PensNoPackages'] = 'ჯერ არ იყო მიღებული PENS პაკეტები.';
 

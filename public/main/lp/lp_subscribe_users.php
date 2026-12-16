@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Repository\CLpRelUserRepository;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CourseBundle\Entity\CLpRelUser;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Repository\CLpRelUserRepository;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CourseBundle\Entity\CLpRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

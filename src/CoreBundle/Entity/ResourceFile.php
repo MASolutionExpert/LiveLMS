@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -17,14 +17,14 @@ use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\Serializer\Filter\PropertyFilter;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\AddVariantResourceFileAction;
-use Chamilo\CoreBundle\Controller\CreateResourceFileAction;
-use Chamilo\CoreBundle\Repository\ResourceFileRepository;
 use DateTime;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use LiveLMS\CoreBundle\Controller\AddVariantResourceFileAction;
+use LiveLMS\CoreBundle\Controller\CreateResourceFileAction;
+use LiveLMS\CoreBundle\Repository\ResourceFileRepository;
 use Stringable;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -370,19 +370,19 @@ class ResourceFile implements Stringable
 
     public function getDocumentFormatSourceId(): ?int
     {
-        $id = $this->metadata['chamilo_document_format']['source_id'] ?? null;
+        $id = $this->metadata['livelms_document_format']['source_id'] ?? null;
 
         return \is_int($id) && $id > 0 ? $id : null;
     }
 
     public function getDocumentFormatLabel(): string
     {
-        return (string) ($this->metadata['chamilo_document_format']['label'] ?? '');
+        return (string) ($this->metadata['livelms_document_format']['label'] ?? '');
     }
 
     public function markAsDocumentAlternativeFormat(int $sourceId, string $label): self
     {
-        $this->metadata['chamilo_document_format'] = ['source_id' => $sourceId, 'label' => $label];
+        $this->metadata['livelms_document_format'] = ['source_id' => $sourceId, 'label' => $label];
 
         return $this;
     }

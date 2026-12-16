@@ -28,7 +28,7 @@ const router = useRouter()
 const { requireConfirmation } = useConfirmation()
 const { showErrorNotification, showSuccessNotification } = useNotification()
 
-const RESOURCE_MIME_TYPE = "application/x-chamilo-lp-resource"
+const RESOURCE_MIME_TYPE = "application/x-livelms-lp-resource"
 const FLOATING_DROP_TOP_OFFSET = 112
 
 const loading = ref(true)

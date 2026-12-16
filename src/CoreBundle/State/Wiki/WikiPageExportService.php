@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Wiki;
+namespace LiveLMS\CoreBundle\State\Wiki;
 
-use Chamilo\CourseBundle\Entity\CWiki;
-use Chamilo\CourseBundle\Repository\CWikiRepository;
+use LiveLMS\CourseBundle\Entity\CWiki;
+use LiveLMS\CourseBundle\Repository\CWikiRepository;
 
 use const ENT_QUOTES;
 use const ENT_SUBSTITUTE;

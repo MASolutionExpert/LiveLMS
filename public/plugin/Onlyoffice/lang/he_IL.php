@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'מחבר ONLYOFFICE מאפשר לך לצפות, לערוך ולשתף פעולה על מסמכי טקסט, גיליונות אלקטרוניים ומצגות בתוך Chamilo באמצעות ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'מחבר ONLYOFFICE מאפשר לך לצפות, לערוך ולשתף פעולה על מסמכי טקסט, גיליונות אלקטרוניים ומצגות בתוך LiveLMS באמצעות ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'הפעל';
 $strings['document_server_url'] = 'כתובת ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'מפתח סודי (השאר ריק כדי להשבית)';

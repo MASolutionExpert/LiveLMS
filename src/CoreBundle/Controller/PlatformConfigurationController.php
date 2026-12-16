@@ -4,32 +4,32 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use Bbb;
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\ForcedLoginRedirectHelper;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
-use Chamilo\CoreBundle\Helpers\TicketProjectHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
-use Chamilo\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
-use Chamilo\CoreBundle\Service\Mcp\McpAccessPolicy;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
 use DashboardPlugin;
 use DictionaryPlugin;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\ForcedLoginRedirectHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CoreBundle\Helpers\TicketProjectHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
+use LiveLMS\CoreBundle\Service\Mcp\McpAccessPolicy;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
 use OnlyofficePlugin;
 use RssPlugin;
 use SearchCoursePlugin;
@@ -102,7 +102,7 @@ class PlatformConfigurationController extends AbstractController
             $oauth2Providers[] = [
                 'name' => $providerName,
                 'title' => $providerParams['title'] ?? ucwords($providerName),
-                'url' => $urlGenerator->generate(\sprintf('chamilo.oauth2_%s_start', $providerName)),
+                'url' => $urlGenerator->generate(\sprintf('livelms.oauth2_%s_start', $providerName)),
             ];
         }
 
@@ -117,7 +117,7 @@ class PlatformConfigurationController extends AbstractController
             'page_backgrounds' => $this->themeHelper->getPageBackgroundUrls(),
             'oauth2_providers' => $oauth2Providers,
             'cas_auth' => $casEnabled && \in_array($forcedLoginMethod, [null, 'cas'], true)
-                ? ['title' => 'CAS', 'url' => $urlGenerator->generate('chamilo.cas_start')]
+                ? ['title' => 'CAS', 'url' => $urlGenerator->generate('livelms.cas_start')]
                 : null,
             'ldap_auth' => null,
             'forced_login_method' => $forcedLoginMethod,
@@ -149,9 +149,7 @@ class PlatformConfigurationController extends AbstractController
         $configuration['settings']['catalog.session_catalog_settings'] = $this->decodeSetting($settingsManager->getSetting('catalog.session_catalog_settings', true));
         $configuration['settings']['course.hide_course_rating'] = $settingsManager->getSetting('course.hide_course_rating', true);
         $configuration['settings']['display.display_categories_on_homepage'] = $settingsManager->getSetting('display.display_categories_on_homepage', true);
-        $configuration['settings']['admin.chamilo_latest_news'] = $settingsManager->getSetting('admin.chamilo_latest_news', true);
         $configuration['settings']['admin.automatic_update_checks'] = $settingsManager->getSetting('admin.automatic_update_checks', true);
-        $configuration['settings']['admin.chamilo_support'] = $settingsManager->getSetting('admin.chamilo_support', true);
         $configuration['settings']['platform.session_admin_access_to_all_users_on_all_urls'] = $settingsManager->getSetting('platform.session_admin_access_to_all_users_on_all_urls', true);
         $configuration['settings']['profile.login_is_email'] = $settingsManager->getSetting('profile.login_is_email', true);
         $configuration['settings']['platform.timepicker_increment'] = (int) $settingsManager->getSetting('platform.timepicker_increment', true);
@@ -178,8 +176,6 @@ class PlatformConfigurationController extends AbstractController
             $variables = [
                 'platform.site_name',
                 'platform.timezone',
-                'platform.registered',
-                'platform.donotlistcampus',
                 'workflows.load_term_conditions_section',
                 'platform.cookie_warning',
                 'display.show_tabs',
@@ -321,8 +317,8 @@ class PlatformConfigurationController extends AbstractController
             ];
 
             $configuration['plugins']['onlyoffice'] = $this->getOnlyofficeFrontendConfig();
-            $configuration['plugins']['extauthchamilologoutbuttonbehaviour'] = [
-                'enabled' => $pluginHelper->isPluginEnabled('ExtAuthChamiloLogoutButtonBehaviour'),
+            $configuration['plugins']['extauthlivelmslogoutbuttonbehaviour'] = [
+                'enabled' => $pluginHelper->isPluginEnabled('ExtAuthLiveLMSLogoutButtonBehaviour'),
             ];
             $configuration['plugins']['justification'] = [
                 'enabled' => $pluginHelper->isPluginEnabled('Justification'),

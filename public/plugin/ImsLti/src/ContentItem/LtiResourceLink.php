@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 /**
  * Class LtiContentItem.

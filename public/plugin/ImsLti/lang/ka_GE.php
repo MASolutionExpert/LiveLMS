@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI კლიენტი';
-$strings['plugin_comment'] = 'IMS/LTI აქტივობების ინტეგრაციის მხარდაჭერა ემატება, სადაც Chamilo მოქმედებს როგორც IMS/LTI კლიენტი';
+$strings['plugin_comment'] = 'IMS/LTI აქტივობების ინტეგრაციის მხარდაჭერა ემატება, სადაც LiveLMS მოქმედებს როგორც IMS/LTI კლიენტი';
 $strings['enabled'] = 'ჩართული';
 $strings['client_id'] = 'კლიენტის ID';
 $strings['client_id_help'] = 'ნაგულისხმევი კლიენტის ID ინსტრუმენტებისთვის. შეგიძლიათ განსაზღვროთ კლიენტის ID თითოეული ინსტრუმენტისთვის.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'საბაზისო ინ
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'ცვლილებები გამოგეყენებათ ყველა მინიჭებულ კურსში';
 $strings['NoData'] = 'არ არსებობს მონაცემები';
 $strings['LinkTarget'] = 'ბმულის სამიზნე';
-$strings['WarningLaunchUrl'] = 'LTI 1.3-ისთვის გაშვების URL შეიძლება შეავსოთ მოგვიანებით Chamilo-ს გარე მიმწოდებელში რეგისტრაციის შემდეგ. LTI 1.0 / 1.1-ისთვის გაშვების URL მაინც სავალდებულოა.';
+$strings['WarningLaunchUrl'] = 'LTI 1.3-ისთვის გაშვების URL შეიძლება შეავსოთ მოგვიანებით LiveLMS-ს გარე მიმწოდებელში რეგისტრაციის შემდეგ. LTI 1.0 / 1.1-ისთვის გაშვების URL მაინც სავალდებულოა.';
 $strings['Tool'] = 'ინსტრუმენტი';
 $strings['SelectCoursesForExternalTool'] = 'აირჩიეთ ერთი ან მეტი კურსი ამ გარე ინსტრუმენტის დასამატებლად.';
 $strings['ExternalToolWithoutResourceNode'] = 'გარე ინსტრუმენტს ჯერ არ აქვს რესურსის ვერტიკალი.';

@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = '視訊會議';
-$strings['plugin_comment'] = '使用 BigBlueButton (BBB) 在 Chamilo 課程中新增視訊會議室';
+$strings['plugin_comment'] = '使用 BigBlueButton (BBB) 在 LiveLMS 課程中新增視訊會議室';
 
 $strings['Videoconference'] = '視訊會議';
 $strings['MeetingOpened'] = '會議已開啟';
@@ -34,7 +34,7 @@ $strings['host_help'] = '這是您的 BigBlueButton 伺服器運行的伺服器�
 可能是 localhost、IP 位址 (例如 http://192.168.13.54) 或網域名稱 (例如 http://my.video.com)。';
 
 $strings['salt'] = 'BigBlueButton 鹽值';
-$strings['salt_help'] = '這是您的 BigBlueButton 伺服器的安全金鑰，可讓伺服器驗證 Chamilo 安裝。請參閱 BigBlueButton 文件以取得位置。試試 bbb-conf --salt';
+$strings['salt_help'] = '這是您的 BigBlueButton 伺服器的安全金鑰，可讓伺服器驗證 LiveLMS 安裝。請參閱 BigBlueButton 文件以取得位置。試試 bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = '歡迎訊息';
 $strings['enable_global_conference'] = '啟用全域會議';

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Settings;
+namespace LiveLMS\Tests\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\DataFixtures\SettingsCurrentFixtures;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Settings\SecuritySettingsSchema;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityRepository;
+use LiveLMS\CoreBundle\DataFixtures\SettingsCurrentFixtures;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Settings\SecuritySettingsSchema;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;

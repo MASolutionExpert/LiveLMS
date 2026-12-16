@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3ManagedKeyStore;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3ManagedKeyStore;
 use OpenSSLAsymmetricKey;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -22,7 +22,7 @@ final class OpenBadge3ManagedKeyStoreTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->root = sys_get_temp_dir().'/chamilo-ob3-'.bin2hex(random_bytes(12));
+        $this->root = sys_get_temp_dir().'/livelms-ob3-'.bin2hex(random_bytes(12));
         mkdir($this->root, 0700);
         mkdir($this->root.'/home', 0700);
         mkdir($this->root.'/project', 0700);
@@ -83,7 +83,7 @@ final class OpenBadge3ManagedKeyStoreTest extends TestCase
 
     public function testSymlinkedKeyDirectoryIsRejected(): void
     {
-        symlink($this->root.'/project', $this->root.'/home/.chamilo-open-badges3');
+        symlink($this->root.'/project', $this->root.'/home/.livelms-open-badges3');
         $this->expectException(RuntimeException::class);
         $this->store->directory();
     }

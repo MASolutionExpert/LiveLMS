@@ -4,6 +4,6 @@ legacy_main:
     path: /main/{path}
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
     defaults:
-        template: '@ChamiloCore/Index/vue.html.twig'
+        template: '@LiveLMSCore/Index/vue.html.twig'
     requirements:
         path: .*

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Component\Editor\Tiny\TinyEditor;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CoreBundle\Traits\CourseControllerTrait;
-use Chamilo\CoreBundle\Traits\ResourceControllerTrait;
+use LiveLMS\CoreBundle\Component\Editor\Tiny\TinyEditor;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CoreBundle\Traits\CourseControllerTrait;
+use LiveLMS\CoreBundle\Traits\ResourceControllerTrait;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\RouterInterface;
@@ -35,7 +35,7 @@ class EditorController extends BaseController
         $templates = $editor->simpleFormatTemplates();
 
         return $this->render(
-            '@ChamiloCore/Editor/templates.html.twig',
+            '@LiveLMSCore/Editor/templates.html.twig',
             [
                 'templates' => $templates,
             ]

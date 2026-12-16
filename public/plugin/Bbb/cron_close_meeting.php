@@ -4,8 +4,8 @@
  * This script initiates a video conference session, calling the BigBlueButton API.
  */
 
-use Chamilo\CoreBundle\Entity\ConferenceActivity;
-use Chamilo\CoreBundle\Repository\ConferenceActivityRepository;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
+use LiveLMS\CoreBundle\Repository\ConferenceActivityRepository;
 
 $course_plugin = 'bbb'; //needed in order to load the plugin lang variables
 require_once __DIR__.'/config.php';

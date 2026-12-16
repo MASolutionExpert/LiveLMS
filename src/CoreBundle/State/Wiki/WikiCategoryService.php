@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Wiki;
+namespace LiveLMS\CoreBundle\State\Wiki;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CWiki;
-use Chamilo\CourseBundle\Entity\CWikiCategory;
-use Chamilo\CourseBundle\Repository\CWikiCategoryRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CWiki;
+use LiveLMS\CourseBundle\Entity\CWikiCategory;
+use LiveLMS\CourseBundle\Repository\CWikiCategoryRepository;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class WikiCategoryService

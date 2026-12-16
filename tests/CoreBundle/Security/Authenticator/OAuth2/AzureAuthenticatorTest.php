@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security\Authenticator\OAuth2;
+namespace LiveLMS\Tests\CoreBundle\Security\Authenticator\OAuth2;
 
-use Chamilo\CoreBundle\Helpers\AzureAuthenticatorHelper;
-use Chamilo\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator;
-use Chamilo\CoreBundle\Security\Authenticator\OAuth2\AzureAuthenticator;
 use KnpU\OAuth2ClientBundle\Client\OAuth2ClientInterface;
 use League\OAuth2\Client\Token\AccessToken;
+use LiveLMS\CoreBundle\Helpers\AzureAuthenticatorHelper;
+use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator;
+use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\AzureAuthenticator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;

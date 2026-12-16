@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 use Doctrine\ORM\Tools\ToolsException;
 
 class ExerciseFocusedPlugin extends Plugin

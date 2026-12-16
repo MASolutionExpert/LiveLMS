@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\CoreBundle\Service\PersonalDataExport;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 
 /**
@@ -22,15 +22,15 @@ use RuntimeException;
  *     {timestamp}\n{nonce}\n{sha256_hex(raw_body)}
  *
  * Headers sent with the request:
- * - X-Chamilo-Signature: sha256=<hex HMAC>
- * - X-Chamilo-Timestamp: Unix timestamp
- * - X-Chamilo-Nonce: unique request id
+ * - X-LiveLMS-Signature: sha256=<hex HMAC>
+ * - X-LiveLMS-Timestamp: Unix timestamp
+ * - X-LiveLMS-Nonce: unique request id
  */
 final class PersonalDataExportSigner
 {
-    public const string HEADER_SIGNATURE = 'X-Chamilo-Signature';
-    public const string HEADER_TIMESTAMP = 'X-Chamilo-Timestamp';
-    public const string HEADER_NONCE = 'X-Chamilo-Nonce';
+    public const string HEADER_SIGNATURE = 'X-LiveLMS-Signature';
+    public const string HEADER_TIMESTAMP = 'X-LiveLMS-Timestamp';
+    public const string HEADER_NONCE = 'X-LiveLMS-Nonce';
     public const string SETTING_SECRET = 'privacy.personal_data_export_hmac_secret';
 
     public function __construct(

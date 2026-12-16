@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
-use Chamilo\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
-use Chamilo\CoreBundle\Service\Exercise\Qti2FillBlanksWriter;
-use Chamilo\CoreBundle\Service\Exercise\QtiImportHtmlSanitizer;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use DOMDocument;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ImportService;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2ExactCombinationWriter;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2FillBlanksWriter;
+use LiveLMS\CoreBundle\Service\Exercise\QtiImportHtmlSanitizer;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -28,7 +28,7 @@ use ZipArchive;
 
 /**
  * Matching questions used to be detected by the QTI2 importer and then silently dropped,
- * so a Chamilo QTI2 export containing them could not be imported back (issue #1377).
+ * so a LiveLMS QTI2 export containing them could not be imported back (issue #1377).
  */
 final class ExerciseQti2ImportServiceTest extends TestCase
 {
@@ -72,7 +72,7 @@ final class ExerciseQti2ImportServiceTest extends TestCase
         $answers = $this->getAnswers($question);
         self::assertCount(7, $answers);
 
-        // Options (second simpleMatchSet) come first, with correct = 0, as Chamilo stores them.
+        // Options (second simpleMatchSet) come first, with correct = 0, as LiveLMS stores them.
         $options = \array_slice($answers, 0, 4);
         self::assertSame(['Rome', 'Paris', 'Madrid', 'Lisbon'], array_map(static fn (CQuizAnswer $a): string => $a->getAnswer(), $options));
         foreach ($options as $index => $option) {
@@ -107,7 +107,7 @@ final class ExerciseQti2ImportServiceTest extends TestCase
     {
         yield 'QTI 2.1 directedPair' => ['multiple', 'directedPair'];
 
-        yield 'legacy Chamilo identifier' => ['single', 'identifier'];
+        yield 'legacy LiveLMS identifier' => ['single', 'identifier'];
     }
 
     public function testMatchingQuestionRoundTripsThroughTheQti2Export(): void
@@ -137,7 +137,7 @@ final class ExerciseQti2ImportServiceTest extends TestCase
 
         $document = new DOMDocument();
         self::assertTrue($document->loadXML($itemXml));
-        self::assertSame('chamilo:matching-draggable', $document->documentElement->getAttribute('label'));
+        self::assertSame('livelms:matching-draggable', $document->documentElement->getAttribute('label'));
         self::assertSame(1, $document->getElementsByTagName('matchInteraction')->length);
 
         $this->createImportService()->import($this->createZip($this->wrapItems($itemXml)), new Course(), null);
@@ -153,7 +153,7 @@ final class ExerciseQti2ImportServiceTest extends TestCase
     {
         $draggable = str_replace(
             'identifier="QST_1"',
-            'identifier="QST_1" label="chamilo:matching-draggable"',
+            'identifier="QST_1" label="livelms:matching-draggable"',
             $this->buildLegacyMatchingItem('multiple', 'directedPair')
         );
         $matching = str_replace('QST_1', 'QST_2', $this->buildLegacyMatchingItem('multiple', 'directedPair'));
@@ -212,7 +212,7 @@ final class ExerciseQti2ImportServiceTest extends TestCase
         $draggable = str_replace('QST_1', 'QST_40', $this->buildLegacyMatchingItem('multiple', 'directedPair'));
         $draggable = str_replace(
             '                identifier="QST_40"',
-            '                identifier="QST_40" label="chamilo:matching-draggable"',
+            '                identifier="QST_40" label="livelms:matching-draggable"',
             $draggable
         );
 

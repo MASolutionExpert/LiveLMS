@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Forum;
+namespace LiveLMS\CoreBundle\Service\Forum;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CourseBundle\Entity\CForumPost;
 use DateInterval;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CourseBundle\Entity\CForumPost;
 
 use const DATE_ATOM;
 use const ENT_HTML5;

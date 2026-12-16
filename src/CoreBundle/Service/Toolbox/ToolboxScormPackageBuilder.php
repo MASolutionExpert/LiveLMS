@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Toolbox;
+namespace LiveLMS\CoreBundle\Service\Toolbox;
 
 use RuntimeException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -27,7 +27,7 @@ final readonly class ToolboxScormPackageBuilder
         int $toolboxId,
         int $versionNumber,
     ): array {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo_toolbox_');
+        $path = tempnam(sys_get_temp_dir(), 'livelms_toolbox_');
         if (false === $path) {
             throw new RuntimeException('The Toolbox SCORM package could not be prepared.');
         }
@@ -133,7 +133,7 @@ HTML;
   function decodeInitialValues() {
     try {
       const params = new URLSearchParams(window.location.hash.replace(/^#/, \"\"));
-      const encoded = params.get(\"chamilo_scorm_state\");
+      const encoded = params.get(\"livelms_scorm_state\");
       if (!encoded) return {};
       const binary = window.atob(encoded);
       const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
@@ -160,7 +160,7 @@ HTML;
     values[\"cmi.core.session_time\"] = formatSessionTime();
     changed.add(\"cmi.core.session_time\");
     window.parent.postMessage({
-      type: \"chamilo-toolbox-scorm-commit\",
+      type: \"livelms-toolbox-scorm-commit\",
       values: { ...values },
       \"changedKeys\": Array.from(changed),
       terminated: Boolean(terminated),

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Traits\Repository\ORM;
+namespace LiveLMS\CoreBundle\Traits\Repository\ORM;
 
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
@@ -936,7 +936,7 @@ trait NestedTreeRepositoryTrait
     }
 
     /**
-     * Added in Chamilo.
+     * Added in LiveLMS.
      *
      * @param mixed      $node
      * @param null|mixed $sortByField

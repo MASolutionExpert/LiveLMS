@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\QuestionsTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\QuestionsTask;
 
 /**
  * Class UserQuestionAnswerTruefalse.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class UserQuestionAnswerTruefalse extends LoadedKeyLookup
 {

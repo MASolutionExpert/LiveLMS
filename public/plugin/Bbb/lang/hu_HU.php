@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Videokonferencia';
-$strings['plugin_comment'] = 'Videokonferencia terem hozzáadása egy Chamilo kurzushoz BigBlueButton (BBB) használatával';
+$strings['plugin_comment'] = 'Videokonferencia terem hozzáadása egy LiveLMS kurzushoz BigBlueButton (BBB) használatával';
 
 $strings['Videoconference'] = 'Videokonferencia';
 $strings['MeetingOpened'] = 'Találkozó megnyitva';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Ez a szerver neve, ahol a BigBlueButton szervered fut.
 Lehet localhost, IP-cím (pl. http://192.168.13.54) vagy domain név (pl. http://my.video.com).';
 
 $strings['salt'] = 'BigBlueButton só';
-$strings['salt_help'] = 'Ez a BigBlueButton szervered biztonsági kulcsa, amely lehetővé teszi a szerver számára a Chamilo telepítés hitelesítését. Lásd a BigBlueButton dokumentációt annak megkereséséhez. Próbáld: bbb-conf --salt';
+$strings['salt_help'] = 'Ez a BigBlueButton szervered biztonsági kulcsa, amely lehetővé teszi a szerver számára a LiveLMS telepítés hitelesítését. Lásd a BigBlueButton dokumentációt annak megkereséséhez. Próbáld: bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Üdvözlő üzenet';
 $strings['enable_global_conference'] = 'Globális konferencia engedélyezése';

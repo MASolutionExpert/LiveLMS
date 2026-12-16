@@ -1,10 +1,10 @@
 doctrine_migrations:
     em: default
     migrations_paths:
-        'Chamilo\CoreBundle\Migrations\Schema\V310': '%kernel.project_dir%/src/CoreBundle/Migrations/Schema/V310'
-        'Chamilo\CoreBundle\Migrations\Schema\V320': '%kernel.project_dir%/src/CoreBundle/Migrations/Schema/V320'
+        'LiveLMS\CoreBundle\Migrations\Schema\V310': '%kernel.project_dir%/src/CoreBundle/Migrations/Schema/V310'
+        'LiveLMS\CoreBundle\Migrations\Schema\V320': '%kernel.project_dir%/src/CoreBundle/Migrations/Schema/V320'
     services:
-        'Doctrine\Migrations\Version\MigrationFactory': 'Chamilo\CoreBundle\Migrations\MigrationFactory'
+        'Doctrine\Migrations\Version\MigrationFactory': 'LiveLMS\CoreBundle\Migrations\MigrationFactory'
     all_or_nothing: false
     check_database_platform: true
     storage:

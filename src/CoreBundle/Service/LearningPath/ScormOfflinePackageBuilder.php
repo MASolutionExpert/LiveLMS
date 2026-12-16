@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\LearningPath;
+namespace LiveLMS\CoreBundle\Service\LearningPath;
 
 use DOMDocument;
 use DOMElement;
@@ -32,7 +32,7 @@ final class ScormOfflinePackageBuilder
      */
     public function build($source, ?string $organizationReference = null): array
     {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo_scorm_offline_');
+        $path = tempnam(sys_get_temp_dir(), 'livelms_scorm_offline_');
         if (false === $path) {
             throw new RuntimeException('The offline package could not be prepared.');
         }
@@ -163,9 +163,9 @@ final class ScormOfflinePackageBuilder
         if (!isset($occupied['index.html'])) {
             return 'index.html';
         }
-        $name = 'chamilo-offline.html';
+        $name = 'livelms-offline.html';
         for ($i = 2; isset($occupied[strtolower($name)]); ++$i) {
-            $name = 'chamilo-offline-'.$i.'.html';
+            $name = 'livelms-offline-'.$i.'.html';
         }
 
         return $name;

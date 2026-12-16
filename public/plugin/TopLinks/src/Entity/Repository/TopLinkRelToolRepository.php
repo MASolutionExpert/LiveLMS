@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\TopLinks\Entity\Repository;
+namespace LiveLMS\PluginBundle\TopLinks\Entity\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityRepository;
@@ -65,11 +65,11 @@ class TopLinkRelToolRepository extends EntityRepository
         return $this->getEntityManager()
             ->createQuery(
                 'SELECT c
-                FROM Chamilo\CoreBundle\Entity\Course c
+                FROM LiveLMS\CoreBundle\Entity\Course c
                 WHERE c.id NOT IN (
                     SELECT IDENTITY(t.course)
-                    FROM Chamilo\CourseBundle\Entity\CTool t
-                    INNER JOIN Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelTool tlrt WITH IDENTITY(tlrt.tool) = t.iid
+                    FROM LiveLMS\CourseBundle\Entity\CTool t
+                    INNER JOIN LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelTool tlrt WITH IDENTITY(tlrt.tool) = t.iid
                     WHERE IDENTITY(tlrt.link) = :linkId
                 )
                 ORDER BY c.title ASC'

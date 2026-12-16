@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\SupportBotConversation;
-use Chamilo\CoreBundle\Entity\SupportBotNode;
-use Chamilo\CoreBundle\Entity\SupportBotOption;
-use Chamilo\CoreBundle\Entity\SupportBotStep;
-use Chamilo\CoreBundle\Entity\SupportBotTree;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\SupportBotConversation;
+use LiveLMS\CoreBundle\Entity\SupportBotNode;
+use LiveLMS\CoreBundle\Entity\SupportBotOption;
+use LiveLMS\CoreBundle\Entity\SupportBotStep;
+use LiveLMS\CoreBundle\Entity\SupportBotTree;
 use PHPUnit\Framework\TestCase;
 
 final class SupportBotEntityTest extends TestCase

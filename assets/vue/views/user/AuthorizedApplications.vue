@@ -14,7 +14,7 @@
         <p>
           {{
             t(
-              "These applications can access Chamilo as you, using your existing account permissions and nothing more. Revoke any you no longer use or recognize.",
+              "These applications can access LiveLMS as you, using your existing account permissions and nothing more. Revoke any you no longer use or recognize.",
             )
           }}
         </p>
@@ -126,7 +126,7 @@ async function loadApps() {
 function confirmRevoke(app) {
   requireConfirmation({
     title: t("Revoke"),
-    message: t("%s will no longer be able to access your Chamilo account. Continue?", [app.clientName]),
+    message: t("%s will no longer be able to access your LiveLMS account. Continue?", [app.clientName]),
     accept: () => revokeApp(app),
   })
 }

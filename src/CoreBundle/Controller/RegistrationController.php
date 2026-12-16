@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\CourseInvitation\CourseInvitationRegistrationGate;
-use Chamilo\CoreBundle\Service\Registration\RegistrationIntroPageService;
-use Chamilo\CoreBundle\Service\Registration\RegistrationRedirectService;
-use Chamilo\CoreBundle\Service\Registration\RegistrationRules;
-use Chamilo\CoreBundle\Service\Registration\RegistrationRulesProvider;
-use Chamilo\CoreBundle\Service\Registration\RegistrationService;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\CourseInvitation\CourseInvitationRegistrationGate;
+use LiveLMS\CoreBundle\Service\Registration\RegistrationIntroPageService;
+use LiveLMS\CoreBundle\Service\Registration\RegistrationRedirectService;
+use LiveLMS\CoreBundle\Service\Registration\RegistrationRules;
+use LiveLMS\CoreBundle\Service\Registration\RegistrationRulesProvider;
+use LiveLMS\CoreBundle\Service\Registration\RegistrationService;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
 use Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;

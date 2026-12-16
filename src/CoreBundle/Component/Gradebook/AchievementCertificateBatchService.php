@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component\Gradebook;
+namespace LiveLMS\CoreBundle\Component\Gradebook;
 
 use Category;
-use Chamilo\CoreBundle\Component\LegacyCliBootstrapper;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Framework\Container as LegacyContainer;
-use Chamilo\CoreBundle\Helpers\LearnerPortalUrlHelper;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\LegacyCliBootstrapper;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Framework\Container as LegacyContainer;
+use LiveLMS\CoreBundle\Helpers\LearnerPortalUrlHelper;
 use RuntimeException;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -25,8 +25,8 @@ use const STUDENT;
 
 /**
  * Shared, batch-safe building blocks for generating achievement certificates
- * from a gradebook category — used by both chamilo:migration:process-
- * achievement-certificates (one course at a time) and chamilo:gradebook:
+ * from a gradebook category — used by both livelms:migration:process-
+ * achievement-certificates (one course at a time) and livelms:gradebook:
  * process-achievement-certificates (every eligible course, base or inside a
  * session, in one platform-wide run).
  *

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Security;
+namespace LiveLMS\CoreBundle\Service\Security;
 
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -20,7 +20,7 @@ use const SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES;
  */
 final class AtRestCrypto
 {
-    public const string PREFIX = 'chamilo-encrypted:v1:';
+    public const string PREFIX = 'livelms-encrypted:v1:';
 
     private ?string $key = null;
 
@@ -32,7 +32,7 @@ final class AtRestCrypto
     public function isEncrypted(string $value): bool
     {
         // Unknown versions must fail closed rather than become readable plaintext.
-        return str_starts_with($value, 'chamilo-encrypted:');
+        return str_starts_with($value, 'livelms-encrypted:');
     }
 
     public function encrypt(string $plaintext, string $context): string

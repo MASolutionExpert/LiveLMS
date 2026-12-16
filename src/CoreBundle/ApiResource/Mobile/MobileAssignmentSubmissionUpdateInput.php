@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\CoreBundle\ApiResource\Mobile;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

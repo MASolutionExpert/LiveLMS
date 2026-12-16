@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\ApiResource\Conference\TeamsMeeting;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\User;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\ApiResource\Conference\TeamsMeeting;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 use const DATE_ATOM;
@@ -30,7 +30,7 @@ final readonly class TeamsMeetingResponseBuilder
         $result->startAt = $meeting->getStartAt()?->format(DATE_ATOM);
         $result->endAt = $meeting->getEndAt()?->format(DATE_ATOM);
         // Do not expose the raw Microsoft Teams URL to API consumers. All user-facing
-        // joins go through the protected Chamilo route, which re-checks access first.
+        // joins go through the protected LiveLMS route, which re-checks access first.
         $result->joinUrl = null;
         $result->status = $this->resolveStatus($meeting);
         $result->canJoin = $this->canJoin($meeting, $result->status);

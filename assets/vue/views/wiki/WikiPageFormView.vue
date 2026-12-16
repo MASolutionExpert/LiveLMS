@@ -168,7 +168,7 @@
             ></iframe>
 
             <p class="text-sm text-gray-600">
-              {{ t("Save creates a new Chamilo Wiki version from the current Etherpad content.") }}
+              {{ t("Save creates a new LiveLMS Wiki version from the current Etherpad content.") }}
             </p>
           </div>
 

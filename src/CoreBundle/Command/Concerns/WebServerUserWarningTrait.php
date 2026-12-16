@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command\Concerns;
+namespace LiveLMS\CoreBundle\Command\Concerns;
 
 use Symfony\Component\Console\Style\SymfonyStyle;
 

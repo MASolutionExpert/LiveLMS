@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Uzdevums fokusēts';
-$strings['plugin_comment'] = 'Rādīt ziņojumu, lai atgrieztos pie uzdevuma, kad lietotājs aizver Chamilo logu/celiņu.';
+$strings['plugin_comment'] = 'Rādīt ziņojumu, lai atgrieztos pie uzdevuma, kad lietotājs aizver LiveLMS logu/celiņu.';
 
 $strings['tool_enable'] = 'Ieslēgt rīku';
 $strings['enable_time_limit'] = 'Ieslēgt laika ierobežojumu';

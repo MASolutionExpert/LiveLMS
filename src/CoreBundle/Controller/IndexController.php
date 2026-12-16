@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\PageHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Helpers\PageHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -23,7 +23,7 @@ class IndexController extends BaseController
     #[Route('/login', name: 'login', options: ['expose' => true], methods: ['GET', 'POST'])]
     #[Route('/faq', name: 'faq', options: ['expose' => true], methods: ['GET', 'POST'])]
     #[Route('/demo', name: 'demo', options: ['expose' => true], methods: ['GET', 'POST'])]
-    #[Route('/course/{cid}/home', name: 'chamilo_core_course_home')]
+    #[Route('/course/{cid}/home', name: 'livelms_core_course_home')]
     #[Route('/courses', name: 'courses', options: ['expose' => true], methods: ['GET', 'POST'])]
     #[Route('/courses/{vueRouting}', name: 'courses_vue_entrypoint', requirements: ['vueRouting' => '.+'], methods: ['GET'])]
     #[Route('/catalogue/{slug}', name: 'catalogue', options: ['expose' => true], methods: ['GET', 'POST'])]
@@ -72,9 +72,9 @@ class IndexController extends BaseController
     #[Route('/transcript', name: 'transcript_vue_entrypoint', methods: ['GET'])]
     #[Route('/certificates/search', name: 'certificate_search_vue_entrypoint', methods: ['GET'])]
     #[Route('/resources/accessurl/{id}/delete', name: 'access_url_delete', methods: ['GET'])]
-    #[Route('/account/home', name: 'chamilo_core_account_home', options: ['expose' => true])]
-    #[Route('/social', name: 'chamilo_core_socialnetwork', options: ['expose' => true])]
-    #[Route('/social/{vueRouting}', name: 'chamilo_core_socialnetwork_vue_entrypoint', requirements: ['vueRouting' => '.+'], options: ['expose' => true])]
+    #[Route('/account/home', name: 'livelms_core_account_home', options: ['expose' => true])]
+    #[Route('/social', name: 'livelms_core_socialnetwork', options: ['expose' => true])]
+    #[Route('/social/{vueRouting}', name: 'livelms_core_socialnetwork_vue_entrypoint', requirements: ['vueRouting' => '.+'], options: ['expose' => true])]
     #[Route('/admin', name: 'admin', options: ['expose' => true])]
     #[Route('/admin-dashboard', name: 'admin_dashboard_entry', options: ['expose' => true])]
     #[Route('/admin-dashboard/{vueRouting}', name: 'admin_dashboard_vue_entry', requirements: ['vueRouting' => '.+'])]
@@ -99,7 +99,7 @@ class IndexController extends BaseController
             return $customPageResponse;
         }
 
-        return $this->render('@ChamiloCore/Layout/no_layout.html.twig', ['content' => '']);
+        return $this->render('@LiveLMSCore/Layout/no_layout.html.twig', ['content' => '']);
     }
 
     #[Route('/register', name: 'custom_register', options: ['expose' => true], methods: ['GET'])]
@@ -115,7 +115,7 @@ class IndexController extends BaseController
             }
         }
 
-        $response = $this->render('@ChamiloCore/Layout/no_layout.html.twig', ['content' => '']);
+        $response = $this->render('@LiveLMSCore/Layout/no_layout.html.twig', ['content' => '']);
         // The address can carry an invitation token: never leak it through the Referer header.
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
 

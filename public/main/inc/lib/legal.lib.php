@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Controller\LegalAgreementController;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\Legal;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Controller\LegalAgreementController;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\Legal;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
@@ -467,7 +467,7 @@ class LegalManager
                 ->getQuery()
                 ->execute();
 
-            ChamiloSession::write('profile_completed_result', $justTermResults);
+            LiveLMSSession::write('profile_completed_result', $justTermResults);
         }
     }
 
@@ -498,7 +498,7 @@ class LegalManager
      */
     public static function getAgreementActionForm(int $userId, bool $accepted, string $returnTo, string $sizeClass = ''): string
     {
-        $route = $accepted ? 'chamilo_core_legal_agreement_delete' : 'chamilo_core_legal_agreement_send';
+        $route = $accepted ? 'livelms_core_legal_agreement_delete' : 'livelms_core_legal_agreement_send';
         $action = Container::getRouter()->generate($route, ['userId' => $userId]);
         $token = Container::$container->get(CsrfTokenManagerInterface::class)
             ->getToken(LegalAgreementController::CSRF_INTENT)

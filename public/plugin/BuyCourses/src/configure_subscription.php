@@ -7,8 +7,8 @@ declare(strict_types=1);
  * Configuration page for subscriptions for the Buy Courses plugin.
  */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
 
 $cidReset = true;
 

@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Settings;
+namespace LiveLMS\Tests\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Repository\SettingsCurrentRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Repository\SettingsCurrentRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Sylius\Bundle\SettingsBundle\Model\SettingsInterface;
 
 class SettingsManagerTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testCreate(): void
     {
@@ -49,7 +49,7 @@ class SettingsManagerTest extends AbstractApiTest
         $settings = $settingsManager->load('platform');
 
         $this->assertInstanceOf(SettingsInterface::class, $settings);
-        $this->assertSame('chamilo_core.settings.platform', $settings->getSchemaAlias());
+        $this->assertSame('livelms_core.settings.platform', $settings->getSchemaAlias());
         $this->assertNotEmpty($settings->getParameters()['institution']);
         $this->assertTrue($settings->has('institution'));
         $this->assertSame($oldPlatform, $settings->get('institution'));

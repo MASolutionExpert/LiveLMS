@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
-use Chamilo\CoreBundle\Entity\Transcript;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Entity\Transcript;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -24,7 +24,7 @@ use const SODIUM_CRYPTO_SIGN_SEEDBYTES;
 final readonly class IssuerSigningKey
 {
     public function __construct(
-        #[Autowire('%chamilo.certificate_issuer_dir%')]
+        #[Autowire('%livelms.certificate_issuer_dir%')]
         private string $keyDir,
         private EntityManagerInterface $entityManager,
     ) {}

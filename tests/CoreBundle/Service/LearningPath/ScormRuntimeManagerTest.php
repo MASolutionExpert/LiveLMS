@@ -4,20 +4,20 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\LearningPath;
+namespace LiveLMS\Tests\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
-use Chamilo\CoreBundle\Service\LearningPath\ScormManifestParser;
-use Chamilo\CoreBundle\Service\LearningPath\ScormRuntimeManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormManifestParser;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormRuntimeManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;

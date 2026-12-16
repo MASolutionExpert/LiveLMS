@@ -188,10 +188,10 @@ const showLoginForm = ref(!isInIframe)
 
 if (isInIframe) {
   // The original iframe escape was added for same-origin learning-path content.
-  // OAuth clients can host Chamilo in a cross-origin authorization frame, where
+  // OAuth clients can host LiveLMS in a cross-origin authorization frame, where
   // reading window.top.location is forbidden. In that case the current URL is
   // already /login?redirect=/oauth/authorize..., so preserve it verbatim and use
-  // an absolute Chamilo URL when trying to escape the frame.
+  // an absolute LiveLMS URL when trying to escape the frame.
   let topTarget = window.location.href
   let hasSameOriginParent = false
 
@@ -214,7 +214,7 @@ if (isInIframe) {
     window.top.location.href = topTarget
   } catch {
     // Sandboxed frames can reject top navigation. Never leave the user with an
-    // empty Chamilo shell in that case; allow authentication inside the frame.
+    // empty LiveLMS shell in that case; allow authentication inside the frame.
     showLoginForm.value = true
   }
 }

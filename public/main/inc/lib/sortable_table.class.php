@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * This class allows you to display a sortable data-table. It is possible to

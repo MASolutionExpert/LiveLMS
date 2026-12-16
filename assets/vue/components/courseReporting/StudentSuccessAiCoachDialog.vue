@@ -100,7 +100,7 @@
             <div class="min-w-0 text-start">
               <div class="font-semibold">{{ statusMessage }}</div>
               <div class="mt-1 text-sm text-gray-50">
-                {{ t("Keep this window open while Chamilo prepares the recommendation.") }}
+                {{ t("Keep this window open while LiveLMS prepares the recommendation.") }}
               </div>
             </div>
           </div>
@@ -111,7 +111,7 @@
           severity="success"
           :closable="false"
         >
-          {{ t("The recommendation was also saved in your Chamilo inbox.") }}
+          {{ t("The recommendation was also saved in your LiveLMS inbox.") }}
         </Message>
 
         <Message

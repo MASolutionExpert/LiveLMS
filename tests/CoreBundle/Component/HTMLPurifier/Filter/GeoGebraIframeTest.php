@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\HTMLPurifier\Filter;
+namespace LiveLMS\Tests\CoreBundle\Component\HTMLPurifier\Filter;
 
-use Chamilo\CoreBundle\Component\HTMLPurifier\Filter\AllowIframes;
 use HTMLPurifier;
 use HTMLPurifier_Config;
+use LiveLMS\CoreBundle\Component\HTMLPurifier\Filter\AllowIframes;
 use PHPUnit\Framework\TestCase;
 
 final class GeoGebraIframeTest extends TestCase

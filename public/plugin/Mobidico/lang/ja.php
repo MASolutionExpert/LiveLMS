@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'コースに戻る';
 $strings['OpenMobidico'] = 'Mobidicoを開く';
 $strings['MobidicoReadyTitle'] = 'Mobidicoの準備が完了しました';
 $strings['MobidicoReadySubtitle'] = '外部辞書のセッションを準備しました。';
-$strings['MobidicoLaunchDescription'] = 'ボタンを使用して新しいタブでMobidicoを開いてください。セッションはあなたのChamiloユーザー用に生成されます。';
+$strings['MobidicoLaunchDescription'] = 'ボタンを使用して新しいタブでMobidicoを開いてください。セッションはあなたのLiveLMSユーザー用に生成されます。';
 $strings['MobidicoPopupHelp'] = '新しいタブが自動的に開かない場合は、このサイトのポップアップを許可するか、上記のボタンを使用してください。';

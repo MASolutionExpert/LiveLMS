@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\State\CurrentUserProfileStateProvider;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\State\CurrentUserProfileStateProvider;
 use RuntimeException;
 
 #[ApiResource(

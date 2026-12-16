@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Event;
+namespace LiveLMS\Tests\CoreBundle\Event;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Event\SidebarMenuBuildEvent;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Event\SidebarMenuBuildEvent;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

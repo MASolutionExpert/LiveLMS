@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\EventSubscriber;
+namespace LiveLMS\Tests\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\EventSubscriber\EtherpadSessionSubscriber;
-use Chamilo\CoreBundle\Service\EtherpadClient;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\EventSubscriber\EtherpadSessionSubscriber;
+use LiveLMS\CoreBundle\Service\EtherpadClient;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use Symfony\Component\HttpClient\MockHttpClient;

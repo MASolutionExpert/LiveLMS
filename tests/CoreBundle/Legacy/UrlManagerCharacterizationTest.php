@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -31,7 +31,7 @@ use UrlManager;
  */
 final class UrlManagerCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -48,7 +48,7 @@ final class UrlManagerCharacterizationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -208,10 +208,10 @@ final class UrlManagerCharacterizationTest extends KernelTestCase
 
         $rows = UrlManager::get_url_rel_course_data($a);
 
-        // "AI Act" before "Using Chamilo".
+        // "AI Act" before "Using LiveLMS".
         $this->assertSame([1, 2], array_map(static fn (array $r): int => (int) $r['id'], $rows));
         $this->assertSame([$a, $a], array_map(static fn (array $r): int => (int) $r['access_url_id'], $rows));
-        $this->assertSame(['AI Act', 'Using Chamilo'], array_column($rows, 'title'));
+        $this->assertSame(['AI Act', 'Using LiveLMS'], array_column($rows, 'title'));
         $this->assertCount(1, UrlManager::get_url_rel_course_data($b));
     }
 
@@ -449,10 +449,10 @@ final class UrlManagerCharacterizationTest extends KernelTestCase
         $b = $this->url('b');
         UrlManager::add_course_to_url(1, $a);
 
-        $result = UrlManager::add_courses_to_urls(['AIACT', 'USINGCHAMILO'], [$a, $b]);
+        $result = UrlManager::add_courses_to_urls(['AIACT', 'USINGLIVELMS'], [$a, $b]);
 
         // INTENTIONAL: the result lists the pairs NEWLY added (the callers report what changed); an existing pair is absent.
-        $this->assertSame([$a => ['USINGCHAMILO' => 1], $b => ['AIACT' => 1, 'USINGCHAMILO' => 1]], $result);
+        $this->assertSame([$a => ['USINGLIVELMS' => 1], $b => ['AIACT' => 1, 'USINGLIVELMS' => 1]], $result);
         $this->assertSame(1, $this->countPair('access_url_rel_course', 'c_id', 1, $a));
         $this->assertSame(1, $this->countPair('access_url_rel_course', 'c_id', 2, $b));
     }
@@ -474,7 +474,7 @@ final class UrlManagerCharacterizationTest extends KernelTestCase
     {
         $a = $this->url('a');
         $b = $this->url('b');
-        UrlManager::add_courses_to_urls(['AIACT', 'USINGCHAMILO'], [$a, $b]);
+        UrlManager::add_courses_to_urls(['AIACT', 'USINGLIVELMS'], [$a, $b]);
 
         UrlManager::remove_courses_from_urls(['AIACT'], [$a]);
 
@@ -482,7 +482,7 @@ final class UrlManagerCharacterizationTest extends KernelTestCase
         $this->assertSame(1, $this->countPair('access_url_rel_course', 'c_id', 2, $a));
         $this->assertSame(1, $this->countPair('access_url_rel_course', 'c_id', 1, $b));
         UrlManager::remove_courses_from_urls([], [$a]);
-        UrlManager::remove_courses_from_urls(['USINGCHAMILO'], []);
+        UrlManager::remove_courses_from_urls(['USINGLIVELMS'], []);
         $this->assertSame(1, $this->countPair('access_url_rel_course', 'c_id', 2, $a));
     }
 
@@ -516,12 +516,12 @@ final class UrlManagerCharacterizationTest extends KernelTestCase
     public function testSearchCoursesByTitleOrCodeIsAPrefixMatchLimitedToEleven(): void
     {
         $rows = UrlManager::searchCoursesByTitleOrCode('Using');
-        $this->assertSame(['USINGCHAMILO'], array_column($rows, 'code'));
+        $this->assertSame(['USINGLIVELMS'], array_column($rows, 'code'));
 
         // Code prefix matches too, and case does not matter (collation).
         $this->assertSame(['AIACT'], array_column(UrlManager::searchCoursesByTitleOrCode('aia'), 'code'));
         // Prefix only: a middle fragment does not match.
-        $this->assertSame([], UrlManager::searchCoursesByTitleOrCode('Chamilo'));
+        $this->assertSame([], UrlManager::searchCoursesByTitleOrCode('LiveLMS'));
     }
 
     // ------------------------------------------------------------------ sessions

@@ -2,17 +2,17 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\Zoom;
+namespace LiveLMS\PluginBundle\Zoom;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\PluginBundle\Zoom\API\MeetingInfoGet;
-use Chamilo\PluginBundle\Zoom\API\MeetingListItem;
-use Chamilo\PluginBundle\Zoom\API\MeetingSettings;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\PluginBundle\Zoom\API\MeetingInfoGet;
+use LiveLMS\PluginBundle\Zoom\API\MeetingListItem;
+use LiveLMS\PluginBundle\Zoom\API\MeetingSettings;
 use Database;
 use DateInterval;
 use DateTime;
@@ -355,7 +355,7 @@ class Meeting
         $users = [];
         if (!$this->isCourseMeeting()) {
             $criteria = ['active' => true];
-            $users = Database::getManager()->getRepository('ChamiloUserBundle:User')->findBy($criteria);
+            $users = Database::getManager()->getRepository('LiveLMSUserBundle:User')->findBy($criteria);
         } elseif (null === $this->session) {
             if (null !== $this->course) {
                 /** @var CourseRelUser $courseRelUser */

@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Page;
+namespace LiveLMS\CoreBundle\ApiResource\Page;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\Page\PageLanguageDeleteProcessor;
+use LiveLMS\CoreBundle\State\Page\PageLanguageDeleteProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

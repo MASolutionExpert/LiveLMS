@@ -16,7 +16,7 @@ defineProps({
     required: false,
     default: "2",
   },
-  // Optional ChamiloIcons key shown before the title.
+  // Optional LiveLMSIcons key shown before the title.
   icon: {
     type: String,
     required: false,

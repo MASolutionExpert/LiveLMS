@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Entity\ToolResourceRight;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CTool;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Entity\ToolResourceRight;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**
@@ -24,29 +24,29 @@ use Symfony\Bundle\SecurityBundle\Security;
  *
  * The course tools classes (agenda, blog, etc) are located in:
  *
- * src/Chamilo/CourseBundle/Tool
+ * src/LiveLMS/CourseBundle/Tool
  *
- * All this classes are registered as a service with the tag "chamilo_core.tool" here:
+ * All this classes are registered as a service with the tag "livelms_core.tool" here:
  *
- * src/Chamilo/CoreBundle/Resources/config/tools.yml
+ * src/LiveLMS/CoreBundle/Resources/config/tools.yml
  *
  * The register process is made using the class ToolCompilerClass:
  *
- * src/Chamilo/CoreBundle/DependencyInjection/Compiler/ToolCompilerClass.php
+ * src/LiveLMS/CoreBundle/DependencyInjection/Compiler/ToolCompilerClass.php
  *
  * The tool chain is just an array that includes all the tools registered in services.yml
  *
  * The tool chain is hook when a new course is created via a listener here:
  *
- * src/Chamilo/CoreBundle/Entity/Listener/CourseListener.php
+ * src/LiveLMS/CoreBundle/Entity/Listener/CourseListener.php
  *
  * After a course is created this function is called: CourseListener::prePersist()
  * This function includes the called to the function "addToolsInCourse" inside the tool chain.
  *
  * This allows to tools more easily. Steps:
  *
- * 1. Create a new tool class here: src/Chamilo/CoreBundle/Tool
- * 2. Add the class as a service here: src/Chamilo/CoreBundle/Resources/config/tools.yml  (see examples there)
+ * 1. Create a new tool class here: src/LiveLMS/CoreBundle/Tool
+ * 2. Add the class as a service here: src/LiveLMS/CoreBundle/Resources/config/tools.yml  (see examples there)
  * 3. Create a new course. When you create a new course the new tool will be created.
  */
 class ToolChain

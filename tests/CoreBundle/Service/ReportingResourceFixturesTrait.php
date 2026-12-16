@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
 /**
  * Raw-INSERT fixtures for course resources (learning paths, tests, groups, documents...) used by the course

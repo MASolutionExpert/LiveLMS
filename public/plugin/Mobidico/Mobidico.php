@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CTool;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Doctrine\DBAL\ArrayParameterType;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
@@ -62,7 +62,7 @@ class Mobidico extends Plugin
             /*
              * Rebuild the Mobidico course-tool rows instead of only adding missing rows.
              * Some older plugin iterations could leave a c_tool row without a valid
-             * resource link, which makes it invisible in the Chamilo 2 course home.
+             * resource link, which makes it invisible in the LiveLMS 2 course home.
              * Reinstalling the plugin course fields through the base Plugin API keeps
              * the same pattern used by other legacy course plugins.
              */

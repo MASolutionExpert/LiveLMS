@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @version 09/04/2026
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 if (isset($_POST['id']) || isset($_GET['id'])) {
     if (

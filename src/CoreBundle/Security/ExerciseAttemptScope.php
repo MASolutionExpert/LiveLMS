@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
 /**
  * Who is asking for exercise attempts, stated as facts rather than as roles.

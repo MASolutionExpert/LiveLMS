@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Forum;
+namespace LiveLMS\CoreBundle\State\Forum;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Repository\CForumPostRepository;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Repository\CForumPostRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**

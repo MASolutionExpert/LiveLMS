@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcOrganization;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcResource;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIMetadataFile;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIMetadataManifest;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIMetadataResource;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIOrganization;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIResource;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcOrganization;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcResource;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIMetadataFile;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIMetadataManifest;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIMetadataResource;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIOrganization;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIResource;
 use DOMDocument;
 use DOMElement;
 

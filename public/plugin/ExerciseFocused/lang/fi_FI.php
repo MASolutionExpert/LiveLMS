@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Tehtäväkeskeinen';
-$strings['plugin_comment'] = 'Näytä viesti paluuta tehtävään, kun käyttäjä poistuu Chamilo-ikkunasta/välilehdestä.';
+$strings['plugin_comment'] = 'Näytä viesti paluuta tehtävään, kun käyttäjä poistuu LiveLMS-ikkunasta/välilehdestä.';
 
 $strings['tool_enable'] = 'Ota työkalu käyttöön';
 $strings['enable_time_limit'] = 'Ota aikaraja käyttöön';

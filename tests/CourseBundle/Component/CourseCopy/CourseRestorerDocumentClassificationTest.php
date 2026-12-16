@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -14,7 +14,7 @@ final class CourseRestorerDocumentClassificationTest extends TestCase
 {
     public function testJpegContainingHtmlLikeBytesIsNotClassifiedAsHtml(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo-jpeg-');
+        $path = tempnam(sys_get_temp_dir(), 'livelms-jpeg-');
         self::assertNotFalse($path);
 
         try {
@@ -29,7 +29,7 @@ final class CourseRestorerDocumentClassificationTest extends TestCase
 
     public function testExtensionlessHtmlFragmentIsStillDetected(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo-html-');
+        $path = tempnam(sys_get_temp_dir(), 'livelms-html-');
         self::assertNotFalse($path);
 
         try {
@@ -46,7 +46,6 @@ final class CourseRestorerDocumentClassificationTest extends TestCase
         $reflection = new ReflectionClass(CourseRestorer::class);
         $restorer = $reflection->newInstanceWithoutConstructor();
         $method = $reflection->getMethod('isHtmlDocumentFile');
-        $method->setAccessible(true);
 
         return (bool) $method->invoke($restorer, $filePath, $nameGuess);
     }

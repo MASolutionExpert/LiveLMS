@@ -2,7 +2,7 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
 /**
@@ -10,7 +10,7 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
  *
  * Single home for the cartridge fetch+parse logic that used to be duplicated in
  * both the legacy plugin (ImsLtiPlugin::getLaunchUrlFromCartridge) and the
- * Symfony form (Chamilo\LtiBundle\Form\ExternalToolType). Keeping it here means
+ * Symfony form (LiveLMS\LtiBundle\Form\ExternalToolType). Keeping it here means
  * the SSRF control lives in one place.
  */
 class ImsLtiCartridge

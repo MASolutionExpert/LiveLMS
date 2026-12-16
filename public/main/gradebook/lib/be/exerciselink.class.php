@@ -2,16 +2,16 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\HotPotatoesAttempt;
-use Chamilo\CoreBundle\Entity\HotPotatoesAttemptReview;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\HotPotatoesAttempt;
+use LiveLMS\CoreBundle\Entity\HotPotatoesAttemptReview;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use Doctrine\DBAL\ArrayParameterType;
 
 /**

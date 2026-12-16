@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\NotificationContentFormattedEvent;
-use Chamilo\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\NotificationContentFormattedEvent;
+use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final readonly class MessageEmailOpenTrackingSubscriber implements EventSubscriberInterface

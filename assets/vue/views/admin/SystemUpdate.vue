@@ -14,7 +14,7 @@
               <p class="mt-1 max-w-3xl text-body-2 text-gray-50">
                 {{
                   t(
-                    "Check for available Chamilo updates, verify packages, stage files and run controlled post-update steps.",
+                    "Check for available LiveLMS updates, verify packages, stage files and run controlled post-update steps.",
                   )
                 }}
               </p>
@@ -137,7 +137,7 @@
             {{ t("Local test update notice link") }}
           </h2>
           <p class="mt-1 text-body-2 text-gray-50">
-            {{ t("Use this link to simulate the future Chamilo.org update notice during development tests.") }}
+            {{ t("Use this link to simulate the future LiveLMS release notice during development tests.") }}
           </p>
           <code
             class="mt-2 block break-all rounded-xl border border-gray-20 bg-white px-3 py-2 font-mono text-caption text-gray-90"
@@ -327,7 +327,7 @@
           <input
             v-model.trim="form.packagePath"
             class="mt-2 w-full rounded-xl border border-gray-25 px-3 py-2 text-body-2 text-gray-90 shadow-sm focus:border-primary focus:ring-primary"
-            placeholder="/tmp/chamilo-update.zip"
+            placeholder="/tmp/livelms-update.zip"
             type="text"
           />
         </label>
@@ -337,7 +337,7 @@
           <input
             v-model.trim="form.signaturePath"
             class="mt-2 w-full rounded-xl border border-gray-25 px-3 py-2 text-body-2 text-gray-90 shadow-sm focus:border-primary focus:ring-primary"
-            placeholder="/tmp/chamilo-update.zip.minisig"
+            placeholder="/tmp/livelms-update.zip.minisig"
             type="text"
           />
         </label>
@@ -354,7 +354,7 @@
             type="text"
           />
           <span class="mt-2 block text-caption text-gray-50">
-            {{ t("Optional local development override. Production updates use the official Chamilo trusted key.") }}
+            {{ t("Optional local development override. Production updates use the official LiveLMS trusted key.") }}
           </span>
         </label>
       </div>
@@ -651,7 +651,7 @@
           <p class="mt-2">
             {{
               t(
-                "The web server must temporarily write to the Chamilo code to apply this update. Review the actual installation path and account before running commands. Never use chmod 777.",
+                "The web server must temporarily write to the LiveLMS code to apply this update. Review the actual installation path and account before running commands. Never use chmod 777.",
               )
             }}
           </p>
@@ -707,7 +707,7 @@
           <p class="mt-1 text-body-2 text-gray-50">
             {{
               t(
-                "Replace Chamilo files from the staged package and remove obsolete files explicitly declared by the signed package metadata. This does not run database migrations, Composer, Yarn or cache commands.",
+                "Replace LiveLMS files from the staged package and remove obsolete files explicitly declared by the signed package metadata. This does not run database migrations, Composer, Yarn or cache commands.",
               )
             }}
           </p>
@@ -718,7 +718,7 @@
         <span class="mdi mdi-alert-outline me-1" />
         {{
           t(
-            "This action replaces and can remove files in the Chamilo installation. Make sure the apply plan was reviewed and backups are enabled before continuing.",
+            "This action replaces and can remove files in the LiveLMS installation. Make sure the apply plan was reviewed and backups are enabled before continuing.",
           )
         }}
       </div>
@@ -733,7 +733,7 @@
           <span>
             {{
               t(
-                "I understand this will replace files and remove package-declared obsolete files in the Chamilo installation.",
+                "I understand this will replace files and remove package-declared obsolete files in the LiveLMS installation.",
               )
             }}
           </span>
@@ -1500,7 +1500,7 @@ const { t } = useI18n()
 const APPLY_FILES_CONFIRMATION_TEXT = "APPLY UPDATE FILES"
 const DATABASE_MIGRATIONS_CONFIRMATION_TEXT = "RUN DATABASE MIGRATIONS"
 const POST_APPLY_CONFIRMATION_TEXT = "RUN POST UPDATE ACTIONS"
-const WORKFLOW_STORAGE_KEY = "chamilo-system-update-workflow-v1"
+const WORKFLOW_STORAGE_KEY = "livelms-system-update-workflow-v1"
 
 const status = reactive({
   installedVersion: "",
@@ -1575,7 +1575,7 @@ const postApplyRunProgressEvents = computed(() => postApplyRunProgress.value?.ev
 const updateEntryNotice = computed(() => {
   if ("official" === updateEntrySource.value) {
     return {
-      title: t("Official Chamilo update channel"),
+      title: t("LiveLMS release channel"),
       description: status.officialManifestSource
         ? t("This screen was opened from an update notice. Only the manifest check is started automatically.")
         : t(
@@ -1589,7 +1589,7 @@ const updateEntryNotice = computed(() => {
     return {
       title: t("Local update notice simulation"),
       description: t(
-        "This development entry simulates the future Chamilo.org update notice using local test package paths.",
+        "This development entry simulates the future LiveLMS release notice using local test package paths.",
       ),
       severity: "warning",
     }
@@ -1681,10 +1681,10 @@ const manifestSourcePlaceholder = computed(() => {
   }
 
   if (status.allowLocalPaths) {
-    return "https://updates.chamilo.org/latest-stable.json or /path/to/manifest.json"
+    return "https://raw.githubusercontent.com/MASolutionExpert/LiveLMS/main/updates/latest-stable.json or /path/to/manifest.json"
   }
 
-  return "https://updates.chamilo.org/latest-stable.json"
+  return "https://raw.githubusercontent.com/MASolutionExpert/LiveLMS/main/updates/latest-stable.json"
 })
 
 const manifestSourceHelp = computed(() => {
@@ -2133,8 +2133,8 @@ function applyUpdateEntryQuery() {
       return
     }
 
-    form.manifestSource = status.localTestManifestSource || "/tmp/chamilo-update-slow-manifest.json"
-    form.packagePath = status.localTestPackagePath || "/tmp/chamilo-update-slow.zip"
+    form.manifestSource = status.localTestManifestSource || "/tmp/livelms-update-slow-manifest.json"
+    form.packagePath = status.localTestPackagePath || "/tmp/livelms-update-slow.zip"
 
     if (status.allowSkipSignature) {
       form.skipSignature = true

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathCreatedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathCreatedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 
 function lp_add_apply_resource_language(CLp $lp, mixed $rawLanguage): void
@@ -42,7 +42,7 @@ function lp_add_apply_resource_language(CLp $lp, mixed $rawLanguage): void
 }
 
 /**
- * This is a learning path creation and player tool in Chamilo - previously learnpath_handler.php.
+ * This is a learning path creation and player tool in LiveLMS - previously learnpath_handler.php.
  *
  * @author Patrick Cool
  * @author Denes Nagy
@@ -274,7 +274,7 @@ if ($form->validate()) {
         api_get_course_id(),
         $request->request->get('lp_name'),
         '',
-        'chamilo',
+        'livelms',
         'manual',
         '',
         $published_on,
@@ -330,7 +330,7 @@ echo Display::toolbarAction('toolbar', [$actions]);
 
 echo Display::return_message(
     get_lang(
-        '<strong>Welcome</strong> to the Chamilo Course authoring tool.<br />Create your courses step-by-step. The table of contents will appear to the left.'
+        '<strong>Welcome</strong> to the LiveLMS Course authoring tool.<br />Create your courses step-by-step. The table of contents will appear to the left.'
     ),
     'normal',
     false

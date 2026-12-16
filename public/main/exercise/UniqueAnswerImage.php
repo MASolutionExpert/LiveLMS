@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * UniqueAnswerImage.
@@ -355,7 +355,7 @@ class UniqueAnswerImage extends UniqueAnswer
               How we are going to parse the destination value
 
               here we parse the destination value which is a string
-              1@@3@@2;4;4;@@http://www.chamilo.org
+              1@@3@@2;4;4;@@https://example.org
 
               where: try_again@@lp_id@@selected_questions@@url
 
@@ -395,7 +395,7 @@ class UniqueAnswerImage extends UniqueAnswer
                 $url = 0;
             }
 
-            //1@@1;2;@@2;4;4;@@http://www.chamilo.org
+            //1@@1;2;@@2;4;4;@@https://example.org
             $dest = $try.'@@'.$lp.'@@'.$destination.'@@'.$url;
 
             $objAnswer->createAnswer(

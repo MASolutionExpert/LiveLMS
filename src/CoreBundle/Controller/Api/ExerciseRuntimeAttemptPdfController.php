@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRuntimeAttemptPdfService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRuntimeAttemptPdfService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +22,7 @@ final class ExerciseRuntimeAttemptPdfController extends AbstractController
 
     #[Route(
         '/api/exercise/runtime/{exerciseId}/attempt/{attemptId}/pdf',
-        name: 'chamilo_core_exercise_runtime_attempt_pdf',
+        name: 'livelms_core_exercise_runtime_attempt_pdf',
         requirements: ['exerciseId' => '\d+', 'attemptId' => '\d+'],
         methods: ['GET']
     )]

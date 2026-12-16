@@ -13,7 +13,7 @@ Feature: Confidential welfare reporting privacy
     And I wait for the page to be loaded
     Then I should see "New confidential report"
 
-  # This scenario runs only where CHAMILO_WELFARE_ENABLED=1 and the encryption key is configured.
+  # This scenario runs only where LIVELMS_WELFARE_ENABLED=1 and the encryption key is configured.
   Scenario: The confidential reporting screen is accessible to a directly logged-in student
     Given I am a student
     When I am on "/welfare"

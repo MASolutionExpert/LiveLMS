@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Traits\UserTrait;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\Index;
 use Gedmo\Mapping\Annotation as Gedmo;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 
 #[ORM\Table(name: 'social_post_feedback')]
 #[Index(name: 'idx_social_post_uid_spid', columns: ['social_post_id', 'user_id'])]

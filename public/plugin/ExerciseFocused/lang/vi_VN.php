@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Tập trung bài tập';
-$strings['plugin_comment'] = 'Hiển thị thông báo để quay lại bài tập khi người dùng thoát cửa sổ/thẻ Chamilo.';
+$strings['plugin_comment'] = 'Hiển thị thông báo để quay lại bài tập khi người dùng thoát cửa sổ/thẻ LiveLMS.';
 
 $strings['tool_enable'] = 'Bật công cụ';
 $strings['enable_time_limit'] = 'Bật giới hạn thời gian';

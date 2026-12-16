@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\State\Ticket;
+namespace LiveLMS\Tests\CoreBundle\State\Ticket;
 
-use Chamilo\CoreBundle\State\Ticket\TicketDetailProvider;
+use LiveLMS\CoreBundle\State\Ticket\TicketDetailProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

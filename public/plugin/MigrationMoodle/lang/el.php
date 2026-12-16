@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Εισαγωγή από το Moodle';
-$strings['plugin_comment'] = 'Εκτέλεση διαδικασίας εισαγωγής από βάση δεδομένων και αρχεία του Moodle στο Chamilo.';
+$strings['plugin_comment'] = 'Εκτέλεση διαδικασίας εισαγωγής από βάση δεδομένων και αρχεία του Moodle στο LiveLMS.';
 
 $strings['MoodlePassword'] = 'Κωδικός πρόσβασης Moodle';
 $strings['UninstallError'] = 'Παρουσιάστηκε σφάλμα κατά την απεγκατάσταση του πρόσθετου.';

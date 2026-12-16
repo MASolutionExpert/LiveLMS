@@ -2,10 +2,10 @@
 
 // For licensing terms, see /license.txt
 
-namespace Chamilo\PluginBundle\H5pImport\H5pImporter;
+namespace LiveLMS\PluginBundle\H5pImport\H5pImporter;
 
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImportLibrary;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImportLibrary;
 
 class H5pImplementation implements \H5PFrameworkInterface
 {
@@ -62,7 +62,7 @@ class H5pImplementation implements \H5PFrameworkInterface
     public function getPlatformInfo()
     {
         return [
-            'name' => 'Chamilo',
+            'name' => 'LiveLMS',
             'version' => api_get_setting('platform.version'),
             'h5pVersion' => api_get_setting('platform.version'),
         ];

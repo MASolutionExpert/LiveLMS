@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcGeneralFile;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcGeneralFile;
 use DOMImplementation;
 
 class CcPage extends CcGeneralFile

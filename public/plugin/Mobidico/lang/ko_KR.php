@@ -17,5 +17,5 @@ $strings['BackToCourse'] = '강좌로 돌아가기';
 $strings['OpenMobidico'] = 'Mobidico 열기';
 $strings['MobidicoReadyTitle'] = 'Mobidico 준비 완료';
 $strings['MobidicoReadySubtitle'] = '외부 사전 세션이 준비되었습니다.';
-$strings['MobidicoLaunchDescription'] = '버튼을 사용하여 새 탭에서 Mobidico를 여세요. Chamilo 사용자에 대한 세션이 생성됩니다.';
+$strings['MobidicoLaunchDescription'] = '버튼을 사용하여 새 탭에서 Mobidico를 여세요. LiveLMS 사용자에 대한 세션이 생성됩니다.';
 $strings['MobidicoPopupHelp'] = '새 탭이 자동으로 열리지 않으면 이 사이트에 대한 팝업을 허용하거나 위의 버튼을 사용하세요.';

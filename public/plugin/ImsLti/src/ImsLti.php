@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Entity\User;
 
 /**
  * Class ImsLti.

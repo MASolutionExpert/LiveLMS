@@ -2,16 +2,16 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelShortcut;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelTool;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelShortcut;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelTool;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Schema\Table;
 use Doctrine\DBAL\Types\Types;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 
 require_once __DIR__.'/Entity/Repository/TopLinkRelShortcutRepository.php';
 require_once __DIR__.'/Entity/TopLinkRelShortcut.php';
@@ -49,7 +49,7 @@ class TopLinksPlugin extends Plugin
     /**
      * Kept for backward compatibility with the legacy TopLinks admin flow.
      *
-     * Chamilo 2 course home renders shortcuts, not dynamic CTool rows.
+     * LiveLMS 2 course home renders shortcuts, not dynamic CTool rows.
      */
     public function addToolInCourse(int $courseId, TopLink $link): void
     {

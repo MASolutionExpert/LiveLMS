@@ -2,11 +2,11 @@
 
 // For licensing terms, see /license.txt
 
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImportResults;
-use ChamiloSession as Session;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImportResults;
+use LiveLMSSession as Session;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';
 

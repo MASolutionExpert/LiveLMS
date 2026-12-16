@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Importa da Moodle';
-$strings['plugin_comment'] = 'Esegui un processo di importazione da un database e file Moodle a Chamilo.';
+$strings['plugin_comment'] = 'Esegui un processo di importazione da un database e file Moodle a LiveLMS.';
 
 $strings['MoodlePassword'] = 'Password Moodle';
 $strings['UninstallError'] = 'Si è verificato un errore durante la disinstallazione del plugin.';

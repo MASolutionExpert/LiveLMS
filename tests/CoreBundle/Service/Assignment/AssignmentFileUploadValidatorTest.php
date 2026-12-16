@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Assignment;
+namespace LiveLMS\Tests\CoreBundle\Service\Assignment;
 
-use Chamilo\CoreBundle\Service\Assignment\AssignmentFileUploadValidator;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentFileUploadValidator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;

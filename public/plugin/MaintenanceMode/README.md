@@ -1,7 +1,7 @@
 Maintenance Mode plugin
 =======================
 
-This Chamilo 2 version uses a plugin EventSubscriber.
+This LiveLMS 2 version uses a plugin EventSubscriber.
 
 The plugin is fully self-contained. It does not require server rewrite rules and
 does not create a standalone public maintenance page.
@@ -24,7 +24,7 @@ keeps administration, login/logout and static asset routes available so the
 plugin can be disabled again.
 
 The maintenance response is intentionally self-contained and does not depend on
-Chamilo assets, Twig, translations, sessions or legacy helpers. This keeps the
+LiveLMS assets, Twig, translations, sessions or legacy helpers. This keeps the
 response safe during early `kernel.request` handling.
 
 Limit: a Symfony subscriber can only intercept requests handled by the Symfony

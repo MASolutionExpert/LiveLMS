@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Authenticator\LoginTokenAuthenticator;
-use Chamilo\CoreBundle\Security\Badge\CasBadge;
-use Chamilo\CoreBundle\Security\Badge\OAuth2Badge;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Authenticator\LoginTokenAuthenticator;
+use LiveLMS\CoreBundle\Security\Badge\CasBadge;
+use LiveLMS\CoreBundle\Security\Badge\OAuth2Badge;
 use Symfony\Component\Ldap\Security\LdapBadge;
 use Symfony\Component\Ldap\Security\LdapUser;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;

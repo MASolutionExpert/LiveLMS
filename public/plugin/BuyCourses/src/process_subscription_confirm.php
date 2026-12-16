@@ -408,7 +408,7 @@ switch ((int) $sale['payment_type']) {
         echo '<input type="hidden" name="Ds_MerchantParameters" value="'.$params.'" />';
         echo '<input type="hidden" name="Ds_Signature" value="'.$signature.'" />';
         echo '</form>';
-        echo '<script>document.tpv_chamilo.submit();</script>';
+        echo '<script>document.tpv_livelms.submit();</script>';
 
         break;
 

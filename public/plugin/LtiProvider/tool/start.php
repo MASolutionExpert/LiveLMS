@@ -3,10 +3,10 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\LtiBundle\Security\LtiProviderLaunchToken;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\LtiBundle\Security\LtiProviderLaunchToken;
+use LiveLMSSession as Session;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';
@@ -30,7 +30,7 @@ if (PHP_SESSION_NONE === session_status()) {
 }
 
 /**
- * Store a value in both Chamilo legacy session and raw PHP session.
+ * Store a value in both LiveLMS legacy session and raw PHP session.
  */
 function lti_provider_write_session_value(string $key, mixed $value): void
 {

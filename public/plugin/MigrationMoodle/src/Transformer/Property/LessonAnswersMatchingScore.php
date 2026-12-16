@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
 use Doctrine\DBAL\Exception as DBALException;
 
 /**
@@ -11,7 +11,7 @@ use Doctrine\DBAL\Exception as DBALException;
  *
  * Calculate the score for Matching answers. Correct score / count of options.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LessonAnswersMatchingScore implements TransformPropertyInterface
 {

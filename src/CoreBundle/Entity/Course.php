@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -16,17 +16,6 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Entity\Listener\CourseListener;
-use Chamilo\CoreBundle\Entity\Listener\ResourceListener;
-use Chamilo\CoreBundle\Filter\ExtraFieldFilter;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\State\CourseCreationPolicyProcessor;
-use Chamilo\CoreBundle\State\CourseDeleteProcessor;
-use Chamilo\CoreBundle\State\CourseRoomAssignmentProcessor;
-use Chamilo\CoreBundle\State\PublicCatalogueCourseStateProvider;
-use Chamilo\CoreBundle\State\StickyCourseStateProvider;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CTool;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -34,6 +23,17 @@ use Doctrine\Common\Collections\Criteria;
 use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use LiveLMS\CoreBundle\Entity\Listener\CourseListener;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceListener;
+use LiveLMS\CoreBundle\Filter\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\State\CourseCreationPolicyProcessor;
+use LiveLMS\CoreBundle\State\CourseDeleteProcessor;
+use LiveLMS\CoreBundle\State\CourseRoomAssignmentProcessor;
+use LiveLMS\CoreBundle\State\PublicCatalogueCourseStateProvider;
+use LiveLMS\CoreBundle\State\StickyCourseStateProvider;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CTool;
 use Stringable;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;

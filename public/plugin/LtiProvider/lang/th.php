@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'แบบฝึกหัด';
 $strings['KeySetUrlJwks'] = 'Keyset url (jwks)';
 $strings['NoData'] = 'ไม่มีข้อมูล';
 $strings['ToolProvider'] = 'ผู้ให้บริการเครื่องมือ';
-$strings['ConnectionDetailsHelp'] = 'ใช้ค่าดังกล่าวเหล่านี้เพื่อลงทะเบียนเครื่องมือ Chamilo นี้ในแพลตฟอร์ม LTI 1.3 ภายนอกของคุณ';
+$strings['ConnectionDetailsHelp'] = 'ใช้ค่าดังกล่าวเหล่านี้เพื่อลงทะเบียนเครื่องมือ LiveLMS นี้ในแพลตฟอร์ม LTI 1.3 ภายนอกของคุณ';

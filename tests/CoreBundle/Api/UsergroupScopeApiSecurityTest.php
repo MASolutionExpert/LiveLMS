@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Api;
+namespace LiveLMS\Tests\CoreBundle\Api;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Entity\UsergroupRelUser;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -33,7 +33,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class UsergroupScopeApiSecurityTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testSearchHidesAdministrativeClasses(): void
     {
@@ -165,7 +165,7 @@ class UsergroupScopeApiSecurityTest extends AbstractApiTest
     }
 
     /**
-     * ChamiloTestTrait::createUserGroup() creates its own "usergroup_creator"
+     * LiveLMSTestTrait::createUserGroup() creates its own "usergroup_creator"
      * user, so a test building two groups hits a unique-username violation.
      */
     private function createGroup(string $title, int $groupType, int $visibility): Usergroup

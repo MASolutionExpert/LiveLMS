@@ -1,11 +1,11 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Plugin class for the CustomCertificate plugin.
@@ -271,7 +271,7 @@ class CustomCertificatePlugin extends Plugin
     }
 
     /**
-     * Store an uploaded certificate image in Chamilo 2 plugin storage.
+     * Store an uploaded certificate image in LiveLMS 2 plugin storage.
      */
     public static function storeUploadedCertificateImage(array $file, int $certificateId, string $field)
     {
@@ -329,7 +329,7 @@ class CustomCertificatePlugin extends Plugin
     }
 
     /**
-     * Store a local legacy certificate image in Chamilo 2 plugin storage.
+     * Store a local legacy certificate image in LiveLMS 2 plugin storage.
      */
     public static function storeLocalCertificateImage($sourcePath, int $certificateId, $fileName)
     {
@@ -442,7 +442,7 @@ class CustomCertificatePlugin extends Plugin
     }
 
     /**
-     * Delete a stored certificate image from Chamilo 2 plugin storage or legacy storage.
+     * Delete a stored certificate image from LiveLMS 2 plugin storage or legacy storage.
      */
     public static function deleteUploadedCertificateFile($imagePath)
     {
@@ -576,7 +576,7 @@ class CustomCertificatePlugin extends Plugin
     /**
      * Check hidden LP/category status from the legacy c_item_property table when it still exists.
      *
-     * Chamilo 2 installations may not have this legacy table anymore, so this method must be optional.
+     * LiveLMS 2 installations may not have this legacy table anymore, so this method must be optional.
      */
     public static function isLegacyItemPropertyHidden($tool, $ref, $sessionId)
     {
@@ -1034,7 +1034,7 @@ class CustomCertificatePlugin extends Plugin
         if (1 === (int) $infoCertificate['contents_type']) {
             $items = [];
             $categoriesTempList = learnpath::getCategories((int) $courseId);
-            $categoryTest = new \Chamilo\CourseBundle\Entity\CLpCategory();
+            $categoryTest = new \LiveLMS\CourseBundle\Entity\CLpCategory();
             $categoryTest->setId(0);
             $categoryTest->setTitle($plugin->get_lang('WithOutCategory'));
             $categories = [$categoryTest];

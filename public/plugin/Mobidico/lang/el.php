@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Επιστροφή στο μάθημα';
 $strings['OpenMobidico'] = 'Άνοιγμα Mobidico';
 $strings['MobidicoReadyTitle'] = 'Το Mobidico είναι έτοιμο';
 $strings['MobidicoReadySubtitle'] = 'Η εξωτερική σας συνεδρία λεξικού έχει προετοιμαστεί.';
-$strings['MobidicoLaunchDescription'] = 'Χρησιμοποιήστε το κουμπί για να ανοίξετε το Mobidico σε νέα καρτέλα. Η συνεδρία δημιουργείται για το χρήστη σας στο Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Χρησιμοποιήστε το κουμπί για να ανοίξετε το Mobidico σε νέα καρτέλα. Η συνεδρία δημιουργείται για το χρήστη σας στο LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Εάν η νέα καρτέλα δεν ανοίξει αυτόματα, επιτρέψτε τα αναδυόμενα παράθυρα για αυτόν τον ιστότοπο ή χρησιμοποιήστε το κουμπί παραπάνω.';

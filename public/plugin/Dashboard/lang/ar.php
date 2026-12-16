@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'لوحة التحكم';
-$strings['plugin_comment'] = 'لوحة تحكم الإدارة مع إحصائيات آمنة لمنصة Chamilo 2.';
+$strings['plugin_comment'] = 'لوحة تحكم الإدارة مع إحصائيات آمنة لمنصة LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'لم يتم تفعيل ملحق لوحة التحكم.';
 $strings['DashboardIntro'] = 'تعرض لوحة التحكم هذه نظرة عامة موجزة على المنصة.';
 $strings['BackToAdministration'] = 'العودة إلى الإدارة';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'حسابات المنصة النشطة وغي�
 $strings['ContentOverview'] = 'نظرة عامة على المحتوى';
 $strings['ContentOverviewSubtitle'] = 'كائنات التعلم الرئيسية المتوفرة على المنصة.';
 $strings['StorageOverview'] = 'البيانات الوصفية للتخزين';
-$strings['StorageOverviewSubtitle'] = 'الملفات التي يتم تتبعها بواسطة جداول موارد وأصول Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'الملفات التي يتم تتبعها بواسطة جداول موارد وأصول LiveLMS.';
 $strings['LearningPathsDescription'] = 'مسارات التعلم للدورات';
 $strings['ExercisesDescription'] = 'تمارين الدورات';
 $strings['CoursesDescription'] = 'الدورات المتاحة';

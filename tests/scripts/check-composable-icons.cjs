@@ -10,8 +10,8 @@ const base = "assets/vue/components/basecomponents/"
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8")
 
 async function main() {
-  const registry = read(`${base}ChamiloIcons.js`)
-  const { chamiloIconToClass } = await import(`data:text/javascript;base64,${Buffer.from(registry).toString("base64")}`)
+  const registry = read(`${base}LiveLMSIcons.js`)
+  const { livelmsIconToClass } = await import(`data:text/javascript;base64,${Buffer.from(registry).toString("base64")}`)
   const entries = [...registry.matchAll(/^\s*"([^"]+)":\s*"([^"]*)",/gm)]
   assert.equal(new Set(entries.map((entry) => entry[1])).size, entries.length, "Duplicate registry keys")
 
@@ -31,7 +31,7 @@ async function main() {
           ].map((match) => match[1]),
         )
   assert.ok(installed.size > 0, "MDI catalogue is empty")
-  for (const [key, value] of Object.entries(chamiloIconToClass)) {
+  for (const [key, value] of Object.entries(livelmsIconToClass)) {
     const glyph = value.match(/\bmdi-([a-z0-9-]+)\b/)?.[1]
     assert.ok(glyph && installed.has(glyph), `Invalid or empty MDI mapping: ${key} (${value})`)
   }
@@ -51,11 +51,11 @@ async function main() {
     "cog",
   ]
   for (const modifier of modifiers) {
-    assert.ok(chamiloIconToClass[modifier], `Missing action modifier: ${modifier}`)
+    assert.ok(livelmsIconToClass[modifier], `Missing action modifier: ${modifier}`)
   }
-  assert.equal(chamiloIconToClass.pencil, chamiloIconToClass.edit)
-  assert.equal(chamiloIconToClass.delete, chamiloIconToClass.trash)
-  assert.equal(chamiloIconToClass["arrow-left"], "mdi mdi-arrow-left rtl:rotate-180")
+  assert.equal(livelmsIconToClass.pencil, livelmsIconToClass.edit)
+  assert.equal(livelmsIconToClass.delete, livelmsIconToClass.trash)
+  assert.equal(livelmsIconToClass["arrow-left"], "mdi mdi-arrow-left rtl:rotate-180")
   console.log(
     `PASS: ${entries.length} registry keys, no empty or missing glyphs, ${modifiers.length} action modifiers.`,
   )

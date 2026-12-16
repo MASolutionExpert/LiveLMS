@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form;
+namespace LiveLMS\CoreBundle\Form;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Form\Type\IllustrationType;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Service\User\ProfileNotificationPreferences;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Form\Type\IllustrationType;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Service\User\ProfileNotificationPreferences;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PauseTraining;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;

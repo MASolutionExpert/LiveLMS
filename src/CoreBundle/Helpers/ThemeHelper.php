@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
 use CpChart\Data;
 use InvalidArgumentException;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use League\MimeTypeDetection\ExtensionMimeTypeDetector;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
@@ -30,15 +30,15 @@ final class ThemeHelper
      * Absolute last resort if nothing else is configured.
      * Kept for backward compatibility.
      */
-    public const string DEFAULT_THEME = 'chamilo';
+    public const string DEFAULT_THEME = 'livelms';
 
     /**
      * Where a file the visual theme does not have (favicon, application icons, logo...) is taken
      * from, in this order. A theme created on the colors page only has its palette and the logos
-     * uploaded there. chamilo3 holds the current Chamilo logo, favicon and icons; DEFAULT_THEME
+     * uploaded there. livelms3 holds the current LiveLMS logo, favicon and icons; DEFAULT_THEME
      * keeps the previous ones, and stays last for the files only it has.
      */
-    public const array ASSET_FALLBACK_THEMES = ['chamilo3', self::DEFAULT_THEME];
+    public const array ASSET_FALLBACK_THEMES = ['livelms3', self::DEFAULT_THEME];
 
     /**
      * The decorative images at the bottom of some pages. Each theme ships one per slot, as
@@ -95,7 +95,7 @@ final class ThemeHelper
      * 2) User-selected theme (if enabled)
      * 3) Course/LP theme (if enabled)
      * 4) THEME_FALLBACK from .env
-     * 5) DEFAULT_THEME ('chamilo').
+     * 5) DEFAULT_THEME ('livelms').
      */
     public function getVisualTheme(): string
     {
@@ -276,8 +276,8 @@ final class ThemeHelper
      * falling back to the themes of ASSET_FALLBACK_THEMES if needed.
      *
      * For emails: try PNG candidates first, then SVG candidates, all within the
-     * active theme before falling back to the default Chamilo theme. This prevents
-     * themes that only provide SVG logos from silently showing the default Chamilo
+     * active theme before falling back to the default LiveLMS theme. This prevents
+     * themes that only provide SVG logos from silently showing the default LiveLMS
      * logo in outgoing emails.
      */
     public function getPreferredLogoUrl(string $type = 'header', bool $absoluteUrl = false): string

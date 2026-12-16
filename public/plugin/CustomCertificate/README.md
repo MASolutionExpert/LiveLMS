@@ -1,6 +1,6 @@
 # Custom certificate
 
-CustomCertificate lets administrators and teachers define an alternative certificate template for Chamilo courses.
+CustomCertificate lets administrators and teachers define an alternative certificate template for LiveLMS courses.
 
 The plugin does not replace the standard gradebook certificate workflow. It extends it: when the plugin is enabled and a course is configured to use custom certificates, certificate downloads can be redirected to the custom template managed by this plugin.
 
@@ -8,7 +8,7 @@ The plugin does not replace the standard gradebook certificate workflow. It exte
 
 - Provides a default certificate template managed by platform administrators.
 - Allows teachers or administrators to define a course-specific certificate template.
-- Supports certificate content with Chamilo certificate tags such as user name, course title, grade and certificate date.
+- Supports certificate content with LiveLMS certificate tags such as user name, course title, grade and certificate date.
 - Supports front content, optional back content, issue date options, signatures, logos, seal and background image.
 - Allows printing/exporting certificates using the custom template when the course setting is enabled.
 
@@ -63,7 +63,7 @@ The available tags depend on the gradebook and course context.
 
 ## Security notes
 
-Certificate HTML is filtered before being stored or rendered. Uploaded images are validated as images and stored through Chamilo's plugin filesystem storage.
+Certificate HTML is filtered before being stored or rendered. Uploaded images are validated as images and stored through LiveLMS's plugin filesystem storage.
 
 Avoid adding external JavaScript, third-party tracking code or remote images to certificate templates.
 
@@ -84,9 +84,9 @@ If images do not appear, verify that the image was uploaded through the plugin f
 CustomCertificate is intended for certificate templates. It should not be used for generic page content, banners or footer blocks.
 
 
-## Chamilo 2 storage note
+## LiveLMS 2 storage note
 
-CustomCertificate stores plugin-managed runtime files through Chamilo's plugin Flysystem storage.
+CustomCertificate stores plugin-managed runtime files through LiveLMS's plugin Flysystem storage.
 
 On a default local installation, this maps to:
 
@@ -100,6 +100,6 @@ Certificate images are stored under:
 var/upload/plugins/CustomCertificate/certificates/
 ```
 
-The plugin does not store runtime files in `public/plugin/CustomCertificate/` because Chamilo 2 scans plugin directories while building the Symfony container. It also does not depend on legacy Chamilo 1.x course paths or removed upload path constants.
+The plugin does not store runtime files in `public/plugin/CustomCertificate/` because LiveLMS 2 scans plugin directories while building the Symfony container. It also does not depend on legacy LiveLMS 1.x course paths or removed upload path constants.
 
 Images are displayed through a controlled plugin endpoint or embedded as data URIs when generating certificates.

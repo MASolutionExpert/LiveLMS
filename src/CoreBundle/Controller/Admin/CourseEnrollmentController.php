@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AdminPageQueryHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
 use CourseManager;
 use Doctrine\DBAL\ArrayParameterType;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraField;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AdminPageQueryHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -135,7 +135,7 @@ final class CourseEnrollmentController extends AbstractController
         $connection = $this->em->getConnection();
         // Serialize bulk enrollment requests across portals with a database-scoped PostgreSQL advisory lock.
         $lock = new PostgreSqlAdvisoryLock($connection);
-        $key = 'chamilo:admin-course-enrollment';
+        $key = 'livelms:admin-course-enrollment';
         if (!$lock->acquire($key)) {
             return $this->response(['error' => 'Another course enrollment is in progress. Please try again later.'], 409);
         }

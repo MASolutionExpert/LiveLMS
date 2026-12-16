@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Conference;
+namespace LiveLMS\CoreBundle\State\Conference;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Conference\TeamsMeeting;
-use Chamilo\CoreBundle\Repository\ConferenceMeetingRepository;
-use Chamilo\CoreBundle\Service\Conference\TeamsMeetingAccessHelper;
-use Chamilo\CoreBundle\Service\Conference\TeamsMeetingResponseBuilder;
+use LiveLMS\CoreBundle\ApiResource\Conference\TeamsMeeting;
+use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
+use LiveLMS\CoreBundle\Service\Conference\TeamsMeetingAccessHelper;
+use LiveLMS\CoreBundle\Service\Conference\TeamsMeetingResponseBuilder;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

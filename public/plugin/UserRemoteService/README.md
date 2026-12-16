@@ -37,8 +37,8 @@ password_verify($salt.$userId, $hash)
 Security notes
 --------------
 
-- Only authenticated Chamilo users can open service links.
+- Only authenticated LiveLMS users can open service links.
 - Service URLs must use HTTP or HTTPS.
 - Empty or invalid service IDs are rejected.
-- The plugin does not create or update Chamilo users.
+- The plugin does not create or update LiveLMS users.
 - The plugin only signs the current authenticated user and redirects/embeds the configured service.

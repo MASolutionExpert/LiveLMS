@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\PortfolioItem as PortfolioItemActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Actor\User;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Scored;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\PortfolioItem as PortfolioItemActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Actor\User;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Scored;
 
 /**
  * Class PortfolioItemScored.

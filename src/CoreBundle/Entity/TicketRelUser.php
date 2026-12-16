@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\TicketRelUserRepository;
-use Chamilo\CoreBundle\Traits\UserTrait;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\TicketRelUserRepository;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 
 #[ORM\Table(name: 'ticket_rel_user')]
 #[ORM\Entity(repositoryClass: TicketRelUserRepository::class)]

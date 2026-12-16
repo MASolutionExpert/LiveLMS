@@ -5,8 +5,8 @@ declare(strict_types=1);
 require_once __DIR__.'/../../../0_dal/dal.global_lib.php';
 require_once __DIR__.'/../../../inc/csrf_token.php';
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Upload\AntivirusGuard;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusGuard;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class BigUpload
@@ -231,7 +231,7 @@ class BigUpload
             try {
                 $source = $tempFilePath;
                 if ($guard->isEnabled()) {
-                    $snapshot = tempnam(sys_get_temp_dir(), 'chamilo_av_');
+                    $snapshot = tempnam(sys_get_temp_dir(), 'livelms_av_');
                     if (false === $snapshot || !copy($tempFilePath, $snapshot)) {
                         throw new HttpException(503, 'File upload rejected: antivirus scan could not be completed.');
                     }

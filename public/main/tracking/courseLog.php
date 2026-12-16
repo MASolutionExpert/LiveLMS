@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMSSession as Session;
 
 require_once __DIR__.'/../inc/global.inc.php';
 
@@ -980,7 +980,7 @@ if ($nbStudents > 0 || isset($parameters['user_active'])) {
         uasort($userScoreList, 'sort_by_order');
         $averageStudentsTestScore = $nbStudents ? round($averageStudentsTestScore / $nbStudents) : 0;
 
-        $colors = ChamiloHelper::getColorPalette(true, true, 10);
+        $colors = LiveLMSHelper::getColorPalette(true, true, 10);
         $tpl->assign('chart_colors', json_encode($colors));
         $tpl->assign('certificate_count', $certificateCount);
         $tpl->assign('score_distribution', json_encode($scoresDistribution));

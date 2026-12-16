@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
-use Chamilo\CoreBundle\Service\Ticket\TicketAdminService;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
+use LiveLMS\CoreBundle\Service\Ticket\TicketAdminService;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xls;
 use Symfony\Bundle\SecurityBundle\Security;

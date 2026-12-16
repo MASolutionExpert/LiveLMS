@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\FileIntegrityChecker;
-use Chamilo\CoreBundle\Helpers\IntrusionDetectionLogHelper;
-use Chamilo\CoreBundle\Helpers\WeakPasswordCheckerHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\TrackEDefaultRepository;
-use Chamilo\CoreBundle\Repository\TrackELoginRecordRepository;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
-use Chamilo\CoreBundle\Service\Security\WeakPasswordAccountDisabler;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\FileIntegrityChecker;
+use LiveLMS\CoreBundle\Helpers\IntrusionDetectionLogHelper;
+use LiveLMS\CoreBundle\Helpers\WeakPasswordCheckerHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\TrackEDefaultRepository;
+use LiveLMS\CoreBundle\Repository\TrackELoginRecordRepository;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Service\Security\WeakPasswordAccountDisabler;
 use RuntimeException;
 use Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -59,7 +59,7 @@ final class SecurityController extends BaseController
         private readonly FileIntegrityChecker $fileIntegrityChecker,
         private readonly TemporaryPasswordPolicy $temporaryPasswordPolicy,
         private readonly AccessUrlHelper $accessUrlHelper,
-        #[Autowire(param: 'chamilo.ids.enabled')]
+        #[Autowire(param: 'livelms.ids.enabled')]
         private readonly bool $idsEnabled,
     ) {}
 
@@ -88,7 +88,7 @@ final class SecurityController extends BaseController
             'uniqueIps' => $this->repo->uniqueIpsByDay(30),
         ];
 
-        return $this->render('@ChamiloCore/Admin/Security/login_attempts.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Security/login_attempts.html.twig', [
             'items' => $list['items'],
             'total' => $list['total'],
             'page' => $list['page'],
@@ -122,7 +122,7 @@ final class SecurityController extends BaseController
 
         $knownTypes = $this->idsLog->getKnownTypes();
 
-        return $this->render('@ChamiloCore/Admin/Security/ids_events.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Security/ids_events.html.twig', [
             'items' => $list['items'],
             'total' => $list['total'],
             'page' => $list['page'],
@@ -233,7 +233,7 @@ final class SecurityController extends BaseController
             $disableAllowed[(int) $user->getId()] = $this->accountDisabler->canDisable($admin, $user);
         }
 
-        return $this->render('@ChamiloCore/Admin/Security/password_strength.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Security/password_strength.html.twig', [
             'users' => $visibleUsers,
             'disable_allowed' => $disableAllowed,
             'has_scanned' => $hasFinishedScan,
@@ -358,7 +358,7 @@ final class SecurityController extends BaseController
     {
         $csrfToken = $this->csrfTokenManager->getToken('file_integrity_action')->getValue();
 
-        return $this->render('@ChamiloCore/Admin/Security/file_integrity.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Security/file_integrity.html.twig', [
             'report' => $this->fileIntegrityChecker->getLastReport(),
             'has_baseline' => $this->fileIntegrityChecker->hasBaseline(),
             'is_snoozed' => $this->fileIntegrityChecker->isSnoozed(),
@@ -368,7 +368,7 @@ final class SecurityController extends BaseController
             'is_global_admin' => $this->isGranted('ROLE_GLOBAL_ADMIN'),
             'csrf_token' => $csrfToken,
             'settings_search_url' => $this->generateUrl(
-                'chamilo_platform_settings_search',
+                'livelms_platform_settings_search',
                 ['keyword' => 'file_integrity_check_notify_admins']
             ),
             'cef_log_url' => $this->generateUrl('admin_security_file_integrity_cef_log'),
@@ -664,7 +664,7 @@ final class SecurityController extends BaseController
             $platformTitle = (string) api_get_setting('siteName');
         }
 
-        return '' !== trim($platformTitle) ? $platformTitle : 'Chamilo';
+        return '' !== trim($platformTitle) ? $platformTitle : 'LiveLMS';
     }
 
     /**

@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdatePostApplyRunResult;
 use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdatePostApplyRunResult;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Process\Process;
@@ -79,7 +79,7 @@ final readonly class UpdatePostApplyCommandRunner
 
             $stagingPath = $this->resolveSafeStagingPath($stagingPath);
             $details['staging_path'] = $stagingPath;
-            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the Chamilo update staging directory.'), [
+            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the LiveLMS update staging directory.'), [
                 'staging_path' => $stagingPath,
             ]);
             $this->logOperation($operationId, 'success', 'staging_path', $this->translator->trans('Staging directory was validated.'));
@@ -176,7 +176,7 @@ final readonly class UpdatePostApplyCommandRunner
                 $metadataPath = $this->writeRunMetadata($stagingPath, true, $checks, $actions, $warnings, $details);
                 $this->logOperation($operationId, 'success', 'done', $this->translator->trans('Post-apply actions completed successfully.'));
 
-                $warnings[] = $this->translator->trans("Remember to restore your file and directory permissions to their state before this update. Leaving the web server with write access to the Chamilo code turns any future vulnerability into a way to modify your platform's files.");
+                $warnings[] = $this->translator->trans("Remember to restore your file and directory permissions to their state before this update. Leaving the web server with write access to the LiveLMS code turns any future vulnerability into a way to modify your platform's files.");
 
                 return UpdatePostApplyRunResult::success($stagingPath, $metadataPath, $operationId, $checks, $actions, $warnings, $details);
             } finally {
@@ -330,7 +330,7 @@ final readonly class UpdatePostApplyCommandRunner
         $stagingBasePath = realpath($this->projectDir.'/var/update/staging');
 
         if (false === $stagingBasePath) {
-            throw new RuntimeException($this->translator->trans('Chamilo update staging base directory does not exist.'));
+            throw new RuntimeException($this->translator->trans('LiveLMS update staging base directory does not exist.'));
         }
 
         if (!$this->isPathInside($realStagingPath, $stagingBasePath)) {

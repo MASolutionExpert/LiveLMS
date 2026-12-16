@@ -114,6 +114,8 @@ yarn-error.log
 !assets/vue/views/user/courses/**
 !/var/
 /var/*
+!/var/themes/
+!/var/themes/**
 !/var/vue_templates/
 !/var/vue_templates/**
 !/var/cache/

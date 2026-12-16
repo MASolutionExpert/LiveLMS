@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Badge\OpenBadge3OperationService;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadge3OperationService;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -32,7 +32,7 @@ final readonly class OpenBadge3SelfServiceController
         private OpenBadge3OperationService $operations
     ) {}
 
-    #[Route('/open-badges/requests/{id}', name: 'chamilo_ob3_owner_request', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['POST'])]
+    #[Route('/open-badges/requests/{id}', name: 'livelms_ob3_owner_request', requirements: ['id' => '[1-9][0-9]{0,9}'], methods: ['POST'])]
     #[IsGranted('ROLE_USER')]
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     public function submit(Request $request, int $id): Response

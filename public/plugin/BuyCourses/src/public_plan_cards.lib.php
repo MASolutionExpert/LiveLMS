@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Public marketing cards are display-only. Never pass them to checkout or sales APIs.
@@ -25,7 +25,7 @@ function buycoursesPublicPlanDefaults(): array
             [
                 'enabled' => false,
                 'position' => 10,
-                'title' => ['en_US' => 'Chamilo Pro', 'fr_FR' => 'Chamilo Pro', 'es' => 'Chamilo Pro'],
+                'title' => ['en_US' => 'LiveLMS Pro', 'fr_FR' => 'LiveLMS Pro', 'es' => 'LiveLMS Pro'],
                 'description' => ['en_US' => '', 'fr_FR' => '', 'es' => ''],
                 'features' => ['en_US' => '', 'fr_FR' => '', 'es' => ''],
                 'button' => ['en_US' => '', 'fr_FR' => '', 'es' => ''],
@@ -35,7 +35,7 @@ function buycoursesPublicPlanDefaults(): array
             [
                 'enabled' => false,
                 'position' => 20,
-                'title' => ['en_US' => 'Chamilo.io', 'fr_FR' => 'Chamilo.io', 'es' => 'Chamilo.io'],
+                'title' => ['en_US' => 'LiveLMS.io', 'fr_FR' => 'LiveLMS.io', 'es' => 'LiveLMS.io'],
                 'description' => ['en_US' => '', 'fr_FR' => '', 'es' => ''],
                 'features' => ['en_US' => '', 'fr_FR' => '', 'es' => ''],
                 'button' => ['en_US' => '', 'fr_FR' => '', 'es' => ''],

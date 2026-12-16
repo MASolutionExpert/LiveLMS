@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use GlossaryManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -36,7 +36,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class GlossaryCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -51,18 +51,18 @@ final class GlossaryCharacterizationTest extends KernelTestCase
         $request = Request::create('/main/glossary/index.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('glossary_view');
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
-        ChamiloSession::erase('id_session');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('glossary_view');
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
+        LiveLMSSession::erase('id_session');
         unset($_GET['keyword'], $_GET['action']);
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
         unset($_GET['keyword'], $_GET['action']);
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();

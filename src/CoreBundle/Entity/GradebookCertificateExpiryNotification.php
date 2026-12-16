@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Enums\CertificateExpiryNotificationType;
-use Chamilo\CoreBundle\Repository\GradebookCertificateExpiryNotificationRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Enums\CertificateExpiryNotificationType;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateExpiryNotificationRepository;
 
 /**
  * One reminder sent to a learner about a certificate's expiry. `expiryDateAtSend`

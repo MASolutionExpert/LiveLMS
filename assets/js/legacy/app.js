@@ -92,13 +92,13 @@ $(function () {
   })
 
   function courseLogout() {
-    if (!window.chamiloCidReq.course?.id) {
+    if (!window.livelmsCidReq.course?.id) {
       return
     }
 
     $.ajax({
       async: false,
-      url: "/main/inc/ajax/course.ajax.php?a=course_logout&" + window.chamiloCidReq.queryParams,
+      url: "/main/inc/ajax/course.ajax.php?a=course_logout&" + window.livelmsCidReq.queryParams,
       success: function () {
         return 1
       },
@@ -800,7 +800,7 @@ window.copyTextToClipBoard = function (elementId) {
   }
 }
 
-// Expose functions to be use inside chamilo.
+// Expose functions to be use inside livelms.
 // @todo check if there's a better way to expose functions.
 window.expandColumnToggle = expandColumnToggle
 window.get_url_params = get_url_params

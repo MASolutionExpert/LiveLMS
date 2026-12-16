@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Panel';
-$strings['plugin_comment'] = "Panel d'alministración con estadístiques segures de la plataforma Chamilo 2.";
+$strings['plugin_comment'] = "Panel d'alministración con estadístiques segures de la plataforma LiveLMS 2.";
 $strings['PluginIsNotEnabled'] = 'El complementu Panel nun ta activáu.';
 $strings['DashboardIntro'] = 'Esti panel amuesa una vista xeneral compacta de la plataforma.';
 $strings['BackToAdministration'] = 'Volver al alministrador';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Cuentes de la plataforma actives ya inactives.
 $strings['ContentOverview'] = 'Vista xeneral del conteníu';
 $strings['ContentOverviewSubtitle'] = "Principales oxetos d'aprendizaxe disponibles na plataforma.";
 $strings['StorageOverview'] = "Metadatos d'almacenamientu";
-$strings['StorageOverviewSubtitle'] = 'Ficheros rastreaos poles tables de recursos y elementos de Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Ficheros rastreaos poles tables de recursos y elementos de LiveLMS.';
 $strings['LearningPathsDescription'] = "Itinerarios d'aprendizaxe del cursu";
 $strings['ExercisesDescription'] = 'Exercicios del cursu';
 $strings['CoursesDescription'] = 'Cursos disponibles';

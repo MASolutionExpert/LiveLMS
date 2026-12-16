@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\PluginBundle\XApi\Lrs\LrsRequest;
+use LiveLMS\PluginBundle\XApi\Lrs\LrsRequest;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -15,12 +15,12 @@ final class XApiLrsController
 {
     #[Route(
         path: '/plugin/XApi/lrs',
-        name: 'chamilo_xapi_lrs_root',
+        name: 'livelms_xapi_lrs_root',
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
     )]
     #[Route(
         path: '/plugin/XApi/lrs/{path}',
-        name: 'chamilo_xapi_lrs_path',
+        name: 'livelms_xapi_lrs_path',
         requirements: ['path' => '.+'],
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
     )]

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
 use DocumentManager;
 
@@ -12,7 +12,7 @@ use const ENT_XML1;
 use const PHP_EOL;
 
 /**
- * Exports a Chamilo assignment (work) to a Moodle 'assign' activity.
+ * Exports a LiveLMS assignment (work) to a Moodle 'assign' activity.
  * Assumes ActivityExport base provides:
  *   - $this->course (with ->info and ->resources)
  *   - prepareActivityDirectory(), createXmlFile(), createModuleXml(),

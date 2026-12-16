@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Repository\OAuthAuthorizationCodeRepository;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Repository\OAuthAuthorizationCodeRepository;
 
 /**
  * A one-time OAuth 2.1 authorization code (RFC 6749 §4.1 + PKCE, RFC 7636).

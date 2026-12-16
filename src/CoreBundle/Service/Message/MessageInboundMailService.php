@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Message;
+namespace LiveLMS\CoreBundle\Service\Message;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use ValueError;
 
@@ -103,7 +103,7 @@ final class MessageInboundMailService
             return $html;
         }
 
-        return '<div data-chamilo-mail-reply-marker="1"><strong>'.self::REPLY_MARKER.'</strong></div>'
+        return '<div data-livelms-mail-reply-marker="1"><strong>'.self::REPLY_MARKER.'</strong></div>'
             .'<hr>'
             .$html;
     }
@@ -126,7 +126,7 @@ final class MessageInboundMailService
         $token = $this->extractReplyToken($headers, $envelopeRecipient);
 
         if (null === $token) {
-            throw new RuntimeException('Inbound e-mail does not contain a valid Chamilo reply token.');
+            throw new RuntimeException('Inbound e-mail does not contain a valid LiveLMS reply token.');
         }
 
         $relation = $this->entityManager
@@ -227,7 +227,7 @@ final class MessageInboundMailService
     {
         $name = trim((string) $this->settingsManager->getSetting('mail.mailer_from_name'));
 
-        return '' !== $name ? $name : 'Chamilo';
+        return '' !== $name ? $name : 'LiveLMS';
     }
 
     private function buildReplyAddress(string $token): string

@@ -174,7 +174,7 @@
         <pluginClass class="Weirdan\DoctrinePsalmPlugin\Plugin"/>
 
         <pluginClass class="Psalm\SymfonyPsalmPlugin\Plugin">
-            <containerXml>var/cache/dev/Chamilo_KernelDevDebugContainer.xml</containerXml>
+            <containerXml>var/cache/dev/LiveLMS_KernelDevDebugContainer.xml</containerXml>
 
             <extraFiles>
                 <directory name="var/cache/dev/Symfony/Config"/>

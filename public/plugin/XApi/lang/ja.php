@@ -9,7 +9,7 @@ $strings['plugin_comment'] = '外部（または内部）のLearning Record Stor
 
 $strings['uuid_namespace'] = 'UUID Namespace';
 $strings['uuid_namespace_help'] = 'Namespace for universally unique identifiers used as statement IDs.'
-    .'<br>This is generated automatically by Chamilo LMS. <strong>Don\'t replace it.</strong>';
+    .'<br>This is generated automatically by LiveLMS LMS. <strong>Don\'t replace it.</strong>';
 $strings['lrs_url'] = 'LRSエンドポイント';
 $strings['lrs_url_help'] = 'LRSのベースURL';
 $strings['lrs_auth_username'] = 'LRSユーザー';

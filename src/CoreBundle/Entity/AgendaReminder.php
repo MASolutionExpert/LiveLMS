@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Traits\TimestampableTypedEntity;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
 use DateInterval;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Traits\TimestampableTypedEntity;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity]

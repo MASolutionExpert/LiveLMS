@@ -7,7 +7,7 @@ declare(strict_types=1);
 /**
  * Sync assets/locales/<iso>.json values from translations/messages.<iso>.po.
  *
- * Background: chamilo:update_vue_translations rewrites every value of every language
+ * Background: livelms:update_vue_translations rewrites every value of every language
  * from the Symfony translator, so one missing translation regresses a JSON entry to
  * English. It also needs a working container and database. This script needs neither:
  * it reads the .po files directly and only ever writes a value it found there.
@@ -30,7 +30,7 @@ declare(strict_types=1);
  *   php tests/scripts/lang/sync_json_translations.php --lang=es --apply
  */
 
-use Chamilo\CoreBundle\Translation\VueTranslationsBuilder;
+use LiveLMS\CoreBundle\Translation\VueTranslationsBuilder;
 
 $projectDir = \dirname(__DIR__, 3);
 

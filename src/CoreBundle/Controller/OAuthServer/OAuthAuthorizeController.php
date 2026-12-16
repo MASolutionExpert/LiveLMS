@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuthServer;
+namespace LiveLMS\CoreBundle\Controller\OAuthServer;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Repository\OAuthClientConsentRepository;
-use Chamilo\CoreBundle\Service\Mcp\McpAccessPolicy;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthAuthorizationService;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthClientResolver;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Repository\OAuthClientConsentRepository;
+use LiveLMS\CoreBundle\Service\Mcp\McpAccessPolicy;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthAuthorizationService;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthClientResolver;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,7 +27,7 @@ use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /**
- * The /oauth/authorize endpoint: real Chamilo login (via the normal /login
+ * The /oauth/authorize endpoint: real LiveLMS login (via the normal /login
  * page, whatever backend the portal uses) followed by a real consent screen.
  * There is deliberately no auto-approve path anywhere in this controller.
  */
@@ -79,7 +79,7 @@ final class OAuthAuthorizeController extends BaseController
         }
 
         if (!$this->authorizationService->assertUserActiveOnCurrentPortal($user)) {
-            return $this->renderError('Your account is not currently active on this Chamilo portal.');
+            return $this->renderError('Your account is not currently active on this LiveLMS portal.');
         }
 
         if ($this->isMcpResource($authorizeRequest->resource) && !$this->mcpAccessPolicy->canUse($user)) {
@@ -94,7 +94,7 @@ final class OAuthAuthorizeController extends BaseController
             );
         }
 
-        return $this->render('@ChamiloCore/OAuthServer/consent.html.twig', [
+        return $this->render('@LiveLMSCore/OAuthServer/consent.html.twig', [
             'client' => $client,
             'oauth_user' => $user,
             'redirect_uri' => $redirectUri,
@@ -144,7 +144,7 @@ final class OAuthAuthorizeController extends BaseController
         }
 
         if (!$this->authorizationService->assertUserActiveOnCurrentPortal($user)) {
-            return $this->renderError('Your account is not currently active on this Chamilo portal.');
+            return $this->renderError('Your account is not currently active on this LiveLMS portal.');
         }
 
         if ($this->isMcpResource($authorizeRequest->resource) && !$this->mcpAccessPolicy->canUse($user)) {
@@ -212,7 +212,7 @@ final class OAuthAuthorizeController extends BaseController
     private function renderError(string $message): Response
     {
         return $this->render(
-            '@ChamiloCore/OAuthServer/error.html.twig',
+            '@LiveLMSCore/OAuthServer/error.html.twig',
             ['message' => $message],
             new Response('', Response::HTTP_BAD_REQUEST),
         );

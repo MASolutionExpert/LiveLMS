@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -19,7 +19,7 @@ use const PHP_URL_SCHEME;
 
 final class SessionExchangeControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testExchangePreservesExplicitCourseAccessAndPortalScope(): void
     {
@@ -160,7 +160,7 @@ final class SessionExchangeControllerTest extends WebTestCase
 
     private function uploadXml(KernelBrowser $client, string $path, string $xml, array $options, array $server): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'chamilo-exchange-xml-test-');
+        $file = tempnam(sys_get_temp_dir(), 'livelms-exchange-xml-test-');
 
         try {
             file_put_contents($file, $xml);
@@ -172,7 +172,7 @@ final class SessionExchangeControllerTest extends WebTestCase
 
     private function upload(KernelBrowser $client, string $path, array $rows, array $options, array $server): void
     {
-        $file = tempnam(sys_get_temp_dir(), 'chamilo-exchange-test-');
+        $file = tempnam(sys_get_temp_dir(), 'livelms-exchange-test-');
 
         try {
             $stream = fopen($file, 'wb');

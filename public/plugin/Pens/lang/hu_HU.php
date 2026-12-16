@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Támogatja a PENS csomagcserestandardot. Ajánlott végpont: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Ez az oldal mutatja a Chamilo 2 PENS végpont által fogadott csomagokat.';
+$strings['PensAdminIntro'] = 'Ez az oldal mutatja a LiveLMS 2 PENS végpont által fogadott csomagokat.';
 $strings['PensBackToPlugins'] = 'Vissza a bővítményekhez';
 $strings['PensNoPackages'] = 'Még nem érkezett PENS csomag.';
 

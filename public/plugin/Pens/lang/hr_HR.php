@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Omogućuje podršku za standard razmjene PENS paketa. Preferirani krajnja točka: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Ova stranica prikazuje pakete primljene na PENS krajnjoj točki u Chamilo 2.';
+$strings['PensAdminIntro'] = 'Ova stranica prikazuje pakete primljene na PENS krajnjoj točki u LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Natrag na dodatke';
 $strings['PensNoPackages'] = 'Još uvijek nije primljen nijedan PENS paket.';
 

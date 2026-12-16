@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Dto\Gradebook;
+namespace LiveLMS\CoreBundle\Dto\Gradebook;
 
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 

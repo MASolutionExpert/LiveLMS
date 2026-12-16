@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class CourseDirectLinkTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testEnrolledLearnerIsRedirectedToBaseCourse(): void
     {
@@ -55,9 +55,9 @@ final class CourseDirectLinkTest extends WebTestCase
         self::bootKernel();
         $router = self::getContainer()->get('router');
 
-        self::assertSame('chamilo_core_course_direct', $router->match('/course/13')['_route']);
-        self::assertSame('chamilo_core_course_home', $router->match('/course/13/home')['_route']);
-        self::assertSame('chamilo_core_course_about', $router->match('/course/13/about')['_route']);
-        self::assertSame('chamilo_core_course_search_templates', $router->match('/course/search_templates')['_route']);
+        self::assertSame('livelms_core_course_direct', $router->match('/course/13')['_route']);
+        self::assertSame('livelms_core_course_home', $router->match('/course/13/home')['_route']);
+        self::assertSame('livelms_core_course_about', $router->match('/course/13/about')['_route']);
+        self::assertSame('livelms_core_course_search_templates', $router->match('/course/search_templates')['_route']);
     }
 }

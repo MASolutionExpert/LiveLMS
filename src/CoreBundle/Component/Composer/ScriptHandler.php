@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Composer;
+namespace LiveLMS\CoreBundle\Component\Composer;
 
 class ScriptHandler
 {
@@ -78,12 +78,12 @@ class ScriptHandler
             : $config."[core]\n\thooksPath = tests/scripts/git-hooks\n";
 
         if (false === file_put_contents($configFile, $config)) {
-            echo "Chamilo: could not enable git hooks. Run \"git config core.hooksPath tests/scripts/git-hooks\" manually.\n";
+            echo "LiveLMS: could not enable git hooks. Run \"git config core.hooksPath tests/scripts/git-hooks\" manually.\n";
 
             return;
         }
 
-        echo "Chamilo: git hooks enabled (core.hooksPath=tests/scripts/git-hooks).\n";
+        echo "LiveLMS: git hooks enabled (core.hooksPath=tests/scripts/git-hooks).\n";
     }
 
     /**

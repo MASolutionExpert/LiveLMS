@@ -2,31 +2,31 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\TrackEExerciseConfirmation;
-use Chamilo\CoreBundle\Entity\TrackEHotspot;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Helpers\DelineationThresholds;
-use Chamilo\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CQuizCategory;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestionCategory;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\TrackEExerciseConfirmation;
+use LiveLMS\CoreBundle\Entity\TrackEHotspot;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Helpers\DelineationThresholds;
+use LiveLMS\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CQuizCategory;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestionCategory;
+use LiveLMSSession as Session;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 
@@ -4801,7 +4801,7 @@ class Exercise
 
                     break;
                 case HOT_SPOT_ORDER:
-                    // @todo never added to chamilo
+                    // @todo never added to LiveLMS
                     // for hotspot with fixed order
                     $studentChoice = $choice['order'][$answerId];
                     if ($studentChoice == $answerId) {
@@ -5633,11 +5633,11 @@ class Exercise
             error_log('-- End answer loop --');
         }
 
-        if (MATCHING === $answerType && \Chamilo\CoreBundle\Service\Exercise\SelectWordsQuestion::MARKER === $objQuestionTmp->extra) {
+        if (MATCHING === $answerType && \LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion::MARKER === $objQuestionTmp->extra) {
             $choices = $from_database
                 ? array_column($this->getTrackedAttemptRows($exeId, $questionId), 'answer', 'position')
                 : (array) $choice;
-            $questionScore = \Chamilo\CoreBundle\Service\Exercise\SelectWordsQuestion::score(
+            $questionScore = \LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion::score(
                 $this->getQuestionAnswerRows($questionId),
                 $choices,
                 (float) $questionWeighting
@@ -10686,7 +10686,7 @@ class Exercise
 
         $labels = json_encode($labels);
 
-        $colorList = ChamiloHelper::getColorPalette(true, true);
+        $colorList = LiveLMSHelper::getColorPalette(true, true);
 
         $dataSetToJson = [];
         $counter = 0;

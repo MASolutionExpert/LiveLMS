@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\TrackECourseAccessRepository;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\TrackECourseAccessRepository;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Tracking;
 

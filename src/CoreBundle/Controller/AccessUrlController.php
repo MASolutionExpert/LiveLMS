@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use ApiPlatform\Metadata\IriConverterInterface;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlScopeHelper;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -56,7 +56,7 @@ class AccessUrlController extends AbstractController
     }
 
     #[IsGranted('ROLE_GLOBAL_ADMIN')]
-    #[Route('/users/import', name: 'chamilo_core_access_url_users_import', methods: ['GET', 'POST'])]
+    #[Route('/users/import', name: 'livelms_core_access_url_users_import', methods: ['GET', 'POST'])]
     public function importUsers(Request $request): Response
     {
         $report = [];
@@ -131,14 +131,14 @@ class AccessUrlController extends AbstractController
             $this->em->flush();
         }
 
-        return $this->render('@ChamiloCore/AccessUrl/import_users.html.twig', [
+        return $this->render('@LiveLMSCore/AccessUrl/import_users.html.twig', [
             'report' => $report,
             'title' => $this->translator->trans('Assign users to URLs from CSV'),
         ]);
     }
 
     #[IsGranted('ROLE_GLOBAL_ADMIN')]
-    #[Route('/users/remove', name: 'chamilo_core_access_url_users_remove', methods: ['GET', 'POST'])]
+    #[Route('/users/remove', name: 'livelms_core_access_url_users_remove', methods: ['GET', 'POST'])]
     public function removeUsers(Request $request): Response
     {
         $report = [];
@@ -201,7 +201,7 @@ class AccessUrlController extends AbstractController
             $this->em->flush();
         }
 
-        return $this->render('@ChamiloCore/AccessUrl/remove_users.html.twig', [
+        return $this->render('@LiveLMSCore/AccessUrl/remove_users.html.twig', [
             'report' => $report,
             'title' => $this->translator->trans('Remove users from URLs with a CSV file'),
         ]);

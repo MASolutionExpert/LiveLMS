@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Twig;
+namespace LiveLMS\Tests\CoreBundle\Twig;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -24,7 +24,7 @@ use Twig\Environment;
  */
 final class UserBoxMacroEscapingTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testUserDataIsEscapedInTheReportingUserBox(): void
     {
@@ -47,7 +47,7 @@ final class UserBoxMacroEscapingTest extends AbstractApiTest
         /** @var Environment $twig */
         $twig = self::getContainer()->get('twig');
         $html = $twig->createTemplate(
-            "{% import '@ChamiloCore/Macros/box.html.twig' as display %}{{ display.reporting_user_box_v2(user) }}"
+            "{% import '@LiveLMSCore/Macros/box.html.twig' as display %}{{ display.reporting_user_box_v2(user) }}"
         )->render(['user' => $user]);
 
         $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $html, 'The name is shown, escaped.');
@@ -80,7 +80,7 @@ final class UserBoxMacroEscapingTest extends AbstractApiTest
         /** @var Environment $twig */
         $twig = self::getContainer()->get('twig');
         $html = $twig->createTemplate(
-            "{% import '@ChamiloCore/Macros/box.html.twig' as display %}{{ display.reporting_user_details(user) }}"
+            "{% import '@LiveLMSCore/Macros/box.html.twig' as display %}{{ display.reporting_user_details(user) }}"
         )->render(['user' => $user]);
 
         $this->assertStringContainsString('&lt;img src=x onerror=alert(4)&gt;', $html, 'The phone is shown, escaped.');

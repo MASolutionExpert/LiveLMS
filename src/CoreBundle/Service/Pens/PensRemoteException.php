@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Pens;
+namespace LiveLMS\CoreBundle\Service\Pens;
 
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;

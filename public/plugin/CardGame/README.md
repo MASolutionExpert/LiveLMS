@@ -1,4 +1,4 @@
-Card reveal game Chamilo plugin
+Card reveal game LiveLMS plugin
 ===============================
 
 This plugin adds a small daily card reveal widget to encourage users to return
@@ -21,7 +21,7 @@ Recommended C2 behavior
 - In C2, the recommended integration is through the **`pre_footer`** plugin
   region.
 - The launcher is intentionally layout-independent, so it does not rely on the
-  old Chamilo 1 sidebar or avatar DOM.
+  old LiveLMS 1 sidebar or avatar DOM.
 - The preferred place to expose it is the authenticated user home/dashboard.
 
 Current behavior
@@ -35,5 +35,5 @@ Current behavior
 Migration notes
 ---------------
 
-This C2-oriented version adapts the original Chamilo 1 plugin behavior to a
+This C2-oriented version adapts the original LiveLMS 1 plugin behavior to a
 floating launcher + modal approach, which is more stable in modern C2 layouts.

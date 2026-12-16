@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Course;
 
 ob_start();
 $cidReset = true;

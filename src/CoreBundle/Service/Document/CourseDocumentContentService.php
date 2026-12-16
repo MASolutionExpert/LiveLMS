@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Document;
+namespace LiveLMS\CoreBundle\Service\Document;
 
-use Chamilo\CoreBundle\Cache\DocumentListCacheInvalidator;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Helpers\ResourceHelper;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\Html\TranslateHtmlLanguageService;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Cache\DocumentListCacheInvalidator;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Helpers\ResourceHelper;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Html\TranslateHtmlLanguageService;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use RuntimeException;
 use Security;
 use Throwable;
@@ -112,7 +112,7 @@ final readonly class CourseDocumentContentService
      * Whether a non-folder document already exists with this exact title in
      * the given base-course folder (same "belongs to this course" scoping as
      * resolveDocument/list_documents). Used to reject duplicate document names
-     * before creation — Chamilo allows same-named files in the legacy UI, but
+     * before creation — LiveLMS allows same-named files in the legacy UI, but
      * MCP-created documents must be unambiguous for later title-based lookups.
      */
     public function titleExistsInParentFolder(
@@ -311,7 +311,7 @@ final readonly class CourseDocumentContentService
     public function sanitizeHtml(string $content): string
     {
         if (!class_exists(Security::class)) {
-            throw new RuntimeException('The Chamilo HTML security service is unavailable.');
+            throw new RuntimeException('The LiveLMS HTML security service is unavailable.');
         }
 
         if (\defined('COURSEMANAGERLOWSECURITY')) {
@@ -333,7 +333,7 @@ final readonly class CourseDocumentContentService
 
         $resolved = $this->languageRepository->findOneAvailableByTitleOrCode($language);
         if (!$resolved instanceof Language) {
-            throw new InvalidArgumentException(\sprintf('Unknown language "%s". Provide a language name (e.g. "Spanish") or an existing Chamilo language code (e.g. "es").', $language));
+            throw new InvalidArgumentException(\sprintf('Unknown language "%s". Provide a language name (e.g. "Spanish") or an existing LiveLMS language code (e.g. "es").', $language));
         }
 
         return $this->translateHtmlLanguageService->normalizeLanguageCode((string) $resolved->getIsocode());

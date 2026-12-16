@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRegressionFixtureQuestionFactory;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRegressionTopicContentApplicator;
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRegressionTopicContentParser;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRegressionFixtureQuestionFactory;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRegressionTopicContentApplicator;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRegressionTopicContentParser;
 use PHPUnit\Framework\TestCase;
 
 use const JSON_THROW_ON_ERROR;

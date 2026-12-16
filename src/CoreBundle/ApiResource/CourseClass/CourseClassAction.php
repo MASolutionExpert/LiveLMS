@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseClass;
+namespace LiveLMS\CoreBundle\ApiResource\CourseClass;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\CourseClass\CourseClassActionProcessor;
+use LiveLMS\CoreBundle\State\CourseClass\CourseClassActionProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

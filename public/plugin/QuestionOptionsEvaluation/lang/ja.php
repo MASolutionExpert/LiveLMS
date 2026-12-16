@@ -16,5 +16,5 @@ $strings['Formula3'] = '成功 - 失敗 / 3';
 $strings['QuestionsEvaluated'] = '評価済み質問';
 $strings['RecalculateQuestionScores'] = '質問スコアの再計算';
 $strings['FormulaSavedForExerciseX'] = '演習「%s」の式を保存しました。';
-$strings['NoFormulaHelp'] = 'このテストではChamiloのデフォルト採点動作を保持します。';
+$strings['NoFormulaHelp'] = 'このテストではLiveLMSのデフォルト採点動作を保持します。';
 $strings['enable'] = '有効';

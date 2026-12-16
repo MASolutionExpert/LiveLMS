@@ -19,7 +19,7 @@ Encore.setOutputPath("public/build/")
 // Desktop build notifications are optional. Keep them disabled by default
 // because webpack-notifier pulls node-notifier, which is not compatible with
 // the ESM-only uuid package on newer Node.js versions and breaks the build.
-if (process.env.CHAMILO_WEBPACK_NOTIFICATIONS === "1") {
+if (process.env.LIVELMS_WEBPACK_NOTIFICATIONS === "1") {
   Encore.enableBuildNotifications()
 }
 
@@ -260,7 +260,7 @@ const config = Encore.getWebpackConfig()
 // when multiple bundles are loaded on the same page.
 config.output = config.output || {}
 config.output.uniqueName = "chamilo"
-config.output.chunkLoadingGlobal = "webpackChunkChamilo"
+config.output.chunkLoadingGlobal = "webpackChunkLiveLMS"
 
 // Keep production compilation safe on the 4 GB single-node deployment target.
 // A single compilation worker and non-parallel minifiers avoid a multi-gigabyte

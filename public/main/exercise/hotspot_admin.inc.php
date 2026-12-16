@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Helpers\DelineationThresholds;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Helpers\DelineationThresholds;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMSSession as Session;
 
 /**
  * This script allows to manage answers. It is included from the
@@ -1102,8 +1102,8 @@ if (isset($modifyAnswers)) {
         $(function () {
             var hotspotCidReqQueryParams = <?php echo json_encode(api_get_cidreq(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT); ?>;
 
-            window.chamiloCidReq = window.chamiloCidReq || {};
-            window.chamiloCidReq.queryParams = hotspotCidReqQueryParams;
+            window.livelmsCidReq = window.livelmsCidReq || {};
+            window.livelmsCidReq.queryParams = hotspotCidReqQueryParams;
 
             <?php if (HOT_SPOT_DELINEATION == $answerType) {
             ?>

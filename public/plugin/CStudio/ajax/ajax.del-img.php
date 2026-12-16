@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @version 18/05/2024
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 ini_set('display_errors', 0);
 ini_set('display_startup_errors', 0);

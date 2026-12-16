@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Career as CareerEntity;
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Entity\Career as CareerEntity;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 use Fhaculty\Graph\Graph;
 use Fhaculty\Graph\Vertex;
 

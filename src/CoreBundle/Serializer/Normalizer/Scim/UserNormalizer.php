@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Serializer\Normalizer\Scim;
+namespace LiveLMS\CoreBundle\Serializer\Normalizer\Scim;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\NameConventionHelper;
-use Chamilo\CoreBundle\Helpers\ScimHelper;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\NameConventionHelper;
+use LiveLMS\CoreBundle\Helpers\ScimHelper;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;

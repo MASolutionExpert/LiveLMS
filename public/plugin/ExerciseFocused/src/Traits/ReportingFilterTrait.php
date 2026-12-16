@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Traits;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Traits;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
 use Database;
 use Display;
 use Exception;

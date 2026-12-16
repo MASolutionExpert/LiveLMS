@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Psr\Log\LoggerInterface;
 use Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -22,7 +22,7 @@ class MyServicesController extends AbstractController
         private readonly LoggerInterface $logger,
     ) {}
 
-    #[Route('/my-services-data', name: 'chamilo_core_my_services_data', methods: ['GET'])]
+    #[Route('/my-services-data', name: 'livelms_core_my_services_data', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
     public function data(): JsonResponse
     {

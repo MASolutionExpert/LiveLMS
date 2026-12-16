@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security\Upload;
+namespace LiveLMS\Tests\CoreBundle\Security\Upload;
 
-use Chamilo\CoreBundle\Security\Upload\ClamAvScanner;
+use LiveLMS\CoreBundle\Security\Upload\ClamAvScanner;
 use PHPUnit\Framework\TestCase;
 
 final class ClamAvScannerTest extends TestCase
@@ -19,7 +19,7 @@ final class ClamAvScannerTest extends TestCase
         try {
             fwrite($stream, 'Plain test content');
             rewind($stream);
-            $scanner = new ClamAvScanner('unix:///nonexistent-chamilo-antivirus/clamd.sock', 1, 1024);
+            $scanner = new ClamAvScanner('unix:///nonexistent-livelms-antivirus/clamd.sock', 1, 1024);
             self::assertSame('error', $scanner->scan($stream)['status']);
         } finally {
             fclose($stream);
@@ -39,7 +39,7 @@ final class ClamAvScannerTest extends TestCase
         try {
             fwrite($stream, '12345');
             rewind($stream);
-            $scanner = new ClamAvScanner('unix:///nonexistent-chamilo-antivirus/clamd.sock', 1, 4);
+            $scanner = new ClamAvScanner('unix:///nonexistent-livelms-antivirus/clamd.sock', 1, 4);
             $result = $scanner->scan($stream);
             self::assertSame('error', $result['status']);
             self::assertSame(5, $result['size']);

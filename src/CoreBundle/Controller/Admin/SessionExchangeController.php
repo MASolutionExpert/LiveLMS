@@ -4,32 +4,32 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionCategory;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionResubscriptionEvent;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\Admin\CourseCsvImportService;
-use Chamilo\CoreBundle\Service\Admin\SessionExchangeFile;
-use Chamilo\CoreBundle\Service\Admin\UserImportService;
 use CourseCategory;
 use CourseManager;
 use DateTimeInterface;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionCategory;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionResubscriptionEvent;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Admin\CourseCsvImportService;
+use LiveLMS\CoreBundle\Service\Admin\SessionExchangeFile;
+use LiveLMS\CoreBundle\Service\Admin\UserImportService;
 use Psr\Log\LoggerInterface;
 use Resubscription;
 use RuntimeException;
@@ -91,7 +91,7 @@ final class SessionExchangeController extends AbstractController
             return $this->response(['error' => 'No data to export'], 422);
         }
         // Use a private temporary file, not the public legacy archive directory.
-        $path = tempnam(sys_get_temp_dir(), 'chamilo-session-export-');
+        $path = tempnam(sys_get_temp_dir(), 'livelms-session-export-');
         if (false === $path) {
             throw new RuntimeException('Unable to create temporary export file.');
         }
@@ -204,7 +204,7 @@ final class SessionExchangeController extends AbstractController
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
         $acquire = static fn (string $scope): bool => $lock->acquire($scope);
-        if (!$acquire('chamilo:session-exchange')) {
+        if (!$acquire('livelms:session-exchange')) {
             return $this->response(['error' => 'Another session enrollment is in progress. Please try again later.'], 409);
         }
         $resourceWritesStarted = false;
@@ -214,12 +214,12 @@ final class SessionExchangeController extends AbstractController
         try {
             $allowUpdate = '1' === $update || $options['overwrite'];
             if ([] !== $document['users'] || [] !== $document['courses']) {
-                if (!$acquire('chamilo:course-csv-import')) {
+                if (!$acquire('livelms:course-csv-import')) {
                     return $this->response(['error' => 'Another course import is in progress. Please try again later.'], 409);
                 }
                 $resources = $this->planResources($document, $actor, $url, $allowUpdate);
                 foreach ($resources['sessionIds'] as $sessionId) {
-                    if (!$acquire('chamilo:session-enrollment:'.$sessionId)) {
+                    if (!$acquire('livelms:session-enrollment:'.$sessionId)) {
                         return $this->response(['error' => 'Another session enrollment is in progress. Please try again later.'], 409);
                     }
                     $lockedIds[$sessionId] = true;
@@ -235,7 +235,7 @@ final class SessionExchangeController extends AbstractController
                 if (isset($lockedIds[$id])) {
                     continue;
                 }
-                if (!$acquire('chamilo:session-enrollment:'.$id)) {
+                if (!$acquire('livelms:session-enrollment:'.$id)) {
                     if ($resourceWritesStarted) {
                         throw new InvalidArgumentException('Another session enrollment is in progress. Please try again later.');
                     }

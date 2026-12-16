@@ -82,7 +82,7 @@ function resolveParentResourceNode() {
   const qs = new URLSearchParams(window.location.search)
   const qv = Number(qs.get("parentResourceNode"))
   if (!Number.isNaN(qv) && qv > 0) return qv
-  const gv = Number(window?.chamilo?.course?.resourceNodeId)
+  const gv = Number(window?.livelms?.course?.resourceNodeId)
   if (!Number.isNaN(gv) && gv > 0) return gv
   return null
 }

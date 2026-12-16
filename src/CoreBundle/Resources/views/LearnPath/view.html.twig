@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/no_layout.html.twig' %}
+{% extends '@LiveLMSCore/Layout/no_layout.html.twig' %}
 
 {% set lp_view = true %}
 
@@ -156,7 +156,7 @@
 
                         <div id="toc_id" class="scorm-body" name="toc_name">
                             <div id="flag-mobile" class="visible-xs-block" aria-hidden="true"></div>
-                            {% include '@ChamiloCore/LearnPath/scorm_list.html.twig' %}
+                            {% include '@LiveLMSCore/LearnPath/scorm_list.html.twig' %}
                         </div>
                     </div>
                 </div>
@@ -185,7 +185,7 @@
                             </div>
                         </div>
 
-                        {% include '@ChamiloCore/LearnPath/menubar.html.twig' %}
+                        {% include '@LiveLMSCore/LearnPath/menubar.html.twig' %}
 
                         <div id="tab-iframe" class="auto tab-content min-h-0 flex-1 overflow-hidden bg-white p-0">
                             <div role="tabpanel" id="lp-view-content" class="h-full min-h-0 overflow-hidden">
@@ -1631,7 +1631,7 @@
                 }
               }
 
-              // If direction, first resolve it from TOC order (best for Chamilo LP).
+              // If direction, first resolve it from TOC order (best for LiveLMS LP).
               if (isDirection && (target === "next" || target === "previous")) {
                 var tocResolved = resolveDirectionToId(target, currentItemId);
                 if (tocResolved > 0 && tocResolved !== currentItemId) {
@@ -1687,7 +1687,7 @@
             }
 
             /* -----------------------------------------------------------
-             * Deterministic bindings for Next/Previous (Chamilo LP safe)
+             * Deterministic bindings for Next/Previous (LiveLMS LP safe)
              * ----------------------------------------------------------- */
             function bindPrimaryNavButtons() {
               var $prev = $("#scorm-previous");
@@ -1861,7 +1861,7 @@
               }
             }
 
-            // Bind primary next/prev always (safe for Chamilo LP + SCORM)
+            // Bind primary next/prev always (safe for LiveLMS LP + SCORM)
             bindPrimaryNavButtons();
             setTimeout(bindPrimaryNavButtons, 200);
             setTimeout(bindPrimaryNavButtons, 600);

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Admin;
+namespace LiveLMS\CoreBundle\Service\Admin;
 
 use InvalidArgumentException;
 use JsonException;
@@ -26,7 +26,7 @@ final readonly class UserImportJobCodec
         if ('' === $secret) {
             throw new RuntimeException('A non-empty application secret is required.');
         }
-        $this->key = hash_hmac('sha256', 'chamilo.admin.user-import.v1', $secret, true);
+        $this->key = hash_hmac('sha256', 'livelms.admin.user-import.v1', $secret, true);
     }
 
     /**

@@ -2,7 +2,7 @@
 
 {% if resource.resourceNode.firstResourceFile %}
     <a class="btn btn--success"
-       href="{{ url('chamilo_core_resource_view', {
+       href="{{ url('livelms_core_resource_view', {
            'id': resource.resourceNode.id,
            'type' : type,
            'tool' : tool,
@@ -31,7 +31,7 @@
 {% endif %}
 
 {% if is_granted('DELETE', resource.resourceNode) %}
-    <a class="btn btn--danger" href="{{ url('chamilo_core_resource_delete', {
+    <a class="btn btn--danger" href="{{ url('livelms_core_resource_delete', {
         'id': resource.resourceNode.id,
         'cid': course.id,
         'sid': session.id,

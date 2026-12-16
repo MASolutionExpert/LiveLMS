@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Geocoding;
+namespace LiveLMS\CoreBundle\Service\Geocoding;
 
 use RuntimeException;
 use Symfony\Component\HttpKernel\KernelInterface;

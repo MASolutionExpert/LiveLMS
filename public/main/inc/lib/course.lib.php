@@ -2,41 +2,41 @@
 
 /* For licensing terms, see /license.txt*/
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField as EntityExtraField;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseCreatedEvent;
-use Chamilo\CoreBundle\Event\CourseDeletedEvent;
-use Chamilo\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilterApplier;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CoreBundle\Helpers\GridFilterApplier;
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
-use Chamilo\CoreBundle\Search\Xapian\XapianIndexService;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CGroup;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField as EntityExtraField;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseCreatedEvent;
+use LiveLMS\CoreBundle\Event\CourseDeletedEvent;
+use LiveLMS\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilterApplier;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilterApplier;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
+use LiveLMS\CoreBundle\Search\Xapian\XapianIndexService;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMSSession as Session;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -45,7 +45,7 @@ use Doctrine\ORM\QueryBuilder as OrmQueryBuilder;
 /**
  * Class CourseManager.
  *
- * This is the course library for Chamilo.
+ * This is the course library for LiveLMS.
  *
  * All main course functions should be placed here.
  *
@@ -486,7 +486,7 @@ class CourseManager
             if (is_null($course)) {
                 return false;
             }
-            /** @var Chamilo\CoreBundle\Entity\User $user */
+            /** @var LiveLMS\CoreBundle\Entity\User $user */
             foreach (Container::getUserRepository()->matching(
                 Criteria::create()->where(Criteria::expr()->in('id', $userList))
             ) as $user) {
@@ -1244,7 +1244,7 @@ class CourseManager
      */
     public static function getUsersForCourseInformation(int $courseId, ?int $accessUrlId = null): array
     {
-        return \Chamilo\CoreBundle\Helpers\AdminPageQueryHelper::getUsersForCourseInformation(Database::getManager(), $courseId, $accessUrlId);
+        return \LiveLMS\CoreBundle\Helpers\AdminPageQueryHelper::getUsersForCourseInformation(Database::getManager(), $courseId, $accessUrlId);
     }
 
     /**
@@ -2959,13 +2959,13 @@ class CourseManager
 
         $dql = '
         SELECT DISTINCT rf
-          FROM Chamilo\\CoreBundle\\Entity\\ResourceFile rf
+          FROM LiveLMS\\CoreBundle\\Entity\\ResourceFile rf
           JOIN rf."resourceNode" rn
           JOIN rn."resourceLinks" rl
          WHERE rl.course = :course
            AND NOT EXISTS (
                 SELECT 1
-                  FROM Chamilo\\CoreBundle\\Entity\\ResourceLink rl2
+                  FROM LiveLMS\\CoreBundle\\Entity\\ResourceLink rl2
                  WHERE rl2."resourceNode" = rn
                    AND rl2.course != :course
            )
@@ -4634,7 +4634,7 @@ class CourseManager
             $objUser = api_get_user_entity($user_id);
             $objCourse = api_get_course_entity($course['real_id']);
             $objSession = api_get_session_entity($session_id);
-            $skill = $em->getRepository(\Chamilo\CoreBundle\Entity\Skill::class)->getLastByUser($objUser, $objCourse, $objSession);
+            $skill = $em->getRepository(\LiveLMS\CoreBundle\Entity\Skill::class)->getLastByUser($objUser, $objCourse, $objSession);
 
             $output['skill'] = null;
             if ($skill) {
@@ -5467,7 +5467,7 @@ class CourseManager
     /**
      * Validates a submitted course registration password.
      *
-     * Current Chamilo 2 course settings persist the value as entered, while
+     * Current LiveLMS 2 course settings persist the value as entered, while
      * upgraded courses can still contain the historical SHA-1 representation.
      */
     public static function verifyRegistrationCode(string $submittedCode, ?string $storedCode): bool
@@ -5841,8 +5841,8 @@ class CourseManager
     {
         $settingList = self::getCourseSettingVariables($appPlugin);
 
-        $policyManager = \Chamilo\CoreBundle\Framework\Container::$container->get(
-            \Chamilo\CoreBundle\Settings\CourseSettingPolicyManager::class
+        $policyManager = \LiveLMS\CoreBundle\Framework\Container::$container->get(
+            \LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager::class
         );
         if (!$policyManager->isEditable((string) $variable)) {
             return false;
@@ -6611,7 +6611,7 @@ class CourseManager
      * Direct course link see #5299.
      *
      * You can send to your students an URL like this
-     * http://chamilodev.beeznest.com/main/auth/inscription.php?c=ABC&e=3
+     * https://livelms.local/main/auth/inscription.php?c=ABC&e=3
      * Where "c" is the course code and "e" is the exercise Id, after a successful
      * registration the user will be sent to the course or exercise
      *

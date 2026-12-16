@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Controller;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Controller;
 
-use Chamilo\PluginBundle\ExerciseFocused\Traits\ReportingFilterTrait;
+use LiveLMS\PluginBundle\ExerciseFocused\Traits\ReportingFilterTrait;
 use Display;
 use Symfony\Component\HttpFoundation\Response;
 

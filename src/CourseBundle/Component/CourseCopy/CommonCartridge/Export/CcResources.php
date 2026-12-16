@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIResource;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIResource;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
 use DOMElement;
 use Exception;
 

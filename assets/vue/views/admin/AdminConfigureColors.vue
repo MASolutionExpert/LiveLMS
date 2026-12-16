@@ -16,7 +16,7 @@ const { t } = useI18n()
 const platformConfigStore = usePlatformConfig()
 const { visualTheme } = storeToRefs(platformConfigStore)
 
-const DEFAULT_THEME = "chamilo"
+const DEFAULT_THEME = "livelms"
 const effectiveSlug = computed(() => visualTheme.value || DEFAULT_THEME)
 const showDefaultWarning = computed(() => effectiveSlug.value === DEFAULT_THEME)
 
@@ -36,7 +36,7 @@ function goBranding() {
     id="top"
     class="admin-colors"
   >
-    <SectionHeader :title="t('Configure Chamilo colors')">
+    <SectionHeader :title="t('Configure LiveLMS colors')">
       <BaseButton
         :label="t('Go to branding (logos)')"
         icon="customize"
@@ -66,7 +66,7 @@ function goBranding() {
       >
         {{
           t(
-            "You are modifying logos for the default visual theme “chamilo”. Consider creating/using a custom visual theme to avoid overriding defaults.",
+            "You are modifying logos for the default visual theme “LiveLMS”. Consider creating/using a custom visual theme to avoid overriding defaults.",
           )
         }}
       </div>

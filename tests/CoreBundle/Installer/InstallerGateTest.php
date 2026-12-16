@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Installer;
+namespace LiveLMS\Tests\CoreBundle\Installer;
 
-use Chamilo\CoreBundle\Installer\InstallerGate;
-use Chamilo\CoreBundle\Installer\InstallerState;
 use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\DefaultSchemaManagerFactory;
+use LiveLMS\CoreBundle\Installer\InstallerGate;
+use LiveLMS\CoreBundle\Installer\InstallerState;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -31,11 +31,13 @@ use PHPUnit\Framework\TestCase;
 final class InstallerGateTest extends TestCase
 {
     private const array MIGRATIONS = [
-        'Chamilo\CoreBundle\Migrations\Schema\V310\Version20261216000000',
-        'Chamilo\CoreBundle\Migrations\Schema\V320\Version20261217000000',
+        'LiveLMS\CoreBundle\Migrations\Schema\V310\Version20261216000000',
+        'LiveLMS\CoreBundle\Migrations\Schema\V320\Version20261217000000',
     ];
 
-    /** @var list<array{connection: Connection, schema: string}> */
+    /**
+     * @var list<array{connection: Connection, schema: string}>
+     */
     private array $testConnections = [];
 
     protected function tearDown(): void
@@ -53,7 +55,7 @@ final class InstallerGateTest extends TestCase
 
     /**
      * Without .env the code tree was never configured, so the wizard must answer.
-     * This is the 1.11.x upgrade, which unpacks Chamilo 3 into a new directory.
+     * This is the 1.11.x upgrade, which unpacks LiveLMS 3 into a new directory.
      */
     public function testNoEnvFileAllowsTheWizard(): void
     {
@@ -130,7 +132,7 @@ final class InstallerGateTest extends TestCase
      */
     public function testTheFlagFileIsReadFromTheGivenDirectory(): void
     {
-        $projectDir = sys_get_temp_dir().'/chamilo-upgrade-flag-'.uniqid('', true);
+        $projectDir = sys_get_temp_dir().'/livelms-upgrade-flag-'.uniqid('', true);
         mkdir($projectDir, 0o777, true);
 
         $this->assertFalse(InstallerGate::isUpgradeAuthorised($projectDir));
@@ -206,7 +208,9 @@ final class InstallerGateTest extends TestCase
         );
     }
 
-    /** A populated legacy schema without the current resource tables is rejected. */
+    /**
+     * A populated legacy schema without the current resource tables is rejected.
+     */
     public function testLegacyDatabaseSchemaIsRejected(): void
     {
         $state = InstallerGate::resolve(true, true, $this->legacyDatabase(), self::MIGRATIONS);
@@ -322,7 +326,9 @@ final class InstallerGateTest extends TestCase
         $this->assertFalse(InstallerGate::hasPendingMigrations($connection, self::MIGRATIONS));
     }
 
-    /** A legacy settings_current table is detected so the installer can block it, not overwrite it. */
+    /**
+     * A legacy settings_current table is detected so the installer can block it, not overwrite it.
+     */
     public function testLegacySettingsCurrentTableIsDetectedAsAnExistingDatabase(): void
     {
         $connection = $this->connection();
@@ -352,17 +358,17 @@ final class InstallerGateTest extends TestCase
      */
     public function testMigrationsAreListedAsClassNames(): void
     {
-        $directory = sys_get_temp_dir().'/chamilo-installer-gate-'.uniqid('', true);
+        $directory = sys_get_temp_dir().'/livelms-installer-gate-'.uniqid('', true);
         mkdir($directory.'/V320', 0o777, true);
         touch($directory.'/V320/Version20261217000000.php');
         touch($directory.'/V320/NotAMigration.php');
 
         $migrations = InstallerGate::migrationsFromConfiguration(
-            ['migrations_paths' => ['Chamilo\CoreBundle\Migrations\Schema\V320' => 'V320']],
+            ['migrations_paths' => ['LiveLMS\CoreBundle\Migrations\Schema\V320' => 'V320']],
             $directory
         );
 
-        $this->assertSame(['Chamilo\CoreBundle\Migrations\Schema\V320\Version20261217000000'], $migrations);
+        $this->assertSame(['LiveLMS\CoreBundle\Migrations\Schema\V320\Version20261217000000'], $migrations);
 
         unlink($directory.'/V320/Version20261217000000.php');
         unlink($directory.'/V320/NotAMigration.php');
@@ -378,8 +384,8 @@ final class InstallerGateTest extends TestCase
             'driver' => 'pdo_pgsql',
             'host' => $_ENV['DATABASE_HOST'] ?? '/var/run/postgresql',
             'port' => (int) ($_ENV['DATABASE_PORT'] ?? 5432),
-            'dbname' => ($_ENV['DATABASE_NAME'] ?? 'chamilo').'_test'.($_ENV['TEST_TOKEN'] ?? ''),
-            'user' => $_ENV['DATABASE_USER'] ?? 'chamilo_app',
+            'dbname' => ($_ENV['DATABASE_NAME'] ?? 'livelms').'_test'.($_ENV['TEST_TOKEN'] ?? ''),
+            'user' => $_ENV['DATABASE_USER'] ?? 'livelms_app',
             'password' => $_ENV['DATABASE_PASSWORD'] ?? '',
             'serverVersion' => $_ENV['DATABASE_SERVER_VERSION'] ?? '18',
         ], $configuration);
@@ -406,7 +412,7 @@ final class InstallerGateTest extends TestCase
                 'driver' => 'pdo_pgsql',
                 'host' => '127.0.0.1',
                 'port' => 1,
-                'dbname' => 'chamilo',
+                'dbname' => 'livelms',
                 'user' => 'nobody',
                 'password' => '',
                 'serverVersion' => '14',
@@ -424,7 +430,7 @@ final class InstallerGateTest extends TestCase
     }
 
     /**
-     * An installed Chamilo 2.x or 3.x platform: configuration rows and the 2.x schema.
+     * An installed LiveLMS 2.x or 3.x platform: configuration rows and the 2.x schema.
      * resource_node has to be there, because the gate reads its absence as a 1.11.x
      * database whose whole migration history is pending.
      */
@@ -437,7 +443,9 @@ final class InstallerGateTest extends TestCase
         return $connection;
     }
 
-    /** A legacy-shaped database with current settings but no current resource schema. */
+    /**
+     * A legacy-shaped database with current settings but no current resource schema.
+     */
     private function legacyDatabase(): Connection
     {
         $connection = $this->connection();

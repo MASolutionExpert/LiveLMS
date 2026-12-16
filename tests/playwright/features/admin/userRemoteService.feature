@@ -1,5 +1,5 @@
 # The User Remote Services plugin adds its services to the left sidebar menu, through the
-# chamilo.event.sidebar_menu_build event that any plugin can listen to (SidebarMenuBuildEvent), and each
+# livelms.event.sidebar_menu_build event that any plugin can listen to (SidebarMenuBuildEvent), and each
 # service can be limited to some roles.
 #
 # Verified live before writing these steps:

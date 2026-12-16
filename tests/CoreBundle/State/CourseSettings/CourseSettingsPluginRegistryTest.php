@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\CourseSettings;
+namespace LiveLMS\Tests\CoreBundle\State\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CoreBundle\State\CourseSettings\CourseSettingsPluginInterface;
-use Chamilo\CoreBundle\State\CourseSettings\CourseSettingsPluginRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsPluginInterface;
+use LiveLMS\CoreBundle\State\CourseSettings\CourseSettingsPluginRegistry;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

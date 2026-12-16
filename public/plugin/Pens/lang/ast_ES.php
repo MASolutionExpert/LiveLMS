@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = "Ufierta sofitu pa l'estándar d'intercambiu de paquetes PENS. Puntu final preferíu: /plugin/pens/collect.";
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Esta páxina amosa los paquetes recibíos pol puntu final PENS en Chamilo 2.';
+$strings['PensAdminIntro'] = 'Esta páxina amosa los paquetes recibíos pol puntu final PENS en LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Volver a los plugins';
 $strings['PensNoPackages'] = "Encami n'algún paquete PENS recibíu encami.";
 

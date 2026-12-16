@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * This script contains the server part of the AJAX interaction process.

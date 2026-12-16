@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use InvalidArgumentException;
 use Symfony\Component\HttpClient\HttpClient;
 
@@ -17,7 +17,7 @@ final class EcsConnection
         if ($accessUrlId <= 0) {
             throw new InvalidArgumentException('Invalid ECS portal.');
         }
-        $prefix = 'CHAMILO_CAMPUSCONNECT_'.$accessUrlId.'_';
+        $prefix = 'LIVELMS_CAMPUSCONNECT_'.$accessUrlId.'_';
         $url = getenv($prefix.'URL');
         $username = getenv($prefix.'USERNAME');
         $password = getenv($prefix.'PASSWORD');

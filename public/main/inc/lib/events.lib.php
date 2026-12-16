@@ -2,27 +2,27 @@
 
 /* See license terms in /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\TrackEAccessComplete;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEAttemptQualify;
-use Chamilo\CoreBundle\Entity\TrackECourseAccess;
-use Chamilo\CoreBundle\Entity\TrackEDefault;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\TrackEHotspot;
-use Chamilo\CoreBundle\Entity\TrackELastaccess;
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpIvInteraction;
-use Chamilo\CourseBundle\Entity\CLpIvObjective;
-use Chamilo\CourseBundle\Entity\CLpView;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\TrackEAccessComplete;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEAttemptQualify;
+use LiveLMS\CoreBundle\Entity\TrackECourseAccess;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\TrackEHotspot;
+use LiveLMS\CoreBundle\Entity\TrackELastaccess;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpIvInteraction;
+use LiveLMS\CourseBundle\Entity\CLpIvObjective;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMSSession as Session;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Exception\NotSupported;
 use Doctrine\ORM\Exception\ORMException;
@@ -2186,7 +2186,7 @@ class Event
         }
 
         $logoutDate = api_get_utc_datetime();
-        $loginDate = ChamiloHelper::addOrSubTimeToDateTime(
+        $loginDate = LiveLMSHelper::addOrSubTimeToDateTime(
             $virtualTime,
             $logoutDate,
             false

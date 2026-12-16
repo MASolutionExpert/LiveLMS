@@ -13,8 +13,8 @@
 
   const blockedKeys = new Set(["c", "x", "v", "p", "s"])
   const blockedEvents = ["cut", "copy", "paste", "drop", "contextmenu"]
-  const tinyGuardKey = "__chamiloCopyPasteBlockerAttached"
-  const documentGuardKey = "__chamiloCopyPasteDocumentBlockerAttached"
+  const tinyGuardKey = "__livelmsCopyPasteBlockerAttached"
+  const documentGuardKey = "__livelmsCopyPasteDocumentBlockerAttached"
   const inputTypes = new Set(["insertFromPaste", "insertFromPasteAsQuotation", "insertFromDrop", "insertReplacementText"])
 
   let tinyPatchAttempts = 0
@@ -129,8 +129,8 @@
       try {
         const body = editor.getBody()
 
-        if (body && !body.__chamiloCopyPasteBodyBlockerAttached) {
-          body.__chamiloCopyPasteBodyBlockerAttached = true
+        if (body && !body.__livelmsCopyPasteBodyBlockerAttached) {
+          body.__livelmsCopyPasteBodyBlockerAttached = true
 
           blockedEvents.forEach(function (eventName) {
             body.addEventListener(
@@ -204,19 +204,19 @@
   }
 
   function patchTinyMceInit(tinymce) {
-    if (!tinymce || tinymce.__chamiloCopyPasteInitPatched || typeof tinymce.init !== "function") {
+    if (!tinymce || tinymce.__livelmsCopyPasteInitPatched || typeof tinymce.init !== "function") {
       return
     }
 
     const originalInit = tinymce.init.bind(tinymce)
-    tinymce.__chamiloCopyPasteInitPatched = true
+    tinymce.__livelmsCopyPasteInitPatched = true
 
     tinymce.init = function (config) {
       const currentSetup = config && typeof config.setup === "function" ? config.setup : null
       const nextConfig = Object.assign({}, config || {})
 
       nextConfig.paste_block_drop = true
-      nextConfig.chamiloEditorFeatures = Object.assign({}, nextConfig.chamiloEditorFeatures || {}, {
+      nextConfig.livelmsEditorFeatures = Object.assign({}, nextConfig.livelmsEditorFeatures || {}, {
         disableCopyPaste: true,
       })
 

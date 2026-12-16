@@ -1,6 +1,0 @@
-services:
-    phpcsfixer:
-        config_path: .php_cs
-    yamllint:
-        version: latest
-        config_path: .yamllint_config

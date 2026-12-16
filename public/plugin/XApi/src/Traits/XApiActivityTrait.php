@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\XApiSharedStatement;
+use LiveLMS\CoreBundle\Entity\XApiSharedStatement;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
 use Symfony\Component\Uid\Uuid;

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\FileExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\FileExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use DocumentManager;
 use Symfony\Component\Uid\Uuid;
 
@@ -21,7 +21,7 @@ use const ENT_SUBSTITUTE;
 use const PHP_EOL;
 
 /**
- * PageExport exports Chamilo intro HTML and root HTML documents as Moodle page activities.
+ * PageExport exports LiveLMS intro HTML and root HTML documents as Moodle page activities.
  */
 class PageExport extends ActivityExport
 {
@@ -250,7 +250,7 @@ class PageExport extends ActivityExport
                 'component' => 'mod_page',
                 'filearea' => 'content',
                 'itemid' => 0,
-                'filepath' => $this->buildPluginFileDirectoryFromChamiloDocumentPath($resolvedPath),
+                'filepath' => $this->buildPluginFileDirectoryFromLiveLMSDocumentPath($resolvedPath),
                 'documentpath' => 'document/'.ltrim($resolvedPath, '/'),
                 'filename' => $filename,
                 'userid' => $adminId,
@@ -285,7 +285,7 @@ class PageExport extends ActivityExport
                             'component' => 'mod_page',
                             'filearea' => 'content',
                             'itemid' => 0,
-                            'filepath' => $this->buildPluginFileDirectoryFromChamiloDocumentPath($resolvedPath),
+                            'filepath' => $this->buildPluginFileDirectoryFromLiveLMSDocumentPath($resolvedPath),
                             'documentpath' => 'document/'.ltrim($resolvedPath, '/'),
                             'filename' => $filename,
                             'userid' => $adminId,
@@ -415,17 +415,17 @@ class PageExport extends ActivityExport
             return $url;
         }
 
-        $documentPath = $this->resolveChamiloDocumentPathFromUrl($url);
+        $documentPath = $this->resolveLiveLMSDocumentPathFromUrl($url);
         if (null === $documentPath) {
             return $url;
         }
 
-        return '@@PLUGINFILE@@'.$this->buildPluginFilePathFromChamiloDocumentPath($documentPath);
+        return '@@PLUGINFILE@@'.$this->buildPluginFilePathFromLiveLMSDocumentPath($documentPath);
     }
 
-    private function buildPluginFileDirectoryFromChamiloDocumentPath(string $documentPath): string
+    private function buildPluginFileDirectoryFromLiveLMSDocumentPath(string $documentPath): string
     {
-        $relative = $this->stripChamiloDocumentPrefix($documentPath);
+        $relative = $this->stripLiveLMSDocumentPrefix($documentPath);
         $relative = ltrim(str_replace('\\', '/', $relative), '/');
 
         $dir = dirname($relative);
@@ -436,15 +436,15 @@ class PageExport extends ActivityExport
         return '/Documents/'.trim($dir, '/').'/';
     }
 
-    private function buildPluginFilePathFromChamiloDocumentPath(string $documentPath): string
+    private function buildPluginFilePathFromLiveLMSDocumentPath(string $documentPath): string
     {
-        $relative = $this->stripChamiloDocumentPrefix($documentPath);
+        $relative = $this->stripLiveLMSDocumentPrefix($documentPath);
         $relative = ltrim(str_replace('\\', '/', $relative), '/');
 
         return '/Documents/'.$relative;
     }
 
-    private function stripChamiloDocumentPrefix(string $path): string
+    private function stripLiveLMSDocumentPrefix(string $path): string
     {
         $path = str_replace('\\', '/', trim($path));
         $path = ltrim($path, '/');
@@ -480,7 +480,7 @@ class PageExport extends ActivityExport
         return false === $content ? '' : (string) $content;
     }
 
-    private function resolveChamiloDocumentPathFromUrl(string $url): ?string
+    private function resolveLiveLMSDocumentPathFromUrl(string $url): ?string
     {
         $url = trim($url);
         if ('' === $url) {
@@ -580,7 +580,7 @@ class PageExport extends ActivityExport
             }
         }
 
-        $documentPath = $this->resolveChamiloDocumentPathFromUrl($url);
+        $documentPath = $this->resolveLiveLMSDocumentPathFromUrl($url);
         if (null === $documentPath || '' === trim($documentPath)) {
             return null;
         }

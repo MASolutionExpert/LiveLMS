@@ -2,15 +2,15 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\GradebookCalculationMode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\GradebookCategoryGradeModelGuard;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\GradebookCalculationMode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\GradebookCategoryGradeModelGuard;
+use LiveLMSSession as Session;
 use Doctrine\ORM\QueryBuilder;
 
 /**
@@ -574,7 +574,7 @@ class Category implements GradebookItem
             $category->setSession(api_get_session_entity($this->session_id));
             $category->setGenerateCertificates($this->generateCertificates);
             if (!empty($this->grade_model_id)) {
-                $model = $em->getRepository(\Chamilo\CoreBundle\Entity\GradeModel::class)->find($this->grade_model_id);
+                $model = $em->getRepository(\LiveLMS\CoreBundle\Entity\GradeModel::class)->find($this->grade_model_id);
                 $category->setGradeModel($model);
             }
 
@@ -684,7 +684,7 @@ class Category implements GradebookItem
         $existingLinkCount = $category->getLinks()->count();
 
         if (!empty($this->grade_model_id)) {
-            $model = $em->getRepository(\Chamilo\CoreBundle\Entity\GradeModel::class)->find($this->grade_model_id);
+            $model = $em->getRepository(\LiveLMS\CoreBundle\Entity\GradeModel::class)->find($this->grade_model_id);
             $category->setGradeModel($model);
         }
 
@@ -2736,7 +2736,7 @@ class Category implements GradebookItem
     public static function findByCertificate($id)
     {
         $category = Database::getManager()
-            ->createQuery('SELECT c.catId FROM Chamilo\\CoreBundle\\Entity\\GradebookCertificate c WHERE c.id = :id')
+            ->createQuery('SELECT c.catId FROM LiveLMS\\CoreBundle\\Entity\\GradebookCertificate c WHERE c.id = :id')
             ->setParameters(['id' => $id])
             ->getOneOrNullResult();
 

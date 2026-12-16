@@ -2,32 +2,32 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\TrackECourseAccess;
-use Chamilo\CoreBundle\Entity\TrackEDownloads;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilterApplier;
-use Chamilo\CoreBundle\Helpers\GridReportOptionsApplier;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CoreBundle\Service\Reporting\AccessUrlReportScope;
-use Chamilo\CoreBundle\Service\Reporting\ReportSqlDialect;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\TrackECourseAccess;
+use LiveLMS\CoreBundle\Entity\TrackEDownloads;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilterApplier;
+use LiveLMS\CoreBundle\Helpers\GridReportOptionsApplier;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CoreBundle\Service\Reporting\AccessUrlReportScope;
+use LiveLMS\CoreBundle\Service\Reporting\ReportSqlDialect;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
+use LiveLMSSession as Session;
 use CpChart\Cache as pCache;
 use CpChart\Data as pData;
 use CpChart\Image as pImage;
@@ -3166,7 +3166,7 @@ class Tracking
                            as the SCORM 1.2 says that the value should always be between 0 and 100.
                         */
                         if (0 == $max_score || is_null($max_score) || '' == $max_score) {
-                            // Chamilo style
+                            // LiveLMS style
                             if ($use_max_score[$lp_id]) {
                                 $max_score = 100;
                             } else {
@@ -7055,8 +7055,8 @@ class Tracking
         return Database::getManager()
             ->createQuery('
                 SELECT csp
-                FROM ChamiloCourseBundleEntityCStudentPublication csp
-                INNER JOIN ChamiloCourseBundleEntityCItemProperty cip
+                FROM LiveLMSCourseBundleEntityCStudentPublication csp
+                INNER JOIN LiveLMSCourseBundleEntityCItemProperty cip
                     ON (
                         csp.iid = cip.ref AND
                         csp.session = cip.session AND
@@ -7701,7 +7701,7 @@ class Tracking
         }
 
         // 6. Agenda.
-        // Chamilo 2 stores the course/session context in resource_link, not in item_property.
+        // LiveLMS 2 stores the course/session context in resource_link, not in item_property.
         $originAgendaRows = self::getSessionResourceRows(
             $TBL_AGENDA,
             $TBL_RESOURCE_LINK,
@@ -7747,7 +7747,7 @@ class Tracking
         // 7. Forum. Not moved here.
 
         // 8. Student publications.
-        // Chamilo 2 assignments use resource_link for course/session visibility.
+        // LiveLMS 2 assignments use resource_link for course/session visibility.
         $originPublicationRows = self::getSessionResourceRows(
             $TBL_STUDENT_PUBLICATION,
             $TBL_RESOURCE_LINK,

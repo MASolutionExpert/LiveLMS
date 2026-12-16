@@ -29,7 +29,7 @@
  *
  * [kses strips evil scripts!]
  *
- * @package   chamilo.kses
+ * @package   livelms.kses
  * @copyright Ulf Harnhammar  {@link http://sourceforge.net/projects/kses}
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

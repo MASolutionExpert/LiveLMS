@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- https://docs.phpunit.de/en/12.5/configuration.html -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         backupGlobals="false"
+         colors="true"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory="var/cache/phpunit"
+         failOnDeprecation="true"
+>
+  <php>
+    <ini name="display_errors" value="1"/>
+    <ini name="error_reporting" value="-1"/>
+    <server name="APP_ENV" value="test" force="true"/>
+    <server name="SHELL_VERBOSITY" value="-1"/>
+    <!-- doctrine/deprecations stays silent unless told to trigger -->
+    <env name="DOCTRINE_DEPRECATIONS" value="trigger"/>
+  </php>
+
+  <testsuites>
+    <testsuite name="LiveLMS CI Regression">
+      <directory>tests/CoreBundle/Service/Update</directory>
+      <file>tests/CoreBundle/Database/PostgreSqlAdvisoryLockTest.php</file>
+      <file>tests/CoreBundle/Doctrine/CaseInsensitiveIdentityPostgreSqlTest.php</file>
+      <file>tests/CoreBundle/Doctrine/Schema/PostgreSqlSchemaListenerTest.php</file>
+      <file>tests/CoreBundle/Doctrine/Type/PostgreSqlNativeTypesTest.php</file>
+      <file>tests/CoreBundle/Helpers/ExtraFieldFlagSqlTest.php</file>
+      <file>tests/CoreBundle/Helpers/GradebookCategoryGradeModelGuardTest.php</file>
+      <file>tests/CoreBundle/Legacy/CourseManagerCharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/CourseManagerSubscriptionAndSettingTest.php</file>
+      <file>tests/CoreBundle/Legacy/ExtraFieldCharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/ExtraFieldFilterApplierTest.php</file>
+      <file>tests/CoreBundle/Legacy/ForumCharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/ForumTier2CharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/GradebookCategoryCharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/GradebookCategoryTier2CharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/PortableSqlTripwireTest.php</file>
+      <file>tests/CoreBundle/Legacy/W6AdminPagesQueriesTest.php</file>
+      <file>tests/CoreBundle/PostgreSqlPortabilityPinsTest.php</file>
+      <file>tests/CoreBundle/Repository/ExtraFieldRepositoryTest.php</file>
+      <file>tests/CoreBundle/Repository/ExtraFieldValuesRepositoryTest.php</file>
+      <file>tests/CoreBundle/Repository/SessionRepositoryTest.php</file>
+      <file>tests/CoreBundle/Service/Reporting/SessionTimeLimitTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumReplyVisibilityTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumReplyWordMinimumTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumSessionSharingTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumThreadContextTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumThreadGradingTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumThreadParticipationTest.php</file>
+      <file>tests/CoreBundle/State/Forum/ForumThreadPostsOrderTest.php</file>
+      <file>tests/CoreBundle/State/Survey/SurveyScoreAverageReportingTest.php</file>
+      <file>tests/CourseBundle/Api/CStudentPublicationUpdateSecurityTest.php</file>
+      <file>tests/CourseBundle/Entity/CSurveyAnswerTimestampsTest.php</file>
+      <file>tests/CourseBundle/Entity/CSurveyAnswerUpdatedAtPersistenceTest.php</file>
+      <file>tests/CourseBundle/Repository/CForumThreadRepositoryTest.php</file>
+      <file>tests/CourseBundle/Repository/CSurveyRepositoryTest.php</file>
+      <file>tests/CourseBundle/Settings/SettingsCourseManagerTest.php</file>
+      <file>tests/CoreBundle/Controller/ThemeControllerTest.php</file>
+      <file>tests/CoreBundle/Controller/ThemePageBackgroundTest.php</file>
+      <file>tests/CoreBundle/Command/UploadThemesToRemoteStorageCommandTest.php</file>
+      <file>tests/CoreBundle/Api/ColorThemeApiSecurityTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/SystemStatusFrankenphpMetricsTest.php</file>
+      <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
+      <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>
+      <file>tests/CoreBundle/EventSubscriber/InstallDbGuardSubscriberTest.php</file>
+      <file>tests/CoreBundle/Legacy/InstallerDatabaseSystemsTest.php</file>
+      <file>tests/CoreBundle/EventListener/CsrfProtectionListenerFunctionalTest.php</file>
+      <file>tests/CoreBundle/Twig/SettingsHelperTest.php</file>
+      <file>tests/CoreBundle/Legacy/ApiLibCharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/ApiLibTier2CharacterizationTest.php</file>
+      <file>tests/CoreBundle/Command/UpdateVueTranslationsTest.php</file>
+      <file>tests/CoreBundle/Controller/PersonalDataExportControllerTest.php</file>
+      <file>tests/CoreBundle/Service/PersonalDataExport/PersonalDataExportXmlWriterTest.php</file>
+      <file>tests/CourseBundle/Repository/CDocumentRepositoryTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/DocumentRootExportResolutionTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/LpExportResourceResolutionTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/CourseMetaImportTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/DocumentImportPathSanitizationTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/DocumentIndexPathResolutionTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/MoodleImportAssetPathTraversalTest.php</file>
+      <file>tests/CourseBundle/Component/CourseCopy/Moodle/WikiVersionCollectionNormalizerTest.php</file>
+    </testsuite>
+  </testsuites>
+
+  <extensions>
+    <bootstrap class="Symfony\Bridge\PhpUnit\SymfonyExtension"/>
+    <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension"/>
+    <bootstrap class="LiveLMS\Tests\ResetLegacySessionExtension"/>
+  </extensions>
+
+  <!--
+    Deprecations: a deprecation that the project code triggers or calls fails the run; one that a library
+    triggers inside another library does not. Known ones are recorded in the baseline; regenerate it with a
+    full run of bin/phpunit with the generate-baseline option and that path, never edit it by hand.
+
+    Deprecations knowingly deferred (they are in the baseline, wherever they fire):
+    - doctrine/collections 2.4, "Not enabling raw field value access": opting in breaks the generated ORM
+      proxies until PHP 8.4 native lazy objects are on. Remove once the minimum PHP is 8.4 and
+      Criteria::create(true) is passed everywhere.
+    - doctrine/orm 3.7, string sort directions: several hundred call sites in src/ and public/main/. Remove
+      once they pass SortDirection, and before doctrine/orm 4.0.
+    - api-platform/core 4.4, filters extending AbstractFilter (src/CoreBundle/Filter/). Remove once they are
+      migrated, and before api-platform/core 6.0.
+  -->
+  <source baseline="tests/phpunit-baseline.xml"
+          ignoreIndirectDeprecations="true"
+          ignoreSuppressionOfDeprecations="true"
+  >
+    <deprecationTrigger>
+      <function>trigger_deprecation</function>
+      <method>Doctrine\Deprecations\Deprecation::trigger</method>
+      <method>Doctrine\Deprecations\Deprecation::triggerIfCalledFromOutside</method>
+    </deprecationTrigger>
+    <include>
+      <directory suffix=".php">src</directory>
+    </include>
+    <exclude>
+      <directory>src/CoreBundle/DataFixtures</directory>
+      <!-- one-shot version scripts: line coverage says nothing about them; shared helpers one level up stay counted -->
+      <directory>src/CoreBundle/Migrations/Schema</directory>
+    </exclude>
+  </source>
+</phpunit>

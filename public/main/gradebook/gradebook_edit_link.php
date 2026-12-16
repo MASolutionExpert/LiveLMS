@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 require_once __DIR__.'/../inc/global.inc.php';
 
@@ -111,7 +111,7 @@ if ($form->validate()) {
     if (LINK_STUDENTPUBLICATION == $link->get_type()) {
         $em
             ->createQuery('
-                UPDATE Chamilo\CourseBundle\Entity\CStudentPublication w
+                UPDATE LiveLMS\CourseBundle\Entity\CStudentPublication w
                 SET w.weight = :final_weight
                 WHERE w.iid = :resourceId
             ')

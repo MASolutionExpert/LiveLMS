@@ -2,9 +2,9 @@
 
 /* See license terms in /license.txt */
 
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
 use Masterminds\HTML5;
 use Mpdf\HTMLParserMode;
 use Mpdf\Mpdf;
@@ -971,7 +971,7 @@ class PDF
         $sysCoursePath = api_get_path(SYS_PATH).'../app/courses/';
         $sysUploadPath = api_get_path(SYS_PATH).'../app/upload/';
 
-        // Chamilo 2 courses have no 'path' (no app/courses/<path>/document/ directory).
+        // LiveLMS 2 courses have no 'path' (no app/courses/<path>/document/ directory).
         $documentPath = !empty($courseInfo['path']) ? $sysCoursePath.$courseInfo['path'].'/document/' : '';
 
         $notFoundImagePath = Display::return_icon(
@@ -1073,7 +1073,7 @@ class PDF
     }
 
     /**
-     * Inline an image served by a Chamilo 2 resource URL (/r/{tool}/{type}/{uuid}/view) as a data URI.
+     * Inline an image served by a LiveLMS 2 resource URL (/r/{tool}/{type}/{uuid}/view) as a data URI.
      *
      * mPDF fetches remote images anonymously, so these URLs, which need the user's session, never render.
      * Returns null when the source is not such a URL, or when the resource is missing, not an image or

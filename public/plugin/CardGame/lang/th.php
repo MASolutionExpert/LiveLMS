@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'วิจเก็ตการ์ดสะสม�
 
 
 $strings['cardGameTitle'] = 'เกมไพ่';
-$strings['openDeckCardGame'] = 'คุณได้รับการ์ด Chamilo แล้ว เปิดเผยชิ้นส่วนวันนี้เพื่อค้นพบมัน';
+$strings['openDeckCardGame'] = 'คุณได้รับการ์ด LiveLMS แล้ว เปิดเผยชิ้นส่วนวันนี้เพื่อค้นพบมัน';
 $strings['engageDeckCardGame'] = 'กลับมาเปิดเผยชิ้นส่วนใหม่ทุกวัน';
 $strings['cardgameloose'] = 'ชิ้นส่วนนั้นถูกเปิดเผยไปแล้ว กลับมาใหม่พรุ่งนี้เพื่อลองอีกครั้ง';
 $strings['revealPieceCardGame'] = 'เปิดเผยชิ้นส่วนวันนี้';

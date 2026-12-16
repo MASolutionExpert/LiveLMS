@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use FilesystemIterator;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -28,12 +28,9 @@ final class LpItemRefMappingTest extends TestCase
         $import = new MoodleImport(false);
         $ref = new ReflectionClass($import);
         $buildIdx = $ref->getMethod('buildResourceIndexes');
-        $buildIdx->setAccessible(true);
         $mapRef = $ref->getMethod('mapLpItemRef');
-        $mapRef->setAccessible(true);
-
         $resources = [
-            // Bag key 1, original Chamilo quiz iid 31
+            // Bag key 1, original LiveLMS quiz iid 31
             'quizzes' => [
                 1 => $this->wrap(1, [
                     'title' => 'Mini-test 1',
@@ -94,10 +91,7 @@ final class LpItemRefMappingTest extends TestCase
         $import = new MoodleImport(false);
         $ref = new ReflectionClass($import);
         $buildIdx = $ref->getMethod('buildResourceIndexes');
-        $buildIdx->setAccessible(true);
         $mapRef = $ref->getMethod('mapLpItemRef');
-        $mapRef->setAccessible(true);
-
         $resources = [
             'document' => [
                 // Sequential import key 5 collides with the LP-local ref=5.
@@ -148,10 +142,7 @@ final class LpItemRefMappingTest extends TestCase
         $import = new MoodleImport(false);
         $ref = new ReflectionClass($import);
         $buildIdx = $ref->getMethod('buildResourceIndexes');
-        $buildIdx->setAccessible(true);
         $mapRef = $ref->getMethod('mapLpItemRef');
-        $mapRef->setAccessible(true);
-
         $resources = [
             'link' => [
                 1 => $this->wrap(1, [
@@ -179,7 +170,7 @@ final class LpItemRefMappingTest extends TestCase
 
     public function testReadUrlModuleKeepsOriginalActivityIdentifiers(): void
     {
-        $tmp = tempnam(sys_get_temp_dir(), 'chamilo-url-');
+        $tmp = tempnam(sys_get_temp_dir(), 'livelms-url-');
         self::assertNotFalse($tmp);
 
         try {
@@ -200,7 +191,6 @@ XML
 
             $import = new MoodleImport(false);
             $method = (new ReflectionClass($import))->getMethod('readUrlModule');
-            $method->setAccessible(true);
             $data = $method->invoke($import, $tmp);
 
             self::assertSame('Video youtube', $data['name']);
@@ -220,8 +210,6 @@ XML
         $import = new MoodleImport(false);
         $ref = new ReflectionClass($import);
         $m = $ref->getMethod('canonicalizeResourceBags');
-        $m->setAccessible(true);
-
         $res = [
             'surveys' => [
                 1 => $this->wrap(1, ['title' => 'S', 'source_id' => 12]),
@@ -245,7 +233,7 @@ XML
 
     public function testLearnpathMetaKeepsPrerequisiteScoreRange(): void
     {
-        $workDir = sys_get_temp_dir().'/chamilo-lp-prerequisite-'.bin2hex(random_bytes(6));
+        $workDir = sys_get_temp_dir().'/livelms-lp-prerequisite-'.bin2hex(random_bytes(6));
         $baseDir = $workDir.'/chamilo/learnpath';
         $lpDir = $baseDir.'/lp_30';
         self::assertTrue(mkdir($lpDir, 0777, true));
@@ -294,7 +282,6 @@ XML
             $resources = [];
             $import = new MoodleImport(false);
             $method = (new ReflectionClass($import))->getMethod('tryImportLearnpathMeta');
-            $method->setAccessible(true);
             $args = [$workDir, &$resources];
 
             self::assertTrue($method->invokeArgs($import, $args));
@@ -336,7 +323,7 @@ XML
 
     public function testLearnpathSidecarKeepsLevelAndNormalizesFinalItemOrderForOmittedRootCompatibility(): void
     {
-        $tmp = sys_get_temp_dir().'/chamilo-lp-sidecar-'.bin2hex(random_bytes(6));
+        $tmp = sys_get_temp_dir().'/livelms-lp-sidecar-'.bin2hex(random_bytes(6));
         $lpDir = $tmp.'/chamilo/learnpath/lp_299';
         self::assertTrue(mkdir($lpDir, 0777, true));
 
@@ -399,8 +386,6 @@ XML
             $import = new MoodleImport(false);
             $reflection = new ReflectionClass($import);
             $method = $reflection->getMethod('tryImportLearnpathMeta');
-            $method->setAccessible(true);
-
             $resources = [
                 'learnpath' => [],
                 'learnpath_category' => [],

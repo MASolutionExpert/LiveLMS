@@ -1,4 +1,4 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
 
 {% block content %}
     {% autoescape false %}
@@ -49,13 +49,13 @@
         <div class="mt-6">
             <div class="flex-grow">
                 <div class="mb-4 flex justify-end">
-                    <a href="{{ path('chamilo_core_account_change_password') }}" class="btn btn--secondary">
+                    <a href="{{ path('livelms_core_account_change_password') }}" class="btn btn--secondary">
                         {{ 'Change password'|trans }}
                     </a>
                 </div>
 
                 {{ form_start(form, {
-                    'action': path('chamilo_core_account_edit'),
+                    'action': path('livelms_core_account_edit'),
                     'attr': {
                         'class': 'edit',
                         'novalidate': 'novalidate'

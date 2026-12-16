@@ -34,7 +34,7 @@
     >
       <div>
         <i
-          :class="chamiloIconToClass['folder-generic']"
+          :class="livelmsIconToClass['folder-generic']"
           class="me-1"
         ></i>
         {{ t("Category") }}: <strong>{{ currentCat?.title }}</strong>
@@ -100,11 +100,11 @@
         <template #body="{ data }">
           <i
             v-if="data.kind === 'folder'"
-            :class="chamiloIconToClass['folder-generic']"
+            :class="livelmsIconToClass['folder-generic']"
           ></i>
           <i
             v-else
-            :class="chamiloIconToClass['file-generic']"
+            :class="livelmsIconToClass['file-generic']"
           ></i>
         </template>
       </Column>
@@ -128,7 +128,7 @@
               target="_blank"
               rel="noopener"
             >
-              <i :class="chamiloIconToClass['download']"></i>
+              <i :class="livelmsIconToClass['download']"></i>
             </BaseAppLink>
             <span class="font-semibold">{{ data.title }}</span>
             <div
@@ -349,7 +349,7 @@ import BaseTable from "../../components/basecomponents/BaseTable.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
 import BaseDialog from "../../components/basecomponents/BaseDialog.vue"
 import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import DropboxFeedbackDialog from "./DropboxFeedbackDialog.vue"
 import DropboxUpdateDialog from "./DropboxUpdateDialog.vue"
 import DropboxMoveDialog from "./DropboxMoveDialog.vue"

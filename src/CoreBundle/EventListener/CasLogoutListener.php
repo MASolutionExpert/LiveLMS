@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
-use Chamilo\CoreBundle\Security\Authenticator\Cas\CasLoginFlow;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
+use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasLoginFlow;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;
 use Symfony\Component\Security\Http\Event\LogoutEvent;

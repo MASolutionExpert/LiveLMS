@@ -2,7 +2,7 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\PluginBundle\Zoom\Meeting;
+use LiveLMS\PluginBundle\Zoom\Meeting;
 
 require_once __DIR__.'/config.php';
 

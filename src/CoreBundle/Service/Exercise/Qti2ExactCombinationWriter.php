@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
 use DOMElement;
 
@@ -13,11 +13,11 @@ use const ENT_SUBSTITUTE;
 use const ENT_XML1;
 
 /**
- * QTI 2.1 markup of a Chamilo "Exact combination" question (MULTIPLE_ANSWER_COMBINATION), shared by the
+ * QTI 2.1 markup of a LiveLMS "Exact combination" question (MULTIPLE_ANSWER_COMBINATION), shared by the
  * legacy and the API exporters and read back by both importers.
  *
  * The learner ticks any number of choices and gets the whole question score only when the ticked set is
- * exactly the set of correct choices, 0 otherwise (Exercise::manage_answer()). Chamilo stores that score
+ * exactly the set of correct choices, 0 otherwise (Exercise::manage_answer()). LiveLMS stores that score
  * on the first answer, the other answers weighing 0.
  *
  * In QTI this is a multiple-cardinality identifier response with a correctResponse and no mapping, a
@@ -28,7 +28,7 @@ use const ENT_XML1;
 final class Qti2ExactCombinationWriter
 {
     /**
-     * The score Chamilo grants for the exact combination: the weight of the first answer, falling back
+     * The score LiveLMS grants for the exact combination: the weight of the first answer, falling back
      * to the question score when that answer carries none.
      *
      * @param list<float> $answerWeightsByPosition

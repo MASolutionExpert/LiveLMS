@@ -140,7 +140,7 @@ function search_widget_normal_form($action, $show_thesaurus, $sf_terms, $op)
 
     $query = isset($_REQUEST['query']) ? Security::remove_XSS($_REQUEST['query']) : null;
 
-    $form = '<form id="chamilo_search" action="'.$action.'" method="GET">
+    $form = '<form id="livelms_search" action="'.$action.'" method="GET">
             <input type="text" id="query" name="query" size="40" value="'.$query.'" />
             <input type="hidden" name="mode" value="'.$mode.'"/>
             <input type="hidden" name="type" value="'.$type.'"/>
@@ -215,7 +215,7 @@ function search_widget_prefilter_form(
     }
 
     $form = '
-        <form id="chamilo_search" action="'.$action.'" method="GET">
+        <form id="livelms_search" action="'.$action.'" method="GET">
             <input type="text" id="query" name="query" size="40" />
             <input type="hidden" name="mode" value="'.$mode.'"/>
             <input type="hidden" name="type" value="'.$type.'"/>
@@ -328,7 +328,7 @@ function display_search_form($action, $show_thesaurus, $sf_terms, $op)
  */
 function search_widget_show($action = 'index.php')
 {
-    require_once api_get_path(LIBRARY_PATH).'search/ChamiloQuery.php';
+    require_once api_get_path(LIBRARY_PATH).'search/LiveLMSQuery.php';
     // TODO: load images dinamically when they're avalaible from specific field ui to add
     $groupId = api_get_group_id();
 
@@ -338,8 +338,8 @@ function search_widget_show($action = 'index.php')
 
     if (-1 != ($cid = api_get_course_id())) { // with cid
         // get search engine terms
-        $course_filter = chamilo_get_boolean_query(XAPIAN_PREFIX_COURSEID.$cid);
-        $dkterms = chamilo_query_simple_query('', 0, 1000, [$course_filter]);
+        $course_filter = livelms_get_boolean_query(XAPIAN_PREFIX_COURSEID.$cid);
+        $dkterms = livelms_query_simple_query('', 0, 1000, [$course_filter]);
 
         //prepare specific fields names (and also get possible URL param names)
         foreach ($specific_fields as $specific_field) {

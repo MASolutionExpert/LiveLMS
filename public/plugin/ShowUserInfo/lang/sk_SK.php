@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Zobrazí uvítaciu správu s menom aktuálneho pou
 $strings['UserInformation'] = 'Informácie o používateľovi';
 $strings['SignedInAs'] = 'Prihlásený na platforme';
 $strings['WelcomeUserX'] = 'Vitajte, %s';
-$strings['WelcomeToChamiloUserX'] = 'Vitajte v Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Vitajte v LiveLMS %s!';

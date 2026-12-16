@@ -1,4 +1,4 @@
-{% import '@ChamiloCore/Macros/box.html.twig' as display %}
+{% import '@LiveLMSCore/Macros/box.html.twig' as display %}
 
 {% if origin_url %}
     <div class="mb-4">
@@ -86,7 +86,7 @@
                                 <a href="http://www.facebook.com/sharer.php?u={{ url('index') }}badge/{{ badge.issue_info.id }}" target="_new">
                                     <em class='mdi mdi-facebook'></em>
                                 </a>
-                                <a href="https://twitter.com/home?status={{ 'I have achieved skill %s on %s'|trans |format(badge.issue_info.skill_name, chamilo_settings_get('platform.site_name')) }} - {{ url('index') }}badge/{{ badge.issue_info.id }}" target="_new">
+                                <a href="https://twitter.com/home?status={{ 'I have achieved skill %s on %s'|trans |format(badge.issue_info.skill_name, livelms_settings_get('platform.site_name')) }} - {{ url('index') }}badge/{{ badge.issue_info.id }}" target="_new">
                                     <em class='mdi mdi-twitter'></em>
                                 </a>
                             </div>

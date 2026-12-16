@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionStats;
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseReportByQuestion;
-use Chamilo\CoreBundle\State\Exercise\ExerciseQuestionStatsProvider;
-use Chamilo\CoreBundle\State\Exercise\ExerciseReportByQuestionProvider;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionStats;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseReportByQuestion;
+use LiveLMS\CoreBundle\State\Exercise\ExerciseQuestionStatsProvider;
+use LiveLMS\CoreBundle\State\Exercise\ExerciseReportByQuestionProvider;
 use Mpdf\Mpdf;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Message\MessageInboundMailService;
+use LiveLMS\CoreBundle\Service\Message\MessageInboundMailService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,8 +18,8 @@ use Throwable;
 use const STDIN;
 
 #[AsCommand(
-    name: 'chamilo:mail:process-inbound',
-    description: 'Process an inbound RFC822 e-mail as a reply to a Chamilo message.'
+    name: 'livelms:mail:process-inbound',
+    description: 'Process an inbound RFC822 e-mail as a reply to a LiveLMS message.'
 )]
 final class ProcessInboundMailCommand extends Command
 {
@@ -46,10 +46,10 @@ final class ProcessInboundMailCommand extends Command
             )
             ->setHelp(
                 <<<'HELP'
-Reads one raw RFC822 e-mail from STDIN (or --file) and creates a reply in Chamilo Messages.
+Reads one raw RFC822 e-mail from STDIN (or --file) and creates a reply in LiveLMS Messages.
 
 Example:
-  cat reply.eml | php bin/console chamilo:mail:process-inbound
+  cat reply.eml | php bin/console livelms:mail:process-inbound
 
 An MTA can pipe a routed replies+TOKEN@example.org address to this command.
 HELP
@@ -91,7 +91,7 @@ HELP
             return Command::FAILURE;
         }
 
-        $io->success(\sprintf('Inbound e-mail processed as Chamilo message #%d.', (int) $message->getId()));
+        $io->success(\sprintf('Inbound e-mail processed as LiveLMS message #%d.', (int) $message->getId()));
 
         return Command::SUCCESS;
     }

@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -28,7 +28,7 @@ use const SORT_STRING;
  */
 final class ApiLibTier2CharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -47,22 +47,22 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
         Database::setConnection($this->getEntityManager()->getConnection());
         $_GET = [];
         $_REQUEST = [];
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
     }
 
     protected function tearDown(): void
     {
         $_GET = [];
         $_REQUEST = [];
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -88,15 +88,14 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
     private function rawUser(string $suffix, int $status = 5, int $active = 1, string $officialCode = ''): int
     {
         $name = 'ap_'.$suffix.'_'.getmypid().'_'.(++$this->seq);
-        $this->conn()->executeStatement(
-            'INSERT INTO user (username, username_canonical, email, email_canonical, firstname, lastname, locale,
+        $id = (int) $this->conn()->fetchOne(
+            'INSERT INTO "user" (username, username_canonical, email, email_canonical, firstname, lastname, locale,
                 password, timezone, locked, expired, credentials_expired, salt, roles, status, active, uuid,
                 mfa_enabled, created_at, updated_at, official_code)
-             VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', 0, 0, 0, \'x\', \'[]\', ?, ?,
-                UNHEX(REPLACE(UUID(), \'-\', \'\')), 0, NOW(), NOW(), ?)',
-            [$name, $name, $name.'@example.com', $name.'@example.com', 'First'.$suffix, 'Last'.$suffix, $status, $active, $officialCode]
+             VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', FALSE, FALSE, FALSE, \'x\', \'[]\', ?, ?,
+                gen_random_uuid(), FALSE, NOW(), NOW(), ?) RETURNING id',
+            [$name, $name, $name.'@example.com', $name.'@example.com', 'First'.$suffix, 'Last'.$suffix, $status, (bool) $active, $officialCode]
         );
-        $id = (int) $this->conn()->lastInsertId();
         $this->conn()->executeStatement('INSERT INTO access_url_rel_user (access_url_id, user_id) VALUES (1, ?)', [$id]);
 
         return $id;
@@ -143,7 +142,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
 
     private function anonymousIds(): array
     {
-        return array_map('intval', $this->conn()->fetchFirstColumn('SELECT id FROM user WHERE status = 6 ORDER BY id'));
+        return array_map('intval', $this->conn()->fetchFirstColumn('SELECT id FROM "user" WHERE status = 6 ORDER BY id'));
     }
 
     public function testAnonymousIdWithSeveralAnonymousUsersReusesTheOneAlreadyConnectedFromThisIp(): void
@@ -195,7 +194,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
     public function testAnonymousIdIsZeroWhenNoAnonymousUserExistsAndASingleOneIsAllowed(): void
     {
         $this->setSetting('admin.max_anonymous_users', '0');
-        $this->conn()->executeStatement('UPDATE user SET status = 5 WHERE status = 6');
+        $this->conn()->executeStatement('UPDATE "user" SET status = 5 WHERE status = 6');
 
         $this->assertSame(0, api_get_anonymous_id());
     }
@@ -239,7 +238,12 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
              (1, 'ap_f', 'j', 'textfield', 'ap_c1', 'old', 'ap', 1),
              (1, 'ap_f', NULL, 'textfield', 'ap_c2', 'old', 'ap', 1)"
         );
-        $values = fn (): array => array_column($this->settingRows('ap_f'), 'selected_value', 'subkey');
+        $values = function (): array {
+            $rows = $this->settingRows('ap_f');
+            $keys = array_map(static fn (array $row): string => (string) ($row['subkey'] ?? ''), $rows);
+
+            return array_combine($keys, array_column($rows, 'selected_value')) ?: [];
+        };
 
         // Right subkey, wrong category: nothing matches.
         api_set_setting('ap_f', 'new', 'k', 'ap_c2');
@@ -355,13 +359,11 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
 
     private function newNode(): int
     {
-        $this->conn()->executeStatement(
-            "INSERT INTO resource_node (resource_type_id, title, slug, created_at, updated_at, public, uuid)
-             VALUES (32, ?, ?, NOW(), NOW(), 0, UNHEX(REPLACE(UUID(), '-', '')))",
+        return (int) $this->conn()->fetchOne(
+            'INSERT INTO resource_node (resource_type_id, title, slug, created_at, updated_at, public, uuid)
+             VALUES (32, ?, ?, NOW(), NOW(), FALSE, gen_random_uuid()) RETURNING id',
             ['ap2_node_'.(++$this->seq), 'ap2-node-'.getmypid().'-'.$this->seq]
         );
-
-        return (int) $this->conn()->lastInsertId();
     }
 
     private function nodeLink(int $nodeId, int $courseId, ?int $sessionId): void
@@ -391,7 +393,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
 
             case 'agenda':
                 $this->conn()->executeStatement(
-                    'INSERT INTO c_calendar_event (resource_node_id, title, all_day, collective, subscription_visibility, max_attendees) VALUES (?, ?, 0, 0, 0, 0)',
+                    'INSERT INTO c_calendar_event (resource_node_id, title, all_day, collective, subscription_visibility, max_attendees) VALUES (?, ?, FALSE, FALSE, 0, 0)',
                     [$node, $title]
                 );
 
@@ -401,7 +403,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
                 $this->conn()->executeStatement(
                     'INSERT INTO c_group_info (resource_node_id, title, status, max_student, doc_state, calendar_state, work_state,
                         announcements_state, forum_state, wiki_state, chat_state, self_registration_allowed, self_unregistration_allowed)
-                     VALUES (?, ?, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)',
+                     VALUES (?, ?, TRUE, 0, 0, 0, 0, 0, 0, 0, 0, FALSE, FALSE)',
                     [$node, $title]
                 );
 
@@ -419,7 +421,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
                 $this->conn()->executeStatement(
                     "INSERT INTO c_lp (resource_node_id, lp_type, title, path, force_commit, content_maker, content_license, js_lib, debug, theme,
                         author, prerequisite, hide_toc_frame, seriousgame_mode, autolaunch, max_attempts, subscribe_users, created_on, modified_on)
-                     VALUES (?, 1, ?, '', 0, '', '', '', 0, '', '', 0, 0, 0, 0, 0, 0, NOW(), NOW())",
+                     VALUES (?, 1, ?, '', FALSE, '', '', '', FALSE, '', '', 0, FALSE, FALSE, 0, 0, 0, NOW(), NOW())",
                     [$node, $title]
                 );
 
@@ -438,7 +440,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
             case 'thread':
                 $this->conn()->executeStatement(
                     'INSERT INTO c_forum_thread (resource_node_id, title, thread_date, thread_sticky, locked, thread_qualify_max, thread_weight, thread_peer_qualify)
-                     VALUES (?, ?, NOW(), 0, 0, 0, 0, 0)',
+                     VALUES (?, ?, NOW(), FALSE, 0, 0, 0, FALSE)',
                     [$node, $title]
                 );
 
@@ -448,7 +450,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
                 $this->conn()->executeStatement(
                     "INSERT INTO c_survey (resource_node_id, title, creation_date, invited, answered, invite_mail, reminder_mail, mail_subject,
                         anonymous, shuffle, one_question_per_page, survey_version, survey_type, show_form_profile, form_fields)
-                     VALUES (?, ?, NOW(), 0, 0, '', '', '', '0', 0, 0, '', 0, 0, '')",
+                     VALUES (?, ?, NOW(), 0, 0, '', '', '', '0', FALSE, FALSE, '', 0, 0, '')",
                     [$node, $title]
                 );
 
@@ -460,7 +462,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
 
     public function testElementInTheSessionLooksInTheTableOfEachSupportedTool(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $sid = $this->rawSession('tools', null, null);
         foreach (['announcement' => TOOL_ANNOUNCEMENT, 'agenda' => TOOL_AGENDA, 'group' => TOOL_GROUP, 'survey' => TOOL_SURVEY] as $kind => $tool) {
             [$iid, $node] = $this->resourceRow($kind);
@@ -489,7 +491,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
                     [$node, $linkType]
                 );
                 $this->assertTrue(api_resource_is_locked_by_gradebook($iid, $linkType, 'AIACT'), $kind.' link type '.$linkType);
-                $this->assertFalse(api_resource_is_locked_by_gradebook($iid, $linkType, 'USINGCHAMILO'), $kind.' link of another course');
+                $this->assertFalse(api_resource_is_locked_by_gradebook($iid, $linkType, 'USINGLIVELMS'), $kind.' link of another course');
             }
         }
     }
@@ -630,7 +632,7 @@ final class ApiLibTier2CharacterizationTest extends AbstractApiTest
 
     public function testToolInformationKeepsTheFirstToolRowWhenSeveralMatch(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $toolId = (int) $this->conn()->fetchOne("SELECT id FROM tool WHERE title = 'document'");
         $this->conn()->executeStatement('DELETE FROM c_tool WHERE c_id = 1 AND tool_id = ?', [$toolId]);
         $this->conn()->executeStatement("INSERT INTO c_tool (c_id, tool_id, title, position, resource_node_id) VALUES (1, ?, 'ap2_first', 1, ?)", [$toolId, $this->newNode()]);

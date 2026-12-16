@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'Cliente IMS/LTI';
-$strings['plugin_comment'] = 'Adiciona suporte para integração de atividades IMS/LTI, onde o Chamilo atua como cliente IMS/LTI';
+$strings['plugin_comment'] = 'Adiciona suporte para integração de atividades IMS/LTI, onde o LiveLMS atua como cliente IMS/LTI';
 $strings['enabled'] = 'Ativado';
 $strings['client_id'] = 'ID do Cliente';
 $strings['client_id_help'] = 'ID do cliente a ser usado por padrão para as ferramentas. Pode personalizar o client_id para cada ferramenta.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Ferramentas base só podem ser 
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'As alterações aplicar-se-ão a todos os cursos atribuídos';
 $strings['NoData'] = 'Sem dados';
 $strings['LinkTarget'] = 'Destino do link';
-$strings['WarningLaunchUrl'] = 'Para LTI 1.3, a URL de Lançamento pode ser completada mais tarde após registar o Chamilo no fornecedor externo. Para LTI 1.0 / 1.1, a URL de Lançamento ainda é necessária.';
+$strings['WarningLaunchUrl'] = 'Para LTI 1.3, a URL de Lançamento pode ser completada mais tarde após registar o LiveLMS no fornecedor externo. Para LTI 1.0 / 1.1, a URL de Lançamento ainda é necessária.';
 $strings['Tool'] = 'Ferramenta';
 $strings['SelectCoursesForExternalTool'] = 'Selecione um ou mais cursos para adicionar esta ferramenta externa.';
 $strings['ExternalToolWithoutResourceNode'] = 'A ferramenta externa ainda não tem um nó de recurso.';

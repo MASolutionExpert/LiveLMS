@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Statistics;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -23,7 +23,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class StatisticsTier2CharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -42,14 +42,14 @@ final class StatisticsTier2CharacterizationTest extends AbstractApiTest
         Database::setConnection($this->getEntityManager()->getConnection());
         $_GET = [];
         // api_get_utc_datetime() converts from this timezone: the fixed boundaries below assume UTC.
-        ChamiloSession::write('system_timezone', 'UTC');
-        ChamiloSession::erase('_user');
+        LiveLMSSession::write('system_timezone', 'UTC');
+        LiveLMSSession::erase('_user');
     }
 
     protected function tearDown(): void
     {
         $_GET = [];
-        ChamiloSession::erase('system_timezone');
+        LiveLMSSession::erase('system_timezone');
         parent::tearDown();
     }
 

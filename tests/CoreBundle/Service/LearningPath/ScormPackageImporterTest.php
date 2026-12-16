@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\LearningPath;
+namespace LiveLMS\Tests\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Service\LearningPath\ScormPackageImporter;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormPackageImporter;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use RuntimeException;

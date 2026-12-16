@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\Tests\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Dto\OAuthServer\OAuthAuthorizeRequest;
+use LiveLMS\CoreBundle\Dto\OAuthServer\OAuthAuthorizeRequest;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

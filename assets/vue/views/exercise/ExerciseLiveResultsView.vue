@@ -243,7 +243,7 @@ import { useTranslatedHtml } from "../../composables/useTranslatedHtml"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import exerciseService from "../../services/exerciseService"
 
 const { t } = useI18n()
@@ -262,7 +262,7 @@ const description = ref("")
 const attempts = ref([])
 const summary = ref({})
 const filters = ref({ minutes: DEFAULT_LIVE_MINUTES, status: "all" })
-const availableIcons = Object.keys(chamiloIconToClass)
+const availableIcons = Object.keys(livelmsIconToClass)
 let autoRefreshTimer = null
 
 const filterForm = reactive({

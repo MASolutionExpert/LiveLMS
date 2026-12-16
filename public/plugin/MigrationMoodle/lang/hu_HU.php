@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Importálás Moodle-ból';
-$strings['plugin_comment'] = 'Importálási folyamat végrehajtása Moodle adatbázisból és fájlokból Chamilo rendszerbe.';
+$strings['plugin_comment'] = 'Importálási folyamat végrehajtása Moodle adatbázisból és fájlokból LiveLMS rendszerbe.';
 
 $strings['MoodlePassword'] = 'Moodle jelszó';
 $strings['UninstallError'] = 'Hiba történt a bővítmény eltávolítása során.';

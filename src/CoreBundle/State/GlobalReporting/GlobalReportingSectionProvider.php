@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\GlobalReporting;
+namespace LiveLMS\CoreBundle\State\GlobalReporting;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\GlobalReporting\GlobalReportingSection;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingContextResolver;
-use Chamilo\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
+use LiveLMS\CoreBundle\ApiResource\GlobalReporting\GlobalReportingSection;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingContextResolver;
+use LiveLMS\CoreBundle\Service\GlobalReporting\GlobalReportingSectionQueryService;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /** @implements ProviderInterface<GlobalReportingSection> */

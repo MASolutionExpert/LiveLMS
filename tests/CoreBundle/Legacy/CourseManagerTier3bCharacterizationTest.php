@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use CourseManager;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -27,7 +27,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class CourseManagerTier3bCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -507,7 +507,7 @@ final class CourseManagerTier3bCharacterizationTest extends KernelTestCase
         // An administrator: any other user without session reaches SessionManager::sessionHasSessionAdmin(0), a separate bug.
         $user = $this->createUser('cm3b_glu_user', '', '', 'ROLE_ADMIN');
         $this->loginAs($user);
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
         $course = $this->createCourse('cm3b_glu_course');
         $this->sub($user, $course, COURSEMANAGER);
 
@@ -524,7 +524,7 @@ final class CourseManagerTier3bCharacterizationTest extends KernelTestCase
         // which dereferenced the null session entity of session 0 and fataled the whole "my courses" listing.
         $user = $this->createUser('cm3b_glu_student');
         $this->loginAs($user);
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
         $course = $this->createCourse('cm3b_glu_student_course');
         $this->sub($user, $course, STUDENT);
 
@@ -538,7 +538,7 @@ final class CourseManagerTier3bCharacterizationTest extends KernelTestCase
         // The course status comes back from the database as a raw column value: it must be compared as an integer.
         $user = $this->createUser('cm3b_glu_teacher');
         $this->loginAs($user);
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
         $course = $this->createCourse('cm3b_glu_teacher_course');
         $this->sub($user, $course, COURSEMANAGER);
 

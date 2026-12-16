@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
-use Chamilo\CoreBundle\Service\AdminStatistics\AdminStatisticsQueryService;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
+use LiveLMS\CoreBundle\Service\AdminStatistics\AdminStatisticsQueryService;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xls;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -41,7 +41,7 @@ final class AdminStatisticsExportController extends AbstractController
 
     #[Route(
         '/api/admin/statistics/session-by-date.{format}',
-        name: 'chamilo_core_admin_statistics_session_by_date_export',
+        name: 'livelms_core_admin_statistics_session_by_date_export',
         requirements: ['format' => 'xls|xlsx'],
         methods: ['GET']
     )]
@@ -52,7 +52,7 @@ final class AdminStatisticsExportController extends AbstractController
 
     #[Route(
         '/api/admin/statistics/export/{report}.{format}',
-        name: 'chamilo_core_admin_statistics_export',
+        name: 'livelms_core_admin_statistics_export',
         requirements: [
             'report' => 'logins_by_date|users_active|user_session|duplicated_users',
             'format' => 'csv|xls|xlsx',

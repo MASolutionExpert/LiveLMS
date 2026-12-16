@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Doctrine\Filter;
+namespace LiveLMS\CoreBundle\Doctrine\Filter;
 
-use Chamilo\CoreBundle\Entity\Course;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Query\Filter\SQLFilter;
+use LiveLMS\CoreBundle\Entity\Course;
 
 /**
  * Hides deleted courses from every ORM query (repositories, DQL, joins, API Platform).

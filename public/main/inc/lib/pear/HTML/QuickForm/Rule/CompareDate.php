@@ -18,7 +18,7 @@
 //
 // $Id: Compare.php 6184 2005-09-07 10:08:17Z bmol $
 /**
- * @package chamilo.library
+ * @package livelms.library
  */
 
 /**

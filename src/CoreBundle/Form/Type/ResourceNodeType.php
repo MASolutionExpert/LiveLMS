@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form\Type;
+namespace LiveLMS\CoreBundle\Form\Type;
 
-use Chamilo\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -41,6 +41,6 @@ class ResourceNodeType extends AbstractType
 
     public function getName(): string
     {
-        return 'chamilo_resource_node_type';
+        return 'livelms_resource_node_type';
     }
 }

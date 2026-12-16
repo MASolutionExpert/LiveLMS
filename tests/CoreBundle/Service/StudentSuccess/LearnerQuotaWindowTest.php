@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\StudentSuccess;
+namespace LiveLMS\Tests\CoreBundle\Service\StudentSuccess;
 
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerQuotaWindow;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerQuotaWindow;
 use PHPUnit\Framework\TestCase;
 
 use const DATE_ATOM;

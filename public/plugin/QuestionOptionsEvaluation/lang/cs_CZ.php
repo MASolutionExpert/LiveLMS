@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Úspěchy - Neúspěchy / 3';
 $strings['QuestionsEvaluated'] = 'Vyhodnocené otázky';
 $strings['RecalculateQuestionScores'] = 'Přepočítat skóre otázek';
 $strings['FormulaSavedForExerciseX'] = 'Vzorec uložen pro cvičení „%s“.';
-$strings['NoFormulaHelp'] = 'Zachovat výchozí chování hodnocení Chamilo pro tento test.';
+$strings['NoFormulaHelp'] = 'Zachovat výchozí chování hodnocení LiveLMS pro tento test.';
 $strings['enable'] = 'Povolit';

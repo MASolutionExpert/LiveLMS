@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Welfare;
+namespace LiveLMS\Tests\CoreBundle\Service\Welfare;
 
-use Chamilo\CoreBundle\Service\Welfare\WelfareCrypto;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Service\Welfare\WelfareCrypto;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
@@ -20,18 +20,18 @@ final class WelfareCryptoKeyStorageTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->originalLegacyKey = $_SERVER['CHAMILO_WELFARE_KEY'] ?? null;
-        $_SERVER['CHAMILO_WELFARE_KEY'] = '';
-        $this->directory = sys_get_temp_dir().'/chamilo-welfare-key-test-'.bin2hex(random_bytes(8));
+        $this->originalLegacyKey = $_SERVER['LIVELMS_WELFARE_KEY'] ?? null;
+        $_SERVER['LIVELMS_WELFARE_KEY'] = '';
+        $this->directory = sys_get_temp_dir().'/livelms-welfare-key-test-'.bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->directory.'/var', 0700, true));
     }
 
     protected function tearDown(): void
     {
         if (null !== $this->originalLegacyKey) {
-            $_SERVER['CHAMILO_WELFARE_KEY'] = $this->originalLegacyKey;
+            $_SERVER['LIVELMS_WELFARE_KEY'] = $this->originalLegacyKey;
         } else {
-            unset($_SERVER['CHAMILO_WELFARE_KEY']);
+            unset($_SERVER['LIVELMS_WELFARE_KEY']);
         }
         $file = $this->directory.'/var/welfare-keys/master.key';
         if (is_file($file)) {
@@ -64,9 +64,9 @@ final class WelfareCryptoKeyStorageTest extends TestCase
         $encrypted = $old->encrypt('Existing report', 'subject:example');
         $row = ['reference_token' => 'example', 'subject_cipher' => $encrypted];
 
-        $_SERVER['CHAMILO_WELFARE_KEY'] = $oldKey;
+        $_SERVER['LIVELMS_WELFARE_KEY'] = $oldKey;
         $this->crypto($row)->assertEnabled();
-        $_SERVER['CHAMILO_WELFARE_KEY'] = '';
+        $_SERVER['LIVELMS_WELFARE_KEY'] = '';
 
         self::assertSame('Existing report', $this->crypto($row)->decrypt($encrypted, 'subject:example'));
     }
@@ -90,7 +90,7 @@ final class WelfareCryptoKeyStorageTest extends TestCase
     {
         $encrypted = (new WelfareCrypto(base64_encode(random_bytes(32))))->encrypt('Existing report', 'subject:example');
         $row = ['reference_token' => 'example', 'subject_cipher' => $encrypted];
-        $_SERVER['CHAMILO_WELFARE_KEY'] = base64_encode(random_bytes(32));
+        $_SERVER['LIVELMS_WELFARE_KEY'] = base64_encode(random_bytes(32));
 
         $this->expectException(ServiceUnavailableHttpException::class);
         $this->crypto($row)->assertEnabled();

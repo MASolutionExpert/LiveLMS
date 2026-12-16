@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\TwoFactor\TotpSecretCipher;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\TwoFactor\TotpSecretCipher;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use OTPHP\TOTP;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\NativeClock;
@@ -18,7 +18,7 @@ use const JSON_THROW_ON_ERROR;
 
 final class RequiredTwoFactorLoginTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testRequiredTeacherEnrolmentAndRecoveryCodeAreEnforced(): void
     {
@@ -37,7 +37,7 @@ final class RequiredTwoFactorLoginTest extends WebTestCase
             $headers = ['HTTP_SEC_FETCH_SITE' => 'same-origin'];
             // Simulate Apache/PHP-FPM forwarding blank credential headers.
             $client->setServerParameter('HTTP_AUTHORIZATION', '');
-            $client->setServerParameter('HTTP_X_CHAMILO_API_KEY', '');
+            $client->setServerParameter('HTTP_X_LIVELMS_API_KEY', '');
             $client->jsonRequest('POST', '/api/authentication_token', ['username' => $username, 'password' => $username], $headers);
             self::assertResponseStatusCodeSame(401);
             $client->jsonRequest('POST', '/login_json', ['username' => $username, 'password' => $username], $headers);
@@ -49,10 +49,10 @@ final class RequiredTwoFactorLoginTest extends WebTestCase
             self::assertResponseRedirects('/account/2fa/setup', 303);
             $client->request('GET', '/check-session', [], [], ['HTTP_ACCEPT' => 'application/json']);
             self::assertResponseStatusCodeSame(403);
-            self::assertResponseHeaderSame('X-Chamilo-Two-Factor-Blocked', '1');
+            self::assertResponseHeaderSame('X-LiveLMS-Two-Factor-Blocked', '1');
             $client->request('GET', '/api/users/'.$id, [], [], ['HTTP_ACCEPT' => 'application/ld+json']);
             self::assertResponseStatusCodeSame(403);
-            self::assertResponseHeaderSame('X-Chamilo-Two-Factor-Blocked', '1');
+            self::assertResponseHeaderSame('X-LiveLMS-Two-Factor-Blocked', '1');
             $crawler = $client->request('GET', '/account/2fa/setup');
             self::assertResponseIsSuccessful();
             $secret = str_replace(' ', '', $crawler->filter('#manual-secret')->attr('value'));
@@ -127,7 +127,7 @@ final class RequiredTwoFactorLoginTest extends WebTestCase
             self::assertSame($username, $session['user']['username']);
             // Empty credentials must not turn an authenticated browser into a bearer client.
             $client->setServerParameter('HTTP_AUTHORIZATION', '');
-            $client->setServerParameter('HTTP_X_CHAMILO_API_KEY', '');
+            $client->setServerParameter('HTTP_X_LIVELMS_API_KEY', '');
             $client->request('GET', '/platform-config/list', [], [], $headers);
             self::assertResponseIsSuccessful();
             $client->request('GET', '/check-session', [], [], $headers);

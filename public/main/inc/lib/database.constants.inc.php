@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 /**
- *	Database constants definition for Chamilo
+ *	Database constants definition for LiveLMS
  *  This file is called by database.lib.php.
  *
  *  @todo the table constants have all to start with TABLE_

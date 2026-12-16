@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Repository\AccessUrlRelColorThemeRepository;
-use Chamilo\CoreBundle\State\AccessUrlRelColorThemeStateProcessor;
-use Chamilo\CoreBundle\State\AccessUrlRelColorThemeStateProvider;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use LiveLMS\CoreBundle\Repository\AccessUrlRelColorThemeRepository;
+use LiveLMS\CoreBundle\State\AccessUrlRelColorThemeStateProcessor;
+use LiveLMS\CoreBundle\State\AccessUrlRelColorThemeStateProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

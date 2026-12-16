@@ -4,20 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\GradebookCalculationMode;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookRootCategoryFactory;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\GradebookCalculationMode;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookRootCategoryFactory;
 use PHPUnit\Framework\TestCase;
 
 final class GradebookRootCategoryFactoryTest extends TestCase
 {
     public function testNewCategoryDefaultsToHiddenAndVisibilityCanBeToggled(): void
     {
-        $category = new \Chamilo\CoreBundle\Entity\GradebookCategory();
+        $category = new GradebookCategory();
 
         self::assertFalse($category->getVisible());
         $category->setVisible(true);

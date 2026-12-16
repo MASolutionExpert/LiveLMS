@@ -5,7 +5,7 @@
  * This script allows for the addition of sub-languages.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';
@@ -31,7 +31,7 @@ $content = '';
 
 // setting breadcrumbs
 $interbreadcrumb[] = ['url' => 'index.php', 'name' => get_lang('Administration')];
-$interbreadcrumb[] = ['url' => 'languages.php', 'name' => get_lang('Chamilo Portal Languages')];
+$interbreadcrumb[] = ['url' => 'languages.php', 'name' => get_lang('LiveLMS Portal Languages')];
 
 $parent_id = $request->query->getInt('id');
 

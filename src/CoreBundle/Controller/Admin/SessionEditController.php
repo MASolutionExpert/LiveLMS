@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\CatalogueSessionRelAccessUrlRelUsergroup;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionCategory;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\Admin\SessionCreationExtraFields;
-use Chamilo\CoreBundle\Service\Admin\SessionCreationInput;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
 use DateTime;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraFieldValue;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\CatalogueSessionRelAccessUrlRelUsergroup;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionCategory;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Admin\SessionCreationExtraFields;
+use LiveLMS\CoreBundle\Service\Admin\SessionCreationInput;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
 use Psr\Log\LoggerInterface;
 use Security;
 use SessionManager;
@@ -554,7 +554,7 @@ final class SessionEditController extends AbstractController
     private function locked(int $id, callable $action): JsonResponse
     {
         $lock = new PostgreSqlAdvisoryLock($this->em->getConnection());
-        $key = 'chamilo:session-enrollment:'.$id;
+        $key = 'livelms:session-enrollment:'.$id;
         if (!$lock->acquire($key)) {
             return $this->response(['error' => 'Another session enrollment is in progress. Please try again later.'], 409);
         }

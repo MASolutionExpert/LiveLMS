@@ -1,4 +1,4 @@
-{% import "ChamiloCoreBundle:Macros:image.html.twig" as macro_image %}
+{% import "LiveLMSCoreBundle:Macros:image.html.twig" as macro_image %}
 <!-- Messages: style can be found in dropdown.less-->
 <li class="dropdown messages-menu">
     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
@@ -7,7 +7,7 @@
     </a>
     <ul class="dropdown-menu">
         <li class="header">
-            {{ 'You have %total% messages'|trans({'%total%':total}, 'ChamiloCoreBundle') }}
+            {{ 'You have %total% messages'|trans({'%total%':total}, 'LiveLMSCoreBundle') }}
         </li>
         <li>
             <!-- inner menu: contains the actual data -->
@@ -30,7 +30,7 @@
         </li>
         <li class="footer">
             <a href="{{ path('fos_message_inbox') }}">
-                {{'See All Messages'|trans({}, 'ChamiloCoreBundle')}}
+                {{'See All Messages'|trans({}, 'LiveLMSCoreBundle')}}
             </a>
         </li>
     </ul>

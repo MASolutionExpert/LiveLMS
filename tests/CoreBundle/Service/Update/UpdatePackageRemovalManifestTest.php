@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update;
+namespace LiveLMS\Tests\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\UpdatePackageRemovalManifest;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageRemovalManifest;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Translation\IdentityTranslator;
@@ -20,7 +20,7 @@ final class UpdatePackageRemovalManifestTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->applicationPath = sys_get_temp_dir().'/chamilo-update-metadata-'.bin2hex(random_bytes(8));
+        $this->applicationPath = sys_get_temp_dir().'/livelms-update-metadata-'.bin2hex(random_bytes(8));
         mkdir($this->applicationPath, 0777, true);
     }
 

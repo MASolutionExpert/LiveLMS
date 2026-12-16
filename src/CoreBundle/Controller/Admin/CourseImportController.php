@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Service\Admin\CourseCsvImportFile;
-use Chamilo\CoreBundle\Service\Admin\CourseCsvImportService;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\Admin\CourseCsvImportFile;
+use LiveLMS\CoreBundle\Service\Admin\CourseCsvImportService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -63,7 +63,7 @@ final class CourseImportController extends AbstractController
         // Match the existing course request lock pattern; other creation entrypoints are not locked here.
         $connection = $this->em->getConnection();
         $lock = new PostgreSqlAdvisoryLock($connection);
-        $key = 'chamilo:course-csv-import';
+        $key = 'livelms:course-csv-import';
         if (!$lock->acquire($key)) {
             return $this->response(['error' => 'Another course import is in progress. Please try again later.'], 409);
         }

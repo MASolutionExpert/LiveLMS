@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Doctrine\Schema;
+namespace LiveLMS\CoreBundle\Doctrine\Schema;
 
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -26,14 +26,14 @@ final class ReservedWordQuotingListener
     public static function quote(ClassMetadata $metadata, AbstractPlatform $platform): void
     {
         if (!$platform instanceof PostgreSQLPlatform) {
-            throw new LogicException('Chamilo ORM metadata must be used with PostgreSQL.');
+            throw new LogicException('LiveLMS ORM metadata must be used with PostgreSQL.');
         }
 
         $keywords = $platform->getReservedKeywordsList();
 
         if (!$metadata->isMappedSuperclass && !$metadata->isEmbeddedClass) {
             $table = $metadata->table['name'] ?? null;
-            if (is_string($table) && '' !== $table && $keywords->isKeyword($table)) {
+            if (\is_string($table) && '' !== $table && $keywords->isKeyword($table)) {
                 $metadata->table['quoted'] = true;
             }
         }

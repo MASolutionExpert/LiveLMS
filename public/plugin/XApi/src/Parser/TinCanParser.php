@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Parser;
+namespace LiveLMS\PluginBundle\XApi\Parser;
 
-use Chamilo\CoreBundle\Entity\XApiToolLaunch;
+use LiveLMS\CoreBundle\Entity\XApiToolLaunch;
 use Symfony\Component\DomCrawler\Crawler;
 
 /**

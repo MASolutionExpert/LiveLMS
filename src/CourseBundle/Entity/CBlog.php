@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -18,16 +18,16 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CreateCBlogAction;
-use Chamilo\CoreBundle\Controller\Api\UpdateVisibilityBlog;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CourseBundle\Repository\CBlogRepository;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CreateCBlogAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdateVisibilityBlog;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CourseBundle\Repository\CBlogRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -72,7 +72,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new Get(security: "is_granted('VIEW', object.resourceNode)"),
         new Patch(security: "is_granted('EDIT', object.resourceNode)"),
-        new Delete(security: 'is_granted(\'DELETE\', object."resourceNode")'),
+        new Delete(security: 'is_granted(\'DELETE\', object.resourceNode)'),
         new Patch(
             uriTemplate: '/c_blogs/{iid}/toggle_visibility',
             controller: UpdateVisibilityBlog::class,

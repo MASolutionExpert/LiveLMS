@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Mantentze modua';
-$strings['plugin_comment'] = 'Chamilo mantentze moduan jarri';
+$strings['plugin_comment'] = 'LiveLMS mantentze moduan jarri';
 
 $strings['IPAdmin'] = 'Administratzailearen IP';
 $strings['MaintenanceModeIsOff'] = 'Mantentze modua itzali da';

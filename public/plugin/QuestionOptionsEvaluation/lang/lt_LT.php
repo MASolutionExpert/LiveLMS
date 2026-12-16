@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Sėkmės - Nesėkmės / 3';
 $strings['QuestionsEvaluated'] = 'Įvertinti klausimai';
 $strings['RecalculateQuestionScores'] = 'Perskaičiuoti klausimų balus';
 $strings['FormulaSavedForExerciseX'] = 'Formulė išsaugota pratimui „%s“.';
-$strings['NoFormulaHelp'] = 'Išlaikyti numatytąjį Chamilo vertinimo elgesį šiam testui.';
+$strings['NoFormulaHelp'] = 'Išlaikyti numatytąjį LiveLMS vertinimo elgesį šiam testui.';
 $strings['enable'] = 'Įjungti';

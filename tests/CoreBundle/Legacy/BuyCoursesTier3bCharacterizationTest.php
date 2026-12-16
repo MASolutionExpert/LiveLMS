@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
 use ReflectionMethod;
@@ -19,7 +19,6 @@ final class BuyCoursesTier3bCharacterizationTest extends BuyCoursesCharacterizat
     private function callPrivate(string $method, array $args = []): mixed
     {
         $m = new ReflectionMethod(BuyCoursesPlugin::class, $method);
-        $m->setAccessible(true);
 
         return $m->invokeArgs($this->plugin, $args);
     }

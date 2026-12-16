@@ -933,7 +933,7 @@ async function submitSurvey() {
     normalizeResponse(data)
     showSuccessNotification(t("Survey completed"))
     if (isLearningPathContext.value && window.parent !== window) {
-      window.parent.postMessage({ type: "chamilo:learning-path:refresh" }, window.location.origin)
+      window.parent.postMessage({ type: "livelms:learning-path:refresh" }, window.location.origin)
     }
   } catch (error) {
     console.error("Error submitting survey answers", error)

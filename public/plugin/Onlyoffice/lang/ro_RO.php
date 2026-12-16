@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Conectorul ONLYOFFICE vă permite să vizualizați, editați și să colaborați la documente text, foi de calcul și prezentări în cadrul Chamilo folosind ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'Conectorul ONLYOFFICE vă permite să vizualizați, editați și să colaborați la documente text, foi de calcul și prezentări în cadrul LiveLMS folosind ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Activați';
 $strings['document_server_url'] = 'Adresa ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Cheie secretă (lăsați gol pentru a dezactiva)';

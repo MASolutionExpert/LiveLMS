@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Bakım modu';
-$strings['plugin_comment'] = "Chamilo'yu bakım moduna al";
+$strings['plugin_comment'] = "LiveLMS'yu bakım moduna al";
 
 $strings['IPAdmin'] = "Yönetici IP'si";
 $strings['MaintenanceModeIsOff'] = 'Bakım modu kapalı';

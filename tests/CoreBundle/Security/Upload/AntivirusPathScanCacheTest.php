@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security\Upload;
+namespace LiveLMS\Tests\CoreBundle\Security\Upload;
 
-use Chamilo\CoreBundle\Security\Upload\AntivirusPathScanCache;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusPathScanCache;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Event;
+namespace LiveLMS\CoreBundle\Event;
 
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 class LearningPathCreatedEvent extends AbstractEvent
 {

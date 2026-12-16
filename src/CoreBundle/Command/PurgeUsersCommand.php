@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
 use Database;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\ORM\EntityManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -23,7 +23,7 @@ use Throwable;
 use UserManager;
 
 #[AsCommand(
-    name: 'chamilo:purge-users',
+    name: 'livelms:purge-users',
     description: 'Permanently delete learner accounts that are already soft-deleted and whose first name contains a term.'
 )]
 final class PurgeUsersCommand extends Command
@@ -45,7 +45,7 @@ final class PurgeUsersCommand extends Command
     protected function configure(): void
     {
         $this->setHelp(
-            'Only accounts that are ALREADY soft-deleted (see chamilo:soft-delete-users) are considered, so the '
+            'Only accounts that are ALREADY soft-deleted (see livelms:soft-delete-users) are considered, so the '
             .'removal is always a second, deliberate step. Each account goes through UserManager::delete_user($id, true), '
             .'the same path as "Delete permanently" in the admin "Deleted users" tab: accounts that cannot be '
             .'removed (e.g. the only teacher of a course) are reported and skipped. This cannot be undone.'

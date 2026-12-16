@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE-liitin mahdollistaa tekstiasiakirjojen, taulukkolaskentojen ja esitysten tarkastelun, muokkauksen ja yhteistyön Chamilo-sovelluksessa ONLYOFFICE Docsin avulla.';
+$strings['plugin_comment'] = 'ONLYOFFICE-liitin mahdollistaa tekstiasiakirjojen, taulukkolaskentojen ja esitysten tarkastelun, muokkauksen ja yhteistyön LiveLMS-sovelluksessa ONLYOFFICE Docsin avulla.';
 $strings['enable_onlyoffice_plugin'] = 'Ota käyttöön';
 $strings['document_server_url'] = 'ONLYOFFICE Docs -osoite';
 $strings['jwt_secret'] = 'Salainen avain (jätä tyhjäksi poistaaksesi käytöstä)';

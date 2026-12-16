@@ -54,7 +54,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-3">
               <span
-                :class="chamiloIconToClass['multiple-marked']"
+                :class="livelmsIconToClass['multiple-marked']"
                 class="ch-tool-icon-gradient text-3xl"
                 aria-hidden="true"
               />
@@ -314,7 +314,7 @@ import { useRoute, useRouter } from "vue-router"
 import { useTranslatedHtml } from "../../composables/useTranslatedHtml"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
-import { chamiloIconToClass } from "../../components/basecomponents/ChamiloIcons"
+import { livelmsIconToClass } from "../../components/basecomponents/LiveLMSIcons"
 import exerciseService from "../../services/exerciseService"
 import { markInlineTextImages } from "../../utils/inlineTextImages"
 import { usePlatformConfig } from "../../store/platformConfig"

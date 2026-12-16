@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Helpers\SettingsManagerHelper;
-use Chamilo\CoreBundle\Search\SearchEngineFieldSynchronizer;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Helpers\SettingsManagerHelper;
+use LiveLMS\CoreBundle\Search\SearchEngineFieldSynchronizer;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
 use ReflectionMethod;
 use ReflectionNamedType;
 use Sylius\Bundle\SettingsBundle\Manager\SettingsManagerInterface;
@@ -150,12 +150,12 @@ class SettingsManager implements SettingsManagerInterface
 
     public function convertNameSpaceToService(string $category): string
     {
-        return 'chamilo_core.settings.'.$category;
+        return 'livelms_core.settings.'.$category;
     }
 
     public function convertServiceToNameSpace(string $category): string
     {
-        return str_replace('chamilo_core.settings.', '', $category);
+        return str_replace('livelms_core.settings.', '', $category);
     }
 
     public function updateSetting(string $name, $value): void
@@ -320,7 +320,7 @@ class SettingsManager implements SettingsManagerInterface
 
         $settings = new Settings();
         $schemaAliasNoPrefix = $schemaAlias;
-        $schemaAlias = 'chamilo_core.settings.'.$schemaAlias;
+        $schemaAlias = 'livelms_core.settings.'.$schemaAlias;
         if ($this->schemaRegistry->has($schemaAlias)) {
             /** @var SchemaInterface $schema */
             $schema = $this->schemaRegistry->get($schemaAlias);
@@ -378,7 +378,7 @@ class SettingsManager implements SettingsManagerInterface
 
         $settings->setParameters($parameters);
 
-        $simpleCategoryName = str_replace('chamilo_core.settings.', '', $namespace);
+        $simpleCategoryName = str_replace('livelms_core.settings.', '', $namespace);
         $url = $this->getUrl();
 
         // Restrict lookup to current URL so we do not override other URLs.
@@ -468,7 +468,7 @@ class SettingsManager implements SettingsManagerInterface
         }
         $settings->setParameters($parameters);
 
-        $simpleCategoryName = str_replace('chamilo_core.settings.', '', $namespace);
+        $simpleCategoryName = str_replace('livelms_core.settings.', '', $namespace);
         $url = $this->getUrl();
 
         // Restrict lookup to current URL so we do not override other URLs.
@@ -597,7 +597,7 @@ class SettingsManager implements SettingsManagerInterface
             $variable = $parameter->getVariable();
 
             $hidden = [];
-            $serviceKey = 'chamilo_core.settings.'.$category;
+            $serviceKey = 'livelms_core.settings.'.$category;
             if ($this->schemaRegistry->has($serviceKey)) {
                 $schema = $this->schemaRegistry->get($serviceKey);
                 if (method_exists($schema, 'getHiddenSettings')) {
@@ -1330,14 +1330,13 @@ class SettingsManager implements SettingsManagerInterface
             'configure_exercise_visibility_in_course' => 'exercise',
             'allow_download_documents_by_api_key' => 'Webservices',
             'profiling_filter_adding_users' => 'course',
-            'donotlistcampus' => 'platform',
             'course_creation_splash_screen' => 'Course',
             'translate_html' => 'Editor',
         ];
     }
 
     /**
-     * Rename old variable with variable used in Chamilo 2.0.
+     * Rename old variable with variable used in LiveLMS 2.0.
      *
      * @param string $variable
      */
@@ -1373,7 +1372,7 @@ class SettingsManager implements SettingsManagerInterface
     }
 
     /**
-     * Replace old Chamilo 1.x category with 2.0 version.
+     * Replace old LiveLMS 1.x category with 2.0 version.
      *
      * @param string $variable
      * @param string $defaultCategory
@@ -1382,7 +1381,6 @@ class SettingsManager implements SettingsManagerInterface
     {
         $settings = [
             'cookie_warning' => 'platform',
-            'donotlistcampus' => 'platform',
             'administrator_email' => 'admin',
             'administrator_surname' => 'admin',
             'administrator_name' => 'admin',

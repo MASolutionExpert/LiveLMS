@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CAttendanceSheet;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CAttendanceSheet;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
 final class AttendanceExportPdfTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const string SIGNATURE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABQCAYAAABcbTqwAAADVElEQVR4nO3c0ZKcIBCFYUjl/V+ZXFllTbQFBfo0/N9ddrMrOBy7cdzJpZQE4Nof7wEAyggIYCAggIGAAAYCAhgICGAgIICBgAAGAgIYCAhgkAhIzpnnXSDJPSBHOM4hITBQ8dd7AGcEA2pcK4gVCMICBe4tFqDMLSBUCEQgXUEIEby5BORq4ZdScikle4wHuDM9IFQFRCLRYlmVg0DB09SA3LVW1r+xF7ULokQFeaJ20tBfzrlcPVXhbVpAaqrH09exJqVA/JoSEOUTAD/nqnH1vdnjueL2LFZrlcg5FyrLGp4Wv9LrPLyCtLRWrf8H8UQKR0pBNumRKG40FVjtVEq6bxTnkZ/N+7Z69Pr52aKNd4ZoFeOXdAVRP3ln6ptND9HDkdLATfpOV9OnhbDbDYYVgnEYUkFGXjXVrsi1FwK1cY8QdZ9hmdZivT0xyifUCsduIVmpapx1D8gurdXb58pWC8mKVeNMepN+x3uR8djM+sE4dA3IqOqhdKLfzPH3+94B/2rVdupKt7tY0V/0Gj0vABHvbO0UjEO3Nwpn7D1+jzHzBekxv6j7sx2DcejSYkV94Wv1ml/ETfvO4Ugp6Cb9MGNx9Q5/lJDssgl/8rnFml09ZrZZI+emWnV3rxi/QleQkUYvYMVKQjj+96mCeFwFPW4GjDiGx7FaxnC2YzAOryuI19VuhQA+/e5Z55Z9xrOuLVbkk3m3WGbMySMkVI06r1os77ag9/G95zNzHASjTchNes8XUSUcd8ftVUlop95pDojSgvpKcS4jQkLVeK8pIN63IS2tY1MMx6Hney1UjW8+t1hK7Ugt5XAcvjwBTDD6qQ5IhEVVI/I8akJCO9VXyE36nZoPT/j9mvKCadmPUDXGqLrNq7ywap/NUp7DE2vsVIyxlqogKV0vmMjhSOm+khCO8R4Dor64nsaiPv5aLWOmnernMSCRT/Yq4TjU/O175PkpanrURPXvqGtvgSqO/Y3Vgq9s6IdXz7RjP656wVrJcpv0K6suolXnpWT5gLCI8MUyAbkKAuHAV8sE5GB9eDTQaplNOjDCchUE6ImAAAYCAhgICGAgIICBgAAGAgIYCAhgICCAgYAABgICGAgIYCAggIGAAAYCAhgICGAgIIDhH/olcKu9AwSxAAAAAElFTkSuQmCC';
 

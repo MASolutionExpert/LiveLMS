@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
@@ -28,7 +28,7 @@ use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
  */
 class SessionResurrectionGuardSubscriber implements EventSubscriberInterface
 {
-    private const string LOGGED_IN_ATTRIBUTE = '_chamilo_logged_in_this_request';
+    private const string LOGGED_IN_ATTRIBUTE = '_livelms_logged_in_this_request';
 
     public function __construct(
         private readonly TokenStorageInterface $tokenStorage,

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\LtiBundle\Entity;
+namespace LiveLMS\Tests\LtiBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Entity\LineItem;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\LineItem;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 

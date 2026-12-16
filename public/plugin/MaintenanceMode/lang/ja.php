@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'メンテナンスモード';
-$strings['plugin_comment'] = 'Chamiloをメンテナンスモードに設定';
+$strings['plugin_comment'] = 'LiveLMSをメンテナンスモードに設定';
 
 $strings['IPAdmin'] = '管理者IP';
 $strings['MaintenanceModeIsOff'] = 'メンテナンスモードはオフです';

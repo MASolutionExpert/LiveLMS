@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Search\Xapian;
+namespace LiveLMS\CoreBundle\Search\Xapian;
 
-use Chamilo\CourseBundle\Entity\CQuiz;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
 use Doctrine\ORM\Events;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
+use LiveLMS\CourseBundle\Entity\CQuiz;
 use Throwable;
 
 /**

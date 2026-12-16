@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Mobile;
+namespace LiveLMS\CoreBundle\ApiResource\Mobile;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -12,14 +12,14 @@ use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\State\Mobile\MobileMessageDeleteProcessor;
-use Chamilo\CoreBundle\State\Mobile\MobileMessageProvider;
-use Chamilo\CoreBundle\State\Mobile\MobileMessageReadProcessor;
-use Chamilo\CoreBundle\State\Mobile\MobileMessageSendProcessor;
-use Chamilo\CoreBundle\State\Mobile\MobileMessageStarProcessor;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\State\Mobile\MobileMessageDeleteProcessor;
+use LiveLMS\CoreBundle\State\Mobile\MobileMessageProvider;
+use LiveLMS\CoreBundle\State\Mobile\MobileMessageReadProcessor;
+use LiveLMS\CoreBundle\State\Mobile\MobileMessageSendProcessor;
+use LiveLMS\CoreBundle\State\Mobile\MobileMessageStarProcessor;
 use Security;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;

@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Harjoitukset';
 $strings['KeySetUrlJwks'] = 'Avainsarjan URL (jwks)';
 $strings['NoData'] = 'Ei tietoja';
 $strings['ToolProvider'] = 'Työkalun tarjoaja';
-$strings['ConnectionDetailsHelp'] = 'Käytä näitä arvoja rekisteröidäksesi tämä Chamilo-työkalu ulkoiseen LTI 1.3 -alustaasi.';
+$strings['ConnectionDetailsHelp'] = 'Käytä näitä arvoja rekisteröidäksesi tämä LiveLMS-työkalu ulkoiseen LTI 1.3 -alustaasi.';

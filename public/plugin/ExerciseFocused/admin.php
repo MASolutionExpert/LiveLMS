@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\ExerciseFocused\Controller\AdminController;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\ExerciseFocused\Controller\AdminController;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository;
 
 $cidReset = true;
 

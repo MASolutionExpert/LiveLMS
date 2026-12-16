@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Підключення ONLYOFFICE дозволяє переглядати, редагувати та спільно працювати над текстовими документами, таблицями та презентаціями в Chamilo за допомогою ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'Підключення ONLYOFFICE дозволяє переглядати, редагувати та спільно працювати над текстовими документами, таблицями та презентаціями в LiveLMS за допомогою ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Увімкнути';
 $strings['document_server_url'] = 'Адреса ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Секретний ключ (залиште порожнім для вимкнення)';

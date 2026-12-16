@@ -216,7 +216,7 @@ export const useTheme = () => {
 export function useVisualTheme() {
   const platformConfigStore = usePlatformConfig()
   function getThemeAssetUrl(path) {
-    const slug = platformConfigStore.visualTheme || "chamilo"
+    const slug = platformConfigStore.visualTheme || "livelms"
     return `/themes/${encodeURIComponent(slug)}/${path}`
   }
   return { getThemeAssetUrl }

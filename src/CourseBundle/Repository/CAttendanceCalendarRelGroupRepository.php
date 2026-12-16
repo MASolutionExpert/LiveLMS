@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendarRelGroup;
-use Chamilo\CourseBundle\Entity\CGroup;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendarRelGroup;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 /**
  * @extends ResourceRepository<CAttendanceCalendarRelGroup>

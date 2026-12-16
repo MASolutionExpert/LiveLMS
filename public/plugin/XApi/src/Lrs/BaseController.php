@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Lrs;
+namespace LiveLMS\PluginBundle\XApi\Lrs;
 
 use Symfony\Component\HttpFoundation\Request;
 use XApiPlugin;

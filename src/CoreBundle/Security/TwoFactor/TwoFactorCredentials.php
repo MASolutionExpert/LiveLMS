@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\CoreBundle\Security\TwoFactor;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ValidationTokenRepository;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
 use Psr\Clock\ClockInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -110,7 +110,7 @@ final class TwoFactorCredentials
 
     private function digest(string $code): string
     {
-        return hash_hmac('sha256', strtoupper(trim($code)), hash_hkdf('sha256', $this->key, 32, 'chamilo:mfa:recovery:v1'));
+        return hash_hmac('sha256', strtoupper(trim($code)), hash_hkdf('sha256', $this->key, 32, 'livelms:mfa:recovery:v1'));
     }
 
     /**

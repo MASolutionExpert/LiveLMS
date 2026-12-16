@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 /**
- * This file contains the functions used by the Chamidoc and Chamilo lms.
+ * This file contains the functions used by the Chamidoc and LiveLMS lms.
  *
  * @version 18/05/2024
  */
 ini_set('display_errors', 0);
 ini_set('display_startup_errors', 0);
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 require_once __DIR__.'/../../0_dal/dal.global_lib.php';
 

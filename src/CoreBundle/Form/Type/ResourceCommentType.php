@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form\Type;
+namespace LiveLMS\CoreBundle\Form\Type;
 
-use Chamilo\CoreBundle\Entity\ResourceComment;
+use LiveLMS\CoreBundle\Entity\ResourceComment;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -42,6 +42,6 @@ class ResourceCommentType extends AbstractType
 
     public function getName(): string
     {
-        return 'chamilo_resource_comment';
+        return 'livelms_resource_comment';
     }
 }

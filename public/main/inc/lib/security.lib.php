@@ -2,16 +2,16 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\HTMLPurifier\Filter\AllowIframes;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Component\HTMLPurifier\Filter\AllowIframes;
+use LiveLMSSession as Session;
 
 /**
- * This is the security library for Chamilo.
+ * This is the security library for LiveLMS.
  *
  * This library is based on recommendations found in the PHP5 Certification
  * Guide published at PHP|Architect, and other recommendations found on
  * http://www.phpsec.org/
- * The principles here are that all data is tainted (most scripts of Chamilo are
+ * The principles here are that all data is tainted (most scripts of LiveLMS are
  * open to the public or at least to a certain public that could be malicious
  * under specific circumstances). We use the white list approach, whereas we
  * consider that data can only be used in the database or in a file if it has
@@ -642,7 +642,7 @@ class Security
     /**
      * Get password requirements
      * It checks config value 'password_requirements' or uses the "classic"
-     * Chamilo password requirements.
+     * LiveLMS password requirements.
      */
     public static function getPasswordRequirements(): array
     {
@@ -658,7 +658,7 @@ class Security
 
         $passwordRequirements = api_get_setting('security.password_requirements', true);
 
-        // No custom configuration: keep Chamilo classic defaults.
+        // No custom configuration: keep LiveLMS classic defaults.
         if (
             !is_array($passwordRequirements) ||
             !isset($passwordRequirements['min']) ||

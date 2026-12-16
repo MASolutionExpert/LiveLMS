@@ -1,11 +1,11 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\NotificationContentFormattedEvent;
-use Chamilo\CoreBundle\Event\NotificationTitleFormattedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\NotificationContentFormattedEvent;
+use LiveLMS\CoreBundle\Event\NotificationTitleFormattedEvent;
 
 /**
  * Notification class
@@ -74,7 +74,7 @@ class Notification extends Model
             $this->adminEmail = $fromEmail;
             $this->adminName = !empty($fromName)
                 ? $fromName
-                : (api_get_setting('platform.site_name') ?: 'Chamilo');
+                : (api_get_setting('platform.site_name') ?: 'LiveLMS');
         } else {
             $this->adminEmail = api_get_setting('admin.administrator_email');
             $this->adminName = api_get_person_name(
@@ -468,7 +468,7 @@ class Notification extends Model
     }
 
     /**
-     * Send the push notifications to Chamilo Mobile app.
+     * Send the push notifications to LiveLMS Mobile app.
      *
      * @param array  $userIds The IDs of users who will be notified
      * @param string $title   The notification title

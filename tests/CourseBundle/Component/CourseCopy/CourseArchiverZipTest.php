@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
 use FilesystemIterator;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -30,7 +30,7 @@ final class CourseArchiverZipTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->work = sys_get_temp_dir().'/chamilo_course_zip_'.bin2hex(random_bytes(4));
+        $this->work = sys_get_temp_dir().'/livelms_course_zip_'.bin2hex(random_bytes(4));
         mkdir($this->work, 0775, true);
     }
 
@@ -124,7 +124,7 @@ final class CourseArchiverZipTest extends TestCase
         }
 
         self::assertStringEqualsFile($zipPath, 'previous backup');
-        self::assertSame([], glob($this->work.'/chamilo_zip_*') ?: []);
+        self::assertSame([], glob($this->work.'/livelms_zip_*') ?: []);
     }
 
     public function testMissingMetadataDoesNotCreateBackup(): void

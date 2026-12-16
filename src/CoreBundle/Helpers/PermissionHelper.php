@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\PermissionRelRoleRepository;
-use Chamilo\CoreBundle\Repository\RoleRepository;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\PermissionRelRoleRepository;
+use LiveLMS\CoreBundle\Repository\RoleRepository;
 
 class PermissionHelper
 {

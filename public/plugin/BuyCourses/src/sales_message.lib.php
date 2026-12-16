@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\HttpFoundation\Request;
 

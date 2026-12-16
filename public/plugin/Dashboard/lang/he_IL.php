@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'לוח מחוונים';
-$strings['plugin_comment'] = 'לוח מחוונים מנהלי עם סטטיסטיקות בטוחות של פלטפורמת Chamilo 2.';
+$strings['plugin_comment'] = 'לוח מחוונים מנהלי עם סטטיסטיקות בטוחות של פלטפורמת LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'תוסף לוח המחוונים אינו מופעל.';
 $strings['DashboardIntro'] = 'לוח מחוונים זה מציג סקירה קומפקטית של הפלטפורמה.';
 $strings['BackToAdministration'] = 'חזרה לניהול';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'חשבונות פעילים ולא פעילי�
 $strings['ContentOverview'] = 'סקירת תוכן';
 $strings['ContentOverviewSubtitle'] = 'אובייקטי למידה עיקריים הזמינים בפלטפורמה.';
 $strings['StorageOverview'] = 'מטא-נתונים של אחסון';
-$strings['StorageOverviewSubtitle'] = 'קבצים המבוקרים על ידי טבלאות המשאבים והנכסים של Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'קבצים המבוקרים על ידי טבלאות המשאבים והנכסים של LiveLMS.';
 $strings['LearningPathsDescription'] = 'מסלולי למידה של קורסים';
 $strings['ExercisesDescription'] = 'תרגילי קורסים';
 $strings['CoursesDescription'] = 'קורסים זמינים';

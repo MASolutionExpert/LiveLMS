@@ -3,8 +3,8 @@ window.getHotspotCidReqQueryParams = function (config) {
 
     if (config && config.cidReqQueryParams) {
         queryParams = config.cidReqQueryParams;
-    } else if ('undefined' !== typeof window.chamiloCidReq && window.chamiloCidReq.queryParams) {
-        queryParams = window.chamiloCidReq.queryParams;
+    } else if ('undefined' !== typeof window.livelmsCidReq && window.livelmsCidReq.queryParams) {
+        queryParams = window.livelmsCidReq.queryParams;
     } else if (window.location.search) {
         queryParams = window.location.search.substring(1);
     }

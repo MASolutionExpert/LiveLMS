@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\PluginBundle\MigrationMoodle\Script\BaseScript;
-use Chamilo\PluginBundle\MigrationMoodle\Task\BaseTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Script\BaseScript;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\BaseTask;
 
 $cidReset = true;
 
@@ -38,7 +38,7 @@ $plugin->prepareCliContext();
 
 foreach ($plugin->getCliTaskNames() as $i => $taskName) {
     $taskClass = api_underscore_to_camel_case($taskName).'Task';
-    $taskClass = 'Chamilo\\PluginBundle\\MigrationMoodle\\Task\\'.$taskClass;
+    $taskClass = 'LiveLMS\\PluginBundle\\MigrationMoodle\\Task\\'.$taskClass;
 
     echo PHP_EOL.'['.date(DateTime::ATOM).'] '.($i + 1).': ';
 
@@ -68,7 +68,7 @@ foreach ($plugin->getCliTaskNames() as $i => $taskName) {
 
 foreach ($plugin->getCliScriptNames() as $i => $scriptName) {
     $scriptClass = api_underscore_to_camel_case($scriptName).'Script';
-    $scriptClass = 'Chamilo\\PluginBundle\\MigrationMoodle\\Script\\'.$scriptClass;
+    $scriptClass = 'LiveLMS\\PluginBundle\\MigrationMoodle\\Script\\'.$scriptClass;
 
     echo PHP_EOL.'['.date(DateTime::ATOM).'] '.($i + 1).': ';
 

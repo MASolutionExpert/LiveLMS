@@ -4,35 +4,35 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Portfolio;
-use Chamilo\CoreBundle\Entity\PortfolioCategory;
-use Chamilo\CoreBundle\Entity\PortfolioComment;
-use Chamilo\CoreBundle\Entity\PortfolioRelTag;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\PortfolioCommentEditedEvent;
-use Chamilo\CoreBundle\Event\PortfolioCommentScoredEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemAddedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemCommentedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemDeletedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemDownloadedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemEditedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemHighlightedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemScoredEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemViewedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemVisibilityChangedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Portfolio;
+use LiveLMS\CoreBundle\Entity\PortfolioCategory;
+use LiveLMS\CoreBundle\Entity\PortfolioComment;
+use LiveLMS\CoreBundle\Entity\PortfolioRelTag;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\PortfolioCommentEditedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioCommentScoredEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemAddedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemCommentedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemDeletedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemDownloadedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemEditedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemHighlightedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemScoredEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemViewedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemVisibilityChangedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
@@ -1383,7 +1383,7 @@ class PortfolioController
         </script>';
         $context['js_script'] = $js;
 
-        $content = Container::getTwig()->render('@ChamiloCore/Portfolio/list.html.twig', $context);
+        $content = Container::getTwig()->render('@LiveLMSCore/Portfolio/list.html.twig', $context);
 
         Display::addFlash(
             Display::return_message(get_lang('Portfolio tool introduction'), 'info', false)
@@ -1862,7 +1862,7 @@ class PortfolioController
             ];
         }
 
-        $content = Container::getTwig()->render('@ChamiloCore/Portfolio/view.html.twig', $context);
+        $content = Container::getTwig()->render('@LiveLMSCore/Portfolio/view.html.twig', $context);
 
         $interbreadcrumb[] = ['name' => get_lang('Portfolio'), 'url' => $this->baseUrl];
 
@@ -3631,7 +3631,7 @@ class PortfolioController
         $stylesheet2->setAttribute('href', $webAssetsPath.'fontawesome/css/font-awesome.min.css');
         $stylesheet3 = $doc->createElement('link');
         $stylesheet3->setAttribute('rel', 'stylesheet');
-        //$stylesheet3->setAttribute('href', ChamiloApi::getEditorDocStylePath());
+        //$stylesheet3->setAttribute('href', LiveLMSApi::getEditorDocStylePath());
 
         $head = $doc->createElement('head');
         $head->appendChild($stylesheet1);
@@ -3724,7 +3724,7 @@ class PortfolioController
         $commentPath = $em->getRepository(PortfolioComment::class)->getPath($comment);
 
         $commentContext = Container::getTwig()->render(
-            '@ChamiloCore/Portfolio/comment_context.html.twig',
+            '@LiveLMSCore/Portfolio/comment_context.html.twig',
             [
                 'item' => $item,
                 'comment_path' => $commentPath,

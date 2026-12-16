@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\BrowserKit\Cookie;
@@ -26,7 +26,7 @@ final class CsrfProtectionListenerFunctionalTest extends WebTestCase
 {
     private const string API_ROUTE = '/api/terms_and_conditions_translation';
 
-    private const string ENFORCE_VAR = 'CHAMILO_CSRF_ENFORCE';
+    private const string ENFORCE_VAR = 'LIVELMS_CSRF_ENFORCE';
 
     /** Message CsrfProtectionListener rejects with, used to tell its 403 apart
      * from an authorization one on the same endpoint. */
@@ -81,7 +81,7 @@ final class CsrfProtectionListenerFunctionalTest extends WebTestCase
     {
         self::createClient();
 
-        self::assertTrue(self::getContainer()->getParameter('chamilo.csrf.enforce'));
+        self::assertTrue(self::getContainer()->getParameter('livelms.csrf.enforce'));
     }
 
     public function testForgedRequestIsRejectedBeforeAuthentication(): void

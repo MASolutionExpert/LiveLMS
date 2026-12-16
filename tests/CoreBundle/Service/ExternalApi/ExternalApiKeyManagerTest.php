@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\ExternalApi;
+namespace LiveLMS\Tests\CoreBundle\Service\ExternalApi;
 
-use Chamilo\CoreBundle\Service\ExternalApi\ExternalApiKeyManager;
+use LiveLMS\CoreBundle\Service\ExternalApi\ExternalApiKeyManager;
 use PHPUnit\Framework\TestCase;
 
 final class ExternalApiKeyManagerTest extends TestCase
@@ -22,7 +22,7 @@ final class ExternalApiKeyManagerTest extends TestCase
     {
         // Disjoint from ExternalApiKeyAuthenticator::supports() by design, so the two
         // authenticators can never both claim the same bearer token.
-        $mcpShapedKey = 'chamilo_mcp_'.str_repeat('a', 43);
+        $mcpShapedKey = 'livelms_mcp_'.str_repeat('a', 43);
 
         self::assertFalse(ExternalApiKeyManager::isExternalKey($mcpShapedKey));
     }

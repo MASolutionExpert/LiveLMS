@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\OAuthClient;
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\OAuthClient;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use RuntimeException;
 
 /**
@@ -21,7 +21,7 @@ use RuntimeException;
  */
 final readonly class OAuthClientRegistrar
 {
-    public const string CLIENT_ID_PREFIX = 'chamilo_oauth_client_';
+    public const string CLIENT_ID_PREFIX = 'livelms_oauth_client_';
     public const int MAX_REDIRECT_URIS = 5;
     private const int MAX_URI_LENGTH = 512;
     private const array INFORMATION_URI_FIELDS = ['client_uri', 'logo_uri', 'policy_uri', 'tos_uri'];

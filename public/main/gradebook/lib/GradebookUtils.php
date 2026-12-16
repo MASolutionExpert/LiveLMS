@@ -2,23 +2,23 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookComment;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\GradebookLinkevalLog;
-use Chamilo\CoreBundle\Entity\GradebookResult;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CForumThread;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookComment;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\GradebookLinkevalLog;
+use LiveLMS\CoreBundle\Entity\GradebookResult;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CForumThread;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
 
 /**
@@ -1051,7 +1051,7 @@ class GradebookUtils
      * @param int                                     $user_id           The user id
      * @param float                                   $score_certificate The score obtained for certified
      * @param string                                  $date_certificate  The date when you obtained the certificate
-     * @param \Chamilo\CoreBundle\Entity\User|null $creator Explicit resource creator (console commands run with no
+     * @param \LiveLMS\CoreBundle\Entity\User|null $creator Explicit resource creator (console commands run with no
      *                                                       Security token to fall back on; pass the acting admin)
      */
     public static function registerUserInfoAboutCertificate(
@@ -1736,7 +1736,7 @@ class GradebookUtils
         if (LINK_STUDENTPUBLICATION === $linkType) {
             $em
                 ->createQuery('
-                    UPDATE Chamilo\CourseBundle\Entity\CStudentPublication w
+                    UPDATE LiveLMS\CourseBundle\Entity\CStudentPublication w
                     SET w.weight = :final_weight
                     WHERE w.iid = :resource_id
                 ')

@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Tuo Moodlesta';
-$strings['plugin_comment'] = 'Suorita tuontiprosessi Moodlen tietokannasta ja tiedostoista Chamilo-järjestelmään.';
+$strings['plugin_comment'] = 'Suorita tuontiprosessi Moodlen tietokannasta ja tiedostoista LiveLMS-järjestelmään.';
 
 $strings['MoodlePassword'] = 'Moodle-salasana';
 $strings['UninstallError'] = 'Virhe liitännäisen poistamisessa.';

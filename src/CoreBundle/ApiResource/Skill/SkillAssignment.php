@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Skill;
+namespace LiveLMS\CoreBundle\ApiResource\Skill;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\Skill\SkillAssignmentProcessor;
-use Chamilo\CoreBundle\State\Skill\SkillAssignmentProvider;
+use LiveLMS\CoreBundle\State\Skill\SkillAssignmentProcessor;
+use LiveLMS\CoreBundle\State\Skill\SkillAssignmentProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

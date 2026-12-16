@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authenticator\Cas;
+namespace LiveLMS\CoreBundle\Security\Authenticator\Cas;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Symfony\Component\Ldap\Ldap;
 use Symfony\Component\Ldap\Security\LdapUser;
 use Symfony\Component\Ldap\Security\LdapUserProvider;

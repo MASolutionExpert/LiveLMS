@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Admin;
+namespace LiveLMS\CoreBundle\State\Admin;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Admin\AdminQuestionBank;
-use Chamilo\CoreBundle\Service\Admin\AdminQuestionBankManager;
+use LiveLMS\CoreBundle\ApiResource\Admin\AdminQuestionBank;
+use LiveLMS\CoreBundle\Service\Admin\AdminQuestionBankManager;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**

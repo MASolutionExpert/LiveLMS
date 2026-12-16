@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Suksessar - feil / 3';
 $strings['QuestionsEvaluated'] = 'Spørsmål evaluert';
 $strings['RecalculateQuestionScores'] = 'Rekalkuler spørsmålspoeng';
 $strings['FormulaSavedForExerciseX'] = 'Formel lagra for øvelse "%s".';
-$strings['NoFormulaHelp'] = 'Behold standard Chamilo-poenggjeving for denne prøva.';
+$strings['NoFormulaHelp'] = 'Behold standard LiveLMS-poenggjeving for denne prøva.';
 $strings['enable'] = 'Aktiver';

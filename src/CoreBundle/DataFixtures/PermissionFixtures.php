@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\Permission;
-use Chamilo\CoreBundle\Entity\PermissionRelRole;
-use Chamilo\CoreBundle\Entity\Role;
 use DateTime;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\Permission;
+use LiveLMS\CoreBundle\Entity\PermissionRelRole;
+use LiveLMS\CoreBundle\Entity\Role;
 use RuntimeException;
 
 class PermissionFixtures extends Fixture implements FixtureGroupInterface, DependentFixtureInterface

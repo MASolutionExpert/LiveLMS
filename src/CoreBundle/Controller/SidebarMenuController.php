@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SidebarMenuBuildEvent;
-use Chamilo\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SidebarMenuBuildEvent;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -30,7 +30,7 @@ class SidebarMenuController extends AbstractController
         private readonly LoggerInterface $logger,
     ) {}
 
-    #[Route('/sidebar-menu/plugin-items', name: 'chamilo_core_sidebar_menu_plugin_items', methods: ['GET'])]
+    #[Route('/sidebar-menu/plugin-items', name: 'livelms_core_sidebar_menu_plugin_items', methods: ['GET'])]
     public function pluginItems(Request $request): JsonResponse
     {
         $user = $this->userHelper->getCurrent();

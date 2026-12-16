@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-// Only Chamilo 1.11.16
+// Only LiveLMS 1.11.16
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(\E_ALL);
 
-use Chamilo\PluginBundle\Entity\XApi\SharedStatement;
+use LiveLMS\PluginBundle\Entity\XApi\SharedStatement;
 use Xabbuh\XApi\Model\Account;
 use Xabbuh\XApi\Model\Activity;
 use Xabbuh\XApi\Model\Agent;

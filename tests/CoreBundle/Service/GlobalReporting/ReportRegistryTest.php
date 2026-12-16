@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\GlobalReporting;
+namespace LiveLMS\Tests\CoreBundle\Service\GlobalReporting;
 
 use PHPUnit\Framework\TestCase;
 

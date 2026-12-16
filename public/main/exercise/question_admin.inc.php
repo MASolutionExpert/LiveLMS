@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 /**
  * This script allows to manage the statements of questions.
  * It is included from the script admin.php.
@@ -28,7 +28,7 @@ if (isset($_GET['editQuestion'])) {
 }
 
 if (is_object($objQuestion)) {
-    if (MATCHING === (int) $objQuestion->type && \Chamilo\CoreBundle\Service\Exercise\SelectWordsQuestion::MARKER === $objQuestion->extra) {
+    if (MATCHING === (int) $objQuestion->type && \LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion::MARKER === $objQuestion->extra) {
         echo Display::return_message(get_lang('Edit this word selection question using the modern exercise editor.'), 'warning');
 
         return;

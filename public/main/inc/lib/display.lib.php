@@ -2,18 +2,18 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\CourseBundle\Entity\CToolIntro;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
+use LiveLMSSession as Session;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -83,7 +83,7 @@ class Display
     public static function display_reduced_header()
     {
         ob_start();
-        self::$legacyTemplate = '@ChamiloCore/Layout/no_layout.html.twig';
+        self::$legacyTemplate = '@LiveLMSCore/Layout/no_layout.html.twig';
 
         return true;
     }
@@ -111,7 +111,7 @@ class Display
         if (ob_get_length()) {
             ob_end_clean();
         }
-        $tpl = '@ChamiloCore/Layout/layout_one_col.html.twig';
+        $tpl = '@LiveLMSCore/Layout/layout_one_col.html.twig';
         if (!empty(self::$legacyTemplate)) {
             $tpl = self::$legacyTemplate;
         }
@@ -862,7 +862,7 @@ class Display
 
         $size_extra = $size.'/';
         $icon = $w_code_path.'img/'.$image;
-        $theme = 'themes/chamilo/icons/';
+        $theme = 'themes/livelms/icons/';
 
         if ($loadThemeIcon) {
             // @todo with chamilo 2 code
@@ -870,7 +870,7 @@ class Display
             if (is_file($alternateCssPath.$theme.$image)) {
                 $icon = $alternateWebCssPath.$theme.$image;
             }
-            // Checking the theme icons folder example: var/themes/chamilo/icons/XXX
+            // Checking the theme icons folder example: var/themes/livelms/icons/XXX
             if (is_file($alternateCssPath.$theme.$size_extra.$image)) {
                 $icon = $alternateWebCssPath.$theme.$size_extra.$image;
             } elseif (is_file($code_path.'img/icons/'.$size_extra.$image)) {
@@ -1368,7 +1368,7 @@ HTML;
     }
 
     /**
-     * This is a wrapper to use the jqgrid in Chamilo.
+     * This is a wrapper to use the jqgrid in LiveLMS.
      * For the other jqgrid options visit http://www.trirand.com/jqgridwiki/doku.php?id=wiki:options
      * This function need to be in the ready jquery function
      * example --> $(function() { <?php echo Display::grid_js('grid' ...); ?> }
@@ -2490,7 +2490,7 @@ HTML;
 
     /**
      * The auto-translated title version of getMdiIconSimple()
-     * Shortcut method to getMdiIcon, to be used from Twig (see ChamiloExtension.php)
+     * Shortcut method to getMdiIcon, to be used from Twig (see LiveLMSExtension.php)
      * using acceptable default values
      * @param string $name The icon name or a string representing the icon in our *Icon Enums
      * @param int|null $size The icon size
@@ -2514,7 +2514,7 @@ HTML;
         return self::getMdiIconSimple($name, $size, $additionalClass, $title);
     }
     /**
-     * Shortcut method to getMdiIcon, to be used from Twig (see ChamiloExtension.php)
+     * Shortcut method to getMdiIcon, to be used from Twig (see LiveLMSExtension.php)
      * using acceptable default values
      * @param string $name The icon name or a string representing the icon in our *Icon Enums
      * @param int|null $size The icon size
@@ -2539,10 +2539,10 @@ HTML;
             }
             $enum = $matches[1];
             $case = $matches[2];
-            if (!class_exists('Chamilo\CoreBundle\Enums\\'.$enum)) {
+            if (!class_exists('LiveLMS\CoreBundle\Enums\\'.$enum)) {
                 throw new InvalidArgumentException("Class {$enum} does not exist.");
             }
-            $reflection = new ReflectionEnum('Chamilo\CoreBundle\Enums\\'.$enum);
+            $reflection = new ReflectionEnum('LiveLMS\CoreBundle\Enums\\'.$enum);
             // Check if the case exists in the Enum class
             if (!$reflection->hasCase($case)) {
                 throw new InvalidArgumentException("Case {$case} does not exist in enum class {$enum}.");
@@ -3230,22 +3230,22 @@ HTML;
             'users' => [
                 'url' => $usersUrl,
                 'label' => get_lang('Users'),
-                'icon' => \Chamilo\CoreBundle\Enums\ObjectIcon::USER,
+                'icon' => \LiveLMS\CoreBundle\Enums\ObjectIcon::USER,
             ],
             'classes' => [
                 'url' => $classesUrl,
                 'label' => get_lang('Enrolment by classes'),
-                'icon' => \Chamilo\CoreBundle\Enums\ObjectIcon::MULTI_ELEMENT,
+                'icon' => \LiveLMS\CoreBundle\Enums\ObjectIcon::MULTI_ELEMENT,
             ],
             'teachers' => [
                 'url' => $teachersUrl,
                 'label' => get_lang('Enroll trainers from existing sessions'),
-                'icon' => \Chamilo\CoreBundle\Enums\ObjectIcon::TEACHER,
+                'icon' => \LiveLMS\CoreBundle\Enums\ObjectIcon::TEACHER,
             ],
             'students' => [
                 'url' => $studentsUrl,
                 'label' => get_lang('Enroll students from existing sessions'),
-                'icon' => \Chamilo\CoreBundle\Enums\ObjectIcon::USER,
+                'icon' => \LiveLMS\CoreBundle\Enums\ObjectIcon::USER,
             ],
         ];
 

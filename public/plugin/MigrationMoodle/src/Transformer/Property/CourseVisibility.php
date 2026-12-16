@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
 
 /**
  * Class CourseVisibility.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class CourseVisibility implements TransformPropertyInterface
 {

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataProvider\Extension;
+namespace LiveLMS\CoreBundle\DataProvider\Extension;
 
 use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
-use Chamilo\CourseBundle\Entity\CAttendance;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CourseBundle\Entity\CAttendance;
 use Symfony\Bundle\SecurityBundle\Security;
 
 /**

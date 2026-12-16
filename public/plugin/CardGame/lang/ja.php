@@ -5,7 +5,7 @@ $strings['plugin_comment'] = '認証済みユーザーのための日替わり�
 
 
 $strings['cardGameTitle'] = 'カードゲーム';
-$strings['openDeckCardGame'] = 'Chamiloカードを獲得しました。今日のピースを公開して確認してください。';
+$strings['openDeckCardGame'] = 'LiveLMSカードを獲得しました。今日のピースを公開して確認してください。';
 $strings['engageDeckCardGame'] = '毎日戻ってきて新しいピースを公開しましょう。';
 $strings['cardgameloose'] = 'そのピースはすでに公開済みです。明日またお試しください。';
 $strings['revealPieceCardGame'] = '今日のピースを公開';

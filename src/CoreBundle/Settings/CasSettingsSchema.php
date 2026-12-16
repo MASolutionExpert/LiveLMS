@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Form\Type\YesNoType;
+use LiveLMS\CoreBundle\Form\Type\YesNoType;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\FormBuilderInterface;
 
@@ -43,7 +43,7 @@ class CasSettingsSchema extends AbstractSettingsSchema
 
         $this->updateFormFieldsFromSettingsInfo($builder);
 
-        // Existing database rows may still describe removed Chamilo 1.x scripts.
+        // Existing database rows may still describe removed LiveLMS 1.x scripts.
         // Keep stored values intact and show the current supported modes instead.
         foreach ([
             'cas_activate' => 'Enable the CAS sign-in button when the server and portal URL are correctly configured.',

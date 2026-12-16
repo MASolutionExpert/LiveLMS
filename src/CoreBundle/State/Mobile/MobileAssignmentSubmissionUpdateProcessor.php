@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Mobile;
+namespace LiveLMS\CoreBundle\State\Mobile;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Mobile\MobileAssignmentSubmission;
-use Chamilo\CoreBundle\ApiResource\Mobile\MobileAssignmentSubmissionUpdateInput;
-use Chamilo\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
+use LiveLMS\CoreBundle\ApiResource\Mobile\MobileAssignmentSubmission;
+use LiveLMS\CoreBundle\ApiResource\Mobile\MobileAssignmentSubmissionUpdateInput;
+use LiveLMS\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use LogicException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;

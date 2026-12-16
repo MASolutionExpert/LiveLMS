@@ -2,47 +2,47 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathEndedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathEndedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Repository\TrackEDefaultRepository;
-use Chamilo\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpIvInteraction;
-use Chamilo\CourseBundle\Entity\CLpIvObjective;
-use Chamilo\CourseBundle\Entity\CLpRelUser;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\CourseBundle\Repository\CLpRelUserRepository;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Repository\TrackEDefaultRepository;
+use LiveLMS\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpIvInteraction;
+use LiveLMS\CourseBundle\Entity\CLpIvObjective;
+use LiveLMS\CourseBundle\Entity\CLpRelUser;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\CourseBundle\Repository\CLpRelUserRepository;
+use LiveLMSSession as Session;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\QueryBuilder;
 use PhpZip\ZipFile;
@@ -51,7 +51,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Class learnpath
- * This class defines the parent attributes and methods for Chamilo learnpaths
+ * This class defines the parent attributes and methods for LiveLMS learnpaths
  * and SCORM learnpaths. It is used by the scorm class.
  *
  * @todo decouple class
@@ -112,8 +112,8 @@ class learnpath
     public $proximity; // Wether the content is distant or local or unknown.
     public $refs_list = []; //list of items by ref => db_id. Used only for prerequisites match.
     // !!!This array (refs_list) is built differently depending on the nature of the LP.
-    // If SCORM, uses ref, if Chamilo, uses id to keep a unique value.
-    public $type; //type of learnpath. Could be 'chamilo', 'scorm', 'scorm2004', 'aicc', ...
+    // If SCORM, uses ref, if LiveLMS, uses id to keep a unique value.
+    public $type; //type of learnpath. Could be 'livelms', 'scorm', 'scorm2004', 'aicc', ...
     // TODO: Check if this type variable is useful here (instead of just in the controller script).
     public $user_id; //ID of the user that is viewing/using the course
     public $update_queue = [];
@@ -587,7 +587,7 @@ class learnpath
             case 'guess':
                 break;
             case 'dokeos':
-            case 'chamilo':
+            case 'livelms':
                 $type = 1;
                 break;
         }
@@ -597,7 +597,7 @@ class learnpath
         $lp = null;
         switch ($origin) {
             case 'zip':
-                // Check zip name string. If empty, we are currently creating a new Chamilo learnpath.
+                // Check zip name string. If empty, we are currently creating a new LiveLMS learnpath.
                 break;
             case 'manual':
             default:
@@ -938,7 +938,7 @@ class learnpath
         // Remove the indexed document without querying the legacy search_engine_ref schema.
         if ('true' === api_get_setting('search_enabled') && !empty($searchDid)) {
             try {
-                $di = new ChamiloIndexer();
+                $di = new LiveLMSIndexer();
                 $di->remove_document((int) $searchDid);
             } catch (Throwable $exception) {
                 error_log(
@@ -1183,7 +1183,7 @@ class learnpath
             }
 
             $lastId = Database::getManager()
-                ->createQuery('SELECT i.iid FROM Chamilo\\CourseBundle\\Entity\\CLpItem i
+                ->createQuery('SELECT i.iid FROM LiveLMS\\CourseBundle\\Entity\\CLpItem i
                 WHERE i.lp = :lp AND i.parent = :root AND i."itemType" != :type
                 ORDER BY i."displayOrder" DESC, i.iid DESC')
                 ->setMaxResults(1)
@@ -1447,7 +1447,7 @@ class learnpath
             }
         }
 
-        // Try with chamilo course builder
+        // Try with LiveLMS course builder
         if (empty($package_type)) {
             // Sometimes users will try to upload an empty zip, or a zip with
             // only a folder. Catch that and make the calling function aware.
@@ -1456,7 +1456,7 @@ class learnpath
             if ($countItems < 2) {
                 return 'error-empty-package';
             }
-            $package_type = 'chamilo';
+            $package_type = 'livelms';
         }
 
         return $package_type;
@@ -1847,7 +1847,7 @@ class learnpath
 
         $selectedChoices = [];
         foreach ($subscribedUsersInLp as $users) {
-            /** @var \Chamilo\CourseBundle\Entity\CLpRelUser $users */
+            /** @var \LiveLMS\CourseBundle\Entity\CLpRelUser $users */
             $selectedChoices[] = $users->getUser()->getId();
         }
 
@@ -2119,7 +2119,7 @@ class learnpath
                 return $this->items[$this->refs_list['ITEM_'.$prereq]]->ref;
             } else {
                 // The last case, if it's a complex form, then find all the IDs (SCORM strings)
-                // and replace them, one by one, by the internal IDs (chamilo db)
+                // and replace them, one by one, by the internal IDs (LiveLMS database)
                 // TODO: Modify the '*' replacement to replace the multiplier in front of it
                 // by a space as well.
                 $find = [
@@ -2837,8 +2837,8 @@ class learnpath
                 //$course_path = $sys_course_path; //system path
             }
 
-            // Fixed issue BT#1272 - If the item type is a Chamilo Item (quiz, link, etc),
-            // then change the lp type to thread it as a normal Chamilo LP not a SCO.
+            // Fixed issue BT#1272 - If the item type is a LiveLMS Item (quiz, link, etc),
+            // then change the lp type to thread it as a normal LiveLMS LP not a SCO.
             if (in_array(
                 $lp_item_type,
                 ['quiz', 'document', 'final_item', 'link', 'forum', 'thread', 'student_publication', 'survey']
@@ -3102,7 +3102,7 @@ class learnpath
                     if ('dir' !== $lp_item_type) {
                         // Quite complex here:
                         // We want to make sure 'http://' (and similar) links can
-                        // be loaded as is (withouth the Chamilo path in front) but
+                        // be loaded as is (withouth the LiveLMS path in front) but
                         // some contents use this form: resource.htm?resource=http://blablabla
                         // which means we have to find a protocol at the path's start, otherwise
                         // it should not be considered as an external URL.
@@ -4986,7 +4986,7 @@ class learnpath
             $qb = $em
                 ->createQueryBuilder()
                 ->select('doc')
-                ->from(Chamilo\CourseBundle\Entity\CDocument::class, 'doc')
+                ->from(LiveLMS\CourseBundle\Entity\CDocument::class, 'doc')
                 ->innerJoin('doc.resourceNode', 'node')
                 ->where('doc.filetype = :filetype')
                 ->andWhere('doc.title = :title')
@@ -8403,7 +8403,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Check X-Frame-Options through an SSRF-safe client (blocks
                 // loopback/private/reserved/metadata targets, validates redirects,
                 // http(s) only); honours the platform proxy setting.
-                $options = SafeHttpClientHelper::withChamiloProxy([
+                $options = SafeHttpClientHelper::withLiveLMSProxy([
                     'timeout' => 120,
                     'max_redirects' => 10,
                 ]);
@@ -8751,7 +8751,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 $redirectQs['origin'] = Security::remove_XSS($origin);
             }
 
-            \ChamiloSession::write('refresh', 1);
+            \LiveLMSSession::write('refresh', 1);
             api_location('lp_controller.php?'.api_get_cidreq().'&'.http_build_query($redirectQs));
         }
 

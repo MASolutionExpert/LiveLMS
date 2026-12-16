@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Repository;
+namespace LiveLMS\CourseBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
-use Chamilo\CourseBundle\Entity\CForumThread;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
+use LiveLMS\CourseBundle\Entity\CForumThread;
 
 /**
  * @extends ResourceRepository<CForumThread>
@@ -86,9 +86,9 @@ class CForumThreadRepository extends ResourceRepository
     {
         $qb = $this->createQueryBuilder('thread')
             ->where('thread.iid IN (
-            SELECT fn."threadId"
-            FROM Chamilo\\CourseBundle\\Entity\\CForumNotification fn
-            WHERE fn."cId" = :courseId AND fn."userId" = :userId
+            SELECT fn.threadId
+            FROM LiveLMS\CourseBundle\Entity\CForumNotification fn
+            WHERE fn.cId = :courseId AND fn.userId = :userId
         )')
             ->setParameter('courseId', $courseId)
             ->setParameter('userId', $userId)

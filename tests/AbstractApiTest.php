@@ -1,10 +1,10 @@
 <?php
-namespace Chamilo\Tests;
+namespace LiveLMS\Tests;
 
 use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 
 abstract class AbstractApiTest extends ApiTestCase
 {

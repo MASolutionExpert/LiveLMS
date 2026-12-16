@@ -52,11 +52,11 @@ Then(
 
     await buttons.nth(2).click()
     await expect.poll(currentSize).toBeGreaterThan(baseline * 1.08)
-    await expect.poll(() => page.evaluate(() => localStorage.getItem("chamiloFontResizeStep"))).toBe("1")
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("livelmsFontResizeStep"))).toBe("1")
 
     await buttons.nth(1).click()
     await expect.poll(currentSize).toBeCloseTo(baseline, 1)
-    await expect.poll(() => page.evaluate(() => localStorage.getItem("chamiloFontResizeStep"))).toBe("0")
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("livelmsFontResizeStep"))).toBe("0")
   },
 )
 

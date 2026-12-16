@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update\Signature;
+namespace LiveLMS\Tests\CoreBundle\Service\Update\Signature;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\Signature\MinisignSignatureVerifier;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\Signature\MinisignSignatureVerifier;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -227,10 +227,10 @@ final class MinisignSignatureVerifierTest extends TestCase
             'stable',
             '3.0.1',
             '2026-09-05T22:33:19+00:00',
-            'https://updates.chamilo.org/assets/chamilo-3.0.1.zip',
+            'https://raw.githubusercontent.com/MASolutionExpert/LiveLMS/main/updates/assets/livelms-0.1.0.zip',
             str_repeat('a', 64),
             $signatureType,
-            'https://updates.chamilo.org/sign/chamilo-3.0.1.zip.minisig',
+            'https://raw.githubusercontent.com/MASolutionExpert/LiveLMS/main/updates/sign/livelms-0.1.0.zip.minisig',
             null,
             ['php' => '>=8.3'],
         );

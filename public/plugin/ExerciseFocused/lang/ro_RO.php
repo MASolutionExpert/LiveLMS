@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Exercițiu focalizat';
-$strings['plugin_comment'] = 'Afișează un mesaj pentru revenirea la exercițiu când utilizatorul părăsește fereastra/tab-ul Chamilo.';
+$strings['plugin_comment'] = 'Afișează un mesaj pentru revenirea la exercițiu când utilizatorul părăsește fereastra/tab-ul LiveLMS.';
 
 $strings['tool_enable'] = 'Activează instrumentul';
 $strings['enable_time_limit'] = 'Activează limita de timp';

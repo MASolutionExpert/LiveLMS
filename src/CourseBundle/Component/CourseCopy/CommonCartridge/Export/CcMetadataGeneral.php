@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
 
 /**
  * Metadata General Type.

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base;
 
 use DOMDocument;
 use DOMNode;

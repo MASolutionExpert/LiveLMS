@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseInvitation;
+namespace LiveLMS\CoreBundle\State\CourseInvitation;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\CourseInvitation\CourseInvitationItem;
-use Chamilo\CoreBundle\Entity\CourseInvitation;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Repository\CourseInvitationRepository;
-use Chamilo\CoreBundle\Service\CourseInvitation\CourseInvitationTokenService;
+use LiveLMS\CoreBundle\ApiResource\CourseInvitation\CourseInvitationItem;
+use LiveLMS\CoreBundle\Entity\CourseInvitation;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Repository\CourseInvitationRepository;
+use LiveLMS\CoreBundle\Service\CourseInvitation\CourseInvitationTokenService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

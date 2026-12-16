@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
 use const PATHINFO_EXTENSION;
 use const PHP_EOL;
@@ -207,7 +207,7 @@ class FolderExport extends ActivityExport
      */
     private function buildFolderFilepathFromDocumentPath(string $documentPath): string
     {
-        $normalizedPath = $this->stripChamiloDocumentPrefix($documentPath);
+        $normalizedPath = $this->stripLiveLMSDocumentPrefix($documentPath);
         $normalizedPath = ltrim(str_replace('\\', '/', $normalizedPath), '/');
 
         $relativeDir = dirname($normalizedPath);
@@ -221,7 +221,7 @@ class FolderExport extends ActivityExport
     /**
      * Remove a leading "document/" prefix when present.
      */
-    private function stripChamiloDocumentPrefix(string $path): string
+    private function stripLiveLMSDocumentPrefix(string $path): string
     {
         $path = str_replace('\\', '/', trim($path));
         $path = preg_replace('#^/?document/#', '', $path);

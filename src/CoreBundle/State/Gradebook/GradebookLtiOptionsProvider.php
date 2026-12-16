@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookLtiOptions;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookLtiToolResolver;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookLtiOptions;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookLtiToolResolver;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

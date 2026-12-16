@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update;
+namespace LiveLMS\Tests\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationPolicy;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationPolicy;
 use PHPUnit\Framework\TestCase;
 
 final class UpdateMigrationPolicyTest extends TestCase
@@ -17,7 +17,7 @@ final class UpdateMigrationPolicyTest extends TestCase
 
         self::assertSame('V320', $policy->getMigrationSeries());
         self::assertSame('src/CoreBundle/Migrations/Schema/V320/', $policy->getMigrationPathPrefix());
-        self::assertSame('Chamilo\CoreBundle\Migrations\Schema\V320\\', $policy->getMigrationClassPrefix());
+        self::assertSame('LiveLMS\CoreBundle\Migrations\Schema\V320\\', $policy->getMigrationClassPrefix());
     }
 
     public function testCurrentV320MigrationPathAndClassAreAccepted(): void
@@ -25,7 +25,7 @@ final class UpdateMigrationPolicyTest extends TestCase
         $policy = new UpdateMigrationPolicy();
 
         self::assertTrue($policy->isSupportedMigrationPath('src/CoreBundle/Migrations/Schema/V320/Version20261216010000.php'));
-        self::assertTrue($policy->isSupportedMigrationClass('Chamilo\CoreBundle\Migrations\Schema\V320\Version20261216010000'));
+        self::assertTrue($policy->isSupportedMigrationClass('LiveLMS\CoreBundle\Migrations\Schema\V320\Version20261216010000'));
     }
 
     public function testLegacyAndArbitraryMigrationPathsAreRejected(): void
@@ -43,7 +43,7 @@ final class UpdateMigrationPolicyTest extends TestCase
     {
         $policy = new UpdateMigrationPolicy();
 
-        self::assertFalse($policy->isSupportedMigrationClass('Chamilo\CoreBundle\Migrations\Schema\V310\Version20260731124500'));
+        self::assertFalse($policy->isSupportedMigrationClass('LiveLMS\CoreBundle\Migrations\Schema\V310\Version20260731124500'));
         self::assertFalse($policy->isSupportedMigrationClass('Other\Migrations\Schema\V320\Version20261216010000'));
     }
 }

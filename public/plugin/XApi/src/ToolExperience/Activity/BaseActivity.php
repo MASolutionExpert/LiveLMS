@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Activity;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Activity;
 
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\User;
 
 /**
  * Class BaseActivity.
@@ -16,12 +16,12 @@ abstract class BaseActivity
     protected User $user;
 
     /**
-     * @var \Chamilo\CoreBundle\Entity\Course|null
+     * @var \LiveLMS\CoreBundle\Entity\Course|null
      */
     protected $course;
 
     /**
-     * @var \Chamilo\CoreBundle\Entity\Session|null
+     * @var \LiveLMS\CoreBundle\Entity\Session|null
      */
     protected $session;
 

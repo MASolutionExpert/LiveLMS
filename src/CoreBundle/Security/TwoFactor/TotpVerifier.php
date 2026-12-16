@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\CoreBundle\Security\TwoFactor;
 
 use Exception;
 use OTPHP\TOTP;

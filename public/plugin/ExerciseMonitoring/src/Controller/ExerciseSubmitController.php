@@ -2,10 +2,10 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\PluginBundle\ExerciseMonitoring\Entity\Log;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Entity\Log;
 use Doctrine\ORM\EntityManager;
 use League\Flysystem\FilesystemOperator;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -31,7 +31,7 @@ class ExerciseSubmitController
         $userId = api_get_user_id();
         $dirPath = 'ExerciseMonitoring/'.$userId;
 
-        $existingExeId = (int) ChamiloSession::read('exe_id');
+        $existingExeId = (int) LiveLMSSession::read('exe_id');
 
         $levelId = $this->request->request->getInt('level_id');
         $exerciseId = $this->request->request->getInt('exercise_id');
@@ -80,7 +80,7 @@ class ExerciseSubmitController
     {
         $repo = $this->em->getRepository(Log::class);
 
-        $fileNamesToUpdate = ChamiloSession::read($this->plugin->get_name().'_orphan_snapshots', []);
+        $fileNamesToUpdate = LiveLMSSession::read($this->plugin->get_name().'_orphan_snapshots', []);
 
         if (empty($fileNamesToUpdate)) {
             return;
@@ -96,6 +96,6 @@ class ExerciseSubmitController
             $log->setExe($trackingExe);
         }
 
-        ChamiloSession::erase($this->plugin->get_name().'_orphan_snapshots');
+        LiveLMSSession::erase($this->plugin->get_name().'_orphan_snapshots');
     }
 }

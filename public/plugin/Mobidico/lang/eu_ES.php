@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Itzuli ikastarora';
 $strings['OpenMobidico'] = 'Ireki Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico prest dago';
 $strings['MobidicoReadySubtitle'] = 'Zure kanpoko hiztegi-saioa prestatuta dago.';
-$strings['MobidicoLaunchDescription'] = 'Erabili botoia Mobidico fitxa berrian irekitzeko. Saioa zure Chamilo erabiltzailearentzat sortzen da.';
+$strings['MobidicoLaunchDescription'] = 'Erabili botoia Mobidico fitxa berrian irekitzeko. Saioa zure LiveLMS erabiltzailearentzat sortzen da.';
 $strings['MobidicoPopupHelp'] = 'Fitxa berria ez bada automatikoki irekitzen, baimendu laster-leihoak gune honetarako edo erabili goiko botoia.';

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Form;
+namespace LiveLMS\CoreBundle\Form;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\PasswordPolicyValidator;
-use Chamilo\CoreBundle\Security\TwoFactor\TotpSecretCipher;
-use Chamilo\CoreBundle\Security\TwoFactor\TotpVerifier;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\PasswordPolicyValidator;
+use LiveLMS\CoreBundle\Security\TwoFactor\TotpSecretCipher;
+use LiveLMS\CoreBundle\Security\TwoFactor\TotpVerifier;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
@@ -168,7 +168,7 @@ class ChangePasswordType extends AbstractType
             'enable_2fa_field' => true,
             'global_2fa_enabled' => true,
             'user' => null,
-            'portal_name' => 'Chamilo',
+            'portal_name' => 'LiveLMS',
             'password_hasher' => null,
             // Secret generated for a first 2FA activation, not saved yet (see AccountController).
             'pending_mfa_secret' => null,

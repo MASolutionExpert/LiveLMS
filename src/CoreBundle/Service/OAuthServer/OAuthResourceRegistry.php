@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\CoreBundle\Service\OAuthServer;
 
 /**
- * Registry of OAuth resource servers hosted by this Chamilo installation.
+ * Registry of OAuth resource servers hosted by this LiveLMS installation.
  *
  * The keys stored in OAuthClient.allowedResources are stable resource keys
  * (for example "mcp"), not absolute URLs. The absolute RFC 8707 resource

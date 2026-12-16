@@ -152,7 +152,7 @@
 
                             <div class="min-w-0">
                                 <a
-                                        href="{{ url('chamilo_core_course_home', { cid: item.id }) }}"
+                                        href="{{ url('livelms_core_course_home', { cid: item.id }) }}"
                                         class="block truncate text-sm font-semibold text-gray-90 transition hover:text-primary"
                                 >
                                     {{ item.title }}

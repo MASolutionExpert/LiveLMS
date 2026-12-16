@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Settings;
+namespace LiveLMS\Tests\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\DataFixtures\SettingsCurrentFixtures;
-use Chamilo\CoreBundle\Settings\TrackingSettingsSchema;
+use LiveLMS\CoreBundle\DataFixtures\SettingsCurrentFixtures;
+use LiveLMS\CoreBundle\Settings\TrackingSettingsSchema;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\SettingsBundle\Schema\SettingsBuilder;
 

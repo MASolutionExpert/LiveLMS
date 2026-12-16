@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseSession;
+namespace LiveLMS\CoreBundle\ApiResource\CourseSession;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\CourseSession\CourseSessionActionProcessor;
+use LiveLMS\CoreBundle\State\CourseSession\CourseSessionActionProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

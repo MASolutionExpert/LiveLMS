@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 
 #[ORM\Table(name: 'c_quiz_question_attempt_feedback')]
 #[ORM\Index(columns: ['attempt_id'], name: 'IDX_QQAF_ATTEMPT')]

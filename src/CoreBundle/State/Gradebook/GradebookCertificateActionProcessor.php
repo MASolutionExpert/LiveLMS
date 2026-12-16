@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Gradebook\GradebookCertificateAction;
-use Chamilo\CoreBundle\Dto\Gradebook\GradebookContext;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\CertificateExpiryNotificationType;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateExpiryMailer;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateExpiryNotifier;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
-use Chamilo\CoreBundle\Service\Gradebook\LegacyGradebookCertificateBridge;
-use Chamilo\CourseBundle\Entity\CDocument;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Event;
+use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookCertificateAction;
+use LiveLMS\CoreBundle\Dto\Gradebook\GradebookContext;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\CertificateExpiryNotificationType;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateExpiryMailer;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateExpiryNotifier;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
+use LiveLMS\CoreBundle\Service\Gradebook\LegacyGradebookCertificateBridge;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

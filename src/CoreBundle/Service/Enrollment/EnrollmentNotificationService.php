@@ -4,31 +4,31 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Enrollment;
+namespace LiveLMS\CoreBundle\Service\Enrollment;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use const ENT_QUOTES;
 
 /**
  * Sends a "you've been enrolled in X" notification to a user, reminding them of
- * the Chamilo username the enrollment is linked to.
+ * the LiveLMS username the enrollment is linked to.
  *
  * Deliberately NOT wired to any Doctrine listener/event subscriber on
  * CourseRelUser/SessionRelUser, and not called from anywhere in the normal
- * Chamilo enrollment workflow (the legacy subscribe screens, the API resources
+ * LiveLMS enrollment workflow (the legacy subscribe screens, the API resources
  * themselves, etc.) — a plain callable service, invoked only where something
  * explicitly asks for it. Built for the WordPress storefront plugin's case: an
- * existing Chamilo account (matched by email) gets silently enrolled after a
- * purchase, with no Chamilo-side signal at all that anything happened — unlike a
+ * existing LiveLMS account (matched by email) gets silently enrolled after a
+ * purchase, with no LiveLMS-side signal at all that anything happened — unlike a
  * brand-new account, which already gets a "set your password" email mentioning
  * its username (CreateUserOnAccessUrlAction). This fills that specific gap
  * without changing what happens for every other, already-existing way to
- * enroll a user in Chamilo.
+ * enroll a user in LiveLMS.
  */
 final readonly class EnrollmentNotificationService
 {
@@ -47,7 +47,7 @@ final readonly class EnrollmentNotificationService
         $platformName = (string) $this->settingsManager->getSetting('platform.site_name', true);
 
         // User-supplied/admin-authored values (full name, item title, username) are
-        // escaped before interpolation — this body is sent both as a stored Chamilo
+        // escaped before interpolation — this body is sent both as a stored LiveLMS
         // message (rendered as HTML in the recipient's Messages UI) and as an HTML
         // email, same reasoning as the fix in CreateUserOnAccessUrlAction.
         $safeFullName = htmlspecialchars($user->getFullName(), ENT_QUOTES, 'UTF-8');
@@ -66,7 +66,7 @@ final readonly class EnrollmentNotificationService
             $this->translator->trans(
                 'Hello %s,<br><br>'.
                 'You have been enrolled in the %s: <strong>%s</strong>.<br><br>'.
-                'This enrollment is linked to your Chamilo account, username: <strong>%s</strong><br><br>'.
+                'This enrollment is linked to your LiveLMS account, username: <strong>%s</strong><br><br>'.
                 'Log in to %s to access it.<br><br>'.
                 'Best regards,<br>'.
                 '%s'
@@ -94,7 +94,7 @@ final readonly class EnrollmentNotificationService
             $senderId,
             0,
             false,
-            true // Force sending an email too, not just the internal Chamilo message.
+            true // Force sending an email too, not just the internal LiveLMS message.
         );
     }
 }

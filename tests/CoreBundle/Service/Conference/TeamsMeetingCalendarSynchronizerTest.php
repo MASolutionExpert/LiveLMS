@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Conference;
+namespace LiveLMS\Tests\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Service\Conference\TeamsMeetingCalendarSynchronizer;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Service\Conference\TeamsMeetingCalendarSynchronizer;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -49,7 +49,7 @@ final class TeamsMeetingCalendarSynchronizerTest extends TestCase
         $service->markCancelled($meeting);
 
         self::assertSame('Cancelled: Teams class', $event->getTitle());
-        self::assertStringContainsString('cancelled in Chamilo', (string) $event->getContent());
+        self::assertStringContainsString('cancelled in LiveLMS', (string) $event->getContent());
         self::assertStringNotContainsString('/conference/teams-auth/join/42', (string) $event->getContent());
     }
 

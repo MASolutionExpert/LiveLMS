@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Successen - Fouten / 3';
 $strings['QuestionsEvaluated'] = 'Geëvalueerde vragen';
 $strings['RecalculateQuestionScores'] = 'Vraagscores herberekenen';
 $strings['FormulaSavedForExerciseX'] = 'Formule opgeslagen voor oefening "%s".';
-$strings['NoFormulaHelp'] = 'Behoud het standaard Chamilo-scoringsgedrag voor deze test.';
+$strings['NoFormulaHelp'] = 'Behoud het standaard LiveLMS-scoringsgedrag voor deze test.';
 $strings['enable'] = 'Inschakelen';

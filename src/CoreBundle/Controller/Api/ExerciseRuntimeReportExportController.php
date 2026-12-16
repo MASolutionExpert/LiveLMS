@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRuntimeReportExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRuntimeReportExportService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,7 +23,7 @@ final class ExerciseRuntimeReportExportController extends AbstractController
 
     #[Route(
         '/api/exercise/runtime/{exerciseId}/attempts/export.csv',
-        name: 'chamilo_core_exercise_runtime_report_export_csv',
+        name: 'livelms_core_exercise_runtime_report_export_csv',
         requirements: ['exerciseId' => '\d+'],
         methods: ['GET']
     )]
@@ -34,7 +34,7 @@ final class ExerciseRuntimeReportExportController extends AbstractController
 
     #[Route(
         '/api/exercise/runtime/{exerciseId}/attempts/export.xlsx',
-        name: 'chamilo_core_exercise_runtime_report_export_xlsx',
+        name: 'livelms_core_exercise_runtime_report_export_xlsx',
         requirements: ['exerciseId' => '\d+'],
         methods: ['GET']
     )]

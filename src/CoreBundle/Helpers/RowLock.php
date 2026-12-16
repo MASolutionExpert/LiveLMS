@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
@@ -23,10 +23,10 @@ final class RowLock
     public static function forUpdate(Connection $connection, string $of = ''): string
     {
         if (!$connection->getDatabasePlatform() instanceof PostgreSQLPlatform) {
-            throw new LogicException('Chamilo row locking requires PostgreSQL.');
+            throw new LogicException('LiveLMS row locking requires PostgreSQL.');
         }
 
-        if ('' !== $of && 1 === preg_match('/\\A[a-zA-Z_][a-zA-Z0-9_]*\\z/', $of)) {
+        if ('' !== $of && 1 === preg_match('/\A[a-zA-Z_][a-zA-Z0-9_]*\z/', $of)) {
             return ' FOR UPDATE OF '.$of;
         }
 

@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Rodo sveikinimo pranešimą su dabartinio vartotoj
 $strings['UserInformation'] = 'Vartotojo informacija';
 $strings['SignedInAs'] = 'Prisijungęs prie platformos';
 $strings['WelcomeUserX'] = 'Sveiki, %s';
-$strings['WelcomeToChamiloUserX'] = 'Sveiki atvykę į Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Sveiki atvykę į LiveLMS %s!';

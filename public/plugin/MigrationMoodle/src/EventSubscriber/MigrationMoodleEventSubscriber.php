@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LoginCredentialsCheckedEvent;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LoginCredentialsCheckedEvent;
 use Doctrine\ORM\Exception\NotSupported;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;

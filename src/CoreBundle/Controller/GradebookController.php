@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Repository\GradeBookCategoryRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Repository\GradeBookCategoryRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,7 +23,7 @@ class GradebookController extends AbstractController
         private readonly GradeBookCategoryRepository $gradeBookCategoryRepository,
     ) {}
 
-    #[Route('/categories', name: 'chamilo_core_gradebook_categories', methods: ['GET'])]
+    #[Route('/categories', name: 'livelms_core_gradebook_categories', methods: ['GET'])]
     public function getCategories(Request $request, EntityManagerInterface $entityManager): JsonResponse
     {
         // Extract parameters from the query string

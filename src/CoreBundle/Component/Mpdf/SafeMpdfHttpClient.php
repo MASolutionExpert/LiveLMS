@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Mpdf;
+namespace LiveLMS\CoreBundle\Component\Mpdf;
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Mpdf\Container\SimpleContainer;
 use Mpdf\Http\ClientInterface;
 use Mpdf\PsrHttpMessageShim\Response;

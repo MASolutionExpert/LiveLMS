@@ -7,7 +7,7 @@ declare(strict_types=1);
  * @version 18/05/2024
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 require_once '../../0_dal/dal.global_lib.php';

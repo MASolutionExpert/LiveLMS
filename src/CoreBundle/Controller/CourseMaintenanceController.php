@@ -4,29 +4,29 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CourseBundle\Component\CourseCopy\BackupArchive;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Builder\Cc13Capabilities;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Builder\Cc13Export;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Imscc13Import;
-use Chamilo\CourseBundle\Component\CourseCopy\Course;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRecycler;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CourseBundle\Component\CourseCopy\BackupArchive;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Builder\Cc13Capabilities;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Builder\Cc13Export;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Imscc13Import;
+use LiveLMS\CourseBundle\Component\CourseCopy\Course;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRecycler;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use RuntimeException;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -235,7 +235,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
         $this->assertBackupSourceAccess($req, $backupId, $em);
 
         $mode = strtolower((string) $req->query->get('mode', 'auto')); // 'auto' | 'dat' | 'moodle'
-        $source = ('dat' === $mode) ? 'chamilo' : $mode;
+        $source = ('dat' === $mode) ? 'livelms' : $mode;
 
         $course = $this->loadLegacyCourseForAnyBackup($backupId, $source);
 
@@ -269,7 +269,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
             $payload = $this->getJsonPayload($req);
 
             $mode = strtolower((string) ($payload['mode'] ?? 'auto'));
-            $source = ('dat' === $mode) ? 'chamilo' : $mode;
+            $source = ('dat' === $mode) ? 'livelms' : $mode;
 
             $importOption = (string) ($payload['importOption'] ?? 'full_backup'); // full_backup | select_items
             $sameFileNameOption = (int) ($payload['sameFileNameOption'] ?? 2);
@@ -319,7 +319,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
                 }
             }
 
-            // Use the same restore pipeline for Chamilo backups, Moodle backups and course copies.
+            // Use the same restore pipeline for LiveLMS backups, Moodle backups and course copies.
             $this->logDebug('[importRestore] unified restore pipeline -> using CourseRestorer', [
                 'import_source' => $importSource,
                 'isMoodle' => $isMoodle,
@@ -1420,7 +1420,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
 
     /**
      * Load a legacy Course object from any backup:
-     * - Chamilo: course_info.dat (strict -> fallback)
+     * - LiveLMS: course_info.dat (strict -> fallback)
      * - Moodle: moodle_backup.xml, recognised from the bytes (gzip tar or zip) -> MoodleImport
      */
     private function loadLegacyCourseForAnyBackup(string $backupId, string $force = 'auto'): object
@@ -1428,21 +1428,21 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
         $path = $this->resolveBackupPath($backupId);
 
         $force = strtolower($force);
-        if ('dat' === $force || 'chamilo' === $force) {
+        if ('dat' === $force || 'livelms' === $force) {
             $looksMoodle = false;
-            $preferChamilo = true;
+            $preferLiveLMS = true;
         } elseif ('moodle' === $force) {
             $looksMoodle = true;
-            $preferChamilo = false;
+            $preferLiveLMS = false;
         } else {
             // Extension alone is not enough: a gzip .mbz used to be stored as .zip,
             // and a .mbz may itself be either gzip tar or a legacy zip.
             $markers = BackupArchive::contains($path, ['moodle_backup.xml', 'course_info.dat']);
             $looksMoodle = $this->isMoodleByExt($path) || $markers['moodle_backup.xml'];
-            $preferChamilo = $markers['course_info.dat'];
+            $preferLiveLMS = $markers['course_info.dat'];
         }
 
-        if ($preferChamilo || !$looksMoodle) {
+        if ($preferLiveLMS || !$looksMoodle) {
             CourseArchiver::setDebug($this->debug);
 
             try {
@@ -1452,7 +1452,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
                         $course->resources = [];
                     }
                     $course->resources['__meta'] = (array) ($course->resources['__meta'] ?? []);
-                    $course->resources['__meta']['import_source'] = 'chamilo';
+                    $course->resources['__meta']['import_source'] = 'livelms';
 
                     return $course;
                 }
@@ -1495,7 +1495,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
 
             if (!\is_object($c ?? null)) {
                 if ($looksMoodle) {
-                    $this->logDebug('[loadLegacyCourseForAnyBackup] Chamilo fallback failed, trying MoodleImport');
+                    $this->logDebug('[loadLegacyCourseForAnyBackup] LiveLMS fallback failed, trying MoodleImport');
 
                     return $this->loadMoodleCourseOrFail($path);
                 }
@@ -1507,7 +1507,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
                 $c->resources = [];
             }
             $c->resources['__meta'] = (array) ($c->resources['__meta'] ?? []);
-            $c->resources['__meta']['import_source'] = 'chamilo';
+            $c->resources['__meta']['import_source'] = 'livelms';
 
             return $c;
         }

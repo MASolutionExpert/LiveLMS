@@ -530,7 +530,7 @@
     statusElement: null,
     labels: {
       title: root.dataset.title || 'Card game',
-      openMessage: root.dataset.openMessage || 'You have won a Chamilo card! Open it to see its contents.',
+      openMessage: root.dataset.openMessage || 'You have won a LiveLMS card! Open it to see its contents.',
       engageMessage: root.dataset.engageMessage || 'Come back every day to win new cards.',
       duplicateMessage: root.dataset.duplicateMessage || 'You already have this piece. Come back tomorrow.',
       reveal: root.dataset.revealLabel || 'Reveal today’s piece',

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Enums;
+namespace LiveLMS\CoreBundle\Enums;
 
-use Chamilo\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 /**
  * The course tools a group has its own state for, keyed by the tool title (Tool::getTitle()).

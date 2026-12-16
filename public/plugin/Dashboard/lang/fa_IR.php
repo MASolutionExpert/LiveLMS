@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'داشبورد';
-$strings['plugin_comment'] = 'داشبورد مدیریتی با آمار ایمن پلتفرم Chamilo 2.';
+$strings['plugin_comment'] = 'داشبورد مدیریتی با آمار ایمن پلتفرم LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'افزونه داشبورد فعال نیست.';
 $strings['DashboardIntro'] = 'این داشبورد یک نمای کلی فشرده از پلتفرم نمایش می‌دهد.';
 $strings['BackToAdministration'] = 'بازگشت به مدیریت';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'حساب‌های فعال و غیرفعال �
 $strings['ContentOverview'] = 'نمای کلی محتوا';
 $strings['ContentOverviewSubtitle'] = 'اشیاء یادگیری اصلی موجود در پلتفرم.';
 $strings['StorageOverview'] = 'فراداده ذخیره‌سازی';
-$strings['StorageOverviewSubtitle'] = 'فایل‌هایی که توسط جداول منابع و دارایی‌های Chamilo پیگیری می‌شوند.';
+$strings['StorageOverviewSubtitle'] = 'فایل‌هایی که توسط جداول منابع و دارایی‌های LiveLMS پیگیری می‌شوند.';
 $strings['LearningPathsDescription'] = 'مسیرهای یادگیری دوره';
 $strings['ExercisesDescription'] = 'تمرین‌های دوره';
 $strings['CoursesDescription'] = 'دوره‌های موجود';

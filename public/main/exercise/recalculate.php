@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

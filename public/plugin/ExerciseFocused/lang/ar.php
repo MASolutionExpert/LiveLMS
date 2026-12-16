@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'تمرين مركز';
-$strings['plugin_comment'] = 'إظهار رسالة للعودة إلى التمرين عندما يغادر المستخدم نافذة/تبويب Chamilo.';
+$strings['plugin_comment'] = 'إظهار رسالة للعودة إلى التمرين عندما يغادر المستخدم نافذة/تبويب LiveLMS.';
 
 $strings['tool_enable'] = 'تفعيل الأداة';
 $strings['enable_time_limit'] = 'تفعيل حد الوقت';

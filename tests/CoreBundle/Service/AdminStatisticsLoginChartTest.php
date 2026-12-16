@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\AdminStatistics\AdminStatisticsUserSystemQueryService;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Service\AdminStatistics\AdminStatisticsUserSystemQueryService;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -19,7 +19,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  */
 final class AdminStatisticsLoginChartTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     /**

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api\Admin;
+namespace LiveLMS\CoreBundle\Controller\Api\Admin;
 
-use Chamilo\CoreBundle\Service\Admin\AdminQuestionBankPdfService;
+use LiveLMS\CoreBundle\Service\Admin\AdminQuestionBankPdfService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\Request;

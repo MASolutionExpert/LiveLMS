@@ -5622,14 +5622,14 @@ editor.on('block:drag:stop', function (droppedComponent) {
 
 		var droppedElement = typeof droppedComponent.getEl === 'function' ? droppedComponent.getEl() : null;
 		if (droppedElement) {
-			var chamiloElement = $(droppedElement).is('.cstudio-chamilo-resource')
+			var chamiloElement = $(droppedElement).is('.cstudio-livelms-resource')
 				? droppedElement
-				: $(droppedElement).find('.cstudio-chamilo-resource').get(0);
+				: $(droppedElement).find('.cstudio-livelms-resource').get(0);
 
 			if (chamiloElement) {
 				editor.select(droppedComponent);
 				setTimeout(function(){
-					displayChamiloResourceEdit(chamiloElement);
+					displayLiveLMSResourceEdit(chamiloElement);
 				}, 0);
 			}
 		}
@@ -6820,8 +6820,8 @@ function displayPlugTeachEdit(myObj){
 		return false;
 	}
 
-	if (typesource=='chamilo-resource') {
-		displayChamiloResourceEdit(myObj);
+	if (typesource=='livelms-resource') {
+		displayLiveLMSResourceEdit(myObj);
 		return false;
 	}
 	
@@ -7608,33 +7608,33 @@ editor.BlockManager.add('plugTeachIframe',{
 	}
 });
 
-function cstudioChamiloContentEnabled(){
-	var config = window.cstudioChamiloContentConfig || {};
+function cstudioLiveLMSContentEnabled(){
+	var config = window.cstudioLiveLMSContentConfig || {};
 
 	return config.enabled === true
 		&& parseInt(config.lpId || 0, 10) > 0
 		&& parseInt(config.cid || 0, 10) > 0;
 }
 
-function cstudioChamiloResourcePlaceholder(resourceTool, label){
-	var h = '<div class="cstudio-chamilo-resource-placeholder" ';
+function cstudioLiveLMSResourcePlaceholder(resourceTool, label){
+	var h = '<div class="cstudio-livelms-resource-placeholder" ';
 	h += 'style="min-height:220px;padding:55px 20px;text-align:center;background:#f4f6f7;border:2px dashed #aab7b8;">';
 	h += '<strong>' + cstudioEscapeHtml(label) + '</strong><br/>';
-	h += '<span style="display:inline-block;margin-top:12px;">Select a Chamilo course resource</span>';
+	h += '<span style="display:inline-block;margin-top:12px;">Select a LiveLMS course resource</span>';
 	h += '</div>';
-	h += cstudioChamiloResourceMetadata(resourceTool, '', '', '', 650);
+	h += cstudioLiveLMSResourceMetadata(resourceTool, '', '', '', 650);
 
 	return h;
 }
 
-function cstudioChamiloResourceMetadata(resourceTool, resourceKey, title, launchUrl, height){
+function cstudioLiveLMSResourceMetadata(resourceTool, resourceKey, title, launchUrl, height){
 	var h = '';
 	h += '<span class="chamiloResourceTool" style="display:none;">' + cstudioEscapeHtml(resourceTool) + '</span>';
 	h += '<span class="chamiloResourceKey" style="display:none;">' + cstudioEscapeHtml(resourceKey) + '</span>';
 	h += '<span class="chamiloResourceTitle" style="display:none;">' + cstudioEscapeHtml(title) + '</span>';
 	h += '<span class="datatext1" style="display:none;">' + cstudioEscapeHtml(launchUrl) + '</span>';
 	h += '<span class="datatext2" style="display:none;">' + parseInt(height || 650, 10) + '</span>';
-	h += '<span class="typesource" style="display:none;">chamilo-resource</span>';
+	h += '<span class="typesource" style="display:none;">livelms-resource</span>';
 
 	return h;
 }
@@ -7648,17 +7648,17 @@ function cstudioEscapeHtml(value){
 		.replace(/'/g, '&#039;');
 }
 
-function cstudioAddChamiloResourceBlock(id, label, resourceTool, iconClass, mdiClass){
-	if (!cstudioChamiloContentEnabled()) {
+function cstudioAddLiveLMSResourceBlock(id, label, resourceTool, iconClass, mdiClass){
+	if (!cstudioLiveLMSContentEnabled()) {
 		return;
 	}
 
-	var chamiloTop = '<table class="teachdocplugteach cstudio-chamilo-resource" ';
+	var chamiloTop = '<table class="teachdocplugteach cstudio-livelms-resource" ';
 	chamiloTop += 'onMouseDown="parent.displayEditButon(this);" ';
 	chamiloTop += 'style="width:100%;text-align:center;">';
 	var chamiloContent = GplugSrcT.replace(
 		'{content}',
-		cstudioChamiloResourcePlaceholder(resourceTool, label)
+		cstudioLiveLMSResourcePlaceholder(resourceTool, label)
 	);
 
 	editor.BlockManager.add(id,{
@@ -7676,12 +7676,12 @@ function cstudioAddChamiloResourceBlock(id, label, resourceTool, iconClass, mdiC
 	});
 }
 
-cstudioAddChamiloResourceBlock('chamiloDocuments', 'Chamilo documents', 'documents', 'fa-folder-open', 'mdi-folder-open');
-cstudioAddChamiloResourceBlock('chamiloTests', 'Chamilo tests', 'tests', 'fa-check-square-o', 'mdi-check-circle');
-cstudioAddChamiloResourceBlock('chamiloLinks', 'Chamilo links', 'links', 'fa-link', 'mdi-link');
-cstudioAddChamiloResourceBlock('chamiloAssignments', 'Chamilo assignments', 'assignments', 'fa-inbox', 'mdi-inbox');
-cstudioAddChamiloResourceBlock('chamiloForums', 'Chamilo forums', 'forums', 'fa-comments', 'mdi-forum-outline');
-cstudioAddChamiloResourceBlock('chamiloSurveys', 'Chamilo surveys', 'surveys', 'fa-list-alt', 'mdi-format-list-bulleted');
+cstudioAddLiveLMSResourceBlock('chamiloDocuments', 'LiveLMS documents', 'documents', 'fa-folder-open', 'mdi-folder-open');
+cstudioAddLiveLMSResourceBlock('chamiloTests', 'LiveLMS tests', 'tests', 'fa-check-square-o', 'mdi-check-circle');
+cstudioAddLiveLMSResourceBlock('chamiloLinks', 'LiveLMS links', 'links', 'fa-link', 'mdi-link');
+cstudioAddLiveLMSResourceBlock('chamiloAssignments', 'LiveLMS assignments', 'assignments', 'fa-inbox', 'mdi-inbox');
+cstudioAddLiveLMSResourceBlock('chamiloForums', 'LiveLMS forums', 'forums', 'fa-comments', 'mdi-forum-outline');
+cstudioAddLiveLMSResourceBlock('chamiloSurveys', 'LiveLMS surveys', 'surveys', 'fa-list-alt', 'mdi-format-list-bulleted');
 
 
 firstSrcT = GplugSrcT.replace("{content}",renderplugminidia('',''));
@@ -7918,13 +7918,13 @@ function renderpluginblank(var1,var2) {
 
 }
 
-var cstudioChamiloCatalogCache = null;
-var cstudioChamiloCatalogRequest = null;
-var cstudioChamiloCurrentResources = [];
-var cstudioChamiloCurrentObject = null;
+var cstudioLiveLMSCatalogCache = null;
+var cstudioLiveLMSCatalogRequest = null;
+var cstudioLiveLMSCurrentResources = [];
+var cstudioLiveLMSCurrentObject = null;
 
-function cstudioChamiloBuilderUrl(){
-	var config = window.cstudioChamiloContentConfig || {};
+function cstudioLiveLMSBuilderUrl(){
+	var config = window.cstudioLiveLMSContentConfig || {};
 	var apiBase = String(config.apiBase || '/api').replace(/\/$/, '');
 	var params = new URLSearchParams();
 	params.set('cid', String(parseInt(config.cid || 0, 10)));
@@ -7936,29 +7936,29 @@ function cstudioChamiloBuilderUrl(){
 	return apiBase + '/learning_paths/' + parseInt(config.lpId || 0, 10) + '/builder?' + params.toString();
 }
 
-function cstudioLoadChamiloCatalog(){
-	if (cstudioChamiloCatalogCache) {
-		return $.Deferred().resolve(cstudioChamiloCatalogCache).promise();
+function cstudioLoadLiveLMSCatalog(){
+	if (cstudioLiveLMSCatalogCache) {
+		return $.Deferred().resolve(cstudioLiveLMSCatalogCache).promise();
 	}
-	if (cstudioChamiloCatalogRequest) {
-		return cstudioChamiloCatalogRequest;
+	if (cstudioLiveLMSCatalogRequest) {
+		return cstudioLiveLMSCatalogRequest;
 	}
 
-	cstudioChamiloCatalogRequest = $.ajax({
-		url: cstudioChamiloBuilderUrl(),
+	cstudioLiveLMSCatalogRequest = $.ajax({
+		url: cstudioLiveLMSBuilderUrl(),
 		type: 'GET',
 		dataType: 'json',
 		cache: false
 	}).done(function(data){
-		cstudioChamiloCatalogCache = data || {};
+		cstudioLiveLMSCatalogCache = data || {};
 	}).always(function(){
-		cstudioChamiloCatalogRequest = null;
+		cstudioLiveLMSCatalogRequest = null;
 	});
 
-	return cstudioChamiloCatalogRequest;
+	return cstudioLiveLMSCatalogRequest;
 }
 
-function cstudioFlattenChamiloResources(items, prefix, target){
+function cstudioFlattenLiveLMSResources(items, prefix, target){
 	(items || []).forEach(function(item){
 		if (!item) {
 			return;
@@ -7968,7 +7968,7 @@ function cstudioFlattenChamiloResources(items, prefix, target){
 		var itemPrefix = prefix ? prefix + ' / ' : '';
 		var children = Array.isArray(item.children) ? item.children : [];
 		if (item.isFolder || item.canAdd === false) {
-			cstudioFlattenChamiloResources(children, itemPrefix + title, target);
+			cstudioFlattenLiveLMSResources(children, itemPrefix + title, target);
 			return;
 		}
 
@@ -7982,29 +7982,29 @@ function cstudioFlattenChamiloResources(items, prefix, target){
 			});
 		}
 
-		cstudioFlattenChamiloResources(children, itemPrefix + title, target);
+		cstudioFlattenLiveLMSResources(children, itemPrefix + title, target);
 	});
 }
 
-function cstudioChamiloResourcesForTool(catalog, resourceTool){
+function cstudioLiveLMSResourcesForTool(catalog, resourceTool){
 	var resources = catalog && catalog.resources ? catalog.resources : {};
 	var result = [];
 
 	if (resourceTool === 'documents') {
-		cstudioFlattenChamiloResources(resources.documents ? resources.documents.files : [], '', result);
-		cstudioFlattenChamiloResources(resources.documents ? resources.documents.videos : [], '', result);
+		cstudioFlattenLiveLMSResources(resources.documents ? resources.documents.files : [], '', result);
+		cstudioFlattenLiveLMSResources(resources.documents ? resources.documents.videos : [], '', result);
 	}
 	if (resourceTool === 'tests') {
-		cstudioFlattenChamiloResources(resources.tests ? resources.tests.items : [], '', result);
+		cstudioFlattenLiveLMSResources(resources.tests ? resources.tests.items : [], '', result);
 	}
 	if (resourceTool === 'links') {
-		cstudioFlattenChamiloResources(resources.links ? resources.links.items : [], '', result);
+		cstudioFlattenLiveLMSResources(resources.links ? resources.links.items : [], '', result);
 	}
 	if (resourceTool === 'assignments') {
-		cstudioFlattenChamiloResources(resources.assignments ? resources.assignments.items : [], '', result);
+		cstudioFlattenLiveLMSResources(resources.assignments ? resources.assignments.items : [], '', result);
 	}
 	if (resourceTool === 'surveys') {
-		cstudioFlattenChamiloResources(resources.surveys ? resources.surveys.items : [], '', result);
+		cstudioFlattenLiveLMSResources(resources.surveys ? resources.surveys.items : [], '', result);
 	}
 	if (resourceTool === 'forums') {
 		(resources.forums && resources.forums.items ? resources.forums.items : []).forEach(function(forum){
@@ -8038,42 +8038,42 @@ function cstudioChamiloResourcesForTool(catalog, resourceTool){
 	return result;
 }
 
-function cstudioChamiloToolLabel(resourceTool){
+function cstudioLiveLMSToolLabel(resourceTool){
 	var labels = {
-		documents: 'Chamilo documents',
-		tests: 'Chamilo tests',
-		links: 'Chamilo links',
-		assignments: 'Chamilo assignments',
-		forums: 'Chamilo forums',
-		surveys: 'Chamilo surveys'
+		documents: 'LiveLMS documents',
+		tests: 'LiveLMS tests',
+		links: 'LiveLMS links',
+		assignments: 'LiveLMS assignments',
+		forums: 'LiveLMS forums',
+		surveys: 'LiveLMS surveys'
 	};
 
-	return labels[resourceTool] || 'Chamilo content';
+	return labels[resourceTool] || 'LiveLMS content';
 }
 
-function cstudioEnsureChamiloResourceDialog(){
-	if ($('#CStudioChamiloResourceWindow').length > 0) {
+function cstudioEnsureLiveLMSResourceDialog(){
+	if ($('#CStudioLiveLMSResourceWindow').length > 0) {
 		return;
 	}
 
-	var h = '<div id="CStudioChamiloResourceWindow" class="gjs-mdl-container autodestroy-windows" style="display:none;">';
+	var h = '<div id="CStudioLiveLMSResourceWindow" class="gjs-mdl-container autodestroy-windows" style="display:none;">';
 	h += '<div class="gjs-mdl-dialog-v2 gjs-one-bg gjs-two-color" style="max-width:720px!important;">';
 	h += '<div class="gjs-mdl-header">';
-	h += '<div id="CStudioChamiloResourceTitle" class="gjs-mdl-title">Chamilo content</div>';
-	h += '<div class="gjs-mdl-btn-close" onClick="closeCStudioChamiloResourceEdit()" data-close-modal>⨯</div>';
+	h += '<div id="CStudioLiveLMSResourceTitle" class="gjs-mdl-title">LiveLMS content</div>';
+	h += '<div class="gjs-mdl-btn-close" onClick="closeCStudioLiveLMSResourceEdit()" data-close-modal>⨯</div>';
 	h += '</div>';
 	h += '<div class="gjs-am-add-asset" style="padding:25px;font-size:16px;">';
-	h += '<div id="CStudioChamiloResourceLoading" style="padding:25px;text-align:center;">Loading...</div>';
-	h += '<div id="CStudioChamiloResourceForm" style="display:none;">';
-	h += '<label for="CStudioChamiloResourceSelect" style="display:block;margin-bottom:6px;">Course resource</label>';
-	h += '<select id="CStudioChamiloResourceSelect" style="width:100%;min-height:38px;padding:6px;"></select>';
-	h += '<label for="CStudioChamiloResourceHeight" style="display:block;margin-top:18px;margin-bottom:6px;">Iframe height</label>';
-	h += '<input id="CStudioChamiloResourceHeight" type="number" min="350" max="1600" step="25" value="650" style="width:120px;padding:6px;" />';
-	h += '<div id="CStudioChamiloResourceEmpty" style="display:none;margin-top:18px;padding:12px;background:#f8f9f9;color:#566573;">No available resources were found in this course.</div>';
+	h += '<div id="CStudioLiveLMSResourceLoading" style="padding:25px;text-align:center;">Loading...</div>';
+	h += '<div id="CStudioLiveLMSResourceForm" style="display:none;">';
+	h += '<label for="CStudioLiveLMSResourceSelect" style="display:block;margin-bottom:6px;">Course resource</label>';
+	h += '<select id="CStudioLiveLMSResourceSelect" style="width:100%;min-height:38px;padding:6px;"></select>';
+	h += '<label for="CStudioLiveLMSResourceHeight" style="display:block;margin-top:18px;margin-bottom:6px;">Iframe height</label>';
+	h += '<input id="CStudioLiveLMSResourceHeight" type="number" min="350" max="1600" step="25" value="650" style="width:120px;padding:6px;" />';
+	h += '<div id="CStudioLiveLMSResourceEmpty" style="display:none;margin-top:18px;padding:12px;background:#f8f9f9;color:#566573;">No available resources were found in this course.</div>';
 	h += '</div>';
-	h += '<div id="CStudioChamiloResourceError" style="display:none;padding:12px;background:#fdecea;color:#922b21;"></div>';
+	h += '<div id="CStudioLiveLMSResourceError" style="display:none;padding:12px;background:#fdecea;color:#922b21;"></div>';
 	h += '<div style="padding-top:22px;text-align:end;">';
-	h += '<input id="CStudioChamiloResourceSave" onClick="saveChamiloResourceSelection()" class="gjs-one-bg ludiButtonSave" type="button" value="Insert" />';
+	h += '<input id="CStudioLiveLMSResourceSave" onClick="saveLiveLMSResourceSelection()" class="gjs-one-bg ludiButtonSave" type="button" value="Insert" />';
 	h += '</div>';
 	h += '</div>';
 	h += '</div>';
@@ -8081,27 +8081,27 @@ function cstudioEnsureChamiloResourceDialog(){
 	h += '</div>';
 
 	$('body').append(h);
-	$('#CStudioChamiloResourceSelect').on('change', function(){
-		$('#CStudioChamiloResourceError').hide().text('');
-		$('#CStudioChamiloResourceSave').prop('disabled', String($(this).val() || '') === '');
+	$('#CStudioLiveLMSResourceSelect').on('change', function(){
+		$('#CStudioLiveLMSResourceError').hide().text('');
+		$('#CStudioLiveLMSResourceSave').prop('disabled', String($(this).val() || '') === '');
 	});
 }
 
-function closeCStudioChamiloResourceEdit(){
-	cstudioChamiloCurrentObject = null;
-	cstudioChamiloCurrentResources = [];
+function closeCStudioLiveLMSResourceEdit(){
+	cstudioLiveLMSCurrentObject = null;
+	cstudioLiveLMSCurrentResources = [];
 	closeAllEditWindows();
 }
 
-function displayChamiloResourceEdit(myObj){
-	if (!cstudioChamiloContentEnabled()) {
-		alert('Chamilo course content is not available in this context.');
+function displayLiveLMSResourceEdit(myObj){
+	if (!cstudioLiveLMSContentEnabled()) {
+		alert('LiveLMS course content is not available in this context.');
 		return false;
 	}
 
 	closeAllEditWindows();
-	cstudioChamiloCurrentObject = $(myObj);
-	tmpObjDom = cstudioChamiloCurrentObject;
+	cstudioLiveLMSCurrentObject = $(myObj);
+	tmpObjDom = cstudioLiveLMSCurrentObject;
 	identchange = getUnikId();
 	tmpObjDom.attr('data-ref', identchange);
 
@@ -8112,25 +8112,25 @@ function displayChamiloResourceEdit(myObj){
 		storedHeight = 650;
 	}
 
-	cstudioEnsureChamiloResourceDialog();
-	$('#CStudioChamiloResourceTitle').text(cstudioChamiloToolLabel(resourceTool));
-	$('#CStudioChamiloResourceHeight').val(storedHeight);
-	$('#CStudioChamiloResourceLoading').show();
-	$('#CStudioChamiloResourceForm').hide();
-	$('#CStudioChamiloResourceError').hide().text('');
-	$('#CStudioChamiloResourceSave').prop('disabled', true);
-	$('#CStudioChamiloResourceWindow').css('display', '');
+	cstudioEnsureLiveLMSResourceDialog();
+	$('#CStudioLiveLMSResourceTitle').text(cstudioLiveLMSToolLabel(resourceTool));
+	$('#CStudioLiveLMSResourceHeight').val(storedHeight);
+	$('#CStudioLiveLMSResourceLoading').show();
+	$('#CStudioLiveLMSResourceForm').hide();
+	$('#CStudioLiveLMSResourceError').hide().text('');
+	$('#CStudioLiveLMSResourceSave').prop('disabled', true);
+	$('#CStudioLiveLMSResourceWindow').css('display', '');
 	$('.ludimenu').css('z-index', '2');
 	windowEditorIsOpen = true;
 	loadaFunction();
 
-	cstudioLoadChamiloCatalog().done(function(catalog){
-		cstudioChamiloCurrentResources = cstudioChamiloResourcesForTool(catalog, resourceTool);
-		var select = $('#CStudioChamiloResourceSelect');
+	cstudioLoadLiveLMSCatalog().done(function(catalog){
+		cstudioLiveLMSCurrentResources = cstudioLiveLMSResourcesForTool(catalog, resourceTool);
+		var select = $('#CStudioLiveLMSResourceSelect');
 		select.empty();
 		select.append($('<option>').val('').text('Select a resource'));
 
-		cstudioChamiloCurrentResources.forEach(function(resource){
+		cstudioLiveLMSCurrentResources.forEach(function(resource){
 			select.append($('<option>').val(resource.key).text(resource.title));
 		});
 
@@ -8138,20 +8138,20 @@ function displayChamiloResourceEdit(myObj){
 			select.val(selectedKey);
 		}
 
-		$('#CStudioChamiloResourceLoading').hide();
-		$('#CStudioChamiloResourceForm').show();
-		$('#CStudioChamiloResourceEmpty').toggle(cstudioChamiloCurrentResources.length === 0);
-		$('#CStudioChamiloResourceSave').prop(
+		$('#CStudioLiveLMSResourceLoading').hide();
+		$('#CStudioLiveLMSResourceForm').show();
+		$('#CStudioLiveLMSResourceEmpty').toggle(cstudioLiveLMSCurrentResources.length === 0);
+		$('#CStudioLiveLMSResourceSave').prop(
 			'disabled',
-			cstudioChamiloCurrentResources.length === 0 || String(select.val() || '') === ''
+			cstudioLiveLMSCurrentResources.length === 0 || String(select.val() || '') === ''
 		);
 	}).fail(function(jqXHR){
-		var message = 'Unable to load the Chamilo course resources.';
+		var message = 'Unable to load the LiveLMS course resources.';
 		if (jqXHR && jqXHR.status) {
 			message += ' HTTP ' + jqXHR.status + '.';
 		}
-		$('#CStudioChamiloResourceLoading').hide();
-		$('#CStudioChamiloResourceError').text(message).show();
+		$('#CStudioLiveLMSResourceLoading').hide();
+		$('#CStudioLiveLMSResourceError').text(message).show();
 	});
 
 	return false;
@@ -8168,29 +8168,29 @@ function renderpluginchamiloresource(resourceTool, resourceKey, title, launchUrl
 	h += '<div style="padding:6px 8px;text-align:start;font-size:13px;background:#f4f6f7;border-bottom:1px solid #d5dbdb;">';
 	h += cstudioEscapeHtml(title);
 	h += '</div>';
-	h += '<iframe class="cstudio-chamilo-resource-frame" style="width:100%;min-height:350px;z-index:1;height:' + safeHeight + 'px;overflow:auto;" ';
+	h += '<iframe class="cstudio-livelms-resource-frame" style="width:100%;min-height:350px;z-index:1;height:' + safeHeight + 'px;overflow:auto;" ';
 	h += 'title="' + cstudioEscapeHtml(title) + '" frameBorder="0" src="' + cstudioEscapeHtml(launchUrl) + '"></iframe>';
-	h += cstudioChamiloResourceMetadata(resourceTool, resourceKey, title, launchUrl, safeHeight);
+	h += cstudioLiveLMSResourceMetadata(resourceTool, resourceKey, title, launchUrl, safeHeight);
 
 	return h;
 }
 
-function saveChamiloResourceSelection(){
-	if (!cstudioChamiloCurrentObject || cstudioChamiloCurrentObject.length === 0) {
+function saveLiveLMSResourceSelection(){
+	if (!cstudioLiveLMSCurrentObject || cstudioLiveLMSCurrentObject.length === 0) {
 		return false;
 	}
 
-	var selectedKey = String($('#CStudioChamiloResourceSelect').val() || '');
-	var selectedResource = cstudioChamiloCurrentResources.find(function(resource){
+	var selectedKey = String($('#CStudioLiveLMSResourceSelect').val() || '');
+	var selectedResource = cstudioLiveLMSCurrentResources.find(function(resource){
 		return resource.key === selectedKey;
 	});
 	if (!selectedResource || selectedResource.launchUrl === '') {
-		$('#CStudioChamiloResourceError').text('Select a valid course resource.').show();
+		$('#CStudioLiveLMSResourceError').text('Select a valid course resource.').show();
 		return false;
 	}
 
-	var resourceTool = String(cstudioChamiloCurrentObject.find('span.chamiloResourceTool').first().text() || 'documents');
-	var height = parseInt($('#CStudioChamiloResourceHeight').val() || 650, 10);
+	var resourceTool = String(cstudioLiveLMSCurrentObject.find('span.chamiloResourceTool').first().text() || 'documents');
+	var height = parseInt($('#CStudioLiveLMSResourceHeight').val() || 650, 10);
 	var renderH = renderpluginchamiloresource(
 		resourceTool,
 		selectedResource.key,
@@ -8201,14 +8201,14 @@ function saveChamiloResourceSelection(){
 
 	var row = GplugSrcT.replace('{content}', renderH);
 	if (GlobalTagGrappeObj === 'div') {
-		var chamiloTop = '<table class="teachdocplugteach cstudio-chamilo-resource" ';
+		var chamiloTop = '<table class="teachdocplugteach cstudio-livelms-resource" ';
 		chamiloTop += 'onMouseDown="parent.displayEditButon(this);" style="width:100%;text-align:center;">';
 		row = chamiloTop + row + GplugSrcBottom;
 	}
 
 	setAbstractObjContent(row);
 	activeEventSave();
-	closeCStudioChamiloResourceEdit();
+	closeCStudioLiveLMSResourceEdit();
 
 	return false;
 }
@@ -14480,7 +14480,7 @@ function convertDataToHtml(txt) {
 
 function helpLinkZii() {
     
-    var h = 'https://en.m.wikipedia.org/wiki/Chamilo';
+    var h = 'https://en.m.wikipedia.org/wiki/LiveLMS';
     $('#content_option_link').val(h);
 
 }function renderslidesactive(var1,var2) {

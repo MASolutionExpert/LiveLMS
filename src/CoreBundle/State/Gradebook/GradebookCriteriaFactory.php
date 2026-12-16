@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Gradebook;
+namespace LiveLMS\CoreBundle\State\Gradebook;
 
-use Chamilo\CoreBundle\Dto\Gradebook\GradebookEvaluationResultsCriteria;
-use Chamilo\CoreBundle\Dto\Gradebook\GradebookLearnerReportCriteria;
-use Chamilo\CoreBundle\Dto\Gradebook\GradebookReportCriteria;
+use LiveLMS\CoreBundle\Dto\Gradebook\GradebookEvaluationResultsCriteria;
+use LiveLMS\CoreBundle\Dto\Gradebook\GradebookLearnerReportCriteria;
+use LiveLMS\CoreBundle\Dto\Gradebook\GradebookReportCriteria;
 use Symfony\Component\HttpFoundation\Request;
 
 /**

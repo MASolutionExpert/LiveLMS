@@ -4,20 +4,20 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Chamilo\CoreBundle\Form\Type\YesNoType;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessFieldTrust;
-use Chamilo\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
-use Chamilo\CoreBundle\Tool\AbstractTool;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\CoreBundle\Transformer\ArrayToIdentifierTransformer;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
+use LiveLMS\CoreBundle\Form\Type\YesNoType;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessFieldTrust;
+use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
+use LiveLMS\CoreBundle\Tool\AbstractTool;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\CoreBundle\Transformer\ArrayToIdentifierTransformer;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;

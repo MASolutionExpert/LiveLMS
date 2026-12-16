@@ -2,22 +2,22 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ConferenceActivity;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\ConferenceRecording;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Repository\ConferenceActivityRepository;
-use Chamilo\CoreBundle\Repository\ConferenceMeetingRepository;
-use Chamilo\CoreBundle\Repository\ConferenceRecordingRepository;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\ConferenceRecording;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Repository\ConferenceActivityRepository;
+use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
+use LiveLMS\CoreBundle\Repository\ConferenceRecordingRepository;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Class Bbb
  * This script initiates a video conference session, calling the BigBlueButton
- * API BigBlueButton-Chamilo connector class
+ * API BigBlueButton-LiveLMS connector class
  */
 class Bbb
 {
@@ -46,7 +46,7 @@ class Bbb
     private string $table;
 
     /**
-     * Constructor (generates a connection to the API and the Chamilo settings
+     * Constructor (generates a connection to the API and the LiveLMS settings
      * required for the connection to the video conference server)
      *
      * @param string $host
@@ -1688,7 +1688,7 @@ class Bbb
     }
 
     /**
-     * Close the local Chamilo meeting record and any open activities.
+     * Close the local LiveLMS meeting record and any open activities.
      */
     private function closeMeetingLocally(int $meetingId): bool
     {
@@ -2696,7 +2696,7 @@ class Bbb
                 CURLOPT_FOLLOWLOCATION => false,
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_SSL_VERIFYHOST => 2,
-                CURLOPT_USERAGENT      => 'Chamilo-BBB-Webhooks/1.0',
+                CURLOPT_USERAGENT      => 'LiveLMS-BBB-Webhooks/1.0',
             ]);
             $body = curl_exec($ch);
             $err  = curl_error($ch);
@@ -2962,9 +2962,9 @@ class Bbb
             $hookCallback = (string) ($hook['callbackURL'] ?? '');
 
             $path = (string) parse_url($hookCallback, PHP_URL_PATH);
-            $isChamiloWebhook = str_ends_with($path, $callbackPath);
+            $isLiveLMSWebhook = str_ends_with($path, $callbackPath);
 
-            if (!$isChamiloWebhook) {
+            if (!$isLiveLMSWebhook) {
                 continue;
             }
 

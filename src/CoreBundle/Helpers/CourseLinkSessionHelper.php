@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 /**
  * Rewrites the sid (session id) value of course-context URLs (cid=X&sid=Y&gid=Z)

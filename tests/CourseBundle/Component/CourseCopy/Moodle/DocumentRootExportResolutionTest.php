@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseBuilder;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -74,17 +74,17 @@ final class DocumentRootExportResolutionTest extends TestCase
         $this->setNodePath($courseRoot, 'localhost-4/USINGCHAMILO-2330/');
         $this->setNodePath(
             $documentNode,
-            'localhost-4/USINGCHAMILO-2330/Module 1: Finding Your Way Around Chamilo 3.0-2360/'
+            'localhost-4/USINGCHAMILO-2330/Module 1: Finding Your Way Around LiveLMS 3.0-2360/'
         );
 
         $resourceFile = (new ResourceFile())
-            ->setOriginalName('Module 1: Finding Your Way Around Chamilo 3.0.html')
+            ->setOriginalName('Module 1: Finding Your Way Around LiveLMS 3.0.html')
             ->setMimeType('text/html')
         ;
         $documentNode->addResourceFile($resourceFile);
 
         $document = (new CDocument())
-            ->setTitle('Module 1: Finding Your Way Around Chamilo 3.0')
+            ->setTitle('Module 1: Finding Your Way Around LiveLMS 3.0')
             ->setFiletype('file')
             ->setResourceNode($documentNode)
         ;
@@ -93,19 +93,16 @@ final class DocumentRootExportResolutionTest extends TestCase
         $builderReflection = new ReflectionClass($builder);
 
         $resolveBase = $builderReflection->getMethod('resolveDocumentExportBaseNode');
-        $resolveBase->setAccessible(true);
         $base = $resolveBase->invoke($builder, $document, $documentNode, $courseRoot);
 
         $resolvePath = $builderReflection->getMethod('getLogicalDocumentRelativePath');
-        $resolvePath->setAccessible(true);
         $path = $resolvePath->invoke($builder, $document, $base);
 
         $applyFilename = $builderReflection->getMethod('applyDocumentOriginalFilename');
-        $applyFilename->setAccessible(true);
         $path = $applyFilename->invoke($builder, $document, $path);
 
         self::assertSame(
-            'Module 1: Finding Your Way Around Chamilo 3.0.html',
+            'Module 1: Finding Your Way Around LiveLMS 3.0.html',
             $path
         );
     }
@@ -113,7 +110,7 @@ final class DocumentRootExportResolutionTest extends TestCase
     public function testFileExportPathUsesResourceFileOriginalName(): void
     {
         $resourceFile = (new ResourceFile())
-            ->setOriginalName('Module 1: Finding Your Way Around Chamilo 3.0.html')
+            ->setOriginalName('Module 1: Finding Your Way Around LiveLMS 3.0.html')
             ->setMimeType('text/html')
         ;
 
@@ -121,23 +118,21 @@ final class DocumentRootExportResolutionTest extends TestCase
         $documentNode->addResourceFile($resourceFile);
 
         $document = (new CDocument())
-            ->setTitle('Module 1: Finding Your Way Around Chamilo 3.0')
+            ->setTitle('Module 1: Finding Your Way Around LiveLMS 3.0')
             ->setFiletype('file')
             ->setResourceNode($documentNode)
         ;
 
         $builder = (new ReflectionClass(CourseBuilder::class))->newInstanceWithoutConstructor();
         $method = (new ReflectionClass($builder))->getMethod('applyDocumentOriginalFilename');
-        $method->setAccessible(true);
-
         $path = $method->invoke(
             $builder,
             $document,
-            'Learning paths/Module 1: Finding Your Way Around Chamilo 3.0'
+            'Learning paths/Module 1: Finding Your Way Around LiveLMS 3.0'
         );
 
         self::assertSame(
-            'Learning paths/Module 1: Finding Your Way Around Chamilo 3.0.html',
+            'Learning paths/Module 1: Finding Your Way Around LiveLMS 3.0.html',
             $path
         );
     }
@@ -145,7 +140,6 @@ final class DocumentRootExportResolutionTest extends TestCase
     private function setNodePath(ResourceNode $node, string $path): void
     {
         $property = (new ReflectionClass(ResourceNode::class))->getProperty('path');
-        $property->setAccessible(true);
         $property->setValue($node, $path);
     }
 
@@ -156,7 +150,6 @@ final class DocumentRootExportResolutionTest extends TestCase
     ): ?ResourceNode {
         $builder = (new ReflectionClass(CourseBuilder::class))->newInstanceWithoutConstructor();
         $method = (new ReflectionClass($builder))->getMethod('resolveDocumentExportBaseNode');
-        $method->setAccessible(true);
 
         /** @var ResourceNode|null $base */
         return $method->invoke($builder, $document, $documentsRoot, $courseRoot);

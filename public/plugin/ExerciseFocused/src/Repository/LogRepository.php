@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Repository;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Repository;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use Doctrine\ORM\EntityRepository;
 
 class LogRepository extends EntityRepository

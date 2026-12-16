@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 
 $plugin = MigrationMoodlePlugin::create();
 

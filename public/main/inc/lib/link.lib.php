@@ -2,15 +2,15 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
 /**
@@ -1422,7 +1422,7 @@ Do you really want to delete this category and its links ?')."')) return false;\
     {
         // SSRF-safe fetch (blocks loopback/private/reserved/metadata targets,
         // validates redirects, http(s) only); honours the platform proxy setting.
-        $options = SafeHttpClientHelper::withChamiloProxy(['timeout' => 4]);
+        $options = SafeHttpClientHelper::withLiveLMSProxy(['timeout' => 4]);
 
         try {
             // getStatusCode() forces the transport to complete; a blocked or

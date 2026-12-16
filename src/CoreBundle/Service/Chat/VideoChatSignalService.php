@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Chat;
+namespace LiveLMS\CoreBundle\Service\Chat;
 
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;

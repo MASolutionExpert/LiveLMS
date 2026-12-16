@@ -11,11 +11,11 @@
  * required files for getting data.
  */
 
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CourseBundle\Entity\CAttendance;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CourseBundle\Entity\CAttendance;
 
 /**
  * This class is used like controller for this course block plugin,

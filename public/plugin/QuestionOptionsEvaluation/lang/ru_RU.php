@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Успехи - Неудачи / 3';
 $strings['QuestionsEvaluated'] = 'Оценённые вопросы';
 $strings['RecalculateQuestionScores'] = 'Перерасчитать баллы вопросов';
 $strings['FormulaSavedForExerciseX'] = 'Формула сохранена для упражнения "%s".';
-$strings['NoFormulaHelp'] = 'Сохранить поведение оценки Chamilo по умолчанию для этого теста.';
+$strings['NoFormulaHelp'] = 'Сохранить поведение оценки LiveLMS по умолчанию для этого теста.';
 $strings['enable'] = 'Включить';

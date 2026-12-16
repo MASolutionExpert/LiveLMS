@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -19,7 +19,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:migration:configure-legacy-certificate-notifications',
+    name: 'livelms:migration:configure-legacy-certificate-notifications',
     description: 'Persist legacy certificate notification templates as course extra fields.'
 )]
 final class ConfigureLegacyCertificateNotificationsCommand extends Command

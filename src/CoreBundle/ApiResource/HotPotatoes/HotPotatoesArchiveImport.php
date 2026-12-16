@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\HotPotatoes;
+namespace LiveLMS\CoreBundle\ApiResource\HotPotatoes;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
@@ -12,8 +12,8 @@ use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\HotPotatoesArchiveImportAction;
-use Chamilo\CoreBundle\State\HotPotatoes\HotPotatoesArchiveImportProcessor;
+use LiveLMS\CoreBundle\Controller\Api\HotPotatoesArchiveImportAction;
+use LiveLMS\CoreBundle\State\HotPotatoes\HotPotatoesArchiveImportProcessor;
 
 #[ApiResource(
     operations: [

@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Kasdieninis kortelių rinkimo valdiklis autentifik
 
 
 $strings['cardGameTitle'] = 'Kortų žaidimas';
-$strings['openDeckCardGame'] = 'Jūs laimėjote Chamilo kortelę. Atskleiskite šiandienos dalį, kad ją atrastumėte.';
+$strings['openDeckCardGame'] = 'Jūs laimėjote LiveLMS kortelę. Atskleiskite šiandienos dalį, kad ją atrastumėte.';
 $strings['engageDeckCardGame'] = 'Grįžkite kasdien, kad atskleistumėte naują dalį.';
 $strings['cardgameloose'] = 'Ši dalis jau buvo atskleista. Grįžkite rytoj dar vienai bandymui.';
 $strings['revealPieceCardGame'] = 'Atskleisti šiandienos dalį';

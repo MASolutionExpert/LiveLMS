@@ -4,25 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Form\ChangePasswordType;
-use Chamilo\CoreBundle\Form\ProfileType;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
-use Chamilo\CoreBundle\Security\TwoFactor\TotpSecretCipher;
-use Chamilo\CoreBundle\Security\TwoFactor\TotpVerifier;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorAudit;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
-use Chamilo\CoreBundle\Service\User\ProfileNotificationPreferences;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
 use DateTime;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -30,6 +13,23 @@ use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelHigh;
 use Endroid\QrCode\Writer\PngWriter;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Form\ChangePasswordType;
+use LiveLMS\CoreBundle\Form\ProfileType;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Security\TwoFactor\TotpSecretCipher;
+use LiveLMS\CoreBundle\Security\TwoFactor\TotpVerifier;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorAudit;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Service\User\ProfileNotificationPreferences;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
 use OTPHP\TOTP;
 use Psr\Clock\ClockInterface;
 use Security;
@@ -60,7 +60,7 @@ class AccountController extends BaseController
     ) {}
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/edit', name: 'chamilo_core_account_edit', methods: ['GET', 'POST'])]
+    #[Route('/edit', name: 'livelms_core_account_edit', methods: ['GET', 'POST'])]
     public function edit(
         Request $request,
         UserRepository $userRepository,
@@ -100,18 +100,18 @@ class AccountController extends BaseController
             $notificationPreferences->applySubmittedValues($form, $user);
             $userRepository->updateUser($user);
             $this->addFlash('success', $this->trans('Updated'));
-            $url = $this->generateUrl('chamilo_core_account_home');
+            $url = $this->generateUrl('livelms_core_account_home');
 
             $request->getSession()->set('_locale_user', $user->getLocale());
 
             return new RedirectResponse($url);
         }
 
-        // Legacy Chamilo CSRF token (sec_token) used by old endpoints (extra fields/tags, etc).
+        // Legacy LiveLMS CSRF token (sec_token) used by old endpoints (extra fields/tags, etc).
         // This prevents "CSRF error" warnings from legacy flows while the Symfony form still saves correctly.
         $legacyToken = Security::get_token();
 
-        return $this->render('@ChamiloCore/Account/edit.html.twig', [
+        return $this->render('@LiveLMSCore/Account/edit.html.twig', [
             'form' => $form->createView(),
             'user' => $user,
             'legacy_token' => $legacyToken,
@@ -119,7 +119,7 @@ class AccountController extends BaseController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/change-password', name: 'chamilo_core_account_change_password', methods: ['GET', 'POST'])]
+    #[Route('/change-password', name: 'livelms_core_account_change_password', methods: ['GET', 'POST'])]
     public function changePassword(
         Request $request,
         UserRepository $userRepository,
@@ -302,13 +302,13 @@ class AccountController extends BaseController
                             $this->addFlash('success', $this->translator->trans('Password updated successfully'));
                         }
 
-                        return $this->redirectToRoute('chamilo_core_account_home');
+                        return $this->redirectToRoute('livelms_core_account_home');
                     }
                 }
             }
         }
 
-        return $this->render('@ChamiloCore/Account/change_password.html.twig', [
+        return $this->render('@LiveLMSCore/Account/change_password.html.twig', [
             'form' => $form->createView(),
             'mfa_required' => $mfaRequired,
             'mfa_needs_setup' => $mfaRequired && !$user->getMfaEnabled(),

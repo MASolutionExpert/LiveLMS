@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\Dto\UpdatePreflightResult;
 use Composer\InstalledVersions;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdatePreflightResult;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -27,7 +27,7 @@ final readonly class UpdatePreflightChecker
 
     public function __construct(
         private KernelInterface $kernel,
-        private InstalledChamiloVersionProvider $installedVersionProvider,
+        private InstalledLiveLMSVersionProvider $installedVersionProvider,
         ?TranslatorInterface $translator = null,
     ) {
         $this->translator = $translator ?? new IdentityTranslator();
@@ -281,7 +281,7 @@ final readonly class UpdatePreflightChecker
         $targetVersion = $manifest->getVersion();
 
         if ('unknown' === $installedVersion) {
-            $message = $this->translator->trans('Installed Chamilo version could not be detected automatically. Version direction cannot be checked.');
+            $message = $this->translator->trans('Installed LiveLMS version could not be detected automatically. Version direction cannot be checked.');
             $warnings[] = $message;
             $this->addCheck($checks, 'version_direction', 'warning', $message, [
                 'installed_version' => $installedVersion,
@@ -461,7 +461,8 @@ final readonly class UpdatePreflightChecker
     private function getInstalledVersionFromComposerMetadata(): ?string
     {
         try {
-            $version = InstalledVersions::getPrettyVersion('chamilo/chamilo-lms');
+            $rootPackage = InstalledVersions::getRootPackage();
+            $version = $rootPackage['pretty_version'] ?? null;
 
             if (\is_string($version) && '' !== trim($version)) {
                 return $version;

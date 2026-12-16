@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Entity;
+namespace LiveLMS\Tests\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;

@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CQuizCategory;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CQuizCategory;
 
 /**
  * Class ExtraFieldValue
@@ -151,7 +151,7 @@ class ExerciseCategoryManager extends Model
 
         /*
             // Update position
-            $query = $em->getRepository('Chamilo\CourseBundle\Entity\CQuizCategory')->createQueryBuilder('e');
+            $query = $em->getRepository('LiveLMS\CourseBundle\Entity\CQuizCategory')->createQueryBuilder('e');
             $query
                 ->where('e.cId = :cId')
                 ->setParameter('cId', $courseId)

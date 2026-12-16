@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Converter;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcConverters;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcItem;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcVersion13;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIItem;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcConverters;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcItem;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcVersion13;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIItem;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils\CcHelpers;
 
 use const DIRECTORY_SEPARATOR;
 

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Traits;
+namespace LiveLMS\Tests\CoreBundle\Traits;
 
 use Carbon\Carbon;
-use Chamilo\CoreBundle\Traits\TimestampableAgoTrait;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Traits\TimestampableAgoTrait;
 use PHPUnit\Framework\TestCase;
 
 /**

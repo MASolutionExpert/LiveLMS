@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Migrations;
+namespace LiveLMS\CoreBundle\Migrations;
 
 use Doctrine\Migrations\AbstractMigration;
 use Doctrine\Migrations\Version\MigrationFactory as DoctrineMigrationFactory;
@@ -31,7 +31,7 @@ class MigrationFactory implements DoctrineMigrationFactory
     {
         $instance = $this->migrationFactory->createVersion($migrationClassName);
 
-        if ($instance instanceof AbstractMigrationChamilo) {
+        if ($instance instanceof AbstractMigrationLiveLMS) {
             $instance->setContainer($this->container);
             $instance->setEntityManager($this->entityManager);
             $instance->setIssueReporter($this->issueReporter);

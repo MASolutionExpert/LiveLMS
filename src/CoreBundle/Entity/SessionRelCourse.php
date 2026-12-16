@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -13,9 +13,9 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
-use Chamilo\CoreBundle\State\RoomAssignmentStateProcessor;
-use Chamilo\CoreBundle\State\SessionRelCourseDeleteProcessor;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\State\RoomAssignmentStateProcessor;
+use LiveLMS\CoreBundle\State\SessionRelCourseDeleteProcessor;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 

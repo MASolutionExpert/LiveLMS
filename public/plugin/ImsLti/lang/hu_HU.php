@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI kliens';
-$strings['plugin_comment'] = 'IMS/LTI tevékenységek integrációjának támogatása, ahol a Chamilo IMS/LTI kliensként működik';
+$strings['plugin_comment'] = 'IMS/LTI tevékenységek integrációjának támogatása, ahol a LiveLMS IMS/LTI kliensként működik';
 $strings['enabled'] = 'Engedélyezve';
 $strings['client_id'] = 'Kliens azonosító';
 $strings['client_id_help'] = 'Alapértelmezett kliens azonosító az eszközökhöz. Egyedi client_id-t állíthat be minden eszközhöz.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Az alap eszközök csak foglalk
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'A változások minden hozzárendelt kurzusra érvényesek lesznek';
 $strings['NoData'] = 'Nincs adat';
 $strings['LinkTarget'] = 'Link cél';
-$strings['WarningLaunchUrl'] = 'LTI 1.3 esetén a Start URL később kitölthető a Chamilo regisztrálása után a külső szolgáltatónál. LTI 1.0 / 1.1 esetén a Start URL még mindig szükséges.';
+$strings['WarningLaunchUrl'] = 'LTI 1.3 esetén a Start URL később kitölthető a LiveLMS regisztrálása után a külső szolgáltatónál. LTI 1.0 / 1.1 esetén a Start URL még mindig szükséges.';
 $strings['Tool'] = 'Eszköz';
 $strings['SelectCoursesForExternalTool'] = 'Válasszon egy vagy több kurzust ehhez a külső eszköz hozzáadásához.';
 $strings['ExternalToolWithoutResourceNode'] = 'A külső eszköznek még nincs erőforrás csomópontja.';

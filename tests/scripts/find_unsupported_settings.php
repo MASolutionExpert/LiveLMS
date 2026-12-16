@@ -15,7 +15,7 @@ declare(strict_types=1);
  *
  * If no output file is given the CSV is written to stdout.
  *
- * @package chamilo.tests.scripts
+ * @package livelms.tests.scripts
  */
 
 die('Remove the "die()" statement on line '.__LINE__.' to execute this script'.PHP_EOL);

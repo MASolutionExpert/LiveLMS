@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use ZombieManager;
 

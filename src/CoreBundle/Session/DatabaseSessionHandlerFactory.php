@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Session;
+namespace LiveLMS\CoreBundle\Session;
 
 use Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler;
 
 /**
- * Creates Chamilo's PDO-backed session handler using the project's PostgreSQL connection settings.
+ * Creates LiveLMS's PDO-backed session handler using the project's PostgreSQL connection settings.
  * PostgreSQL is the only supported database platform in this installation.
  */
 final class DatabaseSessionHandlerFactory

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Controller\Api\VideoConferenceCallbackController;
-use Chamilo\CoreBundle\Repository\ConferenceActivityRepository;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\VideoConferenceCallbackController;
+use LiveLMS\CoreBundle\Repository\ConferenceActivityRepository;
 
 use const DATE_ATOM;
 

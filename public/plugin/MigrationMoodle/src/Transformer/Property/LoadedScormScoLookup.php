@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 
 /**
  * Class LoadedScormScoLookup.
@@ -12,7 +12,7 @@ use Chamilo\CourseBundle\Entity\CLpItem;
  * from the manifest, whose item identifier is the identifier of the Moodle sco (mdl_scorm_scoes.identifier)
  * and is stored as the ref of the item.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedScormScoLookup extends LoadedScormLookup
 {

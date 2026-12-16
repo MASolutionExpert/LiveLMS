@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 /**
- * This is the array library for Chamilo.
+ * This is the array library for LiveLMS.
 
  * Removes duplicate values from a dimensional array.
  *

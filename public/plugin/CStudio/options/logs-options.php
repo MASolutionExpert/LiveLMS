@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-/* For Chamilo */
+/* For LiveLMS */
 require_once __DIR__.'/../0_dal/dal.global_lib.php';
 
 api_protect_admin_script();
@@ -12,7 +12,7 @@ api_protect_admin_script();
 require_once __DIR__.'/../0_dal/dal.vdatabase.php';
 $VDB = new VirtualDatabase();
 
-require_once __DIR__.'/../0_dal/dal.chamilo_object.php';
+require_once __DIR__.'/../0_dal/dal.livelms_object.php';
 
 require_once __DIR__.'/../0_dal/dal.save.php';
 

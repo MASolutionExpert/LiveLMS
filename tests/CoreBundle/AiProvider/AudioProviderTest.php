@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\AiProvider;
+namespace LiveLMS\Tests\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\AiProvider\GeminiAudioProvider;
-use Chamilo\CoreBundle\AiProvider\OpenAiAudioProvider;
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AiRequestsRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\AiProvider\GeminiAudioProvider;
+use LiveLMS\CoreBundle\AiProvider\OpenAiAudioProvider;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AiRequestsRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;

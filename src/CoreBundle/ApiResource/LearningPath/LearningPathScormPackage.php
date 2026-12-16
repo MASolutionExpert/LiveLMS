@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\Controller\Api\LearningPathScormPackageAction;
-use Chamilo\CoreBundle\Controller\Api\LearningPathScormRuntimePackageAction;
+use LiveLMS\CoreBundle\Controller\Api\LearningPathScormPackageAction;
+use LiveLMS\CoreBundle\Controller\Api\LearningPathScormRuntimePackageAction;
 
 #[ApiResource(
     operations: [

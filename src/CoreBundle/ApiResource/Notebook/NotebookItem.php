@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Notebook;
+namespace LiveLMS\CoreBundle\ApiResource\Notebook;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -15,9 +15,9 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Notebook\NotebookDeleteProcessor;
-use Chamilo\CoreBundle\State\Notebook\NotebookItemProcessor;
-use Chamilo\CoreBundle\State\Notebook\NotebookItemProvider;
+use LiveLMS\CoreBundle\State\Notebook\NotebookDeleteProcessor;
+use LiveLMS\CoreBundle\State\Notebook\NotebookItemProcessor;
+use LiveLMS\CoreBundle\State\Notebook\NotebookItemProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

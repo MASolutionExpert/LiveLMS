@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionCategory;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use DOMDocument;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionCategory;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
@@ -37,7 +37,7 @@ use const LIBXML_NONET;
 use const LIBXML_NOWARNING;
 
 /**
- * Modern IMS/QTI 2 exporter for the same exercise-level subset exported by legacy Chamilo.
+ * Modern IMS/QTI 2 exporter for the same exercise-level subset exported by legacy LiveLMS.
  *
  * The legacy exercise QTI2 action only exported Unique answer, Multiple answer and Free answer
  * questions through export_question_qti(). Matching questions are exported as a matchInteraction and
@@ -284,7 +284,7 @@ final readonly class ExerciseQti2ExportService
         } elseif (self::UNIQUE_ANSWER_NO_OPTION === (int) $question->getType()) {
             $xml .= '                label="'.Qti2UniqueAnswerUnknownMarker::LABEL.'"'."\n";
         } elseif (self::MULTIPLE_ANSWER_DROPDOWN === (int) $question->getType()) {
-            $xml .= '                label="chamilo:multiple-answer-dropdown"'."\n";
+            $xml .= '                label="livelms:multiple-answer-dropdown"'."\n";
         } elseif (self::UNIQUE_ANSWER_IMAGE === (int) $question->getType()) {
             $xml .= '                label="'.Qti2QuestionImageMedia::LABEL.'"'."\n";
         } elseif ('' !== Qti2SpecialQuestionItem::label((int) $question->getType())) {
@@ -447,7 +447,7 @@ final readonly class ExerciseQti2ExportService
     }
 
     /**
-     * Serializes Chamilo positional answers without changing its partial-credit rules.
+     * Serializes LiveLMS positional answers without changing its partial-credit rules.
      */
     private function exportOrderingItem(CQuizQuestion $question, string $responseId): string
     {

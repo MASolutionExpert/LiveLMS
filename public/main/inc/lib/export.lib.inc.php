@@ -4,9 +4,9 @@
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use Chamilo\CoreBundle\Helpers\CsvFormulaEscaper;
-use Chamilo\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
-use Chamilo\CoreBundle\Helpers\XmlEscaper;
+use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
+use LiveLMS\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
+use LiveLMS\CoreBundle\Helpers\XmlEscaper;
 use Sonata\Exporter\Handler;
 use Sonata\Exporter\Source\ArraySourceIterator;
 use Sonata\Exporter\Writer\CsvWriter;
@@ -14,7 +14,7 @@ use Sonata\Exporter\Writer\XlsWriter;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**
- *  This is the export library for Chamilo.
+ *  This is the export library for LiveLMS.
  *  Include/require it in your code to use its functionality.
  */
 class Export

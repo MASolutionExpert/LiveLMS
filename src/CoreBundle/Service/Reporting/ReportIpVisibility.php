@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Reporting;
+namespace LiveLMS\CoreBundle\Service\Reporting;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 final readonly class ReportIpVisibility
 {

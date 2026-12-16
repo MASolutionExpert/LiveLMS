@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Sukceso - Fiaskoj / 3';
 $strings['QuestionsEvaluated'] = 'Taksitaj demandoj';
 $strings['RecalculateQuestionScores'] = 'Rekalkuli poentojn de demandoj';
 $strings['FormulaSavedForExerciseX'] = 'Formulo konservita por ekzerco "%s".';
-$strings['NoFormulaHelp'] = 'Konservu la defaŭltan poentadon de Chamilo por ĉi tiu testo.';
+$strings['NoFormulaHelp'] = 'Konservu la defaŭltan poentadon de LiveLMS por ĉi tiu testo.';
 $strings['enable'] = 'Aktivi';

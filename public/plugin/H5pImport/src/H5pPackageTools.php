@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\H5pImport\H5pImporter;
+namespace LiveLMS\PluginBundle\H5pImport\H5pImporter;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImportLibrary;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImportLibrary;
 use Symfony\Component\Filesystem\Filesystem;
 
 class H5pPackageTools

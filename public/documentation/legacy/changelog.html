@@ -773,7 +773,7 @@
             <li>[2018-04-04] (<a href="https://github.com/chamilo/chamilo-lms/commit/0d4698c4d80975a3b190d9c71f412cb2bf856ece">0d4698c4</a>) Global: Fix black background issue wehn uploading and resizing/cropping images with transparency</li>
             <li>[2018-04-04] (<a href="https://github.com/chamilo/chamilo-lms/commit/1611bcba154fd0b134dde8066b8243d8f2fcc05d">1611bcba</a>) Gradebook: Use of the api_sort_by_first_name function in export all certificates</li>
             <li>[2018-04-04] (<a href="https://github.com/chamilo/chamilo-lms/commit/4157c25c0ce93b42f06d0eef74ebfb4beb98a4ce">4157c25c</a> - <a href="https://task.beeznest.com/issues/5776">BT#5776</a>) Learnpath: Add ajax call to load prerequisites information</li>
-            <li>[2018-04-03] (<a href="https://github.com/chamilo/chamilo-lms/commit/034656cc41b07aa61ddc32fabb6d3a8ad5c92930">034656cc</a> - <a href="https://github.com/chamilo/chamilo-lms/issues/2463">GH#2463</a>) Notebook: Use ChamiloSession instead of $_SESSION - Rename classes - Use api_get_plugin_setting - deleted unused file</li>
+            <li>[2018-04-03] (<a href="https://github.com/chamilo/chamilo-lms/commit/034656cc41b07aa61ddc32fabb6d3a8ad5c92930">034656cc</a> - <a href="https://github.com/chamilo/chamilo-lms/issues/2463">GH#2463</a>) Notebook: Use LiveLMSSession instead of $_SESSION - Rename classes - Use api_get_plugin_setting - deleted unused file</li>
             <li>[2018-04-02] (<a href="https://github.com/chamilo/chamilo-lms/commit/ba8afd8443f299db5a235407e710341aa49723c3">ba8afd84</a> - <a href="https://task.beeznest.com/issues/14182">BT#14182</a>) Document: Allow pixlr only when enabled_support_pixlr is enabled</li>
             <li>[2018-04-02] (<a href="https://github.com/chamilo/chamilo-lms/commit/16953afc33b6cf43e00b418b5050c0a987d6684a">16953afc</a> - <a href="https://task.beeznest.com/issues/14180">BT#14180</a>) Language: Fix search language variables in sublanguage</li>
             <li>[2018-04-02] (<a href="https://github.com/chamilo/chamilo-lms/commit/3219455a4c67f0481818166a8c0c9f96db4a8c54">3219455a</a> - <a href="https://task.beeznest.com/issues/14180">BT#14180</a>) Language: Hide the filename colum in sublanguages</li>
@@ -1691,7 +1691,7 @@
         <li>[2017-09-01] (<a href="https://github.com/chamilo/chamilo-lms/commit/85ef240b757b6bb1d233fc01a18c2a3ca702d554">85ef240b</a>) Internal: Improve page loading.</li>
         <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/d384f674d38f6cced5651661f25266be6e6521fa">d384f674</a>) Internal: Remove $_SESSION + format code</li>
         <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/7af047969fa97ce64c46a76afcb26568ef74b934">7af04796</a>) Internal: Fix namespace conflict</li>
-        <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/5d2a5f94c1429546af74a42b3a9660dc08855b4c">5d2a5f94</a>) Internal: Use ChamiloSession class</li>
+        <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/5d2a5f94c1429546af74a42b3a9660dc08855b4c">5d2a5f94</a>) Internal: Use LiveLMSSession class</li>
         <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/e1ad1477b1c84390ca2e9eb1bb90e069a08694c8">e1ad1477</a> - <a href="https://task.beeznest.com/issues/13262">BT#13262</a>) Calendar: Author can edit event if setting 'allow_user_edit_agenda' is "on"</li>
         <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/7412d55cea5db5a0076ecc47790024700a932d4f">7412d55c</a>) Internal: Remove use of $_SESSION</li>
         <li>[2017-08-31] (<a href="https://github.com/chamilo/chamilo-lms/commit/9cc9903a9efe6508466736ebbaaceb9bbc8ef94a">9cc9903a</a>) Internal: Replace $_SESSION['sec_token'] with Security::getTokenFromSession()</li>
@@ -3067,8 +3067,8 @@
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/ce9e0a6391b3f4435dde7ae1a0191ce2762f5821">ce9e0a63</a> - <a href="https://github.com/chamilo/chamilo-lms/issues/1543">GH#1543</a>) Exercises: Fix issue showing score to teachers in hotspot questions</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/aca450c326f16debf75537d6f9deb74ebbf4c44c">aca450c3</a> - <a href="https://task.beeznest.com/issues/12240">BT#12240</a>) Added user session time validation in session about</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/ab8858814ac1849a7fa7ff463d594adcc6b9146d">ab885881</a>) Documents: Images upload: Improve responsive box text</li>
-        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/cb4445b6457b0cf0d2aee3e03f27e6870f7769f1">cb4445b6</a> - <a href="https://task.beeznest.com/issues/12220">BT#12220</a>) Change $_SESSION variable by ChamiloSession call</li>
-        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/e424cf08849028bab87fa64c6b0d55f244204318">e424cf08</a> - <a href="https://task.beeznest.com/issues/12220">BT#12220</a>) Change $_SESSION variable by ChamiloSession call</li>
+        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/cb4445b6457b0cf0d2aee3e03f27e6870f7769f1">cb4445b6</a> - <a href="https://task.beeznest.com/issues/12220">BT#12220</a>) Change $_SESSION variable by LiveLMSSession call</li>
+        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/e424cf08849028bab87fa64c6b0d55f244204318">e424cf08</a> - <a href="https://task.beeznest.com/issues/12220">BT#12220</a>) Change $_SESSION variable by LiveLMSSession call</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/a4728f0de8a4e31c45fe3c49cd175de6491dbe6d">a4728f0d</a>) Learning paths: Progress bar in lesson, css style enhancement</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/527741ac6c8d6cad77179c4226601687b67ae27b">527741ac</a> - <a href="https://github.com/chamilo/chamilo-lms/issues/1543">GH#1543</a>) Exercises: Fix large images inside of unique answer image question #1543</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/c55d0e6ce162d4266070faecf5ede0981d142130">c55d0e6c</a>) Gradebook: Use api_float_val in order to avoid error when converting text with ","</li>
@@ -4440,9 +4440,9 @@
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/c9f000a5a7b5b77d4f08adae1c89ab0e08d60d2c">c9f000a5</a>) Add icons save pack in work tool</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/4f0bcda3b9caaf00df8fdc02b042e90de2bab2cf">4f0bcda3</a> - <a href="https://support.chamilo.org/issues/8324">#8324</a>) Fix course creationg in other language</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/f0f83d3919ea8741ca3e32a6246566f5dea7bc3e">f0f83d39</a>) Improved design structure in the task tool</li>
-        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/07b950b05f65129f06284b47539c45c51b5a606b">07b950b0</a>) Use ChamiloSession</li>
+        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/07b950b05f65129f06284b47539c45c51b5a606b">07b950b0</a>) Use LiveLMSSession</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/c1294ca5d7245465ad1934fdb49f7b307f7d104e">c1294ca5</a>) Fix toolbarAction calls</li>
-        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/2c1dfe2ce7b7ce07afa2b8b22aa31ee2cbf595ca">2c1dfe2c</a>) Use ChamiloSession</li>
+        <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/2c1dfe2ce7b7ce07afa2b8b22aa31ee2cbf595ca">2c1dfe2c</a>) Use LiveLMSSession</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/0d7ff4b6e733360f085d73c5dce55540a9ce2127">0d7ff4b6</a>) Fix classes</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/1cddb24a79b4177fd77956775ef60e780221e481">1cddb24a</a>) Use AddFlash function</li>
         <li>(<a href="https://github.com/chamilo/chamilo-lms/commit/3d793f4fa30055a96aceb9aba1e6c0f412389b9a">3d793f4f</a>) Remove ClassManager</li>
@@ -8201,7 +8201,7 @@ Stylesheets have been considerably changed in version 1.9.8, which might require
   <li>Learning paths: Impossible to add prerequisites in chamilo-1.9.4-nightly-2012-12-06 - Fixed link to prerequisites (#5816)</li>
   <li>Exercises: Fatal error in Question_pool page (#5817)</li>
   <li>Survey: surveys not tracking (#5836)</li>
-  <li>Learning paths: Error with SCORM path with search engine enabled - ChamiloIndexer class (#5839)</li>
+  <li>Learning paths: Error with SCORM path with search engine enabled - LiveLMSIndexer class (#5839)</li>
   <li>Admin: User expiry date not working (#5846)</li>
   <li>Global: No css at profile page (#5858)</li>
   <li>Global: Chamilo 1.9.4 RC 1 - Posible bug en red social (#5861)</li>

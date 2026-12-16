@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use DateTime;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
 use Exercise;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Question;
 use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -32,7 +32,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class ExerciseSaveDeleteCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
 
@@ -52,11 +52,11 @@ final class ExerciseSaveDeleteCharacterizationTest extends KernelTestCase
         // Inserting resource_node rows deadlocks when two PHPUnit processes do it at the same time on the shared
         // database (verified: three copies of this very suite in parallel). A named lock (session level, not rolled
         // back with the test transaction) serializes the copies of this suite; it is released in tearDown().
-        $this->conn->fetchOne("SELECT GET_LOCK('chamilo_test_resource_nodes', 300)");
+        $this->conn->fetchOne("SELECT GET_LOCK('livelms_test_resource_nodes', 300)");
         $_SERVER['HTTP_USER_AGENT'] = 'x2_agent';
         $_SERVER['REQUEST_URI'] = '/x2_uri';
         unset($_REQUEST['learnpath_id'], $_REQUEST['learnpath_item_id'], $_REQUEST['learnpath_item_view_id'], $_POST['language']);
-        ChamiloSession::erase('questionList');
+        LiveLMSSession::erase('questionList');
         $this->setContext($this->getUser('admin'), $this->getCourse(1));
         $this->loginToken(true);
     }
@@ -79,20 +79,20 @@ final class ExerciseSaveDeleteCharacterizationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('questionList');
+        LiveLMSSession::erase('questionList');
         unset($_POST['language']);
-        $this->conn->fetchOne("SELECT RELEASE_LOCK('chamilo_test_resource_nodes')");
+        $this->conn->fetchOne("SELECT RELEASE_LOCK('livelms_test_resource_nodes')");
         parent::tearDown();
     }
 
     private function setContext(User $user, Course $course, int $sessionId = 0): void
     {
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::erase('login_as');
     }
 
     private function setSetting(string $name, string $value): void
@@ -1173,7 +1173,6 @@ final class ExerciseSaveDeleteCharacterizationTest extends KernelTestCase
         }
         $e = $this->reread($e->getId());
         $count = new ReflectionMethod(Exercise::class, 'countQuestionsInExercise');
-        $count->setAccessible(true);
         $this->assertSame([], $e->get_stat_track_exercise_info());
         $this->assertSame(3, $count->invoke($e), 'no attempt: the quiz size');
 

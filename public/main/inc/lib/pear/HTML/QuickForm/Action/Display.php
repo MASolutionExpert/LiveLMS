@@ -46,7 +46,7 @@ class HTML_QuickForm_Action_Display extends HTML_QuickForm_Action
             // unless all previous pages are valid (see also bug #2323)
             if ($page->controller->isModal() && !$page->controller->isValid($page->getAttribute('id'))) {
                 $target =& $page->controller->getPage($page->controller->findInvalid());
-                // Modified by Chamilo team, 16-MAR-2010.
+                // Modified by LiveLMS team, 16-MAR-2010.
                 //$target->handle('jump');
                 return $target->handle('jump');
                 //
@@ -66,7 +66,7 @@ class HTML_QuickForm_Action_Display extends HTML_QuickForm_Action
                 return $err;
             }
         }
-        // Modified by Chamilo team, 16-MAR-2010.
+        // Modified by LiveLMS team, 16-MAR-2010.
         //$this->_renderForm($page);
         return $this->_renderForm($page);
         //

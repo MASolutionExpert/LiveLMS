@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Repository\StudentSuccessLearnerAnalysisRepository as History;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerQuotaWindow;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Repository\StudentSuccessLearnerAnalysisRepository as History;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerQuotaWindow;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-#[AsCommand(name: 'chamilo:student-success:purge-learner-analyses', description: 'Preview or purge expired learner analysis content and quota records.')]
+#[AsCommand(name: 'livelms:student-success:purge-learner-analyses', description: 'Preview or purge expired learner analysis content and quota records.')]
 final class PurgeLearnerAnalysesCommand extends Command
 {
     public function __construct(

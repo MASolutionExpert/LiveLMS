@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Moodle에서 가져오기';
-$strings['plugin_comment'] = 'Moodle 데이터베이스와 파일에서 Chamilo로 가져오기 프로세스를 실행합니다.';
+$strings['plugin_comment'] = 'Moodle 데이터베이스와 파일에서 LiveLMS로 가져오기 프로세스를 실행합니다.';
 
 $strings['MoodlePassword'] = 'Moodle 비밀번호';
 $strings['UninstallError'] = '플러그인 제거 중 오류가 발생했습니다.';

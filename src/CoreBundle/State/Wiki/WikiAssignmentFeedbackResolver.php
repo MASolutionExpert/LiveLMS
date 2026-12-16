@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Wiki;
+namespace LiveLMS\CoreBundle\State\Wiki;
 
-use Chamilo\CourseBundle\Entity\CWikiConf;
+use LiveLMS\CourseBundle\Entity\CWikiConf;
 
 final readonly class WikiAssignmentFeedbackResolver
 {

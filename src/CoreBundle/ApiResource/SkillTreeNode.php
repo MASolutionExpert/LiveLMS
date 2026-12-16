@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
-use Chamilo\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Entity\Skill;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

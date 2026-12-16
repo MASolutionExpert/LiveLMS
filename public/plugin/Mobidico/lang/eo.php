@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Reen al la kurso';
 $strings['OpenMobidico'] = 'Malfermi Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico estas preta';
 $strings['MobidicoReadySubtitle'] = 'Via ekstera vortara seanco estas preparita.';
-$strings['MobidicoLaunchDescription'] = 'Uzu la butonon por malfermi Mobidico en nova langeto. La seanco estas generita por via Chamilo uzanto.';
+$strings['MobidicoLaunchDescription'] = 'Uzu la butonon por malfermi Mobidico en nova langeto. La seanco estas generita por via LiveLMS uzanto.';
 $strings['MobidicoPopupHelp'] = 'Se la nova langeto ne malfermiĝas aŭtomate, permesu ŝprucfenestrojn por ĉi tiu retejo aŭ uzu la butonon supre.';

@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Viser en velkomstbesked med det aktuelle brugernav
 $strings['UserInformation'] = 'Brugeroplysninger';
 $strings['SignedInAs'] = 'Logget ind på platformen';
 $strings['WelcomeUserX'] = 'Velkommen, %s';
-$strings['WelcomeToChamiloUserX'] = 'Velkommen til Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Velkommen til LiveLMS %s!';

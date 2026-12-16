@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentLearningActivityCollector;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessAnalysisStorage;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessCoach;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessPayloadBuilder;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentLearningActivityCollector;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessAnalysisStorage;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessCoach;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessPayloadBuilder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -47,7 +47,7 @@ final class StudentSuccessController extends AbstractController
      */
     #[Route(
         '/student/{userId}/configuration',
-        name: 'chamilo_core_ai_student_success_configuration',
+        name: 'livelms_core_ai_student_success_configuration',
         methods: ['GET'],
     )]
     public function configuration(Request $request, int $courseId, int $userId): JsonResponse
@@ -102,7 +102,7 @@ final class StudentSuccessController extends AbstractController
      */
     #[Route(
         '/student/{userId}/prepare-course',
-        name: 'chamilo_core_ai_student_success_prepare_course',
+        name: 'livelms_core_ai_student_success_prepare_course',
         methods: ['POST'],
     )]
     public function prepareCourse(Request $request, int $courseId, int $userId): JsonResponse
@@ -146,7 +146,7 @@ final class StudentSuccessController extends AbstractController
      */
     #[Route(
         '/student/{userId}/analyze',
-        name: 'chamilo_core_ai_student_success_analyze',
+        name: 'livelms_core_ai_student_success_analyze',
         methods: ['POST'],
     )]
     public function analyze(Request $request, int $courseId, int $userId): JsonResponse
@@ -204,7 +204,7 @@ final class StudentSuccessController extends AbstractController
      */
     #[Route(
         '/student/{userId}/activity',
-        name: 'chamilo_core_ai_student_success_activity',
+        name: 'livelms_core_ai_student_success_activity',
         methods: ['GET'],
     )]
     public function activity(Request $request, int $courseId, int $userId): JsonResponse
@@ -243,7 +243,7 @@ final class StudentSuccessController extends AbstractController
      */
     #[Route(
         '/student/{userId}/ai-payload',
-        name: 'chamilo_core_ai_student_success_payload',
+        name: 'livelms_core_ai_student_success_payload',
         methods: ['GET'],
     )]
     public function aiPayload(Request $request, int $courseId, int $userId): JsonResponse

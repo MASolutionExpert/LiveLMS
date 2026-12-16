@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CoreBundle\Entity\Portfolio;
-use Chamilo\CoreBundle\Entity\PortfolioAttachment;
-use Chamilo\CoreBundle\Entity\PortfolioComment as PortfolioCommentEntity;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Portfolio;
+use LiveLMS\CoreBundle\Entity\PortfolioAttachment;
+use LiveLMS\CoreBundle\Entity\PortfolioComment as PortfolioCommentEntity;
+use LiveLMS\CoreBundle\Entity\User;
 use Database;
 use UserManager;
 

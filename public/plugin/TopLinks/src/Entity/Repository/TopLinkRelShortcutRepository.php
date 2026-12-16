@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\TopLinks\Entity\Repository;
+namespace LiveLMS\PluginBundle\TopLinks\Entity\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelShortcut;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelShortcut;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityRepository;
@@ -46,10 +46,10 @@ class TopLinkRelShortcutRepository extends EntityRepository
         return $this->getEntityManager()
             ->createQuery(
                 'SELECT c
-                FROM Chamilo\CoreBundle\Entity\Course c
+                FROM LiveLMS\CoreBundle\Entity\Course c
                 WHERE c.id NOT IN (
                     SELECT IDENTITY(resourceLink.course)
-                    FROM Chamilo\PluginBundle\TopLinks\Entity\TopLinkRelShortcut tlrs
+                    FROM LiveLMS\PluginBundle\TopLinks\Entity\TopLinkRelShortcut tlrs
                     INNER JOIN tlrs.shortcut shortcut
                     INNER JOIN shortcut.resourceNode resourceNode
                     INNER JOIN resourceNode.resourceLinks resourceLink

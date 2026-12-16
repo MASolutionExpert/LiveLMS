@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Sikerek - Sikertelenek / 3';
 $strings['QuestionsEvaluated'] = 'Értékelt kérdések';
 $strings['RecalculateQuestionScores'] = 'Kérdéspontszámok újraszámítása';
 $strings['FormulaSavedForExerciseX'] = 'Képlet mentve a "%s" gyakorlathoz.';
-$strings['NoFormulaHelp'] = 'Az alapértelmezett Chamilo pontozási viselkedés megtartása ennél a tesztnél.';
+$strings['NoFormulaHelp'] = 'Az alapértelmezett LiveLMS pontozási viselkedés megtartása ennél a tesztnél.';
 $strings['enable'] = 'Engedélyezés';

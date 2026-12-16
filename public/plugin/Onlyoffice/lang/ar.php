@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'يسمح موصل ONLYOFFICE بمشاهدة وتحرير والتعاون على مستندات النصوص والجداول الإلكترونية والعروض التقديمية داخل Chamilo باستخدام ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'يسمح موصل ONLYOFFICE بمشاهدة وتحرير والتعاون على مستندات النصوص والجداول الإلكترونية والعروض التقديمية داخل LiveLMS باستخدام ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'تفعيل';
 $strings['document_server_url'] = 'عنوان ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'المفتاح السري (اتركه فارغًا للإلغاء)';

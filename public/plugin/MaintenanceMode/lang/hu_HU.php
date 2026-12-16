@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Karbantartási mód';
-$strings['plugin_comment'] = 'Chamilo karbantartási módba helyezése';
+$strings['plugin_comment'] = 'LiveLMS karbantartási módba helyezése';
 
 $strings['IPAdmin'] = 'Admin IP-címe';
 $strings['MaintenanceModeIsOff'] = 'Karbantartási mód ki van kapcsolva';

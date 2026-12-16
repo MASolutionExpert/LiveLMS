@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
-use Chamilo\CoreBundle\Entity\AgendaReminder;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
 use DateTime;
 use Doctrine\Common\Collections\Collection;
+use LiveLMS\CoreBundle\Entity\AgendaReminder;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\MaxDepth;
 

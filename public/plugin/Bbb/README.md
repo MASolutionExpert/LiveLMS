@@ -1,12 +1,12 @@
-# BigBlueButton plugin for Chamilo 2
+# BigBlueButton plugin for LiveLMS 2
 
-This plugin integrates **BigBlueButton (BBB)** videoconferencing into **Chamilo 2**.
+This plugin integrates **BigBlueButton (BBB)** videoconferencing into **LiveLMS 2**.
 
-It allows you to create and join videoconference rooms from inside Chamilo courses, optionally manage recordings, support global conferences, group conferences, pre-upload presentation documents, and track meeting activity.
+It allows you to create and join videoconference rooms from inside LiveLMS courses, optionally manage recordings, support global conferences, group conferences, pre-upload presentation documents, and track meeting activity.
 
 ## Features
 
-The current Chamilo 2 plugin includes support for:
+The current LiveLMS 2 plugin includes support for:
 
 - Course videoconference rooms
 - Global conference rooms
@@ -30,14 +30,14 @@ The current Chamilo 2 plugin includes support for:
 
 ## Requirements
 
-- A working **Chamilo 2** installation
+- A working **LiveLMS 2** installation
 - A reachable **BigBlueButton server**
 - The BBB server URL and shared secret (`salt`)
-- Proper plugin activation from Chamilo administration
+- Proper plugin activation from LiveLMS administration
 
 ## Installation
 
-1. Copy the plugin into the Chamilo plugin directory:
+1. Copy the plugin into the LiveLMS plugin directory:
 
    ```bash
    public/plugin/Bbb
@@ -54,8 +54,8 @@ The current Chamilo 2 plugin includes support for:
     - **host**: the URL of your BigBlueButton server
     - **salt**: the shared secret provided by your BBB server
 
-> No manual SQL setup should be required for normal Chamilo 2 installations or upgrades handled through the platform.
-> This README does **not** use Chamilo 1.x migration steps.
+> No manual SQL setup should be required for normal LiveLMS 2 installations or upgrades handled through the platform.
+> This README does **not** use LiveLMS 1.x migration steps.
 
 ## Main configuration options
 
@@ -187,7 +187,7 @@ The plugin can list recordings associated with meetings and allows actions such 
 - unpublish
 - delete
 - regenerate (if enabled)
-- copy recording links into Chamilo tools
+- copy recording links into LiveLMS tools
 
 Recording availability depends on BBB processing and the plugin configuration.
 
@@ -267,15 +267,15 @@ For production environments, make sure that:
 - cron endpoints are not exposed carelessly
 - webhook callbacks are protected
 - only authorized users can manage meetings and recordings
-- BBB and Chamilo are both kept updated
+- BBB and LiveLMS are both kept updated
 
-## Notes for Chamilo 2
+## Notes for LiveLMS 2
 
-This README describes the **current Chamilo 2 plugin behavior**.
+This README describes the **current LiveLMS 2 plugin behavior**.
 
 It intentionally does **not** include:
 
-- Chamilo 1.x migration instructions
+- LiveLMS 1.x migration instructions
 - legacy SQL upgrade snippets
 - manual table creation steps from older plugin generations
 
@@ -283,4 +283,4 @@ If you are maintaining older historical branches, document them separately.
 
 ## License
 
-See Chamilo's global license information in the platform source tree.
+See LiveLMS's global license information in the platform source tree.

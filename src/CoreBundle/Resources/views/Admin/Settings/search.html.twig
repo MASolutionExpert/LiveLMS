@@ -1,18 +1,18 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
-{% from '@ChamiloCore/Admin/Settings/actions.html.twig' import update %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
+{% from '@LiveLMSCore/Admin/Settings/actions.html.twig' import update %}
 {% set namespace = app.request.get('namespace') %}
 {% set content_width = 'w-full' %}
 
 {% block content %}
     <div class="flex gap-6">
         <div class="w-64 shrink-0">
-            {% include '@ChamiloCore/Admin/Settings/menu.html.twig' %}
+            {% include '@LiveLMSCore/Admin/Settings/menu.html.twig' %}
         </div>
         <div class="flex-1 min-w-0">
             <div class="q-card p-4">
 
                 {{ form_start(search_form, {
-                    action: path('chamilo_platform_settings_search'),
+                    action: path('livelms_platform_settings_search'),
                     method: 'POST',
                     attr: { class: 'w-full form-horizontal' }
                 }) }}
@@ -39,7 +39,7 @@
                                 <div class="{{ content_width }} max-w-none">
 
                                     {{ form_start(form, {
-                                        action: path('chamilo_platform_settings', { 'namespace': category, 'keyword': keyword }),
+                                        action: path('livelms_platform_settings', { 'namespace': category, 'keyword': keyword }),
                                         method: 'POST',
                                         attr: { class: 'form-horizontal !w-full !max-w-none', novalidate: 'novalidate' }
                                     }) }}
@@ -211,7 +211,7 @@
                         </div>
                     {% endfor %}
                 </div>
-                {% include '@ChamiloCore/Admin/Settings/configuration_dump.html.twig' %}
+                {% include '@LiveLMSCore/Admin/Settings/configuration_dump.html.twig' %}
             </div>
         </div>
     </div>
@@ -320,7 +320,7 @@
         });
       })();
     </script>
-    {% include '@ChamiloCore/Admin/Settings/json_validation.html.twig' %}
+    {% include '@LiveLMSCore/Admin/Settings/json_validation.html.twig' %}
 {% endblock %}
 
 {% set legacy_breadcrumb = [

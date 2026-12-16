@@ -4,22 +4,32 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use PHPUnit\Framework\TestCase;
 
+use const PREG_SET_ORDER;
 use const PREG_SPLIT_NO_EMPTY;
 
 /**
- * Chamilo is PostgreSQL-only. MySQL-specific SQL constructs must not silently return to
+ * LiveLMS is PostgreSQL-only. MySQL-specific SQL constructs must not silently return to
  * runtime code or the PostgreSQL migration stream. The scan is deliberately conservative
  * and line-based; documented false positives are kept in ALLOWED with a reason.
  *
  * External legacy-database importers and the Moodle connector may legitimately speak MySQL
- * to a separate source database; they are not the Chamilo platform database.
+ * to a separate source database; they are not the LiveLMS platform database.
  */
 final class PortableSqlTripwireTest extends TestCase
 {
+    /**
+     * @var array<string, list<string>>|null
+     */
+    private static ?array $treeScanCache = null;
+
+    /**
+     * @var array{pattern: string, groups: array<string, string>}|null
+     */
+    private static ?array $compiledTokenPattern = null;
     private const SKIPPED_PATHS = ['public/documentation', 'tests/scripts', 'public/plugin/MigrationMoodle/'];
 
     private const TOKENS = [
@@ -57,7 +67,6 @@ final class PortableSqlTripwireTest extends TestCase
         'src/CoreBundle/Service/Toolbox/ToolboxScormPackageBuilder.php' => ['CURDATE/NOW' => self::JS_NOW],
         'public/main/session/session_list_custom.php' => ['MONTH()/YEAR() DQL' => 'Not SQL: JavaScript date.js Date.today().next().month().'],
         'public/main/work/work_list_all.php' => ['REGEXP/RLIKE' => 'Not SQL: JavaScript variable named regexp (a client-side regular expression).'],
-        'src/CoreBundle/Twig/Extension/ChamiloExtension.php' => ['REGEXP/RLIKE' => 'Not SQL: JavaScript new RegExp() in an inline script.'],
         'src/CourseBundle/Component/CourseCopy/CommonCartridge/Import/Lib/validateurlsyntax.php' => ['REGEXP/RLIKE' => 'Not SQL: a PHP variable named $regexp holding a preg pattern.'],
         'public/main/exercise/answer.class.php' => ['RAND()' => 'readOrderedBy(\'rand()\') is a sentinel the method itself recognises and turns into a PHP shuffle; no RAND() reaches the database.'],
         'public/main/inc/lib/add_course.lib.inc.php' => ['RAND()' => self::PHP_RAND],
@@ -143,17 +152,45 @@ final class PortableSqlTripwireTest extends TestCase
      */
     private static function scanSource(string $source): array
     {
+        if (null === self::$compiledTokenPattern) {
+            $alternatives = [];
+            $groups = [];
+
+            foreach (self::TOKENS as $name => $pattern) {
+                $delimiter = $pattern[0];
+                $end = strrpos($pattern, $delimiter);
+                $group = 'TOKEN_'.\count($groups);
+                $alternatives[] = '(?P<'.$group.'>'.substr($pattern, 1, $end - 1).')';
+                $groups[$group] = $name;
+            }
+
+            self::$compiledTokenPattern = [
+                'pattern' => '~'.implode('|', $alternatives).'~i',
+                'groups' => $groups,
+            ];
+        }
+
         $found = [];
         foreach (preg_split('/\R/', $source) ?: [] as $line) {
-            if (str_starts_with(trim($line), '//') || str_starts_with(trim($line), '*') || str_starts_with(trim($line), '/*') || str_starts_with(trim($line), '#')) {
+            $trimmed = ltrim($line);
+            if (str_starts_with($trimmed, '//') || str_starts_with($trimmed, '*') || str_starts_with($trimmed, '/*') || str_starts_with($trimmed, '#')) {
                 continue;
             }
-            foreach (self::TOKENS as $name => $pattern) {
-                if (1 === preg_match($pattern, $line)) {
-                    $found[$name] = true;
+
+            $matchCount = preg_match_all(self::$compiledTokenPattern['pattern'], $line, $matches, PREG_SET_ORDER);
+            if (false === $matchCount || 0 === $matchCount) {
+                continue;
+            }
+
+            foreach ($matches as $match) {
+                foreach (self::$compiledTokenPattern['groups'] as $group => $name) {
+                    if (isset($match[$group]) && '' !== $match[$group]) {
+                        $found[$name] = true;
+                    }
                 }
             }
         }
+
         $names = array_keys($found);
         sort($names);
 
@@ -165,6 +202,10 @@ final class PortableSqlTripwireTest extends TestCase
      */
     private static function scanTree(): array
     {
+        if (null !== self::$treeScanCache) {
+            return self::$treeScanCache;
+        }
+
         $root = \dirname(__DIR__, 3);
         $output = shell_exec('cd '.escapeshellarg($root).' && git ls-files -- \'public/*.php\' \'src/*.php\' 2>/dev/null');
         if (!\is_string($output) || '' === trim($output)) {
@@ -187,6 +228,8 @@ final class PortableSqlTripwireTest extends TestCase
                 $result[$file] = $tokens;
             }
         }
+
+        self::$treeScanCache = $result;
 
         return $result;
     }

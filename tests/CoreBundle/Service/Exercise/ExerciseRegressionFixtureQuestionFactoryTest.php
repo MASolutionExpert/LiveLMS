@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseRegressionFixtureQuestionFactory;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseRegressionFixtureQuestionFactory;
 use PHPUnit\Framework\TestCase;
 
 final class ExerciseRegressionFixtureQuestionFactoryTest extends TestCase
@@ -58,7 +58,7 @@ final class ExerciseRegressionFixtureQuestionFactoryTest extends TestCase
         self::assertStringStartsWith('data:image/png;base64,', $annotation->annotationImageData);
 
         $reading = $factory->create(21);
-        self::assertSame('[QA T21] What is Chamilo?', $reading->title);
+        self::assertSame('[QA T21] What is LiveLMS?', $reading->title);
         self::assertCount(3, $reading->answers);
         self::assertCount(1, array_filter($reading->answers, static fn (array $answer): bool => true === $answer['correct']));
         self::assertSame('An open-source learning management system', $reading->answers[0]['answer']);
@@ -69,7 +69,7 @@ final class ExerciseRegressionFixtureQuestionFactoryTest extends TestCase
         self::assertCount(2, $calculated->calculatedRanges);
 
         $onlyoffice = $factory->create(30);
-        self::assertSame('chamilo-regression-answer.docx', $onlyoffice->onlyofficeTemplateName);
+        self::assertSame('livelms-regression-answer.docx', $onlyoffice->onlyofficeTemplateName);
         self::assertStringContainsString(';base64,', $onlyoffice->onlyofficeTemplateData);
 
         $pageBreak = $factory->create(31);

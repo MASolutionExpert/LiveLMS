@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Settings;
+namespace LiveLMS\Tests\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Settings\ProfileSettingsSchema;
 use Doctrine\ORM\EntityRepository;
+use LiveLMS\CoreBundle\Settings\ProfileSettingsSchema;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\SettingsBundle\Schema\SettingsBuilder;
 use Symfony\Component\Form\FormBuilderInterface;

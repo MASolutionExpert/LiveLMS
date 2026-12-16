@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\TrackELoginRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\TrackELoginRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use SessionManager;
 use Statistics;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,7 +29,7 @@ use Tracking;
  */
 class TrackELoginAccessUrlReportTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $userId;
 
@@ -56,7 +56,7 @@ class TrackELoginAccessUrlReportTest extends AbstractApiTest
         Container::setRequest($request);
         Database::setManager($this->getEntityManager());
         Database::setConnection($this->getEntityManager()->getConnection());
-        ChamiloSession::write('system_timezone', 'UTC');
+        LiveLMSSession::write('system_timezone', 'UTC');
 
         $this->userId = (int) $this->createUser('tel_url_report_'.uniqid())->getId();
         $connection = $this->getEntityManager()->getConnection();
@@ -73,7 +73,7 @@ class TrackELoginAccessUrlReportTest extends AbstractApiTest
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('system_timezone');
+        LiveLMSSession::erase('system_timezone');
         parent::tearDown();
     }
 

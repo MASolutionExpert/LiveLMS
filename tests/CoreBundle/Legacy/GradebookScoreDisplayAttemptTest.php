@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use DropboxLink;
 use Evaluation;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use ReflectionMethod;
 use ReflectionProperty;
 use Result;
@@ -29,7 +29,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class GradebookScoreDisplayAttemptTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -54,7 +54,7 @@ final class GradebookScoreDisplayAttemptTest extends KernelTestCase
     protected function tearDown(): void
     {
         foreach (['_user', 'sid', '_real_cid', '_cid', '_course'] as $key) {
-            ChamiloSession::erase($key);
+            LiveLMSSession::erase($key);
         }
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
@@ -62,14 +62,14 @@ final class GradebookScoreDisplayAttemptTest extends KernelTestCase
 
     private function context(int $courseId, int $sessionId): void
     {
-        $code = 1 === $courseId ? 'AIACT' : 'USINGCHAMILO';
-        ChamiloSession::write('_user', ['id' => 1, 'user_id' => 1]);
-        ChamiloSession::write('_real_cid', $courseId);
-        ChamiloSession::write('_cid', $code);
-        ChamiloSession::write('_course', api_get_course_info($code));
-        ChamiloSession::write('sid', $sessionId);
-        ChamiloSession::write('gid', 0);
-        ChamiloSession::erase('studentview');
+        $code = 1 === $courseId ? 'AIACT' : 'USINGLIVELMS';
+        LiveLMSSession::write('_user', ['id' => 1, 'user_id' => 1]);
+        LiveLMSSession::write('_real_cid', $courseId);
+        LiveLMSSession::write('_cid', $code);
+        LiveLMSSession::write('_course', api_get_course_info($code));
+        LiveLMSSession::write('sid', $sessionId);
+        LiveLMSSession::write('gid', 0);
+        LiveLMSSession::erase('studentview');
         Container::getEntityManager()->clear();
         $user = $this->getUser('admin');
         self::getContainer()->get('security.token_storage')->setToken(
@@ -108,7 +108,6 @@ final class GradebookScoreDisplayAttemptTest extends KernelTestCase
     private function call(string $method, array $args = []): mixed
     {
         $reflection = new ReflectionMethod(ScoreDisplay::class, $method);
-        $reflection->setAccessible(true);
 
         return $reflection->invokeArgs(new ScoreDisplay(), $args);
     }
@@ -262,7 +261,6 @@ final class GradebookScoreDisplayAttemptTest extends KernelTestCase
         $evaluation->set_name('sd dropbox eval');
         $link = new DropboxLink();
         $property = new ReflectionProperty(DropboxLink::class, 'evaluation');
-        $property->setAccessible(true);
         $property->setValue($link, $evaluation);
 
         self::assertNull($link->get_view_url(1));

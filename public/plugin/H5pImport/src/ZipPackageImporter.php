@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\H5pImport\H5pImporter;
+namespace LiveLMS\PluginBundle\H5pImport\H5pImporter;
 
 use Exception;
 use Symfony\Component\Filesystem\Filesystem;

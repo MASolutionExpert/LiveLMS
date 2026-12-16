@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Announcement;
+namespace LiveLMS\CoreBundle\ApiResource\Announcement;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\Announcement\AnnouncementListProvider;
+use LiveLMS\CoreBundle\State\Announcement\AnnouncementListProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

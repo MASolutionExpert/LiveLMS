@@ -16,8 +16,8 @@ if (empty($skillId)) {
 }
 
 $entityManager = Database::getManager();
-/** @var \Chamilo\CoreBundle\Entity\Skill $skill */
-$skill = $entityManager->find(\Chamilo\CoreBundle\Entity\Skill::class, $_GET['id']);
+/** @var \LiveLMS\CoreBundle\Entity\Skill $skill */
+$skill = $entityManager->find(\LiveLMS\CoreBundle\Entity\Skill::class, $_GET['id']);
 
 if ($skill) {
     $skillInfo = [

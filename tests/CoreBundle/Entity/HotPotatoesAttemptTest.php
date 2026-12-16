@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\HotPotatoesAttempt;
+use LiveLMS\CoreBundle\Entity\HotPotatoesAttempt;
 use PHPUnit\Framework\TestCase;
 
 final class HotPotatoesAttemptTest extends TestCase

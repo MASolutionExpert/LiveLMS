@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseQti2ExportService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -21,7 +21,7 @@ final class ExerciseQti2ExportController extends AbstractController
 
     #[Route(
         '/api/exercise/{exerciseId}/qti2-export',
-        name: 'chamilo_core_exercise_qti2_export_zip',
+        name: 'livelms_core_exercise_qti2_export_zip',
         requirements: ['exerciseId' => '\d+'],
         methods: ['GET']
     )]

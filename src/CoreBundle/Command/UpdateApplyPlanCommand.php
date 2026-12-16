@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateApplyPlanner;
+use LiveLMS\CoreBundle\Service\Update\UpdateApplyPlanner;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -19,8 +19,8 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:apply-plan',
-    description: 'Build a safe apply plan from a staged Chamilo update package without modifying installation files.',
+    name: 'livelms:update:apply-plan',
+    description: 'Build a safe apply plan from a staged LiveLMS update package without modifying installation files.',
 )]
 final class UpdateApplyPlanCommand extends Command
 {
@@ -36,7 +36,7 @@ final class UpdateApplyPlanCommand extends Command
             ->addArgument('staging-path', InputArgument::REQUIRED, 'Path to a staged update directory under var/update/staging.')
             ->setHelp(
                 <<<'HELP'
-Builds an apply plan from a staged Chamilo update package.
+Builds an apply plan from a staged LiveLMS update package.
 
 This command does not replace files, run migrations, enable maintenance mode or modify the database.
 It checks:
@@ -48,7 +48,7 @@ It checks:
   - files that would be replaced, created or removed.
 
 Example:
-  php bin/console chamilo:update:apply-plan var/update/staging/2.1.0-20260603163014-bc4b52a8
+  php bin/console livelms:update:apply-plan var/update/staging/2.1.0-20260603163014-bc4b52a8
 HELP
             )
         ;

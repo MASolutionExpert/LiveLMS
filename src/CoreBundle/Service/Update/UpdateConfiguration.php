@@ -4,48 +4,51 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 final readonly class UpdateConfiguration
 {
-    public const string OFFICIAL_MANIFEST_SOURCE = 'https://updates.chamilo.org/latest-stable.json';
-
-    private const string LOCAL_TEST_MANIFEST_SOURCE = '/tmp/chamilo-update-slow-manifest.json';
-    private const string LOCAL_TEST_PACKAGE_PATH = '/tmp/chamilo-update-slow.zip';
+    private const string LOCAL_TEST_MANIFEST_SOURCE = '/tmp/livelms-update-slow-manifest.json';
+    private const string LOCAL_TEST_PACKAGE_PATH = '/tmp/livelms-update-slow.zip';
     private const int DEBUG_SLOW_COPY_MS = 0;
     private const int COMMAND_TIMEOUT_SECONDS = 900;
 
     public function __construct(
         #[Autowire(param: 'kernel.environment')]
         private string $environment,
-        #[Autowire('%env(default::CHAMILO_UPDATE_DEVELOPMENT_TOOLS)%')]
+        #[Autowire('%env(default::LIVELMS_UPDATE_DEVELOPMENT_TOOLS)%')]
         private ?string $developmentUpdateTools = null,
+        #[Autowire('%env(default::LIVELMS_UPDATE_MANIFEST_URL)%')]
+        private ?string $officialManifestSource = null,
     ) {}
 
     public function getDefaultManifestSource(): ?string
     {
-        return self::OFFICIAL_MANIFEST_SOURCE;
+        return $this->getOfficialManifestSource();
     }
 
     public function getOfficialManifestSource(): ?string
     {
-        return self::OFFICIAL_MANIFEST_SOURCE;
+        return $this->normalizeOptionalString($this->officialManifestSource);
     }
 
     public function getOfficialManifestOrigin(): string
     {
-        $parts = parse_url(self::OFFICIAL_MANIFEST_SOURCE);
+        $source = $this->getOfficialManifestSource();
+        if (null === $source) {
+            return '';
+        }
 
+        $parts = parse_url($source);
         if (!\is_array($parts)) {
             return '';
         }
 
         $scheme = strtolower((string) ($parts['scheme'] ?? ''));
         $host = strtolower((string) ($parts['host'] ?? ''));
-
-        if ('' === $scheme || '' === $host) {
+        if ('https' !== $scheme || '' === $host) {
             return '';
         }
 
@@ -59,15 +62,22 @@ final readonly class UpdateConfiguration
         return $this->isAllowedOfficialUpdateUrl($source);
     }
 
+    /**
+     * Only HTTPS URLs beneath the configured LiveLMS update directory are accepted.
+     * This prevents a signed manifest from redirecting the updater to an unrelated host/path.
+     */
     public function isAllowedOfficialUpdateUrl(string $source): bool
     {
-        $sourceParts = parse_url(trim($source));
-        $officialParts = parse_url(self::OFFICIAL_MANIFEST_SOURCE);
-
-        if (!\is_array($sourceParts) || !\is_array($officialParts)) {
+        $configured = $this->getOfficialManifestSource();
+        if (null === $configured) {
             return false;
         }
 
+        $sourceParts = parse_url(trim($source));
+        $officialParts = parse_url($configured);
+        if (!\is_array($sourceParts) || !\is_array($officialParts)) {
+            return false;
+        }
         if (isset($sourceParts['user']) || isset($sourceParts['pass'])) {
             return false;
         }
@@ -76,37 +86,31 @@ final readonly class UpdateConfiguration
         $officialScheme = strtolower((string) ($officialParts['scheme'] ?? ''));
         $sourceHost = strtolower((string) ($sourceParts['host'] ?? ''));
         $officialHost = strtolower((string) ($officialParts['host'] ?? ''));
-
-        if ('' === $sourceScheme || '' === $sourceHost) {
+        if ('https' !== $sourceScheme || $sourceScheme !== $officialScheme || $sourceHost !== $officialHost) {
             return false;
         }
 
-        if ($sourceScheme !== $officialScheme || $sourceHost !== $officialHost) {
+        $sourcePort = $sourceParts['port'] ?? 443;
+        $officialPort = $officialParts['port'] ?? 443;
+        if ($sourcePort !== $officialPort) {
             return false;
         }
 
-        $sourcePort = $sourceParts['port'] ?? ('https' === $sourceScheme ? 443 : null);
-        $officialPort = $officialParts['port'] ?? ('https' === $officialScheme ? 443 : null);
+        $officialPath = rtrim(str_replace('\\', '/', \dirname((string) ($officialParts['path'] ?? '/'))), '/');
+        $sourcePath = (string) ($sourceParts['path'] ?? '');
 
-        return $sourcePort === $officialPort;
+        return '' !== $officialPath
+            && ($sourcePath === $officialPath || str_starts_with($sourcePath, $officialPath.'/'));
     }
 
     public function getLocalTestManifestSource(): ?string
     {
-        if (!$this->allowsDevelopmentUpdateTools()) {
-            return null;
-        }
-
-        return self::LOCAL_TEST_MANIFEST_SOURCE;
+        return $this->allowsDevelopmentUpdateTools() ? self::LOCAL_TEST_MANIFEST_SOURCE : null;
     }
 
     public function getLocalTestPackagePath(): ?string
     {
-        if (!$this->allowsDevelopmentUpdateTools()) {
-            return null;
-        }
-
-        return self::LOCAL_TEST_PACKAGE_PATH;
+        return $this->allowsDevelopmentUpdateTools() ? self::LOCAL_TEST_PACKAGE_PATH : null;
     }
 
     public function allowsDevelopmentUpdateTools(): bool
@@ -131,11 +135,7 @@ final readonly class UpdateConfiguration
 
     public function getDebugSlowCopyMilliseconds(): int
     {
-        if (!$this->allowsDevelopmentUpdateTools()) {
-            return 0;
-        }
-
-        return min(max(self::DEBUG_SLOW_COPY_MS, 0), 5000);
+        return $this->allowsDevelopmentUpdateTools() ? min(max(self::DEBUG_SLOW_COPY_MS, 0), 5000) : 0;
     }
 
     public function allowsUiPostApplyCommands(): bool
@@ -145,18 +145,12 @@ final readonly class UpdateConfiguration
 
     public function getCommandTimeoutSeconds(): int
     {
-        if (self::COMMAND_TIMEOUT_SECONDS < 60) {
-            return 60;
-        }
-
-        return min(self::COMMAND_TIMEOUT_SECONDS, 7200);
+        return min(max(self::COMMAND_TIMEOUT_SECONDS, 60), 7200);
     }
 
     private function readBoolean(?string $value): bool
     {
-        $value = strtolower((string) $this->normalizeOptionalString($value));
-
-        return \in_array($value, ['1', 'true', 'yes', 'on'], true);
+        return \in_array(strtolower((string) $this->normalizeOptionalString($value)), ['1', 'true', 'yes', 'on'], true);
     }
 
     private function normalizeOptionalString(?string $value): ?string

@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Show information about Mozilla OpenBadges.

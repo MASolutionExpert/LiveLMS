@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseRestorer;
-use Chamilo\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionProperty;
@@ -27,8 +27,6 @@ final class CourseRestorerLearningPathPrerequisiteTest extends TestCase
         $restorerReflection = new ReflectionClass(CourseRestorer::class);
         $restorer = $restorerReflection->newInstanceWithoutConstructor();
         $method = $restorerReflection->getMethod('remapLearningPathPrerequisites');
-        $method->setAccessible(true);
-
         $method->invoke(
             $restorer,
             [
@@ -56,8 +54,6 @@ final class CourseRestorerLearningPathPrerequisiteTest extends TestCase
         $restorerReflection = new ReflectionClass(CourseRestorer::class);
         $restorer = $restorerReflection->newInstanceWithoutConstructor();
         $method = $restorerReflection->getMethod('remapLearningPathPrerequisites');
-        $method->setAccessible(true);
-
         $method->invoke(
             $restorer,
             [801 => ['prerequisite' => 'custom-rule']],
@@ -70,7 +66,6 @@ final class CourseRestorerLearningPathPrerequisiteTest extends TestCase
     private function setItemId(CLpItem $item, int $id): void
     {
         $property = new ReflectionProperty(CLpItem::class, 'iid');
-        $property->setAccessible(true);
         $property->setValue($item, $id);
     }
 }

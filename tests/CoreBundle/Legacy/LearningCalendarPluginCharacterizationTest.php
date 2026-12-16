@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Exception\NotAllowedException;
 use LearningCalendarPlugin;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
 
 /**
  * Characterization of public/plugin/LearningCalendar/LearningCalendarPlugin.php.
@@ -832,7 +832,7 @@ final class LearningCalendarPluginCharacterizationTest extends PluginCharacteriz
 
         $list = $this->plugin->getGradebookEvaluationList(
             $user,
-            [0 => [1], 5 => ['course_list' => [2 => 'USINGCHAMILO']]]
+            [0 => [1], 5 => ['course_list' => [2 => 'USINGLIVELMS']]]
         );
 
         $this->assertEqualsCanonicalizing([$one, $two], array_keys($list));

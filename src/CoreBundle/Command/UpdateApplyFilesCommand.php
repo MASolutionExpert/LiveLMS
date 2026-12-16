@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateFileApplier;
+use LiveLMS\CoreBundle\Service\Update\UpdateFileApplier;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -20,8 +20,8 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:apply-files',
-    description: 'Apply staged Chamilo update files and package-declared cleanup using the generated apply plan, backup and lock.',
+    name: 'livelms:update:apply-files',
+    description: 'Apply staged LiveLMS update files and package-declared cleanup using the generated apply plan, backup and lock.',
 )]
 final class UpdateApplyFilesCommand extends Command
 {
@@ -35,11 +35,11 @@ final class UpdateApplyFilesCommand extends Command
     {
         $this
             ->addArgument('staging-path', InputArgument::REQUIRED, 'Staging directory containing APPLY-PLAN.json.')
-            ->addOption('confirm', null, InputOption::VALUE_NONE, 'Required confirmation to replace and remove files in the Chamilo installation.')
+            ->addOption('confirm', null, InputOption::VALUE_NONE, 'Required confirmation to replace and remove files in the LiveLMS installation.')
             ->addOption('operation-id', null, InputOption::VALUE_REQUIRED, 'Optional operation id used to write live progress logs.')
             ->setHelp(
                 <<<'HELP'
-Applies staged update files to the Chamilo installation.
+Applies staged update files to the LiveLMS installation.
 
 This command:
   - reads APPLY-PLAN.json from the staging directory;
@@ -53,7 +53,7 @@ This command:
 It does not run database migrations, Composer, Yarn, cache clear or maintenance mode.
 
 Example:
-  php bin/console chamilo:update:apply-files var/update/staging/2.1.0-20260603190119-fb34a717 --confirm
+  php bin/console livelms:update:apply-files var/update/staging/2.1.0-20260603190119-fb34a717 --confirm
 HELP
             )
         ;
@@ -67,7 +67,7 @@ HELP
         $operationId = $this->readNullableStringOption($input, 'operation-id');
 
         if (!$confirmed) {
-            $io->error('This command replaces Chamilo installation files. Re-run with --confirm to continue.');
+            $io->error('This command replaces LiveLMS installation files. Re-run with --confirm to continue.');
 
             return Command::FAILURE;
         }

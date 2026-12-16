@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -26,7 +26,7 @@ use Symfony\Component\Uid\Uuid;
  */
 final class ForumTier2CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const T0 = '2020-01-01 10:00:00';
 
@@ -51,9 +51,9 @@ final class ForumTier2CharacterizationTest extends KernelTestCase
         Container::setRequest($request);
 
         $this->conn = $container->get('doctrine')->getConnection();
-        ChamiloSession::erase('login_as');
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('groupId');
+        LiveLMSSession::erase('login_as');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('groupId');
         unset($_SESSION['forum_notification'], $_POST['forum'], $_POST['thread_id']);
     }
 
@@ -68,12 +68,12 @@ final class ForumTier2CharacterizationTest extends KernelTestCase
     private function setContext(int $userId, int $courseId, int $sessionId = 0): void
     {
         $this->getEntityManager()->clear();
-        ChamiloSession::write('_user', ['id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId]);
         $course = $this->getCourse($courseId);
-        ChamiloSession::write('_real_cid', $courseId);
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', $sessionId);
+        LiveLMSSession::write('_real_cid', $courseId);
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', $sessionId);
     }
 
     private function u1(): array
@@ -102,8 +102,8 @@ final class ForumTier2CharacterizationTest extends KernelTestCase
         $slug = 'fm-node-'.$n.'-'.uniqid();
         $this->conn->executeStatement(
             'INSERT INTO resource_node (resource_type_id, creator_id, parent_id, title, slug, level, path, created_at, updated_at, public, uuid)
-             VALUES (?, 1, ?, ?, ?, 1, ?, ?, ?, 0, ?)',
-            [$typeId, $parentId, $title, $slug, $slug.'/', self::T0, self::T0, Uuid::v4()->toBinary()]
+             VALUES (?, 1, ?, ?, ?, 1, ?, ?, ?, FALSE, ?)',
+            [$typeId, $parentId, $title, $slug, $slug.'/', self::T0, self::T0, Uuid::v4()->toString()]
         );
 
         return (int) $this->conn->lastInsertId();
@@ -228,7 +228,7 @@ final class ForumTier2CharacterizationTest extends KernelTestCase
             'qualify_user_id' => $graderId,
             'c_id' => $courseId,
             // Quoted: QUALIFY is a reserved word in MySQL 8.4 (not in MariaDB).
-            '`qualify`' => $score,
+            'qualify' => $score,
             'qualify_time' => self::T0,
         ]);
 

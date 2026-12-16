@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Extractor;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Extractor;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\ExtractorInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\ExtractorInterface;
 use Doctrine\DBAL\Exception as DBALException;
 
 /**

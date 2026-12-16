@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge2;
-use Chamilo\CoreBundle\Entity\Skill;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge2;
+use LiveLMS\CoreBundle\Entity\Skill;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 

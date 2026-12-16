@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CDocument;
 
 /**
  * Enumerates the HTML entry points verified during package import.
@@ -25,7 +25,7 @@ final class HotPotatoesEntrypoints
         }
 
         foreach ($node->getResourceFiles() as $file) {
-            $entrypoints = $file->getMetadata()['chamilo_hotpotatoes']['entrypoints'] ?? null;
+            $entrypoints = $file->getMetadata()['livelms_hotpotatoes']['entrypoints'] ?? null;
             if (!\is_array($entrypoints)) {
                 continue;
             }

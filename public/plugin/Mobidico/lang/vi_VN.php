@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Quay lại khóa học';
 $strings['OpenMobidico'] = 'Mở Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico đã sẵn sàng';
 $strings['MobidicoReadySubtitle'] = 'Phiên từ điển bên ngoài của bạn đã được chuẩn bị.';
-$strings['MobidicoLaunchDescription'] = 'Sử dụng nút để mở Mobidico trong tab mới. Phiên được tạo cho tài khoản Chamilo của bạn.';
+$strings['MobidicoLaunchDescription'] = 'Sử dụng nút để mở Mobidico trong tab mới. Phiên được tạo cho tài khoản LiveLMS của bạn.';
 $strings['MobidicoPopupHelp'] = 'Nếu tab mới không tự động mở, hãy cho phép pop-up cho trang web này hoặc sử dụng nút ở trên.';

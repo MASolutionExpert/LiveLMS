@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Øvingar';
 $strings['KeySetUrlJwks'] = 'Nøkkelsett-url (jwks)';
 $strings['NoData'] = 'Ingen data';
 $strings['ToolProvider'] = 'Verktøyleverandør';
-$strings['ConnectionDetailsHelp'] = 'Bruk desse verdiane for å registrere dette Chamilo-verktøyet i den eksterne LTI 1.3-plattforma di.';
+$strings['ConnectionDetailsHelp'] = 'Bruk desse verdiane for å registrere dette LiveLMS-verktøyet i den eksterne LTI 1.3-plattforma di.';

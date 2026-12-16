@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Serializer;
+namespace LiveLMS\CoreBundle\Serializer;
 
 use ArrayObject;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\ResourceIllustrationInterface;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\ResourceIllustrationInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
@@ -85,8 +85,8 @@ final class ResourceNormalizer implements NormalizerInterface, NormalizerAwareIn
             // Get all links from resource.
             if ($data instanceof AbstractResource) {
                 $data->setResourceLinkListFromEntity();
-                $data->contentUrl = $this->generator->generate('chamilo_core_resource_view', $params);
-                $data->downloadUrl = $this->generator->generate('chamilo_core_resource_download', $params);
+                $data->contentUrl = $this->generator->generate('livelms_core_resource_view', $params);
+                $data->downloadUrl = $this->generator->generate('livelms_core_resource_download', $params);
             }
             // }
 

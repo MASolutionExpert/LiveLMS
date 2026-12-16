@@ -4,26 +4,26 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Portfolio;
+namespace LiveLMS\CoreBundle\State\Portfolio;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Portfolio\PortfolioAction;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Portfolio;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\PortfolioItemDeletedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemHighlightedEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemScoredEvent;
-use Chamilo\CoreBundle\Event\PortfolioItemVisibilityChangedEvent;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\PortfolioRepository;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Portfolio\PortfolioAction;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Portfolio;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\PortfolioItemDeletedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemHighlightedEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemScoredEvent;
+use LiveLMS\CoreBundle\Event\PortfolioItemVisibilityChangedEvent;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository;
 
 $plugin = ExerciseFocusedPlugin::create();
 
@@ -20,7 +20,7 @@ if ($renderRegion) {
 
     $em = Database::getManager();
 
-    $existingExeId = (int) ChamiloSession::read('exe_id');
+    $existingExeId = (int) LiveLMSSession::read('exe_id');
     $trackingExercise = null;
 
     if ($existingExeId) {

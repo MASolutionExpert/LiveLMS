@@ -2,34 +2,34 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEAttemptQualify;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\TrackEHotspot;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AiHelper;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Helpers\GridFilter;
-use Chamilo\CoreBundle\Helpers\GridFilterApplier;
-use Chamilo\CoreBundle\Helpers\GridOrder;
-use Chamilo\CoreBundle\Helpers\SessionConditionHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEAttemptQualify;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\TrackEHotspot;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AiHelper;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Helpers\GridFilter;
+use LiveLMS\CoreBundle\Helpers\GridFilterApplier;
+use LiveLMS\CoreBundle\Helpers\GridOrder;
+use LiveLMS\CoreBundle\Helpers\SessionConditionHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMSSession as Session;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
 use Doctrine\DBAL\Types\Type;
@@ -301,7 +301,7 @@ class ExerciseLib
                         });
                     </script>';
                     $sessionKey = 'upload_answer_assets_'.$questionId;
-                    $assetIds = (array) ChamiloSession::read($sessionKey);
+                    $assetIds = (array) LiveLMSSession::read($sessionKey);
 
                     if (!empty($assetIds)) {
                         $icon = Display::return_icon('file_txt.gif');
@@ -3263,7 +3263,7 @@ HOTSPOT;
 
     /**
      * Map legacy css_class (e.g., "btn-danger") to Tailwind utility classes
-     * defined in Chamilo 2's theme (danger/success/warning/info).
+     * defined in LiveLMS 2's theme (danger/success/warning/info).
      * If a Tailwind class list is already provided, pass-through.
      */
     private static function mapScoreCssClass(string $cssClass): string
@@ -5019,7 +5019,7 @@ EOT;
     {
         $em = Database::getManager();
 
-        $dql = 'SELECT DISTINCT u.id FROM Chamilo\CoreBundle\Entity\TrackEExercise te JOIN te.user u WHERE te.quiz = :id AND te.course = :cId';
+        $dql = 'SELECT DISTINCT u.id FROM LiveLMS\CoreBundle\Entity\TrackEExercise te JOIN te.user u WHERE te.quiz = :id AND te.course = :cId';
         $dql .= api_get_session_condition($sessionId, true, false, 'te.session');
 
         $result = $em
@@ -5259,7 +5259,7 @@ EOT;
         ];
 
         return Container::getTwig()->render(
-            '@ChamiloCore/Mailer/Exercise/result_alert_body.html.twig',
+            '@LiveLMSCore/Mailer/Exercise/result_alert_body.html.twig',
             $params
         );
     }
@@ -5637,7 +5637,7 @@ EOT;
 
         // Course and session belong to the attempt of the exercise the answer was given in.
         $dql = '
-            SELECT COUNT(ea.id) FROM Chamilo\\CoreBundle\\Entity\\TrackEAttempt ea
+            SELECT COUNT(ea.id) FROM LiveLMS\\CoreBundle\\Entity\\TrackEAttempt ea
             INNER JOIN ea."trackExercise" te
             WHERE IDENTITY(ea.user) = :user AND IDENTITY(te.course) = :course AND ea.tms > :time';
         $parameters = ['user' => (int) $userId, 'course' => (int) $courseId, 'time' => $time];
@@ -5672,7 +5672,7 @@ EOT;
             return false;
         }
 
-        $midnightTime = ChamiloHelper::getServerMidnightTime();
+        $midnightTime = LiveLMSHelper::getServerMidnightTime();
 
         $answeredQuestionsCount = self::countAnsweredQuestionsByUserAfterTime(
             $midnightTime,
@@ -5703,8 +5703,8 @@ EOT;
 
         $countAll = $em
             ->createQuery('SELECT COUNT(qq)
-                FROM Chamilo\CourseBundle\Entity\CQuizQuestion qq
-                INNER JOIN Chamilo\CourseBundle\Entity\CQuizRelQuestion qrq
+                FROM LiveLMS\CourseBundle\Entity\CQuizQuestion qq
+                INNER JOIN LiveLMS\CourseBundle\Entity\CQuizRelQuestion qrq
                    ON qq.iid = qrq.question
                 WHERE qrq.quiz = :id'
             )
@@ -5713,8 +5713,8 @@ EOT;
 
         $countOfAllowed = $em
             ->createQuery('SELECT COUNT(qq)
-                FROM Chamilo\CourseBundle\Entity\CQuizQuestion qq
-                INNER JOIN Chamilo\CourseBundle\Entity\CQuizRelQuestion qrq
+                FROM LiveLMS\CourseBundle\Entity\CQuizQuestion qq
+                INNER JOIN LiveLMS\CourseBundle\Entity\CQuizRelQuestion qrq
                    ON qq.iid = qrq.question
                 WHERE qrq.quiz = :id AND qq.type IN (:types)'
             )
@@ -5805,7 +5805,7 @@ EOT;
 
         return $em
             ->createQuery('SELECT cq.title
-                FROM Chamilo\CourseBundle\Entity\CQuiz cq
+                FROM LiveLMS\CourseBundle\Entity\CQuiz cq
                 WHERE cq.iid = :iid'
             )
             ->setParameter('iid', $exerciseId)
@@ -6823,7 +6823,7 @@ EOT;
             mkdir($dir, 0755, true);
         }
 
-        // Use Chamilo's PDF class to generate and save the file
+        // Use LiveLMS's PDF class to generate and save the file
         $params = [
             'filename'    => $pdfName,
             'course_code' => api_get_course_id(),

@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
@@ -235,7 +235,7 @@ switch ($action) {
                 );
 
                 $json['type'] = api_htmlentities($file['type']);
-                $json['size'] = \Chamilo\CoreBundle\Helpers\FormatHelper::formatFileSize($file['size']);
+                $json['size'] = \LiveLMS\CoreBundle\Helpers\FormatHelper::formatFileSize($file['size']);
             }
 
             if (isset($result['url'])) {

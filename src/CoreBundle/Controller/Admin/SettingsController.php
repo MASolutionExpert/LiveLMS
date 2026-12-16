@@ -4,26 +4,26 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SearchEngineField;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\SettingsValueTemplate;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\PermissionHelper;
-use Chamilo\CoreBundle\Search\Xapian\SearchIndexPathResolver;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorAudit;
-use Chamilo\CoreBundle\Security\TwoFactor\TwoFactorForceConfig;
-use Chamilo\CoreBundle\Service\ConfigurationDumpExporter;
-use Chamilo\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
 use Collator;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SearchEngineField;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\SettingsValueTemplate;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\PermissionHelper;
+use LiveLMS\CoreBundle\Search\Xapian\SearchIndexPathResolver;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorAudit;
+use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorForceConfig;
+use LiveLMS\CoreBundle\Service\ConfigurationDumpExporter;
+use LiveLMS\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -57,14 +57,14 @@ class SettingsController extends BaseController
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
         private readonly SearchIndexPathResolver $searchIndexPathResolver,
-        #[Autowire(service: 'chamilo.admin_index_blocks')]
+        #[Autowire(service: 'livelms.admin_index_blocks')]
         private readonly CacheItemPoolInterface $adminIndexBlocksCache,
     ) {}
 
     #[Route('/settings', name: 'admin_settings')]
     public function index(): Response
     {
-        return $this->redirectToRoute('chamilo_platform_settings', ['namespace' => 'platform']);
+        return $this->redirectToRoute('livelms_platform_settings', ['namespace' => 'platform']);
     }
 
     /**
@@ -99,7 +99,7 @@ class SettingsController extends BaseController
         $response->headers->set('Content-Type', 'application/json; charset=UTF-8');
         $response->headers->set('Content-Disposition', $response->headers->makeDisposition(
             ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-            'chamilo-configuration-dump.json',
+            'livelms-configuration-dump.json',
         ));
         $response->headers->set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
         $response->headers->set('Pragma', 'no-cache');
@@ -250,7 +250,7 @@ class SettingsController extends BaseController
      * Edit configuration with given namespace (search page).
      */
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/settings/search_settings', name: 'chamilo_platform_settings_search')]
+    #[Route('/settings/search_settings', name: 'livelms_platform_settings_search')]
     public function searchSetting(Request $request, AccessUrlHelper $accessUrlHelper): Response
     {
         $manager = $this->getSettingsManager();
@@ -309,7 +309,7 @@ class SettingsController extends BaseController
         }
 
         if ('' === $keyword) {
-            return $this->render('@ChamiloCore/Admin/Settings/search.html.twig', [
+            return $this->render('@LiveLMSCore/Admin/Settings/search.html.twig', [
                 'keyword' => $keyword,
                 'schemas' => $schemas,
                 'settings' => $settings,
@@ -391,7 +391,7 @@ class SettingsController extends BaseController
             }
         }
 
-        return $this->render('@ChamiloCore/Admin/Settings/search.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Settings/search.html.twig', [
             'keyword' => $keyword,
             'schemas' => $schemas,
             'settings' => $settings,
@@ -415,7 +415,7 @@ class SettingsController extends BaseController
      * Edit configuration with given namespace.
      */
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/settings/{namespace}', name: 'chamilo_platform_settings')]
+    #[Route('/settings/{namespace}', name: 'livelms_platform_settings')]
     public function updateSetting(Request $request, AccessUrlHelper $accessUrlHelper, string $namespace, UserAtRestEncryptionPolicy $encryptionPolicy, PermissionHelper $permissionHelper, TwoFactorAudit $twoFactorAudit): Response
     {
         $manager = $this->getSettingsManager();
@@ -432,7 +432,7 @@ class SettingsController extends BaseController
         if (!isset($schemas[$schemaAlias])) {
             $this->addFlash('warning', \sprintf('Unknown settings category "%s". Showing Platform settings.', $namespace));
 
-            return $this->redirectToRoute('chamilo_platform_settings', [
+            return $this->redirectToRoute('livelms_platform_settings', [
                 'namespace' => 'platform',
             ]);
         }
@@ -542,12 +542,12 @@ class SettingsController extends BaseController
             $this->addFlash($messageType, $message);
 
             if ('' !== $keyword) {
-                return $this->redirectToRoute('chamilo_platform_settings_search', [
+                return $this->redirectToRoute('livelms_platform_settings_search', [
                     'keyword' => $keyword,
                 ]);
             }
 
-            return $this->redirectToRoute('chamilo_platform_settings', [
+            return $this->redirectToRoute('livelms_platform_settings', [
                 'namespace' => $namespace,
             ]);
         }
@@ -579,7 +579,7 @@ class SettingsController extends BaseController
             'server_type' => (string) $manager->getSetting('platform.server_type', true),
         ];
 
-        return $this->render('@ChamiloCore/Admin/Settings/default.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/Settings/default.html.twig', [
             'schemas' => $schemas,
             'settings' => $settings,
             'form' => $form->createView(),
@@ -615,7 +615,7 @@ class SettingsController extends BaseController
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/settings/template/{id}', name: 'chamilo_platform_settings_template')]
+    #[Route('/settings/template/{id}', name: 'livelms_platform_settings_template')]
     public function getTemplateExample(int $id): JsonResponse
     {
         $repo = $this->entityManager->getRepository(SettingsValueTemplate::class);
@@ -786,7 +786,7 @@ class SettingsController extends BaseController
     {
         // Extract raw namespaces from schema service ids
         $namespaces = array_map(
-            static fn ($k) => str_replace('chamilo_core.settings.', '', $k),
+            static fn ($k) => str_replace('livelms_core.settings.', '', $k),
             array_keys($schemas)
         );
 
@@ -892,7 +892,7 @@ class SettingsController extends BaseController
 
         if ($isWindows) {
             $toolsWarning = $this->translator->trans(
-                'You are using Chamilo on a Windows platform. Document conversion helpers are not available for full-text indexing.'
+                'You are using LiveLMS on a Windows platform. Document conversion helpers are not available for full-text indexing.'
             );
         } else {
             $programs = ['ps2pdf', 'pdftotext', 'catdoc', 'html2text', 'unrtf', 'catppt', 'xls2csv'];
@@ -901,7 +901,7 @@ class SettingsController extends BaseController
                 $output = [];
                 $returnVar = null;
 
-                // Same behaviour as "which $program" in Chamilo 1
+                // Same behaviour as "which $program" in LiveLMS 1
                 @exec('which '.escapeshellarg($program), $output, $returnVar);
                 $path = $output[0] ?? '';
                 $installed = '' !== $path;
@@ -926,7 +926,7 @@ class SettingsController extends BaseController
     }
 
     /**
-     * Settings that exist in the database but are not yet implemented in Chamilo 2.x.
+     * Settings that exist in the database but are not yet implemented in LiveLMS 2.x.
      * Rendered as disabled with a "not yet supported" notice in the settings UI.
      * Format: 'category.variable'.
      *

@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\Validator\LibxmlErrorsMgr;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\Validator\LibxmlErrorsMgr;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
 use DOMDocument;
 
 use const DIRECTORY_SEPARATOR;

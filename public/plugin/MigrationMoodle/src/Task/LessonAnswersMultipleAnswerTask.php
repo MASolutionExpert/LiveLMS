@@ -1,17 +1,17 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\LessonAnswersMultipleAnswerLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\LessonAnswersMultipleAnswerLoader;
 
 /**
  * Class LessonAnswersMultipleAnswerTask.
  *
- * Task to convert Multiple Choice answers from a Moodle lesson page in answers for Unique Answer question for Chamilo.
+ * Task to convert Multiple Choice answers from a Moodle lesson page in answers for Unique Answer question for LiveLMS.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class LessonAnswersMultipleAnswerTask extends LessonAnswersMultipleChoiceTask
 {

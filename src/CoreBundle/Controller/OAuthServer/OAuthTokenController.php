@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\OAuthServer;
+namespace LiveLMS\CoreBundle\Controller\OAuthServer;
 
-use Chamilo\CoreBundle\Exception\OAuthServer\OAuthException;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthClientResolver;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthTokenService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Exception\OAuthServer\OAuthException;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthClientResolver;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthTokenService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -22,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
  * The OAuth 2.1 token endpoint (RFC 6749 §3.2): authorization_code and
  * refresh_token grants. Public: the client authenticates via an explicit
  * secret in the request body (PKCE verifier or client_secret), never via a
- * Chamilo session — so CSRF protection does not apply here.
+ * LiveLMS session — so CSRF protection does not apply here.
  */
 #[AsController]
 final readonly class OAuthTokenController

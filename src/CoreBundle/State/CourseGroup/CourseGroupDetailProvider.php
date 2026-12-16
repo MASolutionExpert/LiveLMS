@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseGroup;
+namespace LiveLMS\CoreBundle\State\CourseGroup;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CourseGroup\CourseGroupDetail;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\ApiResource\CourseGroup\CourseGroupDetail;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

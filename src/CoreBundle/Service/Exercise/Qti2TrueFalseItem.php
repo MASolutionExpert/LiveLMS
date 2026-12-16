@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
 use DOMElement;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
 
 use const ENT_QUOTES;
 use const ENT_SUBSTITUTE;
 use const ENT_XML1;
 
 /**
- * Preserves Chamilo's per-statement True/False/Don't know responses in QTI 2.1.
+ * Preserves LiveLMS's per-statement True/False/Don't know responses in QTI 2.1.
  * No other matchInteraction is converted into a true/false question.
  */
 final class Qti2TrueFalseItem
@@ -24,9 +24,9 @@ final class Qti2TrueFalseItem
     public const TYPE_PARTIAL = 11;
     public const TYPE_COMBINATION = 12;
     public const TYPE_CERTAINTY = 22;
-    public const LABEL_PARTIAL = 'chamilo:multiple-true-false';
-    public const LABEL_COMBINATION = 'chamilo:multiple-true-false-combination';
-    public const LABEL_CERTAINTY = 'chamilo:multiple-true-false-certainty';
+    public const LABEL_PARTIAL = 'livelms:multiple-true-false';
+    public const LABEL_COMBINATION = 'livelms:multiple-true-false-combination';
+    public const LABEL_CERTAINTY = 'livelms:multiple-true-false-certainty';
     public const CERTAINTY_SUFFIX = '_CERTAINTY';
 
     public static function label(int $type): ?string
@@ -167,7 +167,7 @@ final class Qti2TrueFalseItem
         if (self::TYPE_COMBINATION === $type) {
             $xml .= Qti2ExactCombinationWriter::responseProcessing($responseId, $score);
         } elseif (self::TYPE_CERTAINTY === $type) {
-            // Certainty does not affect Chamilo's score; score only the True/False matches.
+            // Certainty does not affect LiveLMS's score; score only the True/False matches.
             $xml .= '  <responseProcessing><setOutcomeValue identifier="SCORE"><mapResponse identifier="'.$id.'"/></setOutcomeValue></responseProcessing>'."\n";
         } else {
             // mapResponse scores the selected pairs; an unanswered statement scores as Don't know.

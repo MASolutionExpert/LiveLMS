@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'يوفر دعمًا لمعيار تبادل حزمة PENS. النقطة النهائية المفضلة: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'تعرض هذه الصفحة الحزم المستلمة من نقطة نهاية PENS في Chamilo 2.';
+$strings['PensAdminIntro'] = 'تعرض هذه الصفحة الحزم المستلمة من نقطة نهاية PENS في LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'العودة إلى الإضافات';
 $strings['PensNoPackages'] = 'لم يتم استلام أي حزم PENS حتى الآن.';
 

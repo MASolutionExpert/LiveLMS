@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseSettings;
+namespace LiveLMS\CoreBundle\State\CourseSettings;
 
-use Chamilo\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Course;
 
 /**
  * Optional capability for plugins that manage paid-course visibility restrictions.

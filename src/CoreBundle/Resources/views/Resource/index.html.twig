@@ -1,4 +1,4 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
 
 {% block content %}
 <script>
@@ -77,7 +77,7 @@
             callback: function(key, options, e) {
                 e.preventDefault();
                 var nodeId = options.$trigger.attr("data-node-id");
-                var action = 'chamilo_core_resource_'+key+ '_'+nodeId;
+                var action = 'livelms_core_resource_'+key+ '_'+nodeId;
                 //console.log(action);
                 var newOption = options.$trigger.parent().find("[data-action-id='" + action + "']");
                 var link = $(newOption).attr('href');
@@ -121,8 +121,8 @@
 
 <div class="row">
     <div id="resources" class="col-lg-12">
-        {% include '@ChamiloCore/Resource/toolbar.html.twig' %}
-{#        {% include '@ChamiloCore/Resource/grid.html.twig' %}#}
+        {% include '@LiveLMSCore/Resource/toolbar.html.twig' %}
+{#        {% include '@LiveLMSCore/Resource/grid.html.twig' %}#}
     </div>
     <div id="info_bar" class="col-md-auto" style="display:none">
     </div>

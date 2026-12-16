@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
 use ApiPlatform\Metadata\Exception\OperationNotFoundException;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
@@ -67,7 +67,7 @@ final class CsrfProtectionListener
      * Must be listed under framework.csrf_protection.stateless_token_ids for
      * the stateless manager to handle it instead of the session-backed one.
      */
-    public const string TOKEN_ID = 'chamilo_request';
+    public const string TOKEN_ID = 'livelms_request';
 
     /**
      * Value handed to the manager to request an origin check. It has to equal
@@ -80,7 +80,7 @@ final class CsrfProtectionListener
 
     /**
      * Routes that legitimately receive a cross-site POST from a browser which
-     * carries a Chamilo session, so origin verification would reject a valid
+     * carries a LiveLMS session, so origin verification would reject a valid
      * request. They are the only category that needs listing: everything else
      * a third party calls arrives either without a session cookie or with a
      * credential header, and is already skipped above.
@@ -89,9 +89,9 @@ final class CsrfProtectionListener
      * removes its only CSRF defense.
      */
     private const array EXCLUDED_ROUTES = [
-        // LTI Deep Linking: the external tool returns the user to Chamilo by
+        // LTI Deep Linking: the external tool returns the user to LiveLMS by
         // auto-submitting a form from the tool's own origin.
-        'chamilo_lti_return_item',
+        'livelms_lti_return_item',
     ];
 
     /**
@@ -99,11 +99,11 @@ final class CsrfProtectionListener
      * it has to set deliberately, which a cross-site page cannot do: sending
      * any of them requires a CORS preflight the browser would have to pass.
      *
-     * X-Chamilo-Api-Key belongs here even though WebserviceApiKeyAuthenticator
+     * X-LiveLMS-Api-Key belongs here even though WebserviceApiKeyAuthenticator
      * is not wired into a firewall right now, so that wiring it back in never
      * silently starts rejecting server-to-server integrations.
      */
-    private const array CREDENTIAL_HEADERS = ['Authorization', 'X-Chamilo-Api-Key'];
+    private const array CREDENTIAL_HEADERS = ['Authorization', 'X-LiveLMS-Api-Key'];
 
     public function __construct(
         private readonly CsrfTokenManagerInterface $csrfTokenManager,

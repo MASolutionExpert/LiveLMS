@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Režim údržby';
-$strings['plugin_comment'] = 'Přepnout Chamilo do režimu údržby';
+$strings['plugin_comment'] = 'Přepnout LiveLMS do režimu údržby';
 
 $strings['IPAdmin'] = 'IP administrátora';
 $strings['MaintenanceModeIsOff'] = 'Režim údržby je vypnutý';

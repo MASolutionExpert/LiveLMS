@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use ImsLtiPlugin;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use ReflectionMethod;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -27,7 +27,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class W23ImsLtiRemoveToolsTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -44,7 +44,7 @@ final class W23ImsLtiRemoveToolsTest extends AbstractApiTest
         Database::setConnection($this->getEntityManager()->getConnection());
         $teacher = $this->createUser('w23lti-teacher');
         $this->getEntityManager()->flush();
-        ChamiloSession::write('_user', ['id' => $teacher->getId()]);
+        LiveLMSSession::write('_user', ['id' => $teacher->getId()]);
         self::getContainer()->get('security.token_storage')->setToken(
             new UsernamePasswordToken($teacher, 'main', $teacher->getRoles())
         );

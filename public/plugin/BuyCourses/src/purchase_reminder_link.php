@@ -7,8 +7,8 @@ declare(strict_types=1);
 /**
  * Buyer-only link that resumes a pending purchase and applies a reminder coupon.
  */
-use Chamilo\CoreBundle\Helpers\BuyCoursesPurchaseReminderHelper;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Helpers\BuyCoursesPurchaseReminderHelper;
+use LiveLMSSession as Session;
 
 require_once '../config.php';
 

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Login;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,7 +25,7 @@ use Symfony\Component\Mime\Email;
  */
 final class PasswordResetLinkHostTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const string PLATFORM_URL = 'https://lms.example.org/';
     private const string FOREIGN_HOST = 'foreign.example.net';
@@ -106,7 +106,7 @@ final class PasswordResetLinkHostTest extends WebTestCase
             'POST',
             server: [
                 'SCRIPT_NAME' => $scriptName,
-                'SCRIPT_FILENAME' => '/var/www/chamilo/public'.$scriptName,
+                'SCRIPT_FILENAME' => '/srv/livelms/public'.$scriptName,
                 'PHP_SELF' => $scriptName,
             ],
         ));

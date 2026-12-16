@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventSubscriber;
+namespace LiveLMS\Tests\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\EventSubscriber\InstallDbGuardSubscriber;
 use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\DefaultSchemaManagerFactory;
+use LiveLMS\CoreBundle\EventSubscriber\InstallDbGuardSubscriber;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -28,7 +28,9 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
  */
 final class InstallDbGuardSubscriberTest extends TestCase
 {
-    /** @var list<array{connection: Connection, schema: string}> */
+    /**
+     * @var list<array{connection: Connection, schema: string}>
+     */
     private array $testConnections = [];
 
     protected function tearDown(): void
@@ -175,8 +177,8 @@ final class InstallDbGuardSubscriberTest extends TestCase
             'driver' => 'pdo_pgsql',
             'host' => $_ENV['DATABASE_HOST'] ?? '/var/run/postgresql',
             'port' => (int) ($_ENV['DATABASE_PORT'] ?? 5432),
-            'dbname' => ($_ENV['DATABASE_NAME'] ?? 'chamilo').'_test'.($_ENV['TEST_TOKEN'] ?? ''),
-            'user' => $_ENV['DATABASE_USER'] ?? 'chamilo_app',
+            'dbname' => ($_ENV['DATABASE_NAME'] ?? 'livelms').'_test'.($_ENV['TEST_TOKEN'] ?? ''),
+            'user' => $_ENV['DATABASE_USER'] ?? 'livelms_app',
             'password' => $_ENV['DATABASE_PASSWORD'] ?? '',
             'serverVersion' => $_ENV['DATABASE_SERVER_VERSION'] ?? '18',
         ], $configuration);
@@ -203,7 +205,7 @@ final class InstallDbGuardSubscriberTest extends TestCase
                 'driver' => 'pdo_pgsql',
                 'host' => '127.0.0.1',
                 'port' => 1,
-                'dbname' => 'chamilo_test',
+                'dbname' => 'livelms_test',
                 'user' => 'nobody',
                 'password' => '',
                 'serverVersion' => $_ENV['DATABASE_SERVER_VERSION'] ?? '18',

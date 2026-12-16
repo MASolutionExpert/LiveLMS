@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Security\Upload;
+namespace LiveLMS\Tests\CoreBundle\Security\Upload;
 
-use Chamilo\CoreBundle\Security\Upload\UploadFilenamePolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 
 final class UploadFilenamePolicyTest extends TestCase
@@ -56,8 +56,8 @@ final class UploadFilenamePolicyTest extends TestCase
             'editor.enabled_support_svg' => 'false',
         ]));
 
-        self::assertTrue($policy->filter('chamilo-chart-palette.color')['allowed']);
-        self::assertTrue($policy->filter('CHAMILO_COLOR.COLOR')['allowed']);
+        self::assertTrue($policy->filter('livelms-chart-palette.color')['allowed']);
+        self::assertTrue($policy->filter('LIVELMS_COLOR.COLOR')['allowed']);
         self::assertFalse($policy->filter('malicious.html.color')['allowed']);
         self::assertFalse($policy->filter('malicious.php.color')['allowed']);
         self::assertFalse($policy->filter('unsafe name.color')['allowed']);
@@ -73,7 +73,7 @@ final class UploadFilenamePolicyTest extends TestCase
             'editor.enabled_support_svg' => 'false',
         ]));
 
-        self::assertFalse($policy->filter('chamilo-chart-palette.color')['allowed']);
+        self::assertFalse($policy->filter('livelms-chart-palette.color')['allowed']);
         self::assertTrue($policy->filter('ordinary.png')['allowed']);
     }
 

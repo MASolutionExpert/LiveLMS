@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
 
 /**
  * Learning paths reporting.
@@ -81,8 +81,8 @@ $interbreadcrumb[] = [
 ];
 $nameTools = get_lang('Learnpath details');
 
-$lpRepo = \Chamilo\CoreBundle\Framework\Container::getLpRepository();
-/** @var \Chamilo\CourseBundle\Entity\CLp $lp */
+$lpRepo = \LiveLMS\CoreBundle\Framework\Container::getLpRepository();
+/** @var \LiveLMS\CourseBundle\Entity\CLp $lp */
 $lp = $lpRepo->find($lp_id);
 $lp_title = $lp->getTitle();
 $origin = 'tracking';

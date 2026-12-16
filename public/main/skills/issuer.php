@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge1;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge2;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge1;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge2;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 require_once __DIR__.'/../inc/global.inc.php';

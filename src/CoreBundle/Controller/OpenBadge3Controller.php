@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Credential;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Png;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3StatusList;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
-use Chamilo\CoreBundle\Entity\OpenBadge3SigningKey;
-use Chamilo\CoreBundle\Entity\SkillRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Credential;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Png;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3StatusList;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
+use LiveLMS\CoreBundle\Entity\OpenBadge3SigningKey;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -47,7 +47,7 @@ final readonly class OpenBadge3Controller
         private Security $security
     ) {}
 
-    #[Route('/.well-known/open-badges/issuer', name: 'chamilo_ob3_issuer', methods: ['GET', 'HEAD'])]
+    #[Route('/.well-known/open-badges/issuer', name: 'livelms_ob3_issuer', methods: ['GET', 'HEAD'])]
     public function issuer(Request $request): JsonResponse
     {
         $issuer = $this->resolveIssuer($request);
@@ -61,7 +61,7 @@ final readonly class OpenBadge3Controller
         ], 200, self::HEADERS + ['Content-Type' => 'application/ld+json']);
     }
 
-    #[Route('/.well-known/jwks.json', name: 'chamilo_ob3_jwks', methods: ['GET', 'HEAD'])]
+    #[Route('/.well-known/jwks.json', name: 'livelms_ob3_jwks', methods: ['GET', 'HEAD'])]
     public function jwks(Request $request): JsonResponse
     {
         $issuer = $this->resolveIssuer($request);
@@ -77,7 +77,7 @@ final readonly class OpenBadge3Controller
         return new JsonResponse(['keys' => $keys], 200, self::HEADERS + ['Content-Type' => 'application/jwk-set+json']);
     }
 
-    #[Route('/.well-known/open-badges/keys/{fingerprint}', name: 'chamilo_ob3_key', requirements: ['fingerprint' => '[a-f0-9]{64}'], methods: ['GET', 'HEAD'])]
+    #[Route('/.well-known/open-badges/keys/{fingerprint}', name: 'livelms_ob3_key', requirements: ['fingerprint' => '[a-f0-9]{64}'], methods: ['GET', 'HEAD'])]
     public function key(Request $request, string $fingerprint): JsonResponse
     {
         $issuer = $this->resolveIssuer($request);
@@ -93,7 +93,7 @@ final readonly class OpenBadge3Controller
         return new JsonResponse($jwk + ['iss' => $issuer->getIssuerId()], 200, self::HEADERS + ['Content-Type' => 'application/jwk+json']);
     }
 
-    #[Route('/.well-known/open-badges/status/1', name: 'chamilo_ob3_status', methods: ['GET', 'HEAD'])]
+    #[Route('/.well-known/open-badges/status/1', name: 'livelms_ob3_status', methods: ['GET', 'HEAD'])]
     public function status(Request $request): Response
     {
         $issuer = $this->resolveIssuer($request);
@@ -104,7 +104,7 @@ final readonly class OpenBadge3Controller
         return new Response($issuer->getStatusJwt(), 200, self::HEADERS + ['Content-Type' => 'application/vc+jwt']);
     }
 
-    #[Route('/.well-known/open-badges/achievements/{key}', name: 'chamilo_ob3_achievement', requirements: ['key' => '[a-f0-9]{64}'], methods: ['GET', 'HEAD'])]
+    #[Route('/.well-known/open-badges/achievements/{key}', name: 'livelms_ob3_achievement', requirements: ['key' => '[a-f0-9]{64}'], methods: ['GET', 'HEAD'])]
     public function achievement(Request $request, string $key): JsonResponse
     {
         $row = $this->publicSnapshot($request, $key, false);
@@ -112,7 +112,7 @@ final readonly class OpenBadge3Controller
         return new JsonResponse(['@context' => OpenBadge3Credential::CONTEXT] + $row['achievement'], 200, self::HEADERS + ['Content-Type' => 'application/ld+json']);
     }
 
-    #[Route('/.well-known/open-badges/achievements/{key}.png', name: 'chamilo_ob3_image', requirements: ['key' => '[a-f0-9]{64}'], methods: ['GET', 'HEAD'])]
+    #[Route('/.well-known/open-badges/achievements/{key}.png', name: 'livelms_ob3_image', requirements: ['key' => '[a-f0-9]{64}'], methods: ['GET', 'HEAD'])]
     public function image(Request $request, string $key): Response
     {
         $row = $this->publicSnapshot($request, $key, true);
@@ -124,7 +124,7 @@ final readonly class OpenBadge3Controller
         return new Response($png, 200, self::HEADERS + ['Content-Type' => 'image/png']);
     }
 
-    #[Route('/open-badges/credentials', name: 'chamilo_ob3_mine', methods: ['GET', 'HEAD'])]
+    #[Route('/open-badges/credentials', name: 'livelms_ob3_mine', methods: ['GET', 'HEAD'])]
     #[IsGranted('ROLE_USER')]
     public function mine(Request $request): JsonResponse
     {
@@ -204,7 +204,7 @@ final readonly class OpenBadge3Controller
         ], 200, self::HEADERS);
     }
 
-    #[Route('/open-badges/credentials/{token}.{format}', name: 'chamilo_ob3_download', requirements: ['token' => '[a-f0-9]{64}', 'format' => 'jwt|png'], methods: ['GET', 'HEAD'])]
+    #[Route('/open-badges/credentials/{token}.{format}', name: 'livelms_ob3_download', requirements: ['token' => '[a-f0-9]{64}', 'format' => 'jwt|png'], methods: ['GET', 'HEAD'])]
     #[IsGranted('ROLE_USER')]
     public function download(Request $request, string $token, string $format): Response
     {

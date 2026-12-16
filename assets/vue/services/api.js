@@ -68,7 +68,7 @@ export function toServiceError(error) {
   return error instanceof Error ? error : new Error("An error occurred.")
 }
 
-// As stated here https://github.com/chamilo/chamilo-lms/pull/5386#discussion_r1578471409
+// API request behavior is documented in the LiveLMS architecture guide.
 // prefer assets/vue/services/baseService.js directly for new code
 // (see assets/vue/services/socialService.js for an example).
 export default function makeService(endpoint, extensions = {}) {

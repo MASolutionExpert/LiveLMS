@@ -1,8 +1,8 @@
-{% extends "@ChamiloCore/Layout/base-layout.html.twig" %}
+{% extends "@LiveLMSCore/Layout/base-layout.html.twig" %}
 {# overrides everything inside body no-footer no-header #}
-{% block chamilo_wrap %}
+{% block livelms_wrap %}
     {# topbar #}
-{#    {% include "@ChamiloCore/Layout/topbar.html.twig" %}#}
+{#    {% include "@LiveLMSCore/Layout/topbar.html.twig" %}#}
     {% include 'default/skill/skill_wheel.js.html.twig' %}
     {% include 'default/skill/skill_wheel.html.twig' %}
     {% autoescape false %}
@@ -12,5 +12,5 @@
     {% endautoescape %}
 {% endblock %}
 
-{% block chamilo_footer %}
+{% block livelms_footer %}
 {% endblock %}

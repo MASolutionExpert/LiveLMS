@@ -5,4 +5,4 @@ $strings['plugin_comment'] = "Toont een welkomstbericht met de naam van de huidi
 $strings['UserInformation'] = 'Gebruikersinformatie';
 $strings['SignedInAs'] = 'Aangemeld op het platform';
 $strings['WelcomeUserX'] = 'Welkom, %s';
-$strings['WelcomeToChamiloUserX'] = 'Welkom bij Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Welkom bij LiveLMS %s!';

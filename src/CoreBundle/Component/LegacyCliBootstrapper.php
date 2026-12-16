@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component;
+namespace LiveLMS\CoreBundle\Component;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container as LegacyContainer;
 use Database;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container as LegacyContainer;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +28,7 @@ use const PHP_URL_PATH;
  * EntityManager, in a plain CLI console command.
  *
  * In CLI, public/main/inc/global.inc.php's own $isCli branch boots a SECOND,
- * independent Chamilo\Kernel and points the legacy Container::$container
+ * independent LiveLMS\Kernel and points the legacy Container::$container
  * (and whatever reads it, e.g. Container::getGradebookCertificateRepository())
  * at that one — completely separate from the container the command, and every
  * service autowired into it, came from. Without this, any legacy code path a

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
 use RuntimeException;
 use SensitiveParameter;
@@ -15,7 +15,7 @@ use const JSON_THROW_ON_ERROR;
 /** Restricted ECS authentication profile; never accept a browser-selected identity or destination. */
 final class LaunchTicket
 {
-    public const PROFILE = 'chamilo-campusconnect-lab-v1';
+    public const PROFILE = 'livelms-campusconnect-lab-v1';
     private const FIELDS = ['person_id', 'membership_id', 'catalogue_id', 'cms_id', 'lecture_id', 'sender_mid', 'receiver_mid', 'community_id', 'owner_pid', 'issuer_pid'];
 
     /**

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
-use Chamilo\CoreBundle\EventListener\MobileMessagePushListener;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Events;
+use LiveLMS\CoreBundle\EventListener\MobileMessagePushListener;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class MobileMessagePushListenerContainerTest extends KernelTestCase

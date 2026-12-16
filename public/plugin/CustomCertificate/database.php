@@ -11,7 +11,7 @@ use Doctrine\DBAL\Types\Type;
  * Check if script can be called.
  */
 if (!function_exists('api_get_path')) {
-    exit('This script must be loaded through the Chamilo plugin installer sequence');
+    exit('This script must be loaded through the LiveLMS plugin installer sequence');
 }
 
 $entityManager = Database::getManager();
@@ -60,7 +60,7 @@ $certificateTable->addColumn('certificate_default', 'integer', ['unsigned' => tr
 $certificateTable->addIndex(['c_id', 'session_id']);
 $certificateTable->setPrimaryKey(['id']);
 
-$queries = \Chamilo\CoreBundle\Helpers\PluginSchemaHelper::toSql($connection, $pluginSchema);
+$queries = \LiveLMS\CoreBundle\Helpers\PluginSchemaHelper::toSql($connection, $pluginSchema);
 
 foreach ($queries as $query) {
     $connection->executeStatement($query);

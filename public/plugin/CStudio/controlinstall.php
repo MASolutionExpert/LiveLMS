@@ -12,7 +12,7 @@ if (!api_is_platform_admin()) {
     exit('You must have admin permissions to install plugins');
 }
 
-$h = '<h2>Chamilo Studio Health Checkup</h2><br><ul>';
+$h = '<h2>LiveLMS Studio Health Checkup</h2><br><ul>';
 
 $hub = teachdoc_hub::create();
 $hub->ensureTokenTable();

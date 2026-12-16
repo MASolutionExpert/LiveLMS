@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 
 $cidReset = true;
 
@@ -47,7 +47,7 @@ try {
 
     $slctCourses = [];
 
-    /** @var \Chamilo\CoreBundle\Entity\Course $course */
+    /** @var \LiveLMS\CoreBundle\Entity\Course $course */
     foreach ($courses as $course) {
         $slctCourses[$course->getId()] = $course->getName();
     }
@@ -97,7 +97,7 @@ try {
             if (!empty($toolLinks)) {
                 $em
                     ->createQuery(
-                        "DELETE FROM Chamilo\CourseBundle\Entity\CTool ct WHERE ct.category = :category AND ct.link IN (:links) AND ct.session_id = :sessionId"
+                        "DELETE FROM LiveLMS\CourseBundle\Entity\CTool ct WHERE ct.category = :category AND ct.link IN (:links) AND ct.session_id = :sessionId"
                     )
                     ->execute(['category' => 'plugin', 'links' => $toolLinks, 'sessionId' => $sessionId]);
             }

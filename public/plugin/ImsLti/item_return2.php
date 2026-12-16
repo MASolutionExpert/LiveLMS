@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Firebase\JWT\JWT;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';

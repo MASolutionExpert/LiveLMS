@@ -8,12 +8,12 @@
  *
  */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\CourseHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 
 /**
- * Loads the data and injects it into the Chamilo database, using the Chamilo
+ * Loads the data and injects it into the LiveLMS database, using the LiveLMS
  * internal functions.
  * @return  array  List of user IDs for the users that have just been inserted
  */

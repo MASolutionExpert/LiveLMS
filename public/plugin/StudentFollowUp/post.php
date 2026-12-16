@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\PluginBundle\StudentFollowUp\Entity\CarePost;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\PluginBundle\StudentFollowUp\Entity\CarePost;
 use Gaufrette\Adapter\Ftp as FtpAdapter;
 use Gaufrette\Filesystem;
 

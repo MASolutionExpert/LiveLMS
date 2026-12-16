@@ -1,13 +1,13 @@
 mcp:
-    app: 'Chamilo'
+    app: 'LiveLMS'
     version: '2.1.0'
-    description: 'Chamilo LMS MCP server'
+    description: 'LiveLMS LMS MCP server'
     pagination_limit: 50
     instructions: |
-        This server exposes Chamilo LMS capabilities to authenticated users.
-        Every capability must respect the permissions of the authenticated Chamilo user.
+        This server exposes LiveLMS LMS capabilities to authenticated users.
+        Every capability must respect the permissions of the authenticated LiveLMS user.
 
-        Treat the current tools/list response as the source of truth for what Chamilo can do.
+        Treat the current tools/list response as the source of truth for what LiveLMS can do.
         Do not deny a capability that has a matching tool. Do not claim that a resource was
         created or updated until the corresponding tool returns a successful final result
         containing the persisted resource ID. Surface every tool error to the user instead
@@ -118,7 +118,7 @@ mcp:
         # middleware. Omitting this key instead falls back to the SDK default of
         # localhost-only, which would block every real request on a public server.
         # This is the bundle's own sanctioned way to "expose a public MCP server"
-        # (see Symfony\AI\McpBundle\Http\MiddlewareFactory) — Chamilo doesn't need
+        # (see Symfony\AI\McpBundle\Http\MiddlewareFactory) — LiveLMS doesn't need
         # that check on top: /mcp already requires a Bearer credential (personal API
         # key, JWT, or OAuth access token) via McpBearerAuthenticator regardless of
         # the request's Host/Origin header, so DNS rebinding (which relies on

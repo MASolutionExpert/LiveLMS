@@ -2,16 +2,16 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\ExtraField as EntityExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ExtraFieldOptionsRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\ExtraField as EntityExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ExtraFieldOptionsRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMSSession as Session;
 use Doctrine\ORM\Exception\NotSupported;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -219,7 +219,7 @@ class ExtraFieldValue extends Model
                     }
                     $em->flush();
 
-                    /** @var \Chamilo\CoreBundle\Entity\ExtraField $fieldEntity */
+                    /** @var \LiveLMS\CoreBundle\Entity\ExtraField $fieldEntity */
                     $fieldEntity = Container::getExtraFieldRepository()->find($extraFieldInfo['id']);
                     $tagRepo = Container::getTagRepository();
                     $tagValues = is_array($value) ? $value : [$value];

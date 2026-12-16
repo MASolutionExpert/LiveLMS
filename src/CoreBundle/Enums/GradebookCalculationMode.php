@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Enums;
+namespace LiveLMS\CoreBundle\Enums;
 
 /**
  * How a gradebook category aggregates the scores of its direct children.

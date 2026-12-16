@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ToolIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ToolIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * This script shows the group space for one specific group.
@@ -180,7 +180,7 @@ if ($hasBrowseAccess) {
 
     if (GroupManager::TOOL_NOT_AVAILABLE != $groupEntity->getDocState()) {
         $params = ['toolName' => 'document', 'cid' => $courseId];
-        $url = Container::getRouter()->generate('chamilo_core_course_redirect_tool', $params).'?'.api_get_cidreq();
+        $url = Container::getRouter()->generate('livelms_core_course_redirect_tool', $params).'?'.api_get_cidreq();
         $actions_array[] = [
             'url' => $url,
             'icon' => Display::getMdiIcon(ToolIcon::DOCUMENT, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Documents')),
@@ -190,7 +190,7 @@ if ($hasBrowseAccess) {
 
     if (GroupManager::TOOL_NOT_AVAILABLE != $groupEntity->getCalendarState()) {
         $params = ['toolName' => 'agenda', 'cid' => $courseId];
-        $url = Container::getRouter()->generate('chamilo_core_course_redirect_tool', $params).'?'.api_get_cidreq();
+        $url = Container::getRouter()->generate('livelms_core_course_redirect_tool', $params).'?'.api_get_cidreq();
         $actions_array[] = [
             'url' => $url,
             'icon' => Display::getMdiIcon(ToolIcon::AGENDA, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Agenda')),
@@ -200,7 +200,7 @@ if ($hasBrowseAccess) {
 
     if (GroupManager::TOOL_NOT_AVAILABLE != $groupEntity->getWorkState()) {
         $params = ['toolName' => 'student_publication', 'cid' => $courseId];
-        $url = Container::getRouter()->generate('chamilo_core_course_redirect_tool', $params).'?'.api_get_cidreq();
+        $url = Container::getRouter()->generate('livelms_core_course_redirect_tool', $params).'?'.api_get_cidreq();
         $actions_array[] = [
             'url' => $url,
             'icon' => Display::getMdiIcon(ToolIcon::ASSIGNMENT, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Assignments')),
@@ -269,7 +269,7 @@ if ($hasBrowseAccess) {
 
     if (GroupManager::TOOL_PUBLIC == $groupEntity->getCalendarState()) {
         $actions_array[] = [
-            'url' => Container::getRouter()->generate('chamilo_core_course_redirect_tool', ['toolName' => 'agenda', 'cid' => $courseId]).'?'.api_get_cidreq(),
+            'url' => Container::getRouter()->generate('livelms_core_course_redirect_tool', ['toolName' => 'agenda', 'cid' => $courseId]).'?'.api_get_cidreq(),
             'content' => Display::getMdiIcon(ToolIcon::AGENDA, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Agenda')),
         ];
     }

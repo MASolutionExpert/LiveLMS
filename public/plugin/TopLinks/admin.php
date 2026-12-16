@@ -2,9 +2,9 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\TopLinks\Entity\TopLink;
-use Chamilo\PluginBundle\TopLinks\Form\LinkForm as TopLinkForm;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\TopLinks\Entity\TopLink;
+use LiveLMS\PluginBundle\TopLinks\Form\LinkForm as TopLinkForm;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
 $cidReset = true;

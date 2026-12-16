@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\CourseProgress;
+namespace LiveLMS\CoreBundle\State\CourseProgress;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\CourseProgress\CourseProgressThematicAdvanceList;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\CourseProgressHelper;
-use Chamilo\CourseBundle\Entity\CThematic;
-use Chamilo\CourseBundle\Entity\CThematicAdvance;
-use Chamilo\CourseBundle\Repository\CThematicRepository;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Exception;
 use IntlDateFormatter;
+use LiveLMS\CoreBundle\ApiResource\CourseProgress\CourseProgressThematicAdvanceList;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\CourseProgressHelper;
+use LiveLMS\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CThematicAdvance;
+use LiveLMS\CourseBundle\Repository\CThematicRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

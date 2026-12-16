@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class ResourceRepositoryTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testGetCount(): void
     {
@@ -21,7 +21,7 @@ class ResourceRepositoryTest extends KernelTestCase
         $repo = self::getContainer()->get(AccessUrlRepository::class);
         $qb = $repo->createQueryBuilder('resource');
         $count = $repo->getCount($qb);
-        // In a fresh installation, Chamilo has one default AccessUrl.
+        // In a fresh installation, LiveLMS has one default AccessUrl.
         // Added in AccessUrlFixtures.php
         $this->assertSame(1, $count);
     }

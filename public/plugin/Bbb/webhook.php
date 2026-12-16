@@ -2,7 +2,7 @@
 /* For license terms, see /license.txt */
 
 /**
- * BBB Webhook endpoint for Chamilo (Bbb plugin)
+ * BBB Webhook endpoint for LiveLMS (Bbb plugin)
  *
  * Responsibilities:
  *  - Validate HMAC query signature (our own signature added when registering the hook)
@@ -12,12 +12,12 @@
  *  - Ensure there is an OPEN ConferenceActivity row for (meeting,user)
  */
 
-use Chamilo\CoreBundle\Entity\ConferenceActivity;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\ConferenceActivityRepository;
-use Chamilo\CoreBundle\Repository\ConferenceMeetingRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\ConferenceActivityRepository;
+use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 
 require_once dirname(__DIR__, 3).'/public/main/inc/global.inc.php';
 

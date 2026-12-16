@@ -84,7 +84,7 @@ async function annotate(content, terms) {
   }
   const context = {
     document,
-    window: { chamiloGlossaryConfig: config },
+    window: { livelmsGlossaryConfig: config },
     NodeFilter: { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 },
     URLSearchParams,
     console: { log() {}, warn() {}, error() {} },

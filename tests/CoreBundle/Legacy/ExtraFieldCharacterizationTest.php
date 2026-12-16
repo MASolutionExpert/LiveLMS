@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
 use Doctrine\DBAL\Connection;
 use ExtraField;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use stdClass;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -32,7 +32,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 class ExtraFieldCharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const USER = 1;
     private const COURSE = 2;
@@ -71,14 +71,14 @@ class ExtraFieldCharacterizationTest extends AbstractApiTest
         $this->conn()->executeStatement(
             'INSERT INTO extra_field (item_type, value_type, variable, display_text, field_order, visible_to_self,
                 visible_to_others, changeable, filter, created_at, auto_remove)
-             VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?, \'2020-01-01 00:00:00\', 0)',
+             VALUES (?, ?, ?, ?, ?, ?, TRUE, TRUE, ?, \'2020-01-01 00:00:00\', FALSE)',
             [
                 $itemType,
                 $valueType,
                 'xf_'.$variable,
                 $extra['display_text'] ?? 'xf_'.$variable.' label',
                 $extra['order'] ?? 0,
-                $extra['visible_to_self'] ?? 1,
+                $extra['visible_to_self'] ?? true,
                 $extra['filter'] ?? 0,
             ]
         );
@@ -500,10 +500,10 @@ class ExtraFieldCharacterizationTest extends AbstractApiTest
 
         $this->assertSame(" variable = 'abc' ", $extraField->get_where_clause('variable', 'eq', 'abc'));
         $this->assertSame(" variable <> 'abc' ", $extraField->get_where_clause('variable', 'ne', 'abc'));
-        $this->assertSame(" variable LIKE 'abc%' ", $extraField->get_where_clause('variable', 'bw', 'abc'));
-        $this->assertSame(" variable LIKE '%abc' ", $extraField->get_where_clause('variable', 'ew', 'abc'));
-        $this->assertSame(" variable LIKE '%abc%' ", $extraField->get_where_clause('variable', 'cn', 'abc'));
-        $this->assertSame(" variable NOT LIKE '%abc%' ", $extraField->get_where_clause('variable', 'nc', 'abc'));
+        $this->assertSame(" variable ILIKE 'abc%' ", $extraField->get_where_clause('variable', 'bw', 'abc'));
+        $this->assertSame(" variable ILIKE '%abc' ", $extraField->get_where_clause('variable', 'ew', 'abc'));
+        $this->assertSame(" variable ILIKE '%abc%' ", $extraField->get_where_clause('variable', 'cn', 'abc'));
+        $this->assertSame(" variable NOT ILIKE '%abc%' ", $extraField->get_where_clause('variable', 'nc', 'abc'));
         $this->assertSame(" variable >= '3' ", $extraField->get_where_clause('variable', 'ge', '3'));
         $this->assertSame('', $extraField->get_where_clause('', 'eq', 'abc'));
     }
@@ -512,7 +512,7 @@ class ExtraFieldCharacterizationTest extends AbstractApiTest
     {
         $clause = (new ExtraField('user'))->get_where_clause('variable', 'eq', "o'brien");
 
-        $this->assertSame(" variable = 'o\\'brien' ", $clause);
+        $this->assertSame(" variable = 'o''brien' ", $clause);
     }
 
     public function testGetWhereClauseWithAnArrayMatchesAnyOfTheValues(): void
@@ -520,15 +520,15 @@ class ExtraFieldCharacterizationTest extends AbstractApiTest
         $extraField = new ExtraField('user');
 
         $this->assertSame(
-            " v LIKE '%a;b%' OR v LIKE '%a%' OR v LIKE '%b%' ",
+            " v ILIKE '%a;b%' OR v ILIKE '%a%' OR v ILIKE '%b%' ",
             $extraField->get_where_clause('v', 'cn', ['a', 'b'])
         );
         $this->assertSame(
-            " v LIKE '%a;b%' AND v LIKE '%a%' AND v LIKE '%b%' ",
+            " v ILIKE '%a;b%' AND v ILIKE '%a%' AND v ILIKE '%b%' ",
             $extraField->get_where_clause('v', 'cn', ['a', 'b'], 'AND')
         );
         $this->assertSame(
-            " v LIKE '%a%' OR v LIKE '%a%' ",
+            " v ILIKE '%a%' OR v ILIKE '%a%' ",
             $extraField->get_where_clause('v', 'cn', ['a'], 'DROP TABLE'),
             'An unknown connector falls back to OR.'
         );
@@ -551,7 +551,7 @@ class ExtraFieldCharacterizationTest extends AbstractApiTest
         $result = (new ExtraField('user'))->getExtraFieldRules($filters, 'extra_');
 
         $this->assertSame(
-            [" firstname = 'Ann' ", " (  extra_xf_rule_text LIKE '%zed%'  ) "],
+            [" firstname = 'Ann' ", " (  extra_xf_rule_text ILIKE '%zed%'  ) "],
             $result['condition_array']
         );
         $this->assertCount(1, $result['extra_fields']);

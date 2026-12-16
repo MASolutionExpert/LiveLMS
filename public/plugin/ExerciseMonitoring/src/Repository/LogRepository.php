@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseMonitoring\Repository;
+namespace LiveLMS\PluginBundle\ExerciseMonitoring\Repository;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\PluginBundle\ExerciseMonitoring\Entity\Log;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Entity\Log;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use Exercise;

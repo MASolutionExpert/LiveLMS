@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt. */
 
-namespace Chamilo\CoreBundle\Controller\Plugin;
+namespace LiveLMS\CoreBundle\Controller\Plugin;
 
 use PensProcessor;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Throwable;
 
-#[Route('/plugin/pens', name: 'chamilo_core_plugin_pens_')]
+#[Route('/plugin/pens', name: 'livelms_core_plugin_pens_')]
 final class PensController extends AbstractController
 {
     #[Route('/collect', name: 'collect', methods: ['POST'])]

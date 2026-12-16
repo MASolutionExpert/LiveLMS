@@ -1,19 +1,19 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Plugin as PluginEntity;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\SystemTemplate;
-use Chamilo\CoreBundle\Entity\SystemTemplatePortal;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\SystemTemplatePortalContext;
-use Chamilo\CoreBundle\Repository\SystemTemplateRepository;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Plugin as PluginEntity;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\SystemTemplate;
+use LiveLMS\CoreBundle\Entity\SystemTemplatePortal;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\SystemTemplatePortalContext;
+use LiveLMS\CoreBundle\Repository\SystemTemplateRepository;
+use LiveLMSSession as Session;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**
@@ -22,7 +22,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  * @author Julio Montoya <gugli100@gmail.com>
  * @author Guillaume Viguier <guillaume@viguierjust.com>
  *
- * @since Chamilo 1.8.7
+ * @since LiveLMS 1.8.7
  */
 
 /**
@@ -258,7 +258,7 @@ JS;
 function handleExtensions()
 {
     echo Display::page_subheader(get_lang('Configure extensions'));
-    echo '<a class="btn btn--success" href="configure_extensions.php?display=ppt2lp" role="button">'.get_lang('Chamilo RAPID').'</a>';
+    echo '<a class="btn btn--success" href="configure_extensions.php?display=ppt2lp" role="button">'.get_lang('LiveLMS RAPID').'</a>';
 }
 
 /**
@@ -357,7 +357,7 @@ function getStablePluginAllowList(): array
         'Mobidico',
         'ShowRegions',
         'HelloWorld',
-        'ExtAuthChamiloLogoutButtonBehaviour',
+        'ExtAuthLiveLMSLogoutButtonBehaviour',
         'Resubscription',
     ];
 }
@@ -1869,14 +1869,14 @@ function handleSearch()
                 var_dump($e->getMessage());
             }
 
-            require_once api_get_path(LIBRARY_PATH) . 'search/ChamiloIndexer.class.php';
+            require_once api_get_path(LIBRARY_PATH) . 'search/LiveLMSIndexer.class.php';
             require_once api_get_path(LIBRARY_PATH) . 'search/IndexableChunk.class.php';
             require_once api_get_path(LIBRARY_PATH) . 'specific_fields_manager.lib.php';
 
             $indexable = new IndexableChunk();
             $indexable->addValue("content", 'Test');
 
-            $di = new ChamiloIndexer();
+            $di = new LiveLMSIndexer();
             $di->connectDb(NULL, NULL, 'english');
             $di->addChunk($indexable);
             $did = $di->index();
@@ -2494,7 +2494,7 @@ function generateSettingsForm($settings, $settings_by_access_list)
                         $row['selected_value'] = $settings_by_access_list[$row['variable']][$row['subkey']][$row['category']]['selected_value'];
                     }
                 }
-                // There is no else{} statement because we load the default $row['selected_value'] of the main Chamilo site.
+                // There is no else{} statement because we load the default $row['selected_value'] of the main LiveLMS site.
             }
         }
 
@@ -2951,7 +2951,7 @@ function showSearchToolsStatusTable()
         echo $table->display();
     } else {
         echo Display::return_message(
-            get_lang('You are using Chamilo in a Windows platform, sadly you can\'t convert documents in order to search the content using this tool'),
+            get_lang('You are using LiveLMS in a Windows platform, sadly you can\'t convert documents in order to search the content using this tool'),
             'warning'
         );
     }
@@ -3005,7 +3005,7 @@ function getCategorySettings($category = '')
             if ('search_setting' == $category) {
                 $categoryToSearch = '';
             }
-            // The default settings of Chamilo
+            // The default settings of LiveLMS
             $settings = api_get_settings($categoryToSearch, 'group', 1, 0);
             // The settings that are changeable from a particular site.
             $settings_by_access = api_get_settings($categoryToSearch, 'group', $url_id, 1);

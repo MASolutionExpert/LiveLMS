@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\CampusConnect\AcademicAccess;
-use Chamilo\PluginBundle\CampusConnect\AssignmentStore;
-use Chamilo\PluginBundle\CampusConnect\CourseExchange;
-use Chamilo\PluginBundle\CampusConnect\EcsConnection;
-use Chamilo\PluginBundle\CampusConnect\FederatedLaunch;
-use Chamilo\PluginBundle\CampusConnect\RemoteEnrolment;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\CampusConnect\AcademicAccess;
+use LiveLMS\PluginBundle\CampusConnect\AssignmentStore;
+use LiveLMS\PluginBundle\CampusConnect\CourseExchange;
+use LiveLMS\PluginBundle\CampusConnect\EcsConnection;
+use LiveLMS\PluginBundle\CampusConnect\FederatedLaunch;
+use LiveLMS\PluginBundle\CampusConnect\RemoteEnrolment;
 use Doctrine\DBAL\Exception;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\FlockStore;
@@ -108,7 +108,7 @@ $client = null;
 $scope = null;
 $portalUrl = $portal->getUrl();
 if (AccessUrl::DEFAULT_ACCESS_URL === $portalUrl) {
-    $portalUrl = getenv('CHAMILO_CAMPUSCONNECT_'.$portalId.'_PORTAL_URL');
+    $portalUrl = getenv('LIVELMS_CAMPUSCONNECT_'.$portalId.'_PORTAL_URL');
 }
 $canonical = is_string($portalUrl) && str_starts_with($portalUrl, 'https://') && $request->getSchemeAndHttpHost() === rtrim($portalUrl, '/');
 $portalUrl = $canonical ? rtrim($portalUrl, '/') : '';

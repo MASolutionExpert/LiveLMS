@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Gradebook;
+namespace LiveLMS\CoreBundle\ApiResource\Gradebook;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -12,7 +12,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Gradebook\GradebookLinkActionProcessor;
+use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkActionProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

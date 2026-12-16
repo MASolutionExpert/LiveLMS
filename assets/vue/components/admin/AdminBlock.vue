@@ -194,7 +194,7 @@ const STATUS_ICON_BY_CLASS = {
  * Find the status icon of a menu item from the text-* colour class it carries.
  *
  * @param {Object} item - A menu item as returned by the admin blocks endpoint.
- * @returns {string|null} A chamiloIconToClass key, or null when the item states no condition.
+ * @returns {string|null} A livelmsIconToClass key, or null when the item states no condition.
  */
 function statusIconOf(item) {
   const match = (item.class || "").split(" ").find((name) => name in STATUS_ICON_BY_CLASS)

@@ -4,9 +4,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\GuzzleException;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\Transport;
@@ -93,79 +91,8 @@ try {
 
     switch ($action) {
         case 'send_contact_information':
-            // get params from contact form
-            $person_name = $request ? (string) $request->request->get('person_name') : get_post_param('person_name');
-            $person_email = $request ? (string) $request->request->get('person_email') : get_post_param('person_email');
-            $person_role = $request ? (string) $request->request->get('person_role') : get_post_param('person_role');
-            $financial_decision = $request ? (string) $request->request->get('financial_decision') : get_post_param('financial_decision');
-            $contact_language = $request ? (string) $request->request->get('language') : get_post_param('language');
-            $company_name = $request ? (string) $request->request->get('company_name') : get_post_param('company_name');
-            $company_activity = $request ? (string) $request->request->get('company_activity') : get_post_param('company_activity');
-            $company_country = $request ? (string) $request->request->get('company_country') : get_post_param('company_country');
-            $company_city = $request ? (string) $request->request->get('company_city') : get_post_param('company_city');
-
-            // validating required fields
-            $a_required_fields = [$person_name, $person_role, $company_name, $company_activity, $company_country];
-            $required_field_error = false;
-            foreach ($a_required_fields as $required_field) {
-                if ('' === trim((string) $required_field)) {
-                    $required_field_error = true;
-                    break;
-                }
-            }
-
-            // Return error if any of the required fields is empty
-            if ($required_field_error) {
-                echo 'required_field_error';
-                break;
-            }
-
-            // save contact information with web service
-            $url = 'https://version.chamilo.org/contactv2.php';
-            $options = [
-                'verify' => false,
-            ];
-
-            $urlValidated = false;
-            try {
-                $client = new Client(['timeout' => 8.0]);
-                $res = $client->request('GET', $url, $options);
-                if ('200' == $res->getStatusCode() || '301' == $res->getStatusCode()) {
-                    $urlValidated = true;
-                }
-            } catch (\Throwable|GuzzleException $e) {
-                error_log('Could not check remote contact endpoint: ' . $url);
-                break;
-            }
-
-            if (!$urlValidated) {
-                // Keep legacy behavior: just stop silently.
-                error_log('Remote contact endpoint not validated: ' . $url);
-                break;
-            }
-
-            $data = [
-                'person_name' => $person_name,
-                'person_email' => $person_email,
-                'person_role' => $person_role,
-                'financial_decision' => $financial_decision,
-                'contact_language' => $contact_language,
-                'company_name' => $company_name,
-                'company_activity' => $company_activity,
-                'company_country' => $company_country,
-                'company_city' => $company_city,
-            ];
-
-            try {
-                $client = new Client(['timeout' => 8.0]);
-                $options['query'] = $data;
-                $res = $client->request('GET', $url, $options);
-                if ('200' == $res->getStatusCode()) {
-                    echo '1';
-                }
-            } catch (\Throwable|GuzzleException $e) {
-                error_log('Could not send contact information: ' . $e->getMessage());
-            }
+            http_response_code(410);
+            echo 'This installer endpoint is no longer available.';
             break;
 
         case 'test_mailer':
@@ -195,7 +122,7 @@ try {
             }
 
             if ($mailerFromName === '') {
-                $mailerFromName = 'Chamilo';
+                $mailerFromName = 'LiveLMS';
             }
 
             if ($mailerTestDestination === '') {
@@ -216,8 +143,8 @@ try {
                 $email = (new Email())
                     ->from(new Address($mailerFromEmail, $mailerFromName))
                     ->to($mailerTestDestination)
-                    ->subject('Chamilo Mail Test')
-                    ->text('This is a test e-mail sent from the Chamilo installation wizard.');
+                    ->subject('LiveLMS Mail Test')
+                    ->text('This is a test e-mail sent from the LiveLMS installation wizard.');
 
                 $mailer->send($email);
 

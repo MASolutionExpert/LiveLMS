@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
 use Doctrine\DBAL\Connection;
 use JsonException;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -24,7 +24,7 @@ use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:migration:evaluate-course-completion',
+    name: 'livelms:migration:evaluate-course-completion',
     description: 'Evaluate one configured course-completion rule without changing gradebook, tracking or certificates.'
 )]
 final class EvaluateCourseCompletionRuleCommand extends Command

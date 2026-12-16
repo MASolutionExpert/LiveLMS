@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Gradebook;
+namespace LiveLMS\Tests\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\GradebookCertificateCredential;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookCertificateCredentialSigner;
-use Chamilo\CoreBundle\Service\Gradebook\IssuerSigningKey;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\GradebookCertificateCredential;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateCredentialSigner;
+use LiveLMS\CoreBundle\Service\Gradebook\IssuerSigningKey;
 use PHPUnit\Framework\TestCase;
 
 use const SODIUM_CRYPTO_SIGN_SEEDBYTES;
@@ -37,7 +37,7 @@ final class GradebookCertificateCredentialTest extends TestCase
     public function testSignedSnapshotCanBeVerifiedAndRevoked(): void
     {
         $certificate = $this->createStub(GradebookCertificate::class);
-        $payload = '{"format":"chamilo-certificate-credential-v1","subject":"QA Student"}';
+        $payload = '{"format":"livelms-certificate-credential-v1","subject":"QA Student"}';
         $pair = sodium_crypto_sign_keypair();
         $secret = sodium_crypto_sign_secretkey($pair);
         $public = sodium_crypto_sign_publickey($pair);
@@ -53,7 +53,7 @@ final class GradebookCertificateCredentialTest extends TestCase
 
     private function signerWithTrustedKey(string $keypair): GradebookCertificateCredentialSigner
     {
-        $root = sys_get_temp_dir().'/chamilo-proof-test-'.bin2hex(random_bytes(6));
+        $root = sys_get_temp_dir().'/livelms-proof-test-'.bin2hex(random_bytes(6));
         mkdir($root.'/var/certificate-issuer', 0700, true);
         $this->temporaryDirs[] = $root;
         file_put_contents($root.'/var/certificate-issuer/ed25519.seed', bin2hex(substr(sodium_crypto_sign_secretkey($keypair), 0, SODIUM_CRYPTO_SIGN_SEEDBYTES)));

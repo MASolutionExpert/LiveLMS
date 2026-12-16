@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
 use InvalidArgumentException;
 use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
 use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;

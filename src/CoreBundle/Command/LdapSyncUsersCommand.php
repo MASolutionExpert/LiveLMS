@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\TrackEDefault;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
-use Chamilo\CoreBundle\Helpers\UserAnonymizationHelper;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
+use LiveLMS\CoreBundle\Helpers\UserAnonymizationHelper;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -89,7 +89,7 @@ class LdapSyncUsersCommand extends Command
                 'search_extra_field',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'Extra field variable name used to match LDAP entries to existing Chamilo users when the username does not match (e.g. --search_extra_field=matricule)'
+                'Extra field variable name used to match LDAP entries to existing LiveLMS users when the username does not match (e.g. --search_extra_field=matricule)'
             )
             ->addOption(
                 'force_adding_extra_authsource',
@@ -99,26 +99,26 @@ class LdapSyncUsersCommand extends Command
                 []
             )
             ->setHelp(<<<'HELP'
-                This command synchronizes user accounts between Chamilo and one or more LDAP directories.
+                This command synchronizes user accounts between LiveLMS and one or more LDAP directories.
 
-                  — Creates user accounts found in LDAP but not in Chamilo.
+                  — Creates user accounts found in LDAP but not in LiveLMS.
                     When multiple access URLs are configured, each user is created under the URL whose LDAP directory contained them.
                   — Updates existing accounts found in LDAP (name, e-mail, and other mapped fields).
                     Use <info>--reenable</info> to also re-activate accounts that were previously disabled.
-                  — Disables accounts present in Chamilo but absent from all configured LDAP directories.
+                  — Disables accounts present in LiveLMS but absent from all configured LDAP directories.
                     Use <info>--delete</info> to permanently delete them instead (only affects users whose auth source is LDAP).
                   — Optionally anonymizes accounts that have been disabled for more than 3 years (<info>--anonymize</info>).
 
                 The LDAP connection and field mapping are read from the authentication configuration
                 (<comment>config/packages/security.yaml</comment> or the equivalent per-URL override).
-                The username field (<comment>uid_key</comment>) is used to match LDAP entries to Chamilo accounts.
+                The username field (<comment>uid_key</comment>) is used to match LDAP entries to LiveLMS accounts.
 
                 Use <info>--skip</info> to protect specific accounts from being disabled or deleted even when absent from LDAP
                 (e.g., the built-in admin or the anonymous user):
 
                   <info>php bin/console app:ldap-sync-users --skip=admin --skip=anonymous</info>
 
-                Use <info>--search_extra_field</info> to match LDAP entries to existing Chamilo users via an extra field
+                Use <info>--search_extra_field</info> to match LDAP entries to existing LiveLMS users via an extra field
                 when the username does not match. The extra field variable name must correspond to an <comment>extra_*</comment>
                 key in <comment>data_correspondence</comment>. When a match is found the existing user is updated and their
                 username is set to the LDAP value so future syncs recognise them directly:

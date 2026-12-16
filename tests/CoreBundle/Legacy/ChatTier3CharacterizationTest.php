@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use ArgumentCountError;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Chat;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -28,7 +28,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class ChatTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $me;
     private int $peer;
@@ -45,7 +45,7 @@ final class ChatTier3CharacterizationTest extends KernelTestCase
         $request = Request::create('/main/chat/chat.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
 
         $this->me = (int) $this->createUser('ct3_me')->getId();
         $this->peer = (int) $this->createUser('ct3_peer')->getId();
@@ -54,8 +54,8 @@ final class ChatTier3CharacterizationTest extends KernelTestCase
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('chatHistory');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('chatHistory');
         unset($_SESSION['openChatBoxes'], $_SESSION['tsChatBoxes']);
         parent::tearDown();
     }
@@ -151,7 +151,7 @@ final class ChatTier3CharacterizationTest extends KernelTestCase
 
     public function testHeartbeatPublishesTheUndeliveredMessagesPerPeerAndMarksThemDelivered(): void
     {
-        ChamiloSession::write('_user', ['id' => $this->me]);
+        LiveLMSSession::write('_user', ['id' => $this->me]);
         $in1 = $this->chat($this->peer, $this->me, 'in1', 0);
         $in2 = $this->chat($this->peer, $this->me, 'in2', 0);
         $this->chat($this->other, $this->me, 'already delivered', 1);
@@ -182,7 +182,7 @@ final class ChatTier3CharacterizationTest extends KernelTestCase
 
     public function testHeartbeatWithNothingNewKeepsAnEmptyHistory(): void
     {
-        ChamiloSession::write('_user', ['id' => $this->me]);
+        LiveLMSSession::write('_user', ['id' => $this->me]);
 
         ob_start();
         (new Chat())->heartbeat();

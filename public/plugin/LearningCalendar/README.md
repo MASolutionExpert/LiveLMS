@@ -5,6 +5,6 @@ students with professional practices.
 
 ## Changelog
 
-### v2.0 (for Chamilo v2.0)
+### v2.0 (for LiveLMS v2.0)
 
     ALTER TABLE learning_calendar_events CHANGE COLUMN name title varchar(255) default '';

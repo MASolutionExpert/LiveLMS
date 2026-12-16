@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 /**
- * Script to switch all language variables in Chamilo to a more Gettext-like syntax.
+ * Script to switch all language variables in LiveLMS to a more Gettext-like syntax.
  */
 /**
  * Includes and declarations.
@@ -39,7 +39,7 @@ $defined_terms = array_flip(array_keys($terms));
 echo count($defined_terms) . " terms were found in language files" . PHP_EOL;
 //print_r($defined_terms); // Debug: print the terms found
 
-// Now get all terms found in all PHP, TPL, and Twig files of Chamilo (this takes some time and memory)
+// Now get all terms found in all PHP, TPL, and Twig files of LiveLMS (this takes some time and memory)
 $usedTerms = [];
 $l = strlen(api_get_path(SYS_PATH));
 $pathfile = api_get_path(SYS_PATH) . "main/template/"; //Path for the missing files, should be adapted for other use

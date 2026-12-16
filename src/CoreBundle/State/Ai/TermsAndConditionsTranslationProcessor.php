@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Ai;
+namespace LiveLMS\CoreBundle\State\Ai;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Ai\TermsAndConditionsTranslation;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Service\Ai\TermsAndConditionsTranslationService;
+use LiveLMS\CoreBundle\ApiResource\Ai\TermsAndConditionsTranslation;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Service\Ai\TermsAndConditionsTranslationService;
 use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Orientuotas į pratimą';
-$strings['plugin_comment'] = 'Rodyti pranešimą grįžti į pratimą, kai vartotojas išeina iš Chamilo lango/ skirtuko.';
+$strings['plugin_comment'] = 'Rodyti pranešimą grįžti į pratimą, kai vartotojas išeina iš LiveLMS lango/ skirtuko.';
 
 $strings['tool_enable'] = 'Įjungti įrankį';
 $strings['enable_time_limit'] = 'Įjungti laiko ribą';

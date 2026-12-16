@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
 use SocialManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,7 +35,7 @@ class OnlineController extends BaseController
         $users = SocialManager::display_user_list($users);
 
         return $this->render(
-            '@ChamiloCore/Online/index.html.twig',
+            '@LiveLMSCore/Online/index.html.twig',
             [
                 'whoisonline' => $users,
             ]
@@ -61,7 +61,7 @@ class OnlineController extends BaseController
         $users = SocialManager::display_user_list($users);
 
         return $this->render(
-            '@ChamiloCore/Online/index.html.twig',
+            '@LiveLMSCore/Online/index.html.twig',
             [
                 'whoisonline' => $users,
             ]
@@ -91,7 +91,7 @@ class OnlineController extends BaseController
         $users = SocialManager::display_user_list($users);
 
         return $this->render(
-            '@ChamiloCore/Online/index.html.twig',
+            '@LiveLMSCore/Online/index.html.twig',
             [
                 'whoisonline' => $users,
             ]

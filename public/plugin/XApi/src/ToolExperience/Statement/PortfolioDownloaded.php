@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\Portfolio as PortfolioActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Downloaded;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\Portfolio as PortfolioActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Downloaded;
 
 /**
  * Class PortfolioDownloaded.

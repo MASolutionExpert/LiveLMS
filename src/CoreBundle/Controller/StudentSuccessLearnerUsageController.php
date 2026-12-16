@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,7 +26,7 @@ final class StudentSuccessLearnerUsageController extends AbstractController
         private readonly AccessUrlHelper $urls
     ) {}
 
-    #[Route('/ai/admin/student-success/learner-usage', name: 'chamilo_core_learner_coach_usage', methods: ['GET'])]
+    #[Route('/ai/admin/student-success/learner-usage', name: 'livelms_core_learner_coach_usage', methods: ['GET'])]
     public function usage(Request $request): JsonResponse
     {
         $url = $this->urls->getCurrent();

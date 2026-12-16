@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Service\Mcp\McpTeacherCourseContext;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessCoach;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Service\Mcp\McpTeacherCourseContext;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessCoach;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -49,7 +49,7 @@ final readonly class GenerateStudentSuccessFeedbackTool
      */
     #[McpTool(
         name: 'generate_student_success_feedback',
-        description: 'Generate Student Success AI feedback for a learner in a course managed by the authenticated teacher. Reuses the same privacy-filtered learner activity, reusable course analysis, course-language pedagogical sources, stored analysis and Messages delivery as the Chamilo Student Success UI. Use sessionId only when the learner must be analyzed inside a specific course session.',
+        description: 'Generate Student Success AI feedback for a learner in a course managed by the authenticated teacher. Reuses the same privacy-filtered learner activity, reusable course analysis, course-language pedagogical sources, stored analysis and Messages delivery as the LiveLMS Student Success UI. Use sessionId only when the learner must be analyzed inside a specific course session.',
     )]
     public function generateStudentSuccessFeedback(
         int $courseId,
@@ -71,7 +71,7 @@ final readonly class GenerateStudentSuccessFeedbackTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The Student Success feedback could not be generated because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The Student Success feedback could not be generated because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 

@@ -13,7 +13,7 @@ Feature: Multi URLs admin dashboard
   # public URL via /admin/urls/manage. This file's detail-page scenarios
   # assert the displayed URL, so that change has to happen here, once,
   # before any of those assertions — otherwise they look for
-  # http://my.chamilo.net/ (or whatever BASE_URL is) and time out on the
+  # http://livelms.local/ (or whatever BASE_URL is) and time out on the
   # installer's leftover http://localhost/. Idempotent if already updated.
   Scenario: The default access URL is the current site URL
     Given I am a platform administrator
@@ -142,7 +142,7 @@ Feature: Multi URLs admin dashboard
     And I should see "AIACT"
 
   Scenario: The View details icon opens the per-URL user detail page
-    # A second hostname (your.chamilo.net) is not created by the installer
+    # A second hostname (your.livelms.local) is not created by the installer
     # and is not added here: enabling multiple URLs would leak into every
     # other parallel worker (users/courses become URL-scoped). The detail
     # page is still asserted against the (now-updated) default URL.

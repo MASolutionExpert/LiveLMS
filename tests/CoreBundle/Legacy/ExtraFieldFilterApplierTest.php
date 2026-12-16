@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilterApplier;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\InvalidFieldNameException;
 use ExtraField;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilterApplier;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -30,7 +30,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 class ExtraFieldFilterApplierTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const TYPES = [
         'session' => ['table' => 'session', 'itemType' => 3],
@@ -454,22 +454,23 @@ class ExtraFieldFilterApplierTest extends AbstractApiTest
                  VALUES (?, 0, 0, 0, 1, 0, 0, \'\') RETURNING id',
                 [$name]
             );
-        } elseif ('course' === $type) {
+        }
+        if ('course' === $type) {
             return (int) $this->conn()->fetchOne(
                 'INSERT INTO course (language_id, title, code, visual_code, directory, visibility, video_url, sticky, creation_date, subscribe, unsubscribe, popularity)
                  VALUES (?, ?, ?, ?, ?, 2, \'\', FALSE, NOW(), TRUE, FALSE, 0) RETURNING id',
                 [$this->conn()->fetchOne('SELECT MIN(id) FROM language') ?: null, $name, strtoupper($name), strtoupper($name), strtoupper($name)]
             );
-        } else {
-            return (int) $this->conn()->fetchOne(
-                'INSERT INTO "user" (username, username_canonical, email, email_canonical, firstname, lastname, locale,
+        }
+
+        return (int) $this->conn()->fetchOne(
+            'INSERT INTO "user" (username, username_canonical, email, email_canonical, firstname, lastname, locale,
                     password, timezone, locked, expired, credentials_expired, salt, roles, status, active, uuid,
                     mfa_enabled, created_at, updated_at, official_code)
                  VALUES (?, ?, ?, ?, \'F\', \'L\', \'en_US\', \'x\', \'UTC\', FALSE, FALSE, FALSE, \'x\', \'[]\', 5, 1,
                     gen_random_uuid(), FALSE, NOW(), NOW(), \'\') RETURNING id',
-                [$name, $name, $name.'@example.com', $name.'@example.com']
-            );
-        }
+            [$name, $name, $name.'@example.com', $name.'@example.com']
+        );
     }
 
     private function field(string $variable, int $valueType, int $itemType): int

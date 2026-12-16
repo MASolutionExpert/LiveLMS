@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\LanguageHelper;
-use Chamilo\CoreBundle\Helpers\ScimHelper;
-use Chamilo\CoreBundle\Installer\InstallerDatabase;
-use Chamilo\CoreBundle\Installer\MigrationHistoryRecorder;
-use Chamilo\CoreBundle\Installer\InstallerGate;
-use Chamilo\CoreBundle\Installer\InstallerState;
-use Chamilo\Kernel;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LanguageHelper;
+use LiveLMS\CoreBundle\Helpers\ScimHelper;
+use LiveLMS\CoreBundle\Installer\InstallerDatabase;
+use LiveLMS\CoreBundle\Installer\MigrationHistoryRecorder;
+use LiveLMS\CoreBundle\Installer\InstallerGate;
+use LiveLMS\CoreBundle\Installer\InstallerState;
+use LiveLMS\Kernel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -21,7 +21,7 @@ use Symfony\Component\Translation\Loader\PoFileLoader;
 use Symfony\Component\Translation\Translator;
 
 /**
- * Chamilo installation.
+ * LiveLMS installation.
  *
  * As seen from the user, the installation proceeds in 6 steps.
  * The user is presented with several pages where he/she has to make choices
@@ -92,7 +92,7 @@ if (null !== $pcreJitError) {
     http_response_code(500);
     header('Content-Type: text/html; charset=utf-8');
     echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        .'<title>Chamilo installation - PCRE JIT is not allowed</title>'
+        .'<title>LiveLMS installation - PCRE JIT is not allowed</title>'
         .'<style>body{font-family:Arial,sans-serif;background:#f4f6f8;color:#222;margin:0;padding:2rem}'
         .'main{max-width:46rem;margin:0 auto;background:#fff;border-radius:8px;padding:1.5rem 2rem;box-shadow:0 1px 4px rgba(0,0,0,.15)}'
         .'h1{font-size:1.4rem;margin-top:0}code,pre{background:#eef1f4;border-radius:4px;padding:.1rem .35rem}'
@@ -101,7 +101,7 @@ if (null !== $pcreJitError) {
         .'<p>PHP speeds up regular expressions by compiling them to machine code (PCRE JIT). That needs the permission to '
         .'allocate executable memory, and this server does not give it to PHP. PHP reported:</p>'
         .'<p class="err">'.$e($pcreJitError).'</p>'
-        .'<p>Chamilo cannot work around this by itself. Solve it in one of the two following ways, then reload this page:</p>';
+        .'<p>LiveLMS cannot work around this by itself. Solve it in one of the two following ways, then reload this page:</p>';
     $n = 1;
     foreach ($steps as $title => $lines) {
         echo '<h2 style="font-size:1.1rem">'.$n++.'. '.$e($title).'</h2><ul>';
@@ -131,7 +131,7 @@ Debug::enable();
 // Create .env file
 /*$envFile = api_get_path(SYMFONY_SYS_PATH).'.env';
 if (file_exists($envFile)) {
-    echo "Chamilo is already installed. File $envFile exists.";
+    echo "LiveLMS is already installed. File $envFile exists.";
     exit;
 }*/
 
@@ -167,7 +167,7 @@ if (isInstallerLocked()) {
 
     header('HTTP/1.1 409 Conflict');
     echo '<!doctype html><meta charset="utf-8">';
-    $title = 'Chamilo already installed';
+    $title = 'LiveLMS already installed';
     if ($needsUpgradeFlag) {
         $title = 'Upgrade not enabled';
     } elseif ($needsRecoveryFlag) {
@@ -186,14 +186,14 @@ if (isInstallerLocked()) {
         echo ' is over.</p>';
     } elseif ($needsRecoveryFlag) {
         echo '<h1>The installer is unavailable</h1>';
-        echo '<p>Chamilo is installed and the installer cannot run right now.</p>';
+        echo '<p>LiveLMS is installed and the installer cannot run right now.</p>';
         echo '<p>Check the server and its database connection, then reload this page.</p>';
     } elseif ($unsupportedLegacySchema) {
         echo '<h1>This database schema is not supported by this PostgreSQL-only build</h1>';
-        echo '<p>In-place upgrades from legacy or MySQL-based Chamilo schemas are not available in this distribution.</p>';
+        echo '<p>In-place upgrades from legacy or MySQL-based LiveLMS schemas are not available in this distribution.</p>';
         echo '<p>Configure a new, empty PostgreSQL database to perform a clean installation. Existing data must be migrated separately.</p>';
     } else {
-        echo '<h1>Chamilo is already installed</h1>';
+        echo '<h1>LiveLMS is already installed</h1>';
         echo '<p>The install wizard is disabled because the platform is already installed and up-to-date.</p>';
         echo '<p>If an upgrade is pending, run <code>php bin/console doctrine:migrations:status</code> to check it.';
         echo ' An installation that predates the migration metadata seeding needs its migration';
@@ -224,9 +224,9 @@ if ($langParam !== null && $langParam !== '') {
     $installationLanguage = 1 === preg_match('/^[A-Za-z0-9_-]{1,32}$/', $candidate)
         ? $candidate
         : 'en_US';
-    ChamiloSession::write('install_language', $installationLanguage);
-} elseif (ChamiloSession::has('install_language')) {
-    $installationLanguage = ChamiloSession::read('install_language');
+    LiveLMSSession::write('install_language', $installationLanguage);
+} elseif (LiveLMSSession::has('install_language')) {
+    $installationLanguage = LiveLMSSession::read('install_language');
 } else {
     $installationLanguage = detectBrowserLanguage($httpRequest);
 }
@@ -259,7 +259,7 @@ $_setting = [
     'server_type' => 'production', // 'production' | 'test'
     'permissions_for_new_directories' => '0770',
     'permissions_for_new_files' => '0660',
-    'stylesheets' => 'chamilo',
+    'stylesheets' => 'livelms',
 ];
 
 $encryptPassForm = 'bcrypt';
@@ -268,9 +268,9 @@ $urlForm = '';
 $pathForm = '';
 $emailForm = '';
 $dbHostForm = '/var/run/postgresql';
-$dbUsernameForm = 'chamilo_app';
+$dbUsernameForm = 'livelms_app';
 $dbPassForm = '';
-$dbNameForm = 'chamilo';
+$dbNameForm = 'livelms';
 $dbPortForm = InstallerDatabase::DEFAULT_POSTGRESQL_PORT;
 $dbDriverForm = InstallerDatabase::POSTGRESQL;
 $allowSelfReg = 'approval';
@@ -279,7 +279,7 @@ $adminLastName = get_lang('Doe');
 $adminFirstName = get_lang('John');
 $loginForm = 'admin';
 $passForm = '';
-$institutionUrlForm = 'https://chamilo.org';
+$institutionUrlForm = 'https://github.com/MASolutionExpert/LiveLMS';
 $languageForm = $installationLanguage;
 $campusForm = 'My campus';
 $educationForm = 'Albert Einstein';
@@ -371,7 +371,7 @@ if ($isUpdateAvailable) {
 }
 
 if ($isModernUpdate && empty($proposedUpdatePath)) {
-    // Chamilo 2.x already stores DB configuration in .env and its 2.x schema no
+    // LiveLMS 2.x already stores DB configuration in .env and its 2.x schema no
     // longer needs the 1.11 source-tree path. Keep the active update tree as the
     // path so the wizard can continue without asking for a legacy directory.
     $proposedUpdatePath = api_add_trailing_slash(api_get_path(SYMFONY_SYS_PATH));
@@ -443,7 +443,7 @@ $userMailCanBeEmpty = null;
 $checkEmailByHashSent = null;
 
 if (!isset($_GET['running'])) {
-    // Extract the path to append to the url if Chamilo is not installed on the web root directory.
+    // Extract the path to append to the url if LiveLMS is not installed on the web root directory.
     $urlAppendPath = api_remove_trailing_slash(api_get_path(REL_PATH));
     $urlForm = api_get_path(WEB_PATH);
     $pathForm = api_get_path(SYS_PATH);
@@ -457,7 +457,7 @@ if (!isset($_GET['running'])) {
     }
 
     $loginForm = 'admin';
-    // CHAMILO_INSTALLER_DEFAULT_ADMIN_PASSWORD is a server-side-only escape
+    // LIVELMS_INSTALLER_DEFAULT_ADMIN_PASSWORD is a server-side-only escape
     // hatch for automated test installs (set via Apache's SetEnv in the
     // CI-only .github/gh-apache vhost, never reachable via any request
     // parameter) so a deterministic admin password can be asserted
@@ -466,12 +466,12 @@ if (!isset($_GET['running'])) {
     // reliably see values Apache sets via SetEnv, while $_SERVER does.
     // Falls back to the normal random generation whenever neither is set,
     // i.e. for every real install.
-    $defaultAdminPassword = getenv('CHAMILO_INSTALLER_DEFAULT_ADMIN_PASSWORD');
+    $defaultAdminPassword = getenv('LIVELMS_INSTALLER_DEFAULT_ADMIN_PASSWORD');
     if (false === $defaultAdminPassword || '' === $defaultAdminPassword) {
-        $defaultAdminPassword = $_SERVER['CHAMILO_INSTALLER_DEFAULT_ADMIN_PASSWORD'] ?? '';
+        $defaultAdminPassword = $_SERVER['LIVELMS_INSTALLER_DEFAULT_ADMIN_PASSWORD'] ?? '';
     }
     $passForm = '' !== $defaultAdminPassword ? $defaultAdminPassword : api_generate_password(12, false);
-    $institutionUrlForm = 'https://chamilo.org';
+    $institutionUrlForm = 'https://github.com/MASolutionExpert/LiveLMS';
     $checkEmailByHashSent = 0;
     $userMailCanBeEmpty = 1;
     $allowSelfReg = 'approval';
@@ -569,14 +569,14 @@ if (isset($_POST['step2'])) {
             '{{APP_ENCRYPT_METHOD}}' => $encryptPassForm,
             '{{APP_SECRET}}' => generateRandomToken(),
             '{{DB_MANAGER_ENABLED}}' => '0',
-            '{{SOFTWARE_NAME}}' => 'Chamilo',
+            '{{SOFTWARE_NAME}}' => 'LiveLMS',
             '{{SOFTWARE_URL}}' => $institutionUrlForm,
             '{{DENY_DELETE_USERS}}' => '0',
             '{{HOSTING_TOTAL_SIZE_LIMIT}}' => '0',
-            '{{THEME_FALLBACK}}' => 'chamilo',
-            '{{PACKAGER}}' => 'chamilo',
+            '{{THEME_FALLBACK}}' => 'livelms',
+            '{{PACKAGER}}' => 'livelms',
             '{{DEFAULT_TEMPLATE}}' => 'default',
-            '{{ADMIN_CHAMILO_ANNOUNCEMENTS_DISABLE}}' => '0',
+            '{{ADMIN_LIVELMS_ANNOUNCEMENTS_DISABLE}}' => '0',
             '{{SCIM_TOKEN}}' => ScimHelper::createToken(),
         ];
         error_log('Update env file');
@@ -745,7 +745,7 @@ if (isset($_POST['step2'])) {
         error_log('PostgreSQL migration process moved to migrate.php');
     } else {
         error_log('------------------------------');
-        error_log('Chamilo PostgreSQL installation starts: ('.date('Y-m-d H:i:s').')');
+        error_log('LiveLMS PostgreSQL installation starts: ('.date('Y-m-d H:i:s').')');
 
         set_file_folder_permissions();
         $dbNameForm = preg_replace('/[^a-zA-Z0-9_]/', '', $dbNameForm);
@@ -806,14 +806,14 @@ if (isset($_POST['step2'])) {
                 '{{APP_ENCRYPT_METHOD}}' => $encryptPassForm,
                 '{{APP_SECRET}}' => generateRandomToken(),
                 '{{DB_MANAGER_ENABLED}}' => '0',
-                '{{SOFTWARE_NAME}}' => 'Chamilo',
+                '{{SOFTWARE_NAME}}' => 'LiveLMS',
                 '{{SOFTWARE_URL}}' => $institutionUrlForm,
                 '{{DENY_DELETE_USERS}}' => '0',
                 '{{HOSTING_TOTAL_SIZE_LIMIT}}' => '0',
-                '{{THEME_FALLBACK}}' => 'chamilo',
-                '{{PACKAGER}}' => 'chamilo',
+                '{{THEME_FALLBACK}}' => 'livelms',
+                '{{PACKAGER}}' => 'livelms',
                 '{{DEFAULT_TEMPLATE}}' => 'default',
-                '{{ADMIN_CHAMILO_ANNOUNCEMENTS_DISABLE}}' => '0',
+                '{{ADMIN_LIVELMS_ANNOUNCEMENTS_DISABLE}}' => '0',
                 '{{SCIM_TOKEN}}' => ScimHelper::createToken(),
             ];
 
@@ -917,7 +917,7 @@ if (isset($_POST['step2'])) {
                 try {
                     $input = new ArrayInput([]);
                     $input->setInteractive(false);
-                    $application->find('chamilo:remote-storage:upload-themes')->run($input, new ConsoleOutput());
+                    $application->find('livelms:remote-storage:upload-themes')->run($input, new ConsoleOutput());
                 } catch (\Throwable $e) {
                     error_log('Could not upload the themes: '.$e->getMessage());
                 }
@@ -955,7 +955,7 @@ if ($isUpdateAvailable) {
     $installType = 'update';
 }
 $installerData = [
-    'poweredBy' => 'Powered by <a href="https://chamilo.org" target="_blank">Chamilo</a> &copy; '.date('Y'),
+    'poweredBy' => 'Powered by <a href="https://github.com/MASolutionExpert/LiveLMS" target="_blank" rel="noopener noreferrer">LiveLMS</a> &copy; '.date('Y'),
 
     'phpRequiredVersion' => REQUIRED_PHP_VERSION,
 
@@ -1042,7 +1042,7 @@ $installationTextDirection = in_array($installationLanguage, LanguageHelper::get
 <html lang="<?php echo $escapedInstallationLanguage ?>" dir="<?php echo $installationTextDirection ?>" data-lang="<?php echo $escapedInstallationLanguage ?>" class="no-js h-100">
 <head>
     <title>
-        &mdash; <?php echo $translator->trans('Chamilo installation').' &mdash; '.$translator->trans('Version').' '.$new_version; ?>
+        &mdash; <?php echo $translator->trans('LiveLMS installation').' &mdash; '.$translator->trans('Version').' '.$new_version; ?>
     </title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">

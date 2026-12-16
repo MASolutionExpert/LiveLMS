@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Geocoding;
+namespace LiveLMS\CoreBundle\Service\Geocoding;
 
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use LogicException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface as HttpExceptionInterface;
 
 /**
  * Address -> coordinates lookup via OpenStreetMap's free Nominatim API, used
- * only when Chamilo has no other geocoder configured (currently: Google
- * Maps, via GOOGLE_MAPS_API_KEY). See config/packages/chamilo_geocoding.yaml.
+ * only when LiveLMS has no other geocoder configured (currently: Google
+ * Maps, via GOOGLE_MAPS_API_KEY). See config/packages/livelms_geocoding.yaml.
  */
 final class NominatimGeocoder
 {
@@ -22,7 +22,7 @@ final class NominatimGeocoder
     private const float REQUEST_TIMEOUT_SECONDS = 5.0;
 
     public function __construct(
-        #[Autowire(param: 'chamilo.geocoding.nominatim_enabled')]
+        #[Autowire(param: 'livelms.geocoding.nominatim_enabled')]
         private readonly bool $nominatimEnabled,
         #[Autowire(env: 'GOOGLE_MAPS_API_KEY')]
         private readonly string $googleMapsApiKey,
@@ -56,7 +56,7 @@ final class NominatimGeocoder
                 ],
                 'headers' => [
                     // Required by Nominatim's usage policy instead of a generic User-Agent.
-                    'User-Agent' => 'Chamilo LMS geocoding (https://chamilo.org)',
+                    'User-Agent' => 'LiveLMS geocoding (https://github.com/MASolutionExpert/LiveLMS)',
                 ],
                 'timeout' => self::REQUEST_TIMEOUT_SECONDS,
             ]);

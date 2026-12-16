@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CourseBundle\Component\CourseCopy\BackupArchive;
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use FilesystemIterator;
+use LiveLMS\CourseBundle\Component\CourseCopy\BackupArchive;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleImport;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -33,7 +33,7 @@ final class BackupArchiveTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->work = sys_get_temp_dir().'/chamilo_backup_archive_'.bin2hex(random_bytes(4));
+        $this->work = sys_get_temp_dir().'/livelms_backup_archive_'.bin2hex(random_bytes(4));
         mkdir($this->work, 0775, true);
     }
 
@@ -74,7 +74,7 @@ final class BackupArchiveTest extends TestCase
         self::assertFileExists($destination.'/course/course.xml');
 
         $this->assertMoodleImporterExtracts($path);
-        self::assertSame([], glob(sys_get_temp_dir().'/chamilo_mbz_*.tar.gz') ?: []);
+        self::assertSame([], glob(sys_get_temp_dir().'/livelms_mbz_*.tar.gz') ?: []);
     }
 
     public function testStagedGzipIsPrivateEvenWithPermissiveUmask(): void
@@ -126,7 +126,7 @@ final class BackupArchiveTest extends TestCase
         $this->assertMoodleImporterExtracts($path);
     }
 
-    public function testChamiloZipStillExposesCourseInfoDat(): void
+    public function testLiveLMSZipStillExposesCourseInfoDat(): void
     {
         $path = $this->work.'/course.zip';
         $this->writeZip($path, [
@@ -141,7 +141,7 @@ final class BackupArchiveTest extends TestCase
             BackupArchive::contains($path, ['moodle_backup.xml', 'course_info.dat'])
         );
 
-        $destination = $this->work.'/chamilo-out';
+        $destination = $this->work.'/livelms-out';
         BackupArchive::extract($path, $destination);
         self::assertStringEqualsFile($destination.'/course/course_info.dat', 'serialized-course');
     }

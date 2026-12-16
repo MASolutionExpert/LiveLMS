@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\LearningPath;
+namespace LiveLMS\Tests\CoreBundle\State\LearningPath;
 
-use Chamilo\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;

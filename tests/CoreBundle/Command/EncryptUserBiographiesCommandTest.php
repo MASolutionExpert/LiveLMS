@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Command;
+namespace LiveLMS\Tests\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\EncryptUserBiographiesCommand;
-use Chamilo\CoreBundle\Service\Security\AtRestCrypto;
-use Chamilo\CoreBundle\Service\Security\AtRestKeyVerifier;
-use Chamilo\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Command\EncryptUserBiographiesCommand;
+use LiveLMS\CoreBundle\Service\Security\AtRestCrypto;
+use LiveLMS\CoreBundle\Service\Security\AtRestKeyVerifier;
+use LiveLMS\CoreBundle\Service\Security\UserAtRestEncryptionPolicy;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;

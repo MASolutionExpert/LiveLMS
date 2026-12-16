@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTime;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
@@ -28,11 +28,11 @@ final readonly class CourseAccessActivityHelper
     private const BACKGROUND_ROUTES = [
         'sync_learning_path_runtime',
         // The time spent clock refreshes itself while a course page is open.
-        'chamilo_core_course_time_spent_clock',
-        'chamilo_core_chat_api_contacts',
-        'chamilo_core_chat_api_heartbeat',
-        'chamilo_core_chat_api_history_since',
-        'chamilo_core_chat_api_video_signals',
+        'livelms_core_course_time_spent_clock',
+        'livelms_core_chat_api_contacts',
+        'livelms_core_chat_api_heartbeat',
+        'livelms_core_chat_api_history_since',
+        'livelms_core_chat_api_video_signals',
     ];
 
     /**

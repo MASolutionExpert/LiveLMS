@@ -51,7 +51,7 @@ if ($onlyOnePublication) {
 }
 
 // Batch-enabled assignments use the modern upload form, not the deprecated simple-upload tab.
-$publication = \Chamilo\CoreBundle\Framework\Container::getStudentPublicationRepository()->find($work_id);
+$publication = \LiveLMS\CoreBundle\Framework\Container::getStudentPublicationRepository()->find($work_id);
 if ('GET' === $_SERVER['REQUEST_METHOD'] && $publication?->getAssignment()?->getAllowMultipleFiles()) {
     $submitUrl = getWorkSubmitUrl($publication, (int) $course_id, (int) $session_id, (int) $group_id);
     if ($submitUrl) {

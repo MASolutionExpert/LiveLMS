@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Migrations\MigrationIssueReporter;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Migrations\MigrationIssueReporter;
 use RuntimeException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
@@ -19,7 +19,7 @@ use Throwable;
 
 final class DoctrineMigrationsMigrateCommandDecorator extends Command
 {
-    public const string SKIP_ATTENDANCES_FLAG = 'CHAMILO_MIGRATION_SKIP_ATTENDANCES';
+    public const string SKIP_ATTENDANCES_FLAG = 'LIVELMS_MIGRATION_SKIP_ATTENDANCES';
 
     public function __construct(
         private readonly Command $inner,

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\XApiLrsAuth;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\XApiLrsAuth;
+use LiveLMS\CoreBundle\Framework\Container;
 use Symfony\Component\HttpFoundation\Request;
 
 $cidReset = true;

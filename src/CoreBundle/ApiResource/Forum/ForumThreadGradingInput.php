@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Forum;
+namespace LiveLMS\CoreBundle\ApiResource\Forum;
 
 final class ForumThreadGradingInput
 {

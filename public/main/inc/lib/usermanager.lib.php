@@ -1,40 +1,40 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField as EntityExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues as EntityExtraFieldValues;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\TrackEOnline;
-use Chamilo\CoreBundle\Entity\UserApiKey;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
-use Chamilo\CoreBundle\Entity\UserCareer;
-use Chamilo\CoreBundle\Entity\UserRelTag;
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\UserCreatedEvent;
-use Chamilo\CoreBundle\Event\UserDeletedEvent;
-use Chamilo\CoreBundle\Event\UserUpdatedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilterApplier;
-use Chamilo\CoreBundle\Helpers\NameConventionHelper;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField as EntityExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues as EntityExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\TrackEOnline;
+use LiveLMS\CoreBundle\Entity\UserApiKey;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Entity\UserCareer;
+use LiveLMS\CoreBundle\Entity\UserRelTag;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\UserCreatedEvent;
+use LiveLMS\CoreBundle\Event\UserDeletedEvent;
+use LiveLMS\CoreBundle\Event\UserUpdatedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilterApplier;
+use LiveLMS\CoreBundle\Helpers\NameConventionHelper;
+use LiveLMSSession as Session;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\QueryBuilder;
@@ -471,7 +471,7 @@ class UserManager
                 api_warn_hosting_contact('users');
                 Display::addFlash(
                     Display::return_message(
-                        get_lang('Sorry, this installation has a users limit, which has now been reached. To increase the number of users allowed on this Chamilo installation, please contact your hosting provider or, if available, upgrade to a superior hosting plan.'),
+                        get_lang('Sorry, this installation has a users limit, which has now been reached. To increase the number of users allowed on this LiveLMS installation, please contact your hosting provider or, if available, upgrade to a superior hosting plan.'),
                         'warning'
                     )
                 );
@@ -488,7 +488,7 @@ class UserManager
                 if ($num >= $hostingLimitTeachers) {
                     Display::addFlash(
                         Display::return_message(
-                            get_lang('Sorry, this installation has a teachers limit, which has now been reached. To increase the number of teachers allowed on this Chamilo installation, please contact your hosting provider or, if available, upgrade to a superior hosting plan.'),
+                            get_lang('Sorry, this installation has a teachers limit, which has now been reached. To increase the number of teachers allowed on this LiveLMS installation, please contact your hosting provider or, if available, upgrade to a superior hosting plan.'),
                             'warning'
                         )
                     );
@@ -628,7 +628,7 @@ class UserManager
             $tpl = Container::getTwig();
 
             $emailSubject = $tpl->render(
-                '@ChamiloCore/Mailer/Legacy/subject_registration_platform.html.twig',
+                '@LiveLMSCore/Mailer/Legacy/subject_registration_platform.html.twig',
                 ['locale' => $userLocale]
             );
 
@@ -665,11 +665,11 @@ class UserManager
 
             // Default Twig bodies: one for email (with password) and one for inbox (without password)
             $emailBodyEmail = $tpl->render(
-                '@ChamiloCore/Mailer/Legacy/content_registration_platform.html.twig',
+                '@LiveLMSCore/Mailer/Legacy/content_registration_platform.html.twig',
                 $params + ['show_password' => true]
             );
             $emailBodyInbox = $tpl->render(
-                '@ChamiloCore/Mailer/Legacy/content_registration_platform.html.twig',
+                '@LiveLMSCore/Mailer/Legacy/content_registration_platform.html.twig',
                 $params + ['show_password' => false]
             );
 
@@ -697,7 +697,7 @@ class UserManager
 
             if (true === $twoEmail) {
                 // Keep existing 2-email behavior (no structural changes)
-                $emailBody = $tpl->render('@ChamiloCore/Mailer/Legacy/new_user_first_email_confirmation.html.twig');
+                $emailBody = $tpl->render('@LiveLMSCore/Mailer/Legacy/new_user_first_email_confirmation.html.twig');
                 if (!empty($emailBodyTemplate) &&
                     isset($emailTemplate['new_user_first_email_confirmation.tpl']) &&
                     !empty($emailTemplate['new_user_first_email_confirmation.tpl'])
@@ -722,7 +722,7 @@ class UserManager
                     $creatorEmail
                 );
 
-                $emailBody = $tpl->render('@ChamiloCore/Mailer/Legacy/new_user_second_email_confirmation.html.twig');
+                $emailBody = $tpl->render('@LiveLMSCore/Mailer/Legacy/new_user_second_email_confirmation.html.twig');
                 if (!empty($emailBodyTemplate) &&
                     isset($emailTemplate['new_user_second_email_confirmation.tpl']) &&
                     !empty($emailTemplate['new_user_second_email_confirmation.tpl'])
@@ -785,7 +785,7 @@ class UserManager
                     $creatorEmail
                 );
 
-                // 2) Optionally copy to Chamilo inbox (sanitized, no email notification)
+                // 2) Optionally copy to LiveLMS inbox (sanitized, no email notification)
                 $sendToInbox = ('true' === api_get_setting('registration.send_inscription_msg_to_inbox'));
                 if ($sendToInbox) {
                     $adminList = self::get_all_administrators();
@@ -882,7 +882,7 @@ class UserManager
                     ];
 
                     $emailBodyAdmin = $tpl->render(
-                        '@ChamiloCore/Mailer/Legacy/content_registration_platform_to_admin.html.twig',
+                        '@LiveLMSCore/Mailer/Legacy/content_registration_platform_to_admin.html.twig',
                         $paramsAdmin
                     );
 
@@ -1368,7 +1368,7 @@ class UserManager
      * @param int    $status          The user's status
      * @param string $official_code   The user's official code (usually just an internal institutional code)
      * @param string $phone           The user's phone number
-     * @param string|null $picture_uri The user's picture URL (internal to the Chamilo directory, unused)
+     * @param string|null $picture_uri The user's picture URL (internal to the LiveLMS directory, unused)
      * @param string $expiration_date The date at which this user will be automatically disabled
      * @param int    $active          Whether this account needs to be enabled (1) or disabled (0)
      * @param int    $creator_id      The user ID of the person who registered this user (optional, defaults to null)
@@ -1561,7 +1561,7 @@ class UserManager
             $tplContent->assign('original_password', $originalPassword);
             $tplContent->assign('portal_url', $url);
 
-            $emailBody = $tplContent->fetch('@ChamiloCore/Mailer/Legacy/user_edit_content.html.twig');
+            $emailBody = $tplContent->fetch('@LiveLMSCore/Mailer/Legacy/user_edit_content.html.twig');
 
             $mailTemplateManager = new MailTemplateManager();
 
@@ -2127,7 +2127,7 @@ class UserManager
      * @param int    $id   User ID
      * @param string $type Type of path to return (can be 'system', 'web', 'last')
      *
-     * @return string User folder path (i.e. /var/www/chamilo/app/upload/users/1/1/)
+     * @return string User folder path (i.e. /srv/livelms/app/upload/users/1/1/)
      */
     public static function getUserPathById($id, $type)
     {
@@ -2895,16 +2895,16 @@ class UserManager
         // the results afterwards in PHP takes about 1/1000th of the time
         // (0.1s + 0.0s) for the same set of data, so we do it this way...
         $dqlStudent = "SELECT $dqlSelect
-            FROM Chamilo\CoreBundle\Entity\Session AS s
-            LEFT JOIN Chamilo\CoreBundle\Entity\SessionRelCourseRelUser AS scu WITH scu.session = s
-            INNER JOIN Chamilo\CoreBundle\Entity\AccessUrlRelSession AS url WITH url.session = s.id
-            LEFT JOIN Chamilo\CoreBundle\Entity\SessionCategory AS sc WITH s.category = sc
+            FROM LiveLMS\CoreBundle\Entity\Session AS s
+            LEFT JOIN LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser AS scu WITH scu.session = s
+            INNER JOIN LiveLMS\CoreBundle\Entity\AccessUrlRelSession AS url WITH url.session = s.id
+            LEFT JOIN LiveLMS\CoreBundle\Entity\SessionCategory AS sc WITH s.category = sc
             WHERE scu.user = :user AND url.url = :url ";
         $dqlCoach = "SELECT $dqlSelect
-            FROM ChamiloCoreBundleEntitySession AS s
-            INNER JOIN ChamiloCoreBundleEntityAccessUrlRelSession AS url WITH url.session = s.id
-            LEFT JOIN ChamiloCoreBundleEntitySessionCategory AS sc WITH s.category = sc
-            INNER JOIN ChamiloCoreBundleEntitySessionRelUser AS su WITH su.session = s
+            FROM LiveLMSCoreBundleEntitySession AS s
+            INNER JOIN LiveLMSCoreBundleEntityAccessUrlRelSession AS url WITH url.session = s.id
+            LEFT JOIN LiveLMSCoreBundleEntitySessionCategory AS sc WITH s.category = sc
+            INNER JOIN LiveLMSCoreBundleEntitySessionRelUser AS su WITH su.session = s
             WHERE (su.user = :user AND su.\"relationType\" = ".SessionEntity::GENERAL_COACH.") AND url.url = :url ";
 
         // Default order
@@ -5177,7 +5177,7 @@ class UserManager
         }
         Database::getManager()
             ->createQuery('
-                DELETE FROM Chamilo\\CoreBundle\\Entity\\UserRelUser uru
+                DELETE FROM LiveLMS\\CoreBundle\\Entity\\UserRelUser uru
                 WHERE uru.friend = :hrm_id AND uru."relationType" = :relation_type AND uru.user IN (:users_ids)
             ')
             ->setParameter('hrm_id', (int) $hrmId->getId())
@@ -5506,7 +5506,7 @@ class UserManager
 
     /**
      * This function returns an icon path that represents the favicon of the website of which the url given.
-     * Defaults to the current Chamilo favicon.
+     * Defaults to the current LiveLMS favicon.
      *
      * @param string $url1 URL of website where to look for favicon.ico
      * @param string $url2 Optional second URL of website where to look for favicon.ico
@@ -5821,8 +5821,8 @@ class UserManager
             }
         }
 
-        $maxSeconds = \Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit::secondsForMinutes((int) api_get_setting('tracking.max_time_spent_per_session_threshold'));
-        $durationSql = \Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit::sqlForSeconds('login_course_date', 'logout_course_date', $maxSeconds);
+        $maxSeconds = \LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit::secondsForMinutes((int) api_get_setting('tracking.max_time_spent_per_session_threshold'));
+        $durationSql = \LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit::sqlForSeconds('login_course_date', 'logout_course_date', $maxSeconds);
         $trackResult = Database::select(
             "SUM($durationSql) as total_time",
             $trackCourseAccessTable,
@@ -6192,7 +6192,7 @@ class UserManager
 
         $tpl = Container::getTwig();
         $mailBodyHtml = $tpl->render(
-            '@ChamiloCore/Mailer/Legacy/user_email_confirmation.html.twig',
+            '@LiveLMSCore/Mailer/Legacy/user_email_confirmation.html.twig',
             [
                 'greeting' => $greeting,
                 'intro' => $intro,

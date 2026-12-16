@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Ariketara fokuratua';
-$strings['plugin_comment'] = 'Erabiltzaileak Chamilo lehio/fitxa uzten duenean ariketa itzultzeko mezu bat erakutsi.';
+$strings['plugin_comment'] = 'Erabiltzaileak LiveLMS lehio/fitxa uzten duenean ariketa itzultzeko mezu bat erakutsi.';
 
 $strings['tool_enable'] = 'Tresna gaitu';
 $strings['enable_time_limit'] = 'Denbora-muga gaitu';

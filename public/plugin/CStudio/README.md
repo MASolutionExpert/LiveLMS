@@ -1,10 +1,10 @@
-**Chamidoc** is a powerful visual e-learning content creation plugin for Chamilo LMS. It provides educators with an intuitive drag-and-drop interface to create interactive educational resources directly within the Chamilo platform, eliminating the need for external authoring tools.
+**Chamidoc** is a powerful visual e-learning content creation plugin for LiveLMS LMS. It provides educators with an intuitive drag-and-drop interface to create interactive educational resources directly within the LiveLMS platform, eliminating the need for external authoring tools.
 
 ### Key Highlights
 
 - **Visual Editor**: Drag-and-drop interface powered by GrapesJS
 - **No Coding Required**: Create professional content without technical skills
-- **Seamless Integration**: Native integration with Chamilo LMS
+- **Seamless Integration**: Native integration with LiveLMS LMS
 - **Responsive Design**: Content automatically adapts to all devices
 - **SCORM Compatible**: Export content as SCORM packages
 - **Real-time Preview**: See changes instantly while editing
@@ -28,9 +28,9 @@
 - **Navigation Elements**: Breadcrumbs, tabs, accordions
 
 ### Learning Path Integration
-- **Seamless Publishing**: Direct integration with Chamilo learning paths
+- **Seamless Publishing**: Direct integration with LiveLMS learning paths
 - **Progress Tracking**: Monitor student progress through content
-- **Assessment Integration**: Connect with Chamilo's quiz system
+- **Assessment Integration**: Connect with LiveLMS's quiz system
 - **Gradebook Sync**: Automatic grade synchronization
 
 ### Content Management
@@ -56,7 +56,7 @@
 ### System Requirements
 
 #### Minimum Requirements
-- **Chamilo LMS**: Version 1.11.x or higher
+- **LiveLMS LMS**: Version 1.11.x or higher
 - **PHP**: 7.1 or higher
 - **Database**: MySQL 5.6+ or MariaDB 10.0+
 - **Web Server**: Apache 2.4+ with mod_rewrite
@@ -117,24 +117,24 @@ CREATE TABLE plugin_oel_tools_token (
 ### Prerequisites
 
 Before installing Chamidoc, ensure you have:
-- Chamilo LMS 1.11.x or higher installed and configured
-- Administrative access to the Chamilo installation
-- Basic understanding of Chamilo plugin management
+- LiveLMS LMS 1.11.x or higher installed and configured
+- Administrative access to the LiveLMS installation
+- Basic understanding of LiveLMS plugin management
 
 ### Step-by-Step Installation
 
 #### 1. Download Plugin
 ```bash
-# Navigate to Chamilo plugins directory
-cd /path/to/chamilo/public/plugin/
+# Navigate to LiveLMS plugins directory
+cd /path/to/LiveLMS/public/plugin/
 
 # Clone or extract Chamidoc plugin
 # (assuming you have the plugin files)
 ```
 
-#### 2. Install Plugin in Chamilo
+#### 2. Install Plugin in LiveLMS
 1. **Access Plugin Management**
-   - Log in as Chamilo administrator
+   - Log in as LiveLMS administrator
    - Navigate to **Administration** → **Plugins**
 
 2. **Install Chamidoc**
@@ -175,7 +175,7 @@ $_configuration['chamidoc_default_theme'] = 'default';
 
 #### 1. Access Chamidoc
 1. **From Course Home**
-   - Enter any Chamilo course
+   - Enter any LiveLMS course
    - Look for the Chamidoc icon in the course tools
    - Click to launch the editor
 
@@ -252,7 +252,7 @@ editor.Commands.add('save-content', {
 
 ## 🔗 Integration
 
-### Chamilo LMS Integration
+### LiveLMS LMS Integration
 
 
 ## 🧪 Development
@@ -337,7 +337,7 @@ plugin/CStudio/
 #### Official Resources
 - **Website**: [https://www.chamidoc.com/](https://www.chamidoc.com/)
 - **Documentation**: Available in plugin directory
-- **Support Forum**: Chamilo community forum
+- **Support Forum**: LiveLMS community forum
 - **GitHub Issues**: Report bugs and request features
 
 #### Commercial Support
@@ -366,7 +366,7 @@ plugin/CStudio/
 
 ### License Information
 
-Chamidoc is released under the **GNU General Public License v3.0** (GPL-3.0), the same license as Chamilo LMS.
+Chamidoc is released under the **GNU General Public License v3.0** (GPL-3.0), the same license as LiveLMS LMS.
 
 ```
 Copyright (C) 2018 - 2025 Bâtisseurs Numériques
@@ -396,11 +396,11 @@ Chamidoc includes various third-party libraries:
 
 ### Core Team
 - **Bâtisseurs Numériques**: Development Team
-- **Chamilo Community**: Testing and feedback
+- **LiveLMS Community**: Testing and feedback
 
 ### Special Thanks
 - **GrapesJS Team**: For the excellent visual editor framework
-- **Chamilo Core Team**: For the robust LMS platform
+- **LiveLMS Core Team**: For the robust LMS platform
 - **Beta Testers**: Educators who tested early versions
 - **Contributors**: Community members who contributed code and feedback
 

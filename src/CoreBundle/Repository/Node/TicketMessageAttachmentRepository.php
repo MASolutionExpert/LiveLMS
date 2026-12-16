@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Repository\Node;
+namespace LiveLMS\CoreBundle\Repository\Node;
 
-use Chamilo\CoreBundle\Entity\TicketMessageAttachment;
-use Chamilo\CoreBundle\Repository\ResourceRepository;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\TicketMessageAttachment;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
 
 /**
  * @extends ResourceRepository<TicketMessageAttachment>

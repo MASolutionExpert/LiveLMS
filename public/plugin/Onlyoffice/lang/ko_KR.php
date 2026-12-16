@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE 커넥터를 사용하면 Chamilo 내에서 ONLYOFFICE Docs를 통해 텍스트 문서, 스프레드시트, 프레젠테이션을 보고, 편집하고, 협업할 수 있습니다.';
+$strings['plugin_comment'] = 'ONLYOFFICE 커넥터를 사용하면 LiveLMS 내에서 ONLYOFFICE Docs를 통해 텍스트 문서, 스프레드시트, 프레젠테이션을 보고, 편집하고, 협업할 수 있습니다.';
 $strings['enable_onlyoffice_plugin'] = '활성화';
 $strings['document_server_url'] = 'ONLYOFFICE Docs 주소';
 $strings['jwt_secret'] = '비밀 키 (비활성화하려면 비워 두세요)';

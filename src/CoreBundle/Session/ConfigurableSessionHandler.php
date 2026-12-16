@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Session;
+namespace LiveLMS\CoreBundle\Session;
 
 use RuntimeException;
 use SensitiveParameter;

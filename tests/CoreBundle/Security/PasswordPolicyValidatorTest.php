@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Security;
+namespace LiveLMS\Tests\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Framework\Container as LegacyContainer;
-use Chamilo\CoreBundle\Security\PasswordPolicyValidator;
+use LiveLMS\CoreBundle\Framework\Container as LegacyContainer;
+use LiveLMS\CoreBundle\Security\PasswordPolicyValidator;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Security::getPasswordRequirements() (called internally by PasswordPolicyValidator) reads
  * the "security.password_requirements" setting through the legacy Container bridge
- * (Chamilo\CoreBundle\Framework\Container), which outside an HTTP request is normally
+ * (LiveLMS\CoreBundle\Framework\Container), which outside an HTTP request is normally
  * populated by LegacyListener on kernel.request -- a plain KernelTestCase never fires that,
  * so it is set manually here, the same way non-HTTP console commands
  * (e.g. SendNotificationsCommand) already do. With no custom override configured, it falls
- * back to Chamilo's classic defaults: min length 5, 2 digits, 1 special character, no case
+ * back to LiveLMS's classic defaults: min length 5, 2 digits, 1 special character, no case
  * requirements.
  */
 final class PasswordPolicyValidatorTest extends KernelTestCase

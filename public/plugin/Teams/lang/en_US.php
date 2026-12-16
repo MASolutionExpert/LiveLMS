@@ -3,11 +3,11 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Microsoft Teams';
-$strings['plugin_comment'] = 'Create and manage Microsoft Teams conferences from Chamilo.';
+$strings['plugin_comment'] = 'Create and manage Microsoft Teams conferences from LiveLMS.';
 $strings['tenantId'] = 'Tenant ID';
 $strings['tenantId_help'] = 'Microsoft Entra tenant identifier used by Microsoft Graph.';
 $strings['clientId'] = 'Client ID';
-$strings['clientId_help'] = 'Microsoft Entra application (client) identifier. Register /conference/teams-auth/callback as a Web redirect URI on each Chamilo host.';
+$strings['clientId_help'] = 'Microsoft Entra application (client) identifier. Register /conference/teams-auth/callback as a Web redirect URI on each LiveLMS host.';
 $strings['clientSecret'] = 'Client secret';
 $strings['clientSecret_help'] = 'Microsoft Entra application secret used server-side for Microsoft Graph and the Join authentication callback. Keep access to plugin configuration restricted to administrators.';
 $strings['enablePersonalConference'] = 'Enable personal conferences';

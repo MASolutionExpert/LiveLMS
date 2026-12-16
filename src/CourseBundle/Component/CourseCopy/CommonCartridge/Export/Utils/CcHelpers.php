@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Utils;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\XMLGenericDocument;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcResources;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcVersion13;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\XMLGenericDocument;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcResources;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\CcVersion13;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIManifest;
 use RuntimeException;
 
 use const DIRECTORY_SEPARATOR;

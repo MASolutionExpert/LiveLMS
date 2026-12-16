@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\CatalogueSessionRelAccessUrlRelUsergroup;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\CatalogueSessionRelAccessUrlRelUsergroup;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';
@@ -98,7 +98,7 @@ if ('catalogue_access' === $currentView) {
 
     $groupEntities = $em->createQueryBuilder()
         ->select('ug')
-        ->from(\Chamilo\CoreBundle\Entity\Usergroup::class, 'ug')
+        ->from(\LiveLMS\CoreBundle\Entity\Usergroup::class, 'ug')
         ->innerJoin('ug.urls', 'urlRel')
         ->where('urlRel.url = :accessUrl')
         ->setParameter('accessUrl', $accessUrl)

@@ -45,7 +45,7 @@ provide("isCustomizing", isCustomizing)
 
 <template>
   <div class="admin-colors__settings-preview">
-    <h6>{{ t("You can see examples of how chamilo will look here") }}</h6>
+    <h6>{{ t("You can see examples of how livelms will look here") }}</h6>
 
     <div class="space-y-2">
       <p class="text-lg">{{ t("Buttons") }}</p>

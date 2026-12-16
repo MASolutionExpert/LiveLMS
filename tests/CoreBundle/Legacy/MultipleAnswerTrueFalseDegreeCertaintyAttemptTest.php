@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Exercise;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use MultipleAnswerTrueFalseDegreeCertainty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class MultipleAnswerTrueFalseDegreeCertaintyAttemptTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
 
@@ -40,17 +40,17 @@ final class MultipleAnswerTrueFalseDegreeCertaintyAttemptTest extends KernelTest
         $request->setSession($httpSession);
         Container::setRequest($request);
         $this->conn = $container->get('doctrine')->getConnection();
-        $this->conn->fetchOne("SELECT GET_LOCK('chamilo_test_resource_nodes', 300)");
+        $this->conn->fetchOne("SELECT GET_LOCK('livelms_test_resource_nodes', 300)");
         $_SERVER['HTTP_USER_AGENT'] = 'degcert_agent';
         $_SERVER['REQUEST_URI'] = '/degcert_uri';
         $admin = $this->getUser('admin');
         $course = $this->getCourse(1);
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
-        ChamiloSession::write('_real_cid', $course->getId());
-        ChamiloSession::write('_cid', $course->getCode());
-        ChamiloSession::write('_course', api_get_course_info($course->getCode()));
-        ChamiloSession::write('sid', 0);
-        ChamiloSession::erase('login_as');
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_real_cid', $course->getId());
+        LiveLMSSession::write('_cid', $course->getCode());
+        LiveLMSSession::write('_course', api_get_course_info($course->getCode()));
+        LiveLMSSession::write('sid', 0);
+        LiveLMSSession::erase('login_as');
         $container->get('security.token_storage')->setToken(
             new UsernamePasswordToken($admin, 'main', $admin->getRoles())
         );
@@ -59,7 +59,7 @@ final class MultipleAnswerTrueFalseDegreeCertaintyAttemptTest extends KernelTest
 
     protected function tearDown(): void
     {
-        $this->conn->fetchOne("SELECT RELEASE_LOCK('chamilo_test_resource_nodes')");
+        $this->conn->fetchOne("SELECT RELEASE_LOCK('livelms_test_resource_nodes')");
         parent::tearDown();
     }
 

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use BuyCoursesPlugin;
 use PDO;
@@ -29,7 +29,7 @@ final class BuyCoursesRecurringQueriesTest extends BuyCoursesCharacterizationTes
                 'mysql:host=%s;port=%s;dbname=%s',
                 $_SERVER['DATABASE_HOST'] ?? '127.0.0.1',
                 $_SERVER['DATABASE_PORT'] ?? '3306',
-                ($_SERVER['DATABASE_NAME'] ?? 'chamilo').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
+                ($_SERVER['DATABASE_NAME'] ?? 'livelms').($_SERVER['DATABASE_TEST_SUFFIX'] ?? '_test').($_SERVER['TEST_TOKEN'] ?? '')
             ),
             $_SERVER['DATABASE_USER'] ?? 'root',
             $_SERVER['DATABASE_PASSWORD'] ?? ''
@@ -337,7 +337,6 @@ final class BuyCoursesRecurringQueriesTest extends BuyCoursesCharacterizationTes
     public function testPluginTableEmptinessFollowsTheRows(): void
     {
         $method = new ReflectionMethod(BuyCoursesPlugin::class, 'isPluginTableEmpty');
-        $method->setAccessible(true);
         $this->conn->executeStatement('DELETE FROM plugin_buycourses_stripe_account');
 
         $this->assertTrue($method->invoke($this->plugin, 'plugin_buycourses_stripe_account'));

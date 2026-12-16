@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Πίνακας ελέγχου';
-$strings['plugin_comment'] = 'Πίνακας ελέγχου διαχείρισης με ασφαλή στατιστικά της πλατφόρμας Chamilo 2.';
+$strings['plugin_comment'] = 'Πίνακας ελέγχου διαχείρισης με ασφαλή στατιστικά της πλατφόρμας LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Το πρόσθετο Πίνακας ελέγχου δεν είναι ενεργοποιημένο.';
 $strings['DashboardIntro'] = 'Αυτός ο πίνακας ελέγχου παρουσιάζει μια συνοπτική επισκόπηση της πλατφόρμας.';
 $strings['BackToAdministration'] = 'Επιστροφή στη διαχείριση';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Ενεργοί και ανενεργοί λο�
 $strings['ContentOverview'] = 'Επισκόπηση περιεχομένου';
 $strings['ContentOverviewSubtitle'] = 'Κύρια μαθησιακά αντικείμενα διαθέσιμα στην πλατφόρμα.';
 $strings['StorageOverview'] = 'Μεταδεδομένα αποθηκευτικού χώρου';
-$strings['StorageOverviewSubtitle'] = 'Αρχεία που καταγράφονται από τους πίνακες πόρων και πόρων του Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Αρχεία που καταγράφονται από τους πίνακες πόρων και πόρων του LiveLMS.';
 $strings['LearningPathsDescription'] = 'Μαθησιακές διαδρομές μαθημάτων';
 $strings['ExercisesDescription'] = 'Ασκήσεις μαθημάτων';
 $strings['CoursesDescription'] = 'Διαθέσιμα μαθήματα';

@@ -1,11 +1,11 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\AbstractQuery;
 
@@ -176,11 +176,11 @@ class QuestionOptionsEvaluationPlugin extends Plugin
 
         // Do not rewrite question or answer ponderations here.
         // The plugin stores only the selected formula and applies score overrides at result time.
-        // This keeps the original Chamilo scoring available when the plugin is disabled.
+        // This keeps the original LiveLMS scoring available when the plugin is disabled.
 
         $this->createExtraField();
 
-        // Use the current Chamilo extra-field API first. In Chamilo 2 the
+        // Use the current LiveLMS extra-field API first. In LiveLMS 2 the
         // submitted field key must be prefixed with "extra_".
         $extraFieldValue = new ExtraFieldValue(self::EF_HANDLER);
         $extraFieldValue->saveFieldValues(
@@ -316,7 +316,7 @@ class QuestionOptionsEvaluationPlugin extends Plugin
                 continue;
             }
 
-            // In Chamilo's default scoring, a wrong single-choice answer is usually stored as 0.
+            // In LiveLMS's default scoring, a wrong single-choice answer is usually stored as 0.
             // Count non-positive answered attempts as failures without changing the original answer weights.
             $counts['incorrect']++;
         }

@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\Composer\ScriptHandler;
+use LiveLMS\CoreBundle\Component\Composer\ScriptHandler;
 
 $cidReset = true;
 
@@ -86,7 +86,7 @@ if ($form->validate()) {
 Display::display_header(get_lang('Cleanup of cache and temporary files'));
 echo Display::return_message(
     get_lang(
-        'Chamilo keeps a copy of most of the temporary files it generates (for backups, exports, copies, etc) into its var/cache/ directory. After a while, this can add up to a very large amount of disk space being used for nothing. Click the button below to clean your archive directory up. This operation should be automated by a cron process, but if this is not possible, you can come to this page regularly to remove all temporary files from the directory.'
+        'LiveLMS keeps a copy of most of the temporary files it generates (for backups, exports, copies, etc) into its var/cache/ directory. After a while, this can add up to a very large amount of disk space being used for nothing. Click the button below to clean your archive directory up. This operation should be automated by a cron process, but if this is not possible, you can come to this page regularly to remove all temporary files from the directory.'
     ),
     'warning'
 );

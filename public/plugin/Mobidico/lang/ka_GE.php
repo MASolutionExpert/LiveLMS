@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'კურსზე დაბრუნება';
 $strings['OpenMobidico'] = 'Mobidico-ს გახსნა';
 $strings['MobidicoReadyTitle'] = 'Mobidico მზადაა';
 $strings['MobidicoReadySubtitle'] = 'თქვენი გარე ლექსიკონის სესია მომზადებულია.';
-$strings['MobidicoLaunchDescription'] = 'გამოიყენეთ ღილაკი Mobidico-ს ახალ ჩანართში გასახსნელად. სესია გენერირებულია თქვენი Chamilo მომხმარებლისთვის.';
+$strings['MobidicoLaunchDescription'] = 'გამოიყენეთ ღილაკი Mobidico-ს ახალ ჩანართში გასახსნელად. სესია გენერირებულია თქვენი LiveLMS მომხმარებლისთვის.';
 $strings['MobidicoPopupHelp'] = 'თუ ახალი ჩანართი ავტომატურად არ გაიხსნა, დაუშვით ამ საიტისთვის pop-up-ები ან გამოიყენეთ ზემოთ მოცემული ღილაკი.';

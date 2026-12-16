@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraFieldOptionRelFieldOption;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptionRelFieldOption;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';
@@ -12,7 +12,7 @@ $type = isset($_REQUEST['type']) ? $_REQUEST['type'] : null;
 api_protect_admin_script();
 
 if ('session' === $type) {
-    $request = \Chamilo\CoreBundle\Framework\Container::getRequest();
+    $request = \LiveLMS\CoreBundle\Framework\Container::getRequest();
     if (!in_array($request->getMethod(), ['GET', 'HEAD'], true)) {
         http_response_code(405);
         header('Allow: GET, HEAD');
@@ -44,7 +44,7 @@ if (!in_array($type, ExtraField::getValidExtraFieldTypes())) {
 }
 
 $em = Database::getManager();
-$repoExtraField = $em->getRepository(\Chamilo\CoreBundle\Entity\ExtraField::class);
+$repoExtraField = $em->getRepository(\LiveLMS\CoreBundle\Entity\ExtraField::class);
 $extraFieldEntity = $repoExtraField->find($fieldId);
 
 $extraField = new ExtraField($type);

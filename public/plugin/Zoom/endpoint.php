@@ -2,10 +2,10 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\PluginBundle\Zoom\API\RecordingMeeting;
-use Chamilo\PluginBundle\Zoom\Meeting;
-use Chamilo\PluginBundle\Zoom\MeetingActivity;
-use Chamilo\PluginBundle\Zoom\Recording;
+use LiveLMS\PluginBundle\Zoom\API\RecordingMeeting;
+use LiveLMS\PluginBundle\Zoom\Meeting;
+use LiveLMS\PluginBundle\Zoom\MeetingActivity;
+use LiveLMS\PluginBundle\Zoom\Recording;
 use Symfony\Component\HttpFoundation\Response;
 
 require_once __DIR__.'/config.php';

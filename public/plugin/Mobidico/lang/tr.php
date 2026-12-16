@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Derse dön';
 $strings['OpenMobidico'] = "Mobidico'yu aç";
 $strings['MobidicoReadyTitle'] = 'Mobidico hazır';
 $strings['MobidicoReadySubtitle'] = 'Harici sözlük oturumunuz hazırlandı.';
-$strings['MobidicoLaunchDescription'] = "Mobidico'yu yeni bir sekmede açmak için düğmeyi kullanın. Oturum Chamilo kullanıcınız için oluşturuldu.";
+$strings['MobidicoLaunchDescription'] = "Mobidico'yu yeni bir sekmede açmak için düğmeyi kullanın. Oturum LiveLMS kullanıcınız için oluşturuldu.";
 $strings['MobidicoPopupHelp'] = 'Yeni sekme otomatik olarak açılmazsa, bu site için açılır pencerelere izin verin veya yukarıdaki düğmeyi kullanın.';

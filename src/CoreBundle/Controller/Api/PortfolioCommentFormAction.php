@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\ApiResource\Portfolio\PortfolioCommentForm;
+use LiveLMS\CoreBundle\ApiResource\Portfolio\PortfolioCommentForm;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 
 #[AsController]

@@ -248,7 +248,7 @@ function normalizeExternalLogoutBehaviour(data) {
 
 async function fetchExternalLogoutBehaviour() {
   try {
-    const response = await fetch("/plugin/ExtAuthChamiloLogoutButtonBehaviour/logout-config.php", {
+    const response = await fetch("/plugin/ExtAuthLiveLMSLogoutButtonBehaviour/logout-config.php", {
       credentials: "same-origin",
       headers: {
         Accept: "application/json",
@@ -261,7 +261,7 @@ async function fetchExternalLogoutBehaviour() {
 
     return normalizeExternalLogoutBehaviour(await response.json())
   } catch (e) {
-    console.warn("[ExtAuthChamiloLogoutButtonBehaviour] Unable to load logout behavior", e)
+    console.warn("[ExtAuthLiveLMSLogoutButtonBehaviour] Unable to load logout behavior", e)
 
     return null
   }
@@ -377,7 +377,7 @@ export function useTopbarLoggedIn(props) {
 
   const buyCoursesConfig = computed(() => platformConfigStore.plugins?.buycourses || {})
   const externalLogoutPluginEnabled = computed(
-    () => platformConfigStore.plugins?.extauthchamilologoutbuttonbehaviour?.enabled === true,
+    () => platformConfigStore.plugins?.extauthlivelmslogoutbuttonbehaviour?.enabled === true,
   )
   const justificationPluginEnabled = computed(() => platformConfigStore.plugins?.justification?.enabled === true)
 

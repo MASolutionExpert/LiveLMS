@@ -2,44 +2,44 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\SettingsOptions;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Entity\TrackELogin;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserCourseCategory;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Helpers\PermissionHelper;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CTool;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\SettingsOptions;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Entity\TrackELogin;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserCourseCategory;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Helpers\PermissionHelper;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMSSession as Session;
 use Doctrine\ORM\QueryBuilder;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
@@ -55,11 +55,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * This is a code library for Chamilo.
- * It is included by default in every Chamilo file (through including the global.inc.php)
- * This library is in process of being transferred to src/Chamilo/CoreBundle/Helpers/ChamiloHelper.
- * Whenever a function is transferred to the ChamiloUtil class, the places where it is used should include
- * the "use Chamilo\CoreBundle\Utils\ChamiloUtil;" statement.
+ * This is a code library for LiveLMS.
+ * It is included by default in every LiveLMS file (through including the global.inc.php)
+ * This library is in process of being transferred to src/LiveLMS/CoreBundle/Helpers/LiveLMSHelper.
+ * Whenever a function is transferred to the LiveLMSUtil class, the places where it is used should include
+ * the "use LiveLMS\CoreBundle\Utils\LiveLMSUtil;" statement.
  */
 
 // PHP version requirement.
@@ -192,7 +192,7 @@ define('TOOL_PORTFOLIO_COMMENT', 'portfolio_comment');
 define('TOOL_PLAGIARISM', 'compilatio');
 define('TOOL_XAPI', 'xapi');
 
-// CONSTANTS defining Chamilo interface sections
+// CONSTANTS defining LiveLMS interface sections
 define('SECTION_CAMPUS', 'mycampus');
 define('SECTION_COURSES', 'mycourses');
 define('SECTION_CATALOG', 'catalog');
@@ -726,7 +726,7 @@ define('USER_INACTIVE_AUTOMATIC', -1);
 define('USER_SOFT_DELETED', -2);
 
 /**
- * Returns a path to a certain resource within Chamilo.
+ * Returns a path to a certain resource within LiveLMS.
  *
  * @param string $path A path which type is to be converted. Also, it may be a defined constant for a path.
  *
@@ -736,7 +736,7 @@ define('USER_SOFT_DELETED', -2);
  * 1. Windows back-slashes are converted to slashes in the result.
  * 2. A semi-absolute web-path is detected by its leading slash. On Linux systems, absolute system paths start with
  * a slash too, so an additional check about presence of leading system server base is implemented. For example, the function is
- * able to distinguish type difference between /var/www/chamilo/courses/ (SYS) and /chamilo/courses/ (REL).
+ * able to distinguish type difference between /srv/livelms/courses/ (SYS) and /livelms/courses/ (REL).
  * 3. The function api_get_path() returns only these three types of paths, which in some sense are absolute. The function has
  * no a mechanism for processing relative web/system paths, such as: lesson01.html, ./lesson01.html, ../css/my_styles.css.
  * It has not been identified as needed yet.
@@ -815,22 +815,22 @@ function api_get_path($path = '', $configuration = [])
 
     $root_rel = '';
 
-    global $virtualChamilo;
-    if (!empty($virtualChamilo)) {
-        $paths[SYS_ARCHIVE_PATH] = api_add_trailing_slash($virtualChamilo[SYS_ARCHIVE_PATH]);
-        //$paths[SYS_UPLOAD_PATH] = api_add_trailing_slash($virtualChamilo[SYS_UPLOAD_PATH]);
-        //$paths[$root_web][WEB_UPLOAD_PATH] = api_add_trailing_slash($virtualChamilo[WEB_UPLOAD_PATH]);
-        $paths[WEB_ARCHIVE_PATH] = api_add_trailing_slash($virtualChamilo[WEB_ARCHIVE_PATH]);
-        //$paths[$root_web][WEB_COURSE_PATH] = api_add_trailing_slash($virtualChamilo[WEB_COURSE_PATH]);
+    global $virtualLiveLMS;
+    if (!empty($virtualLiveLMS)) {
+        $paths[SYS_ARCHIVE_PATH] = api_add_trailing_slash($virtualLiveLMS[SYS_ARCHIVE_PATH]);
+        //$paths[SYS_UPLOAD_PATH] = api_add_trailing_slash($virtualLiveLMS[SYS_UPLOAD_PATH]);
+        //$paths[$root_web][WEB_UPLOAD_PATH] = api_add_trailing_slash($virtualLiveLMS[WEB_UPLOAD_PATH]);
+        $paths[WEB_ARCHIVE_PATH] = api_add_trailing_slash($virtualLiveLMS[WEB_ARCHIVE_PATH]);
+        //$paths[$root_web][WEB_COURSE_PATH] = api_add_trailing_slash($virtualLiveLMS[WEB_COURSE_PATH]);
 
         // WEB_UPLOAD_PATH should be handle by apache htaccess in the vhost
 
         // RewriteEngine On
-        // RewriteRule /app/upload/(.*)$ http://localhost/other/upload/my-chamilo111-net/$1 [QSA,L]
+        // RewriteRule /app/upload/(.*)$ http://localhost/other/upload/my-livelms111-net/$1 [QSA,L]
 
-        //$paths[$root_web][WEB_UPLOAD_PATH] = api_add_trailing_slash($virtualChamilo[WEB_UPLOAD_PATH]);
-        //$paths[$root_web][REL_PATH] = $virtualChamilo[REL_PATH];
-        //$paths[$root_web][REL_COURSE_PATH] = $virtualChamilo[REL_COURSE_PATH];
+        //$paths[$root_web][WEB_UPLOAD_PATH] = api_add_trailing_slash($virtualLiveLMS[WEB_UPLOAD_PATH]);
+        //$paths[$root_web][REL_PATH] = $virtualLiveLMS[REL_PATH];
+        //$paths[$root_web][REL_COURSE_PATH] = $virtualLiveLMS[REL_COURSE_PATH];
     }
 
     $path = trim($path);
@@ -2511,7 +2511,7 @@ function api_check_password($password)
 }
 
 /**
- * Gets the current Chamilo (not PHP/cookie) session ID.
+ * Gets the current LiveLMS (not PHP/cookie) session ID.
  *
  * @return int O if no active session, the session ID otherwise
  */
@@ -2521,7 +2521,7 @@ function api_get_session_id()
 }
 
 /**
- * Gets the current Chamilo (not social network) group ID.
+ * Gets the current LiveLMS (not social network) group ID.
  *
  * @return int O if no active session, the session ID otherwise
  */
@@ -3387,7 +3387,7 @@ function api_is_invitee()
  *
  * @author Roan Embrechts
  * @author Patrick Cool
- * @author Julio Montoya, changes added in Chamilo
+ * @author Julio Montoya, changes added in LiveLMS
  *
  * @version 1.2
  *
@@ -3735,13 +3735,13 @@ function api_is_coach_of_course_in_session($sessionId)
 function api_is_allowed_to_session_edit($tutor = false, $coach = false)
 {
     if (api_is_allowed_to_edit($tutor, $coach)) {
-        // If I'm a teacher, I will return true in order to not affect the normal behaviour of Chamilo tools.
+        // If I'm a teacher, I will return true in order to not affect the normal behaviour of LiveLMS tools.
         return true;
     } else {
         $sessionId = api_get_session_id();
 
         if (0 == $sessionId) {
-            // I'm not in a session so i will return true to not affect the normal behaviour of Chamilo tools.
+            // I'm not in a session so i will return true to not affect the normal behaviour of LiveLMS tools.
             return true;
         } else {
             // I'm in a session and I'm a student
@@ -4273,7 +4273,7 @@ function api_get_permissions_for_new_files()
  *
  * @see http://aidanlister.com/2004/04/recursively-deleting-a-folder-in-php/
  *
- * @author      Yannick Warnier, adaptation for the Chamilo LMS, April, 2008
+ * @author      Yannick Warnier, adaptation for the LiveLMS LMS, April, 2008
  * @author      Ivan Tcholakov, a sanity check about Directory class creation has been added, September, 2009
  */
 function rmdirr($dirname, $delete_only_content_in_folder = false, $strict = false)
@@ -4545,7 +4545,7 @@ function api_parse_info_file($filename)
 }
 
 /**
- * Gets Chamilo version from the configuration files.
+ * Gets LiveLMS version from the configuration files.
  *
  * @return string A string of type "1.8.4", or an empty string if the version could not be found
  */
@@ -4555,13 +4555,13 @@ function api_get_version()
 }
 
 /**
- * Gets the software name (the name/brand of the Chamilo-based customized system).
+ * Gets the software name (the name/brand of the LiveLMS-based customized system).
  *
  * @return string
  */
 function api_get_software_name()
 {
-    $name = api_get_env_variable('SOFTWARE_NAME', 'Chamilo');
+    $name = api_get_env_variable('SOFTWARE_NAME', 'LiveLMS');
     return $name;
 }
 
@@ -5378,9 +5378,9 @@ function api_request_uri()
 }
 
 /**
- * Gets the current access_url id of the Chamilo Platform.
+ * Gets the current access_url id of the LiveLMS Platform.
  *
- * @return int access_url_id of the current Chamilo Installation
+ * @return int access_url_id of the current LiveLMS Installation
  *
  * @author Julio Montoya <gugli100@gmail.com>
  * @throws Exception
@@ -5559,7 +5559,7 @@ function api_is_in_group(?int $groupIdParam = null, ?string $courseCodeParam = n
  * Checks whether a secret key is valid.
  *
  * @param string $original_key_secret - secret key from (webservice) client
- * @param string $security_key        - security key from Chamilo
+ * @param string $security_key        - security key from LiveLMS
  *
  * @return bool - true if the secret key is valid, false otherwise
  */
@@ -5581,7 +5581,7 @@ function api_is_windows_os()
 {
     if (function_exists('php_uname')) {
         // php_uname() exists as of PHP 4.0.2, according to the documentation.
-        // We expect that this function will always work for Chamilo 1.8.x.
+        // We expect that this function will always work for LiveLMS 1.8.x.
         $os = php_uname();
     }
     // The following methods are not needed, but let them stay, just in case.
@@ -5608,8 +5608,8 @@ function api_is_xml_http_request()
 }
 
 /**
- * Returns a list of Chamilo's tools or
- * checks whether a given identificator is a valid Chamilo's tool.
+ * Returns a list of LiveLMS's tools or
+ * checks whether a given identificator is a valid LiveLMS's tool.
  *
  * @author Isaac flores paz
  *
@@ -6283,7 +6283,7 @@ function api_block_course_item_locked_by_gradebook($item_id, $link_type, $course
 }
 
 /**
- * Checks the PHP version installed is enough to run Chamilo.
+ * Checks the PHP version installed is enough to run LiveLMS.
  *
  * @param string Include path (used to load the error page)
  */
@@ -6480,7 +6480,7 @@ function api_get_roles(): array
     }
 
     $codes = Container::$container
-        ->get(\Chamilo\CoreBundle\Helpers\PermissionHelper::class)
+        ->get(\LiveLMS\CoreBundle\Helpers\PermissionHelper::class)
         ->getUserRoles();
 
     $labels = [
@@ -6939,7 +6939,7 @@ function api_can_login_as($loginAsUserId, $userId = null)
         return false;
     }
 
-    return \Chamilo\CoreBundle\Framework\Container::getLoginAsAuthorizationChecker()
+    return \LiveLMS\CoreBundle\Framework\Container::getLoginAsAuthorizationChecker()
         ->canLoginAs($impersonator, $target);
 }
 
@@ -7218,34 +7218,6 @@ function api_get_supported_image_extensions($supportVectors = true)
     return $supportedImageExtensions;
 }
 
-/**
- * This setting changes the registration status for the campus.
- *
- * @author Patrick Cool <patrick.cool@UGent.be>, Ghent University
- *
- * @version August 2006
- *
- * @param bool $listCampus Whether we authorize
- *
- * @todo the $_settings should be reloaded here. => write api function for this and use this in global.inc.php also.
- */
-function api_register_campus($listCampus = true)
-{
-    $variables = ['registered'];
-    if (!$listCampus) {
-        $variables[] = 'donotlistcampus';
-    }
-    foreach ($variables as $variable) {
-        Container::getEntityManager()->createQueryBuilder()
-            ->update(SettingsCurrent::class, 's')
-            ->set('s.selectedValue', "'true'")
-            ->where('s.variable = :variable')
-            ->setParameter('variable', $variable)
-            ->getQuery()
-            ->execute()
-        ;
-    }
-}
 
 /**
  * Check whether the user type should be exclude.
@@ -7312,7 +7284,7 @@ function api_get_users_status_ignored_in_reports($format = 'array')
  */
 function api_set_site_use_cookie_warning_cookie()
 {
-    setcookie('ChamiloUsesCookies', 'ok', time() + 31556926);
+    setcookie('LiveLMSUsesCookies', 'ok', time() + 31556926);
 }
 
 /**
@@ -7322,7 +7294,7 @@ function api_set_site_use_cookie_warning_cookie()
  */
 function api_site_use_cookie_warning_cookie_exist()
 {
-    return isset($_COOKIE['ChamiloUsesCookies']);
+    return isset($_COOKIE['LiveLMSUsesCookies']);
 }
 
 /**
@@ -7789,7 +7761,7 @@ function api_get_glossary_auto_snippet(?int $courseId, ?int $sessionId, ?int $re
 
     return '
         <script>
-          window.chamiloGlossaryConfig = {
+          window.livelmsGlossaryConfig = {
             courseId: ' . $course . ',
             sessionId: ' . $session . ',
             resourceNodeParentId: ' . $parent . ',
@@ -7972,11 +7944,11 @@ function api_get_video_context_menu_hidden_script(): string
     return <<<HTML
     <script>
     (function () {
-        if (window.chamiloVideoContextMenuHiddenInitialized) {
+        if (window.livelmsVideoContextMenuHiddenInitialized) {
             return;
         }
 
-        window.chamiloVideoContextMenuHiddenInitialized = true;
+        window.livelmsVideoContextMenuHiddenInitialized = true;
 
         document.addEventListener('contextmenu', function (event) {
             var target = event.target;

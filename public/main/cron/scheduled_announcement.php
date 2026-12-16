@@ -3,8 +3,8 @@
 declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Announcement\RelativeSessionAnnouncementService;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

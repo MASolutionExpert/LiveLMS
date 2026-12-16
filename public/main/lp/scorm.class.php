@@ -2,13 +2,13 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\LearningPathCreatedEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\LearningPathCreatedEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
 use PhpZip\ZipFile;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\FlockStore;
@@ -342,7 +342,7 @@ class scorm extends learnpath
                 $max_score = (int) $item['max_score'];
                 if (0 === $max_score) {
                     // If max score is not set The use_max_score parameter
-                    // is check in order to use 100 (chamilo style) or '' (strict scorm)
+                    // is check in order to use 100 (LiveLMS style) or '' (strict scorm)
                     $max_score = 'NULL';
                     if ($userMaxScore) {
                         $max_score = 100;
@@ -391,7 +391,7 @@ class scorm extends learnpath
 
                 // Code for indexing, now only index specific fields like terms and the title.
                 /*if (!empty($_POST['index_document'])) {
-                 * $di = new ChamiloIndexer();
+                 * $di = new LiveLMSIndexer();
                  * isset($_POST['language']) ? $lang = Database::escape_string($_POST['language']) : $lang = 'english';
                  * $di->connectDb(null, null, $lang);
                  * $ic_slide = new IndexableChunk();
@@ -468,7 +468,7 @@ class scorm extends learnpath
     }
 
     /**
-     * Imports a zip file into the Chamilo structure.
+     * Imports a zip file into the LiveLMS structure.
      *
      * If $currentDir is provided (absolute path or repository-relative folder that
      * actually contains imsmanifest.xml), it will be used to set $this->current_dir.
@@ -815,7 +815,7 @@ class scorm extends learnpath
             $lpIdForLock = (int) ($lpToCheck->getIid() ?? 0);
 
             $lock = (new LockFactory(new FlockStore(sys_get_temp_dir())))
-                ->createLock('chamilo_scorm_replace_'.$lpIdForLock, ttl: 60)
+                ->createLock('livelms_scorm_replace_'.$lpIdForLock, ttl: 60)
             ;
 
             if (!$lock->acquire()) {

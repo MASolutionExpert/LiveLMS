@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMSSession as Session;
 use Stripe\Stripe;
 
 /**
@@ -603,7 +603,7 @@ switch ($serviceSale['payment_type']) {
                 }
 
                 Stripe::setApiKey($stripeSecretKey);
-                Stripe::setAppInfo('ChamiloBuyCoursesPlugin');
+                Stripe::setAppInfo('LiveLMSBuyCoursesPlugin');
 
                 $storedCheckoutSessionId = trim((string) ($serviceSale['gateway_checkout_session_id'] ?? ''));
                 $checkoutAttemptSeed = 'initial';
@@ -995,7 +995,7 @@ switch ($serviceSale['payment_type']) {
                 echo '<input type="hidden" name="Exponente" value="'.$cecabankParams['exponent'].'" />';
                 echo '<input type="hidden" name="Pago_soportado" value="'.$cecabankParams['supported_payment'].'" />';
                 echo '</form>';
-                echo '<script>document.tpv_chamilo.submit();</script>';
+                echo '<script>document.tpv_livelms.submit();</script>';
 
                 exit;
             }

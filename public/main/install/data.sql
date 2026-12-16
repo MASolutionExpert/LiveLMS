@@ -137,7 +137,7 @@ INSERT INTO system_template (title, comment, image, content) VALUES
             </h1>
         </td>
         <td style="width: 50%;">
-            <img style="width: 100px; height: 100px;" alt="Chamilo logo" src="{COURSE_DIR}images/logo_chamilo.png">
+            <img style="width: 100px; height: 100px;" alt="LiveLMS logo" src="{COURSE_DIR}images/logo_livelms.svg">
         </td>
     </tr>
     </tbody>

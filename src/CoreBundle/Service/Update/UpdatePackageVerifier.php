@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\Dto\UpdatePackageVerificationResult;
-use Chamilo\CoreBundle\Service\Update\Signature\MinisignSignatureVerifier;
-use Chamilo\CoreBundle\Service\Update\Signature\UpdateSignatureVerifierInterface;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdatePackageVerificationResult;
+use LiveLMS\CoreBundle\Service\Update\Signature\MinisignSignatureVerifier;
+use LiveLMS\CoreBundle\Service\Update\Signature\UpdateSignatureVerifierInterface;
 use RuntimeException;
 
 final readonly class UpdatePackageVerifier

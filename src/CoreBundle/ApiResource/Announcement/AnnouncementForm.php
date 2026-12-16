@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Announcement;
+namespace LiveLMS\CoreBundle\ApiResource\Announcement;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -14,9 +14,9 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Announcement\AnnouncementFormProcessor;
-use Chamilo\CoreBundle\State\Announcement\AnnouncementFormProvider;
 use DateTime;
+use LiveLMS\CoreBundle\State\Announcement\AnnouncementFormProcessor;
+use LiveLMS\CoreBundle\State\Announcement\AnnouncementFormProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

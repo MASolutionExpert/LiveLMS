@@ -6,7 +6,7 @@
  * Responses to AJAX calls.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../global.inc.php';
 

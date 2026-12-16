@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Controller;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Controller;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log;
-use ChamiloSession;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log;
+use LiveLMSSession;
 use Exercise;
 use ExerciseFocusedPlugin;
 use Security;
@@ -38,7 +38,7 @@ class LogController extends BaseController
         $action = $this->request->query->get('action');
         $levelId = $this->request->query->getInt('level_id');
 
-        $exeId = (int) ChamiloSession::read('exe_id');
+        $exeId = (int) LiveLMSSession::read('exe_id');
 
         if (!in_array($action, self::VALID_ACTIONS)) {
             throw new AccessDeniedHttpException('action invalid');

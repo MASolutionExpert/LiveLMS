@@ -167,7 +167,7 @@ Feature: Session access
   # Round 4: reverted THIS scenario specifically back to a text assertion
   # ("Session not found"), reasoning that an unresolvable session id hits
   # CidReqListener's NotFoundHttpException branch, not AccessDeniedHttpException
-  # — verified true LOCALLY against playwright.chamilo.net at the time, but
+  # — verified true LOCALLY against playwright.livelms.local at the time, but
   # that local instance had already accumulated stale course access for
   # ywarnier on TEMPPRIVATE from many earlier repeated test runs, which a
   # genuinely fresh install never has. A real fresh-CI run disproved it

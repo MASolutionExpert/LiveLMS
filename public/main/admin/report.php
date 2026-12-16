@@ -281,21 +281,21 @@ function isExerciseInCourseContext(int $courseId, int $sessionId, int $exerciseI
     }
 
     $entityManager = Database::getManager();
-    $course = $entityManager->find(\Chamilo\CoreBundle\Entity\Course::class, $courseId);
-    if (!$course instanceof \Chamilo\CoreBundle\Entity\Course) {
+    $course = $entityManager->find(\LiveLMS\CoreBundle\Entity\Course::class, $courseId);
+    if (!$course instanceof \LiveLMS\CoreBundle\Entity\Course) {
         return false;
     }
 
     $session = null;
     if ($sessionId > 0) {
-        $session = $entityManager->find(\Chamilo\CoreBundle\Entity\Session::class, $sessionId);
-        if (!$session instanceof \Chamilo\CoreBundle\Entity\Session) {
+        $session = $entityManager->find(\LiveLMS\CoreBundle\Entity\Session::class, $sessionId);
+        if (!$session instanceof \LiveLMS\CoreBundle\Entity\Session) {
             return false;
         }
     }
 
-    $repository = $entityManager->getRepository(\Chamilo\CourseBundle\Entity\CQuiz::class);
-    if (!$repository instanceof \Chamilo\CourseBundle\Repository\CQuizRepository) {
+    $repository = $entityManager->getRepository(\LiveLMS\CourseBundle\Entity\CQuiz::class);
+    if (!$repository instanceof \LiveLMS\CourseBundle\Repository\CQuizRepository) {
         return false;
     }
 
@@ -316,7 +316,7 @@ function isExerciseInCourseContext(int $courseId, int $sessionId, int $exerciseI
         ->getQuery()
         ->getOneOrNullResult();
 
-    return $exercise instanceof \Chamilo\CourseBundle\Entity\CQuiz;
+    return $exercise instanceof \LiveLMS\CourseBundle\Entity\CQuiz;
 }
 
 function isLearningPathInCourseContext(int $courseId, int $sessionId, int $learningPathId): bool
@@ -326,21 +326,21 @@ function isLearningPathInCourseContext(int $courseId, int $sessionId, int $learn
     }
 
     $entityManager = Database::getManager();
-    $course = $entityManager->find(\Chamilo\CoreBundle\Entity\Course::class, $courseId);
-    if (!$course instanceof \Chamilo\CoreBundle\Entity\Course) {
+    $course = $entityManager->find(\LiveLMS\CoreBundle\Entity\Course::class, $courseId);
+    if (!$course instanceof \LiveLMS\CoreBundle\Entity\Course) {
         return false;
     }
 
     $session = null;
     if ($sessionId > 0) {
-        $session = $entityManager->find(\Chamilo\CoreBundle\Entity\Session::class, $sessionId);
-        if (!$session instanceof \Chamilo\CoreBundle\Entity\Session) {
+        $session = $entityManager->find(\LiveLMS\CoreBundle\Entity\Session::class, $sessionId);
+        if (!$session instanceof \LiveLMS\CoreBundle\Entity\Session) {
             return false;
         }
     }
 
-    $repository = $entityManager->getRepository(\Chamilo\CourseBundle\Entity\CLp::class);
-    if (!$repository instanceof \Chamilo\CourseBundle\Repository\CLpRepository) {
+    $repository = $entityManager->getRepository(\LiveLMS\CourseBundle\Entity\CLp::class);
+    if (!$repository instanceof \LiveLMS\CourseBundle\Repository\CLpRepository) {
         return false;
     }
 
@@ -352,7 +352,7 @@ function isLearningPathInCourseContext(int $courseId, int $sessionId, int $learn
         ->getQuery()
         ->getOneOrNullResult();
 
-    return $learningPath instanceof \Chamilo\CourseBundle\Entity\CLp;
+    return $learningPath instanceof \LiveLMS\CourseBundle\Entity\CLp;
 }
 
 function isAttemptInExerciseContext(
@@ -366,10 +366,10 @@ function isAttemptInExerciseContext(
     }
 
     $attempt = Database::getManager()
-        ->getRepository(\Chamilo\CoreBundle\Entity\TrackEExercise::class)
+        ->getRepository(\LiveLMS\CoreBundle\Entity\TrackEExercise::class)
         ->find($attemptId);
 
-    if (!$attempt instanceof \Chamilo\CoreBundle\Entity\TrackEExercise) {
+    if (!$attempt instanceof \LiveLMS\CoreBundle\Entity\TrackEExercise) {
         return false;
     }
 

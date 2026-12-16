@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Schema;
+namespace LiveLMS\CourseBundle\Schema;
 
-use Chamilo\CourseBundle\Settings\ServiceRegistry;
+use LiveLMS\CourseBundle\Settings\ServiceRegistry;
 
 class SchemaRegistry extends ServiceRegistry {}

@@ -4,13 +4,8 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use CourseCategory;
 use CoursesAndSessionsCatalog;
 use Database;
@@ -18,6 +13,11 @@ use Doctrine\DBAL\Connection;
 use ExtraField;
 use FormValidator;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -34,7 +34,7 @@ use const E_WARNING;
  */
 final class CoursesCatalogExtraFieldsSearchTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const CAT = 'CX16A';
 
@@ -297,7 +297,7 @@ final class CoursesCatalogExtraFieldsSearchTest extends KernelTestCase
         self::getContainer()->get(SettingsManager::class)->updateSetting('catalog.course_catalog_hide_private', 'false');
         $this->conn()->executeStatement('DELETE FROM course_rel_category');
         $user = $this->createUser('cx16_u'.$this->seq);
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
 
         $this->conn()->executeStatement('INSERT INTO course_category (code, title, tree_pos, children_count) VALUES (?, ?, 0, 0)', [self::CAT, 'cx16']);
         $category = (int) $this->conn()->lastInsertId();

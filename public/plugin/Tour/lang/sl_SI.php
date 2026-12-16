@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Ogled';
-$strings['plugin_comment'] = 'Ta vtičnik kaže ljudem, kako uporabljati vaš Chamilo LMS. Aktivirati morate eno regijo (npr. "header-right"), da se prikaže gumb za zagon ogleda.';
+$strings['plugin_comment'] = 'Ta vtičnik kaže ljudem, kako uporabljati vaš LiveLMS LMS. Aktivirati morate eno regijo (npr. "header-right"), da se prikaže gumb za zagon ogleda.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Prikaži ogled';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Zaženi ogled';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Dobrodošli v <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Dobrodošli v <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Menijska vrstica s povezavami do glavnih razdelkov portala';
 $strings['TheRightPanelStep'] = 'Bočni panel';
 $strings['TheUserImageBlock'] = 'Vaša profilna fotografija';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Za omogočanje plošč nadzorne plošče morate najprej aktivirati možne plošče v administratorskem razdelku za vtičnike, nato se vrnite sem in izberite, katere plošče *vi* želite videti na svoji nadzorni plošči.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administratorski panel vam omogoča upravljanje vseh virov v vašem Chamilo portalu.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administratorski panel vam omogoča upravljanje vseh virov v vašem LiveLMS portalu.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Blok uporabnikov vam omogoča upravljanje vsega, kar je povezano z uporabniki.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Blok tečajev vam daje dostop do ustvarjanja, urejanja tečajev itd. Drugi bloki so namenjeni tudi specifičnim namenom.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Ta blok omogoča dostop do funkcij uprav
 $strings['tour_admin_security_title'] = 'Varnost';
 $strings['tour_admin_security_content'] = 'Uporabite to področje za pregled poskusov prijave, poročil, povezanih z varnostjo, in dodatnih varnostnih orodij, na voljo na platformi.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Ta blok zagotavlja uradne reference Chamilo, uporabniške vodnike, forume, vire za namestitev in povezave do ponudnikov storitev ter informacije o projektu.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Ta blok zagotavlja uradne reference LiveLMS, uporabniške vodnike, forume, vire za namestitev in povezave do ponudnikov storitev ter informacije o projektu.';
 
 $strings['tour_admin_health_check_title'] = 'Preverjanje zdravja';
 $strings['tour_admin_health_check_content'] = 'To področje vam pomaga pregledati tehnično zdravje platforme z navedbo preverjanj okolja, zapisljivih poti in pomembnih opozoril za namestitev.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Preverjanje različice';
 $strings['tour_admin_version_check_content'] = 'Uporabite ta blok za registracijo vašega portala in omogočanje funkcij preverjanja različice ter možnosti javnega seznama platform.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesionalna podpora';
-$strings['tour_admin_professional_support_content'] = 'Ta blok pojasnjuje, kako stopiti v stik z uradnimi ponudniki Chamilo za svetovanje, gostovanje, usposabljanje in podporo za prilagojen razvoj.';
+$strings['tour_admin_professional_support_content'] = 'Ta blok pojasnjuje, kako stopiti v stik z uradnimi ponudniki LiveLMS za svetovanje, gostovanje, usposabljanje in podporo za prilagojen razvoj.';
 
-$strings['tour_admin_news_title'] = 'Novice iz Chamilo';
-$strings['tour_admin_news_content'] = 'Ta razdelek prikazuje nedavne novice in obvestila iz projekta Chamilo.';
+$strings['tour_admin_news_title'] = 'Novice iz LiveLMS';
+$strings['tour_admin_news_content'] = 'Ta razdelek prikazuje nedavne novice in obvestila iz projekta LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logotip platforme';
 $strings['tour_home_topbar_logo_content'] = 'Ta logotip vas vrne na začetno stran platforme.';

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Builder;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Builder;
 
 final class Cc13Capabilities
 {

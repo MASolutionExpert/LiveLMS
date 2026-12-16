@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\Routing\RouterInterface;
 
 /**
@@ -73,7 +73,7 @@ final class LoginRedirectResolver
             $key = array_keys($personalCourseList);
 
             return $this->router->generate(
-                'chamilo_core_course_home',
+                'livelms_core_course_home',
                 [
                     'cid' => $personalCourseList[$key[0]]['cid'],
                     'sid' => $personalCourseList[$key[0]]['sid'] ?? 0,
@@ -85,7 +85,7 @@ final class LoginRedirectResolver
             $key = array_keys($personalCourseList);
 
             return $this->router->generate(
-                'chamilo_core_course_home',
+                'livelms_core_course_home',
                 [
                     'cid' => $personalCourseList[$key[0]]['cid'],
                     'sid' => 0,

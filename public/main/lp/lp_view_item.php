@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
- * This is a learning path creation and player tool in Chamilo - previously learnpath_handler.php.
+ * This is a learning path creation and player tool in LiveLMS - previously learnpath_handler.php.
  *
  * @author Patrick Cool
  * @author Denes Nagy

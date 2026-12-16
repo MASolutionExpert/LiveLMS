@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container as ChamiloContainer;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Framework\Container as LiveLMSContainer;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -153,8 +153,8 @@ final readonly class MaintenanceModeEventSubscriber implements EventSubscriberIn
         try {
             $container = $kernel->getContainer();
 
-            ChamiloContainer::setContainer($container);
-            ChamiloContainer::setLegacyServices($container);
+            LiveLMSContainer::setContainer($container);
+            LiveLMSContainer::setLegacyServices($container);
         } catch (\Throwable) {
             // Keep the request flow unchanged if legacy services are not ready yet.
         }

@@ -1,11 +1,11 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMSSession as Session;
 
 /**
  * Code.
@@ -82,7 +82,7 @@ function return_logo($theme = '', $responsive = true)
         $class = '';
     }
 
-    return ChamiloHelper::getPlatformLogo(
+    return LiveLMSHelper::getPlatformLogo(
         $theme,
         [
             'title' => $siteName,

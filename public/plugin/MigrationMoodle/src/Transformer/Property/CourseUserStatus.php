@@ -1,13 +1,13 @@
 <?php
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
 
 /**
  * Class CourseUserStatus.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class CourseUserStatus implements TransformPropertyInterface
 {

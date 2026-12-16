@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\Exercise\Qti2MediaArchive;
-use Chamilo\CoreBundle\Service\Exercise\Qti2QuestionImageMedia;
-use Chamilo\CourseBundle\Repository\CQuizQuestionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2MediaArchive;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2QuestionImageMedia;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RequestStack;
 use ZipArchive;

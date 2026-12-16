@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\Zoom\API;
+namespace LiveLMS\PluginBundle\Zoom\API;
 
 /**
  * Class ParticipantListItem. Item in a list of past meeting instance participants.

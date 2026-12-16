@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use SurveyManager;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class SurveyAccessControlTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -151,15 +151,15 @@ final class SurveyAccessControlTest extends KernelTestCase
         $this->publish($mine, 1);
         $theirs = $this->survey();
         $this->publish($theirs, 2);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('sid', 0);
 
         try {
             $this->assertTrue(SurveyManager::surveyBelongsToCurrentCourse($mine));
             $this->assertFalse(SurveyManager::surveyBelongsToCurrentCourse($theirs), 'a survey of course 2 is out of reach of course 1');
             $this->assertFalse(SurveyManager::surveyBelongsToCurrentCourse(999999999));
         } finally {
-            ChamiloSession::erase('_real_cid');
+            LiveLMSSession::erase('_real_cid');
         }
     }
 

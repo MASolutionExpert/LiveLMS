@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
  * get_directory() and getDirectoryRender() of the CStudio plugin: the directory of the course a learning path is
@@ -19,7 +19,7 @@ use Chamilo\Tests\ChamiloTestTrait;
  */
 final class CStudioLpDirectoryTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -30,7 +30,7 @@ final class CStudioLpDirectoryTest extends AbstractApiTest
 
         require_once api_get_path(SYS_PLUGIN_PATH).'CStudio/ajax/inc/functions.php';
 
-        // The file the plugin pages load (a shim over dal.chamilo_object.php since there is one implementation).
+        // The file the plugin pages load (a shim over dal.livelms_object.php since there is one implementation).
         require_once api_get_path(SYS_PLUGIN_PATH).'CStudio/0_dal/dal.chamidoc_object.php';
     }
 

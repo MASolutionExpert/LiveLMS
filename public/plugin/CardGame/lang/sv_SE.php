@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Daglig samlarbildsvidget för autentiserade använ
 
 
 $strings['cardGameTitle'] = 'Kortspel';
-$strings['openDeckCardGame'] = 'Du har vunnit ett Chamilo-kort. Avslöja dagens bit för att upptäcka det.';
+$strings['openDeckCardGame'] = 'Du har vunnit ett LiveLMS-kort. Avslöja dagens bit för att upptäcka det.';
 $strings['engageDeckCardGame'] = 'Kom tillbaka varje dag för att avslöja en ny bit.';
 $strings['cardgameloose'] = 'Den biten har redan avslöjats. Kom tillbaka imorgon för ett nytt försök.';
 $strings['revealPieceCardGame'] = 'Avslöja dagens bit';

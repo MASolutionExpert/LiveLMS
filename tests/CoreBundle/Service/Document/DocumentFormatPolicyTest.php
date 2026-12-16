@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\Document;
+namespace LiveLMS\Tests\CoreBundle\Service\Document;
 
-use Chamilo\CoreBundle\Service\Document\DocumentFormatPolicy;
+use LiveLMS\CoreBundle\Service\Document\DocumentFormatPolicy;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

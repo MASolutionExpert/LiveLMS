@@ -6,10 +6,10 @@
  * @author Mustapha Alouani
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\LdapAuthenticatorHelper;
-use Chamilo\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LdapAuthenticatorHelper;
+use LiveLMS\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
 use Symfony\Component\Ldap\Security\LdapUserProvider;
 
 $cidReset = true;

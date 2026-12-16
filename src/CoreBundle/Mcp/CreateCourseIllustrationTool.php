@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\Service\Ai\GeneratedMediaStorageService;
-use Chamilo\CoreBundle\Service\Mcp\McpAiImageGenerator;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Service\Ai\GeneratedMediaStorageService;
+use LiveLMS\CoreBundle\Service\Mcp\McpAiImageGenerator;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use Mcp\Server\RequestContext;
@@ -89,7 +89,7 @@ final readonly class CreateCourseIllustrationTool
         ) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable) {
-            throw new ToolCallException('The illustration could not be created because of an unexpected server error. Check the Chamilo log for technical details.');
+            throw new ToolCallException('The illustration could not be created because of an unexpected server error. Check the LiveLMS log for technical details.');
         }
     }
 
@@ -133,12 +133,12 @@ final readonly class CreateCourseIllustrationTool
 
         $user = $this->security->getUser();
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (null === $accessUrl) {
-            throw new RuntimeException('The current Chamilo access URL could not be resolved.');
+            throw new RuntimeException('The current LiveLMS access URL could not be resolved.');
         }
 
         $course = $this->courseRelUserRepository
@@ -196,7 +196,7 @@ final readonly class CreateCourseIllustrationTool
         $resourceNodeId = (int) ($resourceNode?->getId() ?? 0);
 
         if ($documentId <= 0 || $resourceNodeId <= 0) {
-            throw new RuntimeException('Chamilo created an incomplete illustration resource.');
+            throw new RuntimeException('LiveLMS created an incomplete illustration resource.');
         }
 
         $resourceFile = $resourceNode?->getFirstResourceFile();

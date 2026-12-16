@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\CourseDeletedEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CourseBundle\Entity\CShortcut;
-use Chamilo\PluginBundle\EmbedRegistry\Entity\Embed;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\CourseDeletedEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CourseBundle\Entity\CShortcut;
+use LiveLMS\PluginBundle\EmbedRegistry\Entity\Embed;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class EmbedRegistryCourseDeletedEventSubscriber implements EventSubscriberInterface

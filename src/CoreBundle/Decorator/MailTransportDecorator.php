@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Decorator;
+namespace LiveLMS\CoreBundle\Decorator;
 
-use Chamilo\CoreBundle\Service\Mailer\MassMailingTransportSelector;
 use Exception;
+use LiveLMS\CoreBundle\Service\Mailer\MassMailingTransportSelector;
 use SensitiveParameter;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;

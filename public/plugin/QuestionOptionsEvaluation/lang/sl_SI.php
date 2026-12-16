@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Uspehi - Neuspehi / 3';
 $strings['QuestionsEvaluated'] = 'Ocenjena vprašanja';
 $strings['RecalculateQuestionScores'] = 'Ponovno izračunaj rezultate vprašanja';
 $strings['FormulaSavedForExerciseX'] = 'Formula shranjena za vajo „%s“.';
-$strings['NoFormulaHelp'] = 'Ohrani privzeto vedenje ocenjevanja Chamilo za ta test.';
+$strings['NoFormulaHelp'] = 'Ohrani privzeto vedenje ocenjevanja LiveLMS za ta test.';
 $strings['enable'] = 'Omogoči';

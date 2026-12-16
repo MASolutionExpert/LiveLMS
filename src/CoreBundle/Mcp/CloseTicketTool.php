@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Mcp\McpTicketService;
-use Chamilo\CoreBundle\Service\Ticket\TicketWorkflowService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Mcp\McpTicketService;
+use LiveLMS\CoreBundle\Service\Ticket\TicketWorkflowService;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -27,7 +27,7 @@ final readonly class CloseTicketTool
      */
     #[McpTool(
         name: 'close_ticket',
-        description: 'Close a support ticket on the current Chamilo portal. Only available to administrators who manage this portal. Calling this on an already-closed ticket is a no-op.',
+        description: 'Close a support ticket on the current LiveLMS portal. Only available to administrators who manage this portal. Calling this on an already-closed ticket is a no-op.',
     )]
     public function closeTicket(int $ticketId): array
     {
@@ -45,7 +45,7 @@ final readonly class CloseTicketTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The ticket could not be closed because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The ticket could not be closed because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

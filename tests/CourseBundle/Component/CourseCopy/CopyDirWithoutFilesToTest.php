@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
 use FilesystemIterator;
 use PHPUnit\Framework\TestCase;
@@ -26,7 +26,7 @@ final class CopyDirWithoutFilesToTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->work = sys_get_temp_dir().'/chamilo_copy_dirs_'.bin2hex(random_bytes(4));
+        $this->work = sys_get_temp_dir().'/livelms_copy_dirs_'.bin2hex(random_bytes(4));
         mkdir($this->work, 0775, true);
     }
 

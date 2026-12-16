@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
 
 final class ExerciseRegressionFixtureQuestionFactory
 {
@@ -87,7 +87,7 @@ final class ExerciseRegressionFixtureQuestionFactory
 
     /**
      * Standard-feedback exercise types. Hotspot delineation is excluded
-     * because Chamilo only allows it in immediate-feedback adaptive exercises.
+     * because LiveLMS only allows it in immediate-feedback adaptive exercises.
      *
      * @return list<int>
      */
@@ -127,7 +127,7 @@ final class ExerciseRegressionFixtureQuestionFactory
         $data = new ExerciseQuestionEditor();
         $data->type = $type;
         $data->title = \sprintf('[QA T%02d] %s', $type, $this->label($type));
-        $data->description = '<p>Deterministic MCP regression fixture for Chamilo Exercises.</p>';
+        $data->description = '<p>Deterministic MCP regression fixture for LiveLMS Exercises.</p>';
         $data->feedback = '<p>Regression fixture feedback.</p>';
         $data->score = 10.0;
         $data->globalScore = 10.0;
@@ -257,14 +257,14 @@ final class ExerciseRegressionFixtureQuestionFactory
             case self::ANNOTATION:
                 $data->description = '<p>Annotate the supplied regression image.</p>';
                 $data->annotationImageData = $this->imageDataUri();
-                $data->annotationImageName = 'chamilo-regression-annotation.png';
+                $data->annotationImageName = 'livelms-regression-annotation.png';
                 $data->annotationImageMimeType = 'image/png';
 
                 break;
 
             case self::READING_COMPREHENSION:
-                $data->title = '[QA T21] What is Chamilo?';
-                $data->description = '<p>Chamilo is an open-source learning management system. Read this passage before continuing.</p>';
+                $data->title = '[QA T21] What is LiveLMS?';
+                $data->description = '<p>LiveLMS is an open-source learning management system. Read this passage before continuing.</p>';
                 $data->answers = $this->choiceAnswers(
                     [
                         'An open-source learning management system',
@@ -318,7 +318,7 @@ final class ExerciseRegressionFixtureQuestionFactory
 
             case self::ANSWER_IN_OFFICE_DOC:
                 $data->description = '<p>Edit the Office document and submit it as the answer.</p>';
-                $data->onlyofficeTemplateName = 'chamilo-regression-answer.docx';
+                $data->onlyofficeTemplateName = 'livelms-regression-answer.docx';
                 $data->onlyofficeTemplateMimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
                 $data->onlyofficeTemplateData = 'data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,'.$this->officeTemplateBase64();
 
@@ -428,7 +428,7 @@ final class ExerciseRegressionFixtureQuestionFactory
     private function configureHotspot(ExerciseQuestionEditor $data, bool $combination, bool $delineation): void
     {
         $data->hotspotImageData = $this->imageDataUri();
-        $data->hotspotImageName = 'chamilo-regression-hotspot.png';
+        $data->hotspotImageName = 'livelms-regression-hotspot.png';
         $data->hotspotImageMimeType = 'image/png';
         $data->score = $combination ? 0.0 : 10.0;
         $data->globalScore = $combination ? 10.0 : 0.0;

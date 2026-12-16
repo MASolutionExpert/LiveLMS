@@ -5,7 +5,7 @@ import IconField from "primevue/iconfield"
 import InputIcon from "primevue/inputicon"
 import InputText from "primevue/inputtext"
 
-import { chamiloIconToClass } from "./ChamiloIcons"
+import { livelmsIconToClass } from "./LiveLMSIcons"
 
 const modelValue = defineModel({
   type: String,
@@ -16,7 +16,7 @@ const { t } = useI18n()
 
 <template>
   <IconField icon-position="left">
-    <InputIcon :class="chamiloIconToClass['search']" />
+    <InputIcon :class="livelmsIconToClass['search']" />
     <InputText
       v-model="modelValue"
       :placeholder="t('Search')"

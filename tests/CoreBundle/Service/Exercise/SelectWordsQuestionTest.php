@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
-use Chamilo\CoreBundle\Service\Exercise\SelectWordsQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
+use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Storage\Factory;
+namespace LiveLMS\CoreBundle\Storage\Factory;
 
 use Aws\S3\S3Client;
 

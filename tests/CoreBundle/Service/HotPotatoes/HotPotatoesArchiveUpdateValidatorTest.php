@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveUpdateValidator;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveUpdateValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

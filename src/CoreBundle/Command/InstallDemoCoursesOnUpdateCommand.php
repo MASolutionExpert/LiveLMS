@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\Concerns\WebServerUserWarningTrait;
-use Chamilo\CoreBundle\DataFixtures\DemoCoursesFixtures;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Command\Concerns\WebServerUserWarningTrait;
+use LiveLMS\CoreBundle\DataFixtures\DemoCoursesFixtures;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -20,8 +20,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:install-demo-courses-on-update',
-    description: 'Install missing bundled demo courses as private courses after a Chamilo update. Run it as the web server "user".',
+    name: 'livelms:install-demo-courses-on-update',
+    description: 'Install missing bundled demo courses as private courses after a LiveLMS update. Run it as the web server "user".',
 )]
 final class InstallDemoCoursesOnUpdateCommand extends Command
 {
@@ -39,7 +39,7 @@ final class InstallDemoCoursesOnUpdateCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
-        $this->warnIfNotWebServerUser($io, $this->projectDir, 'chamilo:install-demo-courses-on-update');
+        $this->warnIfNotWebServerUser($io, $this->projectDir, 'livelms:install-demo-courses-on-update');
         $admin = $this->findAdministrator();
 
         if (!$admin instanceof User) {

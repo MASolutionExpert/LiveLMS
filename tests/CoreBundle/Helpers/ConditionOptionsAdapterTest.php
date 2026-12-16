@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\ConditionOptionsAdapter;
 use Doctrine\DBAL\Connection;
-use Chamilo\Tests\Support\PostgreSqlTestConnectionTrait;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Helpers\ConditionOptionsAdapter;
+use LiveLMS\Tests\Support\PostgreSqlTestConnectionTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

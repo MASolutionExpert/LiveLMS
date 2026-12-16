@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 /**
  * QuickForm rule to check a date
- * @package chamilo.include
+ * @package livelms.include
  */
 class Html_Quickform_Rule_Date extends HTML_QuickForm_Rule
 {

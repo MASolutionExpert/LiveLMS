@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\SocialPost;
+use LiveLMS\CoreBundle\Entity\SocialPost;
 
 class LikeSocialPostController extends AbstractFeedbackSocialPostController
 {

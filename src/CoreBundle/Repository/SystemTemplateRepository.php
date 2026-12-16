@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\SystemTemplate;
-use Chamilo\CoreBundle\Entity\SystemTemplatePortal;
-use Chamilo\CoreBundle\Helpers\SystemTemplatePortalContext;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\SystemTemplate;
+use LiveLMS\CoreBundle\Entity\SystemTemplatePortal;
+use LiveLMS\CoreBundle\Helpers\SystemTemplatePortalContext;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**

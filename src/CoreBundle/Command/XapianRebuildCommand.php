@@ -4,29 +4,29 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Component\LegacyCliBootstrapper;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\SearchEngineRef;
-use Chamilo\CoreBundle\Search\Xapian\CourseDescriptionXapianIndexer;
-use Chamilo\CoreBundle\Search\Xapian\DocumentXapianIndexer;
-use Chamilo\CoreBundle\Search\Xapian\LpXapianIndexer;
-use Chamilo\CoreBundle\Search\Xapian\QuestionXapianIndexer;
-use Chamilo\CoreBundle\Search\Xapian\QuizXapianIndexer;
-use Chamilo\CoreBundle\Search\Xapian\SearchIndexPathResolver;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\PostLoadEventArgs;
 use Doctrine\ORM\Events;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Component\LegacyCliBootstrapper;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\SearchEngineRef;
+use LiveLMS\CoreBundle\Search\Xapian\CourseDescriptionXapianIndexer;
+use LiveLMS\CoreBundle\Search\Xapian\DocumentXapianIndexer;
+use LiveLMS\CoreBundle\Search\Xapian\LpXapianIndexer;
+use LiveLMS\CoreBundle\Search\Xapian\QuestionXapianIndexer;
+use LiveLMS\CoreBundle\Search\Xapian\QuizXapianIndexer;
+use LiveLMS\CoreBundle\Search\Xapian\SearchIndexPathResolver;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -43,7 +43,7 @@ use const DIRECTORY_SEPARATOR;
 use const FILTER_VALIDATE_INT;
 
 #[AsCommand(
-    name: 'chamilo:search:xapian:rebuild',
+    name: 'livelms:search:xapian:rebuild',
     description: 'Rebuild the Xapian search index from existing course resources.',
 )]
 final class XapianRebuildCommand extends Command
@@ -74,15 +74,15 @@ final class XapianRebuildCommand extends Command
             ->addOption('batch-size', null, InputOption::VALUE_REQUIRED, 'Number of resources indexed per database transaction (each batch is committed on its own).', self::DEFAULT_BATCH_SIZE)
             ->setHelp(
                 <<<'HELP'
-Rebuilds Chamilo's Xapian index from existing resources.
+Rebuilds LiveLMS's Xapian index from existing resources.
 
 The command is read-only by default:
 
-  php bin/console chamilo:search:xapian:rebuild --dry-run
+  php bin/console livelms:search:xapian:rebuild --dry-run
 
 To rebuild the index:
 
-  php bin/console chamilo:search:xapian:rebuild --force
+  php bin/console livelms:search:xapian:rebuild --force
 
 Operational notes:
   - run it during a maintenance window;

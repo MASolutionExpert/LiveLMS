@@ -192,8 +192,8 @@
         formData.append('iddoc', blobImgIdDoc, 'iddoc.jpg');
         formData.append('learner', blobImgLearner, 'learner.jpg');
         formData.append('exercise_id', exerciseId);
-        formData.append('cid', window.chamiloCidReq.course.id)
-        formData.append('sid', window.chamiloCidReq.session?.id)
+        formData.append('cid', window.livelmsCidReq.course.id)
+        formData.append('sid', window.livelmsCidReq.session?.id)
 
         return $.ajax({
             url: '/plugin/ExerciseMonitoring/pages/start.ajax.php',

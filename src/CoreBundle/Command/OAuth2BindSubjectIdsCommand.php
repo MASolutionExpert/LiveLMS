@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Helpers\FederatedIdentityHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\Authenticator\OAuth2\GenericAuthenticator;
 use Exception;
+use LiveLMS\CoreBundle\Helpers\FederatedIdentityHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\GenericAuthenticator;
 use SplFileObject;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -25,7 +25,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  * file exported from the provider, with one "username,subject id" row per account.
  */
 #[AsCommand(
-    name: 'chamilo:oauth2:bind-subject-ids',
+    name: 'livelms:oauth2:bind-subject-ids',
     description: 'Store the provider subject id of existing accounts from a CSV file (username,subject_id)',
 )]
 class OAuth2BindSubjectIdsCommand extends Command

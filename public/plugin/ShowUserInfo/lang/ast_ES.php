@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Amuesa un mensaxe de bienvenida col nome del usuar
 $strings['UserInformation'] = 'Información del usuariu';
 $strings['SignedInAs'] = 'Aniciu de sesión na plataforma';
 $strings['WelcomeUserX'] = 'Bienveníu, %s';
-$strings['WelcomeToChamiloUserX'] = '¡Bienveníu a Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = '¡Bienveníu a LiveLMS %s!';

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "37c7183827070171f989a1bf17f97ee0",
+    "content-hash": "57e905fd28ee7c58bd1077f2a1b16d4b",
     "packages": [
         {
             "name": "a2lix/auto-form-bundle",
@@ -1192,138 +1192,6 @@
             "time": "2025-07-11T12:33:22+00:00"
         },
         {
-            "name": "chamilo/google-map-form-type-bundle",
-            "version": "v1.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/chamilo/OhGoogleMapFormTypeBundle.git",
-                "reference": "78a409559e85e3adcd17a44e5fbdb3df5c8a9b66"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/chamilo/OhGoogleMapFormTypeBundle/zipball/78a409559e85e3adcd17a44e5fbdb3df5c8a9b66",
-                "reference": "78a409559e85e3adcd17a44e5fbdb3df5c8a9b66",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^5.4 || ^7.0 || ^8.0",
-                "symfony/asset": "~3.4|~4.0|~5.0|~6.0|~7.0",
-                "symfony/event-dispatcher": "~3.4|~4.0|~5.0|~6.0|~7.0",
-                "symfony/form": "~3.4|~4.0|~5.0|~6.0|~7.0"
-            },
-            "replace": {
-                "oh/google-map-form-type-bundle": "1.*"
-            },
-            "type": "symfony-bundle",
-            "autoload": {
-                "psr-4": {
-                    "Oh\\GoogleMapFormTypeBundle\\": ""
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ollie Harridge",
-                    "email": "code@oll.ie"
-                },
-                {
-                    "name": "Webber",
-                    "email": "webber.nl@gmail.com"
-                },
-                {
-                    "name": "Hector Escriche",
-                    "email": "krixer@gmail.com"
-                }
-            ],
-            "description": "Set latitude, longitude and address values on a form using Google Maps",
-            "homepage": "https://github.com/chamilo/OhGoogleMapFormTypeBundle",
-            "keywords": [
-                "form",
-                "google maps",
-                "symfony"
-            ],
-            "time": "2024-04-10T17:19:46+00:00"
-        },
-        {
-            "name": "chamilo/settings-bundle",
-            "version": "v1.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/chamilo/SyliusSettingsBundle.git",
-                "reference": "fb552c2c2ce5cb54bb2e3d1ebf0db6f6b28069ce"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/chamilo/SyliusSettingsBundle/zipball/fb552c2c2ce5cb54bb2e3d1ebf0db6f6b28069ce",
-                "reference": "fb552c2c2ce5cb54bb2e3d1ebf0db6f6b28069ce",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/doctrine-bundle": "^1.0|^2.0",
-                "doctrine/orm": "~2.5|^3.0",
-                "php": "^7.4 || ^8.0",
-                "symfony/config": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/dependency-injection": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/event-dispatcher": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/form": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/framework-bundle": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/options-resolver": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/twig-bridge": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/validator": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/yaml": "^4.0|^5.0|^6.0|^7.0"
-            },
-            "require-dev": {
-                "phpspec/phpspec": "^7.0",
-                "phpstan/phpstan": "^0.12",
-                "symplify/easy-coding-standard": "^9.0"
-            },
-            "type": "symfony-bundle",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.1-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Sylius\\Bundle\\SettingsBundle\\": "src/Bundle/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Paweł Jędrzejewski",
-                    "homepage": "http://pjedrzejewski.com"
-                },
-                {
-                    "name": "Sylius project",
-                    "homepage": "http://sylius.org"
-                },
-                {
-                    "name": "Community contributions",
-                    "homepage": "http://github.com/Sylius/Sylius/contributors"
-                }
-            ],
-            "description": "Settings system for Symfony applications, editable via web user interface.",
-            "homepage": "http://sylius.org",
-            "keywords": [
-                "Settings",
-                "config",
-                "configuration",
-                "ecommerce",
-                "shop",
-                "webshop"
-            ],
-            "support": {
-                "source": "https://github.com/chamilo/SyliusSettingsBundle/tree/v1.5.0"
-            },
-            "time": "2026-08-04T16:36:38+00:00"
-        },
-        {
             "name": "clue/graph",
             "version": "v0.9.3",
             "source": {
@@ -1669,29 +1537,29 @@
         },
         {
             "name": "doctrine/collections",
-            "version": "2.6.0",
+            "version": "3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/collections.git",
-                "reference": "7713da39d8e237f28411d6a616a3dce5e20d5de2"
+                "reference": "9cc6668eac8bea1b5f2f3d35e73b0e9370836d0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/collections/zipball/7713da39d8e237f28411d6a616a3dce5e20d5de2",
-                "reference": "7713da39d8e237f28411d6a616a3dce5e20d5de2",
+                "url": "https://api.github.com/repos/doctrine/collections/zipball/9cc6668eac8bea1b5f2f3d35e73b0e9370836d0c",
+                "reference": "9cc6668eac8bea1b5f2f3d35e73b0e9370836d0c",
                 "shasum": ""
             },
             "require": {
                 "doctrine/deprecations": "^1",
-                "php": "^8.1",
-                "symfony/polyfill-php84": "^1.30"
+                "php": "^8.4",
+                "symfony/polyfill-php86": "^1.36"
             },
             "require-dev": {
                 "doctrine/coding-standard": "^14",
                 "ext-json": "*",
                 "phpstan/phpstan": "^2.1.30",
                 "phpstan/phpstan-phpunit": "^2.0.7",
-                "phpunit/phpunit": "^10.5.58 || ^11.5.42 || ^12.4"
+                "phpunit/phpunit": "^12.4"
             },
             "type": "library",
             "autoload": {
@@ -1735,7 +1603,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/collections/issues",
-                "source": "https://github.com/doctrine/collections/tree/2.6.0"
+                "source": "https://github.com/doctrine/collections/tree/3.1.1"
             },
             "funding": [
                 {
@@ -1751,8 +1619,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-01-15T10:01:58+00:00",
-            "published-time": "2026-01-15T18:29:37+00:00"
+            "time": "2026-11-03T10:57:17+00:00",
+            "published-time": "2026-11-23T16:16:12+00:00"
         },
         {
             "name": "doctrine/data-fixtures",
@@ -2126,7 +1994,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-29T12:07:16+00:00"
+            "time": "2026-10-29T12:07:16+00:00",
+            "published-time": "2026-11-12T19:48:21+00:00"
         },
         {
             "name": "doctrine/doctrine-fixtures-bundle",
@@ -2493,35 +2362,34 @@
         },
         {
             "name": "doctrine/instantiator",
-            "version": "2.0.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/instantiator.git",
-                "reference": "c6222283fa3f4ac679f8b9ced9a4e23f163e80d0"
+                "reference": "bf3870fbe25c1b5f4febaf281be76d1e2d86df30"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/instantiator/zipball/c6222283fa3f4ac679f8b9ced9a4e23f163e80d0",
-                "reference": "c6222283fa3f4ac679f8b9ced9a4e23f163e80d0",
+                "url": "https://api.github.com/repos/doctrine/instantiator/zipball/bf3870fbe25c1b5f4febaf281be76d1e2d86df30",
+                "reference": "bf3870fbe25c1b5f4febaf281be76d1e2d86df30",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.1"
+                "php": "^8.4"
             },
             "require-dev": {
-                "doctrine/coding-standard": "^11",
+                "doctrine/coding-standard": "^14",
                 "ext-pdo": "*",
                 "ext-phar": "*",
-                "phpbench/phpbench": "^1.2",
-                "phpstan/phpstan": "^1.9.4",
-                "phpstan/phpstan-phpunit": "^1.3",
-                "phpunit/phpunit": "^9.5.27",
-                "vimeo/psalm": "^5.4"
+                "phpbench/phpbench": "^1.7",
+                "phpstan/phpstan": "^2.3",
+                "phpstan/phpstan-phpunit": "^2.1",
+                "phpunit/phpunit": "^13.4.6"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Doctrine\\Instantiator\\": "src/Doctrine/Instantiator/"
+                    "Doctrine\\Instantiator\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -2543,7 +2411,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/instantiator/issues",
-                "source": "https://github.com/doctrine/instantiator/tree/2.0.0"
+                "source": "https://github.com/doctrine/instantiator/tree/2.2.0"
             },
             "funding": [
                 {
@@ -2559,7 +2427,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2022-12-30T00:23:10+00:00"
+            "time": "2026-11-15T20:06:55+00:00",
+            "published-time": "2026-11-15T20:08:11+00:00"
         },
         {
             "name": "doctrine/lexer",
@@ -2830,7 +2699,8 @@
                 "issues": "https://github.com/doctrine/orm/issues",
                 "source": "https://github.com/doctrine/orm/tree/3.8.0"
             },
-            "time": "2026-11-14T11:18:54+00:00"
+            "time": "2026-11-14T11:18:54+00:00",
+            "published-time": "2026-11-14T14:12:03+00:00"
         },
         {
             "name": "doctrine/persistence",
@@ -2980,7 +2850,8 @@
                 "issues": "https://github.com/doctrine/sql-formatter/issues",
                 "source": "https://github.com/doctrine/sql-formatter/tree/1.5.4"
             },
-            "time": "2026-02-08T16:21:46+00:00"
+            "time": "2026-02-08T16:21:46+00:00",
+            "published-time": "2026-02-08T16:22:50+00:00"
         },
         {
             "name": "egulias/email-validator",
@@ -7156,6 +7027,139 @@
                 }
             ],
             "time": "2024-04-27T15:46:45+00:00"
+        },
+        {
+            "name": "livelms/google-map-form-type-bundle",
+            "version": "1.7.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/google-map-form-type-bundle",
+                "reference": "b78fae0c4ac442417e17141a8af8e4c5a9b710f6"
+            },
+            "require": {
+                "php": "^5.4 || ^7.0 || ^8.0",
+                "symfony/asset": "~3.4|~4.0|~5.0|~6.0|~7.0",
+                "symfony/event-dispatcher": "~3.4|~4.0|~5.0|~6.0|~7.0",
+                "symfony/form": "~3.4|~4.0|~5.0|~6.0|~7.0"
+            },
+            "replace": {
+                "oh/google-map-form-type-bundle": "1.*"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "Oh\\GoogleMapFormTypeBundle\\": ""
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ollie Harridge",
+                    "email": "code@oll.ie"
+                },
+                {
+                    "name": "Webber",
+                    "email": "webber.nl@gmail.com"
+                },
+                {
+                    "name": "Hector Escriche",
+                    "email": "krixer@gmail.com"
+                }
+            ],
+            "description": "LiveLMS maintained Google Maps Symfony form type",
+            "homepage": "https://github.com/MASolutionExpert/LiveLMS",
+            "keywords": [
+                "form",
+                "google maps",
+                "symfony"
+            ],
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
+            "name": "livelms/settings-bundle",
+            "version": "1.5.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/settings-bundle",
+                "reference": "dbc469482f73a52baa099ee4c49f82fea5c95310"
+            },
+            "require": {
+                "doctrine/doctrine-bundle": "^1.0|^2.0",
+                "doctrine/orm": "~2.5|^3.0",
+                "php": "^7.4 || ^8.0",
+                "symfony/config": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/dependency-injection": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/event-dispatcher": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/form": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/framework-bundle": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/options-resolver": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/twig-bridge": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/validator": "^4.0|^5.0|^6.0|^7.0",
+                "symfony/yaml": "^4.0|^5.0|^6.0|^7.0"
+            },
+            "require-dev": {
+                "phpspec/phpspec": "^7.0",
+                "phpstan/phpstan": "^0.12",
+                "symplify/easy-coding-standard": "^9.0"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.1-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Sylius\\Bundle\\SettingsBundle\\": "src/Bundle/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Sylius\\Bundle\\SettingsBundle\\spec\\": "spec/"
+                }
+            },
+            "scripts": {
+                "analyse": [
+                    "@php vendor/bin/ecs check src",
+                    "@php vendor/bin/phpstan analyse"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Paweł Jędrzejewski",
+                    "homepage": "http://pjedrzejewski.com"
+                },
+                {
+                    "name": "Sylius project",
+                    "homepage": "http://sylius.org"
+                },
+                {
+                    "name": "Community contributions",
+                    "homepage": "http://github.com/Sylius/Sylius/contributors"
+                }
+            ],
+            "description": "LiveLMS maintained Symfony settings bundle",
+            "homepage": "https://github.com/MASolutionExpert/LiveLMS",
+            "keywords": [
+                "config",
+                "configuration",
+                "ecommerce",
+                "settings",
+                "shop",
+                "webshop"
+            ],
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "lorenzo/pinky",
@@ -25216,7 +25220,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.3",
+        "php": "^8.5",
         "ext-bcmath": "*",
         "ext-ctype": "*",
         "ext-curl": "*",

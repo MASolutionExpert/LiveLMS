@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Survey;
+namespace LiveLMS\CoreBundle\Service\Survey;
 
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyAnswer;
-use Chamilo\CourseBundle\Entity\CSurveyPersonalityCategory;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
+use LiveLMS\CourseBundle\Entity\CSurveyPersonalityCategory;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
 
 /** Profile calculation over the existing survey answers and option-category assignments. */
 final readonly class SurveyPersonalityManager

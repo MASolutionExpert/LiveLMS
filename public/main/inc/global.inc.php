@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\LegacyCliBootstrapper;
-use Chamilo\CoreBundle\Controller\ErrorController;
-use Chamilo\CoreBundle\EventListener\ExceptionListener;
-use Chamilo\CoreBundle\EventSubscriber\CourseToolAccessSubscriber;
-use Chamilo\CoreBundle\EventSubscriber\TemporaryPasswordGuardSubscriber;
-use Chamilo\CoreBundle\EventSubscriber\TwoFactorEnforcementSubscriber;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Kernel;
+use LiveLMS\CoreBundle\Component\LegacyCliBootstrapper;
+use LiveLMS\CoreBundle\Controller\ErrorController;
+use LiveLMS\CoreBundle\EventListener\ExceptionListener;
+use LiveLMS\CoreBundle\EventSubscriber\CourseToolAccessSubscriber;
+use LiveLMS\CoreBundle\EventSubscriber\TemporaryPasswordGuardSubscriber;
+use LiveLMS\CoreBundle\EventSubscriber\TwoFactorEnforcementSubscriber;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Kernel;
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\ErrorHandler\Debug;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +28,7 @@ if (isset($fileToLoad)) {
 }
 
 /**
- * All legacy Chamilo scripts should include this important file.
+ * All legacy LiveLMS scripts should include this important file.
  */
 require_once __DIR__.'/../../../vendor/autoload.php';
 
@@ -53,7 +53,7 @@ if ($isCli) {
     $kernel->boot();
 
     if (!$kernel->isInstalled()) {
-        throw new Exception('Chamilo is not installed');
+        throw new Exception('LiveLMS is not installed');
     }
 
     $container = $kernel->getContainer();

@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Document;
+namespace LiveLMS\CoreBundle\Service\Document;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Templates;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\IsAllowedToEditHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\SystemTemplateRepository;
-use Chamilo\CoreBundle\Repository\TemplatesRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Templates;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\SystemTemplateRepository;
+use LiveLMS\CoreBundle\Repository\TemplatesRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -352,7 +352,7 @@ final readonly class DocumentTemplateManager
         if (2 === \strlen($shortLocale) && ctype_alpha($shortLocale)) {
             $candidates[] = $shortLocale;
 
-            $isoToChamiloLanguage = [
+            $isoToLiveLMSLanguage = [
                 'en' => 'english',
                 'es' => 'spanish',
                 'fr' => 'french',
@@ -362,8 +362,8 @@ final readonly class DocumentTemplateManager
                 'nl' => 'dutch',
             ];
 
-            if (isset($isoToChamiloLanguage[$shortLocale])) {
-                $candidates[] = $isoToChamiloLanguage[$shortLocale];
+            if (isset($isoToLiveLMSLanguage[$shortLocale])) {
+                $candidates[] = $isoToLiveLMSLanguage[$shortLocale];
             }
         }
     }

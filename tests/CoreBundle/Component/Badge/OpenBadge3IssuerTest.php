@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Component\Badge;
+namespace LiveLMS\Tests\CoreBundle\Component\Badge;
 
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3Jwt;
-use Chamilo\CoreBundle\Component\Badge\OpenBadge3StatusCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3IssuedCredential;
-use Chamilo\CoreBundle\Entity\OpenBadge3Issuer;
 use DateTimeImmutable;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3Jwt;
+use LiveLMS\CoreBundle\Component\Badge\OpenBadge3StatusCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3IssuedCredential;
+use LiveLMS\CoreBundle\Entity\OpenBadge3Issuer;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use PHPUnit\Framework\TestCase;
 use PhpZip\ZipFile;
@@ -21,7 +21,7 @@ final class AikenImportValidationTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->temporaryDirectory = sys_get_temp_dir().'/chamilo-aiken-'.bin2hex(random_bytes(8));
+        $this->temporaryDirectory = sys_get_temp_dir().'/livelms-aiken-'.bin2hex(random_bytes(8));
         self::assertTrue(mkdir($this->temporaryDirectory, 0700));
     }
 

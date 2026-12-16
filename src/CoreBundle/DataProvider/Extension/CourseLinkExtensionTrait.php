@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DataProvider\Extension;
+namespace LiveLMS\CoreBundle\DataProvider\Extension;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
 use Doctrine\ORM\QueryBuilder;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
 
 /**
  * You should inject Symfony\Bundle\SecurityBundle\Security in the constructor.

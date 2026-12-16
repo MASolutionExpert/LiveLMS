@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Napi gyűjthető kártya widget bejelentkezett fel
 
 
 $strings['cardGameTitle'] = 'Kártyajáték';
-$strings['openDeckCardGame'] = 'Megnyertél egy Chamilo kártyát. Fedd fel a mai darabot, hogy megismerd.';
+$strings['openDeckCardGame'] = 'Megnyertél egy LiveLMS kártyát. Fedd fel a mai darabot, hogy megismerd.';
 $strings['engageDeckCardGame'] = 'Jöjj vissza minden nap egy új darab felfedéséért.';
 $strings['cardgameloose'] = 'Ez a darab már fel lett fedve. Jöjj vissza holnap egy újabb próbára.';
 $strings['revealPieceCardGame'] = 'Fedd fel a mai darabot';

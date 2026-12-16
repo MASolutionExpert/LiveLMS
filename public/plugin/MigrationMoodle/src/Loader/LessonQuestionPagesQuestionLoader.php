@@ -1,9 +1,9 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
 
 /**
  * Class LessonQuestionPagesQuestionLoader.
@@ -11,7 +11,7 @@ use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
  * Loader for create a question to be added in a quiz according the transformed data
  * coming from a moodle's lesson question page.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class LessonQuestionPagesQuestionLoader implements LoaderInterface
 {

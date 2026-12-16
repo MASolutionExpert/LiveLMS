@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Seçilen eklenti bölgelerinde mevcut kullanıcı 
 $strings['UserInformation'] = 'Kullanıcı bilgileri';
 $strings['SignedInAs'] = 'Platforma giriş yapıldı';
 $strings['WelcomeUserX'] = 'Hoş geldiniz, %s';
-$strings['WelcomeToChamiloUserX'] = "Chamilo %s'e hoş geldiniz!";
+$strings['WelcomeToLiveLMSUserX'] = "LiveLMS %s'e hoş geldiniz!";

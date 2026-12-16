@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Helpers\RowLock;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
+use LiveLMS\CoreBundle\Helpers\RowLock;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -20,7 +20,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:migration:repair-quiz-relations-from-legacy',
+    name: 'livelms:migration:repair-quiz-relations-from-legacy',
     description: 'Audits target quiz-question relations and, when a legacy database is supplied, safely restores only verified missing relations.',
 )]
 final class RepairQuizRelationsFromLegacyCommand extends Command
@@ -40,7 +40,7 @@ final class RepairQuizRelationsFromLegacyCommand extends Command
                 'source-database',
                 null,
                 InputOption::VALUE_REQUIRED,
-                'Optional legacy Chamilo database on the same database server. Required only for legacy comparison and --apply.'
+                'Optional legacy LiveLMS database on the same database server. Required only for legacy comparison and --apply.'
             )
             ->addOption(
                 'quiz',
@@ -920,7 +920,7 @@ final class RepairQuizRelationsFromLegacyCommand extends Command
     {
         $targetDatabase = (string) $this->connection->getDatabase();
         if ('' === $targetDatabase) {
-            throw new RuntimeException('No target database is selected by the Chamilo connection.');
+            throw new RuntimeException('No target database is selected by the LiveLMS connection.');
         }
 
         $this->assertColumns($targetDatabase, [

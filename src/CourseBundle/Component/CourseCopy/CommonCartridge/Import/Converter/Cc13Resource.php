@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
-use Chamilo\CourseBundle\Entity\CLink;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
+use LiveLMS\CourseBundle\Entity\CLink;
 use Database;
 use DocumentManager;
 use DOMXPath;
@@ -36,7 +36,7 @@ class Cc13Resource extends Cc13Entities
     }
 
     /**
-     * Store web links using Doctrine entities (Chamilo 2 style).
+     * Store web links using Doctrine entities (LiveLMS 2 style).
      *
      * @param mixed $links
      */

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Wiki;
+namespace LiveLMS\CoreBundle\ApiResource\Wiki;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,8 +13,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Wiki\WikiSettingsProcessor;
-use Chamilo\CoreBundle\State\Wiki\WikiSettingsProvider;
+use LiveLMS\CoreBundle\State\Wiki\WikiSettingsProcessor;
+use LiveLMS\CoreBundle\State\Wiki\WikiSettingsProvider;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;
 

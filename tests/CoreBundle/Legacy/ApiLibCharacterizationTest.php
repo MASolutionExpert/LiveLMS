@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Certificate;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Exception\NotAllowedException;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Exception\NotAllowedException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -28,7 +28,7 @@ use const SORT_STRING;
  *
  * They pin what the helpers return today (row shape, NULL/false handling, scoping by course/session/user/URL) so
  * that a rewrite of the raw SQL to Doctrine which changes any of it fails here. Fixtures are raw prepared
- * statements tagged "ap_" on installer courses 1 (AIACT) and 2 (USINGCHAMILO); fixture users are admin (1),
+ * statements tagged "ap_" on installer courses 1 (AIACT) and 2 (USINGLIVELMS); fixture users are admin (1),
  * anonymous (2) and the soft-deleted fallback_user (3).
  *
  * Liveness (callers under public/ src/ plugin/):
@@ -37,7 +37,7 @@ use const SORT_STRING;
  *   api_is_course_session_coach, api_is_platform_admin_by_id, api_is_element_in_the_session,
  *   api_resource_is_locked_by_gradebook, api_block_inactive_user, api_get_current_access_url_id, api_get_access_url,
  *   api_get_languages*, api_get_language_id, api_get_platform_default_isocode, api_get_settings*, api_set_setting*,
- *   api_set_settings_category, api_delete_setting_option, api_register_campus, api_is_explicit_course_student
+ *   api_set_settings_category, api_delete_setting_option, api_is_explicit_course_student
  *   (through api_is_allowed_to_edit), api_is_admin_in_all_active_urls (api_get_active_urls and
  *   api_get_access_url_from_user), api_get_tool_information_by_name (api_protect_course_script).
  *  api_is_course_visible_for_user only survives through the search tool processors; api_get_access_urls only through
@@ -45,7 +45,7 @@ use const SORT_STRING;
  */
 class ApiLibCharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -64,22 +64,22 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         Database::setConnection($this->getEntityManager()->getConnection());
         $_GET = [];
         $_REQUEST = [];
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
     }
 
     protected function tearDown(): void
     {
         $_GET = [];
         $_REQUEST = [];
-        ChamiloSession::erase('studentview');
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('_cid');
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('studentview');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }
@@ -107,22 +107,21 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $user = $this->getEntityManager()->getRepository(User::class)->find($userId);
         $token = new UsernamePasswordToken($user, 'main', $user->getRoles());
         self::getContainer()->get('security.token_storage')->setToken($token);
-        ChamiloSession::write('_user', ['id' => $userId]);
+        LiveLMSSession::write('_user', ['id' => $userId]);
         $this->fresh();
     }
 
     private function rawUser(string $suffix, int $status = 5, int $active = 1, string $officialCode = ''): int
     {
         $name = 'ap_'.$suffix.'_'.getmypid().'_'.(++$this->seq);
-        $this->conn()->executeStatement(
-            'INSERT INTO user (username, username_canonical, email, email_canonical, firstname, lastname, locale,
+        $id = (int) $this->conn()->fetchOne(
+            'INSERT INTO "user" (username, username_canonical, email, email_canonical, firstname, lastname, locale,
                 password, timezone, locked, expired, credentials_expired, salt, roles, status, active, uuid,
                 mfa_enabled, created_at, updated_at, official_code)
-             VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', 0, 0, 0, \'x\', \'[]\', ?, ?,
-                UNHEX(REPLACE(UUID(), \'-\', \'\')), 0, NOW(), NOW(), ?)',
+             VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', FALSE, FALSE, FALSE, \'x\', \'[]\', ?, ?,
+                gen_random_uuid(), FALSE, NOW(), NOW(), ?) RETURNING id',
             [$name, $name, $name.'@example.com', $name.'@example.com', 'First'.$suffix, 'Last'.$suffix, $status, $active, $officialCode]
         );
-        $id = (int) $this->conn()->lastInsertId();
         $this->conn()->executeStatement('INSERT INTO access_url_rel_user (access_url_id, user_id) VALUES (1, ?)', [$id]);
 
         return $id;
@@ -130,7 +129,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
 
     private function username(int $uid): string
     {
-        return (string) $this->conn()->fetchOne('SELECT username FROM user WHERE id = ?', [$uid]);
+        return (string) $this->conn()->fetchOne('SELECT username FROM "user" WHERE id = ?', [$uid]);
     }
 
     private function rawSession(string $title, ?string $start, ?string $end, array $extra = []): int
@@ -176,7 +175,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
     {
         $this->conn()->executeStatement(
             'INSERT INTO course_rel_user (user_id, c_id, relation_type, status, is_tutor, sort, user_course_cat, legal_agreement, progress)
-             VALUES (?, ?, 0, ?, 0, 0, 0, 0, 0)',
+             VALUES (?, ?, 0, ?, FALSE, 0, 0, 0, 0)',
             [$uid, $cid, $status]
         );
     }
@@ -214,7 +213,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
 
     public function testGetUserInfoWithoutIdFallsBackToTheSessionUser(): void
     {
-        ChamiloSession::write('_user', ['id' => 77, 'username' => 'ap_sessionuser']);
+        LiveLMSSession::write('_user', ['id' => 77, 'username' => 'ap_sessionuser']);
 
         $this->assertSame(['id' => 77, 'username' => 'ap_sessionuser'], api_get_user_info(0));
     }
@@ -274,7 +273,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $a = $this->rawUser('dup1');
         $b = $this->rawUser('dup2');
         $shared = 'ap_shared_'.getmypid().'@example.com';
-        $this->conn()->executeStatement('UPDATE user SET email = ? WHERE id IN (?, ?)', [$shared, $a, $b]);
+        $this->conn()->executeStatement('UPDATE "user" SET email = ? WHERE id IN (?, ?)', [$shared, $a, $b]);
 
         // LIMIT 1 without ORDER BY: pin only that one of them is returned, not which one.
         $this->assertContains((int) api_get_user_info_from_email($shared)['user_id'], [$a, $b]);
@@ -327,7 +326,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $this->loginAs($active);
         $this->assertTrue(api_block_inactive_user());
 
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         $this->assertTrue(api_block_inactive_user(), 'User id 0 (not logged in) is never blocked.');
     }
@@ -338,7 +337,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
     {
         $this->setSetting('admin.max_anonymous_users', '0');
 
-        $expected = (int) $this->conn()->fetchOne('SELECT id FROM user WHERE status = 6 ORDER BY id LIMIT 1');
+        $expected = (int) $this->conn()->fetchOne('SELECT id FROM "user" WHERE status = 6 ORDER BY id LIMIT 1');
 
         $this->assertGreaterThan(0, $expected);
         $this->assertSame($expected, (int) api_get_anonymous_id());
@@ -349,7 +348,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
     public function testGetCourseIntIdResolvesTheCodeOrIsZero(): void
     {
         $this->assertSame(1, api_get_course_int_id('AIACT'));
-        $this->assertSame(2, api_get_course_int_id('USINGCHAMILO'));
+        $this->assertSame(2, api_get_course_int_id('USINGLIVELMS'));
         $this->assertSame(0, api_get_course_int_id('AP_NOPE'));
         $this->assertSame(0, api_get_course_int_id("AIACT' OR '1'='1"));
     }
@@ -361,7 +360,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $_REQUEST['cid'] = '2';
         $this->assertSame(2, api_get_course_int_id());
 
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $this->assertSame(1, api_get_course_int_id(), 'The session value wins over the request.');
     }
 
@@ -393,7 +392,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $this->assertNull(api_get_session_name(999999999));
         $this->assertNull(api_get_session_name(0), 'No session in the context: null.');
 
-        ChamiloSession::write('sid', $sid);
+        LiveLMSSession::write('sid', $sid);
         $this->assertSame($title, api_get_session_name(), 'Defaults to the current session.');
     }
 
@@ -537,7 +536,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $coach = $this->rawUser('sv');
         $sid = $this->rawSession('sv', null, null);
         $this->sessionUser($sid, $coach, 3);
-        ChamiloSession::write('studentview', 'studentview');
+        LiveLMSSession::write('studentview', 'studentview');
 
         $this->assertFalse(api_is_coach($sid, 1, true, $coach));
         $this->assertTrue(api_is_coach($sid, 1, false, $coach));
@@ -549,7 +548,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $sid = $this->rawSession('cur', null, null);
         $this->sessionUser($sid, $coach, 3);
         $this->loginAs($coach);
-        ChamiloSession::write('sid', $sid);
+        LiveLMSSession::write('sid', $sid);
 
         $this->assertTrue(api_is_coach());
 
@@ -591,7 +590,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
             "INSERT INTO c_survey (resource_node_id, title, creation_date, invited, answered, invite_mail, reminder_mail,
                 mail_subject, anonymous, shuffle, one_question_per_page, survey_version, survey_type, show_form_profile,
                 form_fields, results_hidden_from_teacher, is_mandatory, display_question_number)
-             VALUES (?, 'ap_survey', NOW(), 0, 0, '', '', '', '0', 0, 0, '', 0, 0, '', 0, 0, 0)",
+             VALUES (?, 'ap_survey', NOW(), 0, 0, '', '', '', '0', FALSE, FALSE, '', 0, 0, '', FALSE, FALSE, FALSE)",
             [$this->freeResourceNode()]
         );
 
@@ -609,7 +608,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
 
     public function testIsElementInTheSessionIsTrueOnlyForAResourceLinkOfThatCourseAndSession(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $sid = $this->rawSession('elem', null, null);
         $sid2 = $this->rawSession('elem2', null, null);
         $inSession = $this->rawSurvey();
@@ -632,13 +631,13 @@ class ApiLibCharacterizationTest extends AbstractApiTest
 
     public function testIsElementInTheSessionDefaultsToTheCurrentSession(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $sid = $this->rawSession('elemcur', null, null);
         $survey = $this->rawSurvey();
         $this->link($survey, 1, $sid);
 
         $this->assertFalse(api_is_element_in_the_session(TOOL_SURVEY, $survey));
-        ChamiloSession::write('sid', $sid);
+        LiveLMSSession::write('sid', $sid);
         $this->assertTrue(api_is_element_in_the_session(TOOL_SURVEY, $survey));
     }
 
@@ -667,7 +666,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
                 display_chart_degree_certainty, send_email_chart_degree_certainty,
                 not_display_balance_percentage_categorie_question, display_chart_degree_certainty_category,
                 gather_questions_categories)
-             VALUES (?, 'ap_quiz', 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '[]', 0, 0, 0, 0, 0)",
+             VALUES (?, 'ap_quiz', 1, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, FALSE, FALSE, FALSE, FALSE, FALSE, '[]', 0, 0, 0, 0, 0)",
             [$nodeId]
         );
         $quizId = (int) $this->conn()->lastInsertId();
@@ -813,7 +812,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         if (!$this->conn()->fetchOne('SELECT 1 FROM language WHERE isocode = ?', [$iso])) {
             $this->markTestSkipped('fr_FR language is not installed.');
         }
-        $this->conn()->executeStatement('UPDATE language SET available = 0 WHERE isocode = ?', [$iso]);
+        $this->conn()->executeStatement('UPDATE language SET available = FALSE WHERE isocode = ?', [$iso]);
         $this->setSetting('language.platform_language', $iso);
 
         $this->assertArrayNotHasKey($iso, api_get_languages());
@@ -838,10 +837,10 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $this->assertSame([], Certificate::getCertificateByUser(999999999));
 
         $this->conn()->executeStatement(
-            "INSERT INTO gradebook_certificate (user_id, score_certificate, created_at, publish) VALUES (1, 7.5, '2026-01-02 03:04:05', 0)"
+            "INSERT INTO gradebook_certificate (user_id, score_certificate, created_at, publish) VALUES (1, 7.5, '2026-01-02 03:04:05', FALSE)"
         );
         $this->conn()->executeStatement(
-            "INSERT INTO gradebook_certificate (user_id, score_certificate, created_at, publish) VALUES (2, 1, '2026-01-02 03:04:05', 0)"
+            "INSERT INTO gradebook_certificate (user_id, score_certificate, created_at, publish) VALUES (2, 1, '2026-01-02 03:04:05', FALSE)"
         );
 
         $rows = Certificate::getCertificateByUser(1);
@@ -980,26 +979,9 @@ class ApiLibCharacterizationTest extends AbstractApiTest
         $this->assertCount(1, api_get_settings_options('ap_opt'), 'An empty id deletes nothing.');
     }
 
-    public function testRegisterCampusFlagsTheRegisteredSettingAndOptionallyDonotlistcampus(): void
-    {
-        $this->conn()->executeStatement(
-            "INSERT INTO settings (access_url, variable, subkey, type, category, selected_value, title, access_url_changeable)
-             VALUES (1, 'registered', NULL, 'textfield', 'ap', 'false', 'ap', 0), (1, 'donotlistcampus', NULL, 'textfield', 'ap', 'false', 'ap', 0)"
-        );
-
-        api_register_campus(true);
-        $this->assertSame('true', $this->conn()->fetchOne("SELECT selected_value FROM settings WHERE variable = 'registered'"));
-        $this->assertSame('false', $this->conn()->fetchOne("SELECT selected_value FROM settings WHERE variable = 'donotlistcampus'"));
-
-        api_register_campus(false);
-        $this->assertSame('true', $this->conn()->fetchOne("SELECT selected_value FROM settings WHERE variable = 'donotlistcampus'"));
-    }
-
-    // ---------------------------------------------------------------- tools
-
     public function testGetToolInformationByNameReturnsTheCourseToolRowOrFalse(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $toolId = (int) $this->conn()->fetchOne("SELECT id FROM tool WHERE title = 'document'");
         $this->conn()->executeStatement('DELETE FROM c_tool WHERE c_id = 1 AND tool_id = ?', [$toolId]);
         $this->conn()->executeStatement("INSERT INTO c_tool (c_id, tool_id, title, position) VALUES (1, ?, 'ap_doc_tool', 1)", [$toolId]);
@@ -1041,7 +1023,7 @@ class ApiLibCharacterizationTest extends AbstractApiTest
 
     public function testToolInformationCarriesTheVisibilityOfTheCourseToolLink(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $this->toolLinkVisibility('group', 0);
         $this->assertSame(0, (int) api_get_tool_information_by_name('group')['visibility']);
 
@@ -1052,21 +1034,21 @@ class ApiLibCharacterizationTest extends AbstractApiTest
 
     public function testToolInformationPrefersTheSessionLinkOverTheBaseCourseLink(): void
     {
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $sid = $this->rawSession('toolvis', null, null);
         $this->toolLinkVisibility('group', 2);
         $this->toolLinkVisibility('group', 0, $sid);
 
         $this->assertSame(2, (int) api_get_tool_information_by_name('group')['visibility'], 'No session: base link.');
-        ChamiloSession::write('sid', $sid);
+        LiveLMSSession::write('sid', $sid);
         $this->assertSame(0, (int) api_get_tool_information_by_name('group')['visibility'], 'Session link overrides.');
     }
 
     private function protectAsStudentOfOpenCourse(string $tool): void
     {
         $this->courseVisibility(3);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
         $_REQUEST['cid'] = '1';
         $student = $this->rawUser('toolstu', 5);
         $this->courseUser($student, 1, 5);
@@ -1096,8 +1078,8 @@ class ApiLibCharacterizationTest extends AbstractApiTest
     {
         $this->toolLinkVisibility('group', 0);
         $this->courseVisibility(3);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
         $_REQUEST['cid'] = '1';
         $teacher = $this->rawUser('tooltea', 1);
         $this->courseUser($teacher, 1, 1);

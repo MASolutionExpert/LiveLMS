@@ -10,7 +10,7 @@ Feature: Download a safe configuration report for support
     And I am on "/admin/settings/search_settings?keyword=allow"
     Then I should see the "#configuration-dump-download" element
     When I download the file from the link "Download configuration for debugging"
-    Then the downloaded file should contain "chamilo-configuration-dump"
+    Then the downloaded file should contain "livelms-configuration-dump"
     And the downloaded file should contain "[REDACTED]"
     And the downloaded file should contain "current_access_url_only"
 

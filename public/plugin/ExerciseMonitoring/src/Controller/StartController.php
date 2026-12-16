@@ -2,8 +2,8 @@
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\PluginBundle\ExerciseMonitoring\Entity\Log;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Entity\Log;
 use Doctrine\ORM\EntityManager;
 use League\Flysystem\FilesystemOperator;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -69,7 +69,7 @@ class StartController
 
         $this->em->flush();
 
-        ChamiloSession::write($this->plugin->get_name().'_orphan_snapshots', $fileNamesToUpdate);
+        LiveLMSSession::write($this->plugin->get_name().'_orphan_snapshots', $fileNamesToUpdate);
 
         return new Response();
     }

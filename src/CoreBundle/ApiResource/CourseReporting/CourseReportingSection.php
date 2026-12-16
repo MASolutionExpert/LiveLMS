@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseReporting;
+namespace LiveLMS\CoreBundle\ApiResource\CourseReporting;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\CourseReporting\CourseReportingSectionProvider;
+use LiveLMS\CoreBundle\State\CourseReporting\CourseReportingSectionProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CoreBundle\Entity\Illustration;
+use LiveLMS\CoreBundle\Entity\Illustration;
 
 class Asset extends AbstractTool implements ToolInterface
 {

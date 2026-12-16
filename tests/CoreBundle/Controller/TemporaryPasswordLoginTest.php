@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 use const JSON_THROW_ON_ERROR;
 
 final class TemporaryPasswordLoginTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testTemporaryPasswordRedirectAndServerSideRestrictions(): void
     {
         $client = self::createClient();
         // A forwarded empty Authorization header is not an API credential.
         $client->setServerParameter('HTTP_AUTHORIZATION', '');
-        $client->setServerParameter('HTTP_X_CHAMILO_API_KEY', '');
+        $client->setServerParameter('HTTP_X_LIVELMS_API_KEY', '');
         $username = 'temporary_valid_'.uniqid();
         $user = $this->createUser($username, role: 'ROLE_TEACHER');
         self::assertNotNull($user);
@@ -44,7 +44,7 @@ final class TemporaryPasswordLoginTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         // Theme resources and public bootstrap must work without unlocking the platform.
-        $client->request('GET', '/themes/chamilo/colors.css');
+        $client->request('GET', '/themes/livelms/colors.css');
         self::assertResponseIsSuccessful();
         // BrowserKit captures the body emitted by the streamed theme response.
         self::assertStringContainsString('--color-primary-base', $client->getInternalResponse()->getContent());
@@ -57,12 +57,12 @@ final class TemporaryPasswordLoginTest extends WebTestCase
         self::assertArrayNotHasKey('bbb', $configuration['plugins']);
         self::assertTrue($client->getResponse()->headers->hasCacheControlDirective('no-store'));
 
-        $client->request('GET', '/themes/chamilo/palette', [], [], ['HTTP_ACCEPT' => 'application/json']);
+        $client->request('GET', '/themes/livelms/palette', [], [], ['HTTP_ACCEPT' => 'application/json']);
         self::assertResponseStatusCodeSame(403);
-        self::assertResponseHeaderSame('X-Chamilo-Temporary-Password-Blocked', '1');
+        self::assertResponseHeaderSame('X-LiveLMS-Temporary-Password-Blocked', '1');
         $client->request('GET', '/platform-config/list/course_settings', [], [], ['HTTP_ACCEPT' => 'application/json']);
         self::assertResponseStatusCodeSame(403);
-        self::assertResponseHeaderSame('X-Chamilo-Temporary-Password-Blocked', '1');
+        self::assertResponseHeaderSame('X-LiveLMS-Temporary-Password-Blocked', '1');
         $client->request('GET', '/account/home');
         self::assertResponseRedirects('/account/change-password', 303);
     }

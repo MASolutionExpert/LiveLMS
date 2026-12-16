@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Huoltotila';
-$strings['plugin_comment'] = 'Aseta Chamilo huoltotilaan';
+$strings['plugin_comment'] = 'Aseta LiveLMS huoltotilaan';
 
 $strings['IPAdmin'] = 'Ylläpitäjän IP';
 $strings['MaintenanceModeIsOff'] = 'Huoltotila on pois päältä';

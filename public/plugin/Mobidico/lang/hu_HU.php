@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Vissza a tanfolyamhoz';
 $strings['OpenMobidico'] = 'Mobidico megnyitása';
 $strings['MobidicoReadyTitle'] = 'A Mobidico kész';
 $strings['MobidicoReadySubtitle'] = 'A külső szótár munkamenete előkészítve.';
-$strings['MobidicoLaunchDescription'] = 'Használja a gombot a Mobidico megnyitásához új lapon. A munkamenet a Chamilo felhasználójához lett generálva.';
+$strings['MobidicoLaunchDescription'] = 'Használja a gombot a Mobidico megnyitásához új lapon. A munkamenet a LiveLMS felhasználójához lett generálva.';
 $strings['MobidicoPopupHelp'] = 'Ha az új lap nem nyílik meg automatikusan, engedélyezze a felugró ablakokat ennél az oldalnál, vagy használja a fenti gombot.';

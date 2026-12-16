@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Extractor;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Extractor;
 
-use Chamilo\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\MapTrait\MapTrait;
 
 /**
  * Class FilterExtractor.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Extractor
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Extractor
  */
 abstract class FilterExtractor extends BaseExtractor
 {

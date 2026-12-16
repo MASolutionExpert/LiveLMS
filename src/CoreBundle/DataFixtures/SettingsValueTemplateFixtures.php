@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\DataFixtures;
+namespace LiveLMS\CoreBundle\DataFixtures;
 
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\SettingsValueTemplate;
 use DateTime;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Persistence\ObjectManager;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\SettingsValueTemplate;
 
 use const JSON_PRETTY_PRINT;
 
@@ -720,7 +720,7 @@ class SettingsValueTemplateFixtures extends Fixture implements FixtureGroupInter
                     'variable' => 'mailer_dkim',
                     'json_example' => [
                         'enable' => 1,
-                        'selector' => 'chamilo',
+                        'selector' => 'livelms',
                         'domain' => 'mydomain.com',
                         'private_key_string' => '',
                         'private_key' => '',

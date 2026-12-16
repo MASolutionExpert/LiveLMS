@@ -1,13 +1,13 @@
 <?php
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\UsersTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\UsersTask;
 
 /**
  * Class LoadedUserLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedUserLookup extends LoadedKeyLookup
 {

@@ -32,7 +32,7 @@ class Test2pdfPlugin extends Plugin
      *
      * Important:
      * Do not install course fields here.
-     * In Chamilo 2, course plugin tools must only be propagated when the plugin
+     * In LiveLMS 2, course plugin tools must only be propagated when the plugin
      * is enabled from the plugins list, not merely when it is installed.
      */
     public function install()

@@ -2,19 +2,19 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAnnouncementAttachment;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField as ExtraFieldEntity;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAnnouncementAttachment;
 use Doctrine\ORM\Query;
 
 /**
@@ -309,8 +309,8 @@ class AnnouncementManager
         $visibility = 1
     ) {
         $dql = 'SELECT a
-                FROM ChamiloCourseBundleEntityCAnnouncement a
-                JOIN ChamiloCourseBundleEntityCItemProperty ip
+                FROM LiveLMSCourseBundleEntityCAnnouncement a
+                JOIN LiveLMSCourseBundleEntityCItemProperty ip
                 ON a.id = ip.ref AND a."cId" = ip.course
                 WHERE
                     ip.tool = \'announcement\' AND
@@ -361,8 +361,8 @@ class AnnouncementManager
             (1 === (int) api_get_course_setting('allow_user_edit_announcement') && !api_is_anonymous())
         ) {
             $dql = 'SELECT a, ip
-                    FROM ChamiloCourseBundleEntityCAnnouncement a
-                    JOIN ChamiloCourseBundleEntityCItemProperty ip
+                    FROM LiveLMSCourseBundleEntityCAnnouncement a
+                    JOIN LiveLMSCourseBundleEntityCItemProperty ip
                     ON a.id = ip.ref AND a."cId" = ip.course
                     WHERE
                         a.id = :announcement AND
@@ -386,8 +386,8 @@ class AnnouncementManager
                 }
 
                 $dql = "SELECT a, ip
-                        FROM ChamiloCourseBundleEntityCAnnouncement a
-                        JOIN ChamiloCourseBundleEntityCItemProperty ip
+                        FROM LiveLMSCourseBundleEntityCAnnouncement a
+                        JOIN LiveLMSCourseBundleEntityCItemProperty ip
                         ON a.id = ip.ref AND a.\"cId\" = ip.course
                         WHERE
                             a.id = :announcement AND
@@ -403,8 +403,8 @@ class AnnouncementManager
                         ORDER BY a.\"displayOrder\" DESC";
             } else {
                 $dql = 'SELECT a, ip
-                        FROM ChamiloCourseBundleEntityCAnnouncement a
-                        JOIN ChamiloCourseBundleEntityCItemProperty ip
+                        FROM LiveLMSCourseBundleEntityCAnnouncement a
+                        JOIN LiveLMSCourseBundleEntityCItemProperty ip
                         ON a.id = ip.ref AND a."cId" = ip.course
                         WHERE
                             a.id = :announcement AND

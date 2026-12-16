@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Search;
+namespace LiveLMS\CoreBundle\Search;
 
-use Chamilo\CoreBundle\Entity\SearchEngineField;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\SearchEngineField;
 use Symfony\Component\Validator\Exception\ValidatorException;
 
 use const JSON_ERROR_NONE;

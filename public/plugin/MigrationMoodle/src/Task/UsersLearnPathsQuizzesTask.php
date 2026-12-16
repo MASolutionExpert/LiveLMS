@@ -1,21 +1,21 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\UserLearnPathQuizLoader;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LearnPathItemViewQuizStatus;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseModuleQuizByQuizLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserSessionLookup;
-use Chamilo\PluginBundle\MigrationMoodle\Transformer\Property\Subtract;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedUsersFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\UserLearnPathQuizLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\BaseTransformer;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LearnPathItemViewQuizStatus;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedCourseModuleQuizByQuizLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\LoadedUserSessionLookup;
+use LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property\Subtract;
 
 /**
  * Class UsersLearnPathsQuizzesTask.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class UsersLearnPathsQuizzesTask extends BaseTask
 {

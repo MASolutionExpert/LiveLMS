@@ -2,10 +2,10 @@
 
 /* For license terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Traits;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Traits;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
 use Display;
 use Exercise;
 

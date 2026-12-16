@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE bağlantısı, ONLYOFFICE Docs kullanarak Chamilo içinde metin belgeleri, elektronik tablolar ve sunumları görüntülemenize, düzenlemenize ve işbirliği yapmanıza olanak tanır.';
+$strings['plugin_comment'] = 'ONLYOFFICE bağlantısı, ONLYOFFICE Docs kullanarak LiveLMS içinde metin belgeleri, elektronik tablolar ve sunumları görüntülemenize, düzenlemenize ve işbirliği yapmanıza olanak tanır.';
 $strings['enable_onlyoffice_plugin'] = 'Etkinleştir';
 $strings['document_server_url'] = 'ONLYOFFICE Docs adresi';
 $strings['jwt_secret'] = 'Gizli anahtar (devre dışı bırakmak için boş bırakın)';

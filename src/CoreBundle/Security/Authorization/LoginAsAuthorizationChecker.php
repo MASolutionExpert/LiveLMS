@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authorization;
+namespace LiveLMS\CoreBundle\Security\Authorization;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 
 use const COURSEMANAGER;
@@ -20,7 +20,7 @@ use const STUDENT;
  * This service is the single source of truth — both the modern SwitchUserSubscriber
  * (Symfony firewall) and the legacy api_can_login_as() helper delegate here.
  *
- * Policy mirrors the historical Chamilo rules:
+ * Policy mirrors the historical LiveLMS rules:
  *  1. Self-impersonation is forbidden.
  *  2. Target is a platform admin -> only a global platform admin may impersonate.
  *  3. Impersonator is a platform admin (non-global) -> may impersonate any non-admin.

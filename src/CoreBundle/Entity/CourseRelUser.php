@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -14,14 +14,14 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\Filter\PartialSearchOrFilter;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\State\CourseRelUserCollectionStateProvider;
-use Chamilo\CoreBundle\State\CourseRelUserStateProcessor;
-use Chamilo\CoreBundle\State\UserCourseSubscriptionsStateProvider;
-use Chamilo\CoreBundle\Traits\UserTrait;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Filter\PartialSearchOrFilter;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\State\CourseRelUserCollectionStateProvider;
+use LiveLMS\CoreBundle\State\CourseRelUserStateProcessor;
+use LiveLMS\CoreBundle\State\UserCourseSubscriptionsStateProvider;
+use LiveLMS\CoreBundle\Traits\UserTrait;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\MaxDepth;

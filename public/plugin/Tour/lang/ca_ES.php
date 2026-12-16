@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Visita guiada';
-$strings['plugin_comment'] = "Aquest plugin mostra a les persones com utilitzar el vostre Chamilo LMS. Heu d'<strong>activar</strong> una regió (p. ex. \"header-right\") per mostrar el botó que permet iniciar la visita guiada.";
+$strings['plugin_comment'] = "Aquest plugin mostra a les persones com utilitzar el vostre LiveLMS LMS. Heu d'<strong>activar</strong> una regió (p. ex. \"header-right\") per mostrar el botó que permet iniciar la visita guiada.";
 
 /* Strings for settings */
 $strings['show_tour'] = 'Mostrar la visita guiada';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Iniciar la visita guiada';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Benvinguts a <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Benvinguts a <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Barra de menú amb enllaços a les seccions principals del portal';
 $strings['TheRightPanelStep'] = 'Panell lateral';
 $strings['TheUserImageBlock'] = 'La vostra foto de perfil';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = "Per activar els panells del Dashboard, primer heu d'activar els panells possibles a la secció d'administració per a plugins, després torneu aquí i trieu quins panells *vosaltres* voleu veure al vostre dashboard";
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = "El panell d'administració us permet gestionar tots els recursos del vostre portal Chamilo";
+$strings['AdministrationAllowsYouToManageYourPortal'] = "El panell d'administració us permet gestionar tots els recursos del vostre portal LiveLMS";
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = "El bloc d'usuaris us permet gestionar tot el que està relacionat amb els usuaris.";
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'El bloc de cursos us dóna accés a la creació, edició de cursos, etc. Altres blocs estan dedicats a usos específics també.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = "Aquest bloc dóna accés a les funcions 
 $strings['tour_admin_security_title'] = 'Seguretat';
 $strings['tour_admin_security_content'] = "Utilitzeu aquesta àrea per revisar els intents d'inici de sessió, informes relacionats amb la seguretat i eines addicionals de seguretat disponibles a la plataforma.";
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = "Aquest bloc proporciona referències oficials de Chamilo, guies d'usuari, fòrums, recursos d'instal·lació i enllaços a proveïdors de serveis i informació del projecte.";
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = "Aquest bloc proporciona referències oficials de LiveLMS, guies d'usuari, fòrums, recursos d'instal·lació i enllaços a proveïdors de serveis i informació del projecte.";
 
 $strings['tour_admin_health_check_title'] = 'Comprovació de salut';
 $strings['tour_admin_health_check_content'] = "Aquesta àrea us ajuda a revisar l'estat tècnic de la plataforma listant comprovacions d'entorn, camins accessibles per escriptura i advertències importants d'instal·lació.";
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Comprovació de versió';
 $strings['tour_admin_version_check_content'] = 'Utilitzeu aquest bloc per registrar el vostre portal i activar les funcions de comprovació de versió i opcions de llistat públic de la plataforma.';
 
 $strings['tour_admin_professional_support_title'] = 'Suport professional';
-$strings['tour_admin_professional_support_content'] = 'Aquest bloc explica com contactar amb proveïdors oficials de Chamilo per consultoria, allotjament, formació i suport de desenvolupament personalitzat.';
+$strings['tour_admin_professional_support_content'] = 'Aquest bloc explica com contactar amb proveïdors oficials de LiveLMS per consultoria, allotjament, formació i suport de desenvolupament personalitzat.';
 
-$strings['tour_admin_news_title'] = 'Notícies de Chamilo';
-$strings['tour_admin_news_content'] = 'Aquesta secció mostra notícies i anuncis recents del projecte Chamilo.';
+$strings['tour_admin_news_title'] = 'Notícies de LiveLMS';
+$strings['tour_admin_news_content'] = 'Aquesta secció mostra notícies i anuncis recents del projecte LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logotip de la plataforma';
 $strings['tour_home_topbar_logo_content'] = 'Aquest logotip et porta de nou a la pàgina inicial de la plataforma.';

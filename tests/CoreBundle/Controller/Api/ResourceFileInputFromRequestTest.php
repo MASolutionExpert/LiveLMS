@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Controller\Api;
+namespace LiveLMS\Tests\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Controller\Api\BaseResourceFileAction;
-use Chamilo\CoreBundle\Mcp\Dto\ResourceFileInput;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Controller\Api\BaseResourceFileAction;
+use LiveLMS\CoreBundle\Mcp\Dto\ResourceFileInput;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;

@@ -1,6 +1,6 @@
 <?php
 /**
- * This script kills all queries to which the Chamilo database user has access
+ * This script kills all queries to which the LiveLMS database user has access
  * through processlist.
  * Use only when you have an impossible situation with an urgent need to
  * restart or stop the database, and it just won't stop because it want to

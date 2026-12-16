@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'მომსახურების რეჟიმი';
-$strings['plugin_comment'] = 'Chamilo-ს მომსახურების რეჟიმში გაშვება';
+$strings['plugin_comment'] = 'LiveLMS-ს მომსახურების რეჟიმში გაშვება';
 
 $strings['IPAdmin'] = 'ადმინის IP';
 $strings['MaintenanceModeIsOff'] = 'მომსახურების რეჟიმი გამორთულია';

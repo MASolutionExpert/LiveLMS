@@ -35,7 +35,7 @@ class HTML_QuickForm_element extends HTML_Common
     public $_label = '';
 
     /**
-     * Label "for" a field... (Chamilo LMS customization)
+     * Label "for" a field... (LiveLMS LMS customization)
      * @var     string
      * @access  private
      */

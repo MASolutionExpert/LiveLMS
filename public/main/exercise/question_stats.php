@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../inc/global.inc.php';
 $this_section = SECTION_COURSES;
@@ -116,7 +116,7 @@ function qp_build_user_filter(array $users, array $groups, $course): array
             if ($gid <= 0) {
                 continue;
             }
-            // Try common helper names used in Chamilo code base.
+            // Try common helper names used in LiveLMS code base.
             if (method_exists('GroupManager', 'get_users')) {
                 $gUsers = GroupManager::get_users($gid, $course) ?: [];
                 foreach ($gUsers as $uid => $_) {

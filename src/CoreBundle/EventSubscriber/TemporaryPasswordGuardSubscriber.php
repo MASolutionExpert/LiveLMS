@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventSubscriber;
+namespace LiveLMS\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\TemporaryPasswordPolicy;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -20,7 +20,7 @@ use Symfony\Component\Security\Core\Authentication\Token\SwitchUserToken;
 
 final readonly class TemporaryPasswordGuardSubscriber implements EventSubscriberInterface
 {
-    public const string BLOCKED_HEADER = 'X-Chamilo-Temporary-Password-Blocked';
+    public const string BLOCKED_HEADER = 'X-LiveLMS-Temporary-Password-Blocked';
 
     public function __construct(
         private TokenStorageInterface $tokenStorage,
@@ -72,14 +72,14 @@ final readonly class TemporaryPasswordGuardSubscriber implements EventSubscriber
         $expired = $this->policy->isExpired($user);
         // Empty forwarded headers do not authenticate an API client.
         $hasCredentialHeader = '' !== trim((string) $request->headers->get('Authorization', ''))
-            || '' !== trim((string) $request->headers->get('X-Chamilo-Api-Key', ''));
+            || '' !== trim((string) $request->headers->get('X-LiveLMS-Api-Key', ''));
         // Only allow the exact interactive form and the existing authentication controller.
         // Never allow a bearer token to use the password-change interstitial.
         if (!$legacy && !$hasCredentialHeader) {
             if ('logout' === $route || 'login_json' === $route || 'login_2fa' === $route) {
                 return;
             }
-            if (!$expired && 'chamilo_core_account_change_password' === $route) {
+            if (!$expired && 'livelms_core_account_change_password' === $route) {
                 return;
             }
             // Public theme files and the restricted platform bootstrap are needed by the form.
@@ -96,7 +96,7 @@ final readonly class TemporaryPasswordGuardSubscriber implements EventSubscriber
             || 'json' === $request->getRequestFormat() || 'json' === $request->getPreferredFormat()) {
             $response = new JsonResponse(['error' => $expired ? 'temporary_password_expired' : 'password_change_required'], 403);
         } else {
-            $response = new RedirectResponse($this->router->generate($expired ? 'logout' : 'chamilo_core_account_change_password'), 303);
+            $response = new RedirectResponse($this->router->generate($expired ? 'logout' : 'livelms_core_account_change_password'), 303);
         }
         $response->headers->set(self::BLOCKED_HEADER, '1');
         $response->headers->set('Cache-Control', 'private, no-store');

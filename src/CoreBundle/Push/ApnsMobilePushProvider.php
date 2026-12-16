@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Push;
+namespace LiveLMS\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\MobilePushInstallation;
 use Firebase\JWT\JWT;
+use LiveLMS\CoreBundle\Entity\MobilePushInstallation;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
@@ -16,14 +16,14 @@ use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Throwable;
 
-#[AutoconfigureTag('chamilo.mobile_push_provider')]
+#[AutoconfigureTag('livelms.mobile_push_provider')]
 final readonly class ApnsMobilePushProvider implements MobilePushProviderInterface
 {
-    private const string PRIVATE_KEY_FILE_ENV = 'CHAMILO_MOBILE_APNS_KEY_FILE';
-    private const string KEY_ID_ENV = 'CHAMILO_MOBILE_APNS_KEY_ID';
-    private const string TEAM_ID_ENV = 'CHAMILO_MOBILE_APNS_TEAM_ID';
-    private const string BUNDLE_ID_ENV = 'CHAMILO_MOBILE_APNS_BUNDLE_ID';
-    private const string ENVIRONMENT_ENV = 'CHAMILO_MOBILE_APNS_ENVIRONMENT';
+    private const string PRIVATE_KEY_FILE_ENV = 'LIVELMS_MOBILE_APNS_KEY_FILE';
+    private const string KEY_ID_ENV = 'LIVELMS_MOBILE_APNS_KEY_ID';
+    private const string TEAM_ID_ENV = 'LIVELMS_MOBILE_APNS_TEAM_ID';
+    private const string BUNDLE_ID_ENV = 'LIVELMS_MOBILE_APNS_BUNDLE_ID';
+    private const string ENVIRONMENT_ENV = 'LIVELMS_MOBILE_APNS_ENVIRONMENT';
 
     public function __construct(
         private HttpClientInterface $httpClient,
@@ -123,7 +123,7 @@ final readonly class ApnsMobilePushProvider implements MobilePushProviderInterfa
      */
     private function getProviderToken(array $config): string
     {
-        $cacheKey = 'chamilo.mobile.apns.'.hash('sha256', $config['teamId'].':'.$config['keyId']);
+        $cacheKey = 'livelms.mobile.apns.'.hash('sha256', $config['teamId'].':'.$config['keyId']);
 
         return $this->cache->get(
             $cacheKey,

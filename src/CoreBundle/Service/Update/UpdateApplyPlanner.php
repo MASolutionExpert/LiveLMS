@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateApplyPlanResult;
 use FilesystemIterator;
 use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateApplyPlanResult;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -67,7 +67,7 @@ final readonly class UpdateApplyPlanner
             $details['staging_path'] = $stagingPath;
             $permissionRestore = $this->loadOrCapturePermissionSnapshot($stagingPath);
             $details['permission_restore'] = $permissionRestore;
-            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the Chamilo update staging directory.'), [
+            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the LiveLMS update staging directory.'), [
                 'staging_path' => $stagingPath,
             ]);
 
@@ -133,7 +133,7 @@ final readonly class UpdateApplyPlanner
         $stagingBasePath = realpath($this->projectDir.'/var/update/staging');
 
         if (false === $stagingBasePath) {
-            throw new RuntimeException($this->translator->trans('Chamilo update staging base directory does not exist.'));
+            throw new RuntimeException($this->translator->trans('LiveLMS update staging base directory does not exist.'));
         }
 
         if (!$this->isPathInside($realStagingPath, $stagingBasePath)) {
@@ -800,7 +800,7 @@ final readonly class UpdateApplyPlanner
             'package_metadata' => $metadata['package_metadata'] ?? [],
             'file_plan' => $filePlan,
             'permission_restore' => $permissionRestore,
-            'note' => 'This file is an apply plan only. No update files have been copied to the Chamilo installation.',
+            'note' => 'This file is an apply plan only. No update files have been copied to the LiveLMS installation.',
         ];
 
         $encoded = json_encode($applyPlan, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
@@ -931,7 +931,7 @@ final readonly class UpdateApplyPlanner
     private function buildUnwritableTargetsMessage(array $permissionRestore): string
     {
         $message = \sprintf(
-            $this->translator->trans('The web updater must temporarily write to the whole Chamilo installation at %s to replace application code. Grant the web server write access only for the update, then restore restricted ownership and permissions. Do not use chmod 777.'),
+            $this->translator->trans('The web updater must temporarily write to the whole LiveLMS installation at %s to replace application code. Grant the web server write access only for the update, then restore restricted ownership and permissions. Do not use chmod 777.'),
             $this->projectDir,
         );
 

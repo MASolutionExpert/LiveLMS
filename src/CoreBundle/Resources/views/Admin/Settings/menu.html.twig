@@ -47,10 +47,10 @@
 
     {% set namespaces = ordered_namespaces is defined
         ? ordered_namespaces
-        : (schemas|keys|map(k => k|replace({'chamilo_core.settings.':''}))) %}
+        : (schemas|keys|map(k => k|replace({'livelms_core.settings.':''}))) %}
 
-    <a class="admin-settings__item {% if app.request.attributes.get('_route') == 'chamilo_course_settings_policies' %}admin-settings__item--active{% endif %}"
-       href="{{ path('chamilo_course_settings_policies') }}">
+    <a class="admin-settings__item {% if app.request.attributes.get('_route') == 'livelms_course_settings_policies' %}admin-settings__item--active{% endif %}"
+       href="{{ path('livelms_course_settings_policies') }}">
         <i class="mdi mdi-cog-outline ch-tool-icon-gradient"
            style="font-size:32px;width:32px;height:32px;line-height:32px"
            aria-hidden="true"></i>
@@ -64,7 +64,7 @@
             ) %}
 
         <a class="admin-settings__item {% if current_namespace == namespace %} admin-settings__item--active {% endif %}"
-           href="{{ path('chamilo_platform_settings', { 'namespace': namespace }) }}">
+           href="{{ path('livelms_platform_settings', { 'namespace': namespace }) }}">
             <i class="mdi mdi-{{ array[namespace] | default('help-circle') }} ch-tool-icon-gradient"
                style="font-size:32px;width:32px;height:32px;line-height:32px"
                aria-hidden="true" title="{{ label }}"></i>

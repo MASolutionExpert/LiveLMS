@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Menyokong standard pertukaran pakej PENS. Titik akhir yang disyorkan: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Laman ini memaparkan pakej yang diterima oleh titik akhir PENS dalam Chamilo 2.';
+$strings['PensAdminIntro'] = 'Laman ini memaparkan pakej yang diterima oleh titik akhir PENS dalam LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Kembali ke plugin';
 $strings['PensNoPackages'] = 'Tiada pakej PENS yang diterima lagi.';
 

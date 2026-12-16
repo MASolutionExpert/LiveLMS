@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Installer;
+namespace LiveLMS\Tests\CoreBundle\Installer;
 
-use Chamilo\CoreBundle\Installer\InstallerDatabase;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Installer\InstallerDatabase;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -63,7 +63,8 @@ final class InstallerDatabaseTest extends TestCase
         $connection->expects(self::once())
             ->method('executeStatement')
             ->with('CREATE EXTENSION IF NOT EXISTS citext')
-            ->willThrowException(new RuntimeException('permission denied'));
+            ->willThrowException(new RuntimeException('permission denied'))
+        ;
 
         self::assertStringContainsString('permission denied', (string) InstallerDatabase::createCitextExtension($connection));
     }
@@ -74,7 +75,8 @@ final class InstallerDatabaseTest extends TestCase
         $connection->expects(self::once())
             ->method('fetchOne')
             ->with("SELECT 1 FROM pg_available_extensions WHERE name = 'citext'")
-            ->willReturn(1);
+            ->willReturn(1)
+        ;
 
         self::assertTrue(InstallerDatabase::isCitextAvailable($connection));
     }

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Translation\VueTranslationsBuilder;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Translation\VueTranslationsBuilder;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -39,7 +39,7 @@ class LocaleController extends BaseController
     /**
      * The iso from the URL selects a row first; the path below uses the stored isocode.
      */
-    #[Route('/locales/{iso}.json', name: 'chamilo_locale_messages', methods: ['GET'])]
+    #[Route('/locales/{iso}.json', name: 'livelms_locale_messages', methods: ['GET'])]
     public function messages(string $iso): JsonResponse
     {
         $language = $this->languageRepository->findOneBy(['isocode' => $iso, 'available' => true]);

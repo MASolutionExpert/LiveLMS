@@ -430,7 +430,7 @@ const LP_ACCESS_ALL = "all"
 const LP_ACCESS_SELECTED = "selected"
 
 const createIntroductionKey =
-  "<strong>Welcome</strong> to the Chamilo Course authoring tool.<br />Create your courses step-by-step. The table of contents will appear to the left."
+  "<strong>Welcome</strong> to the LiveLMS Course authoring tool.<br />Create your courses step-by-step. The table of contents will appear to the left."
 
 const { t } = useI18n()
 const route = useRoute()

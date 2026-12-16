@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Miniwidget de cartes coleicionables diaríes pa us
 
 
 $strings['cardGameTitle'] = 'Xuegu de cartes';
-$strings['openDeckCardGame'] = "Has ganau una carta de Chamilo. Descobre la peça d'avoy pa verla.";
+$strings['openDeckCardGame'] = "Has ganau una carta de LiveLMS. Descobre la peça d'avoy pa verla.";
 $strings['engageDeckCardGame'] = 'Fai una visita cada día pa descobrir una nueva peça.';
 $strings['cardgameloose'] = 'Esa peça yá foi descubierta. Vuelve mañana pa un nuevu intentu.';
 $strings['revealPieceCardGame'] = "Descobrir la peça d'avoy";

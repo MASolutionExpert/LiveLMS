@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\HTMLPurifier\Filter;
+namespace LiveLMS\CoreBundle\Component\HTMLPurifier\Filter;
 
 use HTMLPurifier_Filter;
 

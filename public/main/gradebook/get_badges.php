@@ -6,7 +6,7 @@
  *
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
-use Chamilo\CoreBundle\Entity\SkillRelUser;
+use LiveLMS\CoreBundle\Entity\SkillRelUser;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

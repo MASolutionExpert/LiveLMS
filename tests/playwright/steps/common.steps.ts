@@ -364,7 +364,7 @@ async function acceptTermsInterstitialIfPresent(page: Page): Promise<void> {
   if (!onInterstitial) {
     return
   }
-  // registration.hide_legal_accept_checkbox=Yes makes ChamiloHelper::displayLegalTermsPage()
+  // registration.hide_legal_accept_checkbox=Yes makes LiveLMSHelper::displayLegalTermsPage()
   // render legal_accept as <input type="hidden" value="1"> instead of a real checkbox (already
   // implicitly accepted) — real CI failure: specialCase1PlatformSettings.feature's "Add minimal
   // session extra fields" turns this setting ON mid-scenario, then a later login (studentone)
@@ -716,7 +716,7 @@ Given("I am logged as {string}", async ({ page }, username: string) => {
 // Not ported — new, per this file's own guidance ("Add a new named step ...
 // whenever a test user with non-standard credentials is needed"):
 // specialCase2TutorWorkflow.feature's tuteur_fr/tuteur_en accounts are
-// created with an explicit password (Chamilo's "Set password manually"
+// created with an explicit password (LiveLMS's "Set password manually"
 // admin-add flow), not the username-as-password convention every other
 // fixed/created test user in this suite relies on.
 Given("I am logged as {string} with password {string}", async ({ page }, username: string, password: string) => {
@@ -798,10 +798,10 @@ const looksLikeIdentifier = (value: string) => /^[\w-]+$/.test(value)
 // Tests that assert the URL as it appears on /admin/urls must follow the
 // same rule: the displayed value is whatever we store, not the browser's
 // current host. Derived from BASE_URL (CI: http://localhost, config default:
-// http://my.chamilo.net, local playwright.chamilo.net override) so one
+// http://my.livelms.net, local playwright.livelms.net override) so one
 // assertion works in every environment.
 function currentSiteAccessUrl(): string {
-  const base = process.env.BASE_URL || "http://my.chamilo.net"
+  const base = process.env.BASE_URL || "http://my.livelms.net"
   return `${base.replace(/\/+$/, "")}/`
 }
 
@@ -1079,7 +1079,7 @@ When("I submit the field {string}", async ({ page }, field: string) => {
 // explanation is this: passForm was the first row in that table and was
 // never actually filled by this step at all, so of course the installer's
 // own auto-generated suggestion always went through. The CI escape hatch
-// (CHAMILO_INSTALLER_DEFAULT_ADMIN_PASSWORD) and the Step5.vue fix are both
+// (LIVELMS_INSTALLER_DEFAULT_ADMIN_PASSWORD) and the Step5.vue fix are both
 // still correct/worth keeping independently, but this was likely the actual
 // proximate cause all along.
 //
@@ -1200,7 +1200,7 @@ Then("I fill in editor field {string} with {string}", async ({ page }, field: st
 // platform setting. The real /api/wiki/form response is kept intact except
 // for forcing the editor branch on and disabling the legacy 20-minute lock;
 // the session and snapshot calls are replaced with a same-origin in-page
-// transport. The final Wiki save still goes to the real Chamilo endpoint, so
+// transport. The final Wiki save still goes to the real LiveLMS endpoint, so
 // this covers the Vue session -> iframe -> snapshot -> version-save flow while
 // EtherpadClient itself remains covered by its PHP unit tests and separate
 // integration checks.
@@ -2286,7 +2286,7 @@ let lastNavigationResponse: import("@playwright/test").Response | null = null
 // whose in-flight navigation got superseded, not Playwright's dedicated
 // "browser/context closed" crash message (that one is a real, different,
 // separately-documented signature elsewhere in this suite — see toolGroup.
-// feature/adminChamiloOrgBlock.feature). The previous string match only
+// feature/adminLiveLMSOrgBlock.feature). The previous string match only
 // covered one of the two phrasings this same race can throw, so this exact
 // class of failure fell through to an immediate, non-retried throw on
 // attempt 1 instead of getting the same retry treatment. Broadened rather
@@ -2437,14 +2437,14 @@ async function dismissBlockingUi(page: Page): Promise<void> {
   // Same "hide, don't rely on the click" treatment as the debug toolbar below,
   // for the same reason: real CI failure on testparkur.beeznest.com (platform
   // setting `cookie_warning` = Yes) showed the Accept click above is not
-  // reliable enough on its own — `#chamilo-cookie-banner` is `fixed
+  // reliable enough on its own — `#livelms-cookie-banner` is `fixed
   // inset-x-0 bottom-0`, and a settings-page "Save settings" click retried
   // for the full 15-minute @long-scenario budget with the call log repeating
   // "... subtree intercepts pointer events" the whole time, even though this
   // same function had already attempted the Accept click first. Hiding the
   // banner outright removes the intercepting element instead of depending on
   // a single click landing before the next action needs the space it covers.
-  const cookieBanner = page.locator("#chamilo-cookie-banner")
+  const cookieBanner = page.locator("#livelms-cookie-banner")
   if ((await cookieBanner.count()) > 0) {
     await cookieBanner
       .evaluateAll((elements) => {
@@ -3852,7 +3852,7 @@ let lastResolvedUserId: string | null = null
 // (while an administrator is logged in) is remembered by username and reused by every later lookup of that username.
 // Playwright starts a new worker process after a failed test, which loses module state: the ids are therefore also
 // persisted in a small JSON file, used only as a fallback when find_users returns nothing.
-const resolvedUserIdsFile = path.join(os.tmpdir(), "chamilo-playwright-resolved-user-ids.json")
+const resolvedUserIdsFile = path.join(os.tmpdir(), "livelms-playwright-resolved-user-ids.json")
 const resolvedUserIds = new Map<string, string>()
 
 function readPersistedUserIds(): Record<string, string> {
@@ -5141,7 +5141,7 @@ Given("I am an administrator for issue 8954", async ({ page }) => {
 
 // Issue #8954: floor-plan access checks and isolated API CRUD regression tests.
 // These scenarios target the dedicated Playwright test database only. Never run
-// the mutating scenario against a real or shared Chamilo installation.
+// the mutating scenario against a real or shared LiveLMS installation.
 // A specific branch can be supplied for read-only tests on an existing installation.
 // This also keeps negative authorization tests independent of GET /api/branches,
 // which a teacher or student may legitimately be unable to list.
@@ -5184,7 +5184,7 @@ Then("the floor-plan API {string} returns HTTP {int}", async ({ page }, path: st
   const id = await floorPlanTestBranchId(page)
   const url = path.replace("{branchId}", String(id))
   // A browser-origin request carries the same-origin context expected by
-  // Chamilo's central CSRF listener; credentials are the logged-in test role.
+  // LiveLMS's central CSRF listener; credentials are the logged-in test role.
   const status = await page.evaluate(async (target) => {
     const response = await fetch(target, { credentials: "same-origin", cache: "no-store" })
     return response.status
@@ -5376,7 +5376,7 @@ Given("I open the GH8083 assignment reminder page with mock recipients", async (
     })
   }
 
-  // Intercept GET through the browser context because Chamilo's service
+  // Intercept GET through the browser context because LiveLMS's service
   // worker may own the list request. Keep POST protected here as a fallback.
   await page.context().route(`**${unsubmittedPath}*`, async (route) => {
     const path = new URL(route.request().url()).pathname
@@ -5812,7 +5812,7 @@ When("I enable the menu entries {string} in the field {string}", async ({ page }
 const imageMap1559State = new WeakMap<Page, { original: string; listUrl?: string; title?: string }>()
 const imageMap1559Image =
   "iVBORw0KGgoAAAANSUhEUgAAAUAAAACgCAIAAADywSLLAAABa0lEQVR42u3TQQ0AMAgAsTH/ZtCCBYQgghdJK+GSi6x+wE1fAjAwYGDAwGBgwMCAgQEDg4EBAwMGBgMDBgYMDBgYDAwYGDAwYGAwMGBgwMBgYMDAgIEBA4OBAQMDBgYMDAYGDAwYGAwMGBgwMGBgMDBgYMDAYGDAwICBAQODgQEDAwYGDAwGBgwMGBgMDBgYMDBgYDAwYGDAwICBwcCAgQEDg4EBAwMGBgwMBgYMDBgYMDAYGDAwYGAwMGBgwMCAgcHAgIEBA4OBAQMDBgYMDAYGDAwYGDAwGBgwMGBgMDBgYMDAgIHBwICBAQMDBgYDAwYGDAwGBgwMGBgwMBgYMDBgYMDAYGDAwICBwcCAgQEDAwYGAwMGBgwMBgYMDBgYMDAYGDAwYGDAwGBgwMCAgcHAgIEBAwMGBgMDBgYMDBgYDAwYGDAwGBgwMGBgwMBgYMDAgIHBwICBAQMDBgYDAwYGDAwYGAwMGBjYGWNuA6hFo0Y/AAAAAElFTkSuQmCC"
-const imageMap1559Path = "/img/chamilo-image-map-1559-fixture.png"
+const imageMap1559Path = "/img/livelms-image-map-1559-fixture.png"
 const imageMap1559Editor = "item_content"
 
 Given("I remember the original image map setting", async ({ page }) => {
@@ -5966,7 +5966,7 @@ Then(
     const html = await response.text()
     expect((html.match(/<area\b/gi) || []).length).toBe(count)
     expect(html).toContain("usemap=")
-    expect(html).toContain("data-chamilo-map-width")
+    expect(html).toContain("data-livelms-map-width")
     expect(html).not.toContain("javascript:alert(1)")
     if (count === 2) expect(html).toContain("Updated circle")
   },
@@ -6060,7 +6060,7 @@ Then("the downloaded file should be the spreadsheet {string}", async ({}, fileNa
 // user is already on. The SPA only notices on its next API call, so wake its presence heartbeat the
 // way coming back to a hidden tab does (SessionExpirationWarning.vue runs it on `visibilitychange`).
 When("my server session expires while I stay on the page", async ({ page }) => {
-  await page.context().clearCookies({ name: "chamilo2" })
+  await page.context().clearCookies({ name: "livelms_session" })
   await page.context().clearCookies({ name: "ch_remember_me" })
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")))
 })

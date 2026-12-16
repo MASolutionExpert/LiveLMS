@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Atpakaļ uz kursu';
 $strings['OpenMobidico'] = 'Atvērt Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico ir gatavs';
 $strings['MobidicoReadySubtitle'] = 'Jūsu ārējā vārdnīcas sesija ir sagatavota.';
-$strings['MobidicoLaunchDescription'] = 'Izmantojiet pogu, lai atvērtu Mobidico jaunā cilnē. Sesija ir ģenerēta jūsu Chamilo lietotājam.';
+$strings['MobidicoLaunchDescription'] = 'Izmantojiet pogu, lai atvērtu Mobidico jaunā cilnē. Sesija ir ģenerēta jūsu LiveLMS lietotājam.';
 $strings['MobidicoPopupHelp'] = 'Ja jaunā cilne neatveras automātiski, atļaujiet uznirstošos logus šai vietnei vai izmantojiet augšējo pogu.';

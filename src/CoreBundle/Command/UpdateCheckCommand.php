@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateAvailabilityChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateManifestClient;
+use LiveLMS\CoreBundle\Service\Update\UpdateAvailabilityChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateManifestClient;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -19,8 +19,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:update:check',
-    description: 'Check a Chamilo update manifest without applying any change.',
+    name: 'livelms:update:check',
+    description: 'Check a LiveLMS update manifest without applying any change.',
 )]
 final class UpdateCheckCommand extends Command
 {
@@ -43,7 +43,7 @@ final class UpdateCheckCommand extends Command
             ->addOption('current-version', null, InputOption::VALUE_REQUIRED, 'Installed version to compare with the manifest version.')
             ->setHelp(
                 <<<'HELP'
-Checks a Chamilo update manifest and reports the release metadata.
+Checks a LiveLMS update manifest and reports the release metadata.
 
 When no manifest is provided, the command uses the official/default manifest source configured by
 the update manager.
@@ -51,9 +51,9 @@ the update manager.
 This command does not download, verify, extract or apply an update package.
 
 Examples:
-  php bin/console chamilo:update:check
-  php bin/console chamilo:update:check https://download.example.org/chamilo/stable.json
-  php bin/console chamilo:update:check /tmp/chamilo-update.json --current-version=2.1.0
+  php bin/console livelms:update:check
+  php bin/console livelms:update:check https://download.example.org/livelms/stable.json
+  php bin/console livelms:update:check /tmp/livelms-update.json --current-version=2.1.0
 HELP
             )
         ;
@@ -85,7 +85,7 @@ HELP
             return Command::FAILURE;
         }
 
-        $io->title('Chamilo update manifest');
+        $io->title('LiveLMS update manifest');
         $io->definitionList(
             ['Manifest source' => $source],
             ['Channel' => $manifest->getChannel()],

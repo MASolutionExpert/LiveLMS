@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\CourseHomeNotify\Entity\Notification;
-use Chamilo\PluginBundle\CourseHomeNotify\Entity\NotificationRelUser;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\CourseHomeNotify\Entity\Notification;
+use LiveLMS\PluginBundle\CourseHomeNotify\Entity\NotificationRelUser;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 
 /**
  * Class CourseHomeNotifyPlugin.

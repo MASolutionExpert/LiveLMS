@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'รองรับมาตรฐานการแลกเปลี่ยนแพ็กเกจ PENS จุดสิ้นสุดที่แนะนำ: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'หน้านี้แสดงแพ็กเกจที่ได้รับโดยจุดสิ้นสุด PENS ใน Chamilo 2';
+$strings['PensAdminIntro'] = 'หน้านี้แสดงแพ็กเกจที่ได้รับโดยจุดสิ้นสุด PENS ใน LiveLMS 2';
 $strings['PensBackToPlugins'] = 'กลับไปยังส่วนเสริม';
 $strings['PensNoPackages'] = 'ยังไม่ได้รับแพ็กเกจ PENS';
 

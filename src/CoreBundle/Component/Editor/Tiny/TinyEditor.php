@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component\Editor\Tiny;
+namespace LiveLMS\CoreBundle\Component\Editor\Tiny;
 
-use Chamilo\CoreBundle\Component\Editor\Editor;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\SystemTemplate;
-use Chamilo\CoreBundle\Entity\Templates;
-use Chamilo\CoreBundle\Framework\Container;
 use Database;
+use LiveLMS\CoreBundle\Component\Editor\Editor;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\SystemTemplate;
+use LiveLMS\CoreBundle\Entity\Templates;
+use LiveLMS\CoreBundle\Framework\Container;
 
 use const JSON_UNESCAPED_SLASHES;
 
@@ -102,11 +102,11 @@ class TinyEditor extends Editor
 
                     // Preferred: \"cbId\" registry callback (reliable for plugin dialogs)
                     var \"cbId\" = data.\"cbId\" || null;
-                    if (\"cbId\" && window.\"__chamiloTinyPickerCallbacks\" && typeof window.\"__chamiloTinyPickerCallbacks\"[\"cbId\"] === 'function') {
+                    if (\"cbId\" && window.\"__livelmsTinyPickerCallbacks\" && typeof window.\"__livelmsTinyPickerCallbacks\"[\"cbId\"] === 'function') {
                         try {
-                            window.\"__chamiloTinyPickerCallbacks\"[\"cbId\"](\"pickedUrl\");
+                            window.\"__livelmsTinyPickerCallbacks\"[\"cbId\"](\"pickedUrl\");
                         } finally {
-                            delete window.\"__chamiloTinyPickerCallbacks\"[\"cbId\"];
+                            delete window.\"__livelmsTinyPickerCallbacks\"[\"cbId\"];
                         }
                         return;
                     }
@@ -124,9 +124,9 @@ class TinyEditor extends Editor
             document.addEventListener('DOMContentLoaded', function() {
                 // 2) Patch tinymce.init once to merge local config with the shared base config
                 //    The shared base config is defined in /theme/<theme>/tiny-settings.js
-                if (window.tinymce && !window.tinymce.\"__chamiloPatched\") {
+                if (window.tinymce && !window.tinymce.\"__livelmsPatched\") {
                     var \"originalInit\" = window.tinymce.init.bind(window.tinymce);
-                    window.tinymce.\"__chamiloPatched\" = true;
+                    window.tinymce.\"__livelmsPatched\" = true;
 
                     window.tinymce.init = function(cfg) {
                         if (window.\"buildTinyMceConfig\" && typeof window.\"buildTinyMceConfig\" === 'function') {
@@ -154,7 +154,7 @@ class TinyEditor extends Editor
                 //    would silently never initialize. This event lets the
                 //    consumer drain the queue again whenever something new lands
                 //    in it, regardless of which side runs first.
-                window.dispatchEvent(new CustomEvent('chamilo:editor-queued'));
+                window.dispatchEvent(new CustomEvent('livelms:editor-queued'));
             });
         </script>";
     }
@@ -275,13 +275,13 @@ class TinyEditor extends Editor
                     "cbId" = "cb_" + Date.now() + "_" + Math.random().toString(16).slice(2);
                 }
 
-                window."__chamiloTinyPickerCallbacks" = window."__chamiloTinyPickerCallbacks" || {};
-                window."__chamiloTinyPickerCallbacks"["cbId"] = function("pickedUrl") {
+                window."__livelmsTinyPickerCallbacks" = window."__livelmsTinyPickerCallbacks" || {};
+                window."__livelmsTinyPickerCallbacks"["cbId"] = function("pickedUrl") {
                     try {
                         cb("pickedUrl");
                     } finally {
                         try {
-                            delete window."__chamiloTinyPickerCallbacks"["cbId"];
+                            delete window."__livelmsTinyPickerCallbacks"["cbId"];
                         } catch (e) {
                             // Ignore
                         }
@@ -328,9 +328,9 @@ class TinyEditor extends Editor
                             var pickedUrl = (data.content && data.content.url) || data.url || null;
                             if (!pickedUrl) return;
 
-                            if (window.__chamiloTinyPickerCallbacks && typeof window.__chamiloTinyPickerCallbacks[cbId] === "function") {
-                                window.__chamiloTinyPickerCallbacks[cbId](pickedUrl);
-                                delete window.__chamiloTinyPickerCallbacks[cbId];
+                            if (window.__livelmsTinyPickerCallbacks && typeof window.__livelmsTinyPickerCallbacks[cbId] === "function") {
+                                window.__livelmsTinyPickerCallbacks[cbId](pickedUrl);
+                                delete window.__livelmsTinyPickerCallbacks[cbId];
                             } else if (window.tinyMCECallback) {
                                 window.tinyMCECallback(pickedUrl);
                                 delete window.tinyMCECallback;

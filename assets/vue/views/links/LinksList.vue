@@ -447,7 +447,7 @@ const showGeneralCard = computed(() => {
 })
 
 const collapsedCategoryStorageKey = computed(
-  () => `chamilo-links-collapsed-categories-${cidValue.value || 0}-${sidValue.value || 0}`,
+  () => `livelms-links-collapsed-categories-${cidValue.value || 0}-${sidValue.value || 0}`,
 )
 
 onMounted(() => {

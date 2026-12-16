@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseAutomation;
+namespace LiveLMS\CoreBundle\ApiResource\CourseAutomation;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -13,8 +13,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\CourseAutomation\CourseAutomationProcessor;
-use Chamilo\CoreBundle\State\CourseAutomation\CourseAutomationProvider;
+use LiveLMS\CoreBundle\State\CourseAutomation\CourseAutomationProcessor;
+use LiveLMS\CoreBundle\State\CourseAutomation\CourseAutomationProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

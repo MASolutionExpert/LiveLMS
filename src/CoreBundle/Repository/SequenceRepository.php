@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Sequence;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
 use CourseManager;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Sequence;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
 use SessionManager;
 
 /**
@@ -91,7 +91,7 @@ class SequenceRepository extends ServiceEntityRepository
         $em = $this->getEntityManager();
         // @todo check delete
         /*$em
-            ->createQuery('DELETE FROM Chamilo\CoreBundle\Entity\SequenceResource sr WHERE sr.sequence = :seq')
+            ->createQuery('DELETE FROM LiveLMS\CoreBundle\Entity\SequenceResource sr WHERE sr.sequence = :seq')
             ->execute(['seq' => $sequence]);*/
 
         $em->remove($sequence);

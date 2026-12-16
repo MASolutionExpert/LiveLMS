@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use DateTime;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use ReflectionMethod;
 use Statistics;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +30,7 @@ use const SORT_DESC;
  */
 class StatisticsTier3CharacterizationTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $seq = 0;
 
@@ -48,14 +48,14 @@ class StatisticsTier3CharacterizationTest extends AbstractApiTest
         Database::setManager($this->getEntityManager());
         Database::setConnection($this->getEntityManager()->getConnection());
         $_GET = [];
-        ChamiloSession::write('system_timezone', 'UTC');
-        ChamiloSession::erase('_user');
+        LiveLMSSession::write('system_timezone', 'UTC');
+        LiveLMSSession::erase('_user');
     }
 
     protected function tearDown(): void
     {
         $_GET = [];
-        ChamiloSession::erase('system_timezone');
+        LiveLMSSession::erase('system_timezone');
         parent::tearDown();
     }
 

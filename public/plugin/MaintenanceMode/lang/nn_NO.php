@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Vedlikehaldsmodus';
-$strings['plugin_comment'] = 'Set Chamilo i vedlikehaldsmodus';
+$strings['plugin_comment'] = 'Set LiveLMS i vedlikehaldsmodus';
 
 $strings['IPAdmin'] = 'Admin sin IP';
 $strings['MaintenanceModeIsOff'] = 'Vedlikehaldsmodus er av';

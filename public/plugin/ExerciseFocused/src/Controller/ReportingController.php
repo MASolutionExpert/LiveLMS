@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Controller;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Controller;
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\PluginBundle\ExerciseFocused\Traits\ReportingFilterTrait;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\PluginBundle\ExerciseFocused\Traits\ReportingFilterTrait;
 use Display;
 use Exception;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;

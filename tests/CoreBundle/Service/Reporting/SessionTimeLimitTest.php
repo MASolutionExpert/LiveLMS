@@ -4,14 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Reporting;
+namespace LiveLMS\Tests\CoreBundle\Service\Reporting;
 
-use Chamilo\CoreBundle\Service\Reporting\SessionTimeLimit;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Reporting\SessionTimeLimit;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LogicException;
 use PHPUnit\Framework\TestCase;
 
 final class SessionTimeLimitTest extends TestCase
@@ -50,8 +51,8 @@ final class SessionTimeLimitTest extends TestCase
         self::assertSame($expected, (new SessionTimeLimit($settings, $connection))->sql('login_date', 'logout_date'));
 
         $unsupported = $this->createStub(Connection::class);
-        $unsupported->method('getDatabasePlatform')->willReturn(new \Doctrine\DBAL\Platforms\MySQLPlatform());
-        $this->expectException(\LogicException::class);
+        $unsupported->method('getDatabasePlatform')->willReturn(new MySQLPlatform());
+        $this->expectException(LogicException::class);
         (new SessionTimeLimit($settings, $unsupported))->sql('login_date', 'logout_date');
     }
 

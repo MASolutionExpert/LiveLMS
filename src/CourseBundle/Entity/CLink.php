@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use ApiPlatform\Metadata\ApiFilter;
@@ -20,21 +20,21 @@ use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\CheckCLinkAction;
-use Chamilo\CoreBundle\Controller\Api\CLinkDetailsController;
-use Chamilo\CoreBundle\Controller\Api\CLinkImageController;
-use Chamilo\CoreBundle\Controller\Api\CreateCLinkAction;
-use Chamilo\CoreBundle\Controller\Api\ExportCLinksAction;
-use Chamilo\CoreBundle\Controller\Api\GetLinksCollectionController;
-use Chamilo\CoreBundle\Controller\Api\UpdateCLinkAction;
-use Chamilo\CoreBundle\Controller\Api\UpdatePositionLink;
-use Chamilo\CoreBundle\Controller\Api\UpdateVisibilityLink;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\ResourceInterface;
-use Chamilo\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use Chamilo\CourseBundle\Repository\CLinkRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Controller\Api\CheckCLinkAction;
+use LiveLMS\CoreBundle\Controller\Api\CLinkDetailsController;
+use LiveLMS\CoreBundle\Controller\Api\CLinkImageController;
+use LiveLMS\CoreBundle\Controller\Api\CreateCLinkAction;
+use LiveLMS\CoreBundle\Controller\Api\ExportCLinksAction;
+use LiveLMS\CoreBundle\Controller\Api\GetLinksCollectionController;
+use LiveLMS\CoreBundle\Controller\Api\UpdateCLinkAction;
+use LiveLMS\CoreBundle\Controller\Api\UpdatePositionLink;
+use LiveLMS\CoreBundle\Controller\Api\UpdateVisibilityLink;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\ResourceInterface;
+use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
+use LiveLMS\CourseBundle\Repository\CLinkRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -178,7 +178,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             ),
             security: "is_granted('EDIT', object.resourceNode)"
         ),
-        new Delete(security: 'is_granted(\'DELETE\', object."resourceNode")'),
+        new Delete(security: 'is_granted(\'DELETE\', object.resourceNode)'),
         new GetCollection(
             controller: GetLinksCollectionController::class,
             openapi: new Operation(

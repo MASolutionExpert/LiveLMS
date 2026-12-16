@@ -5,13 +5,13 @@
         <span class="label label-danger">{{ total }}</span>
     </a>
     <ul class="dropdown-menu">
-        <li class="header">{{ 'You have %total% tasks' |trans({'%total%':total}, 'ChamiloCoreBundle') }}</li>
+        <li class="header">{{ 'You have %total% tasks' |trans({'%total%':total}, 'LiveLMSCoreBundle') }}</li>
         <li>
             <!-- inner menu: contains the actual data -->
             <ul class="menu">
                 {% for task in tasks %}
                 <li>
-                    <a href="{{ path('chamilo_admin_show_task', {'taskid': task.identifier}) }}">
+                    <a href="{{ path('livelms_admin_show_task', {'taskid': task.identifier}) }}">
                         <h3>
                             {{ task.title }}
                             <small>{{ task.progress }}%</small>
@@ -23,7 +23,7 @@
                                  aria-valuenow="{{ task.progress }}"
                                  aria-valuemin="0"
                                  aria-valuemax="100">
-                                <span class="sr-only">{{ '%progress%% Complete'|trans({'%progress%':task.progress}, 'ChamiloCoreBundle') }}</span>
+                                <span class="sr-only">{{ '%progress%% Complete'|trans({'%progress%':task.progress}, 'LiveLMSCoreBundle') }}</span>
                             </div>
                         </div>
                     </a>
@@ -31,7 +31,7 @@
                 {%  endfor  %}
             </ul>
         <li class="footer">
-            <a href="{{ path('chamilo_admin_all_tasks') }}">{{'View all tasks'|trans({}, 'ChamiloCoreBundle')}}</a>
+            <a href="{{ path('livelms_admin_all_tasks') }}">{{'View all tasks'|trans({}, 'LiveLMSCoreBundle')}}</a>
         </li>
     </ul>
 </li>

@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Block;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Block;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * DashboardManager can be used to manage dashboard

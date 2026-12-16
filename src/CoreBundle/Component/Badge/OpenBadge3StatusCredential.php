@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Badge;
+namespace LiveLMS\CoreBundle\Component\Badge;
 
 use DateTimeImmutable;
 use DateTimeZone;

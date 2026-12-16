@@ -102,12 +102,5 @@ export const adminSections = {
     icon: "health-check",
     bgIndex: 12,
   },
-  chamilo: {
-    name: "AdminChamiloSection",
-    path: "chamilo",
-    title: "Chamilo.org",
-    icon: "promotion",
-    description: "Learn more about Chamilo and its use, official references links",
-    bgIndex: null,
-  },
+
 }

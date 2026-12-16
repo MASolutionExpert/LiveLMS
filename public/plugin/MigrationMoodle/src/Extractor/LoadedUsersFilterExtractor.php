@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Extractor;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Extractor;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\UsersTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\UsersTask;
 
 /**
  * Class LoadedUsersFilterExtractor.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Extractor
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Extractor
  */
 class LoadedUsersFilterExtractor extends FilterExtractor
 {

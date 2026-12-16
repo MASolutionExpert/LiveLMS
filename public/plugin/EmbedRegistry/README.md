@@ -5,7 +5,7 @@ Add a new tool in every course to offer embedded content from external sources
 
 ## Set up
 
-Prior to installing/uninstalling this plugin, make sure the src/Chamilo/PluginBundle/Entity folder is
+Prior to installing/uninstalling this plugin, make sure the src/LiveLMS/PluginBundle/Entity folder is
 temporarily writeable by the web server.
 
 Enable the plugin. Suggest a default source for all the embedded content, then let teachers define the

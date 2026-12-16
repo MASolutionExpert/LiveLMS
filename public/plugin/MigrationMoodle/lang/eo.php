@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Importi el Moodle';
-$strings['plugin_comment'] = 'Plenumi importan procezon el Moodle-datumbazo kaj dosieroj al Chamilo.';
+$strings['plugin_comment'] = 'Plenumi importan procezon el Moodle-datumbazo kaj dosieroj al LiveLMS.';
 
 $strings['MoodlePassword'] = 'Moodle-pasvorto';
 $strings['UninstallError'] = 'Eraro okazis dum malinstalado de la kromprogramo.';

@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\CampusConnect\CourseExchange;
-use Chamilo\PluginBundle\CampusConnect\EcsConnection;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\CampusConnect\CourseExchange;
+use LiveLMS\PluginBundle\CampusConnect\EcsConnection;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\FlockStore;
 
@@ -116,7 +116,7 @@ if ($valid && null !== $client) {
             // The canonical URL comes from trusted deployment configuration, never from form input.
             $portalUrl = $accessUrl->getUrl();
             if (AccessUrl::DEFAULT_ACCESS_URL === $portalUrl) {
-                $portalUrl = getenv('CHAMILO_CAMPUSCONNECT_'.$accessUrlId.'_PORTAL_URL');
+                $portalUrl = getenv('LIVELMS_CAMPUSCONNECT_'.$accessUrlId.'_PORTAL_URL');
             }
             if (false === $portalUrl || $request->getSchemeAndHttpHost() !== rtrim($portalUrl, '/')
                 || !str_starts_with($portalUrl, 'https://')) {
@@ -141,7 +141,7 @@ if ($valid && null !== $client) {
                     throw new InvalidArgumentException('Invalid recipient membership.');
                 }
             }
-            // Avoid concurrent duplicate submissions on the same Chamilo host.
+            // Avoid concurrent duplicate submissions on the same LiveLMS host.
             $lock = (new LockFactory(new FlockStore()))->createLock('campusconnect-'.$metadata['courseID']);
             if (!$lock->acquire()) {
                 throw new RuntimeException('A publication operation is already running.');

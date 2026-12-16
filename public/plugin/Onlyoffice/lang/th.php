@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ตัวเชื่อมต่อ ONLYOFFICE ช่วยให้คุณดู แก้ไข และทำงานร่วมกันในเอกสารข้อความ ตารางคำนวณ และการนำเสนอภายใน Chamilo โดยใช้ ONLYOFFICE Docs';
+$strings['plugin_comment'] = 'ตัวเชื่อมต่อ ONLYOFFICE ช่วยให้คุณดู แก้ไข และทำงานร่วมกันในเอกสารข้อความ ตารางคำนวณ และการนำเสนอภายใน LiveLMS โดยใช้ ONLYOFFICE Docs';
 $strings['enable_onlyoffice_plugin'] = 'เปิดใช้งาน';
 $strings['document_server_url'] = 'ที่อยู่ ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'กุญแจลับ (เว้นว่างเพื่อปิดใช้งาน)';

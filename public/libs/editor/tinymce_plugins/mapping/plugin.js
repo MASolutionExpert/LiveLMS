@@ -117,8 +117,8 @@
   }
 
   function referenceSize(map, image) {
-    const width = Number(map?.getAttribute("data-chamilo-map-width"))
-    const height = Number(map?.getAttribute("data-chamilo-map-height"))
+    const width = Number(map?.getAttribute("data-livelms-map-width"))
+    const height = Number(map?.getAttribute("data-livelms-map-height"))
     if (width > 0 && height > 0 && Number.isFinite(width) && Number.isFinite(height)) return [width, height]
     if (!map) return [image.width || image.naturalWidth, image.height || image.naturalHeight]
     const fixedWidth = fixedSize(image, "width")
@@ -150,7 +150,7 @@
   function uniqueName(doc) {
     let name
     do {
-      name = `chamilo-map-${Date.now().toString(36)}-${(++nextDialog).toString(36)}`
+      name = `livelms-map-${Date.now().toString(36)}-${(++nextDialog).toString(36)}`
     } while (doc.getElementById(name) || Array.from(doc.querySelectorAll("map[name]")).some((map) => mapName(map) === name))
     return name
   }
@@ -197,7 +197,7 @@
     let dirty = false
     let changed = false
     let panel
-    const panelId = `chamilo-image-map-dialog-${++nextDialog}`
+    const panelId = `livelms-image-map-dialog-${++nextDialog}`
 
     function save(api) {
       if (!panel || !doc.body.contains(image)) return
@@ -220,8 +220,8 @@
         const map = oldMap ? oldMap.cloneNode(false) : doc.createElement("map")
         map.setAttribute("name", name)
         if (!oldMap || shared || !map.id) map.setAttribute("id", name)
-        map.setAttribute("data-chamilo-map-width", String(width))
-        map.setAttribute("data-chamilo-map-height", String(height))
+        map.setAttribute("data-livelms-map-width", String(width))
+        map.setAttribute("data-livelms-map-height", String(height))
         areas.forEach((area) => {
           if (area.original) {
             const node = area.original.cloneNode(false)

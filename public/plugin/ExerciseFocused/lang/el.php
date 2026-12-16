@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Εστιασμένη Άσκηση';
-$strings['plugin_comment'] = 'Εμφάνιση μηνύματος για επιστροφή στην άσκηση όταν ο χρήστης βγαίνει από το παράθυρο/καρτέλα του Chamilo.';
+$strings['plugin_comment'] = 'Εμφάνιση μηνύματος για επιστροφή στην άσκηση όταν ο χρήστης βγαίνει από το παράθυρο/καρτέλα του LiveLMS.';
 
 $strings['tool_enable'] = 'Ενεργοποίηση εργαλείου';
 $strings['enable_time_limit'] = 'Ενεργοποίηση χρονικού ορίου';

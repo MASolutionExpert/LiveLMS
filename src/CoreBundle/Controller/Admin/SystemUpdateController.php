@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\InstalledChamiloVersionProvider;
-use Chamilo\CoreBundle\Service\Update\UpdateApplyPlanner;
-use Chamilo\CoreBundle\Service\Update\UpdateAvailabilityChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateFileApplier;
-use Chamilo\CoreBundle\Service\Update\UpdateManifestClient;
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationSafetyChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateOperationLogger;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageDownloader;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageVerifier;
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyChecker;
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
-use Chamilo\CoreBundle\Service\Update\UpdatePreflightChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateStagingManager;
-use Chamilo\CoreBundle\Service\Update\UpdateTrustedKeyring;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\InstalledLiveLMSVersionProvider;
+use LiveLMS\CoreBundle\Service\Update\UpdateApplyPlanner;
+use LiveLMS\CoreBundle\Service\Update\UpdateAvailabilityChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateFileApplier;
+use LiveLMS\CoreBundle\Service\Update\UpdateManifestClient;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationSafetyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateOperationLogger;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageDownloader;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageVerifier;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
+use LiveLMS\CoreBundle\Service\Update\UpdatePreflightChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateStagingManager;
+use LiveLMS\CoreBundle\Service\Update\UpdateTrustedKeyring;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -53,7 +53,7 @@ final class SystemUpdateController extends AbstractController
         private readonly UpdatePostApplyChecker $postApplyChecker,
         private readonly UpdatePostApplyCommandRunner $postApplyCommandRunner,
         private readonly UpdateOperationLogger $operationLogger,
-        private readonly InstalledChamiloVersionProvider $installedVersionProvider,
+        private readonly InstalledLiveLMSVersionProvider $installedVersionProvider,
         private readonly UpdateTrustedKeyring $trustedKeyring,
         ?TranslatorInterface $translator = null,
     ) {
@@ -477,7 +477,7 @@ final class SystemUpdateController extends AbstractController
         }
 
         if (!$this->updateConfiguration->allowsLocalPaths()) {
-            throw new InvalidArgumentException($this->translator->trans('Local update manifest paths are disabled. Use an HTTPS manifest URL or set CHAMILO_UPDATE_DEVELOPMENT_TOOLS=1 in the server environment for local tests.'));
+            throw new InvalidArgumentException($this->translator->trans('Local update manifest paths are disabled. Use an HTTPS manifest URL or set LIVELMS_UPDATE_DEVELOPMENT_TOOLS=1 in the server environment for local tests.'));
         }
 
         if ($this->isAbsolutePath($source)) {

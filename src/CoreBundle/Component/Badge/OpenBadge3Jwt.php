@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Component\Badge;
+namespace LiveLMS\CoreBundle\Component\Badge;
 
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
@@ -16,7 +16,7 @@ use stdClass;
 use const JSON_THROW_ON_ERROR;
 use const OPENSSL_KEYTYPE_RSA;
 
-/** Narrow RS256 VC-JWT profile; never reuse Chamilo authentication keys for credentials. */
+/** Narrow RS256 VC-JWT profile; never reuse LiveLMS authentication keys for credentials. */
 final class OpenBadge3Jwt
 {
     public static function sign(array $credential, #[SensitiveParameter] OpenSSLAsymmetricKey $privateKey, string $keyId): string

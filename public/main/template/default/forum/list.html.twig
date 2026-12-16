@@ -1,5 +1,5 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
-{% import '@ChamiloCore/Macros/box.html.twig' as display %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
+{% import '@LiveLMSCore/Macros/box.html.twig' as display %}
 
 {% block content %}
 {% autoescape false %}
@@ -44,7 +44,7 @@
     {{ form_content }}
     {{ search_filter }}
 
-    {% set fold_forum_categories = chamilo_settings_get('forum.forum_fold_categories') %}
+    {% set fold_forum_categories = livelms_settings_get('forum.forum_fold_categories') %}
 
     {% if categories is not empty %}
         {% for item in categories %}

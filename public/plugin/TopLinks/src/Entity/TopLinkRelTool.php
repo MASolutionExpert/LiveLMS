@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\TopLinks\Entity;
+namespace LiveLMS\PluginBundle\TopLinks\Entity;
 
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\PluginBundle\TopLinks\Entity\Repository\TopLinkRelToolRepository;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\PluginBundle\TopLinks\Entity\Repository\TopLinkRelToolRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Table(name: 'toplinks_link_rel_tool')]

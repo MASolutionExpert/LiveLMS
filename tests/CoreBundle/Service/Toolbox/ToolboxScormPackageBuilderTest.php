@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Toolbox;
+namespace LiveLMS\Tests\CoreBundle\Service\Toolbox;
 
-use Chamilo\CoreBundle\Service\LearningPath\ScormManifestParser;
-use Chamilo\CoreBundle\Service\Toolbox\ToolboxScormPackageBuilder;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormManifestParser;
+use LiveLMS\CoreBundle\Service\Toolbox\ToolboxScormPackageBuilder;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
@@ -39,7 +39,7 @@ final class ToolboxScormPackageBuilderTest extends TestCase
             self::assertIsString($manifest);
             self::assertIsString($html);
             self::assertStringContainsString('adlcp:scormtype="sco"', $manifest);
-            self::assertStringContainsString('chamilo-toolbox-scorm-commit', $html);
+            self::assertStringContainsString('livelms-toolbox-scorm-commit', $html);
             self::assertStringContainsString('window.API = api', $html);
 
             $parsed = (new ScormManifestParser())->parse($manifest);

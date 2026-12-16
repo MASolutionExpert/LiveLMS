@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\CampusConnect;
+namespace LiveLMS\PluginBundle\CampusConnect;
 
 use InvalidArgumentException;
 use JsonException;

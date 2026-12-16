@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\LearningPath;
+namespace LiveLMS\Tests\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathTrackingRecycleBin;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\ChamiloTestTrait;
-use Chamilo\Tests\CoreBundle\Service\GenericRowInsertTrait;
-use Chamilo\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathTrackingRecycleBin;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\CoreBundle\Service\GenericRowInsertTrait;
+use LiveLMS\Tests\CoreBundle\Service\RawReportingFixturesTrait;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
@@ -24,8 +24,8 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
  */
 final class LearningPathTrackingRecycleBinExerciseTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
     use GenericRowInsertTrait;
+    use LiveLMSTestTrait;
     use RawReportingFixturesTrait;
 
     private LearningPathTrackingRecycleBin $bin;
@@ -90,7 +90,7 @@ final class LearningPathTrackingRecycleBinExerciseTest extends KernelTestCase
     {
         $this->assertSame(1, (int) $this->conn()->fetchOne('SELECT COUNT(*) FROM learning_path_tracking_recycle_bin WHERE user_id = ?', [$userId]));
         $row = $this->conn()->fetchAssociative('SELECT id, snapshot FROM learning_path_tracking_recycle_bin WHERE user_id = ?', [$userId]);
-        $decoded = self::getContainer()->get('Chamilo\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec')->decode($row['snapshot']);
+        $decoded = self::getContainer()->get('LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptRecycleSnapshotCodec')->decode($row['snapshot']);
 
         return [(int) $row['id'], $decoded['__exercise_archives']];
     }

@@ -16,5 +16,5 @@ $strings['Formula3'] = 'წარმატებები - ჩავარდ�
 $strings['QuestionsEvaluated'] = 'შეფასებული შეკითხვები';
 $strings['RecalculateQuestionScores'] = 'შეკითხვის ქულების ხელახლა გამოთვლა';
 $strings['FormulaSavedForExerciseX'] = 'ფორმულა შენახულია ვარჯიშისთვის "%s".';
-$strings['NoFormulaHelp'] = 'ამ ტესტისთვის შეინარჩუნეთ Chamilo-ს ქულების გაწერის ნაგულისხმევი ქცევა.';
+$strings['NoFormulaHelp'] = 'ამ ტესტისთვის შეინარჩუნეთ LiveLMS-ს ქულების გაწერის ნაგულისხმევი ქცევა.';
 $strings['enable'] = 'ჩართვა';

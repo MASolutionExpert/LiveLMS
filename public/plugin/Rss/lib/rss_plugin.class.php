@@ -257,13 +257,13 @@ class RssPlugin extends Plugin
                 'timeout' => self::TIMEOUT_SECONDS,
                 'follow_location' => 0,
                 'ignore_errors' => true,
-                'header' => "User-Agent: Chamilo RSS plugin\r\n",
+                'header' => "User-Agent: LiveLMS RSS plugin\r\n",
             ],
             'https' => [
                 'timeout' => self::TIMEOUT_SECONDS,
                 'follow_location' => 0,
                 'ignore_errors' => true,
-                'header' => "User-Agent: Chamilo RSS plugin\r\n",
+                'header' => "User-Agent: LiveLMS RSS plugin\r\n",
             ],
         ]);
 
@@ -289,7 +289,7 @@ class RssPlugin extends Plugin
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_CONNECTTIMEOUT => self::TIMEOUT_SECONDS,
             CURLOPT_TIMEOUT => self::TIMEOUT_SECONDS,
-            CURLOPT_USERAGENT => 'Chamilo RSS plugin',
+            CURLOPT_USERAGENT => 'LiveLMS RSS plugin',
             CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_MAXFILESIZE => 1024 * 1024,

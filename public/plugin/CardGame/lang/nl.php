@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Dagelijkse verzamelkaart-widget voor geverifieerde
 
 
 $strings['cardGameTitle'] = 'Kaartspel';
-$strings['openDeckCardGame'] = 'Je hebt een Chamilo-kaart gewonnen. Ontdek het stuk van vandaag.';
+$strings['openDeckCardGame'] = 'Je hebt een LiveLMS-kaart gewonnen. Ontdek het stuk van vandaag.';
 $strings['engageDeckCardGame'] = 'Kom elke dag terug om een nieuw stuk te ontdekken.';
 $strings['cardgameloose'] = 'Dat stuk is al onthuld. Kom morgen terug voor een nieuwe poging.';
 $strings['revealPieceCardGame'] = 'Ontdek het stuk van vandaag';

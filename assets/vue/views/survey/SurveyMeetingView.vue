@@ -634,7 +634,7 @@ async function submitAvailability() {
     selectedSlots.value = Array.isArray(response.selectedSlots) ? [...response.selectedSlots] : []
     showSuccessNotification(response.message ? t(response.message) : t("Saved"))
     if (isLearningPathContext.value && window.parent !== window) {
-      window.parent.postMessage({ type: "chamilo:learning-path:refresh" }, window.location.origin)
+      window.parent.postMessage({ type: "livelms:learning-path:refresh" }, window.location.origin)
     }
   } catch (error) {
     console.error("Error saving meeting availability", error)

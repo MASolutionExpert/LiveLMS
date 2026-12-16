@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE konektorea Chamilon textu-dokumentuak, kalkulu-orriak eta aurkezpenak ikustea, editatzea eta elkarlanean editatzea ahalbidetzen du ONLYOFFICE Docs erabiliz.';
+$strings['plugin_comment'] = 'ONLYOFFICE konektorea LiveLMSn textu-dokumentuak, kalkulu-orriak eta aurkezpenak ikustea, editatzea eta elkarlanean editatzea ahalbidetzen du ONLYOFFICE Docs erabiliz.';
 $strings['enable_onlyoffice_plugin'] = 'Gaitu';
 $strings['document_server_url'] = 'ONLYOFFICE Docs helbidea';
 $strings['jwt_secret'] = 'Gako sekretua (hutsik utzi ezgaitzeko)';

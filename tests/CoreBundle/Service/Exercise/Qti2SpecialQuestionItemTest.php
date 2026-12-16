@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Exercise;
+namespace LiveLMS\Tests\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2SpecialQuestionItem;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
 use DOMDocument;
 use DOMElement;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2SpecialQuestionItem;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 
@@ -25,7 +25,7 @@ final class Qti2SpecialQuestionItemTest extends TestCase
     public function testOralInteractionRequiresFileResponseAndPreservesScore(): void
     {
         $xml = $this->write($this->question(13, 4.5));
-        self::assertStringContainsString('chamilo:oral-expression', $xml);
+        self::assertStringContainsString('livelms:oral-expression', $xml);
         self::assertStringContainsString('baseType="file"', $xml);
         self::assertStringNotContainsString('map_correct', $xml);
         self::assertSame(['type' => 13, 'score' => 4.5], Qti2SpecialQuestionItem::read($this->item($xml)));
@@ -34,14 +34,14 @@ final class Qti2SpecialQuestionItemTest extends TestCase
     public function testUploadInteractionRequiresManualReview(): void
     {
         $xml = $this->write($this->question(23, 10.0));
-        self::assertStringContainsString('chamilo:upload-answer', $xml);
+        self::assertStringContainsString('livelms:upload-answer', $xml);
         self::assertStringContainsString('<uploadInteraction ', $xml);
         self::assertSame(['type' => 23, 'score' => 10.0], Qti2SpecialQuestionItem::read($this->item($xml)));
     }
 
     public function testUnmarkedStandardUploadIsNotMistakenForOralRecording(): void
     {
-        $xml = str_replace('label="chamilo:oral-expression"', 'label=""', $this->write($this->question(13, 2.0)));
+        $xml = str_replace('label="livelms:oral-expression"', 'label=""', $this->write($this->question(13, 2.0)));
         self::assertSame(23, Qti2SpecialQuestionItem::read($this->item($xml))['type']);
     }
 

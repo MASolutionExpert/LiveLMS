@@ -3,14 +3,14 @@
 /* For licensing terms, see /license.txt */
 
 declare(strict_types=1);
-use Chamilo\PluginBundle\CampusConnect\AssignmentStore;
-use Chamilo\PluginBundle\CampusConnect\RemoteEnrolment;
+use LiveLMS\PluginBundle\CampusConnect\AssignmentStore;
+use LiveLMS\PluginBundle\CampusConnect\RemoteEnrolment;
 
 class CampusConnectPlugin extends Plugin
 {
     protected function __construct()
     {
-        parent::__construct('0.1.0', 'Chamilo', []);
+        parent::__construct('0.1.0', 'LiveLMS', []);
         $this->isAdminPlugin = true;
     }
 

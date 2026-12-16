@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Vezérlőpult';
-$strings['plugin_comment'] = 'Adminisztrációs vezérlőpult a Chamilo 2 platform biztonságos statisztikáival.';
+$strings['plugin_comment'] = 'Adminisztrációs vezérlőpult a LiveLMS 2 platform biztonságos statisztikáival.';
 $strings['PluginIsNotEnabled'] = 'A Vezérlőpult bővítmény nincs engedélyezve.';
 $strings['DashboardIntro'] = 'Ez a vezérlőpult a platform kompakt áttekintését mutatja.';
 $strings['BackToAdministration'] = 'Vissza az adminisztrációhoz';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktív és inaktív platformfiókok.';
 $strings['ContentOverview'] = 'Tartalom áttekintése';
 $strings['ContentOverviewSubtitle'] = 'A platformon elérhető fő tanulási objektumok.';
 $strings['StorageOverview'] = 'Tárolási metaadatok';
-$strings['StorageOverviewSubtitle'] = 'A Chamilo erőforrás- és eszköz-táblázataiban nyomon követett fájlok.';
+$strings['StorageOverviewSubtitle'] = 'A LiveLMS erőforrás- és eszköz-táblázataiban nyomon követett fájlok.';
 $strings['LearningPathsDescription'] = 'Kurzus tanulási útvonalak';
 $strings['ExercisesDescription'] = 'Kurzus feladatsorok';
 $strings['CoursesDescription'] = 'Elérhető kurzusok';

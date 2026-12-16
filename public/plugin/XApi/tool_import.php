@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\XApi\Importer\PackageImporter;
-use Chamilo\PluginBundle\XApi\Parser\PackageParser;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\XApi\Importer\PackageImporter;
+use LiveLMS\PluginBundle\XApi\Parser\PackageParser;
 use Symfony\Component\HttpFoundation\Request;
 
 require_once __DIR__.'/../../main/inc/global.inc.php';

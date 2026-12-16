@@ -1,13 +1,13 @@
 <?php
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\LtiProvider\Entity\Platform;
-use Chamilo\PluginBundle\LtiProvider\Entity\PlatformKey;
-use Chamilo\PluginBundle\LtiProvider\Entity\Result;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\LtiProvider\Entity\Platform;
+use LiveLMS\PluginBundle\LtiProvider\Entity\PlatformKey;
+use LiveLMS\PluginBundle\LtiProvider\Entity\Result;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\OptimisticLockException;
-use Chamilo\CoreBundle\Helpers\PluginSchemaHelper;
+use LiveLMS\CoreBundle\Helpers\PluginSchemaHelper;
 
 /**
  * Description of LtiProvider.

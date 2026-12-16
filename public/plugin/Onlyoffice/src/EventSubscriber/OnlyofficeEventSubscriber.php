@@ -18,11 +18,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\DocumentActionEvent;
-use Chamilo\CoreBundle\Event\DocumentItemActionEvent;
-use Chamilo\CoreBundle\Event\DocumentItemViewEvent;
-use Chamilo\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\DocumentActionEvent;
+use LiveLMS\CoreBundle\Event\DocumentItemActionEvent;
+use LiveLMS\CoreBundle\Event\DocumentItemViewEvent;
+use LiveLMS\CoreBundle\Event\Events;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class OnlyofficeEventSubscriber implements EventSubscriberInterface
@@ -37,7 +37,7 @@ class OnlyofficeEventSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * Create the Onlyoffice edit tools when the Chamilo loads document tools.
+     * Create the Onlyoffice edit tools when the LiveLMS loads document tools.
      */
     public function onDocumentAction(DocumentActionEvent $event): void
     {
@@ -50,7 +50,7 @@ class OnlyofficeEventSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * Create the Onlyoffice edit tools when the Chamilo loads document items.
+     * Create the Onlyoffice edit tools when the LiveLMS loads document items.
      */
     public function onDocumentItemAction(DocumentItemActionEvent $event): void
     {
@@ -63,7 +63,7 @@ class OnlyofficeEventSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * Create the Onlyoffice view tools when the Chamilo loads document items.
+     * Create the Onlyoffice view tools when the LiveLMS loads document items.
      */
     public function onDocumentItemView(DocumentItemViewEvent $event): void
     {

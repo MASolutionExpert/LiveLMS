@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationCorrection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationCorrection;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 require_once __DIR__.'/../inc/global.inc.php';
@@ -323,7 +323,7 @@ if (null !== $correctionNode) {
     $router = Container::getRouter();
 
     $correctionUrl = $router->generate(
-            'chamilo_core_resource_download',
+            'livelms_core_resource_download',
             [
                 'id' => $correctionNode->getId(),
                 'tool' => 'student_publication',
@@ -371,6 +371,6 @@ $tpl->assign('score_label', $scoreLabel);
 $tpl->assign('maximum_score', $maximumScore);
 $tpl->assign('is_reviewed', $isReviewed);
 
-$content = $tpl->fetch('@ChamiloCore/Work/view.html.twig');
+$content = $tpl->fetch('@LiveLMSCore/Work/view.html.twig');
 $tpl->assign('content', $content);
 $tpl->display_one_col_template();

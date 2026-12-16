@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Push;
+namespace LiveLMS\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\MobilePushInstallationRepository;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\MobilePushInstallationRepository;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 final readonly class MobileMessagePushSender
@@ -20,7 +20,7 @@ final readonly class MobileMessagePushSender
      */
     public function __construct(
         private MobilePushInstallationRepository $installationRepository,
-        #[AutowireIterator('chamilo.mobile_push_provider')]
+        #[AutowireIterator('livelms.mobile_push_provider')]
         private iterable $providers,
     ) {}
 

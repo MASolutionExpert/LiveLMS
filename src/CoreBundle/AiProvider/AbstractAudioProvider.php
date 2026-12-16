@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\AiRequestsRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use finfo;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\AiRequestsRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -61,7 +61,7 @@ abstract class AbstractAudioProvider implements AiAudioProviderInterface
     {
         $user = $this->security->getUser();
         if (!$user instanceof User || (int) $user->getId() <= 0) {
-            throw new RuntimeException('An authenticated Chamilo user is required.');
+            throw new RuntimeException('An authenticated LiveLMS user is required.');
         }
         $text = trim($text);
         if ('' === $text || mb_strlen($text) > self::MAX_CHARACTERS) {

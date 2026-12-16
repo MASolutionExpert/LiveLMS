@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\AdminStatistics;
+namespace LiveLMS\CoreBundle\ApiResource\AdminStatistics;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\AdminStatistics\AdminStatisticsActionProcessor;
+use LiveLMS\CoreBundle\State\AdminStatistics\AdminStatisticsActionProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

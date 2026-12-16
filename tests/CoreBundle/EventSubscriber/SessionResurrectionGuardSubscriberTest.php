@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventSubscriber;
+namespace LiveLMS\Tests\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\EventSubscriber\SessionResurrectionGuardSubscriber;
+use LiveLMS\CoreBundle\EventSubscriber\SessionResurrectionGuardSubscriber;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

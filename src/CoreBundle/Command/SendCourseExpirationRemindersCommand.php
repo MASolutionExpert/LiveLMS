@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateInterval;
 use DateTime;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -114,7 +114,7 @@ class SendCourseExpirationRemindersCommand extends Command
             ->from($fromAddress)
             ->to($userInfo['email'])
             ->subject('Course Expiration Reminder')
-            ->htmlTemplate('@ChamiloCore/Mailer/Legacy/cron_remind_course_expiration_body.html.twig')
+            ->htmlTemplate('@LiveLMSCore/Mailer/Legacy/cron_remind_course_expiration_body.html.twig')
             ->context([
                 'complete_user_name' => $userInfo['complete_name'],
                 'session_name' => $session['name'],

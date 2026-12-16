@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Uvoz iz Moodla';
-$strings['plugin_comment'] = 'Izvedi postopek uvoza iz Moodle podatkovne baze in datotek v Chamilo.';
+$strings['plugin_comment'] = 'Izvedi postopek uvoza iz Moodle podatkovne baze in datotek v LiveLMS.';
 
 $strings['MoodlePassword'] = 'Geslo za Moodle';
 $strings['UninstallError'] = 'Prišlo je do napake pri odstranjevanju vtičnika.';

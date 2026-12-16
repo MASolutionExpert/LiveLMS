@@ -5,4 +5,4 @@ $strings['plugin_comment'] = '選択したプラグイン領域に現在のユ�
 $strings['UserInformation'] = 'ユーザー情報';
 $strings['SignedInAs'] = 'プラットフォームにサインイン済み';
 $strings['WelcomeUserX'] = 'ようこそ、%s';
-$strings['WelcomeToChamiloUserX'] = 'Chamilo %s へようこそ！';
+$strings['WelcomeToLiveLMSUserX'] = 'LiveLMS %s へようこそ！';

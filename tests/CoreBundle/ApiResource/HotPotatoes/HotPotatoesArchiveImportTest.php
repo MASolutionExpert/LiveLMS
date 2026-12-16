@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\ApiResource\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\ApiResource\HotPotatoes;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\ApiResource\HotPotatoes\HotPotatoesArchiveImport;
-use Chamilo\CoreBundle\State\HotPotatoes\HotPotatoesArchiveImportProcessor;
+use LiveLMS\CoreBundle\ApiResource\HotPotatoes\HotPotatoesArchiveImport;
+use LiveLMS\CoreBundle\State\HotPotatoes\HotPotatoesArchiveImportProcessor;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 

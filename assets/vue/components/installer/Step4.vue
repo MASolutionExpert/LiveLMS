@@ -6,7 +6,7 @@
       v-if="'update' === installerData.installType"
       v-text="
         t(
-          'The upgrade script will recover and update the Chamilo database. Please make a full backup before proceeding.',
+          'The upgrade process will apply database migrations to your LiveLMS installation. Create and verify a full backup before proceeding.',
         )
       "
       class="RequirementContent mb-4"
@@ -15,7 +15,7 @@
       v-else
       v-text="
         t(
-          'Chamilo uses PostgreSQL. Enter the connection details for the PostgreSQL database that will store this installation. Do not use the PostgreSQL superuser for the application account.',
+          'LiveLMS uses PostgreSQL exclusively. Enter the connection details for the database that will store this installation. Do not use the PostgreSQL superuser as the application account.',
         )
       "
       class="RequirementContent mb-4"
@@ -43,7 +43,7 @@
     <BaseInputText
       id="dbUsernameForm"
       v-model="installerData.stepData.dbUsernameForm"
-      :help-text="t('A dedicated PostgreSQL role for Chamilo')"
+      :help-text="t('A dedicated PostgreSQL role for LiveLMS')"
       :label="t('Database user')"
       maxlength="63"
       name="dbUsernameForm"

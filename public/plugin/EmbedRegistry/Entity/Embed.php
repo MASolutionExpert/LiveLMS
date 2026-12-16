@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\EmbedRegistry\Entity;
+namespace LiveLMS\PluginBundle\EmbedRegistry\Entity;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]

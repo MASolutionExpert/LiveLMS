@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\Quiz as QuizActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\QuizQuestion as QuizQuestionActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Answered as AnsweredVerb;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\Quiz as QuizActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\QuizQuestion as QuizQuestionActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Answered as AnsweredVerb;
 
 /**
  * Class QuizQuestionAnswered.

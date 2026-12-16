@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Migrations;
+namespace LiveLMS\Tests\CoreBundle\Migrations;
 
-use Chamilo\CoreBundle\Command\DoctrineMigrationsMigrateCommandDecorator;
-use Chamilo\CoreBundle\Controller\Admin\MigrationIssueReportController;
-use Chamilo\CoreBundle\Migrations\MigrationIssueReporter;
 use Doctrine\DBAL\Connection;
 use Doctrine\Persistence\ManagerRegistry;
+use LiveLMS\CoreBundle\Command\DoctrineMigrationsMigrateCommandDecorator;
+use LiveLMS\CoreBundle\Controller\Admin\MigrationIssueReportController;
+use LiveLMS\CoreBundle\Migrations\MigrationIssueReporter;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Symfony\Component\Console\Command\Command;
@@ -31,7 +31,7 @@ final class MigrationIssueIntegrationTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->directory = sys_get_temp_dir().'/chamilo-9462-integration-'.bin2hex(random_bytes(8));
+        $this->directory = sys_get_temp_dir().'/livelms-9462-integration-'.bin2hex(random_bytes(8));
         $this->reporter = new MigrationIssueReporter($this->directory);
         $this->connection = $this->createStub(Connection::class);
         $this->connection->method('getParams')->willReturn(['driver' => 'pdo_mysql', 'dbname' => 'test']);

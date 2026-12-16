@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionCategory;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionCategory;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionCategoryRepository;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use ZipArchive;
@@ -32,7 +32,7 @@ use const LIBXML_NONET;
 use const LIBXML_NOWARNING;
 
 /**
- * Modern IMS/QTI 2 importer for the subset supported by the legacy Chamilo importer.
+ * Modern IMS/QTI 2 importer for the subset supported by the legacy LiveLMS importer.
  *
  * This service intentionally ports the legacy parsing rules instead of calling
  * the legacy importer file.
@@ -314,7 +314,7 @@ final readonly class ExerciseQti2ImportService
                         'matching_draggable' => Qti2MatchingTypeMarker::isDraggable($node->getAttribute('label')),
                         'unique_unknown' => Qti2UniqueAnswerUnknownMarker::isMarked($node->getAttribute('label')),
                         'unique_answer_image' => Qti2QuestionImageMedia::LABEL === $node->getAttribute('label'),
-                        'multiple_dropdown' => 'chamilo:multiple-answer-dropdown' === $node->getAttribute('label'),
+                        'multiple_dropdown' => 'livelms:multiple-answer-dropdown' === $node->getAttribute('label'),
                         'true_false_type' => Qti2TrueFalseItem::type($node->getAttribute('label')),
                         'subtype' => null,
                         'description' => null,
@@ -436,7 +436,7 @@ final readonly class ExerciseQti2ImportService
                             && str_ends_with($node->getAttribute('responseIdentifier'), Qti2TrueFalseItem::CERTAINTY_SUFFIX)) {
                             break;
                         }
-                        // Restore type 19 only when the exporter included Chamilo's QTI item label.
+                        // Restore type 19 only when the exporter included LiveLMS's QTI item label.
                         $markedType = $package['questions'][$currentQuestionIdent]['true_false_type'] ?? null;
                         if (null !== $markedType) {
                             $package['questions'][$currentQuestionIdent]['type'] = $markedType;
@@ -640,8 +640,8 @@ final readonly class ExerciseQti2ImportService
             if (null !== $special) {
                 $package['questions'][$identifier]['type'] = $special['type'];
                 $package['questions'][$identifier]['special_item'] = $special;
-            } elseif (str_starts_with($item->getAttribute('label'), 'chamilo:hotspot')
-                || \in_array($item->getAttribute('label'), ['chamilo:oral-expression', 'chamilo:upload-answer'], true)
+            } elseif (str_starts_with($item->getAttribute('label'), 'livelms:hotspot')
+                || \in_array($item->getAttribute('label'), ['livelms:oral-expression', 'livelms:upload-answer'], true)
                 || $item->getElementsByTagName('hotspotInteraction')->length > 0
                 || $item->getElementsByTagName('graphicOrderInteraction')->length > 0
                 || $item->getElementsByTagName('uploadInteraction')->length > 0) {
@@ -709,7 +709,7 @@ final readonly class ExerciseQti2ImportService
                 continue;
             }
 
-            // A span without attributes only wraps text (Chamilo exports the text around the blanks that way).
+            // A span without attributes only wraps text (LiveLMS exports the text around the blanks that way).
             if ('span' === $childName && !$childNode->hasAttributes()) {
                 $content .= $childNode->textContent;
 
@@ -1188,7 +1188,7 @@ final readonly class ExerciseQti2ImportService
     }
 
     /**
-     * Stores a matchInteraction the way Chamilo stores Matching questions: one row per option
+     * Stores a matchInteraction the way LiveLMS stores Matching questions: one row per option
      * (second simpleMatchSet, correct = 0) followed by one row per item to match (first simpleMatchSet),
      * whose "correct" field holds the iid of the option it must be associated with.
      *
@@ -1261,7 +1261,7 @@ final readonly class ExerciseQti2ImportService
 
         $items = [];
         foreach ($leftChoices as $choiceId => $choiceText) {
-            // Chamilo cannot store an item without a correct option, so such distractors are dropped.
+            // LiveLMS cannot store an item without a correct option, so such distractors are dropped.
             $match = $matches[(string) $choiceId] ?? null;
             if (null === $match) {
                 continue;

@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AnnouncementRelGroup;
-use Chamilo\CoreBundle\Entity\SysAnnouncement;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\AnnouncementRelGroup;
+use LiveLMS\CoreBundle\Entity\SysAnnouncement;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Framework\Container;
 
 class SystemAnnouncementManager
 {

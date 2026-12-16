@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\EventSubscriber;
+namespace LiveLMS\Tests\CoreBundle\EventSubscriber;
 
-use Chamilo\CoreBundle\EventSubscriber\UploadedFileValidationSubscriber;
-use Chamilo\CoreBundle\Security\Upload\UploadFilenamePolicy;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\EventSubscriber\UploadedFileValidationSubscriber;
+use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -24,9 +24,9 @@ final class UploadedFileValidationSubscriberTest extends TestCase
     public function testPaletteUploadIsAcceptedWithWhitelistWithoutRelyingOnMatchedRoute(): void
     {
         // Upload filtering must not depend on a RouterListener attribute or path.
-        $upload = $this->sendUpload('/themes/chamilo/palette', 'palette', 'chamilo-chart-palette.color');
+        $upload = $this->sendUpload('/themes/livelms/palette', 'palette', 'livelms-chart-palette.color');
         self::assertInstanceOf(UploadedFile::class, $upload);
-        self::assertSame('chamilo-chart-palette.color', $upload->getClientOriginalName());
+        self::assertSame('livelms-chart-palette.color', $upload->getClientOriginalName());
     }
 
     public function testAValidPaletteFilenameDoesNotRequireAControllerRouteException(): void
@@ -40,7 +40,7 @@ final class UploadedFileValidationSubscriberTest extends TestCase
     public function testUnsafeFilenameIsRejected(string $filename): void
     {
         $this->expectException(BadRequestHttpException::class);
-        $this->sendUpload('/themes/chamilo/palette', 'palette', $filename);
+        $this->sendUpload('/themes/livelms/palette', 'palette', $filename);
     }
 
     /**
@@ -60,7 +60,7 @@ final class UploadedFileValidationSubscriberTest extends TestCase
     public function testExplicitBlacklistStillRejectsColorAtPaletteEndpoint(): void
     {
         $this->expectException(BadRequestHttpException::class);
-        $this->sendUpload('/themes/chamilo/palette', 'palette', 'chart.color', 'blacklist', 'color');
+        $this->sendUpload('/themes/livelms/palette', 'palette', 'chart.color', 'blacklist', 'color');
     }
 
     public function testExistingSafeUploadsStillWork(): void

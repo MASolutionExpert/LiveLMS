@@ -4,33 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
+use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
+use const JSON_THROW_ON_ERROR;
 
 final readonly class UpdateTrustedKeyring
 {
     /**
-     * Public release keys trusted by Chamilo for official update packages.
-     *
-     * The private keys must never be committed. They are kept only on the
-     * release-signing infrastructure. Official public keys may be committed
-     * here so every Chamilo installation can verify signed release packages.
-     *
-     * @var array<string, array{keyId: string, publicKey: string}>
-     */
-    private const array OFFICIAL_MINISIGN_PUBLIC_KEYS = [
-        'chamilo-release-2026' => [
-            'keyId' => 'A158EB4EFF622FB3',
-            'publicKey' => 'RWSzL2L/TutYoT4l8BsZxjjvH3yf7fpQE0XfkZpOT1TL6mExtsf6TbAG',
-        ],
-    ];
-
-    /**
-     * Development-only public keys used to simulate the official update server.
-     *
-     * These keys are trusted only when CHAMILO_UPDATE_DEVELOPMENT_TOOLS is enabled
-     * in the server environment.
+     * Development-only key for local updater integration tests.
+     * It is never trusted in production.
      *
      * @var array<string, array{keyId: string, publicKey: string}>
      */
@@ -43,6 +29,8 @@ final readonly class UpdateTrustedKeyring
 
     public function __construct(
         private UpdateConfiguration $updateConfiguration,
+        #[Autowire('%env(default::LIVELMS_UPDATE_TRUSTED_MINISIGN_KEYS)%')]
+        private ?string $configuredPublicKeys = null,
     ) {}
 
     public function getPublicKeyForManifest(UpdateManifest $manifest): ?string
@@ -57,7 +45,6 @@ final readonly class UpdateTrustedKeyring
         }
 
         $manifestKeyId = $manifest->getSignatureKeyId();
-
         if (null !== $manifestKeyId) {
             foreach ($trustedKeys as $key) {
                 if (hash_equals(strtolower($key['keyId']), strtolower($manifestKeyId))) {
@@ -87,16 +74,12 @@ final readonly class UpdateTrustedKeyring
      */
     public function getTrustedKeyIds(): array
     {
-        return array_values(array_map(
-            static fn (array $key): string => $key['keyId'],
-            $this->getTrustedMinisignKeys(),
-        ));
+        return array_values(array_map(static fn (array $key): string => $key['keyId'], $this->getTrustedMinisignKeys()));
     }
 
     public function getTrustedPublicKeyFingerprint(): ?string
     {
         $trustedKeys = $this->getTrustedMinisignKeys();
-
         if ([] === $trustedKeys) {
             return null;
         }
@@ -114,12 +97,50 @@ final readonly class UpdateTrustedKeyring
      */
     private function getTrustedMinisignKeys(): array
     {
-        $trustedKeys = self::OFFICIAL_MINISIGN_PUBLIC_KEYS;
+        $trustedKeys = $this->decodeConfiguredKeys();
 
         if ($this->updateConfiguration->allowsDevelopmentUpdateTools()) {
             $trustedKeys = array_merge($trustedKeys, self::DEVELOPMENT_MINISIGN_PUBLIC_KEYS);
         }
 
         return $trustedKeys;
+    }
+
+    /**
+     * @return array<string, array{keyId: string, publicKey: string}>
+     */
+    private function decodeConfiguredKeys(): array
+    {
+        $raw = trim((string) $this->configuredPublicKeys);
+        if ('' === $raw) {
+            return [];
+        }
+
+        try {
+            $decoded = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            return [];
+        }
+
+        if (!\is_array($decoded)) {
+            return [];
+        }
+
+        $keys = [];
+        foreach ($decoded as $name => $entry) {
+            if (!\is_string($name) || !\is_array($entry)) {
+                continue;
+            }
+
+            $keyId = strtoupper(trim((string) ($entry['keyId'] ?? '')));
+            $publicKey = trim((string) ($entry['publicKey'] ?? ''));
+            if (!preg_match('/^[A-F0-9]{16}$/', $keyId) || !preg_match('/^[A-Za-z0-9+\/=]+$/', $publicKey)) {
+                continue;
+            }
+
+            $keys[$name] = ['keyId' => $keyId, 'publicKey' => $publicKey];
+        }
+
+        return $keys;
     }
 }

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Service\BuyCoursesCourseDeletionService;
+use LiveLMS\CoreBundle\Service\BuyCoursesCourseDeletionService;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -101,7 +101,7 @@ final class BuyCoursesCourseLifecycleController extends AbstractController
         $args = [
             $phpBinary,
             $console,
-            'chamilo:buycourses:process-recurring-subscriptions',
+            'livelms:buycourses:process-recurring-subscriptions',
             '--env='.$this->kernel->getEnvironment(),
         ];
 

@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
+use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -16,7 +16,7 @@ final class MessageEmailOpenTrackingController
 
     #[Route(
         '/mail/open/{token}.gif',
-        name: 'chamilo_core_message_email_open_tracking',
+        name: 'livelms_core_message_email_open_tracking',
         requirements: ['token' => '[a-f0-9]{64}'],
         methods: ['GET'],
     )]

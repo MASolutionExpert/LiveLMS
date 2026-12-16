@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Tryb konserwacji';
-$strings['plugin_comment'] = 'Włącz tryb konserwacji Chamilo';
+$strings['plugin_comment'] = 'Włącz tryb konserwacji LiveLMS';
 
 $strings['IPAdmin'] = 'IP administratora';
 $strings['MaintenanceModeIsOff'] = 'Tryb konserwacji jest wyłączony';

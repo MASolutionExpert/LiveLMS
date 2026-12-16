@@ -1,11 +1,11 @@
-{% extends "@ChamiloCore/Layout/layout_one_col.html.twig" %}
-{% from '@ChamiloCore/Admin/Settings/actions.html.twig' import update %}
+{% extends "@LiveLMSCore/Layout/layout_one_col.html.twig" %}
+{% from '@LiveLMSCore/Admin/Settings/actions.html.twig' import update %}
 {% set namespace = app.request.get('namespace') %}
 
 {% block content %}
     <div class="row">
         <div class="col-xs-3 col-md-3">
-            {% include '@ChamiloCore/Course/settings_menu.html.twig' %}
+            {% include '@LiveLMSCore/Course/settings_menu.html.twig' %}
         </div>
         <div class="col-xs-9 col-md-9">
             {#<div class="page-header">#}
@@ -20,7 +20,7 @@
                             {{ form_errors(form) }}
                             <form
                                 class="form-horizontal"
-                                action="{{ path('chamilo_core_course_settings', { 'namespace': namespace, 'course' : course.id } ) }}"
+                                action="{{ path('livelms_core_course_settings', { 'namespace': namespace, 'course' : course.id } ) }}"
                                 method="post"
                                 novalidate
                             >

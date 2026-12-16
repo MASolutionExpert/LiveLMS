@@ -5,4 +5,4 @@ $strings['plugin_comment'] = '在选定的插件区域显示包含当前用户�
 $strings['UserInformation'] = '用户信息';
 $strings['SignedInAs'] = '已登录平台';
 $strings['WelcomeUserX'] = '欢迎，%s';
-$strings['WelcomeToChamiloUserX'] = '欢迎来到 Chamilo %s！';
+$strings['WelcomeToLiveLMSUserX'] = '欢迎来到 LiveLMS %s！';

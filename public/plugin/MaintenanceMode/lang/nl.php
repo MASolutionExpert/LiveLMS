@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Onderhoudsmodus';
-$strings['plugin_comment'] = 'Chamilo in onderhoudsmodus plaatsen';
+$strings['plugin_comment'] = 'LiveLMS in onderhoudsmodus plaatsen';
 
 $strings['IPAdmin'] = 'IP van beheerder';
 $strings['MaintenanceModeIsOff'] = 'Onderhoudsmodus is uit';

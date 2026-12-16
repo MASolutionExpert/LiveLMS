@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\XApiSharedStatement;
+use LiveLMS\CoreBundle\Entity\XApiSharedStatement;
 use Symfony\Component\Uid\Uuid;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';

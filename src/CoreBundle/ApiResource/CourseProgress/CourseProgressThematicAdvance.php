@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\CourseProgress;
+namespace LiveLMS\CoreBundle\ApiResource\CourseProgress;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -15,9 +15,9 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\CourseProgress\CourseProgressThematicAdvanceDeleteProcessor;
-use Chamilo\CoreBundle\State\CourseProgress\CourseProgressThematicAdvanceProcessor;
-use Chamilo\CoreBundle\State\CourseProgress\CourseProgressThematicAdvanceProvider;
+use LiveLMS\CoreBundle\State\CourseProgress\CourseProgressThematicAdvanceDeleteProcessor;
+use LiveLMS\CoreBundle\State\CourseProgress\CourseProgressThematicAdvanceProcessor;
+use LiveLMS\CoreBundle\State\CourseProgress\CourseProgressThematicAdvanceProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

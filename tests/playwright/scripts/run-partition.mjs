@@ -6,7 +6,7 @@
 // --------------------
 // The main batch is deliberately serial (`workers: 1`, see playwright.config.ts): the feature files share fixtures,
 // above all the TEMP course, so their relative order matters. That made the job take ~5.7h on a GitHub runner, and it
-// is cancelled at 6h. Each CI job installs its own Chamilo, so jobs never share a database: the suite can be cut into
+// is cancelled at 6h. Each CI job installs its own LiveLMS, so jobs never share a database: the suite can be cut into
 // groups that stay serial inside, as long as files that depend on each other stay in the SAME group.
 //
 //   temp    the files that use the shared TEMP course (cid=3): listed in ci-partitions.json

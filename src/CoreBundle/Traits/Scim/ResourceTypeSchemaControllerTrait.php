@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Traits\Scim;
+namespace LiveLMS\CoreBundle\Traits\Scim;
 
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Installer;
+namespace LiveLMS\CoreBundle\Installer;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\Migrations\DependencyFactory;
@@ -18,16 +18,17 @@ use Throwable;
 /** Records the verified current PostgreSQL schema baseline before forward migrations are applied. */
 final class MigrationHistoryRecorder
 {
-    private const BASELINE_VERSION = 'Chamilo\\CoreBundle\\Migrations\\Schema\\V310\\Version20261216000000';
+    private const BASELINE_VERSION = 'LiveLMS\CoreBundle\Migrations\Schema\V310\Version20261216000000';
 
-    /** @var list<string> */
+    /**
+     * @var list<string>
+     */
     private const BASELINE_TABLES = ['user', 'course', 'resource_node', 'access_url', 'settings', 'permission', 'role'];
 
     public function __construct(
         #[Autowire(service: 'doctrine.migrations.dependency_factory')]
         private readonly DependencyFactory $dependencyFactory
-    ) {
-    }
+    ) {}
 
     public function isEmpty(): bool
     {
@@ -37,13 +38,15 @@ final class MigrationHistoryRecorder
     public function countExecuted(): int
     {
         try {
-            return count($this->dependencyFactory->getMetadataStorage()->getExecutedMigrations()->getItems());
+            return \count($this->dependencyFactory->getMetadataStorage()->getExecutedMigrations()->getItems());
         } catch (Throwable) {
             return 0;
         }
     }
 
-    /** @return array{pending: int, gaps: int, unavailable: int} */
+    /**
+     * @return array{pending: int, gaps: int, unavailable: int}
+     */
     public function inspectHistory(): array
     {
         $report = ['pending' => 0, 'gaps' => 0, 'unavailable' => 0];
@@ -67,7 +70,7 @@ final class MigrationHistoryRecorder
                 ++$report[$missingPosition < $lastExecuted ? 'gaps' : 'pending'];
             }
 
-            $report['unavailable'] = count(
+            $report['unavailable'] = \count(
                 $this->dependencyFactory->getMigrationStatusCalculator()->getExecutedUnavailableMigrations()->getItems()
             );
         } catch (Throwable) {
@@ -77,7 +80,9 @@ final class MigrationHistoryRecorder
         return $report;
     }
 
-    /** Number of baseline markers that can safely be recorded for the current schema. */
+    /**
+     * Number of baseline markers that can safely be recorded for the current schema.
+     */
     public function countRecordable(): int
     {
         if (!$this->isEmpty() || !$this->hasBaselineSchema()) {
@@ -93,15 +98,19 @@ final class MigrationHistoryRecorder
         }
     }
 
-    /** Number of migrations that will remain pending after recording the baseline. */
+    /**
+     * Number of migrations that will remain pending after recording the baseline.
+     */
     public function countPendingAfterRecording(): int
     {
-        $total = count($this->dependencyFactory->getMigrationRepository()->getMigrations()->getItems());
+        $total = \count($this->dependencyFactory->getMigrationRepository()->getMigrations()->getItems());
 
         return max(0, $total - ($this->isEmpty() ? $this->countRecordable() : $this->countExecuted()));
     }
 
-    /** Records exactly the baseline marker; all forward PostgreSQL migrations remain pending. */
+    /**
+     * Records exactly the baseline marker; all forward PostgreSQL migrations remain pending.
+     */
     public function record(): int
     {
         if (!$this->isEmpty()) {
@@ -139,7 +148,7 @@ final class MigrationHistoryRecorder
     private function baselineVersion(): Version
     {
         foreach ($this->dependencyFactory->getMigrationRepository()->getMigrations()->getItems() as $migration) {
-            if ((string) $migration->getVersion() === self::BASELINE_VERSION) {
+            if (self::BASELINE_VERSION === (string) $migration->getVersion()) {
                 return $migration->getVersion();
             }
         }

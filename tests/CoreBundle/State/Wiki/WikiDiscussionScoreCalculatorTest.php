@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Wiki;
+namespace LiveLMS\Tests\CoreBundle\State\Wiki;
 
-use Chamilo\CoreBundle\State\Wiki\WikiDiscussionScoreCalculator;
+use LiveLMS\CoreBundle\State\Wiki\WikiDiscussionScoreCalculator;
 use PHPUnit\Framework\TestCase;
 
 final class WikiDiscussionScoreCalculatorTest extends TestCase

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 $strings['plugin_title'] = 'Prodaj tečajeve';
-$strings['plugin_comment'] = 'Prodajte tečajeve izravno putem svog Chamilo portala koristeći PayPal račun za primanje sredstava. Ni Chamilo udruga ni uključeni programeri ne mogu se smatrati odgovornima za bilo kakve probleme koje biste mogli imati koristeći ovaj dodatak.';
+$strings['plugin_comment'] = 'Prodajte tečajeve izravno putem svog LiveLMS portala koristeći PayPal račun za primanje sredstava. Ni LiveLMS udruga ni uključeni programeri ne mogu se smatrati odgovornima za bilo kakve probleme koje biste mogli imati koristeći ovaj dodatak.';
 $strings['show_main_menu_tab'] = 'Prikaži karticu u glavnom izborniku';
-$strings['show_main_menu_tab_help'] = 'Ako ne želite prikazati karticu, možete stvoriti ovu vezu na svojoj Chamilo početnoj stranici: %s';
+$strings['show_main_menu_tab_help'] = 'Ako ne želite prikazati karticu, možete stvoriti ovu vezu na svojoj LiveLMS početnoj stranici: %s';
 $strings['public_main_menu_tab'] = 'Prikaži karticu u glavnom izborniku i anonimnim korisnicima';
 $strings['include_sessions'] = 'Uključi sesije';
 $strings['paypal_enable'] = 'Omogući PayPal';
@@ -69,7 +69,7 @@ $strings['WaitingToReceiveThePayment'] = 'Trenutno plaćanje na čekanju';
 $strings['TheUserIsAlreadyRegisteredInTheSession'] = 'Već ste upisani na sesiju';
 $strings['ItemNotSaved'] = 'Stavka nije spremljena';
 $strings['TitlePlugin'] = 'Sve što vam treba za podučavanje i prodaju tečajeva online';
-$strings['PluginPresentation'] = 'Dodatak BuyCourses omogućuje vam prodaju tečajeva ili sesija i podučavanje online kroz nekoliko jednostavnih koraka i postavki. Na što još čekate? Započnite prodavati tečajeve putem Chamilo LMS-a!';
+$strings['PluginPresentation'] = 'Dodatak BuyCourses omogućuje vam prodaju tečajeva ili sesija i podučavanje online kroz nekoliko jednostavnih koraka i postavki. Na što još čekate? Započnite prodavati tečajeve putem LiveLMS LMS-a!';
 $strings['Instructions'] = 'Upute';
 $strings['InstructionsStepOne'] = 'Stvorite tečaj ili sesiju na platformi.';
 $strings['InstructionsStepTwo'] = 'U <strong>postavkama plaćanja</strong> postavite valutu kojom želite prodavati svoje tečajeve ili sesije.';

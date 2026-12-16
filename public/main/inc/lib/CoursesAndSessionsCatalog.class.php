@@ -1,23 +1,23 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelSession;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\ExtraFieldRelTag;
-use Chamilo\CoreBundle\Entity\ExtraFieldValues;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionResubscriptionEvent;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilterApplier;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFlagSql;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelSession;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\ExtraFieldRelTag;
+use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionResubscriptionEvent;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilterApplier;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFlagSql;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Query\QueryBuilder as DbalQueryBuilder;
 use Doctrine\ORM\Query;
@@ -270,7 +270,7 @@ class CoursesAndSessionsCatalog
                 ->select('course.*', 'course.id AS real_id')
                 ->from($tbl_course, 'course')
                 ->orderBy('course.title');
-            // Showing only the courses of the current Chamilo access_url_id
+            // Showing only the courses of the current LiveLMS access_url_id
             if ($multipleUrl) {
                 $qb->innerJoin('course', $tbl_url_rel_course, 'url_rel_course', 'url_rel_course.c_id = course.id')
                     ->where('url_rel_course.access_url_id = :urlId')
@@ -294,7 +294,7 @@ class CoursesAndSessionsCatalog
                 ->from($tbl_course, 'course')
                 ->andWhere('course.deleted_at IS NULL')
                 ->orderBy('course.title');
-            // Showing only the courses of the current Chamilo access_url_id
+            // Showing only the courses of the current LiveLMS access_url_id
             if ($multipleUrl) {
                 $qb->innerJoin('course', $tbl_url_rel_course, 'url_rel_course', 'url_rel_course.c_id = course.id')
                     ->andWhere('url_rel_course.access_url_id = :urlId')

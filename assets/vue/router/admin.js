@@ -21,7 +21,6 @@ const sectionDefinitions = {
   data_privacy: { name: "AdminPrivacySection", path: "privacy", title: "Personal data protection" },
   plugins: { name: "AdminPluginsSection", path: "plugins", title: "Plugins" },
   health_check: { name: "AdminHealthCheckSection", path: "health-check", title: "Health check" },
-  chamilo: { name: "AdminChamiloSection", path: "chamilo", title: "Chamilo.org" },
 }
 
 const sectionCrumbs = (section) => [

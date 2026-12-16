@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\PermissionRelRole;
-use Chamilo\CoreBundle\Form\PermissionType;
-use Chamilo\CoreBundle\Repository\PermissionRelRoleRepository;
-use Chamilo\CoreBundle\Repository\PermissionRepository;
-use Chamilo\CoreBundle\Repository\RoleRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\PermissionRelRole;
+use LiveLMS\CoreBundle\Form\PermissionType;
+use LiveLMS\CoreBundle\Repository\PermissionRelRoleRepository;
+use LiveLMS\CoreBundle\Repository\PermissionRepository;
+use LiveLMS\CoreBundle\Repository\RoleRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -96,7 +96,7 @@ class PermissionsController extends AbstractController
             $forms[$permission->getSlug()] = $form->createView();
         }
 
-        return $this->render('@ChamiloCore/Permission/index.html.twig', [
+        return $this->render('@LiveLMSCore/Permission/index.html.twig', [
             'permissions' => $permissions,
             'forms' => $forms,
             'roles' => $roles,

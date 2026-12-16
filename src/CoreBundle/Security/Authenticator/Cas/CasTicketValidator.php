@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Security\Authenticator\Cas;
+namespace LiveLMS\CoreBundle\Security\Authenticator\Cas;
 
 use DOMDocument;
 use DOMElement;
@@ -24,7 +24,7 @@ final readonly class CasTicketValidator
     private const string CAS_NS = 'http://www.yale.edu/tp/cas';
 
     public function __construct(
-        #[Autowire(service: 'chamilo.cas_http_client')]
+        #[Autowire(service: 'livelms.cas_http_client')]
         private HttpClientInterface $client,
     ) {}
 

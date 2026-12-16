@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Serializer;
+namespace LiveLMS\CoreBundle\Serializer;
 
 use ArrayObject;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CourseBundle\Entity\CGlossary;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CourseBundle\Entity\CGlossary;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
@@ -17,7 +17,7 @@ final class GlossaryAiAssistedNormalizer implements NormalizerAwareInterface, No
 {
     use NormalizerAwareTrait;
 
-    private const string ALREADY_CALLED = 'chamilo_glossary_ai_assisted_normalizer_called';
+    private const string ALREADY_CALLED = 'livelms_glossary_ai_assisted_normalizer_called';
 
     public function __construct(
         private readonly AiDisclosureHelper $aiDisclosureHelper,

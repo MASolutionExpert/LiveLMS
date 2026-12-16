@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Util;
+namespace LiveLMS\LtiBundle\Util;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\LtiBundle\Entity\ExternalTool;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use OAuthConsumer;
 use OAuthRequest;
 use OAuthSignatureMethod_HMAC_SHA1;

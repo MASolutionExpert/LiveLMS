@@ -4,46 +4,46 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\AiProvider\AiCourseAnalyzerService;
-use Chamilo\CoreBundle\AiProvider\AiCourseSkillMappingService;
-use Chamilo\CoreBundle\AiProvider\AiDocumentProcessProviderInterface;
-use Chamilo\CoreBundle\AiProvider\AiImageProviderInterface;
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\AiProvider\AiVideoJobProviderInterface;
-use Chamilo\CoreBundle\AiProvider\AiVideoProviderInterface;
-use Chamilo\CoreBundle\Entity\AccessUrlRelColorTheme;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\MessageTag;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\TrackEDefault;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiDisclosureHelper;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Repository\MessageTagRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Repository\TrackEAttemptRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessAnalysisStorage;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CGlossary;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Repository\CCourseDescriptionRepository;
-use Chamilo\CourseBundle\Repository\CGlossaryRepository;
 use DateTime;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\AiProvider\AiCourseAnalyzerService;
+use LiveLMS\CoreBundle\AiProvider\AiCourseSkillMappingService;
+use LiveLMS\CoreBundle\AiProvider\AiDocumentProcessProviderInterface;
+use LiveLMS\CoreBundle\AiProvider\AiImageProviderInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\AiProvider\AiVideoJobProviderInterface;
+use LiveLMS\CoreBundle\AiProvider\AiVideoProviderInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelColorTheme;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\MessageTag;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Repository\MessageTagRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Repository\TrackEAttemptRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessAnalysisStorage;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CGlossary;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Repository\CCourseDescriptionRepository;
+use LiveLMS\CourseBundle\Repository\CGlossaryRepository;
 use Question;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -104,7 +104,7 @@ class AiController extends AbstractController
         private readonly CCourseDescriptionRepository $courseDescriptionRepository,
     ) {}
 
-    #[Route('/text_providers', name: 'chamilo_core_ai_text_providers', methods: ['GET'])]
+    #[Route('/text_providers', name: 'livelms_core_ai_text_providers', methods: ['GET'])]
     public function textProviders(): JsonResponse
     {
         try {
@@ -137,7 +137,7 @@ class AiController extends AbstractController
         return new JsonResponse(['providers' => $providers]);
     }
 
-    #[Route('/glossary_document_sources', name: 'chamilo_core_ai_glossary_document_sources', methods: ['GET'])]
+    #[Route('/glossary_document_sources', name: 'livelms_core_ai_glossary_document_sources', methods: ['GET'])]
     public function glossaryDocumentSources(Request $request): JsonResponse
     {
         try {
@@ -288,7 +288,7 @@ class AiController extends AbstractController
         return new JsonResponse(['documents' => $documents]);
     }
 
-    #[Route('/glossary_default_prompt', name: 'chamilo_core_ai_glossary_default_prompt', methods: ['GET'])]
+    #[Route('/glossary_default_prompt', name: 'livelms_core_ai_glossary_default_prompt', methods: ['GET'])]
     public function glossaryDefaultPrompt(Request $request): JsonResponse
     {
         try {
@@ -373,7 +373,7 @@ class AiController extends AbstractController
         return new JsonResponse(['prompt' => $prompt]);
     }
 
-    #[Route('/generate_glossary_terms', name: 'chamilo_core_ai_generate_glossary_terms', methods: ['POST'])]
+    #[Route('/generate_glossary_terms', name: 'livelms_core_ai_generate_glossary_terms', methods: ['POST'])]
     public function generateGlossaryTerms(Request $request): JsonResponse
     {
         try {
@@ -724,7 +724,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/course/{courseId}/analyzer', name: 'chamilo_core_ai_course_analyzer', methods: ['GET', 'POST'])]
+    #[Route('/course/{courseId}/analyzer', name: 'livelms_core_ai_course_analyzer', methods: ['GET', 'POST'])]
     public function courseAnalyzer(
         Request $request,
         int $courseId,
@@ -852,7 +852,7 @@ class AiController extends AbstractController
             }
         }
 
-        return $this->render('@ChamiloCore/Course/ai_analyzer.html.twig', [
+        return $this->render('@LiveLMSCore/Course/ai_analyzer.html.twig', [
             'course' => $course,
             'session' => $session,
             'enabled' => $enabled,
@@ -878,7 +878,7 @@ class AiController extends AbstractController
     /**
      * Review AI skill suggestions before adding anything to the referential or Gradebook.
      */
-    #[Route('/course/{courseId}/skills', name: 'chamilo_core_ai_course_skill_mapping', methods: ['GET', 'POST'])]
+    #[Route('/course/{courseId}/skills', name: 'livelms_core_ai_course_skill_mapping', methods: ['GET', 'POST'])]
     public function courseSkillMapping(
         Request $request,
         int $courseId,
@@ -992,7 +992,7 @@ class AiController extends AbstractController
             }
         }
 
-        return $this->render('@ChamiloCore/Course/ai_skills.html.twig', [
+        return $this->render('@LiveLMSCore/Course/ai_skills.html.twig', [
             'course' => $course,
             'session' => $session,
             'enabled' => $enabled,
@@ -1008,7 +1008,7 @@ class AiController extends AbstractController
         ]);
     }
 
-    #[Route('/capabilities', name: 'chamilo_core_ai_capabilities', methods: ['GET'])]
+    #[Route('/capabilities', name: 'livelms_core_ai_capabilities', methods: ['GET'])]
     public function capabilities(): JsonResponse
     {
         $typesText = $this->aiProviderFactory->getProvidersForType('text');
@@ -1047,7 +1047,7 @@ class AiController extends AbstractController
         ]);
     }
 
-    #[Route('/lp_learning_helper', name: 'chamilo_core_ai_lp_learning_helper', methods: ['POST'])]
+    #[Route('/lp_learning_helper', name: 'livelms_core_ai_lp_learning_helper', methods: ['POST'])]
     public function lpLearningHelper(Request $request): JsonResponse
     {
         if ('true' !== api_get_setting('ai_helpers.enable_ai_helpers')) {
@@ -1217,7 +1217,7 @@ class AiController extends AbstractController
         ]);
     }
 
-    #[Route('/generate_learnpath', name: 'chamilo_core_ai_generate_learnpath', methods: ['POST'])]
+    #[Route('/generate_learnpath', name: 'livelms_core_ai_generate_learnpath', methods: ['POST'])]
     public function generateLearnPath(Request $request): JsonResponse
     {
         try {
@@ -1351,7 +1351,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/generate_aiken', name: 'chamilo_core_ai_generate_aiken', methods: ['POST'])]
+    #[Route('/generate_aiken', name: 'livelms_core_ai_generate_aiken', methods: ['POST'])]
     public function generateAiken(Request $request): JsonResponse
     {
         try {
@@ -1464,7 +1464,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/generate_aiken_from_document', name: 'chamilo_core_ai_generate_aiken_from_document', methods: ['POST'])]
+    #[Route('/generate_aiken_from_document', name: 'livelms_core_ai_generate_aiken_from_document', methods: ['POST'])]
     public function generateAikenFromDocument(Request $request): JsonResponse
     {
         $debug = false;
@@ -1789,7 +1789,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/open_answer_grade', name: 'chamilo_core_ai_open_answer_grade', methods: ['POST'])]
+    #[Route('/open_answer_grade', name: 'livelms_core_ai_open_answer_grade', methods: ['POST'])]
     public function openAnswerGrade(Request $request): JsonResponse
     {
         if ('true' !== api_get_setting('ai_helpers.enable_ai_helpers')
@@ -1993,7 +1993,7 @@ class AiController extends AbstractController
         return $this->json($payload);
     }
 
-    #[Route('/generate_image', name: 'chamilo_core_ai_generate_image', methods: ['POST'])]
+    #[Route('/generate_image', name: 'livelms_core_ai_generate_image', methods: ['POST'])]
     public function generateImage(Request $request): JsonResponse
     {
         try {
@@ -2225,7 +2225,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/generate_course_picture', name: 'chamilo_core_ai_generate_course_picture', methods: ['POST'])]
+    #[Route('/generate_course_picture', name: 'livelms_core_ai_generate_course_picture', methods: ['POST'])]
     public function generateCoursePicture(Request $request): JsonResponse
     {
         try {
@@ -2536,7 +2536,7 @@ class AiController extends AbstractController
         return \sprintf('#%02X%02X%02X', (int) $components[0], (int) $components[1], (int) $components[2]);
     }
 
-    #[Route('/generate_video', name: 'chamilo_core_ai_generate_video', methods: ['POST'])]
+    #[Route('/generate_video', name: 'livelms_core_ai_generate_video', methods: ['POST'])]
     public function generateVideo(Request $request): JsonResponse
     {
         try {
@@ -2815,7 +2815,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/video_job/{id}', name: 'chamilo_core_ai_video_job', methods: ['GET'])]
+    #[Route('/video_job/{id}', name: 'livelms_core_ai_video_job', methods: ['GET'])]
     public function videoJobStatus(string $id, Request $request): JsonResponse
     {
         try {
@@ -2941,7 +2941,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/document_feedback', name: 'chamilo_core_ai_document_feedback', methods: ['POST'])]
+    #[Route('/document_feedback', name: 'livelms_core_ai_document_feedback', methods: ['POST'])]
     public function documentFeedback(Request $request): JsonResponse
     {
         $debug = false;
@@ -3235,7 +3235,7 @@ class AiController extends AbstractController
         }
     }
 
-    #[Route('/document_feedback/save_to_inbox', name: 'chamilo_core_ai_document_feedback_save_to_inbox', methods: ['POST'])]
+    #[Route('/document_feedback/save_to_inbox', name: 'livelms_core_ai_document_feedback_save_to_inbox', methods: ['POST'])]
     public function saveDocumentFeedbackToInbox(Request $request): JsonResponse
     {
         try {
@@ -4171,7 +4171,7 @@ class AiController extends AbstractController
         ];
         $instruction = $instructions[$method] ?? $instructions['feynman'];
 
-        return "You are an educational assistant inside Chamilo LMS.\n"
+        return "You are an educational assistant inside LiveLMS LMS.\n"
             ."Answer in the {$language} language.\n"
             ."Use the selected learning path document content as the only source material.\n"
             ."Do not invent facts that are not supported by the selected text.\n"
@@ -4237,7 +4237,7 @@ class AiController extends AbstractController
             ->setParameter('receiverType', MessageRelUser::TYPE_TO)
             ->setParameter('messageType', Message::MESSAGE_TYPE_INBOX)
             ->setParameter('deletedStatus', Message::MESSAGE_STATUS_DELETED)
-            ->setParameter('sourceMetadata', '%data-chamilo-source="course-analyser"%')
+            ->setParameter('sourceMetadata', '%data-livelms-source="course-analyser"%')
             ->setParameter('courseMetadata', '%data-course-id="'.$courseId.'"%')
             ->setParameter('sessionMetadata', '%data-session-id="'.max(0, $sessionId).'"%')
             ->orderBy('message.sendDate', 'DESC')
@@ -4367,7 +4367,7 @@ class AiController extends AbstractController
         $payload = \is_array($result['payload'] ?? null) ? $result['payload'] : [];
 
         $html = '<div hidden'
-            .' data-chamilo-source="course-analyser"'
+            .' data-livelms-source="course-analyser"'
             .' data-course-id="'.$courseId.'"'
             .' data-session-id="'.$sessionId.'"'
             .' data-ai-provider="'.$escape($provider).'"'
@@ -4779,7 +4779,7 @@ class AiController extends AbstractController
             }
         }
 
-        // 5) Global Chamilo context (best-effort)
+        // 5) Global LiveLMS context (best-effort)
         try {
             $cid = (int) api_get_course_int_id();
             if ($cid > 0) {

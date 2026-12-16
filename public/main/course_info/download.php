@@ -4,7 +4,7 @@
 
 exit;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CourseArchiver;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
 
 /**
  * Download script for course info.

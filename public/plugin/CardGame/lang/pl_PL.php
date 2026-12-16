@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Codzienna kolekcjonerska karta dla zalogowanych u�
 
 
 $strings['cardGameTitle'] = 'Gra karciana';
-$strings['openDeckCardGame'] = 'Wygrałeś kartę Chamilo. Odkryj dzisiejszy kawałek, aby ją zobaczyć.';
+$strings['openDeckCardGame'] = 'Wygrałeś kartę LiveLMS. Odkryj dzisiejszy kawałek, aby ją zobaczyć.';
 $strings['engageDeckCardGame'] = 'Wracaj codziennie, aby odkryć nowy kawałek.';
 $strings['cardgameloose'] = 'Ten kawałek został już odkryty. Wróć jutro po kolejną próbę.';
 $strings['revealPieceCardGame'] = 'Odkryj dzisiejszy kawałek';

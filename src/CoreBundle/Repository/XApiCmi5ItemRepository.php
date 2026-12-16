@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Repository;
+namespace LiveLMS\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\XApiCmi5Item;
 use Doctrine\ORM\EntityManagerInterface;
 use Gedmo\Tree\Entity\Repository\NestedTreeRepository;
+use LiveLMS\CoreBundle\Entity\XApiCmi5Item;
 
 /**
  * @extends NestedTreeRepository<XApiCmi5Item>

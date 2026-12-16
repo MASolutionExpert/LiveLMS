@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\GlideAssetHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\SystemTemplateRepository;
-use Chamilo\CoreBundle\Security\ResourceAccessResolver;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use League\Flysystem\PathTraversalDetected;
 use League\Flysystem\WhitespacePathNormalizer;
 use League\MimeTypeDetection\ExtensionMimeTypeDetector;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\GlideAssetHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\SystemTemplateRepository;
+use LiveLMS\CoreBundle\Security\ResourceAccessResolver;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Filesystem\Exception\FileNotFoundException;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -33,7 +33,7 @@ class AssetController
 {
     use ControllerTrait;
 
-    #[Route(path: '/{category}/{path}', name: 'chamilo_core_asset_showfile', requirements: ['path' => '.+'], methods: ['GET'])]
+    #[Route(path: '/{category}/{path}', name: 'livelms_core_asset_showfile', requirements: ['path' => '.+'], methods: ['GET'])]
     public function showFile(
         string $category,
         string $path,

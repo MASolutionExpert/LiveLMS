@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\ColorTheme;
+namespace LiveLMS\Tests\CoreBundle\Service\ColorTheme;
 
-use Chamilo\CoreBundle\Service\ColorTheme\ColorThemeArchive;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\ColorTheme\ColorThemeArchive;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
@@ -19,7 +19,7 @@ final class ColorThemeArchiveTest extends TestCase
 
     protected function setUp(): void
     {
-        $path = tempnam(sys_get_temp_dir(), 'chamilo_theme_test_');
+        $path = tempnam(sys_get_temp_dir(), 'livelms_theme_test_');
         self::assertIsString($path);
         $this->archive = $path;
     }
@@ -81,7 +81,7 @@ final class ColorThemeArchiveTest extends TestCase
         $this->writeRawPackage([
             'theme.json' => json_encode([
                 'formatVersion' => 1,
-                'chamiloVersion' => '4.0',
+                'livelmsVersion' => '4.0',
                 'name' => 'Test',
                 'variables' => ['--color-primary-base' => '46 117 163'],
             ], JSON_THROW_ON_ERROR),
@@ -114,7 +114,7 @@ final class ColorThemeArchiveTest extends TestCase
     {
         return json_encode([
             'formatVersion' => 1,
-            'chamiloVersion' => '3.1',
+            'livelmsVersion' => '3.1',
             'name' => 'Test',
             'variables' => ['--color-primary-base' => '46 117 163'],
         ], JSON_THROW_ON_ERROR);

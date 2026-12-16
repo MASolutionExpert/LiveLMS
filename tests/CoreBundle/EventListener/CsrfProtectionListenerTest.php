@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\EventListener;
+namespace LiveLMS\Tests\CoreBundle\EventListener;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
-use Chamilo\CoreBundle\EventListener\CsrfProtectionListener;
+use LiveLMS\CoreBundle\EventListener\CsrfProtectionListener;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -81,11 +81,11 @@ final class CsrfProtectionListenerTest extends TestCase
 
     public function testWebserviceApiKeyIsTreatedAsExplicitCredentials(): void
     {
-        // Server-to-server integrations authenticating with X-Chamilo-Api-Key
+        // Server-to-server integrations authenticating with X-LiveLMS-Api-Key
         // set a header a cross-site page cannot forge, so they carry no CSRF
         // risk and must not start failing if that authenticator gets wired in.
         $request = $this->apiRequest('POST');
-        $request->headers->set('X-Chamilo-Api-Key', 'an-integration-key');
+        $request->headers->set('X-LiveLMS-Api-Key', 'an-integration-key');
 
         $this->csrfTokenManager->expects(self::never())->method('isTokenValid');
 
@@ -133,7 +133,7 @@ final class CsrfProtectionListenerTest extends TestCase
         // origin check would legitimately reject.
         $this->csrfTokenManager->expects(self::never())->method('isTokenValid');
 
-        $this->listen($this->sessionRequest('POST', '/courses/1/lti/item_return', 'chamilo_lti_return_item'));
+        $this->listen($this->sessionRequest('POST', '/courses/1/lti/item_return', 'livelms_lti_return_item'));
     }
 
     public function testPlainControllerUnderApiIsValidated(): void

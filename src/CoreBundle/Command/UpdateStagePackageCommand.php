@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateManifestClient;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageDownloader;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageVerifier;
-use Chamilo\CoreBundle\Service\Update\UpdatePreflightChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateStagingManager;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateManifestClient;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageDownloader;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageVerifier;
+use LiveLMS\CoreBundle\Service\Update\UpdatePreflightChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateStagingManager;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -25,8 +25,8 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 #[AsCommand(
-    name: 'chamilo:update:stage',
-    description: 'Verify and extract a Chamilo update package into a staging directory without applying it.',
+    name: 'livelms:update:stage',
+    description: 'Verify and extract a LiveLMS update package into a staging directory without applying it.',
 )]
 final class UpdateStagePackageCommand extends Command
 {
@@ -51,12 +51,12 @@ final class UpdateStagePackageCommand extends Command
             ->addOption('skip-signature', null, InputOption::VALUE_NONE, 'Skip signature verification. Only use this for local development tests.')
             ->setHelp(
                 <<<'HELP'
-Verifies a Chamilo update package, runs preflight checks, and extracts the package to var/update/staging.
+Verifies a LiveLMS update package, runs preflight checks, and extracts the package to var/update/staging.
 
 This command does not apply the update. It does not replace files, run migrations, or modify the database.
 
 Example:
-  php bin/console chamilo:update:stage /tmp/chamilo-update.json --package-path=/tmp/chamilo.zip --skip-signature
+  php bin/console livelms:update:stage /tmp/livelms-update.json --package-path=/tmp/livelms.zip --skip-signature
 HELP
             )
         ;

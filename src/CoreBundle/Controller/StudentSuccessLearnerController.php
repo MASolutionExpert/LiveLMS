@@ -4,34 +4,34 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\AiProvider\AiChatCompletionClientInterface;
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Helpers\AiHelper;
-use Chamilo\CoreBundle\Repository\StudentSuccessLearnerAnalysisRepository as History;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\SessionVoter;
-use Chamilo\CoreBundle\Service\Mcp\McpTextAiService;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerCoachPromptFactory;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerCoachResultNormalizer;
-use Chamilo\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
-use Chamilo\CoreBundle\Service\StudentSuccess\PayloadProfile;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessAnalysisStorage;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessCoach;
-use Chamilo\CoreBundle\Service\StudentSuccess\StudentSuccessPayloadBuilder;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use JsonException;
+use LiveLMS\CoreBundle\AiProvider\AiChatCompletionClientInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Helpers\AiHelper;
+use LiveLMS\CoreBundle\Repository\StudentSuccessLearnerAnalysisRepository as History;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
+use LiveLMS\CoreBundle\Service\Mcp\McpTextAiService;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerCoachPromptFactory;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerCoachResultNormalizer;
+use LiveLMS\CoreBundle\Service\StudentSuccess\LearnerSelfServiceSettings;
+use LiveLMS\CoreBundle\Service\StudentSuccess\PayloadProfile;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessAnalysisStorage;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessCoach;
+use LiveLMS\CoreBundle\Service\StudentSuccess\StudentSuccessPayloadBuilder;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -68,7 +68,7 @@ final class StudentSuccessLearnerController extends AbstractController
         private readonly AiChatCompletionClientInterface $client,
     ) {}
 
-    #[Route('/entry-status', name: 'chamilo_core_learner_coach_entry_status', methods: ['GET'])]
+    #[Route('/entry-status', name: 'livelms_core_learner_coach_entry_status', methods: ['GET'])]
     public function entryStatus(Request $request, int $courseId): JsonResponse
     {
         [$course, $session, $user] = $this->courseContext($request, $courseId);
@@ -85,7 +85,7 @@ final class StudentSuccessLearnerController extends AbstractController
         ]);
     }
 
-    #[Route('/me/status', name: 'chamilo_core_learner_coach_status', methods: ['GET'])]
+    #[Route('/me/status', name: 'livelms_core_learner_coach_status', methods: ['GET'])]
     public function status(Request $request, int $courseId): JsonResponse
     {
         [$course, $session, $user, $context] = $this->context($request, $courseId);
@@ -102,7 +102,7 @@ final class StudentSuccessLearnerController extends AbstractController
         return $this->privateJson(['enabled' => true, 'blockedReason' => $reason, 'quota' => $quota, 'courseAnalysisAvailable' => $prepared, 'noticeVersion' => $notice, 'noticeAccepted' => $this->history->noticeAccepted($context, $notice), 'shareWithTeachers' => $s['share'], 'retentionDays' => $s['retention'], 'audience' => $this->prompt($user, $course, $s, $now)['audience']]);
     }
 
-    #[Route('/me/notice', name: 'chamilo_core_learner_coach_notice', methods: ['POST'])]
+    #[Route('/me/notice', name: 'livelms_core_learner_coach_notice', methods: ['POST'])]
     public function notice(Request $request, int $courseId): JsonResponse
     {
         [, , , $context] = $this->context($request, $courseId);
@@ -119,7 +119,7 @@ final class StudentSuccessLearnerController extends AbstractController
         return $this->privateJson(['noticeAccepted' => true]);
     }
 
-    #[Route('/me/analyses', name: 'chamilo_core_learner_coach_analyse', methods: ['POST'])]
+    #[Route('/me/analyses', name: 'livelms_core_learner_coach_analyse', methods: ['POST'])]
     public function analyse(Request $request, int $courseId): JsonResponse
     {
         [$course, $session, $user, $context] = $this->context($request, $courseId);
@@ -217,7 +217,7 @@ final class StudentSuccessLearnerController extends AbstractController
         }
     }
 
-    #[Route('/me/analyses', name: 'chamilo_core_learner_coach_history', methods: ['GET'])]
+    #[Route('/me/analyses', name: 'livelms_core_learner_coach_history', methods: ['GET'])]
     public function history(Request $request, int $courseId): JsonResponse
     {
         [, , , $context] = $this->context($request, $courseId);
@@ -228,7 +228,7 @@ final class StudentSuccessLearnerController extends AbstractController
         return $this->privateJson($this->history->history($context, $request->query->getInt('page', 1)));
     }
 
-    #[Route('/me/analyses/{id}', name: 'chamilo_core_learner_coach_get', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/me/analyses/{id}', name: 'livelms_core_learner_coach_get', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function getAnalysis(Request $request, int $courseId, int $id): JsonResponse
     {
         [, , , $context] = $this->context($request, $courseId);
@@ -240,8 +240,8 @@ final class StudentSuccessLearnerController extends AbstractController
         return null === $row ? $this->error('not_found', 404) : $this->privateJson($row);
     }
 
-    #[Route('/me/analyses', name: 'chamilo_core_learner_coach_delete_all', methods: ['DELETE'])]
-    #[Route('/me/analyses/{id}', name: 'chamilo_core_learner_coach_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    #[Route('/me/analyses', name: 'livelms_core_learner_coach_delete_all', methods: ['DELETE'])]
+    #[Route('/me/analyses/{id}', name: 'livelms_core_learner_coach_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function delete(Request $request, int $courseId, ?int $id = null): JsonResponse
     {
         [, , , $context] = $this->context($request, $courseId);
@@ -254,7 +254,7 @@ final class StudentSuccessLearnerController extends AbstractController
         return null !== $id && 0 === $count ? $this->error('not_found', 404) : $this->privateJson(['deleted' => $count]);
     }
 
-    #[Route('/teacher-status', name: 'chamilo_core_learner_coach_teacher_status', methods: ['GET'])]
+    #[Route('/teacher-status', name: 'livelms_core_learner_coach_teacher_status', methods: ['GET'])]
     public function teacherStatus(Request $request, int $courseId): JsonResponse
     {
         [$course, $session] = $this->context($request, $courseId, true);
@@ -265,7 +265,7 @@ final class StudentSuccessLearnerController extends AbstractController
         return $this->privateJson(['enabled' => true, 'courseAnalysisAvailable' => $this->storage->hasCourseAnalysis($course, $session), 'shareWithTeachers' => $this->settings->resolve()['share']]);
     }
 
-    #[Route('/prepare-course', name: 'chamilo_core_learner_coach_prepare', methods: ['POST'])]
+    #[Route('/prepare-course', name: 'livelms_core_learner_coach_prepare', methods: ['POST'])]
     public function prepare(Request $request, int $courseId): JsonResponse
     {
         [$course, $session, $user] = $this->context($request, $courseId, true);
@@ -289,7 +289,7 @@ final class StudentSuccessLearnerController extends AbstractController
         }
     }
 
-    #[Route('/learner-analyses', name: 'chamilo_core_learner_coach_teacher_history', methods: ['GET'])]
+    #[Route('/learner-analyses', name: 'livelms_core_learner_coach_teacher_history', methods: ['GET'])]
     public function teacherHistory(Request $request, int $courseId): JsonResponse
     {
         [$course, $session, , $context] = $this->context($request, $courseId, true);

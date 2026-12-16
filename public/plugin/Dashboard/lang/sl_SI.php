@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Nadzorna plošča';
-$strings['plugin_comment'] = 'Nadzorna plošča za administracijo z varnimi statistikami platforme Chamilo 2.';
+$strings['plugin_comment'] = 'Nadzorna plošča za administracijo z varnimi statistikami platforme LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Vtičnik Nadzorna plošča ni omogočen.';
 $strings['DashboardIntro'] = 'Ta nadzorna plošča prikazuje strnjen pregled platforme.';
 $strings['BackToAdministration'] = 'Nazaj na administracijo';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktivni in neaktivni računi na platformi.';
 $strings['ContentOverview'] = 'Pregled vsebine';
 $strings['ContentOverviewSubtitle'] = 'Glavni učni predmeti, ki so na voljo na platformi.';
 $strings['StorageOverview'] = 'Metapodatki o shrambi';
-$strings['StorageOverviewSubtitle'] = 'Datoteke, ki jih spremljajo tabele virov in sredstev Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Datoteke, ki jih spremljajo tabele virov in sredstev LiveLMS.';
 $strings['LearningPathsDescription'] = 'Učne poti tečaja';
 $strings['ExercisesDescription'] = 'Vaje v tečaju';
 $strings['CoursesDescription'] = 'Razpoložljivi tečaji';

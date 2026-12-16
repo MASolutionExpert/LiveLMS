@@ -227,7 +227,7 @@ const defaultTitle = computed(() => {
 })
 const descriptionText = computed(() => {
   if (isExcelImport.value) {
-    return "Upload an Excel file that follows the Chamilo quiz template."
+    return "Upload an Excel file that follows the LiveLMS quiz template."
   }
 
   if (isQti2Import.value) {

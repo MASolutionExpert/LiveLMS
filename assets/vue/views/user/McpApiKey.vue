@@ -16,7 +16,7 @@
         <p>
           {{
             t(
-              "Use this personal key to connect a remote MCP client to Chamilo with your own account and permissions.",
+              "Use this personal key to connect a remote MCP client to LiveLMS with your own account and permissions.",
             )
           }}
         </p>
@@ -135,12 +135,12 @@
 
       <div class="space-y-3 text-sm">
         <p>{{ t("Configure your MCP client with the following values:") }}</p>
-        <pre class="overflow-x-auto rounded-xl bg-gray-90 p-4 text-white">URL: {{ apiKey.endpoint || "https://your-chamilo.example/mcp" }}
+        <pre class="overflow-x-auto rounded-xl bg-gray-90 p-4 text-white">URL: {{ apiKey.endpoint || "https://your-livelms.example/mcp" }}
 Authorization: Bearer &lt;your MCP API key&gt;</pre>
         <p>
           {{
             t(
-              "The key authenticates the client as your Chamilo account. It does not grant permissions that your account does not already have.",
+              "The key authenticates the client as your LiveLMS account. It does not grant permissions that your account does not already have.",
             )
           }}
         </p>

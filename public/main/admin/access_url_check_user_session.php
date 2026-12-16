@@ -5,9 +5,9 @@
  * @author Bart Mollet, Julio Montoya lot of fixes
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Enums\StateIcon;
-use Chamilo\CoreBundle\Helpers\AdminPageQueryHelper;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
+use LiveLMS\CoreBundle\Helpers\AdminPageQueryHelper;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';

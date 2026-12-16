@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\AiProvider;
+namespace LiveLMS\CoreBundle\AiProvider;
 
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Repository\AiRequestsRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Exception;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Repository\AiRequestsRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -519,7 +519,7 @@ final class GrokProvider implements AiProviderInterface, AiImageProviderInterfac
                         'Authorization' => 'Bearer '.$this->apiKey,
                         'Content-Type' => 'application/json',
                         'Accept' => 'application/json',
-                        'User-Agent' => 'Chamilo/2 (Grok image)',
+                        'User-Agent' => 'LiveLMS/2 (Grok image)',
                     ],
                     'json' => $payload,
                     'timeout' => 30,
@@ -564,7 +564,7 @@ final class GrokProvider implements AiProviderInterface, AiImageProviderInterfac
                     ];
                 }
 
-                // If API returns URL, download it here and return base64 to keep Chamilo pipeline stable.
+                // If API returns URL, download it here and return base64 to keep LiveLMS pipeline stable.
                 if (isset($data['data'][0]['url']) && \is_string($data['data'][0]['url']) && '' !== trim($data['data'][0]['url'])) {
                     $url = (string) $data['data'][0]['url'];
 
@@ -612,7 +612,7 @@ final class GrokProvider implements AiProviderInterface, AiImageProviderInterfac
                 $resp = $this->httpClient->request('GET', $url, [
                     'headers' => [
                         'Accept' => 'image/*',
-                        'User-Agent' => 'Chamilo/2 (Grok image download)',
+                        'User-Agent' => 'LiveLMS/2 (Grok image download)',
                     ],
                     'timeout' => 30,
                     'max_duration' => 60,
@@ -1057,7 +1057,7 @@ final class GrokProvider implements AiProviderInterface, AiImageProviderInterfac
             $resp = $this->httpClient->request('GET', $url, [
                 'headers' => [
                     'Accept' => '*/*',
-                    'User-Agent' => 'Chamilo/2 (Grok video download)',
+                    'User-Agent' => 'LiveLMS/2 (Grok video download)',
                 ],
                 'timeout' => 30,
                 'max_duration' => 120,

@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use AbstractLink;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
 use Evaluation;
 use Exercise;
 use ExerciseLink;
 use LearnpathLink;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use ReflectionProperty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +30,7 @@ use Symfony\Component\Uid\UuidV4;
  */
 final class GradebookDqlWave4CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -49,15 +49,15 @@ final class GradebookDqlWave4CharacterizationTest extends KernelTestCase
         $this->conn = $container->get('doctrine')->getConnection();
         $_GET = [];
         $_POST = [];
-        ChamiloSession::write('_user', ['id' => 1, 'user_id' => 1]);
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('_user', ['id' => 1, 'user_id' => 1]);
+        LiveLMSSession::write('sid', 0);
         Container::getEntityManager()->clear();
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
         $_GET = [];
         $_POST = [];
         $this->resetCompletionCache();
@@ -449,7 +449,6 @@ final class GradebookDqlWave4CharacterizationTest extends KernelTestCase
     private function resetCompletionCache(): void
     {
         $prop = new ReflectionProperty(ExerciseLink::class, 'completionTrackingIdsByCourse');
-        $prop->setAccessible(true);
         $prop->setValue(null, []);
     }
 
@@ -627,7 +626,7 @@ final class GradebookDqlWave4CharacterizationTest extends KernelTestCase
             'mime_type' => 'application/zip',
             'original_name' => 'activity.zip',
             'size' => 10,
-            'metadata' => $hotPotatoes ? json_encode(['chamilo_hotpotatoes' => ['entrypoints' => ['jquiz.htm']]]) : '[]',
+            'metadata' => $hotPotatoes ? json_encode(['livelms_hotpotatoes' => ['entrypoints' => ['jquiz.htm']]]) : '[]',
             'updated_at' => $now,
             'created_at' => $now,
         ]);

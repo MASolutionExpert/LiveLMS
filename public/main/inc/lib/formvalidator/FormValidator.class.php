@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\HTMLPurifier\Filter\RemoveOnAttributes;
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Component\HTMLPurifier\Filter\RemoveOnAttributes;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 /**
  * Class FormValidator
@@ -1883,7 +1883,7 @@ EOT;
 
     /**
      * Add an element with user ID and avatar to the form.
-     * It needs a Chamilo\CoreBundle\Entity\User as value. The exported value is the Chamilo\CoreBundle\Entity\User ID.
+     * It needs a LiveLMS\CoreBundle\Entity\User as value. The exported value is the LiveLMS\CoreBundle\Entity\User ID.
      *
      * @param string $name
      * @param string $label

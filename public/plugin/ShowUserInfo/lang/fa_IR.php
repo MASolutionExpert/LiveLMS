@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'نمایش پیام خوش‌آمدگویی همر
 $strings['UserInformation'] = 'اطلاعات کاربر';
 $strings['SignedInAs'] = 'ورود به پلتفرم';
 $strings['WelcomeUserX'] = 'خوش آمدید، %s';
-$strings['WelcomeToChamiloUserX'] = 'به Chamilo %s خوش آمدید!';
+$strings['WelcomeToLiveLMSUserX'] = 'به LiveLMS %s خوش آمدید!';

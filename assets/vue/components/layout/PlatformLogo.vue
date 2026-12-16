@@ -7,8 +7,8 @@ import { useSecurityStore } from "../../store/securityStore"
 const platformConfigStore = usePlatformConfig()
 const securityStore = useSecurityStore()
 
-const siteName = computed(() => platformConfigStore.getSetting("platform.site_name") || "Chamilo")
-const theme = computed(() => platformConfigStore.visualTheme || "chamilo")
+const siteName = computed(() => platformConfigStore.getSetting("platform.site_name") || "LiveLMS")
+const theme = computed(() => platformConfigStore.visualTheme || "livelms")
 const bust = ref(Date.now())
 const showImg = ref(true)
 

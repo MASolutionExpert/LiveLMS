@@ -1,6 +1,6 @@
 # A test, typically a final exam, can stay closed until the learner has spent a minimum time in the
 # course (and filled in a required profile field). The conditions are the FinalExamAccessRule of
-# the test, also written by chamilo:migration:migrate-final-exam-access. They used to be checked
+# the test, also written by livelms:migration:migrate-final-exam-access. They used to be checked
 # only by the legacy start page, which now redirects to the Vue one: the Vue start page and the
 # runtime API ignored them. They are now checked there too, and teachers set them in the test
 # settings while the platform setting exercise.allow_final_exam_access_rule is on.

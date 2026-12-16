@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Mcp\Dto\CourseDocumentInput;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
-use Chamilo\CoreBundle\Service\Document\CourseDocumentContentService;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Mcp\Dto\CourseDocumentInput;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\Service\Document\CourseDocumentContentService;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -73,7 +73,7 @@ final readonly class CreateCourseDocumentTool
      */
     #[McpTool(
         name: 'create_course_document',
-        description: 'Create an AI-assisted HTML document in the root Documents folder of a course managed by the authenticated teacher. The MCP client must supply the generated HTML content. If language is omitted, the course\'s own language is used; otherwise provide either a language name (e.g. "Spanish") or an existing Chamilo language code (e.g. "es").',
+        description: 'Create an AI-assisted HTML document in the root Documents folder of a course managed by the authenticated teacher. The MCP client must supply the generated HTML content. If language is omitted, the course\'s own language is used; otherwise provide either a language name (e.g. "Spanish") or an existing LiveLMS language code (e.g. "es").',
     )]
     public function createCourseDocument(
         int $courseId,
@@ -99,7 +99,7 @@ final readonly class CreateCourseDocumentTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The course document could not be created because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The course document could not be created because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 
@@ -141,12 +141,12 @@ final readonly class CreateCourseDocumentTool
 
         $user = $this->security->getUser();
         if (!$user instanceof User || null === $user->getId()) {
-            throw new AccessDeniedException('An authenticated Chamilo user is required.');
+            throw new AccessDeniedException('An authenticated LiveLMS user is required.');
         }
 
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (null === $accessUrl) {
-            throw new RuntimeException('The current Chamilo access URL could not be resolved.');
+            throw new RuntimeException('The current LiveLMS access URL could not be resolved.');
         }
 
         $course = $this->courseRelUserRepository->findTeacherCourseForUserAndAccessUrl(
@@ -237,7 +237,7 @@ final readonly class CreateCourseDocumentTool
                 $resourceFile = $document->getResourceNode()?->getFirstResourceFile();
 
                 if (!$resourceFile instanceof ResourceFile) {
-                    throw new RuntimeException('Chamilo created the HTML document without a resource file.');
+                    throw new RuntimeException('LiveLMS created the HTML document without a resource file.');
                 }
 
                 // Vich/Finfo can detect short HTML fragments as text/plain.
@@ -255,7 +255,7 @@ final readonly class CreateCourseDocumentTool
         $resourceNodeId = (int) ($resourceNode?->getId() ?? 0);
 
         if ($documentId <= 0 || $resourceNodeId <= 0) {
-            throw new RuntimeException('Chamilo created an incomplete document resource.');
+            throw new RuntimeException('LiveLMS created an incomplete document resource.');
         }
 
         $resourceFile = $resourceNode?->getFirstResourceFile();
@@ -295,11 +295,11 @@ final readonly class CreateCourseDocumentTool
     }
 
     /**
-     * Resolves the document language to an available Chamilo isocode.
+     * Resolves the document language to an available LiveLMS isocode.
      *
      * When no language is requested, the course's own language is used —
      * itself resolved through the same lookup, so a course whose stored
-     * language is no longer an available Chamilo language fails loudly
+     * language is no longer an available LiveLMS language fails loudly
      * instead of silently creating a document with no language set. When a
      * language is requested, it is treated primarily as a human-readable
      * title (e.g. "Spanish") since that is what an AI client naturally
@@ -316,7 +316,7 @@ final readonly class CreateCourseDocumentTool
                 : null;
 
             if (!$resolved instanceof Language) {
-                throw new InvalidArgumentException('The course language could not be resolved to a valid, available Chamilo language.');
+                throw new InvalidArgumentException('The course language could not be resolved to a valid, available LiveLMS language.');
             }
 
             return $resolved->getIsocode();
@@ -324,7 +324,7 @@ final readonly class CreateCourseDocumentTool
 
         $resolved = $this->languageRepository->findOneAvailableByTitleOrCode($language);
         if (!$resolved instanceof Language) {
-            throw new InvalidArgumentException(\sprintf('Unknown document language "%s". Provide a language name (e.g. "Spanish") or an existing Chamilo language code (e.g. "es").', $language));
+            throw new InvalidArgumentException(\sprintf('Unknown document language "%s". Provide a language name (e.g. "Spanish") or an existing LiveLMS language code (e.g. "es").', $language));
         }
 
         return $resolved->getIsocode();
@@ -333,7 +333,7 @@ final readonly class CreateCourseDocumentTool
     private function sanitizeHtml(string $content): string
     {
         if (!class_exists(\Security::class)) {
-            throw new RuntimeException('The Chamilo HTML security service is unavailable.');
+            throw new RuntimeException('The LiveLMS HTML security service is unavailable.');
         }
 
         if (\defined('COURSEMANAGERLOWSECURITY')) {

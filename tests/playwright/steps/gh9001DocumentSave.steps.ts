@@ -3,7 +3,7 @@ import { createBdd } from "playwright-bdd"
 
 const { When, Then } = createBdd()
 
-const saveButton = ".tox.tox-tinymce.tox-fullscreen button.tox-tbtn:has(.chamilo-document-save-icon)"
+const saveButton = ".tox.tox-tinymce.tox-fullscreen button.tox-tbtn:has(.livelms-document-save-icon)"
 const editorId = "item_content"
 
 When("I open the GH9001 document creation form", async ({ page }) => {
@@ -36,7 +36,7 @@ Then("the document Save button is available in fullscreen", async ({ page }) => 
     return { toolbarCommands, buttons }
   }, editorId)
 
-  expect(state.toolbarCommands).toContain("chamiloSave")
+  expect(state.toolbarCommands).toContain("livelmsSave")
   expect(state.buttons).toContain("chamilosave")
   await expect(page.locator(saveButton)).toBeVisible()
 })

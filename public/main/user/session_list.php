@@ -6,7 +6,7 @@
  * List sessions in an efficient and usable way.
  */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 
 $cidReset = true;
 

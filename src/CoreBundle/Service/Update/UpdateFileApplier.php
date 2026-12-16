@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateApplyFilesResult;
 use FilesystemIterator;
 use JsonException;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateApplyFilesResult;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -89,7 +89,7 @@ final readonly class UpdateFileApplier
         try {
             $stagingPath = $this->resolveSafeStagingPath($stagingPath);
             $details['staging_path'] = $stagingPath;
-            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the Chamilo update staging directory.'), [
+            $this->addCheck($checks, 'staging_path', 'passed', $this->translator->trans('Staging directory is inside the LiveLMS update staging directory.'), [
                 'staging_path' => $stagingPath,
             ]);
             $this->logOperation($operationId, 'success', 'staging_path', $this->translator->trans('Staging directory was validated.'));
@@ -147,13 +147,13 @@ final readonly class UpdateFileApplier
             $this->logOperation($operationId, 'success', 'file_backup', $this->translator->trans('Existing files planned for replacement or removal were backed up.'));
 
             $this->copyStagedFiles($fileOperations, $operationId, $appliedFiles);
-            $this->addCheck($checks, 'file_copy', 'passed', $this->translator->trans('Staged update files were copied to the Chamilo installation.'), [
+            $this->addCheck($checks, 'file_copy', 'passed', $this->translator->trans('Staged update files were copied to the LiveLMS installation.'), [
                 'files_copied' => \count($appliedFiles),
             ]);
-            $this->logOperation($operationId, 'success', 'file_copy', $this->translator->trans('Staged update files were copied to the Chamilo installation.'));
+            $this->logOperation($operationId, 'success', 'file_copy', $this->translator->trans('Staged update files were copied to the LiveLMS installation.'));
 
             $this->removeObsoleteFiles($removalOperations, $operationId, $removedFiles);
-            $this->addCheck($checks, 'file_remove', 'passed', $this->translator->trans('Package-declared obsolete files were removed from the Chamilo installation.'), [
+            $this->addCheck($checks, 'file_remove', 'passed', $this->translator->trans('Package-declared obsolete files were removed from the LiveLMS installation.'), [
                 'files_removed' => \count($removedFiles),
             ]);
             $this->logOperation($operationId, 'success', 'file_remove', $this->translator->trans('Package-declared obsolete files were removed.'));
@@ -245,7 +245,7 @@ final readonly class UpdateFileApplier
         $stagingBasePath = realpath($this->projectDir.'/var/update/staging');
 
         if (false === $stagingBasePath) {
-            throw new RuntimeException($this->translator->trans('Chamilo update staging base directory does not exist.'));
+            throw new RuntimeException($this->translator->trans('LiveLMS update staging base directory does not exist.'));
         }
 
         if (!$this->isPathInside($realStagingPath, $stagingBasePath)) {
@@ -534,7 +534,7 @@ final readonly class UpdateFileApplier
         $realProjectDir = realpath($this->projectDir);
 
         if (false === $realProjectDir) {
-            throw new RuntimeException($this->translator->trans('Unable to resolve the Chamilo project directory before removing obsolete files.'));
+            throw new RuntimeException($this->translator->trans('Unable to resolve the LiveLMS project directory before removing obsolete files.'));
         }
 
         foreach ($removalPaths as $relativePath) {
@@ -569,7 +569,7 @@ final readonly class UpdateFileApplier
             $realTargetPath = realpath($targetPath);
 
             if (false === $realTargetPath || !$this->isPathInside($realTargetPath, $realProjectDir)) {
-                throw new RuntimeException(\sprintf($this->translator->trans('Obsolete target file resolves outside the Chamilo project directory: %s'), $relativePath));
+                throw new RuntimeException(\sprintf($this->translator->trans('Obsolete target file resolves outside the LiveLMS project directory: %s'), $relativePath));
             }
 
             $operations[] = [

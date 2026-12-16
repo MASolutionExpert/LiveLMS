@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\OAuthServer;
+namespace LiveLMS\CoreBundle\Service\OAuthServer;
 
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -115,7 +115,7 @@ final readonly class OAuthMetadataService
             throw new RuntimeException('Unknown OAuth protected resource.');
         }
 
-        $resourceName = (string) ($this->settingsManager->getSetting('platform.site_name') ?: 'Chamilo');
+        $resourceName = (string) ($this->settingsManager->getSetting('platform.site_name') ?: 'LiveLMS');
 
         return [
             'resource' => $this->getResourceIdentifier($registeredPath),

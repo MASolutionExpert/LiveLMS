@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'ویجت کارت کلکسیونی روزانه ب
 
 
 $strings['cardGameTitle'] = 'بازی کارت';
-$strings['openDeckCardGame'] = 'شما یک کارت Chamilo برده‌اید. قطعه امروز را آشکار کنید تا آن را ببینید.';
+$strings['openDeckCardGame'] = 'شما یک کارت LiveLMS برده‌اید. قطعه امروز را آشکار کنید تا آن را ببینید.';
 $strings['engageDeckCardGame'] = 'هر روز برگردید تا قطعه جدیدی آشکار شود.';
 $strings['cardgameloose'] = 'این قطعه قبلاً آشکار شده است. فردا برگردید برای تلاش دیگر.';
 $strings['revealPieceCardGame'] = 'آشکار کردن قطعه امروز';

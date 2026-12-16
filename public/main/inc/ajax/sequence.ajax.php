@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
 
 require_once __DIR__.'/../global.inc.php';
 

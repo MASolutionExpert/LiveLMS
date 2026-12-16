@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\CourseInvitation\CourseInvitationSubscriptionService;
-use Chamilo\CoreBundle\Service\CourseInvitation\CourseInvitationTokenService;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\CourseInvitation\CourseInvitationSubscriptionService;
+use LiveLMS\CoreBundle\Service\CourseInvitation\CourseInvitationTokenService;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\ORM\Exception\NotSupported;
 use Doctrine\ORM\QueryBuilder;
 
@@ -124,12 +124,12 @@ class SubLanguageManager
     }
 
     /**
-     * Get all information of chamilo file.
+     * Get all information of LiveLMS file.
      *
-     * @param string $system_path_file    The chamilo path file (/var/www/chamilo/main/lang/spanish/gradebook.inc.php)
+     * @param string $system_path_file    The chamilo path file (/srv/livelms/main/lang/spanish/gradebook.inc.php)
      * @param bool   $get_as_string_index Whether we want to remove the '$' prefix in the results or not
      *
-     * @return array Contains all information of chamilo file
+     * @return array Contains all information of LiveLMS file
      */
     public static function get_all_language_variable_in_file($system_path_file, $get_as_string_index = false)
     {
@@ -157,7 +157,7 @@ class SubLanguageManager
     /**
      * Add file in sub-language directory and add header(tag php).
      *
-     * @param string $system_path_file The chamilo path file (/var/www/chamilo/main/lang/spanish/gradebook.inc.php)
+     * @param string $system_path_file The chamilo path file (/srv/livelms/main/lang/spanish/gradebook.inc.php)
      *
      * @return bool
      */
@@ -171,7 +171,7 @@ class SubLanguageManager
     /**
      * Write in file of sub-language.
      *
-     * @param string $path_file    The path file (/var/www/chamilo/main/lang/spanish/gradebook.inc.php)
+     * @param string $path_file    The path file (/srv/livelms/main/lang/spanish/gradebook.inc.php)
      * @param string $new_term     The new sub-language
      * @param string $new_variable The language variable
      *
@@ -477,7 +477,7 @@ class SubLanguageManager
     public static function getIsoCodes($languageId)
     {
         $em = Database::getManager();
-        $language = $em->getRepository('Chamilo\CoreBundle\Entity\Language')->find($languageId);
+        $language = $em->getRepository('LiveLMS\CoreBundle\Entity\Language')->find($languageId);
 
         if (!$language) {
             return [null, null];
@@ -487,7 +487,7 @@ class SubLanguageManager
         $parentIsoCode = null;
 
         if ($language->getParent()) {
-            $parentLanguage = $em->getRepository('Chamilo\CoreBundle\Entity\Language')->find($language->getParent());
+            $parentLanguage = $em->getRepository('LiveLMS\CoreBundle\Entity\Language')->find($language->getParent());
             if ($parentLanguage) {
                 $parentIsoCode = $parentLanguage->getIsoCode();
             }

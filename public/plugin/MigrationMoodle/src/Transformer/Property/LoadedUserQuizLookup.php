@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\UsersQuizzesAttemptsTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\UsersQuizzesAttemptsTask;
 
 /**
  * Class LoadedUserQuizLookup.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class LoadedUserQuizLookup extends LoadedKeyLookup
 {

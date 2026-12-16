@@ -3,15 +3,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
 /**
  * AttendanceMetaExport
  *
- * Writes Chamilo-only metadata for Attendance into:
+ * Writes LiveLMS-only metadata for Attendance into:
  *   chamilo/attendance/attendance_{moduleId}.json
  * and indexes it from chamilo/manifest.json. Moodle will ignore this directory,
- * while Chamilo can re-import it losslessly.
+ * while LiveLMS can re-import it losslessly.
  *
  * Data source: CourseBuilder legacy bag (RESOURCE_ATTENDANCE).
  */

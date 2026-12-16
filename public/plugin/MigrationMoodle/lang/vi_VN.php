@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Nhập từ Moodle';
-$strings['plugin_comment'] = 'Thực hiện quá trình nhập từ cơ sở dữ liệu và tệp Moodle sang Chamilo.';
+$strings['plugin_comment'] = 'Thực hiện quá trình nhập từ cơ sở dữ liệu và tệp Moodle sang LiveLMS.';
 
 $strings['MoodlePassword'] = 'Mật khẩu Moodle';
 $strings['UninstallError'] = 'Đã xảy ra lỗi khi gỡ cài đặt plugin.';

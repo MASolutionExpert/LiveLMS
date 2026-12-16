@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Page;
+namespace LiveLMS\CoreBundle\State\Page;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Page\PageLanguageDeleteAction;
-use Chamilo\CoreBundle\Entity\Page;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Page\PageLanguageDeleteAction;
+use LiveLMS\CoreBundle\Entity\Page;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

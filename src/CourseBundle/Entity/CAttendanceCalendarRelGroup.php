@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Repository\CAttendanceCalendarRelGroupRepository;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CourseBundle\Repository\CAttendanceCalendarRelGroupRepository;
 
 /**
  * CAttendanceCalendarRelGroup.

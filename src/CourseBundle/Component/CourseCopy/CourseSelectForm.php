@@ -1,14 +1,14 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Document;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Resource;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Resource;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use Database;
 use Display;
 
@@ -392,7 +392,7 @@ class CourseSelectForm
     /**
      * Try to resolve a document iid by course and normalized path.
      *
-     * A backup (also one of Chamilo 1.x) names a document by its path inside the documents tool of the course, as
+     * A backup (also one of LiveLMS 1.x) names a document by its path inside the documents tool of the course, as
      * "/folder/file.ext". The documents are resource nodes now: the path is the chain of the titles of the nodes from
      * the documents root of the course down to the document. Only documents linked to the course are considered; when
      * several match (the same file published twice) the oldest one wins.

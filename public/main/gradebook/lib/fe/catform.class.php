@@ -2,8 +2,8 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\GradebookCalculationMode;
-use Chamilo\CourseBundle\Entity\CDocument;
+use LiveLMS\CoreBundle\Enums\GradebookCalculationMode;
+use LiveLMS\CourseBundle\Entity\CDocument;
 
 /**
  * @author Stijn Konings
@@ -476,7 +476,7 @@ class CatForm extends FormValidator
 
         $documentId = $this->category_object->getDocumentId();
         if (!empty($documentId)) {
-            $repo = \Chamilo\CoreBundle\Framework\Container::getDocumentRepository();
+            $repo = \LiveLMS\CoreBundle\Framework\Container::getDocumentRepository();
             /** @var CDocument $documentData */
             $documentData = $repo->find($documentId);
 

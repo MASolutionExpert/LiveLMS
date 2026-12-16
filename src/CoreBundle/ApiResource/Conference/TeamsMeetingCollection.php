@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Conference;
+namespace LiveLMS\CoreBundle\ApiResource\Conference;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Conference\TeamsMeetingCollectionProvider;
+use LiveLMS\CoreBundle\State\Conference\TeamsMeetingCollectionProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

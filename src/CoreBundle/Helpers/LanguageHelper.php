@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\DataFixtures\LanguageFixtures;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Repository\LanguageRepository;
+use LiveLMS\CoreBundle\DataFixtures\LanguageFixtures;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Repository\LanguageRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final readonly class LanguageHelper

@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ExtraFieldOptions;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\ExtraFieldOptionsRepository;
+use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ExtraFieldOptionsRepository;
 
 /**
  * Handles the extra fields for various objects (users, sessions, courses).
@@ -907,8 +907,8 @@ class ExtraFieldOption extends Model
     {
         $extraFieldType = $this->getExtraField()->getItemType();
 
-        $dql = 'SELECT o FROM ChamiloCoreBundleEntityExtraFieldOptions o
-            INNER JOIN ChamiloCoreBundleEntityExtraField f ON o.field = f.id
+        $dql = 'SELECT o FROM LiveLMSCoreBundleEntityExtraFieldOptions o
+            INNER JOIN LiveLMSCoreBundleEntityExtraField f ON o.field = f.id
             WHERE f.variable = :variable AND f."itemType" = :item_type
             ORDER BY o.value ASC';
 

@@ -15,7 +15,7 @@ if (empty($_GET['term']) || empty($_GET['prefix']) || !in_array($_GET['operator'
 }
 
 require_once __DIR__.'../../../global.inc.php';
-require_once api_get_path(LIBRARY_PATH).'search/ChamiloQuery.php';
+require_once api_get_path(LIBRARY_PATH).'search/LiveLMSQuery.php';
 
 /**
  * Search with filter and build base array avoiding repeated terms.
@@ -28,7 +28,7 @@ require_once api_get_path(LIBRARY_PATH).'search/ChamiloQuery.php';
 function get_usual_sf_terms($filter, $specific_fields)
 {
     $sf_terms = [];
-    $dkterms = chamilo_query_simple_query('', 0, 1000, $filter);
+    $dkterms = livelms_query_simple_query('', 0, 1000, $filter);
 
     if (is_array($dkterms) && is_array($dkterms[1])) {
         foreach ($specific_fields as $specific_field) {
@@ -55,18 +55,18 @@ $sf_terms = [];
 
 if (-1 != ($cid = api_get_course_id())) { // with cid
     // course filter
-    $filter[] = chamilo_get_boolean_query(XAPIAN_PREFIX_COURSEID.$cid);
+    $filter[] = livelms_get_boolean_query(XAPIAN_PREFIX_COURSEID.$cid);
     // term filter
     if ('__all__' != $term) {
-        $filter[] = chamilo_get_boolean_query($prefix.$term);
+        $filter[] = livelms_get_boolean_query($prefix.$term);
         // always and between term and courseid
-        $filter = chamilo_join_queries($filter, null, 'and');
+        $filter = livelms_join_queries($filter, null, 'and');
     }
 
     $sf_terms = get_usual_sf_terms($filter, $specific_fields);
 } else { // without cid
     if ('__all__' != $term) {
-        $filter[] = chamilo_get_boolean_query($prefix.$term);
+        $filter[] = livelms_get_boolean_query($prefix.$term);
 
         $sf_terms = get_usual_sf_terms($filter, $specific_fields);
     } else { // no cid and all/any terms

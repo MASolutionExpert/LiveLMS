@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'Client IMS/LTI';
-$strings['plugin_comment'] = "Afegeix suport per a la integració d'activitats IMS/LTI, on Chamilo actua com a client IMS/LTI";
+$strings['plugin_comment'] = "Afegeix suport per a la integració d'activitats IMS/LTI, on LiveLMS actua com a client IMS/LTI";
 $strings['enabled'] = 'Activat';
 $strings['client_id'] = 'ID del client';
 $strings['client_id_help'] = "ID del client per defecte per a les eines. Podeu personalitzar l'ID del client per a cada eina.";
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Les eines base només es poden 
 $strings['ChangesWillApplyToAllAssignedCourses'] = "Els canvis s'aplicaran a tots els cursos assignats";
 $strings['NoData'] = 'Sense dades';
 $strings['LinkTarget'] = "Destí de l'enllaç";
-$strings['WarningLaunchUrl'] = 'Per a LTI 1.3, la URL de llançament es pot completar més tard després de registrar Chamilo al proveïdor extern. Per a LTI 1.0 / 1.1, la URL de llançament encara és requerida.';
+$strings['WarningLaunchUrl'] = 'Per a LTI 1.3, la URL de llançament es pot completar més tard després de registrar LiveLMS al proveïdor extern. Per a LTI 1.0 / 1.1, la URL de llançament encara és requerida.';
 $strings['Tool'] = 'Eina';
 $strings['SelectCoursesForExternalTool'] = 'Seleccioneu un o més cursos per afegir aquesta eina externa.';
 $strings['ExternalToolWithoutResourceNode'] = "L'eina externa encara no té un node de recurs.";

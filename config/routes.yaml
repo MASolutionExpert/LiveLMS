@@ -7,19 +7,19 @@ authentication_token:
 
 #courses_vue:
 #    path: /courses/{wildcard}
-#    controller: Chamilo\CoreBundle\Controller\IndexController::resources
+#    controller: LiveLMS\CoreBundle\Controller\IndexController::resources
 #    requirements:
 #        wildcard: .*
 
 #sessions_vue:
 #    path: /sessions/{wildcard}
-#    controller: Chamilo\CoreBundle\Controller\IndexController::resources
+#    controller: LiveLMS\CoreBundle\Controller\IndexController::resources
 #    requirements:
 #        wildcard: .*
 
 resources_vue:
     path: /resources/{wildcard}
-    controller: Chamilo\CoreBundle\Controller\IndexController::index
+    controller: LiveLMS\CoreBundle\Controller\IndexController::index
     requirements:
         wildcard: .*
 
@@ -30,7 +30,7 @@ resources_vue:
 # Redirects /url/ to /url always located at the end
 #remove_trailing_slash:
 #    path: /{url}
-#    defaults: {_controller: 'ChamiloCoreBundle:Redirecting:removeTrailingSlash'}
+#    defaults: {_controller: 'LiveLMSCoreBundle:Redirecting:removeTrailingSlash'}
 #    requirements:
 #        url: .*/$
 #        _method: GET

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component\VichUploader;
+namespace LiveLMS\CoreBundle\Component\VichUploader;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Repository\AssetRepository;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;

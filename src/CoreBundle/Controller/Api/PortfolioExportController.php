@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Portfolio;
-use Chamilo\CoreBundle\Entity\PortfolioComment;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\PortfolioItemDownloadedEvent;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\PortfolioCommentRepository;
-use Chamilo\CoreBundle\Repository\Node\PortfolioRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\State\Portfolio\PortfolioAccessHelperTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Portfolio;
+use LiveLMS\CoreBundle\Entity\PortfolioComment;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\PortfolioItemDownloadedEvent;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\PortfolioCommentRepository;
+use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\State\Portfolio\PortfolioAccessHelperTrait;
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
 use RuntimeException;
@@ -91,7 +91,7 @@ final class PortfolioExportController extends AbstractController
     public function zip(Request $request): BinaryFileResponse
     {
         [$owner, $course, $session, $items, $comments] = $this->resolveExport($request);
-        $tempPath = tempnam(sys_get_temp_dir(), 'chamilo_portfolio_');
+        $tempPath = tempnam(sys_get_temp_dir(), 'livelms_portfolio_');
         if (false === $tempPath) {
             throw new RuntimeException('The Portfolio ZIP file could not be created.');
         }

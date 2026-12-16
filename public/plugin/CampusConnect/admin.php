@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\PluginBundle\CampusConnect\EcsConnection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\PluginBundle\CampusConnect\EcsConnection;
 
 $cidReset = true;
 

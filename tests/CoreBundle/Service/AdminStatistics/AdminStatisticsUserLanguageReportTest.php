@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\AdminStatistics;
+namespace LiveLMS\Tests\CoreBundle\Service\AdminStatistics;
 
-use Chamilo\CoreBundle\Service\AdminStatistics\AdminStatisticsQueryService;
-use Chamilo\Tests\AbstractApiTest;
+use LiveLMS\CoreBundle\Service\AdminStatistics\AdminStatisticsQueryService;
+use LiveLMS\Tests\AbstractApiTest;
 
 final class AdminStatisticsUserLanguageReportTest extends AbstractApiTest
 {

@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Widget kad kolektibel harian untuk pengguna yang d
 
 
 $strings['cardGameTitle'] = 'Permainan kad';
-$strings['openDeckCardGame'] = 'Anda telah memenangi kad Chamilo. Dedahkan kepingan hari ini untuk mengetahuinya.';
+$strings['openDeckCardGame'] = 'Anda telah memenangi kad LiveLMS. Dedahkan kepingan hari ini untuk mengetahuinya.';
 $strings['engageDeckCardGame'] = 'Kembali setiap hari untuk dedahkan kepingan baru.';
 $strings['cardgameloose'] = 'Kepingan itu sudah didedahkan. Kembali esok untuk cuba lagi.';
 $strings['revealPieceCardGame'] = 'Dedahkan kepingan hari ini';

@@ -1,17 +1,17 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\CoreBundle\Entity\User;
 
 /**
  * Class UsersLoader.
  *
- * Loader to create a Chamilo user coming from a Moodle user.
+ * Loader to create a LiveLMS user coming from a Moodle user.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class UsersLoader implements LoaderInterface
 {

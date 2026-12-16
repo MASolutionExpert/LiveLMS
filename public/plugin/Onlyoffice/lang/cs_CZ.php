@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'Konektor ONLYOFFICE vám umožňuje zobrazovat, upravovat a spolupracovat na textových dokumentech, tabulkách a prezentacích v Chamilo pomocí ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'Konektor ONLYOFFICE vám umožňuje zobrazovat, upravovat a spolupracovat na textových dokumentech, tabulkách a prezentacích v LiveLMS pomocí ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Povolit';
 $strings['document_server_url'] = 'Adresa ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Tajný klíč (nechte prázdné pro vypnutí)';

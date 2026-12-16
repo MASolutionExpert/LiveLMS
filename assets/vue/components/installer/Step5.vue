@@ -18,7 +18,7 @@
       <BaseInputText
         id="rootWeb"
         v-model="installerData.stepData.rootWeb"
-        :label="t('Chamilo URL')"
+        :label="t('LiveLMS URL')"
         readonly
       />
 
@@ -32,7 +32,7 @@
       <BaseInputText
         id="systemVersion"
         v-model="installerData.stepData.systemVersion"
-        :label="t('Source Chamilo version')"
+        :label="t('Source LiveLMS version')"
         readonly
       />
     </div>
@@ -176,12 +176,12 @@
         />
       </template>
 
-      <!-- Second parameter: Chamilo URL -->
+      <!-- Second parameter: LiveLMS URL -->
       <BaseInputText
         v-if="'install' === installerData.installType"
         id="urlForm"
         v-model="installerData.stepData.urlForm"
-        :label="t('Chamilo URL')"
+        :label="t('LiveLMS URL')"
         maxlength="100"
         name="urlForm"
         type="url"

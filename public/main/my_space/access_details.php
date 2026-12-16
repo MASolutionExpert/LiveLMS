@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 /**
- * This is the tracking library for Chamilo.
+ * This is the tracking library for LiveLMS.
  *
  * @param int    $user_id     the user id
  * @param string $course_code the course code

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component\Editor\Tiny\Toolbar;
+namespace LiveLMS\CoreBundle\Component\Editor\Tiny\Toolbar;
 
-use Chamilo\CoreBundle\Component\Editor\Toolbar;
+use LiveLMS\CoreBundle\Component\Editor\Toolbar;
 
 class Basic extends Toolbar
 {

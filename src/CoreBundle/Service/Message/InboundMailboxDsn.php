@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Message;
+namespace LiveLMS\CoreBundle\Service\Message;
 
 use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;

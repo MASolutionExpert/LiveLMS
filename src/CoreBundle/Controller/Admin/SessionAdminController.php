@@ -4,33 +4,33 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseCategory;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourseRelUser;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ExtraFieldRepository;
-use Chamilo\CoreBundle\Repository\ExtraFieldValuesRepository;
-use Chamilo\CoreBundle\Repository\GradebookCertificateRepository;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\SessionRelCourseRelUserRepository;
-use Chamilo\CoreBundle\Service\Security\TemporaryLoginCodeService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Repository\CCourseDescriptionRepository;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseCategory;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Repository\GradebookCertificateRepository;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\SessionRelCourseRelUserRepository;
+use LiveLMS\CoreBundle\Service\Security\TemporaryLoginCodeService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Repository\CCourseDescriptionRepository;
 use Security;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -55,7 +55,7 @@ class SessionAdminController extends BaseController
         private readonly IllustrationRepository $illustrationRepository
     ) {}
 
-    #[Route('/courses', name: 'chamilo_core_admin_sessionadmin_courses', methods: ['GET'])]
+    #[Route('/courses', name: 'livelms_core_admin_sessionadmin_courses', methods: ['GET'])]
     public function listCourses(): JsonResponse
     {
         $url = $this->accessUrlHelper->getCurrent();
@@ -126,7 +126,7 @@ class SessionAdminController extends BaseController
         return '/'.ltrim($p, '/');
     }
 
-    #[Route('/courses/completed', name: 'chamilo_core_admin_sessionadmin_courses_completed', methods: ['GET'])]
+    #[Route('/courses/completed', name: 'livelms_core_admin_sessionadmin_courses_completed', methods: ['GET'])]
     public function listCompleted(
         Request $request,
         GradebookCertificateRepository $repo,
@@ -205,7 +205,7 @@ class SessionAdminController extends BaseController
         ]);
     }
 
-    #[Route('/courses/incomplete', name: 'chamilo_core_admin_sessionadmin_courses_incomplete', methods: ['GET'])]
+    #[Route('/courses/incomplete', name: 'livelms_core_admin_sessionadmin_courses_incomplete', methods: ['GET'])]
     public function listIncomplete(
         GradebookCertificateRepository $repo,
         AccessUrlHelper $accessUrlHelper
@@ -252,7 +252,7 @@ class SessionAdminController extends BaseController
         ]);
     }
 
-    #[Route('/courses/restartable', name: 'chamilo_core_admin_sessionadmin_courses_restartable', methods: ['GET'])]
+    #[Route('/courses/restartable', name: 'livelms_core_admin_sessionadmin_courses_restartable', methods: ['GET'])]
     public function listRestartables(
         Request $request,
         GradebookCertificateRepository $repo,
@@ -290,7 +290,7 @@ class SessionAdminController extends BaseController
         ]);
     }
 
-    #[Route('/courses/extend_week', name: 'chamilo_core_admin_sessionadmin_session_extend_one_week', methods: ['POST'])]
+    #[Route('/courses/extend_week', name: 'livelms_core_admin_sessionadmin_session_extend_one_week', methods: ['POST'])]
     public function extendSessionByWeek(
         Request $request,
         SessionRelCourseRelUserRepository $sessionRelCourseRelUserRepository,
@@ -335,7 +335,7 @@ class SessionAdminController extends BaseController
         ]);
     }
 
-    #[Route('/courses/{id}', name: 'chamilo_core_admin_sessionadmin_course_view', methods: ['GET'])]
+    #[Route('/courses/{id}', name: 'livelms_core_admin_sessionadmin_course_view', methods: ['GET'])]
     public function getCourseForSessionAdmin(int $id): JsonResponse
     {
         /** @var Course $course */
@@ -372,7 +372,7 @@ class SessionAdminController extends BaseController
         ]);
     }
 
-    #[Route('/users', name: 'chamilo_core_admin_sessionadmin_search_users', methods: ['GET'])]
+    #[Route('/users', name: 'livelms_core_admin_sessionadmin_search_users', methods: ['GET'])]
     public function searchUsers(
         Request $request,
         UserRepository $userRepo,
@@ -482,7 +482,7 @@ class SessionAdminController extends BaseController
      * Generates a temporary password (registration.user_temp_password) for a learner the caller
      * can find on the registration page, replacing the one they may still have.
      */
-    #[Route('/users/{id}/temp-password', name: 'chamilo_core_admin_sessionadmin_user_temp_password', methods: ['POST'])]
+    #[Route('/users/{id}/temp-password', name: 'livelms_core_admin_sessionadmin_user_temp_password', methods: ['POST'])]
     public function generateTemporaryPassword(
         int $id,
         UserRepository $userRepo,
@@ -521,7 +521,7 @@ class SessionAdminController extends BaseController
      * opens now for one week (the length the register page gives a new invitation), and the
      * page then sends the notification again with send-course-notification.
      */
-    #[Route('/sessions/{id}/resend-invitation', name: 'chamilo_core_admin_sessionadmin_session_resend_invitation', methods: ['POST'])]
+    #[Route('/sessions/{id}/resend-invitation', name: 'livelms_core_admin_sessionadmin_session_resend_invitation', methods: ['POST'])]
     public function resendInvitation(
         int $id,
         Request $request,

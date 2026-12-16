@@ -1,10 +1,10 @@
-The Chamilo Zoom plugin class itself is defined in _plugin/Zoom/lib/ZoomPlugin.php_
+The LiveLMS Zoom plugin class itself is defined in _plugin/Zoom/lib/ZoomPlugin.php_
 
 It manipulates both **remote Zoom server objects** and **local database entities**:
 
 # Local database entities
 
-The local entities map the remote objects to Chamilo courses/sessions and users.
+The local entities map the remote objects to LiveLMS courses/sessions and users.
 
 They also maintain a cache of the matching remote objects.
 

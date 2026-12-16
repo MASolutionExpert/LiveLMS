@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Fornisce supporto per lo standard di scambio pacchetti PENS. Endpoint preferito: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = "Questa pagina mostra i pacchetti ricevuti dall'endpoint PENS in Chamilo 2.";
+$strings['PensAdminIntro'] = "Questa pagina mostra i pacchetti ricevuti dall'endpoint PENS in LiveLMS 2.";
 $strings['PensBackToPlugins'] = 'Torna ai plugin';
 $strings['PensNoPackages'] = 'Non sono stati ricevuti pacchetti PENS.';
 

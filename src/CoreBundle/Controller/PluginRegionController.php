@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use AppPlugin;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Repository\PluginRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Repository\PluginRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
 use LogicException;
 use Plugin;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -28,7 +28,7 @@ class PluginRegionController extends AbstractController
         private readonly CidReqHelper $cidReqHelper,
     ) {}
 
-    #[Route('/{region}', name: 'chamilo_core_plugin_region', methods: ['GET'])]
+    #[Route('/{region}', name: 'livelms_core_plugin_region', methods: ['GET'])]
     public function __invoke(string $region, Request $request): JsonResponse
     {
         if (!\in_array($region, AppPlugin::$plugin_regions, true)) {

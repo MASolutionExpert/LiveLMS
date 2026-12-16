@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Helpers\PaletteFile;
-use Chamilo\CoreBundle\Helpers\ThemeHelper;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use League\Flysystem\FilesystemOperator;
+use LiveLMS\CoreBundle\Helpers\PaletteFile;
+use LiveLMS\CoreBundle\Helpers\ThemeHelper;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -423,7 +423,7 @@ class ThemeController extends AbstractController
             }
         }
 
-        // Fallback to the themes that hold the Chamilo logo
+        // Fallback to the themes that hold the LiveLMS logo
         foreach (ThemeHelper::ASSET_FALLBACK_THEMES as $fallbackTheme) {
             if ($filePath) {
                 break;

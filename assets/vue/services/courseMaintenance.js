@@ -45,7 +45,7 @@ function iri(resource, id) {
   return `/${res}/${id}`
 }
 
-/** Resolve :node from the current route path (or ?node, or window.chamilo) */
+/** Resolve :node from the current route path (or ?node, or window.livelms) */
 function resolveNodeFromPath() {
   // /resources/course_maintenance/{node}/...
   let m = window.location.pathname.match(/\/resources\/course_maintenance\/(\d+)/)
@@ -64,7 +64,7 @@ function resolveNodeFromPath() {
   const qv = Number(qs.get("node"))
   if (!Number.isNaN(qv) && qv > 0) return qv
   // global
-  const gv = Number(window?.chamilo?.course?.resourceNodeId)
+  const gv = Number(window?.livelms?.course?.resourceNodeId)
   if (!Number.isNaN(gv) && gv > 0) return gv
   return null
 }

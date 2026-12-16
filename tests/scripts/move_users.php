@@ -4,7 +4,7 @@
  * Script to move users from one course to another if they haven't taken the
  * test in the first course.
  * This script includes logic and side-effects, which is contrary to PSR-1, but
- * it is not considered as a "finished" script to be included in Chamilo.
+ * it is not considered as a "finished" script to be included in LiveLMS.
  * Refs BT#8845
  */
 /**

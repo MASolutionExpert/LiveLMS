@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Legal;
-use Chamilo\CoreBundle\Helpers\RowLock;
-use Chamilo\CoreBundle\Repository\LegalRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Legal;
+use LiveLMS\CoreBundle\Helpers\RowLock;
+use LiveLMS\CoreBundle\Repository\LegalRepository;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,7 +24,7 @@ use const JSON_UNESCAPED_UNICODE;
 class LegalController
 {
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/save', name: 'chamilo_core_legal_save', methods: ['POST'])]
+    #[Route('/save', name: 'livelms_core_legal_save', methods: ['POST'])]
     public function saveLegal(
         Request $request,
         EntityManagerInterface $entityManager,
@@ -135,7 +135,7 @@ class LegalController
         }
     }
 
-    #[Route('/extra-fields', name: 'chamilo_core_get_extra_fields')]
+    #[Route('/extra-fields', name: 'livelms_core_get_extra_fields')]
     public function getExtraFields(Request $request): JsonResponse
     {
         return new JsonResponse([

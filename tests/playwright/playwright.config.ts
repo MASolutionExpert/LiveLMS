@@ -120,7 +120,7 @@ export default defineConfig({
   //
   // WHICH cid "TEMP" ACTUALLY GETS (2026-08-19): cid=3, not cid=1. The
   // installer's own DemoCoursesFixtures creates "AI Act" (cid=1) and "Using
-  // Chamilo" (cid=2) before any suite seeding runs, so TEMP — the first
+  // LiveLMS" (cid=2) before any suite seeding runs, so TEMP — the first
   // course the suite itself creates — lands on 3. Those demo courses were
   // added to the product AFTER this suite was written, silently invalidating
   // the old "TEMP is cid=1" assumption: cid=1 stayed a real, working course,
@@ -186,7 +186,7 @@ export default defineConfig({
   // Keep the two in sync: changing the values here does NOT change that batch.
   retries: 1,
   use: {
-    baseURL: process.env.BASE_URL || "http://my.chamilo.net",
+    baseURL: process.env.BASE_URL || "http://my.livelms.net",
     // App.vue registers /service-worker.js, which fetches every non-/api/ GET itself, and
     // page.route() never sees a request a service worker handles: the mocks of
     // toolExerciseScratch, attendanceReport5730 and lpVideoResume reached the real server.

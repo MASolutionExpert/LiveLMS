@@ -2,10 +2,10 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\Zoom;
+namespace LiveLMS\PluginBundle\Zoom;
 
-use Chamilo\ClassificationBundle\Entity\Collection;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\ClassificationBundle\Entity\Collection;
+use LiveLMS\CoreBundle\Entity\User;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityRepository;

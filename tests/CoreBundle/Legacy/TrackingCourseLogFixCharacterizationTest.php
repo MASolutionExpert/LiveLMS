@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -26,7 +26,7 @@ use TrackingCourseLog;
  */
 final class TrackingCourseLogFixCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const COURSE = 1;
 
@@ -47,8 +47,8 @@ final class TrackingCourseLogFixCharacterizationTest extends KernelTestCase
 
         $this->conn = $container->get('doctrine')->getConnection();
         Database::setManager($container->get('doctrine')->getManager());
-        ChamiloSession::write('_real_cid', self::COURSE);
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('_real_cid', self::COURSE);
+        LiveLMSSession::write('sid', 0);
         $_GET = [];
     }
 
@@ -56,8 +56,8 @@ final class TrackingCourseLogFixCharacterizationTest extends KernelTestCase
     {
         $_GET = [];
         unset($GLOBALS['user_ids'], $GLOBALS['course_code'], $GLOBALS['export_csv'], $GLOBALS['session_id']);
-        ChamiloSession::erase('_real_cid');
-        ChamiloSession::erase('sid');
+        LiveLMSSession::erase('_real_cid');
+        LiveLMSSession::erase('sid');
         parent::tearDown();
     }
 

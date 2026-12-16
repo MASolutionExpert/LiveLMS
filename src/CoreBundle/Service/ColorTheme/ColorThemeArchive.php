@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\ColorTheme;
+namespace LiveLMS\CoreBundle\Service\ColorTheme;
 
-use Chamilo\CoreBundle\Helpers\PaletteFile;
 use InvalidArgumentException;
 use JsonException;
+use LiveLMS\CoreBundle\Helpers\PaletteFile;
 use RuntimeException;
 use ZipArchive;
 
@@ -95,7 +95,7 @@ final class ColorThemeArchive
         try {
             $metadata = json_encode([
                 'formatVersion' => 1,
-                'chamiloVersion' => '3.1',
+                'livelmsVersion' => '3.1',
                 'name' => $name,
                 'variables' => $variables,
             ], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
@@ -166,9 +166,9 @@ final class ColorThemeArchive
             } catch (JsonException $exception) {
                 throw new InvalidArgumentException('Invalid theme.json description.', 0, $exception);
             }
-            if (!\is_array($info) || 1 !== ($info['formatVersion'] ?? null) || '3.1' !== ($info['chamiloVersion'] ?? null)
+            if (!\is_array($info) || 1 !== ($info['formatVersion'] ?? null) || '3.1' !== ($info['livelmsVersion'] ?? null)
                 || !\is_string($info['name'] ?? null) || !\is_array($info['variables'] ?? null)) {
-                throw new InvalidArgumentException('Unsupported theme description or Chamilo version.');
+                throw new InvalidArgumentException('Unsupported theme description or LiveLMS version.');
             }
             self::validateAssets($assets);
 

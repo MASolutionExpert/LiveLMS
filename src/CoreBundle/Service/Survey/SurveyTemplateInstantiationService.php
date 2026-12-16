@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Survey;
+namespace LiveLMS\CoreBundle\Service\Survey;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
-use Chamilo\CourseBundle\Entity\CSurveyTemplate;
-use Chamilo\CourseBundle\Entity\CSurveyTemplateQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyTemplateQuestionOption;
-use Chamilo\CourseBundle\Repository\CSurveyRepository;
 use DateInterval;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplate;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplateQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyTemplateQuestionOption;
+use LiveLMS\CourseBundle\Repository\CSurveyRepository;
 
 final readonly class SurveyTemplateInstantiationService
 {

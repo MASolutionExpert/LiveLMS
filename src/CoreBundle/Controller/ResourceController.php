@@ -4,38 +4,38 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CourseToolAccessTracker;
-use Chamilo\CoreBundle\Helpers\ResourceFileHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\ResourceFileRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Repository\ResourceWithLinkInterface;
-use Chamilo\CoreBundle\Repository\TrackEDownloadsRepository;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceFileVoter;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Service\Html\TranslateHtmlLanguageService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CoreBundle\Tool\ToolChain;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CoreBundle\Traits\CourseControllerTrait;
-use Chamilo\CoreBundle\Traits\GradebookControllerTrait;
-use Chamilo\CoreBundle\Traits\ResourceControllerTrait;
-use Chamilo\CourseBundle\Controller\CourseControllerInterface;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\CourseBundle\Repository\CLinkRepository;
-use Chamilo\CourseBundle\Repository\CToolRepository;
-use Chamilo\LtiBundle\Entity\ExternalTool;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityManagerInterface;
 use enshrined\svgSanitize\Sanitizer as SvgSanitizer;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CourseToolAccessTracker;
+use LiveLMS\CoreBundle\Helpers\ResourceFileHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\ResourceFileRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Repository\ResourceWithLinkInterface;
+use LiveLMS\CoreBundle\Repository\TrackEDownloadsRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceFileVoter;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Service\Html\TranslateHtmlLanguageService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Tool\ToolChain;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CoreBundle\Traits\CourseControllerTrait;
+use LiveLMS\CoreBundle\Traits\GradebookControllerTrait;
+use LiveLMS\CoreBundle\Traits\ResourceControllerTrait;
+use LiveLMS\CourseBundle\Controller\CourseControllerInterface;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\CourseBundle\Repository\CLinkRepository;
+use LiveLMS\CourseBundle\Repository\CToolRepository;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Filesystem\Exception\FileNotFoundException;
@@ -86,7 +86,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
         private readonly TranslateHtmlLanguageService $translateHtmlLanguageService
     ) {}
 
-    #[Route(path: '/{tool}/{type}/{id}/disk_space', methods: ['GET', 'POST'], name: 'chamilo_core_resource_disk_space')]
+    #[Route(path: '/{tool}/{type}/{id}/disk_space', methods: ['GET', 'POST'], name: 'livelms_core_resource_disk_space')]
     public function diskSpace(Request $request): Response
     {
         $nodeId = $request->attributes->get('id');
@@ -148,7 +148,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
         $data[] = $totalSize - $used;
 
         return $this->render(
-            '@ChamiloCore/Resource/disk_space.html.twig',
+            '@LiveLMSCore/Resource/disk_space.html.twig',
             [
                 'resourceNode' => $resourceNode,
                 'labels' => $labels,
@@ -160,7 +160,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
     /**
      * View file of a resource node.
      */
-    #[Route('/{tool}/{type}/{id}/view', name: 'chamilo_core_resource_view', methods: ['GET'])]
+    #[Route('/{tool}/{type}/{id}/view', name: 'livelms_core_resource_view', methods: ['GET'])]
     public function view(
         Request $request,
         TrackEDownloadsRepository $trackEDownloadsRepository,
@@ -240,7 +240,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
      *
      * @return RedirectResponse|void
      */
-    #[Route('/{tool}/{type}/{id}/link', name: 'chamilo_core_resource_link', methods: ['GET'])]
+    #[Route('/{tool}/{type}/{id}/link', name: 'livelms_core_resource_link', methods: ['GET'])]
     #[IsGranted(ResourceNodeVoter::VIEW, subject: 'resourceNode', message: 'Unauthorised access to resource')]
     public function link(
         Request $request,
@@ -304,7 +304,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
     /**
      * Download file of a resource node.
      */
-    #[Route('/{tool}/{type}/{id}/download', name: 'chamilo_core_resource_download', methods: ['GET'])]
+    #[Route('/{tool}/{type}/{id}/download', name: 'livelms_core_resource_download', methods: ['GET'])]
     public function download(
         Request $request,
         TrackEDownloadsRepository $trackEDownloadsRepository,
@@ -420,7 +420,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
         return $response;
     }
 
-    #[Route('/{tool}/{type}/{id}/change_visibility', name: 'chamilo_core_resource_change_visibility', methods: ['POST'])]
+    #[Route('/{tool}/{type}/{id}/change_visibility', name: 'livelms_core_resource_change_visibility', methods: ['POST'])]
     public function changeVisibility(
         Request $request,
         CToolRepository $toolRepository,
@@ -497,7 +497,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
 
     #[Route(
         '/{tool}/{type}/change_visibility/{visibility}',
-        name: 'chamilo_core_resource_change_visibility_all',
+        name: 'livelms_core_resource_change_visibility_all',
         methods: ['POST']
     )]
     public function changeVisibilityAll(
@@ -666,7 +666,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
             || 'true' === strtolower(trim((string) $value));
     }
 
-    #[Route('/resource_files/{resourceNodeId}/variants', name: 'chamilo_core_resource_files_variants', methods: ['GET'])]
+    #[Route('/resource_files/{resourceNodeId}/variants', name: 'livelms_core_resource_files_variants', methods: ['GET'])]
     #[IsGranted(ResourceNodeVoter::VIEW, subject: 'resourceNode', message: 'Unauthorised access to resource')]
     public function getVariants(
         #[MapEntity(id: 'resourceNodeId')]
@@ -702,7 +702,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
         return $this->json($data);
     }
 
-    #[Route('/resource_files/{id}/delete_variant', methods: ['DELETE'], name: 'chamilo_core_resource_files_delete_variant')]
+    #[Route('/resource_files/{id}/delete_variant', methods: ['DELETE'], name: 'livelms_core_resource_files_delete_variant')]
     public function deleteVariant(int $id, EntityManagerInterface $em): JsonResponse
     {
         $variant = $em->getRepository(ResourceFile::class)->find($id);
@@ -806,7 +806,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
         );
 
         // Such files are always delivered as a neutral download, so the browser can never
-        // execute them in the Chamilo origin, whatever the requested mode is.
+        // execute them in the LiveLMS origin, whatever the requested mode is.
         // XML counts too (an XHTML document runs script), except SVG, which is sanitized below.
         $forceSocialHtmlDownload = ($isSocialAttachment || $isAttemptFile || $isAssignmentFile)
             && (str_contains($mimeType, 'html')
@@ -1165,7 +1165,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
             return $content;
         }
 
-        $script = $this->renderView('@ChamiloCore/MathJax/mathjax_render.html.twig');
+        $script = $this->renderView('@LiveLMSCore/MathJax/mathjax_render.html.twig');
 
         if (false !== stripos($content, '</head>')) {
             return str_ireplace('</head>', $script.'</head>', $content);
@@ -1188,7 +1188,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
             return $content;
         }
 
-        $script = $this->renderView('@ChamiloCore/Editor/image_map_render.html.twig');
+        $script = $this->renderView('@LiveLMSCore/Editor/image_map_render.html.twig');
 
         if (false !== stripos($content, '</body>')) {
             return str_ireplace('</body>', $script.'</body>', $content);
@@ -1361,7 +1361,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
             ?? $resourceNode?->getParent()?->getId();
 
         $jsConfig = $this->renderView(
-            '@ChamiloCore/Glossary/glossary_auto.html.twig',
+            '@LiveLMSCore/Glossary/glossary_auto.html.twig',
             [
                 'course' => $course,
                 'session' => $session,

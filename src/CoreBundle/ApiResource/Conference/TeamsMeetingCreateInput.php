@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Conference;
+namespace LiveLMS\CoreBundle\ApiResource\Conference;
 
 use Symfony\Component\Serializer\Attribute\Groups;
 

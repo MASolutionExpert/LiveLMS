@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Bemutató';
-$strings['plugin_comment'] = 'Ez a bővítmény bemutatja az embereknek, hogyan használják a Chamilo LMS-t. Aktiválnia kell egy régiót (pl. „header-right”), hogy megjelenjen a gomb, amellyel elindítható a bemutató.';
+$strings['plugin_comment'] = 'Ez a bővítmény bemutatja az embereknek, hogyan használják a LiveLMS LMS-t. Aktiválnia kell egy régiót (pl. „header-right”), hogy megjelenjen a gomb, amellyel elindítható a bemutató.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Bemutató megjelenítése';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Bemutató indítása';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Üdvözöljük a <b>Chamilo LMS 1.9.x</b>-ben';
+$strings['TheLogoStep'] = 'Üdvözöljük a <b>LiveLMS LMS 1.9.x</b>-ben';
 $strings['TheNavbarStep'] = 'Menüsáv a portál fő szakaszaihoz vezető hivatkozásokkal';
 $strings['TheRightPanelStep'] = 'Oldalsáv panel';
 $strings['TheUserImageBlock'] = 'Profilfotója';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'A vezérlőpult panelek engedélyezéséhez először aktiválja a lehetséges paneleket az adminisztrátori bővítmények szakaszában, majd térjen vissza ide, és válassza ki, hogy *melyik paneleket* szeretné látni a vezérlőpultján';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Az adminisztrátori panel lehetővé teszi a Chamilo portál összes erőforrásának kezelését';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Az adminisztrátori panel lehetővé teszi a LiveLMS portál összes erőforrásának kezelését';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'A felhasználók blokk lehetővé teszi a felhasználókkal kapcsolatos összes dolog kezelését.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'A kurzusok blokk hozzáférést biztosít a kurzus létrehozásához, szerkesztéséhez stb. A többi blokk szintén specifikus használatokra van dedikálva.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Ez a blokk hozzáférést biztosít a te
 $strings['tour_admin_security_title'] = 'Biztonság';
 $strings['tour_admin_security_content'] = 'Használja ezt a területet a bejelentkezési kísérletek, biztonsági jelentések és a platformon elérhető további biztonsági eszközök áttekintéséhez.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Ez a blokk hivatalos Chamilo hivatkozásokat, felhasználói útmutatókat, fórumokat, telepítési erőforrásokat és szolgáltatókra, valamint projektinformációkra mutató linkeket biztosít.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Ez a blokk hivatalos LiveLMS hivatkozásokat, felhasználói útmutatókat, fórumokat, telepítési erőforrásokat és szolgáltatókra, valamint projektinformációkra mutató linkeket biztosít.';
 
 $strings['tour_admin_health_check_title'] = 'Rendszerellenőrzés';
 $strings['tour_admin_health_check_content'] = 'Ez a terület segít a platform technikai állapotának áttekintésében a környezeti ellenőrzések, írható útvonalak és fontos telepítési figyelmeztetések listázásával.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Verzióellenőrzés';
 $strings['tour_admin_version_check_content'] = 'Használja ezt a blokkot a portál regisztrálásához, a verzióellenőrzési funkciók és a nyilvános platformlistázási opciók engedélyezéséhez.';
 
 $strings['tour_admin_professional_support_title'] = 'Szakmai támogatás';
-$strings['tour_admin_professional_support_content'] = 'Ez a blokk elmagyarázza, hogyan vegye fel a kapcsolatot a hivatalos Chamilo szolgáltatókkal tanácsadás, tárhely, képzés és egyedi fejlesztési támogatás érdekében.';
+$strings['tour_admin_professional_support_content'] = 'Ez a blokk elmagyarázza, hogyan vegye fel a kapcsolatot a hivatalos LiveLMS szolgáltatókkal tanácsadás, tárhely, képzés és egyedi fejlesztési támogatás érdekében.';
 
-$strings['tour_admin_news_title'] = 'Hírek a Chamilo-tól';
-$strings['tour_admin_news_content'] = 'Ez a szakasz a Chamilo projekt legfrissebb híreit és bejelentéseit jeleníti meg.';
+$strings['tour_admin_news_title'] = 'Hírek a LiveLMS-tól';
+$strings['tour_admin_news_content'] = 'Ez a szakasz a LiveLMS projekt legfrissebb híreit és bejelentéseit jeleníti meg.';
 
 $strings['tour_home_topbar_logo_title'] = 'A platform logója';
 $strings['tour_home_topbar_logo_content'] = 'Ez a logó visszavisz a platform kezdőlapjára.';

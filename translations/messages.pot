@@ -262,7 +262,7 @@ msgstr ""
 msgid "Hyperbolic arcsine:\t\tarcsinh(x)"
 msgstr ""
 
-msgid "Cannot find your language in the list? Contact us at info@chamilo.org to contribute as a translator."
+msgid "Cannot find your language in the list? Contact us at https://github.com/MASolutionExpert/LiveLMS/issues to contribute as a translator."
 msgstr ""
 
 msgid "Arcsine:\t\t\tarcsin(x)"
@@ -4534,7 +4534,7 @@ msgstr ""
 msgid "This will add some dummy (example) content to this course. This is only meant for testing purposes."
 msgstr ""
 
-msgid "These are the plugins that have been found on your system. You can download additional plugins on <a href=\"http://www.chamilo.org/extensions/index.php?section=plugins\">http://www.chamilo.org/extensions/index.php?section=plugins</a>"
+msgid "These are the plugins that have been found on your system. You can download additional plugins on <a href=\"https://github.com/MASolutionExpert/LiveLMS/extensions/index.php?section=plugins\">https://github.com/MASolutionExpert/LiveLMS/extensions/index.php?section=plugins</a>"
 msgstr ""
 
 msgid "Display list of virtual courses"
@@ -4876,7 +4876,7 @@ msgstr ""
 msgid "Invalid extension"
 msgstr ""
 
-msgid "In order to enable the automatic version checking you have to register your portal on chamilo.org. The information obtained by clicking this button is only for internal use and only aggregated data will be publicly available (total number of portals, total number of chamilo course, total number of chamilo users, ...) (see <a href=\"http://www.chamilo.org/stats/\">http://www.chamilo.org/stats/</a>. When registering you will also appear on the worldwide list (<a href=\"http://www.chamilo.org/community.php\">http://www.chamilo.org/community.php</a>. If you do not want to appear in this list you have to check the checkbox below. The registration is as easy as it can be: you only have to click this button: <br />"
+msgid "In order to enable the automatic version checking you have to register your portal on github.com/MASolutionExpert/LiveLMS. The information obtained by clicking this button is only for internal use and only aggregated data will be publicly available (total number of portals, total number of chamilo course, total number of chamilo users, ...) (see <a href=\"https://github.com/MASolutionExpert/LiveLMS/stats/\">https://github.com/MASolutionExpert/LiveLMS/stats/</a>. When registering you will also appear on the worldwide list (<a href=\"https://github.com/MASolutionExpert/LiveLMS/community.php\">https://github.com/MASolutionExpert/LiveLMS/community.php</a>. If you do not want to appear in this list you have to check the checkbox below. The registration is as easy as it can be: you only have to click this button: <br />"
 msgstr ""
 
 msgid "After approval"
@@ -4945,7 +4945,7 @@ msgstr ""
 msgid "The breadcrumb is the horizontal links navigation system usually in the top left of your page. This option selects what you want to appear in the breadcrumb on courses' homepages"
 msgstr ""
 
-msgid "The Twitter site is a Twitter account (e.g. @chamilo_news) that is related to your site. It is usually a more temporary account than the Twitter creator account, or represents an entity (instead of a person). This field is required if you want the Twitter card meta fields to show."
+msgid "The Twitter site is a Twitter account (e.g. @livelms_news) that is related to your site. It is usually a more temporary account than the Twitter creator account, or represents an entity (instead of a person). This field is required if you want the Twitter card meta fields to show."
 msgstr ""
 
 msgid "Login page main area"
@@ -15148,7 +15148,7 @@ msgstr ""
 msgid "You have no session in your sessions history"
 msgstr ""
 
-msgid "<h2>Congratulations! You have successfully installed your e-learning portal!</h2>  <p>You can now complete the installation by following three easy steps:<br /> <ol>     <li>Configure you portal by going to the administration section, and select the Portal -> <a href=\"main/admin/settings.php\">Configuration settings</a> entry.</li>     <li>Add some life to your portal by creating users and/or training. You can do that by inviting new people to create their accounts or creating them yourself through the <a href=\"main/admin/\">administration</a>'s Users and Training sections.</li>     <li>Edit this page through the <a href=\"main/admin/configure_homepage.php\">Edit portal homepage</a> entry in the administration section.</li> </ol> <p>You can always find more information about this software on our website: <a href=\"http://www.chamilo.org\">http://www.chamilo.org</a>.</p> <p>Have fun, and don't hesitate to join the community and give us feedback through <a href=\"http://www.chamilo.org/forum\">our forum</a>.</p>"
+msgid "<h2>Congratulations! You have successfully installed your e-learning portal!</h2>  <p>You can now complete the installation by following three easy steps:<br /> <ol>     <li>Configure you portal by going to the administration section, and select the Portal -> <a href=\"main/admin/settings.php\">Configuration settings</a> entry.</li>     <li>Add some life to your portal by creating users and/or training. You can do that by inviting new people to create their accounts or creating them yourself through the <a href=\"main/admin/\">administration</a>'s Users and Training sections.</li>     <li>Edit this page through the <a href=\"main/admin/configure_homepage.php\">Edit portal homepage</a> entry in the administration section.</li> </ol> <p>You can always find more information about this software on our website: <a href=\"https://github.com/MASolutionExpert/LiveLMS\">https://github.com/MASolutionExpert/LiveLMS</a>.</p> <p>Have fun, and don't hesitate to join the community and give us feedback through <a href=\"https://github.com/MASolutionExpert/LiveLMS/forum\">our forum</a>.</p>"
 msgstr ""
 
 msgid "with the following settings:"
@@ -16354,7 +16354,7 @@ msgstr ""
 msgid "Show link to report bug"
 msgstr ""
 
-msgid "Show a link in the header to report a bug inside of our support platform (http://support.chamilo.org). When clicking on the link, the user is sent to the support platform, on a wiki page that describes the bug reporting process."
+msgid "Show a link in the header to report a bug inside of our support platform (https://github.com/MASolutionExpert/LiveLMS/issues). When clicking on the link, the user is sent to the support platform, on a wiki page that describes the bug reporting process."
 msgstr ""
 
 msgid "Report a bug"
@@ -16972,7 +16972,7 @@ msgstr ""
 msgid "BigBlueButton videoconference tool"
 msgstr ""
 
-msgid "Choose whether you want to enable the BigBlueButton videoconference tool. Once enabled, it will show as an additional course tool in all courses' homepage, and teachers will be able to launch a conference at any time. Learners will not be able to launch a conference, only join one. If you don't have a BigBlueButton server, please <a href=\"http://bigbluebutton.org/\" target=\"_blank\">set one up</a> or ask the <a href=\"http://www.chamilo.org/en/providers\" target=\"_blank\">Chamilo official providers</a> for a quote."
+msgid "Choose whether you want to enable the BigBlueButton videoconference tool. Once enabled, it will show as an additional course tool in all courses' homepage, and teachers will be able to launch a conference at any time. Learners will not be able to launch a conference, only join one. If you don't have a BigBlueButton server, please <a href=\"http://bigbluebutton.org/\" target=\"_blank\">set one up</a> or ask the <a href=\"https://github.com/MASolutionExpert/LiveLMS/en/providers\" target=\"_blank\">Chamilo official providers</a> for a quote."
 msgstr ""
 
 msgid "BigBlueButton server host"
@@ -19738,7 +19738,7 @@ msgstr ""
 msgid "Command line interpreter (CLI)"
 msgstr ""
 
-msgid "Please visit our website: https://chamilo.org/download"
+msgid "Please visit our website: https://github.com/MASolutionExpert/LiveLMS/download"
 msgstr ""
 
 msgid "The space used on disk cannot be measured properly on Windows-based systems."
@@ -21547,7 +21547,7 @@ msgstr ""
 msgid "Import a Moodle course backup file (.mbz) into this Chamilo course"
 msgstr ""
 
-msgid "The Moodle import feature might not support all content types from Moodle, given the fact that not all features are the same, and that Moodle and Chamilo both evolve continuously and rapidly. This import feature should be considered a work in progress. Please check https://support.chamilo.org/projects/chamilo-18/wiki/Moodle_import for more information."
+msgid "The Moodle import feature might not support all content types from Moodle, given the fact that not all features are the same, and that Moodle and Chamilo both evolve continuously and rapidly. This import feature should be considered a work in progress. Please check https://github.com/MASolutionExpert/LiveLMS/issues/projects/livelms-18/wiki/Moodle_import for more information."
 msgstr ""
 
 msgid "Moodle course file"
@@ -21697,7 +21697,7 @@ msgstr ""
 msgid "Visible to others"
 msgstr ""
 
-msgid "Upgrade Chamilo LMS version"
+msgid "Upgrade LiveLMS version"
 msgstr ""
 
 msgid "The install script has detected tables left over from previous versions that could cause problems during the upgrade process."
@@ -27027,7 +27027,7 @@ msgstr ""
 msgid "X-Frame-Options"
 msgstr ""
 
-msgid "X-Frame-Options tells the browser whether you want to allow your site to be framed or not. By preventing a browser from framing your site you can defend against attacks like clickjacking. If defining a URL here, it should define the URL(s) from which your content should be visible, not the URLs from which your site accepts content. For example, if your main URL (root_web above) is https://11.chamilo.org/, then this setting should be: 'ALLOW-FROM https://11.chamilo.org'. These headers only apply to pages where Chamilo is responsible of the HTTP headers generation (i.e. '.php' files). It does not apply to static files. If playing with this feature, make sure you also update your web server configuration to add the right headers for static files. See CDN configuration documentation above (search for 'add_header') for more information. Recommended (strict) value for this setting, if enabled: 'SAMEORIGIN'."
+msgid "X-Frame-Options tells the browser whether you want to allow your site to be framed or not. By preventing a browser from framing your site you can defend against attacks like clickjacking. If defining a URL here, it should define the URL(s) from which your content should be visible, not the URLs from which your site accepts content. For example, if your main URL (root_web above) is https://11.github.com/MASolutionExpert/LiveLMS/, then this setting should be: 'ALLOW-FROM https://11.github.com/MASolutionExpert/LiveLMS'. These headers only apply to pages where Chamilo is responsible of the HTTP headers generation (i.e. '.php' files). It does not apply to static files. If playing with this feature, make sure you also update your web server configuration to add the right headers for static files. See CDN configuration documentation above (search for 'add_header') for more information. Recommended (strict) value for this setting, if enabled: 'SAMEORIGIN'."
 msgstr ""
 
 msgid "X-XSS-Protection"
@@ -27513,7 +27513,7 @@ msgstr ""
 msgid "Obtained the following skills"
 msgstr ""
 
-msgid "Chamilo LMS"
+msgid "LiveLMS"
 msgstr ""
 
 msgid "No course sessions for this user"
@@ -27708,7 +27708,7 @@ msgstr ""
 msgid "Please select installation language"
 msgstr ""
 
-msgid "Cannot find your language in the list? Contact us at info@chamilo.org to contribute as a translator."
+msgid "Cannot find your language in the list? Contact us at https://github.com/MASolutionExpert/LiveLMS/issues to contribute as a translator."
 msgstr ""
 
 msgid "Step 2 - Requirements"
@@ -28068,10 +28068,10 @@ msgstr ""
 msgid "Database name"
 msgstr ""
 
-msgid "Do not list this campus on chamilo.org"
+msgid "Do not list this campus on github.com/MASolutionExpert/LiveLMS"
 msgstr ""
 
-msgid "By default, Chamilo portals are automatically registered in a public list at chamilo.org, just using the title you gave to this portal (not the URL nor any private data). Check this box to avoid having the title of your portal appear."
+msgid "By default, Chamilo portals are automatically registered in a public list at github.com/MASolutionExpert/LiveLMS, just using the title you gave to this portal (not the URL nor any private data). Check this box to avoid having the title of your portal appear."
 msgstr ""
 
 msgid "Default timezone"
@@ -33975,7 +33975,7 @@ msgstr ""
 msgid "Check all unanswered questions below"
 msgstr ""
 
-msgid "<p><img src=\"/img/document/images/mr_chamilo/svg/collaborative.svg\" width=\"320\" height=\"340\" /></p> If this is your first time using Chamilo, make sure you check the side menu to find your way through its many features. If you need help, you will find <a href=\"https://docs.chamilo.org\">our official docs</a> can help for standard documentation, while our <a href=\"https://github.com/chamilo/chamilo-lms/discussions\">online forum</a> can help share ideas and find answers from other Chamilo users."
+msgid "<p><img src=\"/img/document/images/mr_chamilo/svg/collaborative.svg\" width=\"320\" height=\"340\" /></p> If this is your first time using Chamilo, make sure you check the side menu to find your way through its many features. If you need help, you will find <a href=\"https://github.com/MASolutionExpert/LiveLMS/tree/main/docs\">our official docs</a> can help for standard documentation, while our <a href=\"https://github.com/MASolutionExpert/LiveLMS/discussions\">online forum</a> can help share ideas and find answers from other Chamilo users."
 msgstr ""
 
 msgid "Change password"
@@ -36636,7 +36636,7 @@ msgstr ""
 msgid "Composer, Yarn and database migration actions can modify dependencies, generated assets or the database. Select them only after confirming backups and permissions."
 msgstr ""
 
-msgid "Configure CHAMILO_UPDATE_MANIFEST_URL on the server or provide an HTTPS manifest URL."
+msgid "Configure LIVELMS_UPDATE_MANIFEST_URL on the server or provide an HTTPS manifest URL."
 msgstr ""
 
 msgid "Configured"
@@ -36960,7 +36960,7 @@ msgstr ""
 msgid "This action modifies files in the Chamilo installation. Make sure the apply plan was reviewed and backups are enabled before continuing."
 msgstr ""
 
-msgid "This development entry simulates the future Chamilo.org update notice using local test package paths."
+msgid "This development entry simulates the future LiveLMS update notice using local test package paths."
 msgstr ""
 
 msgid "This screen was opened from an official update notice, but no official manifest source is configured yet."
@@ -36996,7 +36996,7 @@ msgstr ""
 msgid "Use the staging directory generated by the previous step. The backend only accepts directories inside var/update/staging."
 msgstr ""
 
-msgid "Use this link to simulate the future Chamilo.org update notice during development tests."
+msgid "Use this link to simulate the future LiveLMS update notice during development tests."
 msgstr ""
 
 msgid "Use this only for local development tests. Production updates must use the server configured key."
@@ -40562,7 +40562,7 @@ msgstr ""
 msgid "Update manifest URL must use the official update origin %s. Only the manifest path can be changed."
 msgstr ""
 
-msgid "Local update manifest paths are disabled. Use an HTTPS manifest URL or set CHAMILO_UPDATE_DEVELOPMENT_TOOLS=1 in the server environment for local tests."
+msgid "Local update manifest paths are disabled. Use an HTTPS manifest URL or set LIVELMS_UPDATE_DEVELOPMENT_TOOLS=1 in the server environment for local tests."
 msgstr ""
 
 msgid "Do not provide an HTTP %s path. Leave this field empty to download it from the update manifest."
@@ -41441,7 +41441,7 @@ msgstr ""
 msgid "JSON map of Chamilo user roles allowed to use MCP. A user must match at least one enabled role. This restriction also applies to previously generated API keys and existing OAuth connections."
 msgstr ""
 
-msgid "Allows trusted server-to-server integrations (e.g. the WordPress storefront plugin) to authenticate against the general /api endpoint using a per-user external API key, generated via the \"chamilo:security:generate-external-api-key\" console command. Disabled by default: existing keys cannot be used until this is turned on."
+msgid "Allows trusted server-to-server integrations (e.g. the WordPress storefront plugin) to authenticate against the general /api endpoint using a per-user external API key, generated via the \"livelms:security:generate-external-api-key\" console command. Disabled by default: existing keys cannot be used until this is turned on."
 msgstr ""
 
 msgid "Add the tutor and dates to the session subtitle in the session list."
@@ -44973,7 +44973,7 @@ msgstr ""
 msgid "Database file"
 msgstr ""
 
-msgid "The database is a file inside the var/ directory of Chamilo, created if it does not exist. ex. var/data/chamilo.sqlite"
+msgid "The database is a file inside the var/ directory of Chamilo, created if it does not exist. ex. var/data/livelms.sqlite"
 msgstr ""
 
 msgid "The database is created if the user is allowed to create databases; otherwise, create it first and enter its name here."

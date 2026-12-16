@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Traits;
+namespace LiveLMS\CoreBundle\Traits;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CourseBundle\Entity\CGroup;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Psr\Container\ContainerInterface;
 
 /**
@@ -23,7 +23,7 @@ trait CourseControllerTrait
     protected ContainerInterface $container;
 
     /**
-     * Gets the current Chamilo course based in the "_real_cid" session variable.
+     * Gets the current LiveLMS course based in the "_real_cid" session variable.
      */
     /*public function getCourse()
      * {
@@ -34,7 +34,7 @@ trait CourseControllerTrait
      * if (empty($courseId)) {
      * return null;
      * }
-     * return $this->getDoctrine()->getManager()->find('Chamilo\CoreBundle\Entity\Course', $courseId);
+     * return $this->getDoctrine()->getManager()->find('LiveLMS\CoreBundle\Entity\Course', $courseId);
      * }.
      */
 
@@ -51,7 +51,7 @@ trait CourseControllerTrait
      * }*/
 
     /**
-     * Gets the current Chamilo session based in the "sid" $_SESSION variable.
+     * Gets the current LiveLMS session based in the "sid" $_SESSION variable.
      */
     public function getCourseSession(): ?Session
     {

@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ExtraFieldFilter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use CoursesAndSessionsCatalog;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\ExtraFieldFilter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -31,7 +31,7 @@ use const E_WARNING;
  */
 final class CoursesAndSessionsCatalogCategorySearchTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const CAT_A = 'CS9A';
     private const CAT_B = 'CS9B';
@@ -265,7 +265,7 @@ final class CoursesAndSessionsCatalogCategorySearchTest extends KernelTestCase
         self::getContainer()->get(SettingsManager::class)->updateSetting('catalog.course_catalog_hide_private', 'false');
         $this->conn()->executeStatement('DELETE FROM course_rel_category');
         $user = $this->createUser('cs9_u');
-        ChamiloSession::write('_user', ['id' => $user->getId()]);
+        LiveLMSSession::write('_user', ['id' => $user->getId()]);
 
         $catA = $this->category(self::CAT_A);
         $catB = $this->category(self::CAT_B);

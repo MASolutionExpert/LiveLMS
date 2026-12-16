@@ -168,7 +168,7 @@ function mergeConfig(baseCfg, overrideCfg) {
 }
 
 function resolveDisplayTabsConfig(platformConfigStore, securityStore) {
-  // display.show_tabs is the Chamilo 2 setting whose title is "Main menu entries".
+  // display.show_tabs is the LiveLMS 2 setting whose title is "Main menu entries".
   const showTabsRaw = platformConfigStore.getSetting("display.show_tabs")
   let defaultCfg = makeEmptyConfig()
 
@@ -367,7 +367,7 @@ export function useSidebarMenu() {
     }
   }
 
-  // Entries added by plugins through the chamilo.event.sidebar_menu_build event. The server already
+  // Entries added by plugins through the livelms.event.sidebar_menu_build event. The server already
   // validated them (SidebarMenuBuildEvent): label, url (a path or an http(s) URL), icon, one level of items.
   const toPluginMenuItem = (item, key, defaultIcon) => {
     const menuItem = {

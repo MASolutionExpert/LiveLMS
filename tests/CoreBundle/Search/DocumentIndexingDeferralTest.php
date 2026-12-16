@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Search;
+namespace LiveLMS\Tests\CoreBundle\Search;
 
-use Chamilo\CoreBundle\Search\Xapian\DocumentIndexingDeferral;
+use LiveLMS\CoreBundle\Search\Xapian\DocumentIndexingDeferral;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 

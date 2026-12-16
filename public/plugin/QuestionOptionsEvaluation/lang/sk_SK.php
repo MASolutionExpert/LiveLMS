@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Úspechy - Neúspechy / 3';
 $strings['QuestionsEvaluated'] = 'Vyhodnotené otázky';
 $strings['RecalculateQuestionScores'] = 'Prepočítať skóre otázok';
 $strings['FormulaSavedForExerciseX'] = 'Vzorec uložený pre cvičenie „%s“.';
-$strings['NoFormulaHelp'] = 'Ponechať predvolené správanie bodovania Chamilo pre tento test.';
+$strings['NoFormulaHelp'] = 'Ponechať predvolené správanie bodovania LiveLMS pre tento test.';
 $strings['enable'] = 'Povoliť';

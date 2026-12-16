@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'แดชบอร์ด';
-$strings['plugin_comment'] = 'แดชบอร์ดการดูแลระบบพร้อมสถิติแพลตฟอร์ม Chamilo 2 ที่ปลอดภัย';
+$strings['plugin_comment'] = 'แดชบอร์ดการดูแลระบบพร้อมสถิติแพลตฟอร์ม LiveLMS 2 ที่ปลอดภัย';
 $strings['PluginIsNotEnabled'] = 'ปลั๊กอินแดชบอร์ดไม่ได้เปิดใช้งาน';
 $strings['DashboardIntro'] = 'แดชบอร์ดนี้แสดงภาพรวมแบบกระชับของแพลตฟอร์ม';
 $strings['BackToAdministration'] = 'กลับไปที่การดูแลระบบ';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'บัญชีแพลตฟอร์มท�
 $strings['ContentOverview'] = 'ภาพรวมเนื้อหา';
 $strings['ContentOverviewSubtitle'] = 'วัตถุการเรียนรู้หลักที่มีอยู่ในแพลตฟอร์ม';
 $strings['StorageOverview'] = 'ข้อมูลเมตาของพื้นที่เก็บข้อมูล';
-$strings['StorageOverviewSubtitle'] = 'ไฟล์ที่ติดตามโดยตารางทรัพยากรและแอสเซทของ Chamilo';
+$strings['StorageOverviewSubtitle'] = 'ไฟล์ที่ติดตามโดยตารางทรัพยากรและแอสเซทของ LiveLMS';
 $strings['LearningPathsDescription'] = 'เส้นทางการเรียนรู้ของรายวิชา';
 $strings['ExercisesDescription'] = 'แบบฝึกหัดของรายวิชา';
 $strings['CoursesDescription'] = 'รายวิชาที่เปิดให้ใช้งาน';

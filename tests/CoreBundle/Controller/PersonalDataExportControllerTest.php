@@ -4,31 +4,31 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ThirdPartyDataExchange;
-use Chamilo\CoreBundle\Entity\ThirdPartyDataExchangeUser;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\PersonalDataExport\DnsHostResolver;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportDocumentFactory;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportPusher;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportSigner;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportUrlValidator;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportXmlWriter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ThirdPartyDataExchange;
+use LiveLMS\CoreBundle\Entity\ThirdPartyDataExchangeUser;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\DnsHostResolver;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportDocumentFactory;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportPusher;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportSigner;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportUrlValidator;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportXmlWriter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -41,7 +41,7 @@ use const JSON_THROW_ON_ERROR;
 
 final class PersonalDataExportControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private const string HMAC_SECRET = 'test-personal-data-export-secret';
 
@@ -273,7 +273,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
         $this->assertStringContainsString('attachment', (string) $client->getResponse()->headers->get('Content-Disposition'));
 
         $payload = json_decode((string) $client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
-        $this->assertSame('chamilo-personal-data', $payload['format']);
+        $this->assertSame('livelms-personal-data', $payload['format']);
         $this->assertSame('Person', $payload['user']['@type']);
         $this->assertSame($alice->getEmail(), $payload['user']['email']);
         $this->assertSame($alice->getUsername(), $payload['user']['alternateName']);
@@ -353,16 +353,16 @@ final class PersonalDataExportControllerTest extends WebTestCase
         $xpath = new DOMXPath($dom);
         $xpath->registerNamespace('schema', PersonalDataExportXmlWriter::SCHEMA_NS);
 
-        $this->assertSame($json['format'], $xpath->evaluate('string(/chamiloPersonalData/format)'));
-        $this->assertSame($json['version'], $xpath->evaluate('string(/chamiloPersonalData/version)'));
-        $this->assertNotSame('', $xpath->evaluate('string(/chamiloPersonalData/generated_at)'));
-        $this->assertSame($json['user']['givenName'], $xpath->evaluate('string(/chamiloPersonalData/user/schema:Person/schema:givenName)'));
-        $this->assertSame($json['user']['familyName'], $xpath->evaluate('string(/chamiloPersonalData/user/schema:Person/schema:familyName)'));
-        $this->assertSame($json['user']['email'], $xpath->evaluate('string(/chamiloPersonalData/user/schema:Person/schema:email)'));
-        $this->assertSame($json['user']['alternateName'], $xpath->evaluate('string(/chamiloPersonalData/user/schema:Person/schema:alternateName)'));
-        $this->assertSame($alice->getEmail(), $xpath->evaluate('string(/chamiloPersonalData/user/schema:Person/schema:email)'));
+        $this->assertSame($json['format'], $xpath->evaluate('string(/livelmsPersonalData/format)'));
+        $this->assertSame($json['version'], $xpath->evaluate('string(/livelmsPersonalData/version)'));
+        $this->assertNotSame('', $xpath->evaluate('string(/livelmsPersonalData/generated_at)'));
+        $this->assertSame($json['user']['givenName'], $xpath->evaluate('string(/livelmsPersonalData/user/schema:Person/schema:givenName)'));
+        $this->assertSame($json['user']['familyName'], $xpath->evaluate('string(/livelmsPersonalData/user/schema:Person/schema:familyName)'));
+        $this->assertSame($json['user']['email'], $xpath->evaluate('string(/livelmsPersonalData/user/schema:Person/schema:email)'));
+        $this->assertSame($json['user']['alternateName'], $xpath->evaluate('string(/livelmsPersonalData/user/schema:Person/schema:alternateName)'));
+        $this->assertSame($alice->getEmail(), $xpath->evaluate('string(/livelmsPersonalData/user/schema:Person/schema:email)'));
         if (isset($json['user']['description'])) {
-            $this->assertSame($json['user']['description'], $xpath->evaluate('string(/chamiloPersonalData/user/schema:Person/schema:description)'));
+            $this->assertSame($json['user']['description'], $xpath->evaluate('string(/livelmsPersonalData/user/schema:Person/schema:description)'));
         }
 
         $jsonVerbs = [];
@@ -370,7 +370,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
             $jsonVerbs[] = $statement['verb']['id'];
         }
         $xmlVerbs = [];
-        foreach ($xpath->query('/chamiloPersonalData/learning_activities/statement/verb/id') as $node) {
+        foreach ($xpath->query('/livelmsPersonalData/learning_activities/statement/verb/id') as $node) {
             if ($node instanceof DOMElement) {
                 $xmlVerbs[] = $node->textContent;
             }
@@ -446,7 +446,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
         );
         $container->set(PersonalDataExportUrlValidator::class, $validator);
         $container->set(PersonalDataExportPusher::class, $pusher);
-        $container->set('chamilo.personal_data_export.http_client', $mock);
+        $container->set('livelms.personal_data_export.http_client', $mock);
 
         $this->enableGdpr();
         $this->enablePush();
@@ -481,7 +481,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
         $this->assertArrayHasKey(strtolower(PersonalDataExportSigner::HEADER_NONCE), $headers);
 
         $body = $captured['options']['body'] ?? '';
-        $this->assertStringContainsString('"format": "chamilo-personal-data"', $body);
+        $this->assertStringContainsString('"format": "livelms-personal-data"', $body);
         $timestamp = (int) $headers[strtolower(PersonalDataExportSigner::HEADER_TIMESTAMP)];
         $nonce = $headers[strtolower(PersonalDataExportSigner::HEADER_NONCE)];
         $signature = $headers[strtolower(PersonalDataExportSigner::HEADER_SIGNATURE)];

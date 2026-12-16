@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\TempUploadHelper;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\TempUploadHelper;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -46,7 +46,7 @@ Options:
 Examples:
   php bin/console cache:clear-uploads --older-than=60
   php bin/console cache:clear-uploads --dry-run
-  php bin/console cache:clear-uploads --dir=/var/www/chamilo/var/uploads_tmp
+  php bin/console cache:clear-uploads --dir=/srv/livelms/var/uploads_tmp
 HELP
             )
         ;

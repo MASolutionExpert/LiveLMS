@@ -1,6 +1,6 @@
 <?php
 
-namespace Chamilo\CoreBundle\Traits\Repository\ORM;
+namespace LiveLMS\CoreBundle\Traits\Repository\ORM;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;

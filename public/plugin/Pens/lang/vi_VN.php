@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Hỗ trợ tiêu chuẩn trao đổi gói PENS. Điểm cuối ưu tiên: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Trang này hiển thị các gói nhận được bởi điểm cuối PENS trong Chamilo 2.';
+$strings['PensAdminIntro'] = 'Trang này hiển thị các gói nhận được bởi điểm cuối PENS trong LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Quay lại plugin';
 $strings['PensNoPackages'] = 'Chưa nhận được gói PENS nào.';
 

@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AccessUrlRelCourse;
-use Chamilo\CoreBundle\Entity\AccessUrlRelPlugin;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelCourse;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelPlugin;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
 
 /**
  * BigBlueButton plugin configuration class.
@@ -372,13 +372,13 @@ class BbbPlugin extends Plugin
 
         // An existing row comes from the repository, so it is already managed (EntityManager::merge() no longer exists).
         if (!$plugin) {
-            $plugin = new \Chamilo\CoreBundle\Entity\Plugin();
+            $plugin = new \LiveLMS\CoreBundle\Entity\Plugin();
             $plugin->setTitle($this->get_name());
         }
 
         $plugin->setInstalled(true);
         $plugin->setInstalledVersion($this->get_version());
-        $plugin->setSource(\Chamilo\CoreBundle\Entity\Plugin::SOURCE_OFFICIAL);
+        $plugin->setSource(\LiveLMS\CoreBundle\Entity\Plugin::SOURCE_OFFICIAL);
         $em->persist($plugin);
 
         $accessUrlRepo         = Container::getAccessUrlRepository();

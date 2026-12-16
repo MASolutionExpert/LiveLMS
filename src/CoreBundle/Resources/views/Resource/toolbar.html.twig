@@ -13,7 +13,7 @@
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                         {% if resource_settings.allowNodeCreation %}
                             <a class="dropdown-item ajax"
-                               href="{{ url('chamilo_core_resource_new_folder', {'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0, 'id': id }) }}"
+                               href="{{ url('livelms_core_resource_new_folder', {'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0, 'id': id }) }}"
                             >
                                 {{ 'New folder' | trans }}
                             </a>
@@ -21,14 +21,14 @@
 
                         {% if resource_settings.allowResourceCreation %}
                             <a class="dropdown-item"
-                               href="{{ url('chamilo_core_resource_new', { 'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0,  'id': id }) }}">
+                               href="{{ url('livelms_core_resource_new', { 'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0,  'id': id }) }}">
                                 {{ ('New ' ~ tool) | trans }}
                             </a>
                         {% endif %}
 
                         {% if resource_settings.allowResourceUpload %}
                             <a class="dropdown-item"
-                               href="{{ url('chamilo_core_resource_upload', { 'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0,  'id': id }) }}">
+                               href="{{ url('livelms_core_resource_upload', { 'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0,  'id': id }) }}">
                                 {{ 'File upload' | trans }}
                             </a>
                         {% endif %}
@@ -64,7 +64,7 @@
 
             {% if resource_settings.allowToSaveEditorToResourceFile %}
                 <a class="btn btn--secondary"
-                   href="{{ url('chamilo_core_resource_disk_space', { 'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0,  'id': id }) }}"
+                   href="{{ url('livelms_core_resource_disk_space', { 'tool': tool, 'type': type, 'cid': course.id, 'sid': session ? session.id : 0,  'id': id }) }}"
                    title="{{ 'Disk Space' | trans }}"
                 >
                     <i class="fas fa-chart-pie"></i>

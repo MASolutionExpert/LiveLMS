@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security;
+namespace LiveLMS\CoreBundle\Security;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\ResourceNodeVoter;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
 
 use const FILTER_VALIDATE_BOOLEAN;
 
@@ -73,7 +73,7 @@ final class CourseAccessResolver
             return $this->courseRolesForAccessibleCourse($user, $course);
         }
 
-        // Course::CLOSED is not a full lockout: legacy Chamilo (api_protect_course_script())
+        // Course::CLOSED is not a full lockout: legacy LiveLMS (api_protect_course_script())
         // kept it accessible to the course's own teacher(s) — only HIDDEN, handled above,
         // is admin-only. A closed course's teacher gets no contextual role otherwise, which
         // would 403 them out of their own course tools.

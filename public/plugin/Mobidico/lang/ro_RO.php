@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Înapoi la curs';
 $strings['OpenMobidico'] = 'Deschide Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico este pregătit';
 $strings['MobidicoReadySubtitle'] = 'Sesiunea dicționarului extern a fost pregătită.';
-$strings['MobidicoLaunchDescription'] = 'Folosiți butonul pentru a deschide Mobidico într-o filă nouă. Sesiunea este generată pentru utilizatorul dvs. Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Folosiți butonul pentru a deschide Mobidico într-o filă nouă. Sesiunea este generată pentru utilizatorul dvs. LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Dacă fila nouă nu se deschide automat, permiteți ferestre pop-up pentru acest site sau folosiți butonul de mai sus.';

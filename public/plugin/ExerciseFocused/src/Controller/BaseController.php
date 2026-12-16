@@ -1,8 +1,8 @@
 <?php
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Controller;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Controller;
 
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository;
 use Doctrine\ORM\EntityManager;
 use Exception;
 use ExerciseFocusedPlugin;

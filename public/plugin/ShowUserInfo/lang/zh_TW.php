@@ -5,4 +5,4 @@ $strings['plugin_comment'] = '在選取的外掛區域顯示包含目前使用�
 $strings['UserInformation'] = '使用者資訊';
 $strings['SignedInAs'] = '已登入平台';
 $strings['WelcomeUserX'] = '歡迎，%s';
-$strings['WelcomeToChamiloUserX'] = '歡迎使用 Chamilo %s！';
+$strings['WelcomeToLiveLMSUserX'] = '歡迎使用 LiveLMS %s！';

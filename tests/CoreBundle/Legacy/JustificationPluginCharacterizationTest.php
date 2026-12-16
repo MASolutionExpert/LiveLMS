@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Justification;
 use Plugin;
@@ -205,7 +205,6 @@ final class JustificationPluginCharacterizationTest extends PluginCharacterizati
     private function validity(array $document, ?string $manual): string
     {
         $method = new ReflectionMethod(Justification::class, 'resolveValidityDate');
-        $method->setAccessible(true);
 
         return $method->invoke($this->plugin, $document, $manual);
     }
@@ -309,7 +308,6 @@ final class JustificationPluginCharacterizationTest extends PluginCharacterizati
     public function testDefaultCourseIdComesFromThePluginSetting(): void
     {
         $prop = new ReflectionProperty(Plugin::class, 'settings');
-        $prop->setAccessible(true);
         $prop->setValue($this->plugin, ['default_course_id' => '7']);
 
         $this->assertSame(7, $this->plugin->getDefaultCourseId());

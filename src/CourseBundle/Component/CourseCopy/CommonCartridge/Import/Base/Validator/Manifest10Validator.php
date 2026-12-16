@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\Validator;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Base\Validator;
 
 class Manifest10Validator extends CcValidateType
 {

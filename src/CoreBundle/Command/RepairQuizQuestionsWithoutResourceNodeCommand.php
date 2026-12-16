@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Entity\ResourceLink;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -25,7 +25,7 @@ use const ENT_HTML5;
 use const ENT_QUOTES;
 
 #[AsCommand(
-    name: 'chamilo:migration:repair-quiz-questions-without-resource-node',
+    name: 'livelms:migration:repair-quiz-questions-without-resource-node',
     description: 'Creates the missing resource node and course resource links of quiz questions, using the courses of the quizzes they belong to.',
 )]
 final class RepairQuizQuestionsWithoutResourceNodeCommand extends Command

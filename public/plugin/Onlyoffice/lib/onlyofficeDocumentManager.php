@@ -14,12 +14,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use DocumentManager as ChamiloDocumentManager;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use DocumentManager as LiveLMSDocumentManager;
 use Onlyoffice\DocsIntegrationSdk\Manager\Document\DocumentManager;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -163,7 +163,7 @@ class OnlyofficeDocumentManager extends DocumentManager
     }
 
     /**
-     * Return location file in Chamilo documents or exercises.
+     * Return location file in LiveLMS documents or exercises.
      */
     public static function getUrlToLocation($courseCode, $sessionId, $groupId, $folderId, $filePath = ''): string
     {
@@ -330,9 +330,9 @@ class OnlyofficeDocumentManager extends DocumentManager
                 return ['error' => 'impossibleCreateFile'];
             }
 
-            $mimeType = ChamiloDocumentManager::file_get_mime_type($fileTitle);
+            $mimeType = LiveLMSDocumentManager::file_get_mime_type($fileTitle);
             $uploadedFile = new UploadedFile($tempPath, $fileTitle, $mimeType, null, true);
-            $visibility = 'visible' === ChamiloDocumentManager::getDocumentDefaultVisibility($course->getCode())
+            $visibility = 'visible' === LiveLMSDocumentManager::getDocumentDefaultVisibility($course->getCode())
                 ? ResourceLink::VISIBILITY_PUBLISHED
                 : ResourceLink::VISIBILITY_DRAFT;
 

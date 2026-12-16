@@ -1,5 +1,5 @@
 # Single-server default lock store. Redis can be configured later if the deployment
-# becomes multi-node; the Chamilo database itself remains PostgreSQL-only.
+# becomes multi-node; the LiveLMS database itself remains PostgreSQL-only.
 parameters:
     default_lock: 'flock'
 

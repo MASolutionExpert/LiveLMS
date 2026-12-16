@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
 final readonly class UpdateMigrationPolicy
 {
     private const string CURRENT_MIGRATION_SERIES = 'V320';
     private const string MIGRATION_PATH_ROOT = 'src/CoreBundle/Migrations/Schema/';
-    private const string MIGRATION_CLASS_ROOT = 'Chamilo\\CoreBundle\\Migrations\\Schema\\';
+    private const string MIGRATION_CLASS_ROOT = 'LiveLMS\CoreBundle\Migrations\Schema\\';
 
     public function getMigrationSeries(): string
     {

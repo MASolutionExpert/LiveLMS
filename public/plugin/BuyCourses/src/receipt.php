@@ -97,7 +97,7 @@ $htmlText .= '<link rel="stylesheet" type="text/css" href="plugin.css">';
 $htmlText .= '<link rel="stylesheet" type="text/css" href="'.api_get_path(WEB_CSS_PATH).'base.css">';
 $htmlText .= '<body>';
 
-$organization = '<h2>'.buycourses_invoice_escape($globalParameters['seller_name'] ?: 'Chamilo').'</h2>';
+$organization = '<h2>'.buycourses_invoice_escape($globalParameters['seller_name'] ?: 'LiveLMS').'</h2>';
 
 // Use custom PDF logo image when available.
 $pdfLogo = api_get_setting('pdf_logo_header');

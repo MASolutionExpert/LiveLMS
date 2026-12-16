@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\Common\Collections\ArrayCollection;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use PHPUnit\Framework\TestCase;
 
 final class HotPotatoesEntrypointsTest extends TestCase
@@ -50,7 +50,7 @@ final class HotPotatoesEntrypointsTest extends TestCase
     {
         $file = $this->createStub(ResourceFile::class);
         $file->method('getMetadata')->willReturn([
-            'chamilo_hotpotatoes' => ['version' => 1, 'entrypoints' => $entrypoints],
+            'livelms_hotpotatoes' => ['version' => 1, 'entrypoints' => $entrypoints],
         ]);
         $node = $this->createStub(ResourceNode::class);
         $node->method('getResourceFiles')->willReturn(new ArrayCollection([$file]));

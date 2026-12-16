@@ -4,22 +4,22 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
 use Auth;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use CourseCategory;
 use CourseManager;
 use CoursesAndSessionsCatalog;
 use Database;
 use Doctrine\DBAL\Connection;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -35,7 +35,7 @@ use const SORT_STRING;
  */
 final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {
@@ -209,7 +209,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
      */
     private function probe(User $current, array $fixtures, int $countBefore, bool $hidePrivateArg = true): array
     {
-        ChamiloSession::write('_user', ['id' => $current->getId()]);
+        LiveLMSSession::write('_user', ['id' => $current->getId()]);
         $limit = ['start' => 0, 'length' => 1000];
 
         $category = $this->conn()->executeStatement(
@@ -264,7 +264,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $this->setSetting('catalog.course_catalog_hide_private', $hidePrivate);
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
         $before = CoursesAndSessionsCatalog::countAvailableCoursesToShowInCatalog(1);
         $fixtures = $this->fixtures($u, $v);
         if ($multiUrl) {
@@ -334,7 +334,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
         $fixtures = $this->fixtures($u, $v);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
         $codes = [];
         foreach ((new Auth())->getCoursesInCategory(false) as $group) {
             foreach ($group as $row) {
@@ -377,7 +377,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
         $fixtures = $this->fixtures($u, $v);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
 
         $all = $this->listing('ALL', null, ['start' => 0, 'length' => 1000]);
         $mine = $this->names(array_column($all, 'code'), $fixtures);
@@ -405,7 +405,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
         $fixtures = $this->fixtures($u, $v);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
 
         $codes = array_column($this->listing('ALL', 100000), 'code');
 
@@ -419,7 +419,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
         $fixtures = $this->fixtures($u, $v);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
 
         $picked = $this->listing('ALL', 2);
 
@@ -447,7 +447,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
         $fixtures = $this->fixtures($u, $v);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
         $this->conn()->executeStatement('UPDATE course SET tutor_name = ? WHERE id = ?', ['Zed Tutorcc4', $fixtures['open']->getId()]);
 
         $byTutor = $this->names(array_column($this->search('Tutorcc4', null, true), 'code'), $fixtures);
@@ -465,7 +465,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $u = $this->createUser('cc4_u');
         $v = $this->createUser('cc4_v');
         $this->fixtures($u, $v);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
         $conditions = [
             'inject_joins' => '',
             'where' => " AND course.title = 'cc4_world' ",
@@ -533,7 +533,7 @@ final class CourseCatalogueTier4CharacterizationTest extends KernelTestCase
         $this->sub($u, $inCat, 4);
         $this->conn()->executeStatement('UPDATE course_rel_user SET relation_type = ? WHERE c_id = ?', [COURSE_RELATION_TYPE_RRHH, $hr->getId()]);
         $this->conn()->executeStatement('UPDATE course_rel_user SET user_course_cat = 3 WHERE c_id = ?', [$inCat->getId()]);
-        ChamiloSession::write('_user', ['id' => $u->getId()]);
+        LiveLMSSession::write('_user', ['id' => $u->getId()]);
 
         $data = (new Auth())->getCoursesInCategory();
 

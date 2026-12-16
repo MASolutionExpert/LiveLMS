@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcVersion1;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIOrganization;
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIResource;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Base\CcVersion1;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIOrganization;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Export\Interfaces\CcIResource;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
@@ -69,7 +69,7 @@ class CcVersion13 extends CcVersion1
 
         $this->ccversion = '1.3.0';
         $this->camversion = '1.3.0';
-        $this->_generator = 'Chamilo Common Cartridge generator';
+        $this->_generator = 'LiveLMS Common Cartridge generator';
 
         parent::__construct();
     }

@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Decorator;
+namespace LiveLMS\CoreBundle\Decorator;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
 use InvalidArgumentException;
 use KnpU\OAuth2ClientBundle\DependencyInjection\ProviderFactory;
 use League\OAuth2\Client\Provider\AbstractProvider;
 use League\OAuth2\Client\Provider\Facebook;
 use League\OAuth2\Client\Provider\GenericProvider;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Stevenmaguire\OAuth2\Client\Provider\Keycloak;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;

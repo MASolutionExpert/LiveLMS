@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update;
+namespace LiveLMS\Tests\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\UpdateConfiguration;
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationPolicy;
-use Chamilo\CoreBundle\Service\Update\UpdateOperationLogger;
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
+use LiveLMS\CoreBundle\Service\Update\UpdateConfiguration;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationPolicy;
+use LiveLMS\CoreBundle\Service\Update\UpdateOperationLogger;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use RuntimeException;
@@ -45,7 +45,7 @@ final class UpdatePostApplyCommandRunnerTest extends TestCase
 
     private function runner(): UpdatePostApplyCommandRunner
     {
-        $path = sys_get_temp_dir().'/chamilo-update-runner-tests';
+        $path = sys_get_temp_dir().'/livelms-update-runner-tests';
 
         return new UpdatePostApplyCommandRunner(
             new UpdateOperationLogger($path, new IdentityTranslator()),

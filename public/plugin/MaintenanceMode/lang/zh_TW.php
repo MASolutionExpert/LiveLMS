@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = '維護模式';
-$strings['plugin_comment'] = '將 Chamilo 置於維護模式';
+$strings['plugin_comment'] = '將 LiveLMS 置於維護模式';
 
 $strings['IPAdmin'] = '管理員 IP';
 $strings['MaintenanceModeIsOff'] = '維護模式已關閉';

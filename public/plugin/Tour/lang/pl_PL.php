@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Wycieczka';
-$strings['plugin_comment'] = 'Ta wtyczka pokazuje osobom, jak korzystać z Twojego Chamilo LMS. Musisz aktywować jeden region (np. „header-right”), aby wyświetlić przycisk uruchamiający wycieczkę.';
+$strings['plugin_comment'] = 'Ta wtyczka pokazuje osobom, jak korzystać z Twojego LiveLMS LMS. Musisz aktywować jeden region (np. „header-right”), aby wyświetlić przycisk uruchamiający wycieczkę.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Pokaż wycieczkę';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Rozpocznij wycieczkę';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Witaj w <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Witaj w <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Pasek menu z linkami do głównych sekcji portalu';
 $strings['TheRightPanelStep'] = 'Panel boczny';
 $strings['TheUserImageBlock'] = 'Twoje zdjęcie profilowe';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Aby włączyć panele pulpitu, musisz najpierw aktywować możliwe panele w sekcji administracyjnej dla wtyczek, a następnie wrócić tutaj i wybrać, które panele *Ty* chcesz widzieć na swoim pulpicie.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Panel administracyjny pozwala zarządzać wszystkimi zasobami w Twoim portalu Chamilo.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Panel administracyjny pozwala zarządzać wszystkimi zasobami w Twoim portalu LiveLMS.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Blok użytkowników pozwala zarządzać wszystkimi sprawami związanymi z użytkownikami.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Blok kursów daje dostęp do tworzenia, edycji kursów itp. Inne bloki są poświęcone specyficznym zastosowaniom.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Ten blok daje dostęp do funkcji zarząd
 $strings['tour_admin_security_title'] = 'Bezpieczeństwo';
 $strings['tour_admin_security_content'] = 'Użyj tej sekcji do przeglądania prób logowania, raportów związanych z bezpieczeństwem oraz dodatkowych narzędzi bezpieczeństwa dostępnych na platformie.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Ten blok zawiera oficjalne odniesienia do Chamilo, przewodniki użytkownika, fora, zasoby instalacyjne oraz linki do dostawców usług i informacji o projekcie.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Ten blok zawiera oficjalne odniesienia do LiveLMS, przewodniki użytkownika, fora, zasoby instalacyjne oraz linki do dostawców usług i informacji o projekcie.';
 
 $strings['tour_admin_health_check_title'] = 'Sprawdzenie stanu';
 $strings['tour_admin_health_check_content'] = 'Ta sekcja pomaga ocenić stan techniczny platformy poprzez listę sprawdzeń środowiska, zapisywalnych ścieżek i ważnych ostrzeżeń instalacyjnych.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Sprawdzenie wersji';
 $strings['tour_admin_version_check_content'] = 'Użyj tego bloku do rejestracji swojego portalu i włączenia funkcji sprawdzania wersji oraz opcji publicznej listy platform.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesjonalne wsparcie';
-$strings['tour_admin_professional_support_content'] = 'Ten blok wyjaśnia, jak skontaktować się z oficjalnymi dostawcami Chamilo w sprawie konsultacji, hostingu, szkoleń i wsparcia dla niestandardowego rozwoju.';
+$strings['tour_admin_professional_support_content'] = 'Ten blok wyjaśnia, jak skontaktować się z oficjalnymi dostawcami LiveLMS w sprawie konsultacji, hostingu, szkoleń i wsparcia dla niestandardowego rozwoju.';
 
-$strings['tour_admin_news_title'] = 'Wiadomości z Chamilo';
-$strings['tour_admin_news_content'] = 'Ta sekcja wyświetla najnowsze wiadomości i ogłoszenia z projektu Chamilo.';
+$strings['tour_admin_news_title'] = 'Wiadomości z LiveLMS';
+$strings['tour_admin_news_content'] = 'Ta sekcja wyświetla najnowsze wiadomości i ogłoszenia z projektu LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logo platformy';
 $strings['tour_home_topbar_logo_content'] = 'To logo przenosi Cię z powrotem na stronę główną platformy.';

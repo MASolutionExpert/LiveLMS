@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Repository;
+namespace LiveLMS\Tests\CoreBundle\Repository;
 
-use Chamilo\CoreBundle\Entity\Career;
-use Chamilo\CoreBundle\Entity\Promotion;
-use Chamilo\CoreBundle\Entity\SysAnnouncement;
-use Chamilo\CoreBundle\Repository\SysAnnouncementRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\Career;
+use LiveLMS\CoreBundle\Entity\Promotion;
+use LiveLMS\CoreBundle\Entity\SysAnnouncement;
+use LiveLMS\CoreBundle\Repository\SysAnnouncementRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class SysAnnouncementRepositoryTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     /**
      * Class SysAnnouncementFixtures created one announcement during installation.
@@ -40,7 +40,7 @@ class SysAnnouncementRepositoryTest extends WebTestCase
         $em = $this->getEntityManager();
 
         $sysAnnouncement = (new SysAnnouncement())
-            ->setTitle('Welcome to Chamilo!')
+            ->setTitle('Welcome to LiveLMS!')
             ->setContent('content')
             ->setLang('lang')
             ->setUrl($this->getAccessUrl())
@@ -91,7 +91,7 @@ class SysAnnouncementRepositoryTest extends WebTestCase
         $em->persist($career);
 
         $sysAnnouncement = (new SysAnnouncement())
-            ->setTitle('Welcome to Chamilo!')
+            ->setTitle('Welcome to LiveLMS!')
             ->setContent('content')
             ->setUrl($this->getAccessUrl())
             ->setDateStart(new DateTime())

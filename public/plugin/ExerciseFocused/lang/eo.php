@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Ekzerco Enfokusa';
-$strings['plugin_comment'] = 'Montru mesaĝon por reveni al la ekzerco kiam la uzanto forlasas la Chamilo-fenestron/langeton.';
+$strings['plugin_comment'] = 'Montru mesaĝon por reveni al la ekzerco kiam la uzanto forlasas la LiveLMS-fenestron/langeton.';
 
 $strings['tool_enable'] = 'Ŝalti ilon';
 $strings['enable_time_limit'] = 'Ŝalti temponlimon';

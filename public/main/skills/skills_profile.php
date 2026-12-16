@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';

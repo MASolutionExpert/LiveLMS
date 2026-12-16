@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Ai;
+namespace LiveLMS\CoreBundle\ApiResource\Ai;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Ai\WysiwygTranslationProcessor;
-use Chamilo\CoreBundle\State\Ai\WysiwygTranslationProvider;
+use LiveLMS\CoreBundle\State\Ai\WysiwygTranslationProcessor;
+use LiveLMS\CoreBundle\State\Ai\WysiwygTranslationProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

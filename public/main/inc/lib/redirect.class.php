@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * Send a redirect to the user agent and exist.
@@ -11,7 +11,7 @@ use ChamiloSession as Session;
 class Redirect
 {
     /**
-     * Returns the result of api_get_path() (a web path to the root of Chamilo).
+     * Returns the result of api_get_path() (a web path to the root of LiveLMS).
      *
      * @return string
      */
@@ -22,7 +22,7 @@ class Redirect
 
     /**
      * Checks whether the given URL contains "http". If not, prepend the web
-     * root of Chamilo and send the browser there (HTTP redirect).
+     * root of LiveLMS and send the browser there (HTTP redirect).
      *
      * @param string $url
      */
@@ -138,7 +138,7 @@ class Redirect
     }
 
     /**
-     * Sends the user to the web root of Chamilo (e.g. http://my.chamiloportal.com/ ).
+     * Sends the user to the web root of LiveLMS (e.g. https://livelms.local/ ).
      */
     public static function home()
     {

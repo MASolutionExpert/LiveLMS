@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Form\Type\YesNoType;
+use LiveLMS\CoreBundle\Form\Type\YesNoType;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -27,7 +27,7 @@ class LearningPathSettingsSchema extends AbstractSettingsSchema
             'lp_view_accordion' => 'false',
             'disable_js_in_lp_view' => 'false',
             'allow_teachers_to_access_blocked_lp_by_prerequisite' => 'false',
-            'allow_lp_chamilo_export' => 'false',
+            'allow_lp_livelms_export' => 'false',
             'hide_accessibility_label_on_lp_item' => 'true',
             'lp_minimum_time' => 'false',
             'validate_lp_prerequisite_from_other_session' => 'false',
@@ -95,7 +95,7 @@ class LearningPathSettingsSchema extends AbstractSettingsSchema
             ->add('lp_view_accordion', YesNoType::class)
             ->add('disable_js_in_lp_view', YesNoType::class)
             ->add('allow_teachers_to_access_blocked_lp_by_prerequisite', YesNoType::class)
-            ->add('allow_lp_chamilo_export', YesNoType::class)
+            ->add('allow_lp_livelms_export', YesNoType::class)
             ->add('hide_accessibility_label_on_lp_item', YesNoType::class)
             ->add('lp_minimum_time', YesNoType::class)
             ->add('validate_lp_prerequisite_from_other_session', YesNoType::class)

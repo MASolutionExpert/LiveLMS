@@ -5,11 +5,11 @@ declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
 /**
- * Dashboard plugin entry point for Chamilo 2.
+ * Dashboard plugin entry point for LiveLMS 2.
  *
- * The old Dashboard directory contains legacy block classes from Chamilo 1.11.
+ * The old Dashboard directory contains legacy block classes from LiveLMS 1.11.
  * They are intentionally kept as reference files, but this plugin now exposes a
- * small admin dashboard page that is safe to load in Chamilo 2.
+ * small admin dashboard page that is safe to load in LiveLMS 2.
  */
 class DashboardPlugin extends Plugin
 {
@@ -17,7 +17,7 @@ class DashboardPlugin extends Plugin
     {
         parent::__construct(
             '2.0.0',
-            'Chamilo',
+            'LiveLMS',
             []
         );
 

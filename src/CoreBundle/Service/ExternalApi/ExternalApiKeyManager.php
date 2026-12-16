@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\ExternalApi;
+namespace LiveLMS\CoreBundle\Service\ExternalApi;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserApiKey;
-use Chamilo\CoreBundle\Repository\UserApiKeyRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserApiKey;
+use LiveLMS\CoreBundle\Repository\UserApiKeyRepository;
 
 use const DATE_ATOM;
 
@@ -19,13 +19,13 @@ use const DATE_ATOM;
  * Issues and revokes "external" API keys: long-lived, per-user, per-portal
  * bearer credentials for trusted server-to-server integrations (e.g. the
  * WordPress storefront plugin's service account) against the general /api
- * firewall. Sibling of Chamilo\CoreBundle\Service\Mcp\McpApiKeyManager,
+ * firewall. Sibling of LiveLMS\CoreBundle\Service\Mcp\McpApiKeyManager,
  * scoped to a caller-supplied User rather than "the current user", since
  * this is driven by an admin-run console command, not a self-service page.
  */
 final readonly class ExternalApiKeyManager
 {
-    public const string KEY_PREFIX = 'chamilo_ext_';
+    public const string KEY_PREFIX = 'livelms_ext_';
     public const string SERVICE = 'external';
 
     public function __construct(

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
 
 #[AsCommand(
-    name: 'chamilo:database:detect-server-version',
+    name: 'livelms:database:detect-server-version',
     description: 'Detect the connected PostgreSQL server major version and pin it into .env.local as DATABASE_SERVER_VERSION.',
 )]
 class DetectDatabaseServerVersionCommand extends Command

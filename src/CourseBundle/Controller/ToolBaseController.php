@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Controller;
+namespace LiveLMS\CourseBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Traits\ControllerTrait;
-use Chamilo\CoreBundle\Traits\CourseControllerTrait;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Traits\ControllerTrait;
+use LiveLMS\CoreBundle\Traits\CourseControllerTrait;
 
 /**
  * Each entity controller must extend this class.

@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\Survey;
+namespace LiveLMS\CoreBundle\State\Survey;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\Survey\SurveyPersonalityCategory;
-use Chamilo\CoreBundle\Service\Survey\SurveyPersonalityManager;
-use Chamilo\CourseBundle\Entity\CSurveyPersonalityCategory as PersonalityCategoryEntity;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\Survey\SurveyPersonalityCategory;
+use LiveLMS\CoreBundle\Service\Survey\SurveyPersonalityManager;
+use LiveLMS\CourseBundle\Entity\CSurveyPersonalityCategory as PersonalityCategoryEntity;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;

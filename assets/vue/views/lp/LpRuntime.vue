@@ -1996,7 +1996,7 @@ async function handleRuntimeMessage(event) {
   }
 
   const data = event?.data
-  if ((isToolboxContent.value || isToolboxItem.value) && data?.type === "chamilo-toolbox-scorm-commit") {
+  if ((isToolboxContent.value || isToolboxItem.value) && data?.type === "livelms-toolbox-scorm-commit") {
     const values = data?.values
     const changedKeys = data?.changedKeys
     const config = runtime.value?.scorm || {}

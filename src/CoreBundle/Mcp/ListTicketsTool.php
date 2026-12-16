@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Mcp\McpTicketService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Mcp\McpTicketService;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -25,7 +25,7 @@ final readonly class ListTicketsTool
      */
     #[McpTool(
         name: 'list_tickets',
-        description: 'List support tickets for the current Chamilo portal. Only available to administrators who manage this portal. Filter by projectId (defaults to the portal\'s first project), statusId, priorityId, categoryId or assignedUserId (0 = unassigned), or search with keyword. The result also lists the portal\'s projects/categories/statuses/priorities so a project or filter value can be picked before drilling down with get_ticket.',
+        description: 'List support tickets for the current LiveLMS portal. Only available to administrators who manage this portal. Filter by projectId (defaults to the portal\'s first project), statusId, priorityId, categoryId or assignedUserId (0 = unassigned), or search with keyword. The result also lists the portal\'s projects/categories/statuses/priorities so a project or filter value can be picked before drilling down with get_ticket.',
     )]
     public function listTickets(
         ?int $projectId = null,
@@ -59,7 +59,7 @@ final readonly class ListTicketsTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The ticket list could not be retrieved because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The ticket list could not be retrieved because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

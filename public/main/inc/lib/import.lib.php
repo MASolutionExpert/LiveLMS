@@ -9,7 +9,7 @@ use Symfony\Component\DomCrawler\Crawler;
 /**
  * Class Import
  * This class provides some functions which can be used when importing data from
- * external files into Chamilo.
+ * external files into LiveLMS.
  */
 class Import
 {
@@ -81,7 +81,7 @@ class Import
             return true;
         }
 
-        $msg = 'Semicolon (;) delimiter detected. This version of Chamilo requires comma (,) as the CSV separator. Please export your file again as CSV (comma-separated).';
+        $msg = 'Semicolon (;) delimiter detected. This version of LiveLMS requires comma (,) as the CSV separator. Please export your file again as CSV (comma-separated).';
 
         return $returnMessage ? get_lang($msg) : false;
     }

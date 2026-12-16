@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\AttemptFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\AttemptFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Question with file upload, where the file is the answer.
@@ -81,7 +81,7 @@ class UploadAnswer extends Question
         $nodeIds = array_values(array_filter(array_map('intval', $postedNodeIds)));
 
         if (empty($nodeIds)) {
-            $sessionVal = ChamiloSession::read($sessionKey);
+            $sessionVal = LiveLMSSession::read($sessionKey);
             $nodeIds = is_array($sessionVal) ? $sessionVal : (empty($sessionVal) ? [] : [(int) $sessionVal]);
         }
 
@@ -89,7 +89,7 @@ class UploadAnswer extends Question
             return;
         }
 
-        ChamiloSession::erase($sessionKey);
+        LiveLMSSession::erase($sessionKey);
 
         $resourceNodeRepo = Container::getResourceNodeRepository();
 

@@ -4,40 +4,40 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
-use Chamilo\CoreBundle\AiProvider\AiTaskGraderService;
-use Chamilo\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\AiFeatureAccessHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Helpers\ResourceHelper;
-use Chamilo\CoreBundle\Helpers\StudentPublicationCommentVisibilityHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\CourseRelUserRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentHtmlSubmission;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSessionCoachAccess;
-use Chamilo\CoreBundle\Service\Assignment\AssignmentSubmissionLimit;
-use Chamilo\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationCorrection;
-use Chamilo\CourseBundle\Entity\CStudentPublicationRelUser;
-use Chamilo\CourseBundle\Repository\CStudentPublicationCorrectionRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationFollowRepository;
-use Chamilo\CourseBundle\Repository\CStudentPublicationRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\AiProvider\AiProviderFactory;
+use LiveLMS\CoreBundle\AiProvider\AiTaskGraderService;
+use LiveLMS\CoreBundle\Component\Mpdf\SafeMpdfHttpClient;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Helpers\ResourceHelper;
+use LiveLMS\CoreBundle\Helpers\StudentPublicationCommentVisibilityHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentHtmlSubmission;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSessionCoachAccess;
+use LiveLMS\CoreBundle\Service\Assignment\AssignmentSubmissionLimit;
+use LiveLMS\CoreBundle\Service\Assignment\MobileAssignmentSubmissionAccess;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationCorrection;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationRelUser;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationCorrectionRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationFollowRepository;
+use LiveLMS\CourseBundle\Repository\CStudentPublicationRepository;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use Mpdf\Output\Destination;
@@ -77,7 +77,7 @@ class StudentPublicationController extends AbstractController
         private readonly AssignmentGroupCategoryResolver $assignmentGroupCategoryResolver,
     ) {}
 
-    #[Route('/student', name: 'chamilo_core_assignment_student_list', methods: ['GET'])]
+    #[Route('/student', name: 'livelms_core_assignment_student_list', methods: ['GET'])]
     public function getStudentAssignments(Request $request, SerializerInterface $serializer): JsonResponse
     {
         $course = $this->cidReqHelper->getCourseEntity();
@@ -109,7 +109,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/progress', name: 'chamilo_core_assignment_student_progress', methods: ['GET'])]
+    #[Route('/progress', name: 'livelms_core_assignment_student_progress', methods: ['GET'])]
     public function getStudentProgress(
         SerializerInterface $serializer
     ): JsonResponse {
@@ -124,7 +124,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/{assignmentId}/detail', name: 'chamilo_core_assignment_mobile_detail', methods: ['GET'])]
+    #[Route('/{assignmentId}/detail', name: 'livelms_core_assignment_mobile_detail', methods: ['GET'])]
     public function getAssignmentMobileDetail(
         int $assignmentId,
         SerializerInterface $serializer,
@@ -179,7 +179,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse($data);
     }
 
-    #[Route('/{assignmentId}/submissions', name: 'chamilo_core_assignment_student_submission_list', methods: ['GET'])]
+    #[Route('/{assignmentId}/submissions', name: 'livelms_core_assignment_student_submission_list', methods: ['GET'])]
     public function getAssignmentSubmissions(
         int $assignmentId,
         Request $request,
@@ -297,7 +297,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/{assignmentId}/submissions/teacher/groups', name: 'chamilo_core_assignment_teacher_submission_groups', methods: ['GET'])]
+    #[Route('/{assignmentId}/submissions/teacher/groups', name: 'livelms_core_assignment_teacher_submission_groups', methods: ['GET'])]
     public function getAssignmentSubmissionGroupsForTeacher(
         int $assignmentId,
         Request $request,
@@ -322,7 +322,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/{assignmentId}/submissions/teacher', name: 'chamilo_core_assignment_teacher_submission_list', methods: ['GET'])]
+    #[Route('/{assignmentId}/submissions/teacher', name: 'livelms_core_assignment_teacher_submission_list', methods: ['GET'])]
     public function getAssignmentSubmissionsForTeacher(
         int $assignmentId,
         Request $request,
@@ -375,7 +375,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/{assignmentId}/submissions/{submissionId}/visibility', name: 'chamilo_core_assignment_submission_visibility', methods: ['PATCH'])]
+    #[Route('/{assignmentId}/submissions/{submissionId}/visibility', name: 'livelms_core_assignment_submission_visibility', methods: ['PATCH'])]
     public function updateSubmissionVisibility(
         int $assignmentId,
         int $submissionId,
@@ -444,7 +444,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['visibility' => $link->getVisibility()]);
     }
 
-    #[Route('/submissions/{id}/html-preview', name: 'chamilo_core_assignment_submission_html_preview', methods: ['GET'])]
+    #[Route('/submissions/{id}/html-preview', name: 'livelms_core_assignment_submission_html_preview', methods: ['GET'])]
     public function previewHtmlSubmission(
         int $id,
         CStudentPublicationRepository $repo,
@@ -546,7 +546,7 @@ class StudentPublicationController extends AbstractController
         return $response;
     }
 
-    #[Route('/submissions/{id}/download', name: 'chamilo_core_assignment_submission_download', methods: ['GET'])]
+    #[Route('/submissions/{id}/download', name: 'livelms_core_assignment_submission_download', methods: ['GET'])]
     public function downloadSubmission(
         int $id,
         CStudentPublicationRepository $repo,
@@ -603,7 +603,7 @@ class StudentPublicationController extends AbstractController
         return $response;
     }
 
-    #[Route('/submissions/{id}', name: 'chamilo_core_assignment_student_submission_delete', methods: ['DELETE'])]
+    #[Route('/submissions/{id}', name: 'livelms_core_assignment_student_submission_delete', methods: ['DELETE'])]
     public function deleteSubmission(
         int $id,
         EntityManagerInterface $em,
@@ -630,7 +630,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(null, 204);
     }
 
-    #[Route('/submissions/{id}/edit', name: 'chamilo_core_assignment_student_submission_edit', methods: ['PATCH'])]
+    #[Route('/submissions/{id}/edit', name: 'livelms_core_assignment_student_submission_edit', methods: ['PATCH'])]
     public function editSubmission(
         int $id,
         Request $request,
@@ -682,7 +682,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['success' => true]);
     }
 
-    #[Route('/submissions/{id}/move', name: 'chamilo_core_assignment_student_submission_move', methods: ['PATCH'])]
+    #[Route('/submissions/{id}/move', name: 'livelms_core_assignment_student_submission_move', methods: ['PATCH'])]
     public function moveSubmission(
         int $id,
         Request $request,
@@ -734,7 +734,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['success' => true]);
     }
 
-    #[Route('/{assignmentId}/unsubmitted-users', name: 'chamilo_core_assignment_unsubmitted_users', methods: ['GET'])]
+    #[Route('/{assignmentId}/unsubmitted-users', name: 'livelms_core_assignment_unsubmitted_users', methods: ['GET'])]
     public function getUnsubmittedUsers(
         int $assignmentId,
         CStudentPublicationRepository $repo,
@@ -755,7 +755,7 @@ class StudentPublicationController extends AbstractController
         ], 200, [], ['groups' => ['user:read']]);
     }
 
-    #[Route('/{assignmentId}/unsubmitted-users/email', name: 'chamilo_core_assignment_unsubmitted_users_email', methods: ['POST'])]
+    #[Route('/{assignmentId}/unsubmitted-users/email', name: 'livelms_core_assignment_unsubmitted_users_email', methods: ['POST'])]
     public function emailUnsubmittedUsers(
         int $assignmentId,
         Request $request,
@@ -922,7 +922,7 @@ class StudentPublicationController extends AbstractController
         return $eligible;
     }
 
-    #[Route('/{id}/export/pdf/options', name: 'chamilo_core_assignment_export_pdf_options', methods: ['GET'])]
+    #[Route('/{id}/export/pdf/options', name: 'livelms_core_assignment_export_pdf_options', methods: ['GET'])]
     public function exportPdfOptions(
         int $id,
         CStudentPublicationRepository $repo
@@ -938,7 +938,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/export/pdf', name: 'chamilo_core_assignment_export_pdf', methods: ['GET'])]
+    #[Route('/{id}/export/pdf', name: 'livelms_core_assignment_export_pdf', methods: ['GET'])]
     public function exportPdf(
         int $id,
         Request $request,
@@ -966,7 +966,7 @@ class StudentPublicationController extends AbstractController
             ];
         }
 
-        $html = $this->renderView('@ChamiloCore/Work/pdf_export.html.twig', [
+        $html = $this->renderView('@LiveLMSCore/Work/pdf_export.html.twig', [
             'assignment' => $assignment,
             'course' => $course,
             'session' => $session,
@@ -989,7 +989,7 @@ class StudentPublicationController extends AbstractController
         }
     }
 
-    #[Route('/{"assignmentId"}/corrections/delete', name: 'chamilo_core_assignment_delete_all_corrections', methods: ['DELETE'])]
+    #[Route('/{"assignmentId"}/corrections/delete', name: 'livelms_core_assignment_delete_all_corrections', methods: ['DELETE'])]
     public function deleteAllCorrections(
         int $assignmentId,
         EntityManagerInterface $em,
@@ -1029,7 +1029,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/{assignmentId}/download-package', name: 'chamilo_core_assignment_download_package', methods: ['GET'])]
+    #[Route('/{assignmentId}/download-package', name: 'livelms_core_assignment_download_package', methods: ['GET'])]
     public function downloadAssignmentPackage(
         int $assignmentId,
         CStudentPublicationRepository $repo,
@@ -1088,7 +1088,7 @@ class StudentPublicationController extends AbstractController
         return $this->file($zipPath, $assignment->getTitle().'.zip')->deleteFileAfterSend();
     }
 
-    #[Route('/{assignmentId}/upload-corrections-package', name: 'chamilo_core_assignment_upload_corrections_package', methods: ['POST'])]
+    #[Route('/{assignmentId}/upload-corrections-package', name: 'livelms_core_assignment_upload_corrections_package', methods: ['POST'])]
     public function uploadCorrectionsPackage(
         int $assignmentId,
         Request $request,
@@ -1204,7 +1204,7 @@ class StudentPublicationController extends AbstractController
      * Whether the current teacher follows the assignment, i.e. gets an e-mail when a
      * learner comments on one of its submissions.
      */
-    #[Route('/{assignmentId}/follow', name: 'chamilo_core_assignment_follow_status', requirements: ['assignmentId' => '\d+'], methods: ['GET'])]
+    #[Route('/{assignmentId}/follow', name: 'livelms_core_assignment_follow_status', requirements: ['assignmentId' => '\d+'], methods: ['GET'])]
     public function getFollowStatus(
         int $assignmentId,
         CStudentPublicationFollowRepository $followRepository,
@@ -1216,7 +1216,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['following' => $followRepository->isFollowing($assignment, $user)]);
     }
 
-    #[Route('/{assignmentId}/follow', name: 'chamilo_core_assignment_follow', requirements: ['assignmentId' => '\d+'], methods: ['POST'])]
+    #[Route('/{assignmentId}/follow', name: 'livelms_core_assignment_follow', requirements: ['assignmentId' => '\d+'], methods: ['POST'])]
     public function followAssignment(
         int $assignmentId,
         CStudentPublicationFollowRepository $followRepository,
@@ -1229,7 +1229,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['following' => true]);
     }
 
-    #[Route('/{assignmentId}/follow', name: 'chamilo_core_assignment_unfollow', requirements: ['assignmentId' => '\d+'], methods: ['DELETE'])]
+    #[Route('/{assignmentId}/follow', name: 'livelms_core_assignment_unfollow', requirements: ['assignmentId' => '\d+'], methods: ['DELETE'])]
     public function unfollowAssignment(
         int $assignmentId,
         CStudentPublicationFollowRepository $followRepository,
@@ -1242,7 +1242,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['following' => false]);
     }
 
-    #[Route('/ai/text-providers', name: 'chamilo_core_assignment_ai_text_providers', methods: ['GET'])]
+    #[Route('/ai/text-providers', name: 'livelms_core_assignment_ai_text_providers', methods: ['GET'])]
     public function getAiTextProviders(
         SettingsManager $settingsManager,
         AiProviderFactory $aiProviderFactory,
@@ -1285,7 +1285,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse(['providers' => $providers]);
     }
 
-    #[Route('/submissions/{id}/ai-task-grader-default-prompt', name: 'chamilo_core_assignment_ai_task_grader_default_prompt', methods: ['GET'])]
+    #[Route('/submissions/{id}/ai-task-grader-default-prompt', name: 'livelms_core_assignment_ai_task_grader_default_prompt', methods: ['GET'])]
     public function getAiTaskGraderDefaultPrompt(
         int $id,
         Request $request,
@@ -1315,7 +1315,7 @@ class StudentPublicationController extends AbstractController
         ]);
     }
 
-    #[Route('/submissions/{id}/ai-task-grade-capabilities', name: 'chamilo_core_assignment_ai_task_grade_capabilities', methods: ['GET'])]
+    #[Route('/submissions/{id}/ai-task-grade-capabilities', name: 'livelms_core_assignment_ai_task_grade_capabilities', methods: ['GET'])]
     public function aiTaskGradeCapabilities(
         int $id,
         CStudentPublicationRepository $repo,
@@ -1409,7 +1409,7 @@ class StudentPublicationController extends AbstractController
         return new JsonResponse($cap);
     }
 
-    #[Route('/submissions/{id}/ai-task-grade', name: 'chamilo_core_assignment_ai_task_grade', methods: ['POST'])]
+    #[Route('/submissions/{id}/ai-task-grade', name: 'livelms_core_assignment_ai_task_grade', methods: ['POST'])]
     public function aiTaskGrade(
         int $id,
         Request $request,

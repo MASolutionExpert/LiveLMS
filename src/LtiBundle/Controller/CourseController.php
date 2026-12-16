@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Controller;
+namespace LiveLMS\LtiBundle\Controller;
 
 use Category;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CourseBundle\Controller\ToolBaseController;
-use Chamilo\CourseBundle\Repository\CShortcutRepository;
-use Chamilo\LtiBundle\Entity\ExternalTool;
-use Chamilo\LtiBundle\Form\ExternalToolType;
-use Chamilo\LtiBundle\Util\OAuth1Helper;
-use Chamilo\LtiBundle\Util\Utils;
 use Doctrine\Persistence\ManagerRegistry;
 use EvalForm;
 use Evaluation;
 use HTML_QuickForm_select;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CourseBundle\Controller\ToolBaseController;
+use LiveLMS\CourseBundle\Repository\CShortcutRepository;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
+use LiveLMS\LtiBundle\Form\ExternalToolType;
+use LiveLMS\LtiBundle\Util\OAuth1Helper;
+use LiveLMS\LtiBundle\Util\Utils;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -64,7 +64,7 @@ class CourseController extends ToolBaseController
         $form->handleRequest($request);
 
         $formActionUrl = $this->buildRouteUrlWithLegacyContext(
-            'chamilo_lti_edit',
+            'livelms_lti_edit',
             [
                 'id' => $tool->getId(),
                 'cid' => $course->getId(),
@@ -77,7 +77,7 @@ class CourseController extends ToolBaseController
             $repo = $em->getRepository(ExternalTool::class);
 
             return $this->render(
-                '@ChamiloCore/Lti/course_configure.twig',
+                '@LiveLMSCore/Lti/course_configure.twig',
                 $this->buildCourseConfigureViewData(
                     $repo,
                     $course,
@@ -111,7 +111,7 @@ class CourseController extends ToolBaseController
             throw $this->createNotFoundException();
         }
 
-        $settingsManager = $this->get('chamilo.settings.manager');
+        $settingsManager = $this->get('livelms.settings.manager');
 
         $user = $this->userHelper->getCurrent();
         $course = $this->getCourse();
@@ -131,7 +131,7 @@ class CourseController extends ToolBaseController
         if ($tool->isActiveDeepLinking()) {
             $params['lti_message_type'] = 'ContentItemSelectionRequest';
             $params['content_item_return_url'] = $this->generateUrl(
-                'chamilo_lti_return_item',
+                'livelms_lti_return_item',
                 [
                     'cid' => $course->getId(),
                 ],
@@ -203,7 +203,7 @@ class CourseController extends ToolBaseController
         $params['launch_presentation_document_target'] = 'iframe' === $tool->getDocumentTarget()
             ? 'iframe'
             : 'window';
-        $params['tool_consumer_info_product_family_code'] = 'Chamilo LMS';
+        $params['tool_consumer_info_product_family_code'] = 'LiveLMS LMS';
         $params['tool_consumer_info_version'] = '2.0';
         $params['tool_consumer_instance_guid'] = $institutionDomain;
         $params['tool_consumer_instance_name'] = $settingsManager->getSetting('platform.site_name');
@@ -234,7 +234,7 @@ class CourseController extends ToolBaseController
         Utils::removeQueryParamsFromLaunchUrl($tool, $params);
 
         return $this->render(
-            '@ChamiloCore/Lti/launch.html.twig',
+            '@LiveLMSCore/Lti/launch.html.twig',
             [
                 'params' => $params,
                 'launch_url' => $tool->getLaunchUrl(),
@@ -262,7 +262,7 @@ class CourseController extends ToolBaseController
 
         $course = $this->getCourse();
         $url = $this->generateUrl(
-            'chamilo_lti_return_item',
+            'livelms_lti_return_item',
             [
                 'cid' => $course->getId(),
             ],
@@ -303,7 +303,7 @@ class CourseController extends ToolBaseController
         }
 
         return $this->render(
-            '@ChamiloCore/Lti/item_return.html.twig',
+            '@LiveLMSCore/Lti/item_return.html.twig',
             [
                 'course' => $course,
             ]
@@ -327,7 +327,7 @@ class CourseController extends ToolBaseController
         }
 
         return $this->render(
-            '@ChamiloCore/Lti/iframe.html.twig',
+            '@LiveLMSCore/Lti/iframe.html.twig',
             [
                 'tool' => $externalTool,
                 'course' => $course,
@@ -386,7 +386,7 @@ class CourseController extends ToolBaseController
 
         return $this->redirect(
             $this->buildRouteUrlWithLegacyContext(
-                'chamilo_lti_configure',
+                'livelms_lti_configure',
                 [
                     'cid' => $managedCourse->getId(),
                 ],
@@ -427,13 +427,13 @@ class CourseController extends ToolBaseController
         if (!$form->isSubmitted() || !$form->isValid()) {
             $formActionUrl = null === $id
                 ? $this->buildRouteUrlWithLegacyContext(
-                    'chamilo_lti_configure',
+                    'livelms_lti_configure',
                     ['cid' => $course->getId()],
                     $request,
                     $course
                 )
                 : $this->buildRouteUrlWithLegacyContext(
-                    'chamilo_lti_configure_global',
+                    'livelms_lti_configure_global',
                     [
                         'cid' => $course->getId(),
                         'id' => $id,
@@ -443,7 +443,7 @@ class CourseController extends ToolBaseController
                 );
 
             return $this->render(
-                '@ChamiloCore/Lti/course_configure.twig',
+                '@LiveLMSCore/Lti/course_configure.twig',
                 $this->buildCourseConfigureViewData(
                     $repo,
                     $course,
@@ -496,7 +496,7 @@ class CourseController extends ToolBaseController
 
             return $this->redirect(
                 $this->buildRouteUrlWithLegacyContext(
-                    'chamilo_core_course_home',
+                    'livelms_core_course_home',
                     [
                         'cid' => $managedCourse->getId(),
                     ],
@@ -508,7 +508,7 @@ class CourseController extends ToolBaseController
 
         return $this->redirect(
             $this->buildRouteUrlWithLegacyContext(
-                'chamilo_lti_configure',
+                'livelms_lti_configure',
                 [
                     'cid' => $managedCourse->getId(),
                 ],
@@ -599,7 +599,7 @@ class CourseController extends ToolBaseController
 
             return $this->redirect(
                 $this->buildRouteUrlWithLegacyContext(
-                    'chamilo_lti_configure',
+                    'livelms_lti_configure',
                     [
                         'cid' => $course->getId(),
                     ],
@@ -610,10 +610,10 @@ class CourseController extends ToolBaseController
         }
 
         if (!$form->validate()) {
-            return $this->render('@ChamiloCore/Lti/gradebook.html.twig', [
+            return $this->render('@LiveLMSCore/Lti/gradebook.html.twig', [
                 'form' => $form->returnForm(),
                 'form_action_url' => $this->buildRouteUrlWithLegacyContext(
-                    'chamilo_lti_grade',
+                    'livelms_lti_grade',
                     [
                         'cid' => $course->getId(),
                         'catId' => $catId,
@@ -662,7 +662,7 @@ class CourseController extends ToolBaseController
 
             return $this->redirect(
                 $this->buildRouteUrlWithLegacyContext(
-                    'chamilo_lti_grade',
+                    'livelms_lti_grade',
                     [
                         'cid' => $course->getId(),
                         'catId' => $catId,

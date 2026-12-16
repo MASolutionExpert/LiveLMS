@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/layout_one_col.html.twig' %}
+{% extends '@LiveLMSCore/Layout/layout_one_col.html.twig' %}
 
 {% block content %}
     <section>
@@ -14,7 +14,7 @@
 
             <div class="mb-6 flex flex-wrap items-center gap-3">
                 <a
-                        href="{{ path('chamilo_lti_configure', {'cid': course.id}) ~ '?' ~ legacy_context_query }}"
+                        href="{{ path('livelms_lti_configure', {'cid': course.id}) ~ '?' ~ legacy_context_query }}"
                         class="inline-flex items-center gap-2 rounded-xl bg-success px-4 py-2 text-body-2 font-semibold text-success-button-text shadow-xl transition hover:opacity-90"
                 >
                     <span class="mdi mdi-plus-circle-outline text-lg" aria-hidden="true"></span>
@@ -23,7 +23,7 @@
 
                 {% if first_gradebook_category_id is defined and first_gradebook_category_id %}
                     <a
-                            href="{{ path('chamilo_lti_grade', {'cid': course.id, 'catId': first_gradebook_category_id}) ~ '?' ~ legacy_context_query }}"
+                            href="{{ path('livelms_lti_grade', {'cid': course.id, 'catId': first_gradebook_category_id}) ~ '?' ~ legacy_context_query }}"
                             class="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-body-2 font-semibold text-white shadow-xl transition hover:opacity-90"
                     >
                         <span class="mdi mdi-book-open-variant text-lg" aria-hidden="true"></span>
@@ -58,7 +58,7 @@
 
                                             <div class="flex items-center gap-2">
                                                 <a
-                                                        href="{{ path('chamilo_lti_edit', {'id': tool.id, 'cid': course.id}) ~ '?' ~ legacy_context_query }}"
+                                                        href="{{ path('livelms_lti_edit', {'id': tool.id, 'cid': course.id}) ~ '?' ~ legacy_context_query }}"
                                                         class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gray-90 text-white shadow-sm transition hover:opacity-90"
                                                         title="{{ 'Edit'|trans }}"
                                                 >
@@ -66,7 +66,7 @@
                                                     <span class="sr-only">{{ 'Edit'|trans }}</span>
                                                 </a>
                                                 <a
-                                                        href="{{ path('chamilo_lti_remove_from_course', {'id': tool.id, 'cid': course.id}) ~ '?' ~ legacy_context_query }}"
+                                                        href="{{ path('livelms_lti_remove_from_course', {'id': tool.id, 'cid': course.id}) ~ '?' ~ legacy_context_query }}"
                                                         class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-danger text-danger-button-text shadow-sm transition hover:opacity-90"
                                                         title="{{ 'Remove from course'|trans }}"
                                                         onclick="return confirm('{{ 'Removing an activity from a course can have an impact on the assessments of that course. Are you sure you want to remove it?'|trans|e('js') }}');"
@@ -98,7 +98,7 @@
                                             <div class="flex items-center gap-2">
                                                 {% if tool.isActiveDeepLinking %}
                                                     <a
-                                                            href="{{ path('chamilo_lti_show', {'id': tool.id, 'cid': course.id}) ~ '?' ~ legacy_context_query }}"
+                                                            href="{{ path('livelms_lti_show', {'id': tool.id, 'cid': course.id}) ~ '?' ~ legacy_context_query }}"
                                                             class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-sm transition hover:opacity-90"
                                                             title="{{ 'Configure'|trans }}"
                                                     >
@@ -107,7 +107,7 @@
                                                     </a>
                                                 {% else %}
                                                     <a
-                                                            href="{{ path('chamilo_lti_configure_global', {'cid': course.id, 'id': tool.id}) ~ '?' ~ legacy_context_query }}"
+                                                            href="{{ path('livelms_lti_configure_global', {'cid': course.id, 'id': tool.id}) ~ '?' ~ legacy_context_query }}"
                                                             class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-success text-success-button-text shadow-sm transition hover:opacity-90"
                                                             title="{{ 'Add'|trans }}"
                                                     >

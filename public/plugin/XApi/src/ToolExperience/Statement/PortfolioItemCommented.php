@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\PortfolioComment as PortfolioCommentActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\PortfolioItem as PortfolioItemActivity;
-use Chamilo\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Commented as CommentedVerb;
-use Chamilo\PluginBundle\XApi\ToolExperience\Verb\Replied as RepliedVerb;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\PortfolioComment as PortfolioCommentActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\PortfolioItem as PortfolioItemActivity;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Actor\User as UserActor;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Commented as CommentedVerb;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Verb\Replied as RepliedVerb;
 
 /**
  * Class PortfolioItemCommented.

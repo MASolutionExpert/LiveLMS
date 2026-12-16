@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExternalNotificationConnect\Entity;
+namespace LiveLMS\PluginBundle\ExternalNotificationConnect\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 

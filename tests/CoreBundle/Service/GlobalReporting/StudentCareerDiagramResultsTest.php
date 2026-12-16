@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\GlobalReporting;
+namespace LiveLMS\Tests\CoreBundle\Service\GlobalReporting;
 
-use Chamilo\CoreBundle\Service\GlobalReporting\StudentCareerDiagramResults;
+use LiveLMS\CoreBundle\Service\GlobalReporting\StudentCareerDiagramResults;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 

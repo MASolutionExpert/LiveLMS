@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Conference;
+namespace LiveLMS\Tests\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Service\Conference\MicrosoftTeamsJoinAuthenticationService;
-use Chamilo\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
+use LiveLMS\CoreBundle\Service\Conference\MicrosoftTeamsJoinAuthenticationService;
+use LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -129,7 +129,7 @@ final class MicrosoftTeamsJoinAuthenticationServiceTest extends TestCase
         $urlGenerator
             ->method('generate')
             ->with('teams_conference_auth_callback', [], UrlGeneratorInterface::ABSOLUTE_URL)
-            ->willReturn('https://chamilo.example/conference/teams-auth/callback')
+            ->willReturn('https://livelms.example/conference/teams-auth/callback')
         ;
 
         return new MicrosoftTeamsJoinAuthenticationService(

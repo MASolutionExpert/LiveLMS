@@ -2,7 +2,7 @@
 /* License: see /license.txt */
 // Needed in order to show the plugin title
 $strings['plugin_title'] = 'Vaizdo konferencija';
-$strings['plugin_comment'] = 'Pridėti vaizdo konferencijų kambarį Chamilo kurse naudojant BigBlueButton (BBB)';
+$strings['plugin_comment'] = 'Pridėti vaizdo konferencijų kambarį LiveLMS kurse naudojant BigBlueButton (BBB)';
 
 $strings['Videoconference'] = 'Vaizdo konferencija';
 $strings['MeetingOpened'] = 'Susitikimas atidarytas';
@@ -34,7 +34,7 @@ $strings['host_help'] = 'Tai jūsų BigBlueButton serverio pavadinimas.
 Gali būti localhost, IP adresas (pvz. http://192.168.13.54) arba domeno vardas (pvz. http://my.video.com).';
 
 $strings['salt'] = 'BigBlueButton druska';
-$strings['salt_help'] = 'Tai jūsų BigBlueButton serverio saugumo raktas, leidžiantis serveriui autentifikuoti Chamilo instaliaciją. Žiūrėkite BigBlueButton dokumentaciją, kad jį rastumėte. Pabandykite bbb-conf --salt';
+$strings['salt_help'] = 'Tai jūsų BigBlueButton serverio saugumo raktas, leidžiantis serveriui autentifikuoti LiveLMS instaliaciją. Žiūrėkite BigBlueButton dokumentaciją, kad jį rastumėte. Pabandykite bbb-conf --salt';
 
 $strings['big_blue_button_welcome_message'] = 'Sveikinimo pranešimas';
 $strings['enable_global_conference'] = 'Įjungti globalią konferenciją';

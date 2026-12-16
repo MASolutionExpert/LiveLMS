@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
@@ -12,8 +12,8 @@ use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\RequestBody;
 use ArrayObject;
-use Chamilo\CoreBundle\Controller\Api\LearningPathScormImportAction;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathScormImportProcessor;
+use LiveLMS\CoreBundle\Controller\Api\LearningPathScormImportAction;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathScormImportProcessor;
 
 #[ApiResource(
     operations: [

@@ -4,24 +4,24 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use ApiPlatform\Metadata\Get;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Service\LearningPath\ScormRuntimeManager;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathRuntimeProvider;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CToolbox;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormRuntimeManager;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathStateHelperTrait;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CToolbox;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -43,7 +43,7 @@ final class LearningPathScormContentController extends AbstractController
 
     #[Route(
         '/learning-path/scorm/{cid}/{sid}/{gid}/{lpId}/{itemId}/{path}',
-        name: 'chamilo_core_learning_path_scorm_content',
+        name: 'livelms_core_learning_path_scorm_content',
         requirements: [
             'cid' => '\d+',
             'sid' => '\d+',

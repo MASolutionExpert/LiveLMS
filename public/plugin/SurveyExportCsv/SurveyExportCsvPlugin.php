@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
 
@@ -201,7 +201,7 @@ class SurveyExportCsvPlugin extends Plugin
     private function createLinkToCourseTools()
     {
         $result = Database::getManager()
-            ->createQuery('SELECT c.id FROM Chamilo\CoreBundle\Entity\Course c')
+            ->createQuery('SELECT c.id FROM LiveLMS\CoreBundle\Entity\Course c')
             ->getResult();
 
         foreach ($result as $item) {
@@ -215,7 +215,7 @@ class SurveyExportCsvPlugin extends Plugin
     private function removeLinkToCourseTools()
     {
         Database::getManager()
-            ->createQuery('DELETE FROM Chamilo\CourseBundle\Entity\CTool t WHERE t.link LIKE :link AND t.category = :category')
+            ->createQuery('DELETE FROM LiveLMS\CourseBundle\Entity\CTool t WHERE t.link LIKE :link AND t.category = :category')
             ->execute(['link' => 'SurveyExportCsv/start.php%', 'category' => 'plugin']);
     }
 }

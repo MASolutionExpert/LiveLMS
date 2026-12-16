@@ -2,13 +2,13 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\CourseRelUser;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\CourseRelUser;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
 use Doctrine\Common\Collections\Criteria;
 use PhpOffice\PhpSpreadsheet\Cell\DataValidation;
 use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
@@ -891,7 +891,7 @@ class GradingElectronicPlugin extends Plugin
                 'extra_'.$variable => $value,
             ]);
         } catch (Throwable $exception) {
-            // Fallback below handles Chamilo 2 installations where ExtraFieldValue still expects legacy keys.
+            // Fallback below handles LiveLMS 2 installations where ExtraFieldValue still expects legacy keys.
         }
 
         if ($value === (string) $this->getExtraFieldStoredValue($itemType, $itemId, $variable)) {
@@ -1103,7 +1103,7 @@ class GradingElectronicPlugin extends Plugin
             return false;
         }
 
-        // extra_field_values has NOT NULL timestamps in Chamilo 2: without them the insert is refused.
+        // extra_field_values has NOT NULL timestamps in LiveLMS 2: without them the insert is refused.
         $now = api_get_utc_datetime();
         $timestamps = [];
         foreach (['created_at', 'updated_at'] as $timestampColumn) {

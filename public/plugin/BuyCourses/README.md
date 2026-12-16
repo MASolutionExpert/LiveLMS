@@ -1,6 +1,6 @@
 Buy Courses (course sales) plugin
 =================================
-This plugin transforms your Chamilo installation in an online shop by adding a catalogue
+This plugin transforms your LiveLMS installation in an online shop by adding a catalogue
  of courses and sessions that you have previously configured for sales.
 
 If the user is not registered or logged in, he/she will be requested to register/login
@@ -31,7 +31,7 @@ You must load the update.php script for installations that were in
 production before updating the code, as it will update the database structure to
 enable new features.
 
-Please note that updating Chamilo does *NOT* automatically update the plugins
+Please note that updating LiveLMS does *NOT* automatically update the plugins
 structure.
 
 You can find a history of changes in the [CHANGELOG.md file](../../plugin/BuyCourses/CHANGELOG.md)
@@ -40,7 +40,7 @@ Recurring services, webhooks and cron
 =====================================
 
 Stripe handles recurring card charges automatically through its own subscription
-system. Chamilo does not initiate the recurring charge from a cron job.
+system. LiveLMS does not initiate the recurring charge from a cron job.
 
 For Stripe recurring services, configure the Stripe webhook endpoint to point to:
 
@@ -56,7 +56,7 @@ The webhook must receive at least these events for service subscriptions:
 - `customer.subscription.updated`
 - `customer.subscription.deleted`
 
-When Stripe sends `invoice.paid`, Chamilo extends the service validity, updates
+When Stripe sends `invoice.paid`, LiveLMS extends the service validity, updates
 service benefits and records the recurring payment audit entry.
 `customer.subscription.updated` keeps cancellation-at-period-end, restoration,
 subscription status and the current paid period synchronized even when the change
@@ -70,7 +70,7 @@ Stripe restricted API key permissions
 If BuyCourses is configured with a Stripe restricted API key (`rk_live_...` or
 `rk_test_...`), the recurring-payment reconciliation needs **Invoices: Read**
 (`invoice_read`) permission. Without it, Stripe can still charge the customer but
-Chamilo cannot list the paid invoices needed to rebuild historical payment
+LiveLMS cannot list the paid invoices needed to rebuild historical payment
 history, calculate **Total collected**, or refresh stale recurring-service dates.
 
 In the Stripe Dashboard:
@@ -85,7 +85,7 @@ In the Stripe Dashboard:
 
 ![Enable Invoices Read on the restricted key](doc/stripe-invoices-read.png)
 
-Changing the permission does not require replacing the key in Chamilo. The same
+Changing the permission does not require replacing the key in LiveLMS. The same
 restricted key can continue to be used after its permissions are updated.
 
 A typical missing-permission error contains:
@@ -106,7 +106,7 @@ incompatible upgrades are blocked before checkout because the classic NVP profil
 cannot change its billing interval in place.
 
 As a safety fallback, configure the recurring subscription processor to run once
-per day from the Chamilo project root. This command does not charge the customer;
+per day from the LiveLMS project root. This command does not charge the customer;
 it reconciles expired or renewed BuyCourses recurring service subscriptions,
 applies course closing/hiding/reactivation rules, and previews courses eligible for
 permanent deletion. Deletion is disabled unless explicitly enabled on the command.
@@ -114,13 +114,13 @@ permanent deletion. Deletion is disabled unless explicitly enabled on the comman
 Test it first with:
 
 ```bash
-php bin/console chamilo:buycourses:process-recurring-subscriptions --env=prod --dry-run
+php bin/console livelms:buycourses:process-recurring-subscriptions --env=prod --dry-run
 ```
 
 Example daily cron entry:
 
 ```cron
-15 2 * * * cd /var/www/chamilo && /usr/bin/php bin/console chamilo:buycourses:process-recurring-subscriptions --env=prod >> var/log/buycourses-recurring.log 2>&1
+15 2 * * * cd /var/www/chamilo && /usr/bin/php bin/console livelms:buycourses:process-recurring-subscriptions --env=prod >> var/log/buycourses-recurring.log 2>&1
 ```
 
 Adjust `/var/www/chamilo` and `/usr/bin/php` to match your installation.
@@ -147,13 +147,13 @@ These periods are **sequential**, not all measured from cancellation. Canceling 
 Always preview first:
 
 ```bash
-php bin/console chamilo:buycourses:process-recurring-subscriptions --dry-run
+php bin/console livelms:buycourses:process-recurring-subscriptions --dry-run
 ```
 
 Explicitly enable deletion when configuring the scheduled job:
 
 ```bash
-php bin/console chamilo:buycourses:process-recurring-subscriptions --delete-expired --max-deletions=25
+php bin/console livelms:buycourses:process-recurring-subscriptions --delete-expired --max-deletions=25
 ```
 
 Without `--delete-expired`, the command continues to close, hide and reactivate courses but **never deletes any**. The optional `--max-deletions` accepts 1–25 (default 25). On single-URL installations, eligible hidden courses are deleted through `CourseHelper::deleteCourse()` and their subscription history is marked as deleted. Courses are skipped if another sale of the same service remains active, they are linked to a session, the course is no longer hidden, or the owner linkage is inconsistent. Auto-deletion is blocked on multi-URL installations.
@@ -164,7 +164,7 @@ Administrators can preview and execute a limited manual batch at:
 /admin/buycourses/course-lifecycle
 ```
 
-The administration page uses the Chamilo Vue shell, previews eligible/blocked/pending courses, and requires an explicit confirmation phrase and confirmation dialog before a POST execution. The POST route is guarded by the standard Chamilo same-origin CSRF listener. It deletes at most one eligible course per execution. This is a destructive operation: back up the database and course files before enabling it. Only use disposable test courses when verifying the deletion path. On deployments with multiple application nodes, schedule one cleanup worker and verify the course renewal/deletion concurrency policy before enabling deletion.
+The administration page uses the LiveLMS Vue shell, previews eligible/blocked/pending courses, and requires an explicit confirmation phrase and confirmation dialog before a POST execution. The POST route is guarded by the standard LiveLMS same-origin CSRF listener. It deletes at most one eligible course per execution. This is a destructive operation: back up the database and course files before enabling it. Only use disposable test courses when verifying the deletion path. On deployments with multiple application nodes, schedule one cleanup worker and verify the course renewal/deletion concurrency policy before enabling deletion.
 
 Design note: refunds vs. cancellations
 =======================================

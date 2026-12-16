@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/no_layout.html.twig' %}
+{% extends '@LiveLMSCore/Layout/no_layout.html.twig' %}
 
 {% block content %}
     <main class="min-h-screen bg-gray-15 px-8 py-8 text-gray-90">
@@ -19,7 +19,7 @@
             </section>
 
             {% if enabled and skill_mapping_available %}
-                {% set skill_mapping_url = path('chamilo_core_ai_course_skill_mapping', {courseId: course.id}) %}
+                {% set skill_mapping_url = path('livelms_core_ai_course_skill_mapping', {courseId: course.id}) %}
                 {% if session %}
                     {% set skill_mapping_url = skill_mapping_url ~ '?sid=' ~ session.id %}
                 {% endif %}

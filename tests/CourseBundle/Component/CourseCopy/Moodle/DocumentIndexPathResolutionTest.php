@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy\Moodle;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy\Moodle;
 
-use Chamilo\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
+use LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Builder\MoodleExport;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use stdClass;
@@ -18,17 +18,15 @@ final class DocumentIndexPathResolutionTest extends TestCase
         $export = $this->createExport();
 
         $doc = new stdClass();
-        $doc->path = 'Module 1: Finding Your Way Around Chamilo 3.0';
+        $doc->path = 'Module 1: Finding Your Way Around LiveLMS 3.0';
 
         $wrap = new stdClass();
-        $wrap->path = 'document/Module 1: Finding Your Way Around Chamilo 3.0.html';
+        $wrap->path = 'document/Module 1: Finding Your Way Around LiveLMS 3.0.html';
         $wrap->obj = $doc;
 
         $method = (new ReflectionClass($export))->getMethod('resolveDocumentIndexRawPath');
-        $method->setAccessible(true);
-
         self::assertSame(
-            'document/Module 1: Finding Your Way Around Chamilo 3.0.html',
+            'document/Module 1: Finding Your Way Around LiveLMS 3.0.html',
             $method->invoke($export, $doc, $wrap)
         );
     }
@@ -44,8 +42,6 @@ final class DocumentIndexPathResolutionTest extends TestCase
         $wrap->obj = $doc;
 
         $method = (new ReflectionClass($export))->getMethod('resolveDocumentIndexRawPath');
-        $method->setAccessible(true);
-
         self::assertSame('document/manual.pdf', $method->invoke($export, $doc, $wrap));
     }
 

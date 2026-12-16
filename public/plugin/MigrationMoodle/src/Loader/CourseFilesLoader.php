@@ -1,17 +1,17 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Loader;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Loader;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Traits\FileFinderTrait;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\LoaderInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Traits\FileFinderTrait;
 
 /**
  * Class CourseFilesLoader.
  *
- * Loader to create the files needed for Chamilo course documents coming from the files in Moodle course.
+ * Loader to create the files needed for LiveLMS course documents coming from the files in Moodle course.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Loader
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Loader
  */
 class CourseFilesLoader implements LoaderInterface
 {

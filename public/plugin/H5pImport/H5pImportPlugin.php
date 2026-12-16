@@ -3,13 +3,13 @@
 declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImport;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImportLibrary;
-use Chamilo\PluginBundle\H5pImport\Entity\H5pImportResults;
-use Chamilo\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImport;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImportLibrary;
+use LiveLMS\PluginBundle\H5pImport\Entity\H5pImportResults;
+use LiveLMS\PluginBundle\H5pImport\H5pImporter\H5pPackageTools;
 use Doctrine\DBAL\Exception;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\ORM\Tools\SchemaTool;
@@ -154,7 +154,7 @@ class H5pImportPlugin extends Plugin
     /**
      * Create only the plugin schema.
      *
-     * Course tool propagation is handled by the Chamilo 2 course-plugin flow.
+     * Course tool propagation is handled by the LiveLMS 2 course-plugin flow.
      *
      * @throws ToolsException
      * @throws Exception
@@ -321,7 +321,7 @@ class H5pImportPlugin extends Plugin
     }
 
     /**
-     * Chamilo 2 keeps no H5P content in the course directory: the packages and libraries live under the "H5pImport"
+     * LiveLMS 2 keeps no H5P content in the course directory: the packages and libraries live under the "H5pImport"
      * prefix of the plugins filesystem (H5pPackageTools), and are extracted in a workspace of the cache. Both belong to
      * the plugin alone, so both go; the files of the courses and of the other plugins are not touched.
      */

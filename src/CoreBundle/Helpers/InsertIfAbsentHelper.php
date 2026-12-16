@@ -4,12 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use DateTimeInterface;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use InvalidArgumentException;
+use Throwable;
 
 /**
  * PostgreSQL-native insert-if-absent helper backed by INSERT ... ON CONFLICT DO NOTHING.
@@ -34,12 +35,12 @@ final class InsertIfAbsentHelper
         }
 
         foreach ([$table, ...array_keys($values), ...$uniqueColumns] as $identifier) {
-            if (1 !== preg_match('/\\A[A-Za-z_][A-Za-z0-9_]*\\z/', (string) $identifier)) {
+            if (1 !== preg_match('/\A[A-Za-z_][A-Za-z0-9_]*\z/', (string) $identifier)) {
                 throw new InvalidArgumentException('Invalid SQL identifier given to insert().');
             }
         }
         foreach ($uniqueColumns as $column) {
-            if (!array_key_exists($column, $values)) {
+            if (!\array_key_exists($column, $values)) {
                 throw new InvalidArgumentException('Unique column "'.$column.'" is not part of the values.');
             }
         }
@@ -48,6 +49,7 @@ final class InsertIfAbsentHelper
         foreach ($uniqueColumns as $column) {
             if (null === $values[$column]) {
                 $hasNullKey = true;
+
                 break;
             }
         }
@@ -56,10 +58,12 @@ final class InsertIfAbsentHelper
             $select = $connection->createQueryBuilder()
                 ->select('1')
                 ->from($connection->quoteIdentifier($table))
-                ->setMaxResults(1);
+                ->setMaxResults(1)
+            ;
             foreach ($uniqueColumns as $index => $column) {
                 $select->andWhere($connection->quoteIdentifier($column).' = :u'.$index)
-                    ->setParameter('u'.$index, self::normalize($values[$column]), self::type($values[$column]));
+                    ->setParameter('u'.$index, self::normalize($values[$column]), self::type($values[$column]))
+                ;
             }
             if (false !== $select->executeQuery()->fetchOne()) {
                 return false;
@@ -78,7 +82,7 @@ final class InsertIfAbsentHelper
         }
 
         $quotedColumns = array_map($connection->quoteIdentifier(...), $columns);
-        $sql = sprintf(
+        $sql = \sprintf(
             'INSERT INTO %s (%s) VALUES (%s) ON CONFLICT DO NOTHING',
             $connection->quoteIdentifier($table),
             implode(', ', $quotedColumns),
@@ -86,9 +90,10 @@ final class InsertIfAbsentHelper
         );
 
         $savepoint = null;
+
         try {
             if ($connection->isTransactionActive()) {
-                $savepoint = 'chamilo_insert_if_absent';
+                $savepoint = 'livelms_insert_if_absent';
                 $connection->createSavepoint($savepoint);
             }
 
@@ -99,11 +104,11 @@ final class InsertIfAbsentHelper
             }
 
             return $inserted;
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             if (null !== $savepoint) {
                 try {
                     $connection->rollbackSavepoint($savepoint);
-                } catch (\Throwable) {
+                } catch (Throwable) {
                 }
             }
 
@@ -120,8 +125,8 @@ final class InsertIfAbsentHelper
     {
         return match (true) {
             null === $value => ParameterType::NULL,
-            is_int($value) => ParameterType::INTEGER,
-            is_bool($value) => ParameterType::BOOLEAN,
+            \is_int($value) => ParameterType::INTEGER,
+            \is_bool($value) => ParameterType::BOOLEAN,
             default => ParameterType::STRING,
         };
     }

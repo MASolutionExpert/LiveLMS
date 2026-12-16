@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
-use Chamilo\CoreBundle\State\Survey\SurveyInvitationProcessor;
-use Chamilo\CoreBundle\State\Survey\SurveyInvitationProvider;
+use LiveLMS\CoreBundle\State\Survey\SurveyInvitationProcessor;
+use LiveLMS\CoreBundle\State\Survey\SurveyInvitationProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;

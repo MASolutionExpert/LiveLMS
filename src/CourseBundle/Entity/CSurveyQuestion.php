@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CourseBundle\Repository\CSurveyQuestionRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CourseBundle\Repository\CSurveyQuestionRepository;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: 'c_survey_question')]

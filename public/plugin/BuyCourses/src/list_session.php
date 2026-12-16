@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Configuration script for the Buy Courses plugin sessions list.
  */
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 
 $cidReset = true;

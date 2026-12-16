@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Mcp;
+namespace LiveLMS\CoreBundle\Mcp;
 
-use Chamilo\CoreBundle\Service\Mcp\McpTicketService;
-use Chamilo\CoreBundle\Service\Ticket\TicketWorkflowService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\Mcp\McpTicketService;
+use LiveLMS\CoreBundle\Service\Ticket\TicketWorkflowService;
 use Mcp\Capability\Attribute\McpTool;
 use Mcp\Exception\ToolCallException;
 use RuntimeException;
@@ -27,7 +27,7 @@ final readonly class GetTicketTool
      */
     #[McpTool(
         name: 'get_ticket',
-        description: 'Read one support ticket on the current Chamilo portal by id, including its full message thread and attachments. Only available to administrators who manage this portal.',
+        description: 'Read one support ticket on the current LiveLMS portal by id, including its full message thread and attachments. Only available to administrators who manage this portal.',
     )]
     public function getTicket(int $ticketId): array
     {
@@ -41,7 +41,7 @@ final readonly class GetTicketTool
         } catch (AccessDeniedException|InvalidArgumentException|RuntimeException $exception) {
             throw new ToolCallException($exception->getMessage());
         } catch (Throwable $throwable) {
-            throw new ToolCallException('The ticket could not be retrieved because of an unexpected server error. Check the Chamilo log for technical details.', 0, $throwable);
+            throw new ToolCallException('The ticket could not be retrieved because of an unexpected server error. Check the LiveLMS log for technical details.', 0, $throwable);
         }
     }
 }

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Moodle\Activities;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Moodle\Activities;
 
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
 
 use function is_array;
 
@@ -262,7 +262,7 @@ class LearnpathMetaExport extends ActivityExport
     /**
      * Copies the package the learning path runs from into the archive and returns its path inside it.
      *
-     * Chamilo 2 keeps a SCORM package as an asset of the learning path, not as a course document, so a
+     * LiveLMS 2 keeps a SCORM package as an asset of the learning path, not as a course document, so a
      * package uploaded before the document copy existed, or migrated from 1.11, is only found here.
      * Without it the importing platform recreates the learning path with nothing to play.
      */

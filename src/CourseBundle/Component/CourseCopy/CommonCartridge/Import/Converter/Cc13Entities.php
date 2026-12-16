@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Converter;
 
-use Chamilo\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
+use LiveLMS\CourseBundle\Component\CourseCopy\CommonCartridge\Import\Cc1p3Convert;
 
 use const DIRECTORY_SEPARATOR;
 use const PATHINFO_EXTENSION;
@@ -25,7 +25,7 @@ class Cc13Entities extends CcEntities
 
     protected function getAllFiles(): array
     {
-        // Permissions helper returned by Chamilo can be an int or an array.
+        // Permissions helper returned by LiveLMS can be an int or an array.
         $permDirs = api_get_permissions_for_new_directories();
         $permMode = \is_int($permDirs)
             ? $permDirs

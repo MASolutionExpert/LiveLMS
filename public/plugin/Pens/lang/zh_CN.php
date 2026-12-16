@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = '支持 PENS 包交换标准。首选端点：/plugin/pens/collect。';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = '此页面显示 Chamilo 2 中 PENS 端点接收的包。';
+$strings['PensAdminIntro'] = '此页面显示 LiveLMS 2 中 PENS 端点接收的包。';
 $strings['PensBackToPlugins'] = '返回插件';
 $strings['PensNoPackages'] = '尚未接收到 PENS 包。';
 

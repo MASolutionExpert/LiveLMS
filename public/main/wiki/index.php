@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\State\Wiki\WikiLegacyRouteResolver;
-use Chamilo\CoreBundle\State\Wiki\WikiPageRenderer;
-use Chamilo\CourseBundle\Entity\CWiki;
-use Chamilo\CourseBundle\Repository\CWikiRepository;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\State\Wiki\WikiLegacyRouteResolver;
+use LiveLMS\CoreBundle\State\Wiki\WikiPageRenderer;
+use LiveLMS\CourseBundle\Entity\CWiki;
+use LiveLMS\CourseBundle\Repository\CWikiRepository;
 
 require_once __DIR__.'/../inc/global.inc.php';
 

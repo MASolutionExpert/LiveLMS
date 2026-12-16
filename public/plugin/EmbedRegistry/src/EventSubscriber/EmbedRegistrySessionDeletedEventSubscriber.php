@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\AbstractEvent;
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\SessionDeletedEvent;
-use Chamilo\PluginBundle\EmbedRegistry\Entity\Embed;
+use LiveLMS\CoreBundle\Event\AbstractEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\SessionDeletedEvent;
+use LiveLMS\PluginBundle\EmbedRegistry\Entity\Embed;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class EmbedRegistrySessionDeletedEventSubscriber implements EventSubscriberInterface

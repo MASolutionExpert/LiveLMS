@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Service\Exercise\Qti2OrderingItem;
+use LiveLMS\CoreBundle\Service\Exercise\Qti2OrderingItem;
 
 /**
  * Legacy QTI adapter for Sequence ordering (type 18).

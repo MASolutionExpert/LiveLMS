@@ -1,7 +1,7 @@
 <?php /* For licensing terms, see /license.txt */
 /**
  * Cron script to list used, but undefined, language variables
- * @package chamilo.cron
+ * @package livelms.cron
  */
 /**
  * Includes and declarations
@@ -16,7 +16,7 @@ ini_set('max_execution_time','240');
  */
 $terms = array();
 $found_img = get_img_files($path);
-// now get all terms found in all PHP files of Chamilo (this takes some time and memory)
+// now get all terms found in all PHP files of LiveLMS (this takes some time and memory)
 $unexisting_img = array();
 $l = strlen(api_get_path(SYS_PATH));
 $files = getAllPhpFiles(api_get_path(SYS_PATH), true);

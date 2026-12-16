@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\EventListener;
+namespace LiveLMS\CoreBundle\EventListener;
 
 use Sylius\Bundle\SettingsBundle\Event\SettingsEvent;
 
@@ -15,7 +15,7 @@ class SettingListener
     public function __invoke(SettingsEvent $event): void
     {
         /*$urlId = $this->container->get('request')->getSession()->get('access_url_id');
-        $url = $this->container->get('doctrine')->getRepository('Chamilo\CoreBundle\Entity\AccessUrl')->find($urlId);
+        $url = $this->container->get('doctrine')->getRepository('LiveLMS\CoreBundle\Entity\AccessUrl')->find($urlId);
         $settings = $event->getSettings();*/
 
         // $settings->setUrl($url);

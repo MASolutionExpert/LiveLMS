@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy\Resources;
+namespace LiveLMS\CourseBundle\Component\CourseCopy\Resources;
 
 /**
- * Representation of a resource in a Chamilo-course.
+ * Representation of a resource in a LiveLMS-course.
  * This is a base class of which real resource-classes (for Links,
  * Documents,...) should be derived.
  *

@@ -4,78 +4,78 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\CourseBundle\Component\CourseCopy;
 
 use AllowDynamicProperties;
-use Chamilo\CoreBundle\Entity\Asset;
-use Chamilo\CoreBundle\Entity\Course as CourseEntity;
-use Chamilo\CoreBundle\Entity\GradebookCategory;
-use Chamilo\CoreBundle\Entity\GradebookEvaluation;
-use Chamilo\CoreBundle\Entity\GradebookLink;
-use Chamilo\CoreBundle\Entity\GradeModel;
-use Chamilo\CoreBundle\Entity\Language;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\Room;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\Session as SessionEntity;
-use Chamilo\CoreBundle\Entity\Tool;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Repository\AssetRepository;
-use Chamilo\CoreBundle\Repository\CStudentPublicationRepository;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Tool\User;
-use Chamilo\CourseBundle\Entity\CAnnouncement;
-use Chamilo\CourseBundle\Entity\CAnnouncementAttachment;
-use Chamilo\CourseBundle\Entity\CAttendance;
-use Chamilo\CourseBundle\Entity\CAttendanceCalendar;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
-use Chamilo\CourseBundle\Entity\CCalendarEventAttachment;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumCategory;
-use Chamilo\CourseBundle\Entity\CForumPost;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CGlossary;
-use Chamilo\CourseBundle\Entity\CGlossaryCategory;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLinkCategory;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpCategory;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizAnswer;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizQuestionCategory;
-use Chamilo\CourseBundle\Entity\CQuizQuestionOption;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestionCategory;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CStudentPublicationAssignment;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CSurveyQuestion;
-use Chamilo\CourseBundle\Entity\CSurveyQuestionOption;
-use Chamilo\CourseBundle\Entity\CThematic;
-use Chamilo\CourseBundle\Entity\CThematicAdvance;
-use Chamilo\CourseBundle\Entity\CThematicPlan;
-use Chamilo\CourseBundle\Entity\CTool;
-use Chamilo\CourseBundle\Entity\CToolIntro;
-use Chamilo\CourseBundle\Entity\CWiki;
-use Chamilo\CourseBundle\Entity\CWikiCategory;
-use Chamilo\CourseBundle\Entity\CWikiConf;
-use Chamilo\CourseBundle\Entity\CWikiDiscuss;
-use Chamilo\CourseBundle\Repository\CGlossaryCategoryRepository;
-use Chamilo\CourseBundle\Repository\CGlossaryRepository;
-use Chamilo\CourseBundle\Repository\CLinkCategoryRepository;
-use Chamilo\CourseBundle\Repository\CLinkRepository;
-use Chamilo\CourseBundle\Repository\CWikiCategoryRepository;
-use Chamilo\CourseBundle\Repository\CWikiRepository;
+use LiveLMS\CoreBundle\Entity\Asset;
+use LiveLMS\CoreBundle\Entity\Course as CourseEntity;
+use LiveLMS\CoreBundle\Entity\GradebookCategory;
+use LiveLMS\CoreBundle\Entity\GradebookEvaluation;
+use LiveLMS\CoreBundle\Entity\GradebookLink;
+use LiveLMS\CoreBundle\Entity\GradeModel;
+use LiveLMS\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\Room;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\Session as SessionEntity;
+use LiveLMS\CoreBundle\Entity\Tool;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Repository\AssetRepository;
+use LiveLMS\CoreBundle\Repository\CStudentPublicationRepository;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Tool\User;
+use LiveLMS\CourseBundle\Entity\CAnnouncement;
+use LiveLMS\CourseBundle\Entity\CAnnouncementAttachment;
+use LiveLMS\CourseBundle\Entity\CAttendance;
+use LiveLMS\CourseBundle\Entity\CAttendanceCalendar;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
+use LiveLMS\CourseBundle\Entity\CCalendarEventAttachment;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumCategory;
+use LiveLMS\CourseBundle\Entity\CForumPost;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CGlossary;
+use LiveLMS\CourseBundle\Entity\CGlossaryCategory;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLinkCategory;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpCategory;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizAnswer;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionCategory;
+use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestionCategory;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CStudentPublicationAssignment;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
+use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
+use LiveLMS\CourseBundle\Entity\CThematic;
+use LiveLMS\CourseBundle\Entity\CThematicAdvance;
+use LiveLMS\CourseBundle\Entity\CThematicPlan;
+use LiveLMS\CourseBundle\Entity\CTool;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
+use LiveLMS\CourseBundle\Entity\CWiki;
+use LiveLMS\CourseBundle\Entity\CWikiCategory;
+use LiveLMS\CourseBundle\Entity\CWikiConf;
+use LiveLMS\CourseBundle\Entity\CWikiDiscuss;
+use LiveLMS\CourseBundle\Repository\CGlossaryCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CGlossaryRepository;
+use LiveLMS\CourseBundle\Repository\CLinkCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CLinkRepository;
+use LiveLMS\CourseBundle\Repository\CWikiCategoryRepository;
+use LiveLMS\CourseBundle\Repository\CWikiRepository;
 use CourseManager;
 use Database;
 use DateTime;
@@ -115,7 +115,7 @@ use const PHP_URL_PATH;
 /**
  * Class CourseRestorer.
  *
- * Class to restore items from a course object to a Chamilo-course
+ * Class to restore items from a course object to a LiveLMS-course
  *
  * @author Bart Mollet <bart.mollet@hogent.be>
  * @author Julio Montoya <gugli100@gmail.com> Several fixes/improvements
@@ -1373,7 +1373,7 @@ class CourseRestorer
             $resolveItemVisibility,
             &$docResources
         ): void {
-            // Chamilo ZIP exports use 'document' for regular files, while the
+            // LiveLMS ZIP exports use 'document' for regular files, while the
             // resource model uses DOCUMENT ('file') or 'html'. Accept both formats.
             $fileType = 'document' === $item->file_type ? DOCUMENT : $item->file_type;
             if (!\in_array($fileType, [DOCUMENT, 'html'], true)) {
@@ -1479,7 +1479,7 @@ class CourseRestorer
 
                 $courseDir = (string) ($courseInfo['directory'] ?? $courseInfo['code'] ?? '');
 
-                $rew = ChamiloHelper::rewriteLegacyCourseUrlsWithMap(
+                $rew = LiveLMSHelper::rewriteLegacyCourseUrlsWithMap(
                     $raw,
                     $courseDir,
                     $urlMapByRel,
@@ -1605,7 +1605,7 @@ class CourseRestorer
             }
         }
 
-        // Inspect enough of text-like payloads to classify extensionless Chamilo
+        // Inspect enough of text-like payloads to classify extensionless LiveLMS
         // documents. Some HTML pages contain a large preamble, so a 2 KiB sample
         // is not sufficient and finfo can legitimately report text/plain.
         $peek = (string) @file_get_contents($filePath, false, null, 0, 65536);
@@ -6332,7 +6332,7 @@ class CourseRestorer
             switch ($itype) {
                 case 'document':
                 case 'video':
-                    // path/identifierref is the resource iid in native Chamilo LPs.
+                    // path/identifierref is the resource iid in native LiveLMS LPs.
                     // ref may be an LP-local reference and can collide with an import
                     // bag key, so resolve the resource path before falling back to ref.
                     $rawId = ctype_digit((string) $raw) ? (int) $raw : 0;
@@ -6544,7 +6544,7 @@ class CourseRestorer
             }
 
             // The level-based logic hangs each item under the last one created a level above, so it
-            // only rebuilds the tree when items come depth-first. The Chamilo sidecar of a Moodle
+            // only rebuilds the tree when items come depth-first. The LiveLMS sidecar of a Moodle
             // export lists them by display_order, which is not depth-first: items landed under the
             // wrong chapter, in the wrong order. Whenever parent_item_id links the items, use it.
             $sourceItemIds = [];
@@ -6813,7 +6813,7 @@ class CourseRestorer
      * destination CLpItem IIDs created during restore.
      *
      * Both the level-based compatibility branch and the parent-id branch receive
-     * Chamilo sidecars containing source item IDs. Keeping the remap in one helper
+     * LiveLMS sidecars containing source item IDs. Keeping the remap in one helper
      * prevents one restore path from persisting stale prerequisite references.
      *
      * @param array<int, array<string, mixed>> $sourceItemsById
@@ -8588,7 +8588,7 @@ class CourseRestorer
                 if ($creatorId <= 0) {
                     $creatorId = (int) api_get_user_id();
                 }
-                $creatorRef = $em->getReference(\Chamilo\CoreBundle\Entity\User::class, $creatorId);
+                $creatorRef = $em->getReference(\LiveLMS\CoreBundle\Entity\User::class, $creatorId);
 
                 // Strict exists check: session-only must NOT match base (session NULL).
                 $existing = $findExistingStrict($title);
@@ -9017,7 +9017,7 @@ class CourseRestorer
         // Prefer UUID rewrite from already-restored document bag (old → new resource URLs).
         $urlMapByUuid = $this->buildRestoredDocumentUuidUrlMap($docRepo);
         if (!empty($urlMapByUuid) && str_contains($html, '/r/document/files/')) {
-            $modern = ChamiloHelper::rewriteModernResourceUrlsWithMap($html, $urlMapByUuid);
+            $modern = LiveLMSHelper::rewriteModernResourceUrlsWithMap($html, $urlMapByUuid);
             if ((int) ($modern['replaced'] ?? 0) > 0) {
                 $html = (string) ($modern['html'] ?? $html);
                 $DBG('html.rewrite.uuid', [
@@ -9048,7 +9048,7 @@ class CourseRestorer
         }
 
         try {
-            $map = ChamiloHelper::buildUrlMapForHtmlFromPackage(
+            $map = LiveLMSHelper::buildUrlMapForHtmlFromPackage(
                 $html,
                 $courseDir,
                 $srcRoot,
@@ -9072,7 +9072,7 @@ class CourseRestorer
                 'byUuid' => \count($urlMapByUuid),
             ]);
 
-            $result = ChamiloHelper::rewriteLegacyCourseUrlsWithMap(
+            $result = LiveLMSHelper::rewriteLegacyCourseUrlsWithMap(
                 $html,
                 $courseDir,
                 $byRel,

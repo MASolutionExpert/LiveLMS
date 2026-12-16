@@ -4,27 +4,27 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\Tests\CourseBundle\Component\CourseCopy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Component\CourseCopy\CourseSelectForm;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Database;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Component\CourseCopy\CourseSelectForm;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use ReflectionMethod;
 
 /**
- * A course backup (also one made by Chamilo 1.x) names its documents by path ("/folder/file.ext"). When the
+ * A course backup (also one made by LiveLMS 1.x) names its documents by path ("/folder/file.ext"). When the
  * selection of the restore form is posted by path, CourseSelectForm turns every path into the id of the document of
  * THIS course: the documents are resource nodes now, the path is the chain of node titles. The old query read the
  * columns c_document.c_id/path/id, which do not exist any more.
  */
 class CourseSelectFormDocumentPathTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     protected function setUp(): void
     {

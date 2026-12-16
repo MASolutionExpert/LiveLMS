@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Installer;
+namespace LiveLMS\Tests\CoreBundle\Installer;
 
-use Chamilo\CoreBundle\Installer\MigrationHistoryAlreadyRecordedException;
-use Chamilo\CoreBundle\Installer\MigrationHistoryRecorder;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
 use Doctrine\DBAL\Schema\Schema;
@@ -20,12 +18,14 @@ use Doctrine\Migrations\Metadata\Storage\MetadataStorage;
 use Doctrine\Migrations\MigrationsRepository;
 use Doctrine\Migrations\Version\ExecutionResult;
 use Doctrine\Migrations\Version\Version;
+use LiveLMS\CoreBundle\Installer\MigrationHistoryAlreadyRecordedException;
+use LiveLMS\CoreBundle\Installer\MigrationHistoryRecorder;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 
 final class MigrationHistoryRecorderTest extends TestCase
 {
-    private const BASELINE = 'Chamilo\\CoreBundle\\Migrations\\Schema\\V310\\Version20261216000000';
+    private const BASELINE = 'LiveLMS\CoreBundle\Migrations\Schema\V310\Version20261216000000';
 
     public function testCurrentPostgreSqlSchemaCanRecordExactlyOneBaseline(): void
     {

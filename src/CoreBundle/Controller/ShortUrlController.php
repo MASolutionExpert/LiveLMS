@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Service\ShortUrlService;
+use LiveLMS\CoreBundle\Service\ShortUrlService;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +18,7 @@ final readonly class ShortUrlController
         private ShortUrlService $service
     ) {}
 
-    #[Route('/s/{code}', name: 'chamilo_short_url_redirect', requirements: ['code' => '[a-f0-9]{32}'], methods: ['GET', 'HEAD'])]
+    #[Route('/s/{code}', name: 'livelms_short_url_redirect', requirements: ['code' => '[a-f0-9]{32}'], methods: ['GET', 'HEAD'])]
     public function __invoke(string $code, Request $request): Response
     {
         $target = $this->service->resolve($code, $request);

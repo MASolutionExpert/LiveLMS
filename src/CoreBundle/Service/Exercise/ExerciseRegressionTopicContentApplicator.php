@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Exercise;
+namespace LiveLMS\CoreBundle\Service\Exercise;
 
-use Chamilo\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseQuestionEditor;
 
 use const ENT_QUOTES;
 use const ENT_SUBSTITUTE;

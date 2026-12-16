@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Обиколка';
-$strings['plugin_comment'] = 'Този плъгин показва на хората как да използват вашия Chamilo LMS. Трябва да активирате една област (напр. "header-right"), за да се покаже бутона, който позволява стартиране на обиколката.';
+$strings['plugin_comment'] = 'Този плъгин показва на хората как да използват вашия LiveLMS LMS. Трябва да активирате една област (напр. "header-right"), за да се покаже бутона, който позволява стартиране на обиколката.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Покажи обиколката';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Започни обиколката';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Добре дошли в <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Добре дошли в <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Лента с менюто с връзки към основните секции на портала';
 $strings['TheRightPanelStep'] = 'Бочен панел';
 $strings['TheUserImageBlock'] = 'Вашата профилна снимка';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'За да активирате панелите на таблото, първо трябва да активирате възможните панели в секцията за администрация за плъгини, след което се върнете тук и изберете кои панели *вие* искате да виждате на вашето табло';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Административният панел ви позволява да управлявате всички ресурси в вашия Chamilo портал';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Административният панел ви позволява да управлявате всички ресурси в вашия LiveLMS портал';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Блокът Потребители ви позволява да управлявате всичко, свързано с потребителите.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Блокът Курсове ви дава достъп до създаване, редактиране на курсове и др. Други блокове са посветени на специфични употреби.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Този блок дава достъп 
 $strings['tour_admin_security_title'] = 'Сигурност';
 $strings['tour_admin_security_content'] = 'Използвайте тази област, за да прегледате опитите за вход, отчети, свързани със сигурността, и допълнителни инструменти за сигурност, налични на платформата.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Този блок предоставя официални справки на Chamilo, потребителски ръководства, форуми, ресурси за инсталация и връзки към доставчици на услуги и информация за проекта.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Този блок предоставя официални справки на LiveLMS, потребителски ръководства, форуми, ресурси за инсталация и връзки към доставчици на услуги и информация за проекта.';
 
 $strings['tour_admin_health_check_title'] = 'Проверка на здравето';
 $strings['tour_admin_health_check_content'] = 'Тази област ви помага да прегледате техническото здраве на платформата чрез изброяване на проверки на средата, записваеми пътища и важни предупреждения за инсталация.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Проверка на версия
 $strings['tour_admin_version_check_content'] = 'Използвайте този блок, за да регистрирате портала си и да активирате функции за проверка на версията и опции за публично изброяване на платформата.';
 
 $strings['tour_admin_professional_support_title'] = 'Професионална поддръжка';
-$strings['tour_admin_professional_support_content'] = 'Този блок обяснява как да се свържете с официалните доставчици на Chamilo за консултации, хостинг, обучение и поддръжка за персонализирана разработка.';
+$strings['tour_admin_professional_support_content'] = 'Този блок обяснява как да се свържете с официалните доставчици на LiveLMS за консултации, хостинг, обучение и поддръжка за персонализирана разработка.';
 
-$strings['tour_admin_news_title'] = 'Новини от Chamilo';
-$strings['tour_admin_news_content'] = 'Тази секция показва последни новини и съобщения от проекта Chamilo.';
+$strings['tour_admin_news_title'] = 'Новини от LiveLMS';
+$strings['tour_admin_news_content'] = 'Тази секция показва последни новини и съобщения от проекта LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Лого на платформата';
 $strings['tour_home_topbar_logo_content'] = 'Това лого ви връща към началната страница на платформата.';

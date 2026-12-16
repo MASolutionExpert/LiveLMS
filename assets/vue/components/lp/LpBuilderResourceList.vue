@@ -54,7 +54,7 @@ function startDrag(event, item) {
   }
 
   event.dataTransfer.effectAllowed = "copy"
-  event.dataTransfer.setData("application/x-chamilo-lp-resource", JSON.stringify(item))
+  event.dataTransfer.setData("application/x-livelms-lp-resource", JSON.stringify(item))
 }
 
 function addItem(item) {

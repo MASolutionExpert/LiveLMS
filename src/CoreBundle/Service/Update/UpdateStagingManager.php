@@ -4,11 +4,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Update;
+namespace LiveLMS\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateStagingResult;
 use FilesystemIterator;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateStagingResult;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -61,7 +61,7 @@ final readonly class UpdateStagingManager
             $applicationPath = $this->resolveApplicationPath($stagingDirectory);
             $details['application_path'] = $applicationPath;
 
-            $this->validateChamiloPackageStructure($applicationPath, $checks);
+            $this->validateLiveLMSPackageStructure($applicationPath, $checks);
 
             $packageMetadata = $this->packageRemovalManifest->load($applicationPath);
             $details['package_metadata'] = $packageMetadata;
@@ -156,13 +156,13 @@ final readonly class UpdateStagingManager
             }
         }
 
-        throw new RuntimeException($this->translator->trans('Unable to locate Chamilo application root in staged package.'));
+        throw new RuntimeException($this->translator->trans('Unable to locate LiveLMS application root in staged package.'));
     }
 
     /**
      * @param array<int, array{key: string, status: string, message: string, details?: array<string, mixed>}> $checks
      */
-    private function validateChamiloPackageStructure(string $applicationPath, array &$checks): void
+    private function validateLiveLMSPackageStructure(string $applicationPath, array &$checks): void
     {
         $requiredEntries = [
             'composer.json' => 'file',
@@ -175,11 +175,11 @@ final readonly class UpdateStagingManager
             $valid = 'file' === $type ? is_file($path) : is_dir($path);
 
             if (!$valid) {
-                throw new RuntimeException(\sprintf($this->translator->trans('Staged package is missing required Chamilo entry: %s'), $entry));
+                throw new RuntimeException(\sprintf($this->translator->trans('Staged package is missing required LiveLMS entry: %s'), $entry));
             }
         }
 
-        $this->addCheck($checks, 'package_structure', 'passed', $this->translator->trans('Staged package contains the expected Chamilo structure.'), [
+        $this->addCheck($checks, 'package_structure', 'passed', $this->translator->trans('Staged package contains the expected LiveLMS structure.'), [
             'application_path' => $applicationPath,
             'required_entries' => array_keys($requiredEntries),
         ]);

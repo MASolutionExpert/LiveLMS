@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 /**
- * Prevents search engines from indexing dynamic Chamilo pages while the plugin
+ * Prevents search engines from indexing dynamic LiveLMS pages while the plugin
  * is active for the current access URL.
  */
 class NoSearchIndex extends Plugin
@@ -14,7 +14,7 @@ class NoSearchIndex extends Plugin
     {
         parent::__construct(
             '0.2',
-            'Chamilo',
+            'LiveLMS',
             []
         );
     }

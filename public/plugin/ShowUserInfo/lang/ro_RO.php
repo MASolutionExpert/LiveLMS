@@ -5,4 +5,4 @@ $strings['plugin_comment'] = 'Afișează un mesaj de bun venit cu numele utiliza
 $strings['UserInformation'] = 'Informații utilizator';
 $strings['SignedInAs'] = 'Conectat la platformă';
 $strings['WelcomeUserX'] = 'Bine ai venit, %s';
-$strings['WelcomeToChamiloUserX'] = 'Bine ați venit la Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Bine ați venit la LiveLMS %s!';

@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Component\Exercise\FinalExamAccessRule;
-use Chamilo\CoreBundle\Enums\ActionIcon;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Component\Exercise\FinalExamAccessRule;
+use LiveLMS\CoreBundle\Enums\ActionIcon;
+use LiveLMS\CoreBundle\Framework\Container;
 
 /**
  * Exercise preview.
@@ -160,7 +160,7 @@ if (!in_array($origin, ['learnpath', 'embeddable', 'mobileapp'], true)) {
 
     if ($useBlankExerciseLayout) {
         ob_start();
-        Display::$legacyTemplate = '@ChamiloCore/Layout/blank.html.twig';
+        Display::$legacyTemplate = '@LiveLMSCore/Layout/blank.html.twig';
     } else {
         Display::display_reduced_header();
     }

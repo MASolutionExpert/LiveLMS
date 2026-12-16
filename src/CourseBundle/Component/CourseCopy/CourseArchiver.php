@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Component\CourseCopy;
+namespace LiveLMS\CourseBundle\Component\CourseCopy;
 
 use __PHP_Incomplete_Class;
-use Chamilo\CoreBundle\Helpers\DateTimeHelper;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Asset;
-use Chamilo\CourseBundle\Component\CourseCopy\Resources\Document;
+use LiveLMS\CoreBundle\Helpers\DateTimeHelper;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Asset;
+use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document;
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -605,7 +605,7 @@ class CourseArchiver
         }
 
         // Publish only a successfully closed archive. Preserve any existing backup on failure.
-        $temporaryPath = tempnam(\dirname($zipFilePath), 'chamilo_zip_');
+        $temporaryPath = tempnam(\dirname($zipFilePath), 'livelms_zip_');
         if (false === $temporaryPath) {
             throw new RuntimeException('Cannot create temporary backup archive.');
         }
@@ -834,34 +834,34 @@ class CourseArchiver
     private static function registerLegacyAliases(): void
     {
         $aliases = [
-            'Chamilo\CourseBundle\Component\CourseCopy\Course' => 'Course',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Announcement' => 'Announcement',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Attendance' => 'Attendance',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\CalendarEvent' => 'CalendarEvent',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseCopyLearnpath' => 'CourseCopyLearnpath',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseCopyTestCategory' => 'CourseCopyTestCategory',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseDescription' => 'CourseDescription',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\CourseSession' => 'CourseSession',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Document' => 'Document',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Forum' => 'Forum',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\ForumCategory' => 'ForumCategory',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\ForumPost' => 'ForumPost',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\ForumTopic' => 'ForumTopic',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Glossary' => 'Glossary',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\GradeBookBackup' => 'GradeBookBackup',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Link' => 'Link',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\LinkCategory' => 'LinkCategory',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Quiz' => 'Quiz',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\QuizQuestion' => 'QuizQuestion',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\QuizQuestionOption' => 'QuizQuestionOption',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\ScormDocument' => 'ScormDocument',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Survey' => 'Survey',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\SurveyInvitation' => 'SurveyInvitation',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\SurveyQuestion' => 'SurveyQuestion',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Thematic' => 'Thematic',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\ToolIntro' => 'ToolIntro',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Wiki' => 'Wiki',
-            'Chamilo\CourseBundle\Component\CourseCopy\Resources\Work' => 'Work',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Course' => 'Course',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Announcement' => 'Announcement',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Attendance' => 'Attendance',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\CalendarEvent' => 'CalendarEvent',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseCopyLearnpath' => 'CourseCopyLearnpath',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseCopyTestCategory' => 'CourseCopyTestCategory',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseDescription' => 'CourseDescription',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\CourseSession' => 'CourseSession',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document' => 'Document',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Forum' => 'Forum',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\ForumCategory' => 'ForumCategory',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\ForumPost' => 'ForumPost',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\ForumTopic' => 'ForumTopic',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Glossary' => 'Glossary',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\GradeBookBackup' => 'GradeBookBackup',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Link' => 'Link',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\LinkCategory' => 'LinkCategory',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Quiz' => 'Quiz',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\QuizQuestion' => 'QuizQuestion',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\QuizQuestionOption' => 'QuizQuestionOption',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\ScormDocument' => 'ScormDocument',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Survey' => 'Survey',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\SurveyInvitation' => 'SurveyInvitation',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\SurveyQuestion' => 'SurveyQuestion',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Thematic' => 'Thematic',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\ToolIntro' => 'ToolIntro',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Wiki' => 'Wiki',
+            'LiveLMS\CourseBundle\Component\CourseCopy\Resources\Work' => 'Work',
         ];
 
         foreach ($aliases as $fqcn => $alias) {

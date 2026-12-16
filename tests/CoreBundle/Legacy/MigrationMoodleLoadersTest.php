@@ -4,32 +4,32 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use Chamilo\CourseBundle\Entity\CQuizRelQuestion;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\CourseBundle\Repository\CQuizQuestionRepository;
-use Chamilo\CourseBundle\Repository\CQuizRepository;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
+use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 
 /**
- * The Chamilo side of the MigrationMoodle plugin loaders and scripts that read or write the learning path tables.
+ * The LiveLMS side of the MigrationMoodle plugin loaders and scripts that read or write the learning path tables.
  *
  * Those queries used c_id columns that c_lp, c_lp_item, c_lp_item_view, c_tool_intro and c_quiz_rel_question no longer
  * have (the course is reached through the resource node link of the learning path or the course of the learning path
@@ -38,7 +38,7 @@ use ReflectionClass;
  */
 final class MigrationMoodleLoadersTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Course $course;
     private User $user;
@@ -76,7 +76,7 @@ final class MigrationMoodleLoadersTest extends AbstractApiTest
 
     private function loader(string $class): object
     {
-        $class = 'Chamilo\PluginBundle\MigrationMoodle\Loader\\'.$class;
+        $class = 'LiveLMS\PluginBundle\MigrationMoodle\Loader\\'.$class;
 
         return new $class();
     }
@@ -537,7 +537,6 @@ final class MigrationMoodleLoadersTest extends AbstractApiTest
         $session = $this->createSession('same title');
         $loader = $this->loader('UserSessionLoader');
         $property = (new ReflectionClass($loader))->getProperty('loadMode');
-        $property->setAccessible(true);
         $property->setValue($loader, 'reuse');
 
         $returned = $loader->load(['name' => 'same title', 'course_ids' => [1], 'user_id' => $this->user->getId()]);
@@ -565,8 +564,6 @@ final class MigrationMoodleLoadersTest extends AbstractApiTest
 
         $script = new $class();
         $method = (new ReflectionClass($script))->getMethod('countCompletedItems');
-        $method->setAccessible(true);
-
         $this->assertSame(
             $expectedForThisLp,
             (int) $method->invoke($script, $this->user->getId(), $lp->getIid(), $this->course->getId())
@@ -585,7 +582,7 @@ final class MigrationMoodleLoadersTest extends AbstractApiTest
 
     public static function progressScripts(): array
     {
-        $ns = 'Chamilo\PluginBundle\MigrationMoodle\Script\\';
+        $ns = 'LiveLMS\PluginBundle\MigrationMoodle\Script\\';
 
         // Both only count the lp type they migrate: a type 1 learning path for the first, a SCORM for the second.
         return [

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Parser;
+namespace LiveLMS\PluginBundle\XApi\Parser;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\XApiToolLaunch;
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\XApiToolLaunch;
+use LiveLMS\CoreBundle\Framework\Container;
 use Exception;
 
 /**
@@ -67,7 +67,7 @@ abstract class PackageParser
     }
 
     /**
-     * Resolve a package-relative URL to a browser-accessible URL in Chamilo 2.
+     * Resolve a package-relative URL to a browser-accessible URL in LiveLMS 2.
      *
      * Supported cases:
      * - absolute URLs: returned as-is

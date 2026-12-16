@@ -1,4 +1,4 @@
-{% extends '@ChamiloCore/Layout/layout_one_col.html.twig' %}
+{% extends '@LiveLMSCore/Layout/layout_one_col.html.twig' %}
 
 {% block content %}
     <section>
@@ -13,7 +13,7 @@
 
                 <div class="flex items-center gap-3">
                     <a
-                            href="{{ url('chamilo_lti_admin_add') }}"
+                            href="{{ url('livelms_lti_admin_add') }}"
                             class="inline-flex items-center justify-center gap-2 rounded-xl bg-success px-5 py-3 text-body-2 font-semibold text-success-button-text shadow-xl transition hover:opacity-90"
                     >
                         <span class="fa fa-plus fa-fw" aria-hidden="true"></span>
@@ -74,14 +74,14 @@
 
                                 <div class="flex flex-wrap items-center gap-2 lg:justify-end">
                                     <a
-                                            href="{{ url('chamilo_lti_admin_edit', {'toolId': tool.id}) }}"
+                                            href="{{ url('livelms_lti_admin_edit', {'toolId': tool.id}) }}"
                                             class="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2 text-body-2 font-semibold text-primary-button-text shadow-sm transition hover:opacity-90"
                                     >
                                         {{ 'Edit'|trans }}
                                     </a>
 
                                     <a
-                                            href="{{ url('chamilo_lti_admin_delete', {'toolId': tool.id}) }}"
+                                            href="{{ url('livelms_lti_admin_delete', {'toolId': tool.id}) }}"
                                             class="inline-flex items-center justify-center rounded-xl bg-danger px-4 py-2 text-body-2 font-semibold text-danger-button-text shadow-sm transition hover:opacity-90"
                                     >
                                         {{ 'Delete'|trans }}

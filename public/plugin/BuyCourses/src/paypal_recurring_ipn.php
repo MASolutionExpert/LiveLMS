@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For license terms, see /license.txt */
 
-use Chamilo\CoreBundle\Service\BuyCoursesPayPalIpnValidation;
+use LiveLMS\CoreBundle\Service\BuyCoursesPayPalIpnValidation;
 
 /**
  * PayPal IPN endpoint for BuyCourses recurring service payments.

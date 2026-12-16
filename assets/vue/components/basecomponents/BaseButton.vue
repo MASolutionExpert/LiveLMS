@@ -30,7 +30,7 @@
       <span
         v-else-if="icon && iconPosition !== 'right'"
         class="p-button-icon"
-        :class="chamiloIconToClass[icon]"
+        :class="livelmsIconToClass[icon]"
       />
       <span
         v-if="!onlyIcon"
@@ -50,7 +50,7 @@
       <span
         v-else-if="icon && iconPosition === 'right'"
         class="p-button-icon p-button-icon-right"
-        :class="chamiloIconToClass[icon]"
+        :class="livelmsIconToClass[icon]"
       />
     </BaseAppLink>
   </Button>
@@ -58,7 +58,7 @@
     v-else
     :aria-label="onlyIcon ? label : undefined"
     :disabled="disabled || isLoading"
-    :icon="chamiloIconToClass[icon]"
+    :icon="livelmsIconToClass[icon]"
     :icon-pos="iconPosition"
     :label="onlyIcon ? undefined : label"
     :loading="isLoading"
@@ -91,7 +91,7 @@
 <script setup>
 import Button from "primevue/button"
 import { computed, useAttrs } from "vue"
-import { chamiloIconToClass } from "./ChamiloIcons"
+import { livelmsIconToClass } from "./LiveLMSIcons"
 import { buttonTypeValidator, iconValidator, sizeValidator } from "./validators"
 import BaseAppLink from "./BaseAppLink.vue"
 import BaseIcon from "./BaseIcon.vue"
@@ -181,7 +181,7 @@ const props = defineProps({
 
 defineEmits(["click"])
 
-const hasIconBadge = computed(() => Boolean(chamiloIconToClass[props.icon] && chamiloIconToClass[props.badgeIcon]))
+const hasIconBadge = computed(() => Boolean(livelmsIconToClass[props.icon] && livelmsIconToClass[props.badgeIcon]))
 
 const primeSeverityProperty = computed(() => {
   const type = props.type.replace("-text", "")

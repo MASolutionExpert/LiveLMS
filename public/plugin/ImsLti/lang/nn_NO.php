@@ -1,7 +1,7 @@
 <?php
 /* For license terms, see /license.txt */
 $strings['plugin_title'] = 'IMS/LTI-klient';
-$strings['plugin_comment'] = 'Legg til støtte for IMS/LTI-aktivitetar-integrasjon, der Chamilo fungerer som ein IMS/LTI-klient';
+$strings['plugin_comment'] = 'Legg til støtte for IMS/LTI-aktivitetar-integrasjon, der LiveLMS fungerer som ein IMS/LTI-klient';
 $strings['enabled'] = 'Aktivert';
 $strings['client_id'] = 'Klient-ID';
 $strings['client_id_help'] = 'Klient-ID som skal brukast for verktøy som standard. Du kan tilpasse klient_id for kvart verktøy.';
@@ -77,7 +77,7 @@ $strings['BaseToolsCanBeAddedInSessionsOnly'] = 'Baseverktøy kan berre leggjast
 $strings['ChangesWillApplyToAllAssignedCourses'] = 'Endringar vil gelde for alle tildeelte kurs';
 $strings['NoData'] = 'Ingen data';
 $strings['LinkTarget'] = 'Lenkemål';
-$strings['WarningLaunchUrl'] = 'For LTI 1.3 kan lanserings-URL fullførast seinare etter registrering av Chamilo i ekstern leverandør. For LTI 1.0 / 1.1 er lanserings-URL framleis påkrævd.';
+$strings['WarningLaunchUrl'] = 'For LTI 1.3 kan lanserings-URL fullførast seinare etter registrering av LiveLMS i ekstern leverandør. For LTI 1.0 / 1.1 er lanserings-URL framleis påkrævd.';
 $strings['Tool'] = 'Verktøy';
 $strings['SelectCoursesForExternalTool'] = 'Vel ein eller fleire kurs for å legge til dette eksterne verktøyet.';
 $strings['ExternalToolWithoutResourceNode'] = 'Det eksterne verktøyet har enno ikkje ein ressursnode.';

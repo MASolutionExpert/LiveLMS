@@ -8,8 +8,8 @@
  * @author Julio Montoya <gugli100@gmail.com>
  */
 
-use Chamilo\CoreBundle\Entity\UserRelUser;
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';

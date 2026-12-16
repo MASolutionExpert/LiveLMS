@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Zaměřeno na cvičení';
-$strings['plugin_comment'] = 'Zobrazit zprávu pro návrat k cvičení, když uživatel opustí okno/záložku Chamilo.';
+$strings['plugin_comment'] = 'Zobrazit zprávu pro návrat k cvičení, když uživatel opustí okno/záložku LiveLMS.';
 
 $strings['tool_enable'] = 'Povolit nástroj';
 $strings['enable_time_limit'] = 'Povolit časový limit';

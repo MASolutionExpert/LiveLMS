@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\ApiResource\CourseCopy;
+namespace LiveLMS\CoreBundle\ApiResource\CourseCopy;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
-use Chamilo\CoreBundle\State\CourseCopy\CourseCopyProcessor;
+use LiveLMS\CoreBundle\State\CourseCopy\CourseCopyProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 /**

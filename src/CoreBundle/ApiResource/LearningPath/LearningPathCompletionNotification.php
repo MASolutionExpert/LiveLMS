@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathCompletionNotificationProcessor;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathCompletionNotificationProvider;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathCompletionNotificationProcessor;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathCompletionNotificationProvider;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Attribute\Groups;
 

@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Repository\TrackEAttemptRepository;
-use Chamilo\PluginBundle\ExerciseFocused\Entity\Log as FocusedLog;
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository as FocusedLogRepository;
-use Chamilo\PluginBundle\ExerciseMonitoring\Entity\Log as MonitoringLog;
-use Chamilo\PluginBundle\ExerciseMonitoring\Repository\LogRepository as MonitoringLogRepository;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\TrackEAttemptRepository;
+use LiveLMS\PluginBundle\ExerciseFocused\Entity\Log as FocusedLog;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository as FocusedLogRepository;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Entity\Log as MonitoringLog;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Repository\LogRepository as MonitoringLogRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';

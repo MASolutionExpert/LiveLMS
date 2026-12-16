@@ -1,6 +1,6 @@
 parameters:
     env(DATABASE_SERVER_VERSION): '18'
-    chamilo.dbname_suffix: ''
+    livelms.dbname_suffix: ''
 
 doctrine:
     dbal:
@@ -16,9 +16,9 @@ doctrine:
         mapping_types:
             citext: citext
         types:
-            citext: Chamilo\CoreBundle\Doctrine\Type\CitextType
-            json: Chamilo\CoreBundle\Doctrine\Type\PostgreSqlJsonbType
-            json_array: Chamilo\CoreBundle\Doctrine\Type\PostgreSqlJsonbType
+            citext: LiveLMS\CoreBundle\Doctrine\Type\CitextType
+            json: LiveLMS\CoreBundle\Doctrine\Type\PostgreSqlJsonbType
+            json_array: LiveLMS\CoreBundle\Doctrine\Type\PostgreSqlJsonbType
             uuid: Symfony\Bridge\Doctrine\Types\UuidType
             datetime: SimPod\DoctrineUtcDateTime\UTCDateTimeType
             datetimetz: SimPod\DoctrineUtcDateTime\UTCDateTimeType
@@ -27,7 +27,7 @@ doctrine:
     orm:
         dql:
             string_functions:
-                JSONB_TEXT: Chamilo\CoreBundle\Doctrine\Dql\JsonbText
+                JSONB_TEXT: LiveLMS\CoreBundle\Doctrine\Dql\JsonbText
         auto_generate_proxy_classes: true
         enable_lazy_ghost_objects: true
         report_fields_where_declared: true
@@ -44,24 +44,24 @@ doctrine:
             type: pool
             pool: doctrine.result_cache_pool
         mappings:
-            chamilo_core:
+            livelms_core:
                 type: attribute
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/CoreBundle/Entity'
-                prefix: 'Chamilo\CoreBundle\Entity'
-                alias: ChamiloCoreBundle
-            chamilo_course:
+                prefix: 'LiveLMS\CoreBundle\Entity'
+                alias: LiveLMSCoreBundle
+            livelms_course:
                 type: attribute
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/CourseBundle/Entity'
-                prefix: 'Chamilo\CourseBundle\Entity'
-                alias: ChamiloCourseBundle
-            chamilo_lti:
+                prefix: 'LiveLMS\CourseBundle\Entity'
+                alias: LiveLMSCourseBundle
+            livelms_lti:
                 type: attribute
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/LtiBundle/Entity'
-                prefix: 'Chamilo\LtiBundle\Entity'
-                alias: ChamiloLtiBundle
+                prefix: 'LiveLMS\LtiBundle\Entity'
+                alias: LiveLMSLtiBundle
             gedmo_translatable:
                 type: attribute
                 prefix: Gedmo\Translatable\Entity
@@ -93,16 +93,16 @@ doctrine:
                 enabled: true
             # Hides deleted courses (course.deleted_at set) from ORM queries; see DeletedCourseFilter.
             deleted_course:
-                class: Chamilo\CoreBundle\Doctrine\Filter\DeletedCourseFilter
+                class: LiveLMS\CoreBundle\Doctrine\Filter\DeletedCourseFilter
                 enabled: true
 
 when@test:
     parameters:
         # "TEST_TOKEN" is typically set by ParaTest
-        chamilo.dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+        livelms.dbname_suffix: '_test%env(default::TEST_TOKEN)%'
     doctrine:
         dbal:
-            dbname_suffix: '%chamilo.dbname_suffix%'
+            dbname_suffix: '%livelms.dbname_suffix%'
             # dama/doctrine-test-bundle >=8 wraps each test in a nested transaction via savepoints
             use_savepoints: true
 

@@ -959,7 +959,7 @@ const { showErrorNotification } = useNotification()
  * rows on the first page and their average height (px). Keeps the skeleton in the shape of what replaces it.
  */
 const SECTION_SKELETONS = {
-  chamilo: { panel: false, columns: [7, 7, 25, 7, 9, 45], rows: 7, rowHeight: 48 },
+  livelms: { panel: false, columns: [7, 7, 25, 7, 9, 45], rows: 7, rowHeight: 48 },
   php: { panel: true, columns: [7, 9, 16, 7, 9, 52], rows: 20, rowHeight: 52.4 },
   database: { panel: true, columns: [12, 14, 20, 16, 15, 23], rows: 4, rowHeight: 45 },
   webserver: { panel: true, columns: [7, 7, 26, 27, 9, 24], rows: 9, rowHeight: 60.4 },
@@ -969,10 +969,10 @@ const SECTION_SKELETONS = {
 
 /**
  * The fixed sections of the page, so the tabs and the description render before the data does. The server accepts
- * the same keys (SystemStatusController::SECTIONS) and falls back to "chamilo" for any other.
+ * the same keys (SystemStatusController::SECTIONS) and falls back to "livelms" for any other.
  */
 const SECTIONS = [
-  { key: "chamilo", label: "Chamilo", info: "State of Chamilo requirements", icon: "mdi-cog-outline" },
+  { key: "livelms", label: "LiveLMS", info: "State of LiveLMS requirements", icon: "mdi-cog-outline" },
   { key: "php", label: "PHP", info: "State of PHP settings on the server", icon: "mdi-language-php" },
   { key: "database", label: "Database", info: "Database server configuration and metadata", icon: "mdi-database" },
   { key: "webserver", label: "Web server", info: "Information about your webserver configuration", icon: "mdi-server" },
@@ -1020,11 +1020,11 @@ const wsAutoRefresh = ref(false)
 const wsExpanded = ref(false)
 let wsRefreshTimer = null
 
-/** Section in the URL, with the same "chamilo" fallback the server applies to an unknown key. */
+/** Section in the URL, with the same "livelms" fallback the server applies to an unknown key. */
 const currentSection = computed(() => {
   const key = route.query.section
 
-  return SECTIONS.some((s) => s.key === key) ? key : "chamilo"
+  return SECTIONS.some((s) => s.key === key) ? key : "livelms"
 })
 
 /** One route tab per section; the section lives in the query, so tabs keep the URL shareable. */
@@ -1512,7 +1512,7 @@ function cacheStatusLabel(block) {
 /**
  * Inline styles for the bar fill.
  *
- * Chamilo's Tailwind config replaces the default color palette, so classes like
+ * LiveLMS's Tailwind config replaces the default color palette, so classes like
  * bg-green-500 do not exist. Dynamic :class utilities can also miss the
  * stylesheet when only generated for statically scanned tokens. RGB CSS
  * variables from the active theme always resolve.
@@ -1871,7 +1871,7 @@ async function loadSection(sectionKey) {
 
   try {
     const data = await baseService.get("/admin/system-status-data", {
-      section: sectionKey || "chamilo",
+      section: sectionKey || "livelms",
     })
 
     rowType.value = data.rowType || "generic"
@@ -1901,7 +1901,7 @@ async function loadSection(sectionKey) {
 watch(
   () => route.query.section,
   (section) => {
-    loadSection(typeof section === "string" ? section : "chamilo")
+    loadSection(typeof section === "string" ? section : "livelms")
   },
   { immediate: true },
 )

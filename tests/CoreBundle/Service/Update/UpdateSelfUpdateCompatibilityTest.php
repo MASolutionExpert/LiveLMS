@@ -4,23 +4,23 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Update;
+namespace LiveLMS\Tests\CoreBundle\Service\Update;
 
-use Chamilo\CoreBundle\Controller\Admin\SystemUpdateController;
-use Chamilo\CoreBundle\Service\Update\Dto\UpdateManifest;
-use Chamilo\CoreBundle\Service\Update\UpdateApplyPlanner;
-use Chamilo\CoreBundle\Service\Update\UpdateArchiveInspector;
-use Chamilo\CoreBundle\Service\Update\UpdateAvailabilityChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateFileApplier;
-use Chamilo\CoreBundle\Service\Update\UpdateManifestClient;
-use Chamilo\CoreBundle\Service\Update\UpdateMigrationSafetyChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateOperationLogger;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageDownloader;
-use Chamilo\CoreBundle\Service\Update\UpdatePackageRemovalManifest;
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyChecker;
-use Chamilo\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
-use Chamilo\CoreBundle\Service\Update\UpdatePreflightChecker;
-use Chamilo\CoreBundle\Service\Update\UpdateStagingManager;
+use LiveLMS\CoreBundle\Controller\Admin\SystemUpdateController;
+use LiveLMS\CoreBundle\Service\Update\Dto\UpdateManifest;
+use LiveLMS\CoreBundle\Service\Update\UpdateApplyPlanner;
+use LiveLMS\CoreBundle\Service\Update\UpdateArchiveInspector;
+use LiveLMS\CoreBundle\Service\Update\UpdateAvailabilityChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateFileApplier;
+use LiveLMS\CoreBundle\Service\Update\UpdateManifestClient;
+use LiveLMS\CoreBundle\Service\Update\UpdateMigrationSafetyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateOperationLogger;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageDownloader;
+use LiveLMS\CoreBundle\Service\Update\UpdatePackageRemovalManifest;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdatePostApplyCommandRunner;
+use LiveLMS\CoreBundle\Service\Update\UpdatePreflightChecker;
+use LiveLMS\CoreBundle\Service\Update\UpdateStagingManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -134,7 +134,7 @@ final class UpdateSelfUpdateCompatibilityTest extends TestCase
             'version' => '3.0.1',
             'released_at' => '2026-09-06T00:00:00+00:00',
             'package' => [
-                'url' => 'https://updates.chamilo.org/assets/chamilo-3.0.1.zip',
+                'url' => 'https://raw.githubusercontent.com/MASolutionExpert/LiveLMS/main/updates/assets/livelms-0.1.0.zip',
                 'sha256' => str_repeat('a', 64),
             ],
         ]);

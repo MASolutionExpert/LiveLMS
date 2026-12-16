@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Vежбе';
 $strings['KeySetUrlJwks'] = 'URL skupa ključeva (jwks)';
 $strings['NoData'] = 'Nema podataka';
 $strings['ToolProvider'] = 'Pružalac alata';
-$strings['ConnectionDetailsHelp'] = 'Koristite ove vrednosti da registrovate ovaj Chamilo alat na vašoj eksternoj LTI 1.3 platformi.';
+$strings['ConnectionDetailsHelp'] = 'Koristite ove vrednosti da registrovate ovaj LiveLMS alat na vašoj eksternoj LTI 1.3 platformi.';

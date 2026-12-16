@@ -1,7 +1,7 @@
 <?php
 
 $strings['plugin_title'] = 'Chế độ bảo trì';
-$strings['plugin_comment'] = 'Đặt Chamilo vào chế độ bảo trì';
+$strings['plugin_comment'] = 'Đặt LiveLMS vào chế độ bảo trì';
 
 $strings['IPAdmin'] = 'IP của quản trị viên';
 $strings['MaintenanceModeIsOff'] = 'Chế độ bảo trì đã tắt';

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
 use Doctrine\DBAL\Connection;
 use DOMDocument;
@@ -43,7 +43,7 @@ use const LIBXML_NOWARNING;
  * multi-language groups), leaving it for manual review instead of guessing.
  */
 #[AsCommand(
-    name: 'chamilo:migration:repair-translatehtml-language-blocks',
+    name: 'livelms:migration:repair-translatehtml-language-blocks',
     description: 'Repair quiz description/question/answer/feedback fields where translatehtml language blocks were split outside their wrapper element.'
 )]
 final class RepairTranslateHtmlLanguageBlocksCommand extends Command
@@ -224,13 +224,13 @@ final class RepairTranslateHtmlLanguageBlocksCommand extends Command
         $document = new DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
         $document->loadHTML(
-            '<?xml encoding="UTF-8"><div id="__chamilo_repair_root">'.$html.'</div>',
+            '<?xml encoding="UTF-8"><div id="__livelms_repair_root">'.$html.'</div>',
             LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NOERROR | LIBXML_NOWARNING,
         );
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
-        $root = $document->getElementById('__chamilo_repair_root');
+        $root = $document->getElementById('__livelms_repair_root');
         if (!$root instanceof DOMElement) {
             return ['status' => 'unchanged', 'html' => null];
         }

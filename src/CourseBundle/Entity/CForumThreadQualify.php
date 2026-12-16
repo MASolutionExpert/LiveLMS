@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Entity;
+namespace LiveLMS\CourseBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
 use DateTime;
 use Doctrine\ORM\Mapping as ORM;
+use LiveLMS\CoreBundle\Entity\User;
 
 #[ORM\Table(name: 'c_forum_thread_qualify')]
 #[ORM\Index(name: 'course', columns: ['c_id'])]
@@ -36,7 +36,7 @@ class CForumThreadQualify
     #[ORM\JoinColumn(name: 'qualify_user_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
     protected User $qualifyUser;
 
-    #[ORM\Column(name: '`qualify`', type: 'float', precision: 6, scale: 2, nullable: false)]
+    #[ORM\Column(name: 'qualify', type: 'float', precision: 6, scale: 2, nullable: false)]
     protected float $qualify;
 
     #[ORM\Column(name: 'qualify_time', type: 'datetime', nullable: true)]

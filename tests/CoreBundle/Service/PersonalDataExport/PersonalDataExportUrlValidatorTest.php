@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\Tests\CoreBundle\Service\PersonalDataExport;
 
-use Chamilo\CoreBundle\Service\PersonalDataExport\DnsHostResolver;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportUrlValidator;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\DnsHostResolver;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportUrlValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

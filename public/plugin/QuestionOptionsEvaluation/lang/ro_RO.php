@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Succese - Eșecuri / 3';
 $strings['QuestionsEvaluated'] = 'Întrebări evaluate';
 $strings['RecalculateQuestionScores'] = 'Recalculează punctajele întrebărilor';
 $strings['FormulaSavedForExerciseX'] = 'Formula salvată pentru exercițiul „%s”.';
-$strings['NoFormulaHelp'] = 'Păstrează comportamentul implicit de notare Chamilo pentru acest test.';
+$strings['NoFormulaHelp'] = 'Păstrează comportamentul implicit de notare LiveLMS pentru acest test.';
 $strings['enable'] = 'Activați';

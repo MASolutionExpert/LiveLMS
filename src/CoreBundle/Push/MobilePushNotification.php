@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Push;
+namespace LiveLMS\CoreBundle\Push;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\User;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 use const ENT_HTML5;
@@ -35,7 +35,7 @@ final readonly class MobilePushNotification
 
         $title = self::normalizePlainText($message->getTitle());
         if ('' === $title) {
-            $title = 'Chamilo';
+            $title = 'LiveLMS';
         }
 
         $sender = $message->getSender();

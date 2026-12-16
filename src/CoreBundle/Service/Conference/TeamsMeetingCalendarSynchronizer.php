@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Conference;
+namespace LiveLMS\CoreBundle\Service\Conference;
 
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CCalendarEvent;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use RuntimeException;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -33,7 +33,7 @@ final readonly class TeamsMeetingCalendarSynchronizer
 
         $course = $meeting->getCourse();
         if (!$course instanceof Course) {
-            throw new RuntimeException('Only course Teams meetings can be added to the Chamilo agenda.');
+            throw new RuntimeException('Only course Teams meetings can be added to the LiveLMS agenda.');
         }
 
         $startAt = $meeting->getStartAt();
@@ -58,7 +58,7 @@ final readonly class TeamsMeetingCalendarSynchronizer
 
         $eventId = $event->getIid();
         if (null === $eventId) {
-            throw new RuntimeException('The Chamilo agenda event could not be created.');
+            throw new RuntimeException('The LiveLMS agenda event could not be created.');
         }
 
         $meeting->setCalendarId($eventId);
@@ -121,7 +121,7 @@ final readonly class TeamsMeetingCalendarSynchronizer
 
         if ($cancelled) {
             return '<p><strong>Microsoft Teams:</strong> '.$title.'</p>'
-                .'<p>This meeting has been cancelled in Chamilo.</p>';
+                .'<p>This meeting has been cancelled in LiveLMS.</p>';
         }
 
         $meetingId = (int) $meeting->getId();

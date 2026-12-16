@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\State\Wiki;
+namespace LiveLMS\Tests\CoreBundle\State\Wiki;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\State\Wiki\WikiPageRenderer;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\State\Wiki\WikiPageRenderer;
 use PHPUnit\Framework\TestCase;
 
 final class WikiPageRendererTest extends TestCase

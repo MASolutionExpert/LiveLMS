@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Entity;
+namespace LiveLMS\Tests\CoreBundle\Entity;
 
-use Chamilo\CoreBundle\Entity\User;
 use Doctrine\ORM\Mapping\Column;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -39,7 +39,7 @@ final class UserBiographyStorageTest extends TestCase
     public function testCiphertextIsNeverExposedWithoutHydration(): void
     {
         $user = new User();
-        $user->setBiographyStorageValue('chamilo-encrypted:v1:example');
+        $user->setBiographyStorageValue('livelms-encrypted:v1:example');
 
         $this->expectException(LogicException::class);
         $user->getBiography();
@@ -50,16 +50,16 @@ final class UserBiographyStorageTest extends TestCase
         $user = new User();
 
         $this->expectException(InvalidArgumentException::class);
-        $user->setBiography('chamilo-encrypted:v1:malicious');
+        $user->setBiography('livelms-encrypted:v1:malicious');
     }
 
     public function testHydratingPlaintextDoesNotMarkTheStoredCiphertextDirty(): void
     {
         $user = new User();
-        $user->setBiographyStorageValue('chamilo-encrypted:v1:example');
+        $user->setBiographyStorageValue('livelms-encrypted:v1:example');
         $user->hydrateBiography('Decrypted details');
 
         self::assertSame('Decrypted details', $user->getBiography());
-        self::assertSame('chamilo-encrypted:v1:example', $user->biographyStorageValue());
+        self::assertSame('livelms-encrypted:v1:example', $user->biographyStorageValue());
     }
 }

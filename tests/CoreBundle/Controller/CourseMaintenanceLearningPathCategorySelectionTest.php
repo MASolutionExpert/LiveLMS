@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller;
+namespace LiveLMS\Tests\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Controller\CourseMaintenanceController;
+use LiveLMS\CoreBundle\Controller\CourseMaintenanceController;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

@@ -4,25 +4,25 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\Authenticator;
+namespace LiveLMS\CoreBundle\Security\Authenticator;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\OAuthAccessToken;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserApiKey;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Repository\Node\AccessUrlRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\OAuthAccessTokenRepository;
-use Chamilo\CoreBundle\Repository\UserApiKeyRepository;
-use Chamilo\CoreBundle\Service\Mcp\McpAccessPolicy;
-use Chamilo\CoreBundle\Service\Mcp\McpApiKeyManager;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthMetadataService;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthResourceRegistry;
-use Chamilo\CoreBundle\Service\OAuthServer\OAuthTokenService;
 use DateTime;
 use Exception;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\OAuthAccessToken;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserApiKey;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\OAuthAccessTokenRepository;
+use LiveLMS\CoreBundle\Repository\UserApiKeyRepository;
+use LiveLMS\CoreBundle\Service\Mcp\McpAccessPolicy;
+use LiveLMS\CoreBundle\Service\Mcp\McpApiKeyManager;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthMetadataService;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthResourceRegistry;
+use LiveLMS\CoreBundle\Service\OAuthServer\OAuthTokenService;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -119,7 +119,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
     private function buildWwwAuthenticateHeader(?string $error = null, ?string $errorDescription = null): string
     {
         $parts = [
-            'realm="Chamilo MCP"',
+            'realm="LiveLMS MCP"',
             'resource_metadata="'.$this->oauthMetadata->getResourceMetadataUrl('mcp').'"',
         ];
 
@@ -154,7 +154,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
         $this->assertUserCanAuthenticate($user, $accessUrl);
         $this->apiKeyRepository->touchLastUsed($apiKey, $now);
 
-        $request->attributes->set('_chamilo_mcp_auth_source', 'api_key');
+        $request->attributes->set('_livelms_mcp_auth_source', 'api_key');
 
         return new SelfValidatingPassport(
             new UserBadge((string) $user->getId(), static fn (): User => $user),
@@ -163,7 +163,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
 
     /**
      * Accepts an access token issued by the generic OAuth Authorization
-     * Server (see Chamilo\CoreBundle\Service\OAuthServer\*) — the first
+     * Server (see LiveLMS\CoreBundle\Service\OAuthServer\*) — the first
      * resource server built on top of it. isAccessToken()'s prefix regex is
      * disjoint from McpApiKeyManager::isMcpKey()'s, so the two schemes never
      * collide; keep this branch ordered before isMcpKey() regardless, so the
@@ -206,7 +206,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
         $this->assertUserCanAuthenticate($user, $accessUrl);
         $this->oauthAccessTokenRepository->touchLastUsed($token, $now);
 
-        $request->attributes->set('_chamilo_mcp_auth_source', 'oauth');
+        $request->attributes->set('_livelms_mcp_auth_source', 'oauth');
 
         return new SelfValidatingPassport(
             new UserBadge((string) $user->getId(), static fn (): User => $user),
@@ -229,7 +229,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
         $accessUrl = $this->resolveAccessUrl();
         $this->assertUserCanAuthenticate($user, $accessUrl);
 
-        $request->attributes->set('_chamilo_mcp_auth_source', 'jwt');
+        $request->attributes->set('_livelms_mcp_auth_source', 'jwt');
 
         return new SelfValidatingPassport(
             new UserBadge((string) $user->getId(), static fn (): User => $user),
@@ -251,7 +251,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
     {
         $accessUrl = $this->accessUrlHelper->getCurrent();
         if (!$accessUrl instanceof AccessUrl || null === $accessUrl->getId()) {
-            throw new CustomUserMessageAuthenticationException('The current Chamilo portal could not be resolved.');
+            throw new CustomUserMessageAuthenticationException('The current LiveLMS portal could not be resolved.');
         }
 
         return $accessUrl;
@@ -269,7 +269,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
         }
 
         if (!$this->accessUrlRepository->isUrlActiveForUser($accessUrl, $user)) {
-            throw new CustomUserMessageAuthenticationException('The MCP user is not active on this Chamilo portal.');
+            throw new CustomUserMessageAuthenticationException('The MCP user is not active on this LiveLMS portal.');
         }
 
         if (!$this->mcpAccessPolicy->canUse($user)) {

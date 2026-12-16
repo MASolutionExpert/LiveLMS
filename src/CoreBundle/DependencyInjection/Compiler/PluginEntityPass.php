@@ -4,9 +4,9 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DependencyInjection\Compiler;
+namespace LiveLMS\CoreBundle\DependencyInjection\Compiler;
 
-use Chamilo\CoreBundle\Helpers\PluginEntityLoaderHelper;
+use LiveLMS\CoreBundle\Helpers\PluginEntityLoaderHelper;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
@@ -28,7 +28,7 @@ class PluginEntityPass implements CompilerPassInterface
                 $pluginTitle = basename(\dirname($dir, 2));
             }
 
-            $namespace = "Chamilo\\PluginBundle\\$pluginTitle";
+            $namespace = "LiveLMS\\PluginBundle\\$pluginTitle";
 
             $driverReference = new Reference('doctrine.orm.default_attribute_metadata_driver');
 

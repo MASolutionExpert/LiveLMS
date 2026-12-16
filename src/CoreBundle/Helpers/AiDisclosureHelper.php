@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\TrackEDefault;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraField;
 use ExtraFieldValue;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
 use Security;
 use Throwable;
 
@@ -311,7 +311,7 @@ final class AiDisclosureHelper
 
     private function getSettingValue(string $key): mixed
     {
-        // Legacy global helper (works in most Chamilo contexts).
+        // Legacy global helper (works in most LiveLMS contexts).
         try {
             if (\function_exists('api_get_setting')) {
                 return api_get_setting($key);

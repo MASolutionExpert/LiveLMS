@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Plugin;
+namespace LiveLMS\Tests\CoreBundle\Plugin;
 
-use Chamilo\PluginBundle\CampusConnect\AssignmentStore;
-use Chamilo\PluginBundle\CampusConnect\EcsClient;
-use Chamilo\PluginBundle\CampusConnect\RemoteEnrolment;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\AbstractSchemaManager;
+use LiveLMS\PluginBundle\CampusConnect\AssignmentStore;
+use LiveLMS\PluginBundle\CampusConnect\EcsClient;
+use LiveLMS\PluginBundle\CampusConnect\RemoteEnrolment;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpClient\MockHttpClient;

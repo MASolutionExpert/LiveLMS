@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Component\VichUploader;
+namespace LiveLMS\CoreBundle\Component\VichUploader;
 
-use Chamilo\CoreBundle\Entity\Asset;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Asset;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;

@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Security\TwoFactor;
+namespace LiveLMS\CoreBundle\Security\TwoFactor;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -75,6 +75,6 @@ final class TotpSecretCipher
 
     private function deriveKey(): string
     {
-        return hash_hkdf('sha256', $this->appSecret, 32, 'chamilo:mfa:totp-secret:v1');
+        return hash_hkdf('sha256', $this->appSecret, 32, 'livelms:mfa:totp-secret:v1');
     }
 }

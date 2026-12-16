@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service;
+namespace LiveLMS\Tests\CoreBundle\Service;
 
-use Chamilo\CoreBundle\Service\BuyCoursesCourseDeletionService;
 use DateTimeImmutable;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Service\BuyCoursesCourseDeletionService;
 use PHPUnit\Framework\TestCase;
 
 final class BuyCoursesCourseDeletionServiceTest extends TestCase

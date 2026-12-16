@@ -2,7 +2,7 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  *	This file saves every click in the hotspot tool into track_e_hotspots.

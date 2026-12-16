@@ -103,7 +103,7 @@ import { storeToRefs } from "pinia"
 import { pickUrlForTinyMce } from "../../utils/tinyPickerBridge"
 import { usePlatformConfig } from "../../store/platformConfig"
 
-const PICKER_CONTEXT_STORAGE_KEY = "chamilo_filemanager_tinymce_picker_context"
+const PICKER_CONTEXT_STORAGE_KEY = "livelms_filemanager_tinymce_picker_context"
 
 const route = useRoute()
 const router = useRouter()
@@ -333,7 +333,7 @@ watch([hasCourseContext, showPersonalFilesTab], () => {
   }
 })
 
-provide("chamiloTinyPickerContext", {
+provide("livelmsTinyPickerContext", {
   isTinyPicker,
   pickerType,
   cbId,

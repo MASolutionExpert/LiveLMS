@@ -10,8 +10,8 @@ return [
         'execution_time_column_name' => 'execution_time',
     ],
     'migrations_paths' => [
-        'Chamilo\\CoreBundle\\Migrations\\Schema\\V310' => '../../../src/CoreBundle/Migrations/Schema/V310',
-        'Chamilo\\CoreBundle\\Migrations\\Schema\\V320' => '../../../src/CoreBundle/Migrations/Schema/V320',
+        'LiveLMS\\CoreBundle\\Migrations\\Schema\\V310' => '../../../src/CoreBundle/Migrations/Schema/V310',
+        'LiveLMS\\CoreBundle\\Migrations\\Schema\\V320' => '../../../src/CoreBundle/Migrations/Schema/V320',
     ],
     'all_or_nothing' => false,
     'check_database_platform' => true,

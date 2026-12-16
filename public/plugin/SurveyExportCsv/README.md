@@ -25,7 +25,7 @@ Where:
 
 - Install the plugin.
 - Enable it in the plugin configuration.
-- No manual `configuration.php` edit is required in Chamilo 2: the survey list
+- No manual `configuration.php` edit is required in LiveLMS 2: the survey list
   now auto-detects this official export plugin and adds the action only when the
   plugin is enabled.
 
@@ -35,7 +35,7 @@ properly indexed.
 
 ## Activation
 
-Plugin activation is controlled from the Chamilo plugins list. The configuration form only controls export-specific options.
+Plugin activation is controlled from the LiveLMS plugins list. The configuration form only controls export-specific options.
 
 ## Current behavior
 

@@ -5,7 +5,7 @@ $strings['plugin_comment'] = 'Denní sběratelská karetní miniaplikace pro ov�
 
 
 $strings['cardGameTitle'] = 'Karetní hra';
-$strings['openDeckCardGame'] = 'Vyhráli jste Chamilo kartu. Odhalte dnešní kousek, abyste ji objevili.';
+$strings['openDeckCardGame'] = 'Vyhráli jste LiveLMS kartu. Odhalte dnešní kousek, abyste ji objevili.';
 $strings['engageDeckCardGame'] = 'Každý den se vraťte, abyste odhalili nový kousek.';
 $strings['cardgameloose'] = 'Tento kousek byl již odhalen. Vraťte se zítra pro další pokus.';
 $strings['revealPieceCardGame'] = 'Odhalit dnešní kousek';

@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
-use Chamilo\CoreBundle\Entity\Listener\ResourceLinkListener;
-use Chamilo\CoreBundle\Repository\ResourceLinkRepository;
-use Chamilo\CoreBundle\Traits\TimestampableTypedEntity;
-use Chamilo\CourseBundle\Entity\CGroup;
 use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceLinkListener;
+use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Traits\TimestampableTypedEntity;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use LogicException;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;

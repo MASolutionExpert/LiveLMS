@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Chamilo\CoreBundle\ApiResource\ShortUrl\ShortUrlItem;
-use Chamilo\CoreBundle\ApiResource\ShortUrl\ShortUrlWriteInput;
-use Chamilo\CoreBundle\Service\ShortUrlService;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\ApiResource\ShortUrl\ShortUrlItem;
+use LiveLMS\CoreBundle\ApiResource\ShortUrl\ShortUrlWriteInput;
+use LiveLMS\CoreBundle\Service\ShortUrlService;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 use const DATE_ATOM;

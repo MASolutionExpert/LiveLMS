@@ -1,10 +1,10 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Task\CourseModulesLessonTask;
-use Chamilo\PluginBundle\MigrationMoodle\Task\CourseModulesQuizTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CourseModulesLessonTask;
+use LiveLMS\PluginBundle\MigrationMoodle\Task\CourseModulesQuizTask;
 use Doctrine\DBAL\Exception as DBALException;
 
 /**
@@ -12,7 +12,7 @@ use Doctrine\DBAL\Exception as DBALException;
  *
  * Transform a Moodle's course section sequence in a sort list for learning path item.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class SectionSequenceLookup extends LoadedKeyLookup
 {

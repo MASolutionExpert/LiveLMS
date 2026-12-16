@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Forum;
+namespace LiveLMS\CoreBundle\ApiResource\Forum;
 
 /**
  * Input DTO used only to let API Platform resolve custom forum post write operations.

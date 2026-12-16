@@ -11,8 +11,8 @@ twig:
     file_name_pattern: '*.twig'
 
     globals:
-        software_name: Chamilo
-        page_helper: '@Chamilo\CoreBundle\Helpers\PageHelper'
+        software_name: LiveLMS
+        page_helper: '@LiveLMS\CoreBundle\Helpers\PageHelper'
         messages_count:
         message_link:
         execution_stats:

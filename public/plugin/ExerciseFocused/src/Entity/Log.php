@@ -2,11 +2,11 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseFocused\Entity;
+namespace LiveLMS\PluginBundle\ExerciseFocused\Entity;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Traits\TimestampableTypedEntity;
-use Chamilo\PluginBundle\ExerciseFocused\Repository\LogRepository;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Traits\TimestampableTypedEntity;
+use LiveLMS\PluginBundle\ExerciseFocused\Repository\LogRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: LogRepository::class)]

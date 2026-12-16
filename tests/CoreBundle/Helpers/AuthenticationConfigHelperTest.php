@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Helpers;
+namespace LiveLMS\Tests\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Helpers\AuthenticationConfigHelper;
 use Generator;
+use LiveLMS\CoreBundle\Helpers\AuthenticationConfigHelper;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -95,7 +95,7 @@ final class AuthenticationConfigHelperTest extends TestCase
     }
 
     /**
-     * urlAPI is the mirror image of urlLogin: the references Chamilo sends to Graph
+     * urlAPI is the mirror image of urlLogin: the references LiveLMS sends to Graph
      * (AzureAuthenticator, AzureSync*Command) already start with a slash, and the
      * provider appends them verbatim, so the configured value must NOT end with one
      * or every Graph call is issued against a double-slashed path.

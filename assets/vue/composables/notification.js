@@ -28,7 +28,7 @@ function isSuspiciousErrorMessage(message) {
     "Stack trace",
     "Return value must be of type",
     "Symfony\\",
-    "Chamilo\\",
+    "LiveLMS\\",
     ".php",
     "line ",
     "#0 ",

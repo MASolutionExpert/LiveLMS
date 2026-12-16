@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\LearningPath;
+namespace LiveLMS\Tests\CoreBundle\Service\LearningPath;
 
-use Chamilo\CoreBundle\Service\LearningPath\ScormManifestParser;
-use Chamilo\CoreBundle\Service\LearningPath\ScormOfflinePackageBuilder;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormManifestParser;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormOfflinePackageBuilder;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use ZipArchive;
@@ -121,11 +121,11 @@ XML;
             'imsmanifest.xml' => $manifest,
             'index.html' => '<h1>Original SCO</h1>',
             'CHAMILO-OFFLINE.HTML' => 'Original unrelated file',
-            'chamilo-offline-2.html/inside.txt' => 'Existing directory',
+            'livelms-offline-2.html/inside.txt' => 'Existing directory',
         ];
         $source = $this->createArchive($entries);
         $result = $this->build($source);
-        self::assertSame('chamilo-offline-3.html', $result['entry']);
+        self::assertSame('livelms-offline-3.html', $result['entry']);
         $zip = new ZipArchive();
         self::assertTrue($zip->open($result['path']));
 

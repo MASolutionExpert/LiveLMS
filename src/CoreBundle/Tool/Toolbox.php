@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Tool;
+namespace LiveLMS\CoreBundle\Tool;
 
-use Chamilo\CourseBundle\Entity\CToolbox;
+use LiveLMS\CourseBundle\Entity\CToolbox;
 
 final class Toolbox extends AbstractTool implements ToolInterface
 {

@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Nodrošina atbalstu PENS paketes apmaiņas standartam. Ieteicamais galapunkts: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Šī lapa rāda paketes, ko saņēmis PENS galapunkts Chamilo 2.';
+$strings['PensAdminIntro'] = 'Šī lapa rāda paketes, ko saņēmis PENS galapunkts LiveLMS 2.';
 $strings['PensBackToPlugins'] = 'Atpakaļ uz spraudņiem';
 $strings['PensNoPackages'] = 'Vēl nav saņemtas PENS paketes.';
 

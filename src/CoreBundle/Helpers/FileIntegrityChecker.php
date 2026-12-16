@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use Event;
 use FilesystemIterator;
@@ -820,7 +820,7 @@ class FileIntegrityChecker
 
         if ($report['truncated']) {
             $events[] = \sprintf(
-                'CEF:0|Chamilo|Chamilo LMS|n/a|FIM-TRUNCATED|File integrity report truncated|5|'
+                'CEF:0|LiveLMS|LiveLMS LMS|n/a|FIM-TRUNCATED|File integrity report truncated|5|'
                 .'msg=%d added, %d modified, %d deleted, %d permission change(s); only the first entries of each were logged individually'."\n",
                 $report['addedCount'],
                 $report['modifiedCount'],
@@ -864,7 +864,7 @@ class FileIntegrityChecker
         }
 
         return \sprintf(
-            "CEF:0|Chamilo|Chamilo LMS|n/a|%s|File integrity change: %s|%d|%s\n",
+            "CEF:0|LiveLMS|LiveLMS LMS|n/a|%s|File integrity change: %s|%d|%s\n",
             $signatureId,
             $this->cefEscapeHeader($filePath),
             $severity,
@@ -885,7 +885,7 @@ class FileIntegrityChecker
      *   CEF:Version|Device Vendor|Device Product|Device Version|Signature ID|Name|Severity|Extension
      *
      *   - Version:      CEF syntax version (always 0 here; unrelated to our own version).
-     *   - Device Vendor/Product/Version: who/what generated the event — "Chamilo LMS", "n/a"
+     *   - Device Vendor/Product/Version: who/what generated the event — "LiveLMS LMS", "n/a"
      *                   since we don't track a version number for this purpose.
      *   - Signature ID: a stable, vendor-defined event-type code the SIEM can filter/alert on
      *                   (here "FIM-PERMS"; sibling codes are FIM-ADDED, FIM-MODIFIED, FIM-DELETED,
@@ -913,7 +913,7 @@ class FileIntegrityChecker
         );
 
         return \sprintf(
-            "CEF:0|Chamilo|Chamilo LMS|n/a|FIM-PERMS|File permissions change: %s|7|%s\n",
+            "CEF:0|LiveLMS|LiveLMS LMS|n/a|FIM-PERMS|File permissions change: %s|7|%s\n",
             $this->cefEscapeHeader($filePath),
             $extension
         );

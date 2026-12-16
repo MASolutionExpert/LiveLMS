@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Řídicí panel';
-$strings['plugin_comment'] = 'Řídicí panel správy s bezpečnostními statistikami platformy Chamilo 2.';
+$strings['plugin_comment'] = 'Řídicí panel správy s bezpečnostními statistikami platformy LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Plugin Řídicí panel není povolen.';
 $strings['DashboardIntro'] = 'Tento řídicí panel zobrazuje kompaktní přehled platformy.';
 $strings['BackToAdministration'] = 'Zpět do správy';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktivní a neaktivní účty na platformě.';
 $strings['ContentOverview'] = 'Přehled obsahu';
 $strings['ContentOverviewSubtitle'] = 'Hlavní výukové objekty dostupné na platformě.';
 $strings['StorageOverview'] = 'Metadata úložiště';
-$strings['StorageOverviewSubtitle'] = 'Soubory sledované v tabulkách zdrojů a prostředků Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Soubory sledované v tabulkách zdrojů a prostředků LiveLMS.';
 $strings['LearningPathsDescription'] = 'Výukové cesty kurzu';
 $strings['ExercisesDescription'] = 'Cvičení kurzu';
 $strings['CoursesDescription'] = 'Dostupné kurzy';

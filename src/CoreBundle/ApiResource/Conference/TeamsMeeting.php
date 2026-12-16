@@ -4,17 +4,17 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Conference;
+namespace LiveLMS\CoreBundle\ApiResource\Conference;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\State\Conference\TeamsMeetingCancelProcessor;
-use Chamilo\CoreBundle\State\Conference\TeamsMeetingCreateProcessor;
-use Chamilo\CoreBundle\State\Conference\TeamsMeetingProvider;
-use Chamilo\CoreBundle\State\Conference\TeamsMeetingUpdateProcessor;
+use LiveLMS\CoreBundle\State\Conference\TeamsMeetingCancelProcessor;
+use LiveLMS\CoreBundle\State\Conference\TeamsMeetingCreateProcessor;
+use LiveLMS\CoreBundle\State\Conference\TeamsMeetingProvider;
+use LiveLMS\CoreBundle\State\Conference\TeamsMeetingUpdateProcessor;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

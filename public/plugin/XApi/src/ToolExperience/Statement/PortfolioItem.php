@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CoreBundle\Entity\Portfolio;
-use Chamilo\PluginBundle\XApi\ToolExperience\Activity\PortfolioCategory;
+use LiveLMS\CoreBundle\Entity\Portfolio;
+use LiveLMS\PluginBundle\XApi\ToolExperience\Activity\PortfolioCategory;
 
 /**
  * Class PortfolioItem.

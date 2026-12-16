@@ -135,7 +135,7 @@ onMounted(loadOptions)
       <p class="text-sm">
         {{
           t(
-            "This will put the fields names on the first line. It is necessary when you want to import the file later on in a Chamilo portal.",
+            "This will put the fields names on the first line. It is necessary when you want to import the file later on in a LiveLMS portal.",
           )
         }}
       </p>

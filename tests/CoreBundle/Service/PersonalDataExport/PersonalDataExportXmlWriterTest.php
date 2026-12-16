@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Service\PersonalDataExport;
+namespace LiveLMS\Tests\CoreBundle\Service\PersonalDataExport;
 
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportDocumentFactory;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportXmlWriter;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportDocumentFactory;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportXmlWriter;
 use PHPUnit\Framework\TestCase;
 
 final class PersonalDataExportXmlWriterTest extends TestCase
@@ -22,29 +22,29 @@ final class PersonalDataExportXmlWriterTest extends TestCase
         $dom = $this->loadXml($xml);
         $xpath = $this->xpath($dom);
 
-        $this->assertSame('chamilo-personal-data', $this->stringValue($xpath, '/chamiloPersonalData/format'));
-        $this->assertSame('1.0', $this->stringValue($xpath, '/chamiloPersonalData/version'));
-        $this->assertSame('2026-11-15T10:00:00+00:00', $this->stringValue($xpath, '/chamiloPersonalData/generated_at'));
+        $this->assertSame('livelms-personal-data', $this->stringValue($xpath, '/livelmsPersonalData/format'));
+        $this->assertSame('1.0', $this->stringValue($xpath, '/livelmsPersonalData/version'));
+        $this->assertSame('2026-11-15T10:00:00+00:00', $this->stringValue($xpath, '/livelmsPersonalData/generated_at'));
 
-        $person = $xpath->query('/chamiloPersonalData/user/schema:Person');
+        $person = $xpath->query('/livelmsPersonalData/user/schema:Person');
         $this->assertNotFalse($person);
         $this->assertSame(1, $person->length);
         $personElement = $person->item(0);
         $this->assertInstanceOf(DOMElement::class, $personElement);
         $this->assertSame('https://portal.example/user/7', $personElement->getAttribute('id'));
-        $this->assertSame('Ada', $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:givenName'));
-        $this->assertSame('Lovelace', $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:familyName'));
-        $this->assertSame('ada@example.com', $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:email'));
-        $this->assertSame('ada', $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:alternateName'));
-        $this->assertSame('+3225550000', $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:telephone'));
-        $this->assertSame('en-GB', $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:knowsLanguage'));
+        $this->assertSame('Ada', $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:givenName'));
+        $this->assertSame('Lovelace', $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:familyName'));
+        $this->assertSame('ada@example.com', $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:email'));
+        $this->assertSame('ada', $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:alternateName'));
+        $this->assertSame('+3225550000', $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:telephone'));
+        $this->assertSame('en-GB', $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:knowsLanguage'));
         $this->assertSame(
             'Rue Example 1',
-            $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:address/schema:PostalAddress/schema:streetAddress')
+            $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:address/schema:PostalAddress/schema:streetAddress')
         );
         $this->assertSame(
             'ada',
-            $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:identifier/schema:PropertyValue[schema:name="username"]/schema:value')
+            $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:identifier/schema:PropertyValue[schema:name="username"]/schema:value')
         );
 
         $this->assertSame('Agent', $this->stringValue($xpath, '//statement[verb/id[contains(., "completed")]]/actor/objectType'));
@@ -82,8 +82,8 @@ final class PersonalDataExportXmlWriterTest extends TestCase
             'http://adlnet.gov/expapi/verbs/registered',
             $this->stringValue($xpath, '//statement[object/id[contains(., "course/")]]/verb/id')
         );
-        $this->assertSame('Hello', $this->stringValue($xpath, '/chamiloPersonalData/messages/schema:Message/schema:name'));
-        $this->assertSame('legal_accept', $this->stringValue($xpath, '/chamiloPersonalData/consents/schema:AgreeAction/schema:name'));
+        $this->assertSame('Hello', $this->stringValue($xpath, '/livelmsPersonalData/messages/schema:Message/schema:name'));
+        $this->assertSame('legal_accept', $this->stringValue($xpath, '/livelmsPersonalData/consents/schema:AgreeAction/schema:name'));
     }
 
     public function testXmlEscapesMarkupAndStripsIllegalCharacters(): void
@@ -110,17 +110,17 @@ final class PersonalDataExportXmlWriterTest extends TestCase
         $writer = new PersonalDataExportXmlWriter();
         $this->assertSame(
             $writer->sanitizeXmlText($rawName),
-            $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:givenName')
+            $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:givenName')
         );
         $this->assertSame(
             $writer->sanitizeXmlText("Bio with <script>alert('xss')</script> and \x0B bell."),
-            $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:description')
+            $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:description')
         );
-        $this->assertStringNotContainsString("\x00", $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:givenName'));
-        $this->assertStringNotContainsString("\x01", $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:givenName'));
+        $this->assertStringNotContainsString("\x00", $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:givenName'));
+        $this->assertStringNotContainsString("\x01", $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:givenName'));
         $this->assertSame(
             'A & B < C > "quotes"',
-            $this->stringValue($xpath, '/chamiloPersonalData/user/schema:Person/schema:additionalProperty/schema:PropertyValue/schema:value')
+            $this->stringValue($xpath, '/livelmsPersonalData/user/schema:Person/schema:additionalProperty/schema:PropertyValue/schema:value')
         );
     }
 
@@ -140,8 +140,8 @@ final class PersonalDataExportXmlWriterTest extends TestCase
                 'identifier' => [
                     [
                         '@type' => 'PropertyValue',
-                        'name' => 'chamiloUserId',
-                        'propertyID' => 'chamiloUserId',
+                        'name' => 'livelmsUserId',
+                        'propertyID' => 'livelmsUserId',
                         'value' => '7',
                     ],
                     [
@@ -275,7 +275,7 @@ final class PersonalDataExportXmlWriterTest extends TestCase
         $dom->preserveWhiteSpace = false;
         $loaded = $dom->loadXML($xml);
         $this->assertTrue($loaded, 'The XML export must be well-formed.');
-        $this->assertSame('chamiloPersonalData', $dom->documentElement?->tagName);
+        $this->assertSame('livelmsPersonalData', $dom->documentElement?->tagName);
 
         return $dom;
     }

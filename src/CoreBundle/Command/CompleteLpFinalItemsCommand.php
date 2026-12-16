@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\Concerns\BoundedConsoleOptionsTrait;
-use Chamilo\CoreBundle\Component\LegacyCliBootstrapper;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\LearnerPortalUrlHelper;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathFinalItemManager;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Command\Concerns\BoundedConsoleOptionsTrait;
+use LiveLMS\CoreBundle\Component\LegacyCliBootstrapper;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\LearnerPortalUrlHelper;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathFinalItemManager;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -50,7 +50,7 @@ use const PHP_INT_MAX;
  * through the exact same code the runtime itself uses.
  */
 #[AsCommand(
-    name: 'chamilo:learning-path:complete-final-items',
+    name: 'livelms:learning-path:complete-final-items',
     description: 'Completes a learning path\'s final item for every learner who has finished every other item but never opened it, across every course and session.'
 )]
 final class CompleteLpFinalItemsCommand extends Command
@@ -386,7 +386,7 @@ final class CompleteLpFinalItemsCommand extends Command
                     ++$summary['failed'];
                     $previewRows[] = [$lpId, $lastUserId, 'failed: '.$exception->getMessage()];
                     $this->logger->error(
-                        'chamilo:learning-path:complete-final-items: failed to complete final item.',
+                        'livelms:learning-path:complete-final-items: failed to complete final item.',
                         [
                             'lpId' => $lpId,
                             'userId' => $lastUserId,

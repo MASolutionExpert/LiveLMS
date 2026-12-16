@@ -4,29 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
 use BuyCoursesPlugin;
-use Chamilo\CoreBundle\Component\Essence\SafeEssenceHttpClient;
-use Chamilo\CoreBundle\Entity\AccessUrlRelUser;
-use Chamilo\CoreBundle\Entity\ExtraField;
-use Chamilo\CoreBundle\Entity\SequenceResource;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\SessionRelCourse;
-use Chamilo\CoreBundle\Entity\SessionRelUser;
-use Chamilo\CoreBundle\Entity\Tag;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\MessageHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\IllustrationRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\SequenceRepository;
-use Chamilo\CoreBundle\Repository\SequenceResourceRepository;
-use Chamilo\CoreBundle\Repository\TagRepository;
-use Chamilo\CourseBundle\Entity\CCourseDescription;
 use CourseDescription;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
@@ -34,6 +14,26 @@ use Doctrine\ORM\EntityRepository;
 use Essence\Essence;
 use ExtraFieldValue;
 use Graphp\GraphViz\GraphViz;
+use LiveLMS\CoreBundle\Component\Essence\SafeEssenceHttpClient;
+use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
+use LiveLMS\CoreBundle\Entity\ExtraField;
+use LiveLMS\CoreBundle\Entity\SequenceResource;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\SessionRelCourse;
+use LiveLMS\CoreBundle\Entity\SessionRelUser;
+use LiveLMS\CoreBundle\Entity\Tag;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\MessageHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\SequenceRepository;
+use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
+use LiveLMS\CoreBundle\Repository\TagRepository;
+use LiveLMS\CourseBundle\Entity\CCourseDescription;
 use Security as LegacySecurity;
 use SessionManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -60,7 +60,7 @@ class SessionController extends AbstractController
         private readonly RequestStack $requestStack
     ) {}
 
-    #[Route(path: '/{session}/about', name: 'chamilo_core_session_about')]
+    #[Route(path: '/{session}/about', name: 'livelms_core_session_about')]
     public function about(
         Request $request,
         Session $session,
@@ -282,10 +282,10 @@ class SessionController extends AbstractController
             'base_url' => $request->getSchemeAndHttpHost(),
         ];
 
-        return $this->render('@ChamiloCore/Session/about.html.twig', $params);
+        return $this->render('@LiveLMSCore/Session/about.html.twig', $params);
     }
 
-    #[Route('/{id}/send-course-notification', name: 'chamilo_core_session_send_course_notification', methods: ['POST'])]
+    #[Route('/{id}/send-course-notification', name: 'livelms_core_session_send_course_notification', methods: ['POST'])]
     #[IsGranted(new Expression("is_granted('ROLE_ADMIN') or is_granted('ROLE_SESSION_MANAGER')"))]
     public function sendCourseNotification(
         int $id,
@@ -393,7 +393,7 @@ class SessionController extends AbstractController
             'You can access your courses from <a href="%s">here</a>.<br><br>'.
             'Your current active sessions are:<br><ul>%s</ul><br>'.
             'Best regards,<br>'.
-            'Chamilo'
+            'LiveLMS'
         );
 
         $body = \sprintf(
@@ -422,7 +422,7 @@ class SessionController extends AbstractController
         return $this->json(['success' => true]);
     }
 
-    #[Route('/{sessionId}/next-session', name: 'chamilo_session_next_session')]
+    #[Route('/{sessionId}/next-session', name: 'livelms_session_next_session')]
     public function getNextSession(
         int $sessionId,
         Request $request,

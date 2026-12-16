@@ -4,21 +4,21 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\Announcement;
+namespace LiveLMS\Tests\CoreBundle\Service\Announcement;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Service\Announcement\TrainingFollowUpPolicy as Policy;
-use Chamilo\CoreBundle\Service\Announcement\TrainingFollowUpService;
-use Chamilo\CoreBundle\Service\Gradebook\GradebookRootCategoryFactory;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\Tests\ChamiloTestTrait;
 use DateTime;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Service\Announcement\TrainingFollowUpPolicy as Policy;
+use LiveLMS\CoreBundle\Service\Announcement\TrainingFollowUpService;
+use LiveLMS\CoreBundle\Service\Gradebook\GradebookRootCategoryFactory;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Psr\Log\NullLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Mailer\MailerInterface;
@@ -27,7 +27,7 @@ use Symfony\Component\Mime\Email;
 /** The injected mailer is always a test double. No transport is contacted. */
 final class TrainingFollowUpServiceTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testPreviewScopeRecurrenceAndCertificateEligibility(): void
     {

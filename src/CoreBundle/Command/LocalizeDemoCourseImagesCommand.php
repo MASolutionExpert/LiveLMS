@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Command\Concerns\WebServerUserWarningTrait;
-use Chamilo\CoreBundle\DataFixtures\DemoCoursesFixtures;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Repository\CDocumentRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Command\Concerns\WebServerUserWarningTrait;
+use LiveLMS\CoreBundle\DataFixtures\DemoCoursesFixtures;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -27,7 +27,7 @@ use Throwable;
 use ZipArchive;
 
 #[AsCommand(
-    name: 'chamilo:localize-demo-course-images',
+    name: 'livelms:localize-demo-course-images',
     description: 'Download the images that the bundled demo courses load from GitHub and make the courses use the local copies.',
 )]
 final class LocalizeDemoCourseImagesCommand extends Command
@@ -88,11 +88,11 @@ Makes the bundled demo courses (those of DemoCoursesFixtures) self-contained:
 
 Run it as the web server's user (www-data, apache, httpd, nginx... depending on the system), so the
 downloaded images and the updated document files stay readable and writable by the web server, e.g.:
-  sudo -u <web-server-user> php bin/console chamilo:localize-demo-course-images
+  sudo -u <web-server-user> php bin/console livelms:localize-demo-course-images
 The command warns when the current user is not the owner of var/upload/resource.
 
-  php bin/console chamilo:localize-demo-course-images
-  php bin/console chamilo:localize-demo-course-images --extract-only[=/path/to/images.zip]
+  php bin/console livelms:localize-demo-course-images
+  php bin/console livelms:localize-demo-course-images --extract-only[=/path/to/images.zip]
 HELP
             )
         ;
@@ -108,7 +108,7 @@ HELP
             return $this->extractOnly($io, \is_string($extractOnly) && '' !== $extractOnly ? $extractOnly : getcwd().'/'.self::DEFAULT_ZIP);
         }
 
-        $this->warnIfNotWebServerUser($io, $this->projectDir, 'chamilo:localize-demo-course-images');
+        $this->warnIfNotWebServerUser($io, $this->projectDir, 'livelms:localize-demo-course-images');
 
         // 1. Demo courses deployed?
         $courses = [];
@@ -123,7 +123,7 @@ HELP
         }
 
         if ([] !== $missingCourses) {
-            $io->warning('Demo course(s) not installed: '.implode(', ', $missingCourses).'. Use "php bin/console chamilo:install-demo-courses-on-update" to install them.');
+            $io->warning('Demo course(s) not installed: '.implode(', ', $missingCourses).'. Use "php bin/console livelms:install-demo-courses-on-update" to install them.');
         }
         if ([] === $courses) {
             $io->error('None of the demo courses is installed, nothing to do.');
@@ -187,8 +187,8 @@ HELP
                 $io->error('Could not download the images: '.$e->getMessage());
                 $io->writeln([
                     'No course was modified. To provide the images manually:',
-                    '  1. On a machine that can reach '.self::REMOTE_HOST.' (with a Chamilo checkout), run:',
-                    '       php bin/console chamilo:localize-demo-course-images --extract-only',
+                    '  1. On a machine that can reach '.self::REMOTE_HOST.' (with a LiveLMS checkout), run:',
+                    '       php bin/console livelms:localize-demo-course-images --extract-only',
                     '     It creates '.self::DEFAULT_ZIP.' in the current directory.',
                     '  2. Unzip it here (the files must sit directly in this folder):',
                     '       '.$localDir.'/',
@@ -261,7 +261,7 @@ HELP
             return Command::SUCCESS;
         }
 
-        $tmpDir = sys_get_temp_dir().'/chamilo-demo-images-'.bin2hex(random_bytes(4));
+        $tmpDir = sys_get_temp_dir().'/livelms-demo-images-'.bin2hex(random_bytes(4));
         $fs = new Filesystem();
         $fs->mkdir($tmpDir);
 
@@ -284,7 +284,7 @@ HELP
             $fs->remove($tmpDir);
         }
 
-        $io->success(\sprintf('%d image(s) written to %s. Unzip it in %s/ on the Chamilo server, then run chamilo:localize-demo-course-images again.', \count($urls), $zipPath, self::LOCAL_DIR));
+        $io->success(\sprintf('%d image(s) written to %s. Unzip it in %s/ on the LiveLMS server, then run livelms:localize-demo-course-images again.', \count($urls), $zipPath, self::LOCAL_DIR));
 
         return Command::SUCCESS;
     }

@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Registration;
+namespace LiveLMS\CoreBundle\Service\Registration;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\UserAuthSource;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Security\LoginCaptchaManager;
-use Chamilo\CoreBundle\Service\CourseInvitation\CourseInvitationRegistrationGate;
-use Chamilo\CoreBundle\Service\UserExtraFieldFormService;
-use ChamiloSession as Session;
 use DateTime;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use ExtraField;
 use ExtraFieldValue;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\LoginCaptchaManager;
+use LiveLMS\CoreBundle\Service\CourseInvitation\CourseInvitationRegistrationGate;
+use LiveLMS\CoreBundle\Service\UserExtraFieldFormService;
+use LiveLMSSession as Session;
 use MessageManager;
 use Psr\Log\LoggerInterface;
 use Security;
@@ -110,7 +110,7 @@ class RegistrationService
             return null;
         }
 
-        return ChamiloHelper::getRegistrationLegalTerms();
+        return LiveLMSHelper::getRegistrationLegalTerms();
     }
 
     /**
@@ -384,7 +384,7 @@ class RegistrationService
         $this->saveExtraFields((int) $userId, $extra, $extraFiles);
 
         if (null !== $legalTerms && ($legalTerms['hideAccept'] || $payload->getBoolean('legalAccept'))) {
-            ChamiloHelper::saveUserTermsAcceptance((int) $userId, $legalTerms['acceptType']);
+            LiveLMSHelper::saveUserTermsAcceptance((int) $userId, $legalTerms['acceptType']);
         }
 
         $this->redirects->subscribeToRememberedTargets((int) $userId);

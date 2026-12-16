@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -29,7 +29,7 @@ use const PREG_SPLIT_DELIM_CAPTURE;
  */
 final class ConditionOptionsAdapter
 {
-    private const TERM_PATTERN = '/^\\s*(?<col>[A-Za-z_][A-Za-z0-9_.]*)\\s+(?:(?<null>IS\\s+(?:NOT\\s+)?NULL)|(?<op>NOT\\s+ILIKE|ILIKE|<>|<=|>=|=|<|>|IN)\\s*(?<operand>.+?))\\s*$/is';
+    private const TERM_PATTERN = '/^\s*(?<col>[A-Za-z_][A-Za-z0-9_.]*)\s+(?:(?<null>IS\s+(?:NOT\s+)?NULL)|(?<op>NOT\s+ILIKE|ILIKE|<>|<=|>=|=|<|>|IN)\s*(?<operand>.+?))\s*$/is';
     private const OPERAND_PATTERN = '/^\'?(?<pre>%?)\?(?<post>%?)\'?$/';
     private const IN_OPERAND_PATTERN = '/^\(\s*\'?\?\'?(?:\s*,\s*\'?\?\'?)*\s*\)$/';
 

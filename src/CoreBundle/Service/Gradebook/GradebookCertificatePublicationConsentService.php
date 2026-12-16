@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Service\Gradebook;
+namespace LiveLMS\CoreBundle\Service\Gradebook;
 
-use Chamilo\CoreBundle\Entity\GradebookCertificate;
 use DateTimeImmutable;
+use LiveLMS\CoreBundle\Entity\GradebookCertificate;
 
 /**
  * Update the owner's voluntary publication approval, without publishing any data.

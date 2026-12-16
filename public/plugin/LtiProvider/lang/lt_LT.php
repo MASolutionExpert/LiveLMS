@@ -34,4 +34,4 @@ $strings['Quizzes'] = 'Užduotys';
 $strings['KeySetUrlJwks'] = 'Raktų rinkinio url (jwks)';
 $strings['NoData'] = 'Nėra duomenų';
 $strings['ToolProvider'] = 'Įrankio teikėjas';
-$strings['ConnectionDetailsHelp'] = 'Naudokite šias vertes, kad užregistruotumėte šį Chamilo įrankį savo išorinėje LTI 1.3 platformoje.';
+$strings['ConnectionDetailsHelp'] = 'Naudokite šias vertes, kad užregistruotumėte šį LiveLMS įrankį savo išorinėje LTI 1.3 platformoje.';

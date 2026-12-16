@@ -1,6 +1,6 @@
 # Change Log
 
-This plugin is developed and maintained at https://github.com/ONLYOFFICE/onlyoffice-chamilo.
+This plugin is developed and maintained at https://github.com/ONLYOFFICE/onlyoffice-livelms.
 
 ##
 ## Added

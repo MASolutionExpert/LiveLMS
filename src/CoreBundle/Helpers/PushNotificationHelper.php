@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Repository\PushSubscriptionRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Repository\PushSubscriptionRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpClient\HttpClient;
 
 class PushNotificationHelper

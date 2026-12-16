@@ -5,7 +5,7 @@ declare(strict_types=1);
 /* For licensing terms, see /license.txt */
 
 /**
- * Minimal Chamilo 2 example plugin.
+ * Minimal LiveLMS 2 example plugin.
  *
  * This plugin is intentionally simple: it can be assigned to a plugin region
  * and renders a small translated message using a configurable greeting.
@@ -20,7 +20,7 @@ class HelloWorldPlugin extends Plugin
     {
         parent::__construct(
             '2.0.0',
-            'Chamilo',
+            'LiveLMS',
             [
                 'show_type' => [
                     'type' => 'select',

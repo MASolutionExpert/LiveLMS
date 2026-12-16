@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Search\Xapian;
+namespace LiveLMS\CoreBundle\Search\Xapian;
 
 use Exception;
 use RuntimeException;
@@ -15,9 +15,9 @@ use XapianTermGenerator;
 use XapianWritableDatabase;
 
 /**
- * Base Xapian indexer for Chamilo 2.
+ * Base Xapian indexer for LiveLMS 2.
  *
- * This is a modernized version of the legacy XapianIndexer from Chamilo 1,
+ * This is a modernized version of the legacy XapianIndexer from LiveLMS 1,
  * adapted to namespaces and DI.
  */
 abstract class XapianIndexer

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller;
+namespace LiveLMS\CoreBundle\Controller;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportDocumentFactory;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportPasswordGuard;
-use Chamilo\CoreBundle\Service\PersonalDataExport\PersonalDataExportPusher;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportDocumentFactory;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportPasswordGuard;
+use LiveLMS\CoreBundle\Service\PersonalDataExport\PersonalDataExportPusher;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\HeaderUtils;
@@ -43,7 +43,7 @@ class PersonalDataExportController extends AbstractController
         private readonly TranslatorInterface $translator,
     ) {}
 
-    #[Route('/export-options', name: 'chamilo_core_social_personal_data_export_options', methods: ['GET'])]
+    #[Route('/export-options', name: 'livelms_core_social_personal_data_export_options', methods: ['GET'])]
     public function exportOptions(): JsonResponse
     {
         if ($this->isGdprDisabled()) {
@@ -61,7 +61,7 @@ class PersonalDataExportController extends AbstractController
         ]);
     }
 
-    #[Route('/export-download', name: 'chamilo_core_social_personal_data_export_download', methods: ['POST'])]
+    #[Route('/export-download', name: 'livelms_core_social_personal_data_export_download', methods: ['POST'])]
     public function download(
         Request $request,
         #[CurrentUser]
@@ -92,7 +92,7 @@ class PersonalDataExportController extends AbstractController
 
         $stamp = (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Ymd\THis\Z');
         $basename = \sprintf(
-            'chamilo-personal-data-%s-%s',
+            'livelms-personal-data-%s-%s',
             $this->safeFilenamePart((string) $currentUser->getUsername()),
             $stamp
         );
@@ -118,7 +118,7 @@ class PersonalDataExportController extends AbstractController
         return $response;
     }
 
-    #[Route('/export-to-url', name: 'chamilo_core_social_personal_data_export_to_url', methods: ['POST'])]
+    #[Route('/export-to-url', name: 'livelms_core_social_personal_data_export_to_url', methods: ['POST'])]
     public function exportToUrl(
         Request $request,
         #[CurrentUser]

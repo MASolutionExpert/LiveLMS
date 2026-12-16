@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Bảng điều khiển';
-$strings['plugin_comment'] = 'Bảng điều khiển quản trị với thống kê an toàn của nền tảng Chamilo 2.';
+$strings['plugin_comment'] = 'Bảng điều khiển quản trị với thống kê an toàn của nền tảng LiveLMS 2.';
 $strings['PluginIsNotEnabled'] = 'Plugin Bảng điều khiển chưa được kích hoạt.';
 $strings['DashboardIntro'] = 'Bảng điều khiển này hiển thị tổng quan ngắn gọn về nền tảng.';
 $strings['BackToAdministration'] = 'Quay lại phần quản trị';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Tài khoản nền tảng đang hoạt động
 $strings['ContentOverview'] = 'Tổng quan nội dung';
 $strings['ContentOverviewSubtitle'] = 'Các đối tượng học tập chính có sẵn trên nền tảng.';
 $strings['StorageOverview'] = 'Siêu dữ liệu lưu trữ';
-$strings['StorageOverviewSubtitle'] = 'Các tệp được theo dõi bởi bảng tài nguyên và tài sản của Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Các tệp được theo dõi bởi bảng tài nguyên và tài sản của LiveLMS.';
 $strings['LearningPathsDescription'] = 'Lộ trình học tập của khóa học';
 $strings['ExercisesDescription'] = 'Bài tập của khóa học';
 $strings['CoursesDescription'] = 'Khóa học có sẵn';

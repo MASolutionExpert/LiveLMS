@@ -16,5 +16,5 @@ $strings['Formula3'] = 'Succeser - Fejl / 3';
 $strings['QuestionsEvaluated'] = 'Evaluerede spørgsmål';
 $strings['RecalculateQuestionScores'] = 'Genberegne spørgsmåls point';
 $strings['FormulaSavedForExerciseX'] = 'Formel gemt for øvelse "%s".';
-$strings['NoFormulaHelp'] = 'Behold standard Chamilo-scoringsadfærden for denne test.';
+$strings['NoFormulaHelp'] = 'Behold standard LiveLMS-scoringsadfærden for denne test.';
 $strings['enable'] = 'Aktivér';

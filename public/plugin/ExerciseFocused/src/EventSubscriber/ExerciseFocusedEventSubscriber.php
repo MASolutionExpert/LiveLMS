@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\Events;
-use Chamilo\CoreBundle\Event\ExerciseReportActionEvent;
+use LiveLMS\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\ExerciseReportActionEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class ExerciseFocusedEventSubscriber implements EventSubscriberInterface

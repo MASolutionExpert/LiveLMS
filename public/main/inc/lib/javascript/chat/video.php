@@ -1,7 +1,7 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Entity\ChatVideo;
+use LiveLMS\CoreBundle\Entity\ChatVideo;
 
 require_once __DIR__.'/../../../global.inc.php';
 

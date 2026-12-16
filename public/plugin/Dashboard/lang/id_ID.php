@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Dasbor';
-$strings['plugin_comment'] = 'Dasbor administrasi dengan statistik platform Chamilo 2 yang aman.';
+$strings['plugin_comment'] = 'Dasbor administrasi dengan statistik platform LiveLMS 2 yang aman.';
 $strings['PluginIsNotEnabled'] = 'Plugin Dasbor tidak diaktifkan.';
 $strings['DashboardIntro'] = 'Dasbor ini menampilkan ikhtisar ringkas platform.';
 $strings['BackToAdministration'] = 'Kembali ke administrasi';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Akun platform aktif dan tidak aktif.';
 $strings['ContentOverview'] = 'Ikhtisar konten';
 $strings['ContentOverviewSubtitle'] = 'Objek pembelajaran utama yang tersedia di platform.';
 $strings['StorageOverview'] = 'Metadata penyimpanan';
-$strings['StorageOverviewSubtitle'] = 'Berkas yang dilacak oleh tabel sumber daya dan aset Chamilo.';
+$strings['StorageOverviewSubtitle'] = 'Berkas yang dilacak oleh tabel sumber daya dan aset LiveLMS.';
 $strings['LearningPathsDescription'] = 'Learning path mata kuliah';
 $strings['ExercisesDescription'] = 'Latihan mata kuliah';
 $strings['CoursesDescription'] = 'Mata kuliah yang tersedia';

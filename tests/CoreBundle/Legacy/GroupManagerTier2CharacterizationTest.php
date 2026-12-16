@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
 use GroupManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -26,7 +26,7 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
  */
 final class GroupManagerTier2CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private int $userSeq = 0;
 
@@ -45,11 +45,11 @@ final class GroupManagerTier2CharacterizationTest extends KernelTestCase
         Database::setManager($this->getEntityManager());
         Database::setConnection($this->getEntityManager()->getConnection());
 
-        ChamiloSession::write('_user', ['id' => 1]);
-        ChamiloSession::write('_real_cid', 1);
-        ChamiloSession::write('_cid', 'AIACT');
-        ChamiloSession::write('_course', api_get_course_info('AIACT'));
-        ChamiloSession::write('sid', 0);
+        LiveLMSSession::write('_user', ['id' => 1]);
+        LiveLMSSession::write('_real_cid', 1);
+        LiveLMSSession::write('_cid', 'AIACT');
+        LiveLMSSession::write('_course', api_get_course_info('AIACT'));
+        LiveLMSSession::write('sid', 0);
     }
 
     private function conn(): Connection
@@ -184,7 +184,7 @@ final class GroupManagerTier2CharacterizationTest extends KernelTestCase
         self::getContainer()->get('security.token_storage')
             ->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()))
         ;
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
 
         $baseId = GroupManager::create_group('gm_base_'.getmypid(), 0, 0, 0);
         $this->assertGreaterThan(0, $baseId);
@@ -255,7 +255,7 @@ final class GroupManagerTier2CharacterizationTest extends KernelTestCase
         self::getContainer()->get('security.token_storage')
             ->setToken(new UsernamePasswordToken($admin, 'main', $admin->getRoles()))
         ;
-        ChamiloSession::write('_user', ['id' => $admin->getId()]);
+        LiveLMSSession::write('_user', ['id' => $admin->getId()]);
 
         $baseId = GroupManager::create_group('gm_zero_'.getmypid(), 0, 0, 0);
         GroupManager::subscribeUsers([$this->makeUser('zero1')], $this->entity($baseId));

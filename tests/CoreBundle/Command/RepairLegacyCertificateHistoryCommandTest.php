@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Command;
+namespace LiveLMS\Tests\CoreBundle\Command;
 
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\Command;
@@ -21,14 +21,14 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 final class RepairLegacyCertificateHistoryCommandTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private string $root;
 
     protected function setUp(): void
     {
         self::bootKernel();
-        $this->root = sys_get_temp_dir().'/chamilo_legacy_root_'.getmypid();
+        $this->root = sys_get_temp_dir().'/livelms_legacy_root_'.getmypid();
         mkdir($this->root.'/app/upload/users', 0777, true);
     }
 
@@ -48,7 +48,7 @@ final class RepairLegacyCertificateHistoryCommandTest extends KernelTestCase
 
     private function runCommand(array $args): CommandTester
     {
-        $tester = new CommandTester((new Application(self::$kernel))->find('chamilo:migration:repair-legacy-certificate-history'));
+        $tester = new CommandTester((new Application(self::$kernel))->find('livelms:migration:repair-legacy-certificate-history'));
         $tester->execute($args + ['--source-database' => $this->conn()->fetchOne('SELECT DATABASE()'), '--legacy-root' => $this->root]);
 
         return $tester;

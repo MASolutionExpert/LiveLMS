@@ -1,16 +1,16 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Task;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Task;
 
-use Chamilo\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
+use LiveLMS\PluginBundle\MigrationMoodle\Extractor\LoadedCoursesFilterExtractor;
 
 /**
  * Class FilesForLessonAnswersTask.
  *
- * Task for migrate the files for Moodle lesson answers in the files for Chamilo course documents.
+ * Task for migrate the files for Moodle lesson answers in the files for LiveLMS course documents.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Task
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Task
  */
 class FilesForLessonAnswersTask extends CourseFilesTask
 {

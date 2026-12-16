@@ -17,16 +17,16 @@
 
 require_once __DIR__.'/../../main/inc/global.inc.php';
 
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\TrackEAttempt;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Upload\AntivirusGuard;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusGuard;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CQuizQuestion;
-use ChamiloSession as Session;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CQuizQuestion;
+use LiveLMSSession as Session;
 
 const ONLYOFFICE_CALLBACK_LOG_ENABLED = false;
 
@@ -1272,8 +1272,8 @@ function getResourceNodeRepository(): ?ResourceNodeRepository
             }
 
             $serviceIds = [
-                'Chamilo\\CoreBundle\\Repository\\ResourceNodeRepository',
-                'chamilo.repository.resource_node',
+                'LiveLMS\\CoreBundle\\Repository\\ResourceNodeRepository',
+                'livelms.repository.resource_node',
             ];
 
             foreach ($serviceIds as $serviceId) {

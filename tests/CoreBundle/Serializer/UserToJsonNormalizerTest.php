@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Serializer;
+namespace LiveLMS\Tests\CoreBundle\Serializer;
 
-use Chamilo\CoreBundle\Serializer\UserToJsonNormalizer;
-use Chamilo\Tests\ChamiloTestTrait;
+use LiveLMS\CoreBundle\Serializer\UserToJsonNormalizer;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class UserToJsonNormalizerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testSerialize(): void
     {

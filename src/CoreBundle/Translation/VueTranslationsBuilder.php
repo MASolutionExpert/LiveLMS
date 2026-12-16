@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Translation;
+namespace LiveLMS\CoreBundle\Translation;
 
-use Chamilo\CoreBundle\Entity\Language;
+use LiveLMS\CoreBundle\Entity\Language;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Translation\Loader\PoFileLoader;
 use Symfony\Component\Translation\TranslatorBagInterface;
@@ -15,7 +15,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * Turns a Symfony translation catalogue into the message map vue-i18n expects.
  *
- * Shared by chamilo:update_vue_translations and LocaleController, which must agree key
+ * Shared by livelms:update_vue_translations and LocaleController, which must agree key
  * for key. vue-i18n numbers its placeholders ({0}) and reads { } @ $ | as syntax;
  * gettext uses %s and %d and treats nothing specially.
  *

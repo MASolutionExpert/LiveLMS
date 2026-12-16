@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\LtiBundle\Form;
+namespace LiveLMS\LtiBundle\Form;
 
-use Chamilo\LtiBundle\Entity\ExternalTool;
 use ImsLtiCartridge;
+use LiveLMS\LtiBundle\Entity\ExternalTool;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -73,7 +73,7 @@ class ExternalToolType extends AbstractType
                     $this->textFieldOptions(
                         'Launch URL',
                         false,
-                        'For LTI 1.3, Launch URL can be completed later after registering Chamilo in the external provider. For LTI 1.0 / 1.1, Launch URL is still required.'
+                        'For LTI 1.3, Launch URL can be completed later after registering LiveLMS in the external provider. For LTI 1.0 / 1.1, Launch URL is still required.'
                     )
                 )
                 ->add(

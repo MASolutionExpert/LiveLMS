@@ -4,19 +4,19 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Entity\Message;
-use Chamilo\CoreBundle\Entity\MessageAttachment;
-use Chamilo\CoreBundle\Entity\MessageRelUser;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Entity\Usergroup;
-use Chamilo\CoreBundle\Repository\MessageRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
+use LiveLMS\CoreBundle\Entity\Message;
+use LiveLMS\CoreBundle\Entity\MessageAttachment;
+use LiveLMS\CoreBundle\Entity\MessageRelUser;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Repository\MessageRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
@@ -354,7 +354,7 @@ class MessageHelper
 
     /**
      * Builds the FROM address used in outgoing emails.
-     * Priority (name): mail.mailer_from_name → platform.site_name → "Chamilo"
+     * Priority (name): mail.mailer_from_name → platform.site_name → "LiveLMS"
      * Priority (email): mail.mailer_from_email → admin.administrator_email → noreply@{host}
      * Host resolution: AccessUrl → RequestStack → 'example.org'.
      */
@@ -363,7 +363,7 @@ class MessageHelper
         // Resolve display name
         $fromName = $this->settingsManager->getSetting('mail.mailer_from_name')
             ?: $this->settingsManager->getSetting('platform.site_name', true)
-                ?: 'Chamilo';
+                ?: 'LiveLMS';
 
         // Resolve email candidates (only existing/valid settings)
         $candidates = [

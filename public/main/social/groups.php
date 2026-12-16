@@ -6,7 +6,7 @@
  * @author Julio Montoya <gugli100@gmail.com>
  */
 
-use Chamilo\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
 
 $cidReset = true;
 require_once __DIR__.'/../inc/global.inc.php';

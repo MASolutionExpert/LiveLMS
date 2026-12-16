@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = '导览';
-$strings['plugin_comment'] = '此插件向人们展示如何使用您的 Chamilo LMS。您必须激活一个区域（例如“header-right”）来显示启动导览的按钮。';
+$strings['plugin_comment'] = '此插件向人们展示如何使用您的 LiveLMS LMS。您必须激活一个区域（例如“header-right”）来显示启动导览的按钮。';
 
 /* Strings for settings */
 $strings['show_tour'] = '显示导览';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = '开始导览';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = '欢迎来到 <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = '欢迎来到 <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = '菜单栏，链接到门户的主要部分';
 $strings['TheRightPanelStep'] = '侧边栏面板';
 $strings['TheUserImageBlock'] = '您的个人资料照片';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = '要启用仪表板面板，您必须先在插件的管理员部分激活可能的面板，然后返回此处选择您想在仪表板上看到的面板。';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = '管理面板允许您管理 Chamilo 门户中的所有资源。';
+$strings['AdministrationAllowsYouToManageYourPortal'] = '管理面板允许您管理 LiveLMS 门户中的所有资源。';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = '用户块允许您管理与用户相关的所有事项。';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = '课程块为您提供课程创建、编辑等的访问权限。其他块也专用于特定用途。';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = '此模块提供教室管理功能访问�
 $strings['tour_admin_security_title'] = '安全';
 $strings['tour_admin_security_content'] = '使用此区域查看登录尝试、安全相关报告以及平台上可用的其他安全工具。';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = '此模块提供官方 Chamilo 参考资料、用户指南、论坛、安装资源以及服务提供商和项目信息的链接。';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = '此模块提供官方 LiveLMS 参考资料、用户指南、论坛、安装资源以及服务提供商和项目信息的链接。';
 
 $strings['tour_admin_health_check_title'] = '健康检查';
 $strings['tour_admin_health_check_content'] = '此区域通过列出环境检查、可写路径和重要安装警告，帮助您审查平台的运行状况。';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = '版本检查';
 $strings['tour_admin_version_check_content'] = '使用此模块注册您的门户网站，并启用版本检查功能和公共平台列表选项。';
 
 $strings['tour_admin_professional_support_title'] = '专业支持';
-$strings['tour_admin_professional_support_content'] = '此模块说明如何联系官方 Chamilo 提供商，以获取咨询、托管、培训和定制开发支持。';
+$strings['tour_admin_professional_support_content'] = '此模块说明如何联系官方 LiveLMS 提供商，以获取咨询、托管、培训和定制开发支持。';
 
-$strings['tour_admin_news_title'] = 'Chamilo 新闻';
-$strings['tour_admin_news_content'] = '此部分显示 Chamilo 项目的最新新闻和公告。';
+$strings['tour_admin_news_title'] = 'LiveLMS 新闻';
+$strings['tour_admin_news_content'] = '此部分显示 LiveLMS 项目的最新新闻和公告。';
 
 $strings['tour_home_topbar_logo_title'] = '平台标志';
 $strings['tour_home_topbar_logo_content'] = '此标志会带你返回平台首页。';

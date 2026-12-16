@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource;
+namespace LiveLMS\CoreBundle\ApiResource;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\UserCertificatesInCourseAndSessionStateProvider;
+use LiveLMS\CoreBundle\State\UserCertificatesInCourseAndSessionStateProvider;
 
 #[ApiResource(
     shortName: 'UserCertificateInCourseAndSession',

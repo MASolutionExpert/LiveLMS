@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\FileIntegrityChecker;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use Database;
 use Doctrine\ORM\EntityManager;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\FileIntegrityChecker;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -51,7 +51,7 @@ class FileIntegrityScanCommand extends Command
             ->addOption('debug', null, InputOption::VALUE_NONE, 'Enable verbose debug output')
             ->setHelp(
                 'Intended to run from cron, e.g.:'."\n\n"
-                .'    0 3 * * *  cd /var/www/chamilo && php bin/console app:file-integrity:scan'."\n\n"
+                .'    0 3 * * *  cd /srv/livelms && php bin/console app:file-integrity:scan'."\n\n"
                 .'Recipients come from the "security.file_integrity_check_notify_admins" setting, or '
                 .'every global administrator when that list is empty. During a maintenance window opened '
                 .'with app:file-integrity:snooze, the current tree is silently adopted as the new baseline '
@@ -142,11 +142,11 @@ class FileIntegrityScanCommand extends Command
      */
     private function notifyAdmins(array $report): int
     {
-        $subject = $this->twig->render('@ChamiloCore/Mailer/Legacy/file_integrity_alert_subject.html.twig', [
+        $subject = $this->twig->render('@LiveLMSCore/Mailer/Legacy/file_integrity_alert_subject.html.twig', [
             'platform' => (string) $this->settingsManager->getSetting('platform.site_name'),
         ]);
 
-        $body = $this->twig->render('@ChamiloCore/Mailer/Legacy/file_integrity_alert_body.html.twig', [
+        $body = $this->twig->render('@LiveLMSCore/Mailer/Legacy/file_integrity_alert_body.html.twig', [
             'added_count' => $report['addedCount'],
             'modified_count' => $report['modifiedCount'],
             'deleted_count' => $report['deletedCount'],

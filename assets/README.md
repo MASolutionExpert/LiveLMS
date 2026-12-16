@@ -1,18 +1,18 @@
-# Managing CSS and JavaScript in Chamilo.
+# Managing CSS and JavaScript in LiveLMS.
 
 The folder "assets" will be processed by the js library Webpack Encore and the result will be saved in public/build folder.
 
 For this, we first need to install yarn. 
-Yarn is a JavaScript dependencies manager similar to Bower (that we also used for development in Chamilo 1.11.x), 
+Yarn is a JavaScript dependencies manager similar to Bower (that we also used for development in LiveLMS 1.11.x),
 only that Bower is deprecated now.
 
 To install yarn v2, follow the installation instructions here https://yarnpkg.com/getting-started/install
 
-After the installation run this command in the Chamilo root:
+After the installation run this command in the LiveLMS root:
 
 ``yarn install``
 
-yarn will read the dependencies in the **packages.json** file and save the dependencies in the 'node_modules' folder (which must **NOT** be committed** to the Chamilo repository).
+yarn will read the dependencies in the **packages.json** file and save the dependencies in the 'node_modules' folder (which must **NOT** be committed** to the LiveLMS repository).
 
 To upgrade packages:
 

@@ -4,8 +4,8 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
-use Chamilo\CoreBundle\Event\Events;
+use LiveLMS\CoreBundle\Event\CourseUserSubscriptionCheckEvent;
+use LiveLMS\CoreBundle\Event\Events;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final class BuyCoursesCourseUserSubscriptionEventSubscriber implements EventSubscriberInterface

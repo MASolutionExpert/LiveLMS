@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt. */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Security\Upload\AntivirusGuard;
-use Chamilo\CoreBundle\Service\Pens\PensRemoteException;
-use Chamilo\CoreBundle\Service\Pens\PensRemoteTransport;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Security\Upload\AntivirusGuard;
+use LiveLMS\CoreBundle\Service\Pens\PensRemoteException;
+use LiveLMS\CoreBundle\Service\Pens\PensRemoteTransport;
 use League\Flysystem\FilesystemOperator;
 
 require_once __DIR__.'/../../../main/inc/global.inc.php';

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\Importer;
+namespace LiveLMS\PluginBundle\XApi\Importer;
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 use Exception;
 use Symfony\Component\Filesystem\Filesystem;
 use ZipArchive;

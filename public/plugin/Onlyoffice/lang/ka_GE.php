@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE კონექტორი საშუალებას გაძლევთ ნახოთ, შეცვალოთ და თანამშრომლობით იმუშაოთ ტექსტურ დოკუმენტებზე, ცხრილებზე და პრეზენტაციებზე Chamilo-ში ONLYOFFICE Docs-ის გამოყენებით.';
+$strings['plugin_comment'] = 'ONLYOFFICE კონექტორი საშუალებას გაძლევთ ნახოთ, შეცვალოთ და თანამშრომლობით იმუშაოთ ტექსტურ დოკუმენტებზე, ცხრილებზე და პრეზენტაციებზე LiveLMS-ში ONLYOFFICE Docs-ის გამოყენებით.';
 $strings['enable_onlyoffice_plugin'] = 'ჩართვა';
 $strings['document_server_url'] = 'ONLYOFFICE Docs-ის მისამართი';
 $strings['jwt_secret'] = 'საიდუმლო გასაღები (დატოვეთ ცარიელი გამორთვისთვის)';

@@ -24,7 +24,7 @@ const props = defineProps({
   layoutBusy: { type: Boolean, default: false },
   canExportScorm: { type: Boolean, default: false },
   canExportPdf: { type: Boolean, default: false },
-  canExportChamilo: { type: Boolean, default: false },
+  canExportLiveLMS: { type: Boolean, default: false },
   canAutoLaunch: { type: Boolean, default: false },
   canCopy: { type: Boolean, default: false },
   canCopyScorm: { type: Boolean, default: false },
@@ -36,7 +36,7 @@ const props = defineProps({
 })
 
 const emit = defineEmits([
-  "export-chamilo",
+  "export-livelms",
   "export-pdf",
   "layout-changed",
   "management-changed",
@@ -344,13 +344,13 @@ const toggleOpen = () => {
             :canCopy="canCopy"
             :canCopyScorm="canCopyScorm"
             :canExportPdf="canExportPdf"
-            :canExportChamilo="canExportChamilo"
+            :canExportLiveLMS="canExportLiveLMS"
             :canExportScorm="canExportScorm"
             :canSeriousGame="canSeriousGame"
             :lp="element"
             :ringDash="ringDash"
             :ringValue="ringValue"
-            @export-chamilo="emit('export-chamilo', element)"
+            @export-livelms="emit('export-livelms', element)"
             @export-pdf="emit('export-pdf', element)"
             @management-changed="emit('management-changed')"
             @visibility-changed="emit('visibility-changed')"

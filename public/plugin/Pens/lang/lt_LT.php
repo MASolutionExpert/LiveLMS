@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Teikia palaikymą PENS pakuočių keitimo standartui. Rekomenduojamas galinis taškas: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Šis puslapis rodo Chamilo 2 PENS galinio taško gautus pakuočių.';
+$strings['PensAdminIntro'] = 'Šis puslapis rodo LiveLMS 2 PENS galinio taško gautus pakuočių.';
 $strings['PensBackToPlugins'] = 'Grįžti į įskiepius';
 $strings['PensNoPackages'] = 'Kol kas negauta jokių PENS pakuočių.';
 

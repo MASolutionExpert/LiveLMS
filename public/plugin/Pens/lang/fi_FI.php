@@ -6,7 +6,7 @@ $strings['plugin_title'] = 'PENS';
 $strings['plugin_comment'] = 'Tarjoaa tuen PENS-pakettien vaihto-standardeille. Suositeltu päätepiste: /plugin/pens/collect.';
 
 $strings['PensAdminTitle'] = 'PENS';
-$strings['PensAdminIntro'] = 'Tämä sivu näyttää Chamilo 2:ssa PENS-päätepisteen vastaanottamien pakettien tiedot.';
+$strings['PensAdminIntro'] = 'Tämä sivu näyttää LiveLMS 2:ssa PENS-päätepisteen vastaanottamien pakettien tiedot.';
 $strings['PensBackToPlugins'] = 'Takaisin liitännäisiin';
 $strings['PensNoPackages'] = 'Yhtään PENS-pakettia ei ole vielä vastaanotettu.';
 

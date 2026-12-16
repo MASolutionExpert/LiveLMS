@@ -4,13 +4,13 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State;
+namespace LiveLMS\CoreBundle\State;
 
 use ApiPlatform\Metadata\CollectionOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\Helpers\CourseLinkSessionHelper;
-use Chamilo\CourseBundle\Entity\CToolIntro;
+use LiveLMS\CoreBundle\Helpers\CourseLinkSessionHelper;
+use LiveLMS\CourseBundle\Entity\CToolIntro;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**

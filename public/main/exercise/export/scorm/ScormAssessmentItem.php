@@ -4,7 +4,7 @@
 
 /**
  * A SCORM item. It corresponds to a single question.
- * This class allows export from Chamilo SCORM 1.2 format of a single question.
+ * This class allows export from LiveLMS SCORM 1.2 format of a single question.
  * It is not usable as-is, but must be subclassed, to support different kinds of questions.
  *
  * Every start_*() and corresponding end_*(), as well as export_*() methods return a string.

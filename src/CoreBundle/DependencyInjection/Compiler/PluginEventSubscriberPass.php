@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\DependencyInjection\Compiler;
+namespace LiveLMS\CoreBundle\DependencyInjection\Compiler;
 
 use SplFileInfo;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;

@@ -4,50 +4,50 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\State\LearningPath;
+namespace LiveLMS\CoreBundle\State\LearningPath;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
-use Chamilo\CoreBundle\ApiResource\LearningPath\LearningPathRuntime;
-use Chamilo\CoreBundle\Entity\AbstractResource;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\LpAdvancedAccessHelper;
-use Chamilo\CoreBundle\Helpers\PluginHelper;
-use Chamilo\CoreBundle\Helpers\SafeHttpClientHelper;
-use Chamilo\CoreBundle\Helpers\StudentViewHelper;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathAssignmentResolver;
-use Chamilo\CoreBundle\Service\LearningPath\LearningPathFinalItemManager;
-use Chamilo\CoreBundle\Service\LearningPath\ScormRuntimeManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDocument;
-use Chamilo\CourseBundle\Entity\CForum;
-use Chamilo\CourseBundle\Entity\CForumThread;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CLink;
-use Chamilo\CourseBundle\Entity\CLp;
-use Chamilo\CourseBundle\Entity\CLpItem;
-use Chamilo\CourseBundle\Entity\CLpItemView;
-use Chamilo\CourseBundle\Entity\CLpView;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
-use Chamilo\CourseBundle\Entity\CSurvey;
-use Chamilo\CourseBundle\Entity\CToolbox;
-use Chamilo\CourseBundle\Repository\CLpItemRepository;
-use Chamilo\CourseBundle\Repository\CLpRepository;
-use Chamilo\CourseBundle\Settings\SettingsCourseManager;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\ApiResource\LearningPath\LearningPathRuntime;
+use LiveLMS\CoreBundle\Entity\AbstractResource;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\LpAdvancedAccessHelper;
+use LiveLMS\CoreBundle\Helpers\PluginHelper;
+use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
+use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathAssignmentResolver;
+use LiveLMS\CoreBundle\Service\LearningPath\LearningPathFinalItemManager;
+use LiveLMS\CoreBundle\Service\LearningPath\ScormRuntimeManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDocument;
+use LiveLMS\CourseBundle\Entity\CForum;
+use LiveLMS\CourseBundle\Entity\CForumThread;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CLink;
+use LiveLMS\CourseBundle\Entity\CLp;
+use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CourseBundle\Entity\CSurvey;
+use LiveLMS\CourseBundle\Entity\CToolbox;
+use LiveLMS\CourseBundle\Repository\CLpItemRepository;
+use LiveLMS\CourseBundle\Repository\CLpRepository;
+use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Filesystem\Exception\FileNotFoundException;
 use Symfony\Component\HttpFoundation\Request;
@@ -407,7 +407,7 @@ final readonly class LearningPathRuntimeProvider implements ProviderInterface
                 $runtime->scorm['values'] ?? [],
                 JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES,
             ));
-            $runtime->contentUrl .= '#chamilo_scorm_state='.rawurlencode($encodedState);
+            $runtime->contentUrl .= '#livelms_scorm_state='.rawurlencode($encodedState);
         }
         $runtime->listUrl = $this->buildListUrl($course, $session, $group, $request);
         [$runtime->nextLearningPathUrl, $runtime->nextLearningPathTitle] = $this->buildNextLearningPathInfo(
@@ -1068,7 +1068,7 @@ final readonly class LearningPathRuntimeProvider implements ProviderInterface
             return false;
         }
 
-        $options = SafeHttpClientHelper::withChamiloProxy([
+        $options = SafeHttpClientHelper::withLiveLMSProxy([
             'timeout' => 4,
             'max_redirects' => 5,
         ]);

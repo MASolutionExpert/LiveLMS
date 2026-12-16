@@ -1,15 +1,15 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\MigrationMoodle\Transformer\Property;
+namespace LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property;
 
-use Chamilo\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
-use Chamilo\PluginBundle\MigrationMoodle\Loader\LessonAnswersShortAnswerLoader;
+use LiveLMS\PluginBundle\MigrationMoodle\Interfaces\TransformPropertyInterface;
+use LiveLMS\PluginBundle\MigrationMoodle\Loader\LessonAnswersShortAnswerLoader;
 
 /**
  * Class UserQuestionAnswerShortanswer.
  *
- * @package Chamilo\PluginBundle\MigrationMoodle\Transformer\Property
+ * @package LiveLMS\PluginBundle\MigrationMoodle\Transformer\Property
  */
 class UserQuestionAnswerShortanswer implements TransformPropertyInterface
 {

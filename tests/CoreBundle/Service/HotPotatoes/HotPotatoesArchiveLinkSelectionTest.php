@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Service\HotPotatoes;
+namespace LiveLMS\Tests\CoreBundle\Service\HotPotatoes;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
-use Chamilo\CourseBundle\Entity\CDocument;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionProperty;

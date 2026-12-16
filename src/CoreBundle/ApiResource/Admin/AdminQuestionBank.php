@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\Admin;
+namespace LiveLMS\CoreBundle\ApiResource\Admin;
 
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
@@ -12,8 +12,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Parameter;
-use Chamilo\CoreBundle\State\Admin\AdminQuestionBankProcessor;
-use Chamilo\CoreBundle\State\Admin\AdminQuestionBankProvider;
+use LiveLMS\CoreBundle\State\Admin\AdminQuestionBankProcessor;
+use LiveLMS\CoreBundle\State\Admin\AdminQuestionBankProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\XApi\ToolExperience\Statement;
+namespace LiveLMS\PluginBundle\XApi\ToolExperience\Statement;
 
-use Chamilo\CoreBundle\Entity\Portfolio as PortfolioEntity;
-use Chamilo\CoreBundle\Entity\PortfolioComment as PortfolioCommentEntity;
+use LiveLMS\CoreBundle\Entity\Portfolio as PortfolioEntity;
+use LiveLMS\CoreBundle\Entity\PortfolioComment as PortfolioCommentEntity;
 
 /**
  * Class PortfolioComment.
@@ -31,11 +31,11 @@ abstract class PortfolioComment extends BaseStatement
 
         $category = $this->item->getCategory();
         if ($category) {
-            $categoryActivity = new \Chamilo\PluginBundle\XApi\ToolExperience\Activity\PortfolioCategory($category);
+            $categoryActivity = new \LiveLMS\PluginBundle\XApi\ToolExperience\Activity\PortfolioCategory($category);
             $context = $this->mergeGroupingActivity($context, $categoryActivity->generate());
         }
 
-        $itemActivity = new \Chamilo\PluginBundle\XApi\ToolExperience\Activity\PortfolioItem($this->item);
+        $itemActivity = new \LiveLMS\PluginBundle\XApi\ToolExperience\Activity\PortfolioItem($this->item);
         $context = $this->mergeGroupingActivity($context, $itemActivity->generate());
 
         return $context;

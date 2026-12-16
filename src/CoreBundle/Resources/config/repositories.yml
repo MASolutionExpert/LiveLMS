@@ -6,44 +6,44 @@ services:
 
     Vich\UploaderBundle\Storage\FlysystemStorage: ~
 
-    Chamilo\CoreBundle\Repository\ResourceNodeRepository: ~
+    LiveLMS\CoreBundle\Repository\ResourceNodeRepository: ~
 
     # Classic entity repositories
-    Chamilo\CoreBundle\Repository\:
+    LiveLMS\CoreBundle\Repository\:
         resource: '../../Repository'
         exclude: '../../Repository/{Node,ResourceRepository.php}'
         tags: ['doctrine.repository_service']
 
     # Core repositories
-    Chamilo\CoreBundle\Repository\Node\:
+    LiveLMS\CoreBundle\Repository\Node\:
         resource: '../../Repository/Node'
         calls:
             - setAuthorizationChecker: ['@security.authorization_checker']
             - setRouter: ['@router']
             - setSlugify: ['@cocur_slugify']
-            - setToolChain: ['@Chamilo\CoreBundle\Tool\ToolChain']
-            - setResourceNodeRepository: ['@Chamilo\CoreBundle\Repository\ResourceNodeRepository']
+            - setToolChain: ['@LiveLMS\CoreBundle\Tool\ToolChain']
+            - setResourceNodeRepository: ['@LiveLMS\CoreBundle\Repository\ResourceNodeRepository']
             - setRequestStack: ['@request_stack']
         tags: ['doctrine.repository_service']
 
     # Extends ResourceRepository but lives outside Node/, so it needs the same calls
-    Chamilo\CoreBundle\Repository\GradebookCertificateRepository:
+    LiveLMS\CoreBundle\Repository\GradebookCertificateRepository:
         calls:
             - setAuthorizationChecker: ['@security.authorization_checker']
             - setRouter: ['@router']
             - setSlugify: ['@cocur_slugify']
-            - setToolChain: ['@Chamilo\CoreBundle\Tool\ToolChain']
-            - setResourceNodeRepository: ['@Chamilo\CoreBundle\Repository\ResourceNodeRepository']
+            - setToolChain: ['@LiveLMS\CoreBundle\Tool\ToolChain']
+            - setResourceNodeRepository: ['@LiveLMS\CoreBundle\Repository\ResourceNodeRepository']
             - setRequestStack: ['@request_stack']
         tags: ['doctrine.repository_service']
 
     # User repository
-    Chamilo\CoreBundle\Repository\Node\UserRepository:
+    LiveLMS\CoreBundle\Repository\Node\UserRepository:
         calls:
             - setHasher: ['@security.user_password_hasher']
             - setAuthorizationChecker: ['@security.authorization_checker']
             - setRouter: ['@router']
             - setSlugify: ['@cocur_slugify']
-            - setToolChain: ['@Chamilo\CoreBundle\Tool\ToolChain']
-            - setResourceNodeRepository: ['@Chamilo\CoreBundle\Repository\ResourceNodeRepository']
+            - setToolChain: ['@LiveLMS\CoreBundle\Tool\ToolChain']
+            - setResourceNodeRepository: ['@LiveLMS\CoreBundle\Repository\ResourceNodeRepository']
             - setRequestStack: ['@request_stack']

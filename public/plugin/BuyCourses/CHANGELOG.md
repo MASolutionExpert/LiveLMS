@@ -228,7 +228,7 @@ Fix: the "Search" filter card on the same three sales report pages had its form
 elements (radio buttons, the "Order status" select, the Search button) touching the
 card's border with no internal padding, breaking the platform's 8-point spacing.
 The `formShell` wrapper div relied entirely on nested `[&_.form-group]:p-5`-style
-selectors for its padding, but Chamilo's `FormValidator` renders this form's fields
+selectors for its padding, but LiveLMS's `FormValidator` renders this form's fields
 inside `<div class="row mb-3">` wrappers, not `.form-group` — so that padding rule
 never matched anything. Added padding directly on the wrapper itself.
 
@@ -256,7 +256,7 @@ service or product sale without a custom image made the request that renders it
 throw a fatal error. Present in four places (`buycourses.ajax.php` twice,
 `service_panel.php`, `panel.ajax.php`); replaced with `Display::get_icon_path()`,
 the actual core helper (also wired up as Twig's `icon` filter) used everywhere
-else in Chamilo for this exact fallback.
+else in LiveLMS for this exact fallback.
 
 Fix: the "Purchase history" table on `/my-services` now shows the purchase date and
 time (previously date only), and the downloadable invoice now shows both the
@@ -288,7 +288,7 @@ admin breadcrumbs) was intentionally left as-is — out of scope, but inconsiste
 with this new name if anyone wants to revisit it later.
 
 Fix: garbled `?` character appearing in PDF invoice/receipt times (e.g.
-"1:48?AM"). Root cause was in Chamilo core's PDF renderer (`PDF::content_to_pdf()`),
+"1:48?AM"). Root cause was in LiveLMS core's PDF renderer (`PDF::content_to_pdf()`),
 which restricts output to CP1252/WinAnsi fonts and can't render the narrow
 no-break space some locales use before "AM"/"PM"; it's now normalized to a regular
 non-break space before rendering.
@@ -429,7 +429,7 @@ Added support for discount coupons.
 Added a better table view for the sales report.
 Multiple fixes to navigation-related issues.
 
-WARNING: Updating this plugin (or Chamilo) without going through the specific update procedure for this plugin will break your sales pages.
+WARNING: Updating this plugin (or LiveLMS) without going through the specific update procedure for this plugin will break your sales pages.
 
 The file [your-host]/plugin/BuyCourses/update.php *MUST* be executed to update the structure of the tables
 in the database.
@@ -468,7 +468,7 @@ how to do that, so please check up the code. Sorry about that.
 v3.0 - 2015-09-25
 ====
 
-This version has been fixed and improved for Chamilo LMS 1.10.x.
+This version has been fixed and improved for LiveLMS LMS 1.10.x.
 
 - A new user interface for platform admins and users.
 - Avoid data redundancy by adding courses/sessions to catalog
@@ -477,7 +477,7 @@ in a currency other than the others courses or sessions
 - The sales have a status: Pending, Completed, Canceled
 - The Peding Orders pages has been replaced by a Sales Report.
 Allowing filter the sales by its status
-- The plugin Registration page was removed. Instead the Chamilo LMS
+- The plugin Registration page was removed. Instead the LiveLMS LMS
 registrarion page is used.
 - Added the ability to record beneficiaries with the sale of courses/sessions
 
@@ -524,7 +524,7 @@ or no date has been defined for the session.
 Students are subscribed automatically once they have paid. There is no
 intermediary step.
 This version does not work (yet) with the session period defined by user
-(a special feature introduced in Chamilo 1.9.10).
+(a special feature introduced in LiveLMS 1.9.10).
 
 Upgrade procedure
 -----------------

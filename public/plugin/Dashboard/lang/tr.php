@@ -3,7 +3,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'Kontrol Paneli';
-$strings['plugin_comment'] = 'Güvenli Chamilo 2 platform istatistikleri içeren yönetim kontrol paneli.';
+$strings['plugin_comment'] = 'Güvenli LiveLMS 2 platform istatistikleri içeren yönetim kontrol paneli.';
 $strings['PluginIsNotEnabled'] = 'Kontrol Paneli eklentisi etkin değil.';
 $strings['DashboardIntro'] = 'Bu kontrol paneli platformun kompakt bir özetini gösterir.';
 $strings['BackToAdministration'] = 'Yönetime dön';
@@ -21,7 +21,7 @@ $strings['UserStatusSubtitle'] = 'Aktif ve pasif platform hesapları.';
 $strings['ContentOverview'] = 'İçerik özeti';
 $strings['ContentOverviewSubtitle'] = 'Platformda bulunan ana öğrenme nesneleri.';
 $strings['StorageOverview'] = 'Depolama meta verileri';
-$strings['StorageOverviewSubtitle'] = 'Chamilo kaynak ve varlık tabloları tarafından izlenen dosyalar.';
+$strings['StorageOverviewSubtitle'] = 'LiveLMS kaynak ve varlık tabloları tarafından izlenen dosyalar.';
 $strings['LearningPathsDescription'] = 'Kurs öğrenme yolları';
 $strings['ExercisesDescription'] = 'Kurs alıştırmaları';
 $strings['CoursesDescription'] = 'Mevcut kurslar';

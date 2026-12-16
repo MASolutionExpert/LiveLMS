@@ -4,15 +4,15 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\ApiResource\LearningPath;
+namespace LiveLMS\CoreBundle\ApiResource\LearningPath;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use Chamilo\CoreBundle\Controller\Api\LearningPathConfigurationAction;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathConfigurationProcessor;
-use Chamilo\CoreBundle\State\LearningPath\LearningPathConfigurationProvider;
+use LiveLMS\CoreBundle\Controller\Api\LearningPathConfigurationAction;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathConfigurationProcessor;
+use LiveLMS\CoreBundle\State\LearningPath\LearningPathConfigurationProvider;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(

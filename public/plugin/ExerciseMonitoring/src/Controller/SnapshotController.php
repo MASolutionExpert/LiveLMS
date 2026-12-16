@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\PluginBundle\ExerciseMonitoring\Controller;
+namespace LiveLMS\PluginBundle\ExerciseMonitoring\Controller;
 
-use Chamilo\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
-use Chamilo\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
+use LiveLMS\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
 use ExerciseMonitoringPlugin;
 use League\Flysystem\FilesystemOperator;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;

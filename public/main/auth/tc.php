@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__.'/../inc/global.inc.php';
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\ChamiloHelper;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 $return = $_POST['return'] ?? $_GET['return'] ?? '/home';
 
@@ -64,11 +64,11 @@ if (
     && (isset($_POST['legal_accept']) || api_get_setting('registration.hide_legal_accept_checkbox') === 'true')
 ) {
     if (!$canAccept) {
-        ChamiloHelper::displayLegalTermsPage($return, false, $infoMessage);
+        LiveLMSHelper::displayLegalTermsPage($return, false, $infoMessage);
     }
 
     if ($userId > 0) {
-        ChamiloHelper::saveUserTermsAcceptance($userId, $_POST['legal_accept_type']);
+        LiveLMSHelper::saveUserTermsAcceptance($userId, $_POST['legal_accept_type']);
 
         // Re-login in Symfony security
         $userEntity = api_get_user_entity($userId);
@@ -96,10 +96,10 @@ if (
 
         Session::write('term_and_condition', null);
 
-        ChamiloHelper::redirectTo($return);
+        LiveLMSHelper::redirectTo($return);
     } else {
         die('Error: Unable to identify user accepting terms.');
     }
 }
 
-ChamiloHelper::displayLegalTermsPage($return, $canAccept, $infoMessage);
+LiveLMSHelper::displayLegalTermsPage($return, $canAccept, $infoMessage);

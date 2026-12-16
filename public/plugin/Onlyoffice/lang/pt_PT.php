@@ -3,7 +3,7 @@
  * @author Ascensio System SIA
  */
 $strings['plugin_title'] = 'ONLYOFFICE';
-$strings['plugin_comment'] = 'ONLYOFFICE connector permite que você visualize, edite e colabore em documentos de texto, planilhas e apresentações dentro do Chamilo usando o ONLYOFFICE Docs.';
+$strings['plugin_comment'] = 'ONLYOFFICE connector permite que você visualize, edite e colabore em documentos de texto, planilhas e apresentações dentro do LiveLMS usando o ONLYOFFICE Docs.';
 $strings['enable_onlyoffice_plugin'] = 'Habilitar';
 $strings['document_server_url'] = 'Endereço do ONLYOFFICE Docs';
 $strings['jwt_secret'] = 'Chave secreta (deixe em branco para desativar)';

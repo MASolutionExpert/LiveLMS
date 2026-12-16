@@ -33,4 +33,4 @@ $strings['Quizzes'] = 'تمرین‌ها';
 $strings['KeySetUrlJwks'] = 'URL مجموعه کلیدها (jwks)';
 $strings['NoData'] = 'بدون داده';
 $strings['ToolProvider'] = 'ارائه‌دهنده ابزار';
-$strings['ConnectionDetailsHelp'] = 'از این مقادیر برای ثبت این ابزار Chamilo در پلتفرم LTI 1.3 خارجی خود استفاده کنید.';
+$strings['ConnectionDetailsHelp'] = 'از این مقادیر برای ثبت این ابزار LiveLMS در پلتفرم LTI 1.3 خارجی خود استفاده کنید.';

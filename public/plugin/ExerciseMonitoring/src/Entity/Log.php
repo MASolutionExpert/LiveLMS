@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\ExerciseMonitoring\Entity;
+namespace LiveLMS\PluginBundle\ExerciseMonitoring\Entity;
 
-use Chamilo\CoreBundle\Entity\TrackEExercise;
-use Chamilo\CoreBundle\Traits\TimestampableTypedEntity;
-use Chamilo\CourseBundle\Entity\CQuiz;
-use Chamilo\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
+use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Traits\TimestampableTypedEntity;
+use LiveLMS\CourseBundle\Entity\CQuiz;
+use LiveLMS\PluginBundle\ExerciseMonitoring\Repository\LogRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: LogRepository::class)]

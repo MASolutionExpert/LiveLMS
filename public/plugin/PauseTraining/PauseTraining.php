@@ -116,7 +116,7 @@ class PauseTraining extends Plugin
 
         $senderInfo = api_get_user_info($senderId);
         if (empty($senderInfo)) {
-            echo "Sender #$senderId not found in Chamilo".PHP_EOL;
+            echo "Sender #$senderId not found in LiveLMS".PHP_EOL;
 
             return false;
         }
@@ -415,7 +415,7 @@ class PauseTraining extends Plugin
     {
         $platformName = (string) api_get_setting('platform.institution');
         if (empty($platformName)) {
-            $platformName = 'Chamilo';
+            $platformName = 'LiveLMS';
         }
 
         $platformUrl = api_get_path(WEB_PATH);

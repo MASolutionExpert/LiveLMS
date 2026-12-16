@@ -4,34 +4,34 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Admin;
+namespace LiveLMS\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Component\Composer\ScriptHandler;
-use Chamilo\CoreBundle\Controller\BaseController;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\PersonalFile;
-use Chamilo\CoreBundle\Entity\ResourceFile;
-use Chamilo\CoreBundle\Entity\ResourceLink;
-use Chamilo\CoreBundle\Entity\ResourceNode;
-use Chamilo\CoreBundle\Entity\ResourceType;
-use Chamilo\CoreBundle\Entity\TrackEOnline;
-use Chamilo\CoreBundle\Form\TestEmailType;
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CoreBundle\Helpers\AccessUrlHelper;
-use Chamilo\CoreBundle\Helpers\CidReqHelper;
-use Chamilo\CoreBundle\Helpers\MailHelper;
-use Chamilo\CoreBundle\Helpers\QueryCacheHelper;
-use Chamilo\CoreBundle\Helpers\TempUploadHelper;
-use Chamilo\CoreBundle\Helpers\UserHelper;
-use Chamilo\CoreBundle\Repository\Node\CourseRepository;
-use Chamilo\CoreBundle\Repository\Node\TicketMessageAttachmentRepository;
-use Chamilo\CoreBundle\Repository\Node\UserRepository;
-use Chamilo\CoreBundle\Repository\ResourceFileRepository;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CDocument;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Component\Composer\ScriptHandler;
+use LiveLMS\CoreBundle\Controller\BaseController;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\PersonalFile;
+use LiveLMS\CoreBundle\Entity\ResourceFile;
+use LiveLMS\CoreBundle\Entity\ResourceLink;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
+use LiveLMS\CoreBundle\Entity\ResourceType;
+use LiveLMS\CoreBundle\Entity\TrackEOnline;
+use LiveLMS\CoreBundle\Form\TestEmailType;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Helpers\MailHelper;
+use LiveLMS\CoreBundle\Helpers\QueryCacheHelper;
+use LiveLMS\CoreBundle\Helpers\TempUploadHelper;
+use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Repository\Node\TicketMessageAttachmentRepository;
+use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Repository\ResourceFileRepository;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CDocument;
 use MessageManager;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -54,24 +54,6 @@ class AdminController extends BaseController
         private readonly UserHelper $userHelper,
         private readonly CidReqHelper $cidReqHelper
     ) {}
-
-    #[IsGranted('ROLE_ADMIN')]
-    #[Route('/register-campus', name: 'admin_register_campus', methods: ['POST'])]
-    public function registerCampus(Request $request, SettingsManager $settingsManager): Response
-    {
-        $requestData = $request->toArray();
-        $doNotListCampus = (bool) $requestData['donotlistcampus'];
-
-        $settingsManager->setUrl($this->accessUrlHelper->getCurrent());
-        $settingsManager->updateSetting('platform.registered', 'true');
-
-        $settingsManager->updateSetting(
-            'platform.donotlistcampus',
-            $doNotListCampus ? 'true' : 'false'
-        );
-
-        return new Response('', Response::HTTP_NO_CONTENT);
-    }
 
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/files_info', name: 'admin_files_info', methods: ['GET'])]
@@ -295,7 +277,7 @@ class AdminController extends BaseController
             ];
         }
 
-        return $this->render('@ChamiloCore/Admin/files_info.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/files_info.html.twig', [
             'files' => $files,
             'fileUrls' => $fileUrls,
             'filePaths' => $filePaths,
@@ -831,7 +813,7 @@ class AdminController extends BaseController
             usort($courses, static fn ($a, $b) => strnatcasecmp($a['title'], $b['title']));
         }
 
-        return $this->render('@ChamiloCore/Admin/resources_info.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/resources_info.html.twig', [
             'resourceTypes' => $resourceTypes,
             'selectedType' => $resourceTypeId,
             'courses' => $courses,
@@ -841,7 +823,7 @@ class AdminController extends BaseController
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/test-cache-all-users', name: 'chamilo_core_user_test_cache_all_users')]
+    #[Route('/test-cache-all-users', name: 'livelms_core_user_test_cache_all_users')]
     public function testCacheAllUsers(UserRepository $userRepository): JsonResponse
     {
         // Without cache
@@ -873,7 +855,7 @@ class AdminController extends BaseController
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route(path: '/test-cache-all-users/invalidate', name: 'chamilo_core_user_test_cache_all_users_invalidate')]
+    #[Route(path: '/test-cache-all-users/invalidate', name: 'livelms_core_user_test_cache_all_users_invalidate')]
     public function invalidateCacheAllUsers(QueryCacheHelper $queryCacheHelper): JsonResponse
     {
         $cacheKey = $queryCacheHelper->getCacheKey('findAllUsers', []);
@@ -892,7 +874,7 @@ class AdminController extends BaseController
     ): Response {
         $stats = $tempUploadHelper->stats(); // ['files' => int, 'bytes' => int]
 
-        return $this->render('@ChamiloCore/Admin/cleanup_temp_uploads.html.twig', [
+        return $this->render('@LiveLMSCore/Admin/cleanup_temp_uploads.html.twig', [
             'tempDir' => $tempUploadHelper->getTempDir(),
             'stats' => $stats,
             'defaultOlderThan' => 0, // 0 = delete all
@@ -986,14 +968,14 @@ class AdminController extends BaseController
 
             $this->addFlash(
                 'success',
-                $translator->trans('E-mail sent. This procedure works in all aspects similarly to the normal e-mail sending of Chamilo, but allows for more flexibility in terms of destination e-mail and message body.')
+                $translator->trans('E-mail sent. This procedure works in all aspects similarly to the normal e-mail sending of LiveLMS, but allows for more flexibility in terms of destination e-mail and message body.')
             );
 
             return $this->redirectToRoute('admin_email_tester');
         }
 
         return $this->render(
-            '@ChamiloCore/Admin/email_tester.html.twig',
+            '@LiveLMSCore/Admin/email_tester.html.twig',
             [
                 'mailer_dsn' => $settingsManager->getSetting('mail.mailer_dsn'),
                 'form' => $form,
@@ -1166,7 +1148,7 @@ class AdminController extends BaseController
         // Load resource links having a user and group them by (cid,sid)
         $q = $em->createQuery(
             'SELECT rl, c, s, u
-           FROM Chamilo\CoreBundle\Entity\ResourceLink rl
+           FROM LiveLMS\CoreBundle\Entity\ResourceLink rl
            LEFT JOIN rl.course c
            LEFT JOIN rl.session s
            LEFT JOIN rl.user u

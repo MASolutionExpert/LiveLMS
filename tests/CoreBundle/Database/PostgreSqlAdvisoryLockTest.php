@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Database;
+namespace LiveLMS\Tests\CoreBundle\Database;
 
 use ArrayObject;
-use Chamilo\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Database\PostgreSqlAdvisoryLock;
 use PHPUnit\Framework\TestCase;
 
 final class PostgreSqlAdvisoryLockTest extends TestCase
@@ -25,13 +25,13 @@ final class PostgreSqlAdvisoryLockTest extends TestCase
         });
         $lock = new PostgreSqlAdvisoryLock($connection);
 
-        self::assertTrue($lock->acquire('chamilo:test:one'));
-        self::assertTrue($lock->acquire('chamilo:test:one'));
+        self::assertTrue($lock->acquire('livelms:test:one'));
+        self::assertTrue($lock->acquire('livelms:test:one'));
         $lock->releaseAll();
 
         self::assertSame([
-            ['SELECT pg_try_advisory_lock(hashtextextended(?, 0))', ['chamilo:test:one']],
-            ['SELECT pg_advisory_unlock(hashtextextended(?, 0))', ['chamilo:test:one']],
+            ['SELECT pg_try_advisory_lock(hashtextextended(?, 0))', ['livelms:test:one']],
+            ['SELECT pg_advisory_unlock(hashtextextended(?, 0))', ['livelms:test:one']],
         ], $calls->getArrayCopy());
     }
 

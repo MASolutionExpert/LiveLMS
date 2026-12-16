@@ -1,8 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Installer\InstallerGate;
-use Chamilo\CoreBundle\Installer\InstallerState;
+use LiveLMS\CoreBundle\Installer\InstallerGate;
+use LiveLMS\CoreBundle\Installer\InstallerState;
 
 ini_set('memory_limit', '4G');
 ini_set('max_execution_time', 0);
@@ -22,7 +22,7 @@ if (isInstallerLocked()) {
         'message' => match (resolveInstallerState()) {
             InstallerState::UpgradeNotAuthorised => 'No '.InstallerGate::UPGRADE_FLAG_FILE.' found in the project root.',
             InstallerState::RecoveryNotAuthorised => 'The installer is unavailable.',
-            default => 'Chamilo is already installed.',
+            default => 'LiveLMS is already installed.',
         },
         'progress_percentage' => 0,
         'current_migration' => '',
@@ -50,7 +50,7 @@ if (file_exists($logFile)) {
 if (!$response['status']) {
     http_response_code(500); // Return a 500 Internal Server Error if migration failed
 } else {
-    $kernel = new \Chamilo\Kernel('dev', true);
+    $kernel = new \LiveLMS\Kernel('dev', true);
     $kernel->boot();
 
     executeLexikKeyPair($kernel);

@@ -2,9 +2,9 @@
 
 /* For licensing terms, see /license.txt */
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\CourseBundle\Entity\CPlagiarismCompilatioDocs;
-use Chamilo\CourseBundle\Entity\CStudentPublication;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CourseBundle\Entity\CPlagiarismCompilatioDocs;
+use LiveLMS\CourseBundle\Entity\CStudentPublication;
 
 /**
  * Build the communication with the SOAP server Compilatio.net

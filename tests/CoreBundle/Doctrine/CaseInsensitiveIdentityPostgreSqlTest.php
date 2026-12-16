@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Doctrine;
+namespace LiveLMS\Tests\CoreBundle\Doctrine;
 
-use Chamilo\CoreBundle\Doctrine\Schema\PostgreSqlSchemaListener;
-use Chamilo\Tests\AbstractApiTest;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+use LiveLMS\CoreBundle\Doctrine\Schema\PostgreSqlSchemaListener;
+use LiveLMS\Tests\AbstractApiTest;
+use LiveLMS\Tests\LiveLMSTestTrait;
 
 /** PostgreSQL identity columns use native CITEXT and case-insensitive searches use explicit ILIKE. */
 class CaseInsensitiveIdentityPostgreSqlTest extends AbstractApiTest
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private function postgreSqlConnection(): Connection
     {
@@ -59,7 +59,7 @@ class CaseInsensitiveIdentityPostgreSqlTest extends AbstractApiTest
         $this->assertTrue((bool) $connection->fetchOne('SELECT id FROM "user" WHERE firstname NOT LIKE ? AND id = ?', ['%ILOOK%', $id]));
         $this->assertFalse($connection->fetchOne('SELECT id FROM "user" WHERE username NOT LIKE ? AND id = ?', ['%ILOOK%', $id]));
 
-        $dql = $this->getEntityManager()->createQuery('SELECT u.id FROM Chamilo\CoreBundle\Entity\User u WHERE u.username = :name OR u.username LIKE :part');
+        $dql = $this->getEntityManager()->createQuery('SELECT u.id FROM LiveLMS\CoreBundle\Entity\User u WHERE u.username = :name OR u.username LIKE :part');
         $dql->setParameter('name', 'CILOOKUP')->setParameter('part', '%NOPE%');
         $this->assertSame($id, (int) $dql->getSingleScalarResult());
     }
@@ -69,7 +69,7 @@ class CaseInsensitiveIdentityPostgreSqlTest extends AbstractApiTest
         $this->postgreSqlConnection();
 
         $query = $this->getEntityManager()->createQuery(
-            'SELECT u.id FROM Chamilo\\CoreBundle\\Entity\\User u WHERE JSONB_TEXT(u.roles) LIKE :role'
+            'SELECT u.id FROM LiveLMS\CoreBundle\Entity\User u WHERE JSONB_TEXT(u.roles) LIKE :role'
         );
         $query->setParameter('role', '%ROLE_ADMIN%');
 

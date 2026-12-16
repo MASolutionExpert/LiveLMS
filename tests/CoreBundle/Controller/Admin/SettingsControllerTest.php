@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\Tests\CoreBundle\Controller\Admin;
+namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\SettingsCurrent;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\Tests\ChamiloTestTrait;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\SettingsCurrent;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\Tests\LiveLMSTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -18,7 +18,7 @@ use const JSON_THROW_ON_ERROR;
 
 class SettingsControllerTest extends WebTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     public function testOnlyAnAuthenticatedAdministratorCanExportConfiguration(): void
     {
@@ -118,7 +118,7 @@ class SettingsControllerTest extends WebTestCase
         self::assertStringContainsString('attachment', (string) $client->getResponse()->headers->get('Content-Disposition'));
         self::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
         $content = json_decode((string) $client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame('chamilo-configuration-dump', $content['format']);
+        self::assertSame('livelms-configuration-dump', $content['format']);
         self::assertSame('current_access_url_only', $content['scope']);
         self::assertIsArray($content['settings']);
         self::assertIsArray($content['plugins']);
@@ -146,7 +146,7 @@ class SettingsControllerTest extends WebTestCase
     public function testConfigurationDumpRequiresAdministrator(): void
     {
         $client = static::createClient();
-        // ChamiloTestTrait creates users in the isolated PHPUnit transaction.
+        // LiveLMSTestTrait creates users in the isolated PHPUnit transaction.
         $nonAdmin = $this->createUser('configuration_dump_non_admin');
         self::assertNotNull($nonAdmin);
         self::assertNotContains('ROLE_ADMIN', $nonAdmin->getRoles());
@@ -235,12 +235,12 @@ class SettingsControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
 
         $client->submitForm('Save settings', [
-            'form[institution]' => 'Chamilo modified 123',
+            'form[institution]' => 'LiveLMS modified 123',
         ]);
 
         $client->request('GET', '/admin/settings/platform');
         $this->assertResponseIsSuccessful();
-        $this->assertStringContainsString('Chamilo modified 123', $client->getResponse()->getContent());
+        $this->assertStringContainsString('LiveLMS modified 123', $client->getResponse()->getContent());
     }
 
     /**
@@ -253,7 +253,7 @@ class SettingsControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $client->loginUser($this->getUser('admin'));
-        $cache = static::getContainer()->get('chamilo.admin_index_blocks');
+        $cache = static::getContainer()->get('livelms.admin_index_blocks');
         $cache->clear();
 
         $client->request('GET', '/admin/index');

@@ -2,14 +2,14 @@
 
 /* For licensing terms, see /license.txt */
 
-use ChamiloSession as Session;
+use LiveLMSSession as Session;
 
 /**
  * API event handler functions for Scorm 1.1 and 1.2 and 1.3 (latter not fully supported)
  * This script is divided into three sections.
  * The first section (below) is the initialisation part.
  * The second section is the SCORM object part
- * The third section defines the event handlers for Chamilo's internal messaging
+ * The third section defines the event handlers for LiveLMS's internal messaging
  * and frames refresh.
  *
  * @author   Denes Nagy <darkden@freemail.hu> (original author - 2003-2004)
@@ -104,7 +104,7 @@ function APIobject() {
     this.GetDiagnostic=LMSGetDiagnostic;
     this.Terminate=Terminate;  //only in Scorm 1.3
     this.save_asset = lms_save_asset;
-    this.void_save_asset = chamilo_void_save_asset;
+    this.void_save_asset = livelms_void_save_asset;
 }
 
 // it is not sure that the scos use the above declarations. The following
@@ -193,7 +193,7 @@ olms.interactions = new Array(<?php echo $oItem->get_interactions_js_array(); ?>
 olms.item_objectives = new Array();
 olms.info_lms_item = new Array();
 
-// Chamilo internal variables (not SCORM)
+// LiveLMS internal variables (not SCORM)
 // olms.saved_lesson_status = 'not attempted';
 olms.lms_lp_id = <?php echo $lpId; ?>;
 olms.lms_item_id = <?php echo $itemId; ?>;
@@ -227,7 +227,7 @@ olms.lms_course_code = '<?php echo api_get_course_id(); ?>';
 // SCO is responsible for setting this value. If an LMSGetValue() is requested
 // before the SCO has set this value, then the LMS should return an empty
 // string ("")
-// As Chamilo initializes this to 0 for non-sco, we need a little hack here.
+// As LiveLMS initializes this to 0 for non-sco, we need a little hack here.
 if (olms.score == 0 && olms.lms_item_type == 'sco' && olms.lesson_status == 'not attempted') {
     olms.score = "";
 }
@@ -368,8 +368,8 @@ function LMSInitialize() {
             success:function(data) {
                 $('video:not(.skip), audio:not(.skip)').mediaelementplayer();
                 <?php if ('true' === api_get_setting('editor.video_context_menu_hidden')) { ?>
-                if (!window.chamiloVideoContextMenuHiddenInitialized) {
-                    window.chamiloVideoContextMenuHiddenInitialized = true;
+                if (!window.livelmsVideoContextMenuHiddenInitialized) {
+                    window.livelmsVideoContextMenuHiddenInitialized = true;
                     document.addEventListener('contextmenu', function(event) {
                         var target = event.target;
                         if (!target || !target.closest) {
@@ -459,11 +459,11 @@ function LMSInitialize() {
 function onIframeLoaded(iframe) {
     var contentDocument = iframe.contentDocument || iframe.contentWindow.document;
     if (olms.lms_item_type === 'video') {
-        var style = contentDocument.getElementById('chamilo-lp-video-size-fix');
+        var style = contentDocument.getElementById('livelms-lp-video-size-fix');
 
         if (!style) {
             style = contentDocument.createElement('style');
-            style.id = 'chamilo-lp-video-size-fix';
+            style.id = 'livelms-lp-video-size-fix';
             contentDocument.head.appendChild(style);
         }
 
@@ -498,8 +498,8 @@ function onIframeLoaded(iframe) {
     }
 
     <?php if ('true' === api_get_setting('editor.video_context_menu_hidden')) { ?>
-        if (!contentDocument.chamiloVideoContextMenuHiddenInitialized) {
-            contentDocument.chamiloVideoContextMenuHiddenInitialized = true;
+        if (!contentDocument.livelmsVideoContextMenuHiddenInitialized) {
+            contentDocument.livelmsVideoContextMenuHiddenInitialized = true;
             contentDocument.addEventListener('contextmenu', function(event) {
                 var target = event.target;
                 if (!target || !target.closest) {
@@ -627,7 +627,7 @@ function LMSGetValue(param) {
          return '';
     }
 
-    // Chamilo does not support these SCO object properties
+    // LiveLMS does not support these SCO object properties
     if (param == 'cmi.student_preference.text' ||
         param == 'cmi.student_preference.language' ||
         param == 'cmi.student_preference.speed' ||
@@ -1360,8 +1360,8 @@ function addListeners(){
     }
     //assign event handlers to objects
     if (olms.lms_lp_type==1 || olms.lms_item_type=='asset' || olms.lms_item_type == 'document' || olms.lms_item_type == 'video') {
-        logit_lms('Chamilo LP or asset');
-        //if this path is a Chamilo learnpath, then start manual save
+        logit_lms('LiveLMS LP or asset');
+        //if this path is a LiveLMS learnpath, then start manual save
         //when something is loaded in there
         //visibilitychange covers tab switches/minimizing and fires before unload
         //everywhere; pagehide is the bfcache-safe fallback for actual teardown.
@@ -1426,13 +1426,13 @@ function addListeners(){
 }
 
 /**
- * Save a Chamilo learnpath item's time and mark as completed upon
+ * Save a LiveLMS learnpath item's time and mark as completed upon
  * leaving it
  */
 function lms_save_asset(useSendBeacon) {
     useSendBeacon = (typeof useSendBeacon === 'undefined') ? false : useSendBeacon;
 
-    // only for Chamilo lps
+    // only for LiveLMS lps
     if (olms.execute_stats) {
         olms.execute_stats = false;
     } else {
@@ -1496,14 +1496,14 @@ function lms_save_asset(useSendBeacon) {
 }
 
 /**
- * Save a Chamilo learnpath item's time and mark as completed upon leaving it.
+ * Save a LiveLMS learnpath item's time and mark as completed upon leaving it.
  * Same function as lms_save_asset() but saves it with empty params
- * to use values set from another side in the database. Only used by Chamilo quizzes.
+ * to use values set from another side in the database. Only used by LiveLMS quizzes.
  * Also save the score locally because it hasn't been done through SetValue().
  * Saving the status will be dealt with by the XAJAX function.
  */
-function chamilo_void_save_asset(score, max, min, status) {
-    logit_lms('chamilo_void_save_asset('+score+','+max+','+min+','+status+')', 3);
+function livelms_void_save_asset(score, max, min, status) {
+    logit_lms('livelms_void_save_asset('+score+','+max+','+min+','+status+')', 3);
     olms.score = score;
     if ((max == null) || (max == '')){
         max = 100;
@@ -2068,7 +2068,7 @@ function xajax_save_item(
     params += '&switch_next=' + switchNext;
     params += '&load_nav=' + loadNav;
 
-    // IMPORTANT: Do not block the UI for Chamilo LP / assets.
+    // IMPORTANT: Do not block the UI for LiveLMS LP / assets.
     if (olms.lms_lp_type === 1 || item_type === 'document' || item_type === 'video' || item_type === 'asset') {
         return postSaveItem(params, useSendBeacon, true);
     }

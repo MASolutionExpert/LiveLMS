@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Entity;
+namespace LiveLMS\CoreBundle\Entity;
 
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
@@ -16,12 +16,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Serializer\Filter\PropertyFilter;
-use Chamilo\CoreBundle\Entity\Listener\ResourceNodeListener;
-use Chamilo\CoreBundle\Repository\ResourceNodeRepository;
-use Chamilo\CoreBundle\Traits\TimestampableAgoTrait;
-use Chamilo\CoreBundle\Traits\TimestampableTypedEntity;
-use Chamilo\CourseBundle\Entity\CGroup;
-use Chamilo\CourseBundle\Entity\CShortcut;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -29,6 +23,12 @@ use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Entity\Listener\ResourceNodeListener;
+use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Traits\TimestampableAgoTrait;
+use LiveLMS\CoreBundle\Traits\TimestampableTypedEntity;
+use LiveLMS\CourseBundle\Entity\CGroup;
+use LiveLMS\CourseBundle\Entity\CShortcut;
 use Stringable;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -169,7 +169,7 @@ class ResourceNode implements Stringable
      * Shortcut to access Course resource from ResourceNode.
      * Groups({"resource_node:read", "course:read"}).
      *
-     * ORM\OneToOne(targetEntity="Chamilo\CoreBundle\Entity\Illustration", mappedBy="resourceNode")
+     * ORM\OneToOne(targetEntity="LiveLMS\CoreBundle\Entity\Illustration", mappedBy="resourceNode")
      */
     // protected $illustration;
 
@@ -587,7 +587,7 @@ class ResourceNode implements Stringable
                 'type' => $this->getResourceType()->getTitle(),
                 'filter' => 'editor_thumbnail',
             ];
-            $url = $router->generate('chamilo_core_resource_view', $params);
+            $url = $router->generate('livelms_core_resource_view', $params);
 
             return \sprintf("<img src='%s'/>", $url);
         }

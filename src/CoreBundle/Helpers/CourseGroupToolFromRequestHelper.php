@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Helpers;
+namespace LiveLMS\CoreBundle\Helpers;
 
-use Chamilo\CoreBundle\Enums\CourseGroupTool;
-use Chamilo\CoreBundle\Tool\ToolChain;
+use LiveLMS\CoreBundle\Enums\CourseGroupTool;
+use LiveLMS\CoreBundle\Tool\ToolChain;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -52,7 +52,7 @@ final class CourseGroupToolFromRequestHelper
 
         // Resource routes (/r/{tool}/{type}/...).
         $routeTool = $request->attributes->get('tool');
-        if (\is_string($routeTool) && str_starts_with((string) $request->attributes->get('_route'), 'chamilo_core_resource_')) {
+        if (\is_string($routeTool) && str_starts_with((string) $request->attributes->get('_route'), 'livelms_core_resource_')) {
             return CourseGroupTool::tryFrom($routeTool);
         }
 

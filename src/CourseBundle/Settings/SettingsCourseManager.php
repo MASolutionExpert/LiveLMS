@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CourseBundle\Settings;
+namespace LiveLMS\CourseBundle\Settings;
 
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Settings\CourseSettingPolicyManager;
-use Chamilo\CoreBundle\Settings\SettingsManager;
-use Chamilo\CourseBundle\Entity\CCourseSetting;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
+use LiveLMS\CourseBundle\Entity\CCourseSetting;
 use Sylius\Bundle\SettingsBundle\Model\Settings;
 use Sylius\Bundle\SettingsBundle\Model\SettingsInterface;
 use Sylius\Bundle\SettingsBundle\Schema\SchemaInterface;
@@ -43,7 +43,7 @@ class SettingsCourseManager extends SettingsManager
     {
         $settings = new Settings();
         $schemaAliasNoPrefix = $schemaAlias;
-        $schemaAlias = 'chamilo_course.settings.'.$schemaAlias;
+        $schemaAlias = 'livelms_course.settings.'.$schemaAlias;
         if (!$this->schemaRegistry->has($schemaAlias)) {
             return $settings;
         }
@@ -115,7 +115,7 @@ class SettingsCourseManager extends SettingsManager
             }
         }
 
-        $simpleCategoryName = str_replace('chamilo_course.settings.', '', $namespace);
+        $simpleCategoryName = str_replace('livelms_course.settings.', '', $namespace);
         $repo = $this->manager->getRepository(CCourseSetting::class);
 
         /** @var CCourseSetting[] $persistedParameters */
@@ -161,12 +161,12 @@ class SettingsCourseManager extends SettingsManager
 
     public function convertNameSpaceToService(string $category): string
     {
-        return 'chamilo_course.settings.'.$category;
+        return 'livelms_course.settings.'.$category;
     }
 
     public function convertServiceToNameSpace(string $category): string
     {
-        return str_replace('chamilo_course.settings.', '', $category);
+        return str_replace('livelms_course.settings.', '', $category);
     }
 
     /**

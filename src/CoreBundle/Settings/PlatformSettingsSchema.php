@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Settings;
+namespace LiveLMS\CoreBundle\Settings;
 
-use Chamilo\CoreBundle\Form\Type\YesNoType;
+use LiveLMS\CoreBundle\Form\Type\YesNoType;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -38,17 +38,15 @@ class PlatformSettingsSchema extends AbstractSettingsSchema
         $builder
             ->setDefaults(
                 [
-                    'institution' => 'Chamilo.org',
-                    'institution_url' => 'http://www.chamilo.org',
+                    'institution' => 'LiveLMS',
+                    'institution_url' => 'https://github.com/MASolutionExpert/LiveLMS',
                     'institution_address' => '',
-                    'site_name' => 'Chamilo site',
+                    'site_name' => 'LiveLMS site',
                     'timezone' => 'Europe/Paris',
                     'cookie_warning' => 'false',
-                    'donotlistcampus' => 'false',
                     'use_custom_pages' => 'false',
                     'allow_my_files' => 'true',
                     'personal_files_quota_mb' => '0',
-                    'registered' => 'false',
                     'server_type' => 'prod',
                     'pdf_img_dpi' => '96',
                     'hosting_limit_users_per_course' => '0',
@@ -57,7 +55,7 @@ class PlatformSettingsSchema extends AbstractSettingsSchema
                     'timepicker_increment' => '15',
                     'user_status_show_options_enabled' => 'false',
                     'user_status_show_option' => '',
-                    'platform_logo_url' => 'https://chamilo.org',
+                    'platform_logo_url' => 'https://github.com/MASolutionExpert/LiveLMS',
                     'use_career_external_id_as_identifier_in_diagrams' => 'false',
                     'portfolio_advanced_sharing' => 'false',
                     'portfolio_order_post_by_alphabetical_order' => 'false',
@@ -91,7 +89,6 @@ class PlatformSettingsSchema extends AbstractSettingsSchema
             ->add('site_name')
             ->add('timezone', TimezoneType::class)
             ->add('cookie_warning', YesNoType::class)
-            ->add('donotlistcampus', YesNoType::class)
             ->add('use_custom_pages', YesNoType::class)
             ->add('allow_my_files', YesNoType::class)
             ->add('personal_files_quota_mb')
@@ -148,8 +145,6 @@ class PlatformSettingsSchema extends AbstractSettingsSchema
 
     public function getHiddenSettings(): array
     {
-        return [
-            'registered',
-        ];
+        return [];
     }
 }

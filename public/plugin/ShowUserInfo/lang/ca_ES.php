@@ -5,4 +5,4 @@ $strings['plugin_comment'] = "Mostra un missatge de benvinguda amb el nom de l'u
 $strings['UserInformation'] = "Informació de l'usuari";
 $strings['SignedInAs'] = 'Connectat a la plataforma';
 $strings['WelcomeUserX'] = 'Benvingut, %s';
-$strings['WelcomeToChamiloUserX'] = 'Benvingut a Chamilo %s!';
+$strings['WelcomeToLiveLMSUserX'] = 'Benvingut a LiveLMS %s!';

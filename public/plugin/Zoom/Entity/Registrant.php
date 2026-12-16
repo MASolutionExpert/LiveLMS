@@ -2,12 +2,12 @@
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\PluginBundle\Zoom;
+namespace LiveLMS\PluginBundle\Zoom;
 
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\PluginBundle\Zoom\API\CreatedRegistration;
-use Chamilo\PluginBundle\Zoom\API\MeetingRegistrant;
-use Chamilo\PluginBundle\Zoom\API\MeetingRegistrantListItem;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\PluginBundle\Zoom\API\CreatedRegistration;
+use LiveLMS\PluginBundle\Zoom\API\MeetingRegistrant;
+use LiveLMS\PluginBundle\Zoom\API\MeetingRegistrantListItem;
 use Doctrine\ORM\Mapping as ORM;
 use Exception;
 use phpDocumentor\Reflection\Types\Array_;

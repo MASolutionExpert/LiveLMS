@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Chamilo\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Framework\Container;
 
 function pageGenerationProcess($iPR, $pid, $courseSys, $extra, $extraCss, $extraJS, $index, $idPgTop, $base_html, $base_css, $prevIdent, $nextIdent, $behavior, $strActivityId, $projLang, $projOptions, $alone, $titlePage): void
 {

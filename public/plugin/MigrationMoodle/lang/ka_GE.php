@@ -2,7 +2,7 @@
 /* For licensing terms, see /license.txt */
 
 $strings['plugin_title'] = 'იმპორტი Moodle-დან';
-$strings['plugin_comment'] = 'Moodle-ის მონაცემთა ბაზიდან და ფაილებიდან Chamilo-ში იმპორტის პროცესის შესრულება.';
+$strings['plugin_comment'] = 'Moodle-ის მონაცემთა ბაზიდან და ფაილებიდან LiveLMS-ში იმპორტის პროცესის შესრულება.';
 
 $strings['MoodlePassword'] = 'Moodle-ის პაროლი';
 $strings['UninstallError'] = 'დაფიქსირდა შეცდომა დამატებითი მოდულის წაშლისას.';

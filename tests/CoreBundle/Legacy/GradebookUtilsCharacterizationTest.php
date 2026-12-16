@@ -4,16 +4,16 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Database;
 use Doctrine\DBAL\Connection;
 use Evaluation;
 use GradebookUtils;
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
@@ -41,7 +41,7 @@ use Symfony\Component\Uid\UuidV4;
  */
 final class GradebookUtilsCharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
     private int $seq = 0;
@@ -58,17 +58,17 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
         $request->setSession($httpSession);
         Container::setRequest($request);
         $this->conn = $container->get('doctrine')->getConnection();
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
+        LiveLMSSession::erase('_real_cid');
         $_GET = [];
     }
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
-        ChamiloSession::erase('sid');
-        ChamiloSession::erase('_real_cid');
+        LiveLMSSession::erase('_user');
+        LiveLMSSession::erase('sid');
+        LiveLMSSession::erase('_real_cid');
         $_GET = [];
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
@@ -262,7 +262,7 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
         $cat = $this->category(1);
         $a = $this->evaluation(1, $cat, 10.0);
         $b = $this->evaluation(1, $cat, 10.0);
-        ChamiloSession::write('_user', ['id' => 1]);
+        LiveLMSSession::write('_user', ['id' => 1]);
 
         GradebookUtils::updateEvaluationWeight($a, '42.5');
 
@@ -279,7 +279,7 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
         $cat = $this->category(1);
         $a = $this->link(1, $cat, 10.0);
         $b = $this->link(1, $cat, 10.0);
-        ChamiloSession::write('_user', ['id' => 1]);
+        LiveLMSSession::write('_user', ['id' => 1]);
 
         GradebookUtils::updateLinkWeight($a, 'gu_renamed', '12.25');
 
@@ -386,7 +386,7 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
         $this->sessionSubscribe($session, 1, $inSession, 0);
         $this->sessionSubscribe($session, 1, $coach, 2);
         $this->subscribe($baseOnly, 1);
-        ChamiloSession::write('sid', $session);
+        LiveLMSSession::write('sid', $session);
 
         $users = GradebookUtils::get_users_in_course(1);
 
@@ -410,7 +410,7 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
     {
         $student = $this->user('s', 'S', 'S');
         $this->subscribe($student, 1);
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
 
         $this->assertArrayHasKey('STUD'.$student, GradebookUtils::get_all_users());
     }
@@ -421,7 +421,7 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
         $s2 = $this->user('s2', 'Two', 'Two');
         $this->subscribe($s1, 1);
         $this->subscribe($s2, 2);
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $eval = (new Evaluation())->setCourseId(2);
 
         $users = GradebookUtils::get_all_users([$eval]);
@@ -443,7 +443,7 @@ final class GradebookUtilsCharacterizationTest extends KernelTestCase
                 [$evalId, $uid]
             );
         }
-        ChamiloSession::write('_real_cid', 1);
+        LiveLMSSession::write('_real_cid', 1);
         $eval = (new Evaluation())->setCourseId(null);
         $eval->set_id($evalId);
 

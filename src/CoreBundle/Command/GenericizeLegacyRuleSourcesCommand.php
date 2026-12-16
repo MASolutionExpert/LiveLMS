@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Command;
+namespace LiveLMS\CoreBundle\Command;
 
-use Chamilo\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
-use Chamilo\CoreBundle\Entity\ExtraField;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Component\Gradebook\CourseCompletionRuleEvaluator;
+use LiveLMS\CoreBundle\Entity\ExtraField;
 use RuntimeException;
 use stdClass;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -24,7 +24,7 @@ use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
 #[AsCommand(
-    name: 'chamilo:migration:genericize-legacy-rule-sources',
+    name: 'livelms:migration:genericize-legacy-rule-sources',
     description: 'Replace customer-specific legacy rule source markers with generic values.'
 )]
 final class GenericizeLegacyRuleSourcesCommand extends Command

@@ -13,7 +13,7 @@ require '../../main/inc/global.inc.php';
 //fill_many_users(100000);
 
 /**
- * Loads the data and injects it into the Chamilo database, using the Chamilo
+ * Loads the data and injects it into the LiveLMS database, using the LiveLMS
  * internal functions.
  * @return  array  List of user IDs for the users that have just been inserted
  */

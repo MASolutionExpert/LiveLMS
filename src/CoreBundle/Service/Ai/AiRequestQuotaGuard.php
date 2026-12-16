@@ -4,14 +4,14 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\CoreBundle\Service\Ai;
+namespace LiveLMS\CoreBundle\Service\Ai;
 
-use Chamilo\CoreBundle\Entity\AiRequests;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CoreBundle\Settings\SettingsManager;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AiRequests;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use RuntimeException;
 
 final readonly class AiRequestQuotaGuard
@@ -28,7 +28,7 @@ final readonly class AiRequestQuotaGuard
     ): void {
         $userId = (int) ($user->getId() ?? 0);
         if ($userId <= 0) {
-            throw new RuntimeException('An authenticated Chamilo user is required.');
+            throw new RuntimeException('An authenticated LiveLMS user is required.');
         }
 
         $provider = trim($provider);

@@ -7,7 +7,7 @@
  * @author Angel Fernando Quiroz Campos <angel.quiroz@beeznest.com>
  */
 $strings['plugin_title'] = 'Prohlídka';
-$strings['plugin_comment'] = 'Tento plugin ukazuje lidem, jak používat váš Chamilo LMS. Musíte aktivovat jednu oblast (např. „header-right“), aby se zobrazilo tlačítko spouštějící prohlídku.';
+$strings['plugin_comment'] = 'Tento plugin ukazuje lidem, jak používat váš LiveLMS LMS. Musíte aktivovat jednu oblast (např. „header-right“), aby se zobrazilo tlačítko spouštějící prohlídku.';
 
 /* Strings for settings */
 $strings['show_tour'] = 'Zobrazit prohlídku';
@@ -29,7 +29,7 @@ $strings['StartButtonText'] = 'Spustit prohlídku';
 
 /* String for the steps */
 // if body class = section-mycampus
-$strings['TheLogoStep'] = 'Vítejte v <b>Chamilo LMS 1.9.x</b>';
+$strings['TheLogoStep'] = 'Vítejte v <b>LiveLMS LMS 1.9.x</b>';
 $strings['TheNavbarStep'] = 'Panel nabídky s odkazy na hlavní sekce portálu';
 $strings['TheRightPanelStep'] = 'Boční panel';
 $strings['TheUserImageBlock'] = 'Vaše profilové foto';
@@ -59,7 +59,7 @@ $strings['DashboardAllowsYouToGetVerySpecificInformationInAnIllustratedCondensed
 $strings['DashboardMustBeConfiguredFirstFromTheAdminSectionPluginsThenHereToEnableDesiredBlocks'] = 'Pro aktivaci panelů přehledu musíte nejprve aktivovat možné panely v administrační sekci pro pluginy, poté se vraťte sem a vyberte, které panely *vy* chcete na svém přehledu vidět.';
 
 // if body class = section-platform_admin
-$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administrátorský panel vám umožňuje spravovat všechny zdroje ve vašem portálu Chamilo.';
+$strings['AdministrationAllowsYouToManageYourPortal'] = 'Administrátorský panel vám umožňuje spravovat všechny zdroje ve vašem portálu LiveLMS.';
 $strings['AdminUsersBlockAllowsYouToManageUsers'] = 'Blok uživatelů vám umožňuje spravovat vše související s uživateli.';
 $strings['AdminCoursesBlockAllowsYouToManageCourses'] = 'Blok kurzů vám poskytuje přístup k vytváření, úpravě kurzů atd. Další bloky jsou věnovány specifickým použitím.';
 
@@ -167,8 +167,8 @@ $strings['tour_admin_rooms_content'] = 'Tento blok poskytuje přístup k funkcí
 $strings['tour_admin_security_title'] = 'Bezpečnost';
 $strings['tour_admin_security_content'] = 'Použijte tuto oblast k prohlédnutí pokusů o přihlášení, zpráv souvisejících s bezpečností a dalších bezpečnostních nástrojů dostupných na platformě.';
 
-$strings['tour_admin_chamilo_org_title'] = 'Chamilo.org';
-$strings['tour_admin_chamilo_org_content'] = 'Tento blok poskytuje oficiální reference Chamilo, průvodce uživatele, fóra, instalační zdroje a odkazy na poskytovatele služeb a informace o projektu.';
+$strings['tour_admin_livelms_title'] = 'LiveLMS';
+$strings['tour_admin_livelms_org_content'] = 'Tento blok poskytuje oficiální reference LiveLMS, průvodce uživatele, fóra, instalační zdroje a odkazy na poskytovatele služeb a informace o projektu.';
 
 $strings['tour_admin_health_check_title'] = 'Kontrola stavu';
 $strings['tour_admin_health_check_content'] = 'Tato oblast vám pomůže zkontrolovat technický stav platformy výčtem kontrol prostředí, zápisovatelných cest a důležitých varování při instalaci.';
@@ -177,10 +177,10 @@ $strings['tour_admin_version_check_title'] = 'Kontrola verze';
 $strings['tour_admin_version_check_content'] = 'Použijte tento blok k registraci vašeho portálu a povolení funkcí kontroly verze a možností veřejného výpisu platformy.';
 
 $strings['tour_admin_professional_support_title'] = 'Profesionální podpora';
-$strings['tour_admin_professional_support_content'] = 'Tento blok vysvětluje, jak kontaktovat oficiální poskytovatele Chamilo pro konzultace, hosting, školení a podporu při vlastním vývoji.';
+$strings['tour_admin_professional_support_content'] = 'Tento blok vysvětluje, jak kontaktovat oficiální poskytovatele LiveLMS pro konzultace, hosting, školení a podporu při vlastním vývoji.';
 
-$strings['tour_admin_news_title'] = 'Novinky z Chamilo';
-$strings['tour_admin_news_content'] = 'Tato sekce zobrazuje nejnovější novinky a oznámení z projektu Chamilo.';
+$strings['tour_admin_news_title'] = 'Novinky z LiveLMS';
+$strings['tour_admin_news_content'] = 'Tato sekce zobrazuje nejnovější novinky a oznámení z projektu LiveLMS.';
 
 $strings['tour_home_topbar_logo_title'] = 'Logo platformy';
 $strings['tour_home_topbar_logo_content'] = 'Toto logo vás vrátí na úvodní stránku platformy.';

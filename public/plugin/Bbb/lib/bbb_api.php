@@ -58,7 +58,7 @@ use BigBlueButton\Responses\PublishRecordingsResponse;
 use BigBlueButton\Responses\DeleteRecordingsResponse;
 
 /**
- * Adapter for Chamilo Video Conference (Bbb) to use the official BigBlueButton PHP client 2.x.
+ * Adapter for LiveLMS Video Conference (Bbb) to use the official BigBlueButton PHP client 2.x.
  */
 class BigBlueButtonBN
 {
@@ -125,13 +125,13 @@ class BigBlueButtonBN
                 'timeout' => 15,
                 'follow_location' => 0,
                 'header' => 'Cookie: '.session_name().'='.session_id()."\r\n".
-                    'User-Agent: Chamilo-BBB-Preupload' . "\r\n",
+                    'User-Agent: LiveLMS-BBB-Preupload' . "\r\n",
             ],
             'https' => [
                 'timeout' => 15,
                 'follow_location' => 0,
                 'header' => 'Cookie: '.session_name().'='.session_id()."\r\n".
-                    'User-Agent: Chamilo-BBB-Preupload' . "\r\n",
+                    'User-Agent: LiveLMS-BBB-Preupload' . "\r\n",
             ],
         ]);
 

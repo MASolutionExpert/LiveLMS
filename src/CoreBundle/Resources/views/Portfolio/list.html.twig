@@ -5,7 +5,7 @@
 {% set delete_img = 'ActionIcon::DELETE'|mdi_icon_t(22, 'ch-tool-icon', 'Delete') %}
 {% set baseurl = '/main/portfolio/index.php?' ~ (_p.web_cid_query ? _p.web_cid_query ~ '&' : '') %}
 
-{% import '@ChamiloCore/Portfolio/items.html.twig' as items %}
+{% import '@LiveLMSCore/Portfolio/items.html.twig' as items %}
 
 <div class="grid md:grid-cols-12 gap-4">
     {% if course %}

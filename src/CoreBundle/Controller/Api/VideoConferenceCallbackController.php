@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 /* For licensing terms, see /license.txt */
 
-namespace Chamilo\CoreBundle\Controller\Api;
+namespace LiveLMS\CoreBundle\Controller\Api;
 
-use Chamilo\CoreBundle\Entity\AccessUrl;
-use Chamilo\CoreBundle\Entity\ConferenceActivity;
-use Chamilo\CoreBundle\Entity\ConferenceMeeting;
-use Chamilo\CoreBundle\Entity\ConferenceRecording;
-use Chamilo\CoreBundle\Entity\Course;
-use Chamilo\CoreBundle\Entity\Session;
-use Chamilo\CoreBundle\Entity\User;
-use Chamilo\CourseBundle\Entity\CGroup;
 use DateTime;
 use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
+use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
+use LiveLMS\CoreBundle\Entity\ConferenceRecording;
+use LiveLMS\CoreBundle\Entity\Course;
+use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Entity\User;
+use LiveLMS\CourseBundle\Entity\CGroup;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,8 +27,8 @@ use Throwable;
 class VideoConferenceCallbackController
 {
     private const int SIGNATURE_TTL_SECONDS = 300; // 5 minutes window to limit replay
-    private const string SIGNATURE_HEADER = 'X-Chamilo-Signature';
-    private const string TIMESTAMP_HEADER = 'X-Chamilo-Timestamp';
+    private const string SIGNATURE_HEADER = 'X-LiveLMS-Signature';
+    private const string TIMESTAMP_HEADER = 'X-LiveLMS-Timestamp';
 
     public function __invoke(Request $request, EntityManagerInterface $em, ParameterBagInterface $params): Response
     {
@@ -266,8 +266,8 @@ class VideoConferenceCallbackController
      * Validate HMAC signature without introducing new settings:
      * - Secret: kernel.secret (APP_SECRET)
      * - Headers:
-     *   - X-Chamilo-Timestamp: unix epoch seconds
-     *   - X-Chamilo-Signature: v1=<hex> OR <hex>
+     *   - X-LiveLMS-Timestamp: unix epoch seconds
+     *   - X-LiveLMS-Signature: v1=<hex> OR <hex>
      * - Signature: HMAC-SHA256 over "{ts}\n{rawBody}"
      */
     private function isValidSignature(Request $request, string $rawBody, string $kernelSecret): bool

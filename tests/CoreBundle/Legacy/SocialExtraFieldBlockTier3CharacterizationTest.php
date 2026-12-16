@@ -4,12 +4,12 @@
 
 declare(strict_types=1);
 
-namespace Chamilo\Tests\CoreBundle\Legacy;
+namespace LiveLMS\Tests\CoreBundle\Legacy;
 
-use Chamilo\CoreBundle\Framework\Container;
-use Chamilo\Tests\ChamiloTestTrait;
-use ChamiloSession;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use LiveLMSSession;
 use SocialManager;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class SocialExtraFieldBlockTier3CharacterizationTest extends KernelTestCase
 {
-    use ChamiloTestTrait;
+    use LiveLMSTestTrait;
 
     private Connection $conn;
 
@@ -39,7 +39,7 @@ final class SocialExtraFieldBlockTier3CharacterizationTest extends KernelTestCas
         $request = Request::create('/main/social/profile.php');
         $request->setSession($httpSession);
         Container::setRequest($request);
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         $this->conn = $container->get('doctrine')->getConnection();
         // Only this test's fields and values are visible to the block.
         $this->conn->executeStatement('DELETE FROM extra_field_values');
@@ -49,7 +49,7 @@ final class SocialExtraFieldBlockTier3CharacterizationTest extends KernelTestCas
 
     protected function tearDown(): void
     {
-        ChamiloSession::erase('_user');
+        LiveLMSSession::erase('_user');
         self::getContainer()->get('security.token_storage')->setToken(null);
         parent::tearDown();
     }

@@ -17,5 +17,5 @@ $strings['BackToCourse'] = 'Zpět do kurzu';
 $strings['OpenMobidico'] = 'Otevřít Mobidico';
 $strings['MobidicoReadyTitle'] = 'Mobidico je připraveno';
 $strings['MobidicoReadySubtitle'] = 'Vaše externí relace slovníku je připravena.';
-$strings['MobidicoLaunchDescription'] = 'Použijte tlačítko pro otevření Mobidico na nové kartě. Relace je vygenerována pro vašeho uživatele Chamilo.';
+$strings['MobidicoLaunchDescription'] = 'Použijte tlačítko pro otevření Mobidico na nové kartě. Relace je vygenerována pro vašeho uživatele LiveLMS.';
 $strings['MobidicoPopupHelp'] = 'Pokud se nová karta neotevře automaticky, povolte vyskakovací okna pro tento web nebo použijte tlačítko výše.';
