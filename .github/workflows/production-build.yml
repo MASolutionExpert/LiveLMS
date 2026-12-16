@@ -1,0 +1,62 @@
+name: PostgreSQL-native production assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-assets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build production assets (Node 26.15.0)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install pinned Yarn
+        run: |
+          npm install --global yarn@4.19.0
+          node --version
+          yarn --version
+
+      - name: Install JavaScript dependencies
+        run: yarn install --immutable
+
+      - name: Build minified production assets
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: yarn build
+
+      - name: Verify production build output
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s public/build/manifest.json
+          test -s public/build/entrypoints.json
+          node -e 'const fs = require("node:fs"); const manifest = JSON.parse(fs.readFileSync("public/build/manifest.json", "utf8")); const count = Object.keys(manifest).length; if (count < 100) { console.error(`Unexpectedly small asset manifest: ${count}`); process.exit(1); } console.log(`Manifest entries: ${count}`);'
+          du -sh public/build
+
+      - name: Upload production assets
+        uses: actions/upload-artifact@v7
+        with:
+          name: livelms-production-assets-${{ github.sha }}
+          path: public/build/
+          if-no-files-found: error
+          retention-days: 14
