@@ -1,7 +1,7 @@
-# Chamilo 1.x
+# Legacy root-level install data
 
-app
-courses
+/app/
+/courses/
 web/assets/*
 
 # Cache directories
@@ -122,7 +122,10 @@ yarn-error.log
 !/var/cache/.gitkeep
 !/var/log/
 !/var/log/.gitkeep
+!/var/templates/
+/var/templates/*
+!/var/templates/README.md
 !/var/translations/
-!/var/translations/.gitkeep
+!/var/translations/README.md
 !/var/upload/
 !/var/upload/.gitkeep
