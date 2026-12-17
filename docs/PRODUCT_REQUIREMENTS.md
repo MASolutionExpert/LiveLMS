@@ -8,7 +8,13 @@ LiveLMS is an independent learning-management platform for delivering and admini
 
 The platform must prioritize a secure and maintainable foundation: reliable identity and access control, data integrity, predictable installation and upgrades, auditable operations, and a usable Persian/RTL experience. Feature breadth must not be used to justify weak authentication, authorization, database design, or deployment safety.
 
-## 2. Primary actors
+## 2. Deployment and organizational profile
+
+The initial organizational deployment profile may include a central organization, 31 provincial/branch boards, and approximately 120 styles, disciplines, or departments. These figures are planning assumptions for scope design and load testing, not hard-coded limits. The platform must allow the organization to configure its actual hierarchy and naming without schema changes for each branch or discipline.
+
+Administrative scopes should be hierarchical and composable: organization-wide, provincial/branch, style/department, course, and explicitly assigned records. A central super administrator must be able to inspect and administer all scopes and, through a deliberate, audited override, resolve exceptional eligibility/prerequisite blocks. That override must not disable authentication, erase audit history, or become an implicit bypass for ordinary operators.
+
+## 3. Primary actors
 
 - **Super administrator:** owns the installation; configures system-wide settings, identity/authentication, roles, permissions, integrations, database/maintenance status, backups, logs, and operational controls. Must retain a secure override/recovery path for exceptional administration.
 - **Operator / course administrator:** creates and manages courses, imports or approves learners, enrolls learners, schedules online sessions, manages assessments, and reviews attendance/results within assigned scope.
@@ -18,7 +24,7 @@ The platform must prioritize a secure and maintainable foundation: reliable iden
 
 Roles and scopes must be configurable. Authorization must be enforced server-side and checked at object/record level, not solely by menu visibility.
 
-## 3. Core learner and course workflow
+## 4. Core learner and course workflow
 
 1. An authorized operator creates a course and configures its schedule, access rules, instructors, learning content, and optional online sessions.
 2. The operator imports an approved learner list (initially phone numbers; the data model should allow a stable external learner identifier without assuming a national identifier is always available).
@@ -30,7 +36,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 8. Objective question types should support automatic grading. Subjective/manual-review question types must be clearly distinguished and must not receive fabricated automatic grades.
 9. Results, attempts, timestamps, grading decisions, and attendance events must be traceable and exportable by authorized staff.
 
-## 4. Online classroom and webinar integration
+## 5. Online classroom and webinar integration
 
 - Keep the core LMS independent of any one video-conferencing vendor.
 - plugNmeet is the preferred initial provider to evaluate/integrate.
@@ -41,7 +47,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - Provider failure must not corrupt course enrollment or assessment records. Store provider identifiers and normalized attendance/session events in the LMS.
 - The initial deployment preference is low operational cost and a single-server installation where practical. Do not make Kubernetes or a multi-node cluster a prerequisite by default; introduce additional nodes/services only when repeatable load tests show that the single-server target is insufficient.
 
-## 5. Assessment and grading
+## 6. Assessment and grading
 
 - Assessments belong to a course and are visible only to authorized learners.
 - Support availability windows, attempt limits, randomized ordering where configured, question-level scoring, and explicit pass/result rules.
@@ -50,7 +56,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - Regrading after answer-key changes must be an explicit, auditable operation; do not silently rewrite historical results.
 - Prevent duplicate submissions and race conditions using transactions and idempotent submission handling.
 
-## 6. Identity, access, and account lifecycle
+## 7. Identity, access, and account lifecycle
 
 - Initial supported access policy: operator-approved phone-number list plus OTP verification.
 - Keep identity, authentication factor, course enrollment, and external identifiers as separate concepts.
@@ -59,7 +65,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - Learners cannot enumerate other accounts, phone numbers, courses, or enrollment lists.
 - Provide secure account recovery and operator correction flows without bypassing audit or authorization.
 
-## 7. Administration and operational UX
+## 8. Administration and operational UX
 
 - Provide a dedicated super-admin experience for system configuration and privileged operations.
 - Provide operator-facing screens for routine course/learner/session/exam workflows; routine work must not require direct access to Symfony internals or unrestricted database administration.
@@ -67,25 +73,25 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - Privileged operations require audit records containing actor, action, target, time, and safe before/after metadata.
 - Operational status should expose health checks and actionable errors without leaking credentials, personal data, or internal secrets.
 
-## 8. Localization and usability
+## 9. Localization and usability
 
 - Persian and RTL are first-class acceptance requirements, not optional themes.
 - Preserve correct shaping, numeral/date/locale handling, keyboard navigation, accessibility, mobile responsiveness, and readable forms/tables.
 - English and additional locales may coexist; do not hardcode Persian-only assumptions into domain identifiers or API contracts.
 - Migrate physical CSS directions to logical properties incrementally. Do not use blind global replacement where media controls, numbers, or embedded content require physical direction.
 
-## 9. Architecture, data, and deployment requirements
+## 10. Architecture, data, and deployment requirements
 
 - Single-organization deployment; no multi-tenancy requirement in the current product scope.
 - PostgreSQL is the only supported database. PostgreSQL-native schema, SQL, types, indexes, constraints, and migrations are required.
 - Application DB role must be least-privileged and not a superuser.
 - Schema evolution must use versioned migrations with backup/restore and rollback/recovery notes.
-- Installation must be repeatable and safe, with a first-run setup flow for the initial super administrator. The installer must refuse unsafe reinstallation over a populated schema and must never drop production data automatically.
+- Installation must be repeatable and safe, with a first-run setup flow for the initial super administrator. The first-run form must request a username, password, and password confirmation; the operator explicitly chooses the credentials and the system stores only a secure password hash. The installer must refuse unsafe reinstallation over a populated schema and must never drop production data automatically.
 - Updates must be reproducible from the canonical GitHub repository with preflight checks, backup, migration, asset build/release, health checks, and recovery guidance.
 - Secrets and environment-specific configuration must remain outside source control.
 - Automated tests must use isolated test databases and synthetic data.
 
-## 10. Non-functional requirements
+## 11. Non-functional requirements
 
 - Security and data integrity take precedence over feature velocity.
 - All authorization is server-side and tested, including horizontal/vertical access boundaries.

@@ -40,7 +40,7 @@ Always inspect installed versions and lockfiles before upgrading. The table is t
 - Public document root on the development host: `/srv/livelms/public`
 - Development installer endpoint previously used for smoke tests: `http://95.38.150.233:8080/main/install/index.php`
 - Workflow definitions: `.github/workflows/ci.yml` and `.github/workflows/production-build.yml`
-- Product requirements: `docs/PRODUCT_REQUIREMENTS.md`
+- Product requirements: `docs/PRODUCT_REQUIREMENTS.md` (includes the initial 31-board / ~120-style planning profile and 500–600 attendee live-class target)
 - Agent instructions: `AGENTS.md`
 
 Do not put passwords, API keys, OTP secrets, or access tokens in this document. Do not assume a server URL is a production URL; it is a development/test endpoint.
