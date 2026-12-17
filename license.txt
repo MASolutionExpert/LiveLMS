@@ -1,6 +1,6 @@
-Chamilo LMS - elearning and course management software
+LiveLMS - elearning and course management software
 
-Copyright (c) 2009-2026 BeezNest Belgium SRL, Belgium
+Copyright (c) 2009-2026 Mohammadreza Alborzi 
 Copyright (c) 2009-2026 BeezNest Latino SAC, Peru
 Copyright (c) 2016-2026 NoSoloRed SL, Spain
 Copyright (c) 2016-2026 Contidos Dixitais, Spain
@@ -16,7 +16,7 @@ Copyright (c) 2003-2007 Ghent University (UGent)
 Copyright (c) 2001-2004 Universite catholique de Louvain (UCL)
 
 For a full list of contributors detaining copyrights over parts of
-the Chamilo software, see "documentation/credits.html" and the 
+the LiveLMS software, see "documentation/credits.html" and the 
 history of contributions to the project in our issues and PRs lists.
 The full license can be read in "documentation/license.html".
 
@@ -33,7 +33,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-Mail: info@chamilo.org
+Mail: miladalefbusiness@gmail.com
 
 This license is referenced throughout the code using the following header line:
 /* For licensing terms, see /license.txt */
