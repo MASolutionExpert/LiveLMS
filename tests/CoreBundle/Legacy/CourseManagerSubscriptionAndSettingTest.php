@@ -60,6 +60,25 @@ final class CourseManagerSubscriptionAndSettingTest extends KernelTestCase
         );
     }
 
+    public function testSessionEnrollmentRequiresAnAttachedCourseAndIsIdempotent(): void
+    {
+        $learner = $this->createUser('cm_session_learner', role: 'ROLE_STUDENT');
+        $course = $this->createCourse('cm attached');
+        $outside = $this->createCourse('cm outside');
+        $session = $this->createSession('cm session enrollment');
+        $session->addCourse($course)->setSendSubscriptionNotification(false);
+        $this->getEntityManager()->flush();
+        $options = ['result' => true, 'flash' => false, 'emails' => false];
+        $subscribe = static fn (int $id): array => CourseManager::subscribeUser($learner->getId(), $id, STUDENT, $session->getId(), 0, true, $options);
+        self::assertFalse($subscribe($outside->getId())['ok']);
+        self::assertTrue($subscribe($course->getId())['ok']);
+        self::assertTrue($subscribe($course->getId())['ok']);
+        self::assertSame([$course->getId()], array_map('intval', $this->conn->fetchFirstColumn(
+            'SELECT c_id FROM session_rel_course_rel_user WHERE session_id = ? AND user_id = ?',
+            [$session->getId(), $learner->getId()]
+        )));
+    }
+
     public function testUserCourseStatusesSkipHumanResourcesSubscriptionsAndOtherUsers(): void
     {
         $user = (int) $this->createUser('cm_stat_'.uniqid())->getId();

@@ -272,7 +272,8 @@ class SessionRepository extends ServiceEntityRepository
         }
 
         return $qb
-            ->addOrderBy('sru.accessStartDate', 'ASC')
+            ->addSelect('COALESCE(sru.accessStartDate, s.accessStartDate) AS HIDDEN effectiveStart')
+            ->addOrderBy('effectiveStart', 'ASC')
             ->addOrderBy('s.id', 'ASC')
         ;
     }

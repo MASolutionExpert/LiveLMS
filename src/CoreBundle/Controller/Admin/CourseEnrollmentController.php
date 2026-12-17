@@ -19,6 +19,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Helpers\AdminPageQueryHelper;
 use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
+use LiveLMS\CoreBundle\Service\Enrollment\EnrollmentIds;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -61,7 +62,7 @@ final class CourseEnrollmentController extends AbstractController
                 $tags = $this->em->getConnection()->createQueryBuilder()
                     ->select('DISTINCT t.tag')->from('tag', 't')
                     ->innerJoin('t', 'extra_field_rel_tag', 'ut', 'ut.tag_id = t.id AND ut.field_id = t.field_id')
-                    ->innerJoin('ut', 'user', 'u', 'u.id = ut.item_id')
+                    ->innerJoin('ut', '"user"', 'u', 'u.id = ut.item_id')
                     ->innerJoin('u', 'access_url_rel_user', 'up', 'up.user_id = u.id')
                     ->where('t.field_id = :field AND up.access_url_id = :portal AND u.active <> :deleted AND u.status NOT IN (:systemStatuses)')
                     ->setParameter('field', (int) $field[0])->setParameter('portal', $portalId)
@@ -120,17 +121,12 @@ final class CourseEnrollmentController extends AbstractController
         if (!\is_array($ids) || !array_is_list($ids) || [] === $ids || !\is_array($codes) || !array_is_list($codes) || [] === $codes) {
             return $this->response(['error' => get_lang('You must select at least one user and one course')], 400);
         }
-        foreach ($ids as $id) {
-            if (!\is_int($id) || $id <= 0) {
-                throw new BadRequestHttpException('Invalid user selection.');
-            }
-        }
+        $ids = EnrollmentIds::parse($ids) ?? throw new BadRequestHttpException('Invalid user selection.');
         foreach ($codes as $code) {
             if (!\is_string($code) || '' === $code || \strlen($code) > 40) {
                 throw new BadRequestHttpException('Invalid course selection.');
             }
         }
-        $ids = array_values(array_unique($ids));
         $codes = array_values(array_unique($codes));
         $connection = $this->em->getConnection();
         // Serialize bulk enrollment requests across portals with a database-scoped PostgreSQL advisory lock.

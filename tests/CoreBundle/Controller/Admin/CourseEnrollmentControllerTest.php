@@ -36,7 +36,7 @@ final class CourseEnrollmentControllerTest extends WebTestCase
         $hrId = (int) $hr->getId();
         $codes = [$courseA->getCode(), $courseB->getCode()];
         $courseIds = [(int) $courseA->getId(), (int) $courseB->getId()];
-        $this->connection()->executeStatement('UPDATE user SET status = ? WHERE id = ?', [DRH, $hrId]);
+        $this->connection()->executeStatement('UPDATE "user" SET status = ? WHERE id = ?', [DRH, $hrId]);
         $client->loginUser($admin);
         $data = $this->post($client, [...$ids, $hrId, $ids[0]], $codes);
         self::assertResponseIsSuccessful();
@@ -81,7 +81,7 @@ final class CourseEnrollmentControllerTest extends WebTestCase
         // The profile picker must read the relation used by the forms, not the social tag relation.
         $variable = 'qa04ctag'.$suffix;
         $conn = $this->connection();
-        $conn->executeStatement("INSERT INTO extra_field (item_type, value_type, variable, display_text, field_order, visible_to_self, visible_to_others, changeable, filter, created_at, auto_remove) VALUES (1, 10, ?, ?, 1, 1, 1, 1, 1, '2020-01-01 00:00:00', 0)", [$variable, $variable]);
+        $conn->executeStatement("INSERT INTO extra_field (item_type, value_type, variable, display_text, field_order, visible_to_self, visible_to_others, changeable, filter, created_at, auto_remove) VALUES (1, 10, ?, ?, 1, true, true, true, true, '2020-01-01 00:00:00', false)", [$variable, $variable]);
         $fieldId = (int) $conn->lastInsertId();
         foreach ([[$ids[0], 'localtag'], [$foreignId, 'foreigntag']] as [$userId, $tag]) {
             $conn->executeStatement('INSERT INTO tag (field_id, tag, count) VALUES (?, ?, 1)', [$fieldId, $tag]);

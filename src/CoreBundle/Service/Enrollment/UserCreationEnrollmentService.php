@@ -15,7 +15,6 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\CourseRelUser;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\SessionRelCourse;
-use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
@@ -24,8 +23,6 @@ use RuntimeException;
 use SessionManager;
 use Symfony\Component\HttpFoundation\Request;
 use Throwable;
-
-use const FILTER_VALIDATE_INT;
 
 /**
  * Optional, additive learner enrollment during administrator-driven account creation.
@@ -38,6 +35,7 @@ final readonly class UserCreationEnrollmentService
         private AccessUrlHelper $accessUrlHelper,
         private AccessUrlRepository $accessUrlRepository,
         private LoggerInterface $logger,
+        private SessionRoster $roster,
     ) {}
 
     public function resolveUrl(User $actor, Request $request): ?AccessUrl
@@ -112,19 +110,7 @@ final readonly class UserCreationEnrollmentService
      */
     public function readIds(mixed $values): ?array
     {
-        if (!\is_array($values) || !array_is_list($values)) {
-            return null;
-        }
-
-        $ids = [];
-        foreach ($values as $value) {
-            if ((!\is_string($value) && !\is_int($value)) || false === ($id = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]))) {
-                return null;
-            }
-            $ids[$id] = $id;
-        }
-
-        return array_values($ids);
+        return EnrollmentIds::parse($values, allowStrings: true);
     }
 
     /**
@@ -194,23 +180,18 @@ final readonly class UserCreationEnrollmentService
                 } else {
                     // false is essential: never replace the existing session roster.
                     // Register the learner in all session courses, just like the administration screen.
+                    if ($this->roster->includesAllLearners($id, [$userId])) {
+                        continue;
+                    }
+                    if ($this->roster->hasConflictingRole($id, [$userId])) {
+                        throw new RuntimeException('An existing teaching assignment cannot be replaced.');
+                    }
                     if (!SessionManager::subscribeUsersToSession($id, [$userId], null, false, true)) {
                         throw new RuntimeException('Session enrollment was refused.');
                     }
                     // The legacy method returns true even if an individual course
                     // insertion was skipped; verify every required relation as well.
-                    $missing = $this->em->createQueryBuilder()
-                        ->select('COUNT(sc.id)')
-                        ->from(SessionRelCourse::class, 'sc')
-                        ->where('IDENTITY(sc.session) = :sessionId')
-                        ->andWhere('NOT EXISTS (SELECT scu.id FROM '.SessionRelCourseRelUser::class.' scu WHERE scu.session = sc.session AND scu.course = sc.course AND IDENTITY(scu.user) = :userId AND scu.status = :status)')
-                        ->setParameter('sessionId', $id)
-                        ->setParameter('userId', $userId)
-                        ->setParameter('status', Session::STUDENT)
-                        ->getQuery()
-                        ->getSingleScalarResult()
-                    ;
-                    if (!SessionManager::isUserSubscribedAsStudent($id, $userId) || 0 !== (int) $missing) {
+                    if (!$this->roster->includesAllLearners($id, [$userId])) {
                         throw new RuntimeException('Session enrollment could not be confirmed.');
                     }
                 }

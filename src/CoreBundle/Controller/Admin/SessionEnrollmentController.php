@@ -31,6 +31,8 @@ use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use LiveLMS\CoreBundle\Service\Admin\SessionMembershipImportFile;
+use LiveLMS\CoreBundle\Service\Enrollment\EnrollmentIds;
+use LiveLMS\CoreBundle\Service\Enrollment\SessionRoster;
 use Psr\Log\LoggerInterface;
 use Resubscription;
 use RuntimeException;
@@ -66,6 +68,7 @@ final class SessionEnrollmentController extends AbstractController
         private readonly UserRepository $users,
         private readonly EventDispatcherInterface $events,
         private readonly LoggerInterface $logger,
+        private readonly SessionRoster $roster,
     ) {}
 
     #[Route('/admin/session-enrollment-data/{id}/{kind}', name: 'admin_session_enrollment_data', requirements: ['id' => '\d+', 'kind' => 'courses|users|classes'], methods: ['GET'], priority: 10)]
@@ -199,7 +202,7 @@ final class SessionEnrollmentController extends AbstractController
             throw new BadRequestHttpException('Invalid import options.');
         }
 
-        return $this->saveSelection($id, 'users', $actor, $url, $session, ['ids' => array_values(array_unique($ids))], '1' === $restore, true);
+        return $this->saveSelection($id, 'users', $actor, $url, $session, ['ids' => array_values(array_unique($ids))], '1' === $restore);
     }
 
     #[Route('/admin/session-enrollment-data/{id}/{kind}', name: 'admin_session_enrollment_save', requirements: ['id' => '\d+', 'kind' => 'courses|users|classes'], methods: ['POST'], priority: 10)]
@@ -222,18 +225,10 @@ final class SessionEnrollmentController extends AbstractController
         return $this->saveSelection($id, $kind, $actor, $url, $session, $payload);
     }
 
-    private function saveSelection(int $id, string $kind, User $actor, AccessUrl $url, Session $session, array $payload, bool $restoreCourses = false, bool $csvImport = false): JsonResponse
+    private function saveSelection(int $id, string $kind, User $actor, AccessUrl $url, Session $session, array $payload, bool $restoreCourses = false): JsonResponse
     {
-        $ids = $payload['ids'] ?? null;
-        if (!\is_array($ids) || !array_is_list($ids) || \count($ids) > self::MAX_SELECTION) {
-            throw new BadRequestHttpException('Invalid selection.');
-        }
-        foreach ($ids as $selectedId) {
-            if (!\is_int($selectedId) || $selectedId <= 0) {
-                throw new BadRequestHttpException('Invalid selection.');
-            }
-        }
-        $ids = array_values(array_unique($ids));
+        $ids = EnrollmentIds::parse($payload['ids'] ?? null, limit: self::MAX_SELECTION)
+            ?? throw new BadRequestHttpException('Invalid selection.');
         $flags = [];
         foreach (['copyEvaluation', 'copyTeachers', 'importAssignments'] as $flag) {
             $flags[$flag] = $payload[$flag] ?? false;
@@ -303,19 +298,14 @@ final class SessionEnrollmentController extends AbstractController
                 }
                 $success = SessionManager::add_courses_to_session($id, $pending, false, $flags['copyEvaluation'], $flags['copyTeachers'], $flags['importAssignments']);
             } else {
+                if ($this->roster->hasConflictingRole($id, $pending)) {
+                    return $this->response(['error' => 'Invalid user or course selection.'], 409);
+                }
                 // Session subscriptions also enroll users into every course already attached to the session.
                 foreach ($session->getCourses() as $relation) {
                     $course = $relation->getCourse();
                     if (!$this->courseInPortal((int) $course->getId(), $url)) {
                         return $this->response(['error' => 'A related user or course is outside the current portal.'], 409);
-                    }
-                    if ($csvImport) {
-                        $missing = array_diff($pending, $this->courseStudentIds($id, (int) $course->getId()));
-                        foreach ($missing as $userId) {
-                            if (null !== $this->em->getRepository(SessionRelCourseRelUser::class)->findOneBy(['session' => $id, 'course' => $course->getId(), 'user' => $userId])) {
-                                return $this->response(['error' => 'Invalid user or course selection.'], 409);
-                            }
-                        }
                     }
                     if (!api_is_platform_admin() && CourseManager::wouldOperationExceedUsersPerCourseLimit((int) $course->getId(), $pending)) {
                         return $this->response(['error' => CourseManager::getUsersPerCourseLimitCancelMessage((int) $course->getId())], 409);
@@ -335,12 +325,8 @@ final class SessionEnrollmentController extends AbstractController
                 throw new RuntimeException('Some requested session relations were not created.');
             }
 
-            if ($csvImport) {
-                foreach ($session->getCourses() as $relation) {
-                    if (array_diff($pending, $this->courseStudentIds($id, (int) $relation->getCourse()->getId()))) {
-                        throw new RuntimeException('Some requested course subscriptions were not created.');
-                    }
-                }
+            if ('users' === $kind && !$this->roster->includesAllLearners($id, $pending)) {
+                throw new RuntimeException('Some requested course subscriptions were not created.');
             }
 
             return $this->response($restoreCourses ? ['added' => \count($newUsers), 'restored' => \count(array_diff($pending, $newUsers))] : ['added' => \count($pending)]);
@@ -529,6 +515,9 @@ final class SessionEnrollmentController extends AbstractController
                         throw $this->createAccessDeniedException();
                     }
                 } else {
+                    if ($this->roster->hasConflictingRole($destinationId, $memberIds)) {
+                        return $this->response(['error' => 'Invalid user or course selection.'], 409);
+                    }
                     $courseInfo = null;
                     $existing = $this->relationIds($destinationId, 'users');
                     $pending = array_values(array_diff($memberIds, $existing));
@@ -573,14 +562,9 @@ final class SessionEnrollmentController extends AbstractController
                     } else {
                         // Preserve the legacy visibility and append-only semantics, without duplicate notifications.
                         if (!SessionManager::subscribeUsersToSession($destinationId, $pending, SESSION_VISIBLE_READ_ONLY, false)
-                            || array_diff($plan['members'], $this->relationIds($destinationId, 'users'))
+                            || !$this->roster->includesAllLearners($destinationId, $plan['members'])
                         ) {
                             throw new RuntimeException('Some requested session relations were not created.');
-                        }
-                        foreach ($destination->getCourses() as $relation) {
-                            if (array_diff($plan['members'], $this->courseStudentIds($destinationId, (int) $relation->getCourse()->getId()))) {
-                                throw new RuntimeException('Some requested course relations were not created.');
-                            }
                         }
                     }
                 }
@@ -616,16 +600,9 @@ final class SessionEnrollmentController extends AbstractController
      */
     private function copyIds(mixed $ids): array
     {
-        if (!\is_array($ids) || !array_is_list($ids) || [] === $ids || \count($ids) > self::MAX_SELECTION) {
-            throw new BadRequestHttpException('Invalid selection.');
-        }
-        foreach ($ids as $id) {
-            if (!\is_int($id) || $id <= 0) {
-                throw new BadRequestHttpException('Invalid selection.');
-            }
-        }
+        $selection = EnrollmentIds::parse($ids, limit: self::MAX_SELECTION);
 
-        return array_values(array_unique($ids));
+        return $selection ?: throw new BadRequestHttpException('Invalid selection.');
     }
 
     private function copyCourseQuery(User $actor, AccessUrl $url, Session $session): QueryBuilder
@@ -747,6 +724,9 @@ final class SessionEnrollmentController extends AbstractController
             $members = array_merge($members, array_map('intval', $model->get_users_by_usergroup($groupId)));
         }
         $members = array_values(array_unique($members));
+        if ($this->roster->hasConflictingRole($id, $members)) {
+            return $this->response(['error' => 'Invalid user or course selection.'], 409);
+        }
         if (!$this->allUsersInPortal($members, $url)) {
             return $this->response(['error' => 'A related user or course is outside the current portal.'], 409);
         }
@@ -764,7 +744,7 @@ final class SessionEnrollmentController extends AbstractController
                 throw new RuntimeException('The class assignment did not complete.');
             }
         }
-        if (array_diff($members, $this->relationIds($id, 'users'))) {
+        if (!$this->roster->includesAllLearners($id, $members)) {
             throw new RuntimeException('Some class members were not subscribed.');
         }
 

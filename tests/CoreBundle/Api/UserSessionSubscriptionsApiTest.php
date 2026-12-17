@@ -121,6 +121,34 @@ final class UserSessionSubscriptionsApiTest extends AbstractApiTest
         }
     }
 
+    public function testUpcomingUsesIndividualStartThenSessionStart(): void
+    {
+        $learner = $this->createUser('dated_session_order', role: 'ROLE_STUDENT');
+        $course = $this->createCourse('Upcoming order');
+        $sessions = [];
+        foreach (['+2 days', '+3 days'] as $index => $start) {
+            $session = $this->createSession('Upcoming order '.$index);
+            $this->setDateWindow($session, $start, '+10 days');
+            $session->addCourse($course)->addUserInSession(Session::STUDENT, $learner);
+            $session->addUserInCourse(Session::STUDENT, $learner, $course);
+            if (0 === $index) {
+                foreach ($session->getUsers() as $relation) {
+                    if ($relation->getUser() === $learner) {
+                        $relation->setAccessStartDate(new DateTime('+5 days'));
+                    }
+                }
+            }
+            $sessions[] = $session->getId();
+        }
+        $this->getEntityManager()->flush();
+        $token = $this->getUserTokenFromUser($learner);
+        $data = $this->createClientWithCredentials($token)->request(
+            'GET',
+            '/api/users/'.$learner->getId().'/session_subscriptions/upcoming'
+        )->toArray();
+        self::assertSame(array_reverse($sessions), array_map('intval', array_column($data['hydra:member'], 'id')));
+    }
+
     private function setDateWindow(Session $session, string $start, string $end): void
     {
         $session

@@ -851,11 +851,14 @@ class CourseManager
         }
 
         if (!empty($sessionId)) {
-            SessionManager::subscribe_users_to_session_course(
-                [$userId],
-                $sessionId,
-                $courseCode
-            );
+            $session = api_get_session_entity($sessionId);
+            if (!$session instanceof SessionEntity || !$session->hasCourse($course)
+                || $session->hasCourseCoachInCourse($user, $course)
+                || !SessionManager::subscribe_users_to_session_course([$userId], $sessionId, $courseCode)
+                || !$session->hasUserInCourse($user, $course, SessionEntity::STUDENT)
+            ) {
+                return $finish(false, get_lang('Subscription not allowed'));
+            }
 
             return $finish(
                 true,
@@ -1263,7 +1266,7 @@ class CourseManager
             ->select('c.code', 'c.visualCode AS visual_code', 'c.title')
             ->from(Course::class, 'c')
             ->where('c.deletedAt IS NULL')
-            ->andWhere('c.visualCode ILIKE :letter')
+            ->andWhere('LOWER(c.visualCode) LIKE LOWER(:letter)')
             ->setParameter('letter', addcslashes($firstLetter, '%_\\').'%')
             ->orderBy('c.visualCode')
             ->addOrderBy('c.id');

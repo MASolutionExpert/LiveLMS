@@ -8,6 +8,7 @@ namespace LiveLMS\Tests\CoreBundle\Controller\Admin;
 
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\Usergroup;
+use LiveLMS\CoreBundle\Service\Enrollment\SessionRoster;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -93,6 +94,12 @@ final class SessionEnrollmentControllerTest extends WebTestCase
             self::assertSame(1, $this->data($client)['added']);
             self::assertSame(2, (int) $db->fetchOne('SELECT COUNT(*) FROM session_rel_course WHERE session_id = ?', [$id]));
             self::assertSame(2, (int) $db->fetchOne('SELECT nbr_courses FROM session WHERE id = ?', [$id]));
+            $roster = self::getContainer()->get(SessionRoster::class);
+            self::assertFalse($roster->includesAllLearners($id, [$studentId]));
+            $this->post($client, $usersPath, [$studentId, (int) $teacher->getId()], $server);
+            self::assertResponseStatusCodeSame(409);
+            self::assertTrue($roster->hasConflictingRole($id, [(int) $teacher->getId()]));
+            self::assertSame(0, (int) $db->fetchOne('SELECT COUNT(*) FROM session_rel_user WHERE session_id = ? AND relation_type = ?', [$id, Session::STUDENT]));
             $this->post($client, $usersPath, [$studentId, $foreignId], $server);
             self::assertResponseStatusCodeSame(403);
             self::assertSame(0, (int) $db->fetchOne('SELECT COUNT(*) FROM session_rel_user WHERE session_id = ? AND relation_type = ?', [$id, Session::STUDENT]));
@@ -107,6 +114,17 @@ final class SessionEnrollmentControllerTest extends WebTestCase
                 self::assertSame(1, (int) $db->fetchOne('SELECT COUNT(*) FROM session_rel_course_rel_user WHERE session_id = ? AND c_id = ? AND user_id = ? AND status = ?', [$id, $courseId, $studentId, Session::STUDENT]));
             }
             self::assertSame(1, (int) $db->fetchOne('SELECT COUNT(*) FROM session_rel_user WHERE session_id = ? AND user_id = ? AND relation_type = ?', [$id, $manager->getId(), Session::SESSION_ADMIN]));
+            self::assertTrue($roster->includesAllLearners($id, [$studentId, $studentId]));
+            self::assertFalse($roster->includesAllLearners($id, [$studentId, $foreignId]));
+            $db->beginTransaction();
+
+            try {
+                $db->executeStatement('DELETE FROM session_rel_course_rel_user WHERE session_id = ? AND c_id = ? AND user_id = ?', [$id, $secondId, $studentId]);
+                self::assertFalse($roster->includesAllLearners($id, [$studentId]));
+            } finally {
+                $db->rollBack();
+            }
+            self::assertTrue($roster->includesAllLearners($id, [$studentId]));
             $this->post($client, $usersPath, [(int) $teacher->getId()], array_replace($server, ['HTTP_SEC_FETCH_SITE' => 'cross-site']));
             self::assertResponseStatusCodeSame(403);
             $client->request('GET', $classesPath.'&q='.urlencode('QA05 class '.$suffix), [], [], $server);

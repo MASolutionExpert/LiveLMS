@@ -225,7 +225,7 @@ final class CourseUserImportControllerTest extends WebTestCase
 
     private function seed(User $user, Course $course, int $status, int $relationType = 0): void
     {
-        $this->connection()->executeStatement('INSERT INTO course_rel_user (user_id, c_id, relation_type, status, is_tutor, sort, user_course_cat, legal_agreement, progress) VALUES (?, ?, ?, ?, 0, 0, 0, 0, 0)', [$user->getId(), $course->getId(), $relationType, $status]);
+        $this->connection()->executeStatement('INSERT INTO course_rel_user (user_id, c_id, relation_type, status, is_tutor, sort, user_course_cat, legal_agreement, progress) VALUES (?, ?, ?, ?, false, 0, 0, 0, 0)', [$user->getId(), $course->getId(), $relationType, $status]);
     }
 
     private function countMemberships(int $userId, int $courseId): int

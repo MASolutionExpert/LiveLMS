@@ -86,6 +86,16 @@
       <file>tests/CoreBundle/Legacy/SessionGeneralCoachTrackingAccessTest.php</file>
       <file>tests/CoreBundle/Legacy/AttendanceAccessControlTest.php</file>
       <file>tests/CoreBundle/Security/Authorization/Voter/SessionVoterTest.php</file>
+      <file>tests/CoreBundle/Api/CourseUserActionSelfEnrollmentSecurityTest.php</file>
+      <file>tests/CoreBundle/Api/UserSessionSubscriptionsApiTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/CourseEnrollmentControllerTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/SessionEnrollmentControllerTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/UserCreationEnrollmentTest.php</file>
+      <file>tests/CoreBundle/Api/SessionSelfSubscriptionApiTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/CourseUserImportControllerTest.php</file>
+      <file>tests/CoreBundle/Service/Admin/CourseUserImportFileTest.php</file>
+      <file>tests/CoreBundle/State/CourseUser/CourseUserManagerTest.php</file>
+      <file>tests/CoreBundle/Service/Enrollment/EnrollmentIdsTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>
