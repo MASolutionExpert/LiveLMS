@@ -31,3 +31,10 @@ The CI regression suite characterizes legacy behavior against the two installer 
 ## Installer database connection tests
 
 `InstallerDatabaseSystemsTest` must obtain host, port, user, password, and the suffixed test database name from the active Symfony test connection. Do not hard-code `/var/run/postgresql` or the development database name: GitHub Actions exposes PostgreSQL as a TCP service, while the development host may use a local socket. These tests must never connect to the primary `livelms` database.
+
+
+## Dependency baseline and security audit
+
+The application baseline is Symfony 7.4, including transitive Symfony components. Keep components such as error-handler, filesystem, finder, process, routing, type-info, and var-exporter on 7.4; do not accept a dependency-group resolution that mixes Symfony 8 components into this application. The current `symfony/mcp-bundle` 0.12 configuration is not compatible with the 0.15 clients/servers schema and is intentionally excluded from automatic updates until a dedicated migration is implemented.
+
+Run `composer audit --locked` after dependency changes. A high-severity Guzzle advisory affecting versions below 7.19.1 was resolved by locking the direct dependency to `^7.19.1`; the current audit result must remain clean.

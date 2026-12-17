@@ -33,7 +33,7 @@ When a document conflicts with executable configuration or code, do not silently
 
 ## 4. Technical baseline and hard constraints
 
-- Backend: PHP 8.5, Symfony 7.4, Doctrine ORM 3, API Platform 4.
+- Backend: PHP 8.5, Symfony 7.4, Doctrine ORM 3, API Platform 4. Keep transitive Symfony components aligned to 7.4 as well; do not let Composer resolve Symfony 8 components into this Symfony 7.4 application.
 - Database: PostgreSQL 18 is the only supported application database. No MySQL/MariaDB fallback, dual database abstraction, or compatibility shim may be introduced.
 - Frontend: Vue 3, TypeScript where practical, Webpack Encore.
 - Runtime/toolchain baseline: Node.js 26.15.x and the repository-pinned Yarn 4.19.0 at `.yarn/releases/yarn-4.19.0.cjs`.
@@ -46,7 +46,8 @@ When a document conflicts with executable configuration or code, do not silently
 - Enforce authorization on the server for every protected resource and state-changing action. UI hiding is not authorization.
 - Use secure password hashing, OTP expiry/replay protection, authentication throttling, CSRF protection where applicable, safe sessions, validated uploads, and audit trails for privileged actions.
 - Keep secrets in environment/secret stores. Never print, commit, copy into docs, or expose `.env`, tokens, private keys, passwords, real phone numbers, or learner data.
-- Never overwrite local environment files, user uploads, production data, or secret material during a code update.
+- Never overwrite local environment files, user uploads, production data, or secret material during a code update. Prefer a low-cost single-server deployment initially; do not require a multi-node orchestrator unless capacity tests justify it.
+- Preserve inherited and third-party licenses. Use a permissive license for new project-owned code only where rights permit; never relicense inherited code without review.
 - Never run destructive schema/database commands against the primary database. Tests must use an explicitly isolated test database.
 - Never run the first production installation, create the initial super-admin, seed production data, or migrate the primary database without explicit user authorization.
 - Back up before any production migration or upgrade. Document restore verification, not just backup creation.
@@ -56,12 +57,13 @@ When a document conflicts with executable configuration or code, do not silently
 1. Inspect `git status`, current branch, remotes, and the relevant code before editing.
 2. Work in the existing `/srv/livelms` checkout on the authorized development server when that environment is available; do not create an untracked parallel copy or deploy a different source tree.
 3. Make the smallest coherent change and add regression tests. Do not solve build failures by skipping tests or weakening checks.
-4. Run focused tests first, then relevant full checks. Check actual exit codes and logs.
-5. Validate YAML, Symfony containers, Composer platform requirements, frontend immutable install/build, PHP syntax, and `git diff --check` as relevant.
-6. Keep the server checkout, Git commit, and `origin/main` synchronized. Before claiming synchronization, compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` and confirm a clean worktree.
-7. GitHub Actions are release gates, not decorative badges. Inspect failed job logs, fix root causes, and verify a successful run on the exact published commit. Do not call a local development build a production build.
-8. Do not blindly retry failures caused by deterministic code/config errors. Rerun only after correcting the cause or when evidence shows a transient runner failure.
-9. Do not blindly merge Dependabot major-version PRs. Review compatibility and CI first.
+4. Keep the installer demo-course archives under `src/CoreBundle/Resources/fixtures/courses/` tracked; the root `/courses/` ignore pattern must stay anchored. Keep clean-checkout Twig and translation runtime directories present.
+5. Run focused tests first, then relevant full checks. Check actual exit codes and logs.
+6. Validate YAML, Symfony containers, Composer platform requirements, frontend immutable install/build, PHP syntax, and `git diff --check` as relevant.
+7. Keep the server checkout, Git commit, and `origin/main` synchronized. Before claiming synchronization, compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` and confirm a clean worktree.
+8. GitHub Actions are release gates, not decorative badges. Inspect failed job logs, fix root causes, and verify a successful run on the exact published commit. Do not call a local development build a production build.
+9. Do not blindly retry failures caused by deterministic code/config errors. Rerun only after correcting the cause or when evidence shows a transient runner failure.
+10. Do not blindly merge Dependabot major-version PRs. Review compatibility and CI first.
 
 ## 7. Git and publication rules
 

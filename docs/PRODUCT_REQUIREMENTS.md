@@ -39,6 +39,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - Learner access should use server-generated, time-bounded, course/session-scoped credentials or signed join links. Never expose API secrets or broad room-management tokens to the browser.
 - The intended feature set includes multiple concurrent rooms, instructor/operator roles, participant admission, attendance/join-leave records, screen sharing/slides, recording where supported, whiteboard where supported, and scalable sessions. The initial sizing target discussed for a large room is approximately 500–600 concurrent attendees with 1–2 instructors; multiple rooms may operate concurrently. This is a load-test target, not a claim that the current host or integration already sustains it. These are acceptance targets, not verified claims about the current code.
 - Provider failure must not corrupt course enrollment or assessment records. Store provider identifiers and normalized attendance/session events in the LMS.
+- The initial deployment preference is low operational cost and a single-server installation where practical. Do not make Kubernetes or a multi-node cluster a prerequisite by default; introduce additional nodes/services only when repeatable load tests show that the single-server target is insufficient.
 
 ## 5. Assessment and grading
 
@@ -93,7 +94,12 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - Backups must be restorable and periodically restore-tested.
 - Logs must be useful for operators but must not contain OTPs, passwords, bearer tokens, API secrets, or unnecessary personal data.
 
-## 11. Acceptance gates before production
+## 11. Licensing and third-party notices
+
+- Prefer a permissive license for new LiveLMS-owned components and integrations where the project has the legal right to choose the license.
+- The inherited codebase and bundled third-party components may carry existing license obligations. Preserve all copyright headers, license files, attribution, and third-party notices. Do not claim or apply a permissive license to the entire repository until ownership and relicensing rights have been reviewed.
+
+## 12. Acceptance gates before production
 
 A production release is not ready until the relevant gates are verified:
 
