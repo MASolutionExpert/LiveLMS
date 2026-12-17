@@ -116,7 +116,7 @@
         "packbackbooks/lti-1p3-tool": "^6.4",
         "pagerfanta/pagerfanta": "~3.1",
         "paragonie/random-lib": "~2.0",
-        "php-ffmpeg/php-ffmpeg": "~1.2.0",
+        "php-ffmpeg/php-ffmpeg": "~1.5.0",
         "phpdocumentor/reflection-docblock": "^5.3",
         "phpoffice/phpspreadsheet": "^5.13",
         "phpoffice/phpword": "~0.18",
