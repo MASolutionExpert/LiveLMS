@@ -37,7 +37,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 - The super administrator must be able to configure provider endpoint, API credentials, room defaults, and integration status through a protected settings interface.
 - Operators must be able to create/schedule a session within a course and manage participant access without seeing provider secrets.
 - Learner access should use server-generated, time-bounded, course/session-scoped credentials or signed join links. Never expose API secrets or broad room-management tokens to the browser.
-- The intended feature set includes multiple concurrent rooms, instructor/operator roles, participant admission, attendance/join-leave records, screen sharing/slides, recording where supported, whiteboard where supported, and scalable sessions. These are acceptance targets, not verified claims about the current code.
+- The intended feature set includes multiple concurrent rooms, instructor/operator roles, participant admission, attendance/join-leave records, screen sharing/slides, recording where supported, whiteboard where supported, and scalable sessions. The initial sizing target discussed for a large room is approximately 500–600 concurrent attendees with 1–2 instructors; multiple rooms may operate concurrently. This is a load-test target, not a claim that the current host or integration already sustains it. These are acceptance targets, not verified claims about the current code.
 - Provider failure must not corrupt course enrollment or assessment records. Store provider identifiers and normalized attendance/session events in the LMS.
 
 ## 5. Assessment and grading
@@ -88,7 +88,7 @@ Roles and scopes must be configurable. Authorization must be enforced server-sid
 
 - Security and data integrity take precedence over feature velocity.
 - All authorization is server-side and tested, including horizontal/vertical access boundaries.
-- Common workflows must remain responsive under expected organizational loads; performance must be measured rather than asserted from a development machine.
+- Common workflows must remain responsive under expected organizational loads; performance must be measured rather than asserted from a development machine. Live-class capacity must be validated with repeatable load tests against the 500–600-attendee large-room target and expected concurrent-room profile, including CPU, RAM, network bandwidth, recording, and database effects.
 - Background jobs and external integrations must have retry, timeout, idempotency, and observable failure behavior.
 - Backups must be restorable and periodically restore-tested.
 - Logs must be useful for operators but must not contain OTPs, passwords, bearer tokens, API secrets, or unnecessary personal data.
