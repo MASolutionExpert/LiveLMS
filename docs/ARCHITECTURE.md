@@ -1,6 +1,10 @@
 # LiveLMS architecture
 
+Before making architectural changes, read [Product requirements](PRODUCT_REQUIREMENTS.md), [Agent onboarding](AGENT_ONBOARDING.md), and the mandatory repository rules in [`../AGENTS.md`](../AGENTS.md). Product requirements describe intended behavior; this document describes technical boundaries and modernization strategy.
+
 ## Product boundary
+
+LiveLMS is a single-organization LMS product. Multi-tenancy is not a current requirement and must not be introduced as an architectural default. The required operator, learner, online-class, assessment, Persian/RTL, and authentication workflows are specified in `PRODUCT_REQUIREMENTS.md`.
 
 LiveLMS is the product boundary and source of truth. Product requirements, technical decisions, CI, releases, and documentation are maintained in this repository. Runtime behavior must not depend on a developer's personal checkout or on an external source repository being configured as a Git remote.
 

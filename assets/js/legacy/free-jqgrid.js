@@ -1,5 +1,5 @@
 import 'free-jqgrid';
-import 'free-jqgrid/css/ui.jqgrid.bootstrap4.css';
+import 'free-jqgrid/css/ui.jqgrid.css';
 
 const parts = document.documentElement.dataset.lang.split(/[-_]/)
 const base = parts[0]
