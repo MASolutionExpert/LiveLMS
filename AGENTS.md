@@ -1,42 +1,85 @@
-# LiveLMS engineering instructions
+# LiveLMS — repository-wide agent instructions
 
-## Product identity
+This file is the mandatory entry point for every human or AI contributor. Read it before changing code, then follow the linked product, architecture, operations, and testing documents.
 
-- This repository is LiveLMS and is the sole product source of truth.
-- Do not treat another LMS repository as an upstream or development dependency.
-- Use LiveLMS terminology in new code, documentation, UI, logs, workflows, and examples.
-- Preserve historical copyright headers and third-party license notices. Product rebranding does not authorize removal of attribution.
+## 1. Product identity and repository boundary
 
-## Architecture
+- Product name: **LiveLMS**. Canonical repository: `MASolutionExpert/LiveLMS`; canonical branch: `main`.
+- This is an independent product repository. There is no Chamilo upstream, no upstream synchronization, and no requirement to preserve a working relationship with another LMS repository.
+- Never add an `upstream` remote or import upstream changes. `origin` is the authoritative GitHub repository.
+- Use LiveLMS names for all new namespaces, packages, UI, logs, docs, workflows, installer text, and examples.
+- Historical source attribution, copyright headers, third-party notices, and license obligations must remain intact. Do not perform blind global renames; retain only compatibility code needed to read supported legacy data/formats and document why it remains.
 
-- PostgreSQL is the only supported database.
-- Keep domain/application logic separate from HTTP and presentation layers.
-- Prefer explicit services, typed interfaces, dependency injection, and parameterized SQL.
-- New code must not expand legacy procedural patterns or introduce new global state.
-- Use migrations for schema changes; never silently drop or recreate production data.
-- Enforce authorization server-side and protect state-changing requests.
-- Preserve RTL, localization, accessibility, and responsive behavior.
+## 2. Read these documents first
 
-## Safe execution
+1. [`docs/AGENT_ONBOARDING.md`](docs/AGENT_ONBOARDING.md) — fast orientation, current state, first tasks.
+2. [`docs/PRODUCT_REQUIREMENTS.md`](docs/PRODUCT_REQUIREMENTS.md) — product goals, actors, workflows, security and acceptance criteria.
+3. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture and modernization rules.
+4. [`docs/OPERATIONS.md`](docs/OPERATIONS.md) — development server, installation boundary, backups, GitHub release/build process.
+5. [`docs/TESTING.md`](docs/TESTING.md) — test commands, isolated database rules, known coverage gaps.
+6. [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md) — contribution and security requirements.
 
-- Inspect the working tree and relevant code before editing.
-- Never overwrite `.env`, `.env.local`, secrets, user uploads, or production data.
-- Never run destructive database commands against the primary database.
-- Run focused tests first, then the broad relevant suite.
-- Do not claim a test, build, deployment, or migration succeeded without checking its result.
-- Do not commit or push unless the user explicitly asks for repository publication.
+When a document conflicts with executable configuration or code, do not silently assume either is correct: inspect both, determine the actual behavior, update the authoritative decision/document, and add a test where practical.
 
-## Current validated baseline
+## 3. Product requirements that must not regress
 
-- PHP 8.5
-- Symfony 7.4
-- PostgreSQL 18
-- Node.js 26.15
-- Yarn 4.19
-- Vue 3 / API Platform 4 / Doctrine ORM 3
+- Single-organization deployment. Do not introduce multi-tenancy as a default architectural assumption.
+- Persian language and RTL are first-class requirements, alongside localization, accessibility, and responsive layouts.
+- Provide a secure super-administrator experience for system configuration, users, roles/permissions, integrations, operational status, and audit/log visibility. Operators must use scoped application interfaces; do not make routine operators dependent on unrestricted framework/admin internals.
+- The target course workflow includes operator-managed course creation and enrollment, controlled learner access, online class/webinar entry, and course-scoped assessments with answer-key-based automatic grading where the question type supports it.
+- Controlled access is expected to support operator-imported/approved learner identifiers (initially phone numbers) and OTP authentication. A learner must see only courses in which they are enrolled or otherwise explicitly authorized.
+- Online classroom integration is provider-neutral at the core. plugNmeet is the current preferred integration target; keep provider credentials and API configuration server-side and never expose secrets to browsers. Treat the integration as incomplete until end-to-end tests prove it.
+- See `docs/PRODUCT_REQUIREMENTS.md` for the detailed requirements and explicit implementation-status distinctions. Do not describe planned behavior as already implemented.
 
-Use compatible stable versions and update lockfiles with dependency changes. Do not perform blind major upgrades.
+## 4. Technical baseline and hard constraints
 
-## Required completion report
+- Backend: PHP 8.5, Symfony 7.4, Doctrine ORM 3, API Platform 4.
+- Database: PostgreSQL 18 is the only supported application database. No MySQL/MariaDB fallback, dual database abstraction, or compatibility shim may be introduced.
+- Frontend: Vue 3, TypeScript where practical, Webpack Encore.
+- Runtime/toolchain baseline: Node.js 26.15.x and the repository-pinned Yarn 4.19.0 at `.yarn/releases/yarn-4.19.0.cjs`.
+- Composer dependencies are locked in `composer.lock`; JavaScript dependencies are locked in `yarn.lock`. Use immutable/reproducible installs in CI.
+- Prefer the latest stable compatible release, not an unreviewed major version. Major upgrades require compatibility analysis, migration notes, lockfile updates, and tests.
+- PostgreSQL SQL must be native and parameterized. Use explicit migrations for schema changes. The application role must remain least-privileged and must never be a PostgreSQL superuser.
 
-For each substantial task, report changed areas, commands/tests executed, pass/fail results, unresolved risks, and whether any remote repository or database state changed.
+## 5. Security, data safety, and operational invariants
+
+- Enforce authorization on the server for every protected resource and state-changing action. UI hiding is not authorization.
+- Use secure password hashing, OTP expiry/replay protection, authentication throttling, CSRF protection where applicable, safe sessions, validated uploads, and audit trails for privileged actions.
+- Keep secrets in environment/secret stores. Never print, commit, copy into docs, or expose `.env`, tokens, private keys, passwords, real phone numbers, or learner data.
+- Never overwrite local environment files, user uploads, production data, or secret material during a code update.
+- Never run destructive schema/database commands against the primary database. Tests must use an explicitly isolated test database.
+- Never run the first production installation, create the initial super-admin, seed production data, or migrate the primary database without explicit user authorization.
+- Back up before any production migration or upgrade. Document restore verification, not just backup creation.
+
+## 6. Engineering workflow
+
+1. Inspect `git status`, current branch, remotes, and the relevant code before editing.
+2. Work in the existing `/srv/livelms` checkout on the authorized development server when that environment is available; do not create an untracked parallel copy or deploy a different source tree.
+3. Make the smallest coherent change and add regression tests. Do not solve build failures by skipping tests or weakening checks.
+4. Run focused tests first, then relevant full checks. Check actual exit codes and logs.
+5. Validate YAML, Symfony containers, Composer platform requirements, frontend immutable install/build, PHP syntax, and `git diff --check` as relevant.
+6. Keep the server checkout, Git commit, and `origin/main` synchronized. Before claiming synchronization, compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main` and confirm a clean worktree.
+7. GitHub Actions are release gates, not decorative badges. Inspect failed job logs, fix root causes, and verify a successful run on the exact published commit. Do not call a local development build a production build.
+8. Do not blindly retry failures caused by deterministic code/config errors. Rerun only after correcting the cause or when evidence shows a transient runner failure.
+9. Do not blindly merge Dependabot major-version PRs. Review compatibility and CI first.
+
+## 7. Git and publication rules
+
+- `origin/main` is the canonical published source. No Chamilo upstream remote is needed or permitted for routine work.
+- Never force-push `main`, rewrite published history, or discard another contributor's changes without explicit approval.
+- Commit/push only when the user has authorized repository publication. This project has an explicit standing request to complete and synchronize the GitHub work for the current modernization task.
+- Keep generated production assets as CI artifacts unless a release policy explicitly requires committing them.
+
+## 8. Definition of done and reporting
+
+A substantial task is complete only when code, tests, documentation, and server/GitHub state agree. Report:
+
+- changed files and behavior;
+- commands and tests run, including pass/fail counts;
+- exact commit SHA and remote synchronization status;
+- GitHub Actions run URLs and conclusions for the exact commit;
+- production artifact name/ID and availability, if built;
+- database/install state and any actions deliberately not performed;
+- remaining risks and known technical debt.
+
+Never claim success without tool output proving it. Keep product status explicit: implemented, partially implemented, planned, or unverified.
