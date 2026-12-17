@@ -2246,7 +2246,7 @@ function detectBrowserLanguage(Request $request): string
 
         $base = explode('_', $locale, 2)[0];
         $language = $language_index[$base] ?? null;
-        if (isset($systemAvailableLanguages[$language])) {
+        if (null !== $language && isset($systemAvailableLanguages[$language])) {
             return $systemAvailableLanguages[$language];
         }
     }

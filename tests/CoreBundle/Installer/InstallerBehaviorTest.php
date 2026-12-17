@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+/* For licensing terms, see /license.txt */
+
+namespace LiveLMS\Tests\CoreBundle\Installer;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpFoundation\Request;
+
+final class InstallerBehaviorTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once \dirname(__DIR__, 3).'/public/main/install/install.lib.php';
+    }
+
+    #[DataProvider('languages')]
+    public function testLanguageNegotiation(string $header, string $expected): void
+    {
+        $request = new Request();
+        $request->headers->set('Accept-Language', $header);
+        self::assertSame($expected, detectBrowserLanguage($request));
+    }
+
+    public static function languages(): iterable
+    {
+        yield 'regional Persian' => ['fa-IR', 'fa_IR'];
+
+        yield 'base Persian' => ['fa', 'fa_IR'];
+
+        yield 'regional distinction' => ['zh-TW', 'zh_TW'];
+
+        yield 'weighted fallback' => ['en;q=0.1,xx;q=1,fa-IR;q=0.8', 'fa_IR'];
+
+        yield 'unsupported' => ['xx', 'en_US'];
+    }
+
+    public function testPreparedPathsAndMissingTemplateAreDistinguished(): void
+    {
+        $fs = new Filesystem();
+        $root = sys_get_temp_dir().'/livelms-check-'.bin2hex(random_bytes(12)).'/';
+
+        try {
+            foreach (['var/cache', 'var/log', 'var/upload', 'config/jwt'] as $directory) {
+                $fs->mkdir($root.$directory, 0700);
+            }
+            foreach (['.env', 'config/authentication.yaml', 'config/settings_overrides.yaml', 'config/plugin.yaml'] as $file) {
+                $fs->touch($root.$file);
+            }
+            self::assertNotContains(false, array_column(installerPathChecks($root), 'status'));
+            $fs->remove($root.'config/plugin.yaml');
+            $checks = array_column(installerPathChecks($root), 'status', 'item');
+            self::assertFalse($checks[$root.'config/plugin.yaml']);
+            self::assertFileDoesNotExist($root.'config/plugin.yaml');
+            self::assertTrue($checks[$root.'.env']);
+        } finally {
+            $fs->remove($root);
+        }
+    }
+
+    public function testInstallerPreservesUnrelatedLocalSettings(): void
+    {
+        $fs = new Filesystem();
+        $root = sys_get_temp_dir().'/livelms-local-'.bin2hex(random_bytes(12)).'/';
+
+        try {
+            $fs->mkdir($root, 0700);
+            $local = $root.'.env.local';
+            $expected = "# keep\nAPP_LOCALE=fa_IR\nDATABASE_EXTRA=keep\n";
+            $fs->dumpFile($local, "DATABASE_PORT=5555\n".$expected.'DATABASE_NAME=example');
+            clearInstallerDatabaseOverrides($root.'.env');
+            self::assertSame($expected, file_get_contents($local));
+            clearInstallerDatabaseOverrides($root.'.env');
+            self::assertSame($expected, file_get_contents($local));
+        } finally {
+            $fs->remove($root);
+        }
+    }
+}

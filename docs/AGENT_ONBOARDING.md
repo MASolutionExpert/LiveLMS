@@ -114,6 +114,8 @@ Never run database-dependent tests with the primary database URL. Follow `docs/T
 
 ## 9. First task checklist for a new agent
 
+Before modernization, read the [behavior baseline](BEHAVIOR_BASELINE.md) and [module inventory](LEGACY_INVENTORY.md).
+
 - [ ] Read all six documents listed in section 1.
 - [ ] Inspect `git status`; do not overwrite uncommitted work.
 - [ ] Compare local HEAD with `origin/main`.
