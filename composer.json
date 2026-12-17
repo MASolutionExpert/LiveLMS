@@ -237,12 +237,12 @@
         "post-install-cmd": [
             "@auto-scripts",
             "LiveLMS\\CoreBundle\\Component\\Composer\\ScriptHandler::installGitHooks",
-            "find var/cache -mindepth 1 -delete 2>/dev/null || true"
+            "find var/cache -mindepth 1 ! -name '.gitkeep' -delete 2>/dev/null || true"
         ],
         "post-update-cmd": [
             "@auto-scripts",
             "LiveLMS\\CoreBundle\\Component\\Composer\\ScriptHandler::installGitHooks",
-            "find var/cache -mindepth 1 -delete 2>/dev/null || true"
+            "find var/cache -mindepth 1 ! -name '.gitkeep' -delete 2>/dev/null || true"
         ],
         "pre-install-cmd": [
             "LiveLMS\\CoreBundle\\Component\\Composer\\ScriptHandler::deleteOldFilesFrom19x"
