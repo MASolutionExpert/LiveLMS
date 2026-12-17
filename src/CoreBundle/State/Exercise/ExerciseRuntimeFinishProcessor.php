@@ -25,6 +25,8 @@ use LiveLMS\CoreBundle\Helpers\ExerciseHotspotGeometryHelper;
 use LiveLMS\CoreBundle\Helpers\ExerciseLearnpathVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptWriter;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCertificateManager;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseNotificationManager;
@@ -52,7 +54,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterface
 {
     private const VISIBILITY_PUBLISHED = 2;
-    private const STATUS_INCOMPLETE = 'incomplete';
     private const STATUS_COMPLETED = 'completed';
     private const LP_ITEM_TYPE_QUIZ = 'quiz';
     private const LP_STATUS_FAILED = 'failed';
@@ -98,6 +99,7 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
+        private AttemptWriter $attemptWriter,
         private CQuizRepository $quizRepository,
         private Security $security,
         private SettingsManager $settingsManager,
@@ -147,75 +149,46 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
         }
 
         $quiz = $this->getExerciseFromCurrentContext($exerciseId, $course, $session, $this->userHelper->isTeacherOfCurrentCourse());
-        $attempt = $this->getIncompleteAttempt($attemptId, $quiz, $course, $session, $user);
-        $questionIds = $this->exerciseAttemptScoringService->parseQuestionIds((string) $attempt->getDataTracking());
-        if ([] === $questionIds) {
-            throw new BadRequestHttpException('The attempt does not contain a persisted question list.');
-        }
+        [$attempt, $totalScore, $totalWeight, $finishedAt, $learnpathTracking] = $this->attemptWriter->write(
+            $attemptId,
+            $quiz,
+            $course,
+            $session,
+            $user,
+            function (TrackEExercise $attempt) use ($data, $request, $course, $session, $user, $quiz): array {
+                $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking(), strict: true);
+                if ([] === $questionIds) {
+                    throw new BadRequestHttpException('The attempt does not contain a persisted question list.');
+                }
 
-        $questionIds = $this->normalizeCompletedQuestionIds($quiz, $attempt, $questionIds);
-        if ([] === $questionIds) {
-            throw new BadRequestHttpException('The attempt does not contain answered questions.');
-        }
+                $questionIds = $this->normalizeCompletedQuestionIds($quiz, $attempt, $questionIds);
+                if ([] === $questionIds) {
+                    throw new BadRequestHttpException('The attempt does not contain answered questions.');
+                }
 
-        $questions = $this->exerciseAttemptScoringService->getQuestions($quiz, $questionIds);
-        $unsupportedTypes = $this->exerciseAttemptScoringService->getUnsupportedQuestionTypes($questions);
-        if ([] !== $unsupportedTypes) {
-            throw new BadRequestHttpException('This attempt contains question types that are not supported by the Vue finish scorer yet: '.implode(', ', $unsupportedTypes).'.');
-        }
+                $result = $this->exerciseAttemptScoringService->scoreAttempt($attempt, $quiz, $questionIds);
+                $totalScore = $result['score'];
+                $totalWeight = $result['maxScore'];
+                $questions = $result['questions'];
+                $finishedAt = $this->getFinishedAt($attempt);
+                $duration = max(0, $finishedAt->getTimestamp() - $attempt->getStartDate()->getTimestamp());
 
-        $totalScore = 0.0;
-        $totalWeight = 0.0;
-        $questionsToCheck = [];
+                $attempt
+                    ->setDataTracking(implode(',', $questionIds))
+                    ->setStatus(self::STATUS_COMPLETED)
+                    ->setExeDate($finishedAt)
+                    ->setExeDuration($duration)
+                ;
 
-        foreach ($questionIds as $questionId) {
-            $question = $questions[$questionId] ?? null;
-            if (!$question instanceof CQuizQuestion) {
-                continue;
-            }
+                $this->recordProgressiveAdaptiveResult($quiz, $attempt, $questions, $questionIds, $user);
+                $this->recordSavedAnswersConfirmation($data, $attempt, $quiz, $course, $session, $user, \count($questionIds));
+                $learnpathTracking = $this->synchronizeLearnpathTracking($request, $attempt, $quiz, $course, $session, $user);
 
-            $rows = $this->exerciseAttemptScoringService->getAttemptRows($attemptId, $questionId);
-            $answers = $this->exerciseAttemptScoringService->getQuestionAnswers($questionId);
-            $options = $this->exerciseAttemptScoringService->getQuestionOptions($questionId);
-            $score = $this->exerciseAttemptScoringService->scoreQuestion($quiz, $question, $answers, $options, $rows);
-            $weight = $this->exerciseAttemptScoringService->getQuestionWeight($question, $answers);
+                $this->entityManager->flush();
 
-            if (0 === (int) $quiz->getPropagateNeg() && $score < 0) {
-                $score = 0.0;
-            }
-
-            $this->exerciseAttemptScoringService->updateQuestionAttemptRows($question, $rows, $score);
-
-            if ($this->exerciseAttemptScoringService->requiresManualCorrection($question)) {
-                $questionsToCheck[] = $questionId;
-            }
-
-            $totalScore += $score;
-            $totalWeight += $weight;
-        }
-
-        if ($totalWeight <= 0.0) {
-            $totalWeight = (float) $attempt->getMaxScore();
-        }
-
-        $finishedAt = $this->getFinishedAt($attempt);
-        $duration = max(0, $finishedAt->getTimestamp() - $attempt->getStartDate()->getTimestamp());
-
-        $attempt
-            ->setScore($totalScore)
-            ->setMaxScore($totalWeight)
-            ->setDataTracking(implode(',', $questionIds))
-            ->setStatus(self::STATUS_COMPLETED)
-            ->setExeDate($finishedAt)
-            ->setExeDuration($duration)
-            ->setQuestionsToCheck(implode(',', $questionsToCheck))
-        ;
-
-        $this->recordProgressiveAdaptiveResult($quiz, $attempt, $questions, $questionIds, $user);
-        $this->recordSavedAnswersConfirmation($data, $attempt, $quiz, $course, $session, $user, \count($questionIds));
-        $learnpathTracking = $this->synchronizeLearnpathTracking($request, $attempt, $quiz, $course, $session, $user);
-
-        $this->entityManager->flush();
+                return [$attempt, $totalScore, $totalWeight, $finishedAt, $learnpathTracking];
+            },
+        );
 
         // Side effect only: the result page (ExerciseRuntimeResultProvider) reads the certificate
         // back separately, so its own eligibility check runs on the score just persisted above.
@@ -557,41 +530,6 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
         }
 
         return $quiz;
-    }
-
-    private function getIncompleteAttempt(int $attemptId, CQuiz $quiz, Course $course, ?Session $session, User $user): TrackEExercise
-    {
-        $queryBuilder = $this->entityManager->createQueryBuilder()
-            ->select('attempt')
-            ->from(TrackEExercise::class, 'attempt')
-            ->andWhere('attempt.exeId = :attemptId')
-            ->andWhere('IDENTITY(attempt.quiz) = :exerciseId')
-            ->andWhere('IDENTITY(attempt.course) = :courseId')
-            ->andWhere('IDENTITY(attempt.user) = :userId')
-            ->andWhere('attempt.status = :status')
-            ->setParameter('attemptId', $attemptId, Types::INTEGER)
-            ->setParameter('exerciseId', (int) $quiz->getIid(), Types::INTEGER)
-            ->setParameter('courseId', (int) $course->getId(), Types::INTEGER)
-            ->setParameter('userId', (int) $user->getId(), Types::INTEGER)
-            ->setParameter('status', self::STATUS_INCOMPLETE)
-            ->setMaxResults(1)
-        ;
-
-        if (null !== $session) {
-            $queryBuilder
-                ->andWhere('IDENTITY(attempt.session) = :sessionId')
-                ->setParameter('sessionId', (int) $session->getId(), Types::INTEGER)
-            ;
-        } else {
-            $queryBuilder->andWhere('attempt.session IS NULL');
-        }
-
-        $attempt = $queryBuilder->getQuery()->getOneOrNullResult();
-        if (!$attempt instanceof TrackEExercise) {
-            throw new NotFoundHttpException('The requested incomplete attempt was not found.');
-        }
-
-        return $attempt;
     }
 
     /**

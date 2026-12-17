@@ -12,10 +12,12 @@ use LiveLMS\CoreBundle\Entity\Message;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\TrackEAttempt;
 use LiveLMS\CoreBundle\Entity\TrackEAttemptQualify;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
@@ -24,6 +26,9 @@ use LiveLMS\CourseBundle\Repository\CQuizRepository;
 use LiveLMS\Tests\AbstractApiTest;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+
+use const JSON_THROW_ON_ERROR;
 
 /**
  * Grade-by-question screen (#1638): a teacher lists the answers of every learner to one open
@@ -36,6 +41,62 @@ final class ExerciseQuestionGradingApiTest extends AbstractApiTest
 
     private const int FREE_ANSWER = 5;
     private const int UNIQUE_ANSWER = 1;
+
+    public function testExplicitRegradePreservesManualMarksAndAuditsTheChange(): void
+    {
+        $ctx = $this->createScenario('regrade');
+        $id = $ctx['attempts']['adams'];
+        $em = $this->getEntityManager();
+        $attempt = $em->find(TrackEExercise::class, $id);
+        $scorer = self::getContainer()->get(ExerciseAttemptScoringService::class);
+        $row = $scorer->getAttemptRows($id, $ctx['openQuestionId'])[0];
+        $row->setMarks(7.5);
+        $submitted = $row->getTms()->getTimestamp();
+        $answer = $row->getAnswer();
+        $attempt->setQuestionsToCheck('')->setDataTracking($attempt->getDataTracking().';'.$ctx['openQuestionId']);
+        $em->flush();
+        $actorId = $ctx['teacher']->getId();
+        $response = $this->createClientWithCredentials($this->getUserTokenFromUser($ctx['teacher']))->request(
+            'POST',
+            '/api/exercise/runtime/'.$ctx['quiz']->getIid().'/attempt/'.$id.'/recalculate?cid='.$ctx['course']->getId().'&sid=0',
+            ['json' => ['attemptId' => $id]]
+        );
+        self::assertResponseIsSuccessful();
+        self::assertSame(7.5, (float) $response->toArray()['score']);
+        self::assertSame(13.0, (float) $response->toArray()['maxScore']);
+        $em = $this->getEntityManager();
+        $em->clear();
+        $saved = $em->find(TrackEAttempt::class, $row->getId());
+        self::assertSame($submitted, $saved->getTms()->getTimestamp());
+        self::assertSame($answer, $saved->getAnswer());
+        self::assertSame(7.5, $saved->getMarks());
+        self::assertSame('', $em->find(TrackEExercise::class, $id)->getQuestionsToCheck());
+        $event = $em->getRepository(TrackEDefault::class)->findOneBy(['defaultUserId' => $actorId, 'defaultEventType' => 'exercise_regraded']);
+        self::assertNotNull($event);
+        $audit = json_decode($event->getDefaultValue(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame($id, $audit['attemptId']);
+        self::assertSame(3, $audit['before']['score']);
+        self::assertSame(7.5, $audit['after']['score']);
+        self::assertStringNotContainsString('First line', $event->getDefaultValue());
+    }
+
+    public function testRegradeRejectsMissingQuestionsBeforeChangingMarks(): void
+    {
+        $ctx = $this->createScenario('missing');
+        $id = $ctx['attempts']['zola'];
+        $attempt = $this->getEntityManager()->find(TrackEExercise::class, $id);
+        $attempt->setDataTracking($attempt->getDataTracking().',2147483647');
+        $scorer = self::getContainer()->get(ExerciseAttemptScoringService::class);
+
+        try {
+            $scorer->recalculateAttempt($attempt, $ctx['quiz'], $ctx['teacher']->getId());
+            self::fail('A missing question must not silently reduce the maximum score.');
+        } catch (BadRequestHttpException) {
+            self::assertSame(3.0, $attempt->getScore());
+            self::assertSame(13.0, $attempt->getMaxScore());
+            self::assertSame(3.0, $scorer->getAttemptRows($id, $ctx['autoQuestionId'])[0]->getMarks());
+        }
+    }
 
     public function testTeacherListsAnswersOfOneQuestionSortedAndFiltered(): void
     {

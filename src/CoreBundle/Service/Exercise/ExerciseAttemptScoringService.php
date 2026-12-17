@@ -11,6 +11,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\Entity\TrackEAttempt;
+use LiveLMS\CoreBundle\Entity\TrackEDefault;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Helpers\ExerciseDraggableAnswerHelper;
 use LiveLMS\CoreBundle\Helpers\ExerciseHotspotGeometryHelper;
@@ -25,6 +26,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 use const ENT_QUOTES;
 use const ENT_SUBSTITUTE;
+use const JSON_THROW_ON_ERROR;
 
 /**
  * Recalculates persisted exercise attempt scores using the migrated runtime scoring rules.
@@ -105,33 +107,77 @@ final readonly class ExerciseAttemptScoringService
     /**
      * @return array{score: float, maxScore: float, questionsToCheck: array<int, int>}
      */
-    public function recalculateAttempt(TrackEExercise $attempt, CQuiz $quiz): array
+    public function recalculateAttempt(TrackEExercise $attempt, CQuiz $quiz, int $actorId): array
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
-        if ([] === $questionIds) {
-            throw new BadRequestHttpException('The attempt does not contain a persisted question list.');
+        if ($actorId <= 0) {
+            throw new BadRequestHttpException('A grader is required.');
+        }
+        if ('incomplete' === $attempt->getStatus()) {
+            throw new BadRequestHttpException('An active attempt cannot be regraded.');
+        }
+
+        $ids = AttemptQuestionIds::parse((string) $attempt->getDataTracking(), strict: true);
+        $previous = ['score' => $attempt->getScore(), 'maximum' => $attempt->getMaxScore()];
+        $result = $this->scoreAttempt($attempt, $quiz, $ids, true);
+        $this->syncLearningPathScore($attempt, $result['score']);
+        unset($result['questions']);
+
+        // Persist alongside the score in the caller's flush. Never include answers or the key.
+        $this->entityManager->persist(
+            (new TrackEDefault())
+                ->setDefaultUserId($actorId)
+                ->setCId($attempt->getCourse()->getId())
+                ->setSessionId($attempt->getSession()?->getId())
+                ->setDefaultDate(new DateTime())
+                ->setDefaultEventType('exercise_regraded')
+                ->setDefaultValueType('exercise_attempt')
+                ->setDefaultValue(json_encode([
+                    'attemptId' => $attempt->getExeId(),
+                    'exerciseId' => $quiz->getIid(),
+                    'scorerVersion' => 1,
+                    'before' => $previous,
+                    'after' => ['score' => $result['score'], 'maximum' => $result['maxScore']],
+                    'pendingCount' => \count($result['questionsToCheck']),
+                ], JSON_THROW_ON_ERROR))
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param list<int> $questionIds
+     *
+     * @return array{score: float, maxScore: float, questionsToCheck: list<int>, questions: array<int, CQuizQuestion>}
+     */
+    public function scoreAttempt(TrackEExercise $attempt, CQuiz $quiz, array $questionIds, bool $regrading = false): array
+    {
+        $questionIds = array_values(array_unique($questionIds));
+        if ([] === $questionIds || $attempt->getQuiz()?->getIid() !== $quiz->getIid()) {
+            throw new BadRequestHttpException('Invalid exercise or persisted question list.');
         }
 
         $questions = $this->getQuestions($quiz, $questionIds);
+        if (array_diff($questionIds, array_keys($questions))) {
+            throw new BadRequestHttpException('Some attempt questions are no longer part of this exercise.');
+        }
         $unsupportedTypes = $this->getUnsupportedQuestionTypes($questions);
         if ([] !== $unsupportedTypes) {
-            throw new BadRequestHttpException('This attempt contains question types that are not supported by the migrated scorer yet: '.implode(', ', $unsupportedTypes).'.');
+            throw new BadRequestHttpException('Unsupported question types: '.implode(', ', $unsupportedTypes).'.');
         }
 
+        $saved = $this->attemptRowsByQuestion((int) $attempt->getExeId(), $questionIds);
+        $keys = $this->answersByQuestion($questionIds);
+        $choices = $this->optionsByQuestion($questionIds);
         $totalScore = 0.0;
         $totalWeight = 0.0;
         $pendingQuestionIds = array_flip($this->parseQuestionIds((string) $attempt->getQuestionsToCheck()));
         $questionsToCheck = [];
 
         foreach ($questionIds as $questionId) {
-            $question = $questions[$questionId] ?? null;
-            if (!$question instanceof CQuizQuestion) {
-                continue;
-            }
-
-            $rows = $this->getAttemptRows((int) $attempt->getExeId(), $questionId);
-            $answers = $this->getQuestionAnswers($questionId);
-            $options = $this->getQuestionOptions($questionId);
+            $question = $questions[$questionId];
+            $rows = $saved[$questionId] ?? [];
+            $answers = $keys[$questionId] ?? [];
+            $options = $choices[$questionId] ?? [];
             $score = $this->scoreQuestion($quiz, $question, $answers, $options, $rows);
             $weight = $this->getQuestionWeight($question, $answers);
 
@@ -139,10 +185,14 @@ final readonly class ExerciseAttemptScoringService
                 $score = 0.0;
             }
 
-            $this->updateQuestionAttemptRows($question, $rows, $score);
-
-            if ($this->requiresManualCorrection($question) && isset($pendingQuestionIds[$questionId])) {
-                $questionsToCheck[] = $questionId;
+            if ($this->requiresManualCorrection($question)) {
+                if (!$regrading || isset($pendingQuestionIds[$questionId])) {
+                    $questionsToCheck[] = $questionId;
+                }
+            } else {
+                foreach ($rows as $row) {
+                    $row->setMarks($score);
+                }
             }
 
             $totalScore += $score;
@@ -159,9 +209,8 @@ final readonly class ExerciseAttemptScoringService
             ->setQuestionsToCheck(implode(',', $questionsToCheck))
         ;
 
-        $this->syncLearningPathScore($attempt, $totalScore);
-
         return [
+            'questions' => $questions,
             'score' => $totalScore,
             'maxScore' => $totalWeight,
             'questionsToCheck' => $questionsToCheck,
@@ -192,11 +241,7 @@ final readonly class ExerciseAttemptScoringService
      */
     public function parseQuestionIds(string $value): array
     {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))));
+        return AttemptQuestionIds::parse($value);
     }
 
     /**
@@ -264,14 +309,23 @@ final readonly class ExerciseAttemptScoringService
      */
     public function getAttemptRows(int $attemptId, int $questionId): array
     {
+        return $this->attemptRowsByQuestion($attemptId, [$questionId])[$questionId] ?? [];
+    }
+
+    /**
+     * @return array<int, array<int, TrackEAttempt>>
+     */
+    private function attemptRowsByQuestion(int $attemptId, array $questionIds): array
+    {
         $rows = $this->entityManager->createQueryBuilder()
             ->select('saved')
             ->from(TrackEAttempt::class, 'saved')
             ->andWhere('IDENTITY(saved.trackExercise) = :attemptId')
-            ->andWhere('saved.questionId = :questionId')
+            ->andWhere('saved.questionId IN (:questionIds)')
             ->setParameter('attemptId', $attemptId, Types::INTEGER)
-            ->setParameter('questionId', $questionId, Types::INTEGER)
+            ->setParameter('questionIds', $questionIds, ArrayParameterType::INTEGER)
             ->orderBy('saved.position', 'ASC')
+            ->addOrderBy('saved.id', 'ASC')
             ->getQuery()
             ->getResult()
         ;
@@ -279,7 +333,7 @@ final readonly class ExerciseAttemptScoringService
         $result = [];
         foreach ($rows as $row) {
             if ($row instanceof TrackEAttempt) {
-                $result[] = $row;
+                $result[(int) $row->getQuestionId()][] = $row;
             }
         }
 
@@ -291,11 +345,19 @@ final readonly class ExerciseAttemptScoringService
      */
     public function getQuestionAnswers(int $questionId): array
     {
+        return $this->answersByQuestion([$questionId])[$questionId] ?? [];
+    }
+
+    /**
+     * @return array<int, array<int, CQuizAnswer>>
+     */
+    private function answersByQuestion(array $questionIds): array
+    {
         $rows = $this->entityManager->createQueryBuilder()
             ->select('answer')
             ->from(CQuizAnswer::class, 'answer')
-            ->andWhere('IDENTITY(answer.question) = :questionId')
-            ->setParameter('questionId', $questionId, Types::INTEGER)
+            ->andWhere('IDENTITY(answer.question) IN (:questionIds)')
+            ->setParameter('questionIds', $questionIds, ArrayParameterType::INTEGER)
             ->orderBy('answer.position', 'ASC')
             ->addOrderBy('answer.iid', 'ASC')
             ->getQuery()
@@ -308,7 +370,7 @@ final readonly class ExerciseAttemptScoringService
                 continue;
             }
 
-            $answers[(int) $row->getIid()] = $row;
+            $answers[(int) $row->getQuestion()->getIid()][(int) $row->getIid()] = $row;
         }
 
         return $answers;
@@ -319,11 +381,21 @@ final readonly class ExerciseAttemptScoringService
      */
     public function getQuestionOptions(int $questionId): array
     {
+        return $this->optionsByQuestion([$questionId])[$questionId] ?? [];
+    }
+
+    /**
+     * @return array<int, array<int, CQuizQuestionOption>>
+     */
+    private function optionsByQuestion(array $questionIds): array
+    {
         $rows = $this->entityManager->createQueryBuilder()
             ->select('questionOption')
             ->from(CQuizQuestionOption::class, 'questionOption')
-            ->andWhere('IDENTITY(questionOption.question) = :questionId')
-            ->setParameter('questionId', $questionId, Types::INTEGER)
+            ->andWhere('IDENTITY(questionOption.question) IN (:questionIds)')
+            ->setParameter('questionIds', $questionIds, ArrayParameterType::INTEGER)
+            ->orderBy('questionOption.position', 'ASC')
+            ->addOrderBy('questionOption.iid', 'ASC')
             ->getQuery()
             ->getResult()
         ;
@@ -334,7 +406,7 @@ final readonly class ExerciseAttemptScoringService
                 continue;
             }
 
-            $options[(int) $row->getIid()] = $row;
+            $options[(int) $row->getQuestion()->getIid()][(int) $row->getIid()] = $row;
         }
 
         return $options;
@@ -1112,21 +1184,6 @@ final readonly class ExerciseAttemptScoringService
         }
 
         return $answerIds;
-    }
-
-    /**
-     * @param array<int, TrackEAttempt> $rows
-     */
-    public function updateQuestionAttemptRows(CQuizQuestion $question, array $rows, float $score): void
-    {
-        foreach ($rows as $row) {
-            $row->setMarks($score);
-            $row->setTms(new DateTime());
-        }
-
-        if ([] === $rows && !$this->requiresManualCorrection($question)) {
-            return;
-        }
     }
 
     /**

@@ -30,6 +30,8 @@ use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
 use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptWriter;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptLogService;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizQuestion;
@@ -57,7 +59,6 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
 {
     private const VISIBILITY_PUBLISHED = 2;
     private const LP_ITEM_TYPE_QUIZ = 'quiz';
-    private const STATUS_INCOMPLETE = 'incomplete';
     private const ORAL_EXPRESSION = 13;
     private const UPLOAD_ANSWER = 23;
     private const ANSWER_IN_OFFICE_DOC = 30;
@@ -68,6 +69,7 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
     public function __construct(
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
+        private AttemptWriter $attemptWriter,
         private CQuizRepository $quizRepository,
         private ResourceNodeRepository $resourceNodeRepository,
         private UploadFilenamePolicy $uploadFilenamePolicy,
@@ -117,108 +119,117 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
         }
 
         $quiz = $this->getExerciseFromCurrentContext($exerciseId, $course, $session, $this->userHelper->isTeacherOfCurrentCourse());
-        $attempt = $this->getIncompleteAttempt($attemptId, $quiz, $course, $session, $user);
-        $question = $this->getQuestionFromExercise($questionId, $quiz);
-        if (!$question instanceof CQuizQuestion) {
-            throw new NotFoundHttpException('The requested question was not found in this exercise.');
-        }
 
-        if (!\in_array(
-            (int) $question->getType(),
-            [self::UPLOAD_ANSWER, self::ORAL_EXPRESSION, self::ANSWER_IN_OFFICE_DOC],
-            true
-        )) {
-            throw new BadRequestHttpException('This endpoint only supports upload answer, oral expression and Office document questions.');
-        }
+        return $this->attemptWriter->write(
+            $attemptId,
+            $quiz,
+            $course,
+            $session,
+            $user,
+            function (TrackEExercise $attempt) use ($request, $jsonPayload, $user, $exerciseId, $attemptId, $questionId, $quiz, $secondsSpent, $reviewLater): ExerciseRuntimeUploadAnswer {
+                $question = $this->getQuestionFromExercise($questionId, $quiz);
+                if (!$question instanceof CQuizQuestion) {
+                    throw new NotFoundHttpException('The requested question was not found in this exercise.');
+                }
 
-        if (!$this->questionBelongsToAttempt($questionId, $attempt)) {
-            throw new AccessDeniedHttpException('The requested question does not belong to this attempt.');
-        }
+                if (!\in_array(
+                    (int) $question->getType(),
+                    [self::UPLOAD_ANSWER, self::ORAL_EXPRESSION, self::ANSWER_IN_OFFICE_DOC],
+                    true
+                )) {
+                    throw new BadRequestHttpException('This endpoint only supports upload answer, oral expression and Office document questions.');
+                }
 
-        $this->assertAttemptAcceptsAnswer($attempt, $quiz, $questionId);
+                if (!$this->questionBelongsToAttempt($questionId, $attempt)) {
+                    throw new AccessDeniedHttpException('The requested question does not belong to this attempt.');
+                }
 
-        // An oral expression can come with a written text, which the learner can also send on its own
-        $isOralExpression = self::ORAL_EXPRESSION === (int) $question->getType();
-        $answerText = $isOralExpression ? $this->getOralExpressionText($request, $jsonPayload) : '';
+                $this->assertAttemptAcceptsAnswer($attempt, $quiz, $questionId);
 
-        $uploadedFiles = $this->getUploadedFiles($request, $jsonPayload);
-        if ([] === $uploadedFiles) {
-            $existingAttemptRow = $isOralExpression
-                ? $this->saveOralExpressionText($attempt, $user, $questionId, $answerText, $secondsSpent)
-                : $this->getExistingFileAttemptRow($attemptId, $questionId);
-            if (!$existingAttemptRow instanceof TrackEAttempt) {
-                throw new BadRequestHttpException('A file is required for this answer.');
-            }
+                // An oral expression can come with a written text, which the learner can also send on its own
+                $isOralExpression = self::ORAL_EXPRESSION === (int) $question->getType();
+                $answerText = $isOralExpression ? $this->getOralExpressionText($request, $jsonPayload) : '';
 
-            if (null !== $reviewLater) {
-                $this->syncReviewQuestion($attempt, $questionId, true === $reviewLater);
-            }
+                $uploadedFiles = $this->getUploadedFiles($request, $jsonPayload);
+                if ([] === $uploadedFiles) {
+                    $existingAttemptRow = $isOralExpression
+                        ? $this->saveOralExpressionText($attempt, $user, $questionId, $answerText, $secondsSpent)
+                        : $this->getExistingFileAttemptRow($attemptId, $questionId);
+                    if (!$existingAttemptRow instanceof TrackEAttempt) {
+                        throw new BadRequestHttpException('A file is required for this answer.');
+                    }
 
-            $navigationAction = strtolower(trim($this->getRequestString($request, $jsonPayload, 'navigationAction')));
-            $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
-            $this->entityManager->flush();
+                    if (null !== $reviewLater) {
+                        $this->syncReviewQuestion($attempt, $questionId, true === $reviewLater);
+                    }
 
-            return $this->buildResponse($exerciseId, $attemptId, $questionId, $existingAttemptRow, $question);
-        }
+                    $navigationAction = strtolower(trim($this->getRequestString($request, $jsonPayload, 'navigationAction')));
+                    $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
+                    $this->entityManager->flush();
 
-        $resourceNodes = [];
-        foreach ($uploadedFiles as $uploadedFile) {
-            $this->validateUploadedFileForQuestion($uploadedFile, $question);
-            $resourceNodes[] = $this->createAttemptFileResourceNode($uploadedFile, $user);
-        }
+                    return $this->buildResponse($exerciseId, $attemptId, $questionId, $existingAttemptRow, $question);
+                }
 
-        if ([] === $resourceNodes) {
-            throw new BadRequestHttpException('No valid uploaded file could be attached to this answer.');
-        }
+                $resourceNodes = [];
+                foreach ($uploadedFiles as $uploadedFile) {
+                    $this->validateUploadedFileForQuestion($uploadedFile, $question);
+                    $resourceNodes[] = $this->createAttemptFileResourceNode($uploadedFile, $user);
+                }
 
-        $this->deletePreviousDraftRows($attempt, $questionId);
+                if ([] === $resourceNodes) {
+                    throw new BadRequestHttpException('No valid uploaded file could be attached to this answer.');
+                }
 
-        $attemptRow = (new TrackEAttempt())
-            ->setTrackEExercise($attempt)
-            ->setUser($user)
-            ->setQuestionId($questionId)
-            ->setAnswer($answerText)
-            ->setTeacherComment('')
-            ->setMarks(0.0)
-            ->setPosition(0)
-            ->setTms(new DateTime())
-            ->setSecondsSpent($secondsSpent)
-        ;
-        $this->entityManager->persist($attemptRow);
+                $this->deletePreviousDraftRows($attempt, $questionId);
 
-        foreach ($resourceNodes as $resourceNode) {
-            $attemptFile = new AttemptFile();
-            $attemptFile->setResourceNode($resourceNode);
-            $attemptRow->addAttemptFile($attemptFile);
-            $this->entityManager->persist($attemptFile);
-        }
+                $attemptRow = (new TrackEAttempt())
+                    ->setTrackEExercise($attempt)
+                    ->setUser($user)
+                    ->setQuestionId($questionId)
+                    ->setAnswer($answerText)
+                    ->setTeacherComment('')
+                    ->setMarks(0.0)
+                    ->setPosition(0)
+                    ->setTms(new DateTime())
+                    ->setSecondsSpent($secondsSpent)
+                ;
+                $this->entityManager->persist($attemptRow);
 
-        $this->attemptLogService->record(
-            $attempt,
-            $questionId,
-            'uploaded',
-            ['fileCount' => \count($resourceNodes)],
-            $secondsSpent,
-        );
+                foreach ($resourceNodes as $resourceNode) {
+                    $attemptFile = new AttemptFile();
+                    $attemptFile->setResourceNode($resourceNode);
+                    $attemptRow->addAttemptFile($attemptFile);
+                    $this->entityManager->persist($attemptFile);
+                }
 
-        if (null !== $reviewLater) {
-            $this->syncReviewQuestion($attempt, $questionId, true === $reviewLater);
-        }
+                $this->attemptLogService->record(
+                    $attempt,
+                    $questionId,
+                    'uploaded',
+                    ['fileCount' => \count($resourceNodes)],
+                    $secondsSpent,
+                );
 
-        $navigationAction = strtolower(trim($this->getRequestString($request, $jsonPayload, 'navigationAction')));
-        $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
+                if (null !== $reviewLater) {
+                    $this->syncReviewQuestion($attempt, $questionId, true === $reviewLater);
+                }
 
-        $this->entityManager->flush();
+                $navigationAction = strtolower(trim($this->getRequestString($request, $jsonPayload, 'navigationAction')));
+                $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
 
-        if (self::ANSWER_IN_OFFICE_DOC === (int) $question->getType()) {
-            $firstResourceNode = $resourceNodes[0] ?? null;
-            if ($firstResourceNode instanceof ResourceNode && null !== $firstResourceNode->getId()) {
-                $attemptRow->setAnswer('onlyoffice:'.(int) $firstResourceNode->getId());
                 $this->entityManager->flush();
-            }
-        }
 
-        return $this->buildResponse($exerciseId, $attemptId, $questionId, $attemptRow, $question);
+                if (self::ANSWER_IN_OFFICE_DOC === (int) $question->getType()) {
+                    $firstResourceNode = $resourceNodes[0] ?? null;
+                    if ($firstResourceNode instanceof ResourceNode && null !== $firstResourceNode->getId()) {
+                        $attemptRow->setAnswer('onlyoffice:'.(int) $firstResourceNode->getId());
+                        $this->entityManager->flush();
+                    }
+                }
+
+                return $this->buildResponse($exerciseId, $attemptId, $questionId, $attemptRow, $question);
+            },
+        );
     }
 
     private function getOralExpressionText(Request $request, array $jsonPayload): string
@@ -360,7 +371,7 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
 
     private function getAttemptQuestionIndex(TrackEExercise $attempt, int $questionId): int
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         foreach ($questionIds as $index => $attemptQuestionId) {
             if ($questionId === $attemptQuestionId) {
                 return (int) $index;
@@ -372,12 +383,12 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
 
     private function syncReviewQuestion(TrackEExercise $attempt, int $questionId, bool $reviewLater): void
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if (!\in_array($questionId, $questionIds, true)) {
             return;
         }
 
-        $reviewQuestionIds = $this->parseQuestionIds((string) $attempt->getQuestionsToCheck());
+        $reviewQuestionIds = AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck());
         $reviewQuestionMap = array_fill_keys($reviewQuestionIds, true);
 
         if ($reviewLater) {
@@ -443,41 +454,6 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
         return $quiz;
     }
 
-    private function getIncompleteAttempt(int $attemptId, CQuiz $quiz, Course $course, ?Session $session, User $user): TrackEExercise
-    {
-        $queryBuilder = $this->entityManager->createQueryBuilder()
-            ->select('attempt')
-            ->from(TrackEExercise::class, 'attempt')
-            ->andWhere('attempt.exeId = :attemptId')
-            ->andWhere('IDENTITY(attempt.quiz) = :exerciseId')
-            ->andWhere('IDENTITY(attempt.course) = :courseId')
-            ->andWhere('IDENTITY(attempt.user) = :userId')
-            ->andWhere('attempt.status = :status')
-            ->setParameter('attemptId', $attemptId, Types::INTEGER)
-            ->setParameter('exerciseId', (int) $quiz->getIid(), Types::INTEGER)
-            ->setParameter('courseId', (int) $course->getId(), Types::INTEGER)
-            ->setParameter('userId', (int) $user->getId(), Types::INTEGER)
-            ->setParameter('status', self::STATUS_INCOMPLETE)
-            ->setMaxResults(1)
-        ;
-
-        if (null !== $session) {
-            $queryBuilder
-                ->andWhere('IDENTITY(attempt.session) = :sessionId')
-                ->setParameter('sessionId', (int) $session->getId(), Types::INTEGER)
-            ;
-        } else {
-            $queryBuilder->andWhere('attempt.session IS NULL');
-        }
-
-        $attempt = $queryBuilder->getQuery()->getOneOrNullResult();
-        if (!$attempt instanceof TrackEExercise) {
-            throw new NotFoundHttpException('The requested incomplete attempt was not found.');
-        }
-
-        return $attempt;
-    }
-
     private function getQuestionFromExercise(int $questionId, CQuiz $quiz): ?CQuizQuestion
     {
         $relQuestion = $this->entityManager->createQueryBuilder()
@@ -503,24 +479,12 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
 
     private function questionBelongsToAttempt(int $questionId, TrackEExercise $attempt): bool
     {
-        $attemptQuestionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $attemptQuestionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if ([] === $attemptQuestionIds) {
             return true;
         }
 
         return \in_array($questionId, $attemptQuestionIds, true);
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))));
     }
 
     /**
@@ -893,7 +857,7 @@ final readonly class ExerciseRuntimeUploadAnswerProcessor implements ProcessorIn
             return [];
         }
 
-        return $this->parseQuestionIds((string) ($attempt['questionsToCheck'] ?? ''));
+        return AttemptQuestionIds::parse((string) ($attempt['questionsToCheck'] ?? ''));
     }
 
     /**

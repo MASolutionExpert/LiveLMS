@@ -33,6 +33,8 @@ use LiveLMS\CoreBundle\Helpers\ExerciseLearnpathVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptWriter;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptLogService;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCalculatedAnswerHelper;
 use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
@@ -68,7 +70,6 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
 {
     private const int VISIBILITY_PUBLISHED = 2;
     private const string LP_ITEM_TYPE_QUIZ = 'quiz';
-    private const string STATUS_INCOMPLETE = 'incomplete';
     private const int FEEDBACK_TYPE_DIRECT = 1;
     private const int FEEDBACK_TYPE_POPUP = 3;
     private const int FEEDBACK_TYPE_PROGRESSIVE_ADAPTIVE = 4;
@@ -93,6 +94,7 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
+        private AttemptWriter $attemptWriter,
         private CQuizRepository $quizRepository,
         private Security $security,
         private SettingsManager $settingsManager,
@@ -145,161 +147,170 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
         }
 
         $quiz = $this->getExerciseFromCurrentContext($exerciseId, $course, $session, $this->userHelper->isTeacherOfCurrentCourse());
-        $attempt = $this->getIncompleteAttempt($attemptId, $quiz, $course, $session, $user);
-        $question = $this->getQuestionFromExercise($questionId, $quiz);
 
-        if (!$question instanceof CQuizQuestion) {
-            throw new NotFoundHttpException('The requested question was not found in this exercise.');
-        }
+        return $this->attemptWriter->write(
+            $attemptId,
+            $quiz,
+            $course,
+            $session,
+            $user,
+            function (TrackEExercise $attempt) use ($data, $operation, $user, $course, $session, $exerciseId, $attemptId, $questionId, $quiz): ExerciseRuntimeAnswer {
+                $question = $this->getQuestionFromExercise($questionId, $quiz);
 
-        if (!$this->questionBelongsToAttempt($questionId, $attempt)) {
-            throw new AccessDeniedHttpException('The requested question does not belong to this attempt.');
-        }
+                if (!$question instanceof CQuizQuestion) {
+                    throw new NotFoundHttpException('The requested question was not found in this exercise.');
+                }
 
-        $navigationAction = strtolower(trim((string) $data->navigationAction));
-        $this->assertAttemptAcceptsAnswer($attempt, $quiz, $questionId, $navigationAction);
+                if (!$this->questionBelongsToAttempt($questionId, $attempt)) {
+                    throw new AccessDeniedHttpException('The requested question does not belong to this attempt.');
+                }
 
-        if ($data->logOnly) {
-            $questionType = (int) $question->getType();
-            if (!\in_array($questionType, [
-                ...self::UNIQUE_TYPES,
-                ...self::MULTIPLE_TYPES,
-                ...self::TRUE_FALSE_TYPES,
-                ...self::TRUE_FALSE_DEGREE_CERTAINTY_TYPES,
-                ...self::MATCHING_TYPES,
-                ...self::DRAGGABLE_TYPES,
-                ...self::DROPDOWN_TYPES,
-            ], true)) {
-                throw new BadRequestHttpException('Live answer tracking is not supported for this question type.');
-            }
+                $navigationAction = strtolower(trim((string) $data->navigationAction));
+                $this->assertAttemptAcceptsAnswer($attempt, $quiz, $questionId, $navigationAction);
 
-            $this->buildDraftRows($question, $data->answer, 0);
-            $this->attemptLogService->record(
-                $attempt,
-                $questionId,
-                'changed',
-                $data->answer,
-                max(0, $data->secondsSpent),
-            );
-            $this->entityManager->flush();
+                if ($data->logOnly) {
+                    $questionType = (int) $question->getType();
+                    if (!\in_array($questionType, [
+                        ...self::UNIQUE_TYPES,
+                        ...self::MULTIPLE_TYPES,
+                        ...self::TRUE_FALSE_TYPES,
+                        ...self::TRUE_FALSE_DEGREE_CERTAINTY_TYPES,
+                        ...self::MATCHING_TYPES,
+                        ...self::DRAGGABLE_TYPES,
+                        ...self::DROPDOWN_TYPES,
+                    ], true)) {
+                        throw new BadRequestHttpException('Live answer tracking is not supported for this question type.');
+                    }
 
-            $response = new ExerciseRuntimeAnswer();
-            $response->exerciseId = $exerciseId;
-            $response->attemptId = $attemptId;
-            $response->questionId = $questionId;
-            $response->success = true;
-            $response->message = 'Answer change recorded';
+                    $this->buildDraftRows($question, $data->answer, 0);
+                    $this->attemptLogService->record(
+                        $attempt,
+                        $questionId,
+                        'changed',
+                        $data->answer,
+                        max(0, $data->secondsSpent),
+                    );
+                    $this->entityManager->flush();
 
-            return $response;
-        }
+                    $response = new ExerciseRuntimeAnswer();
+                    $response->exerciseId = $exerciseId;
+                    $response->attemptId = $attemptId;
+                    $response->questionId = $questionId;
+                    $response->success = true;
+                    $response->message = 'Answer change recorded';
 
-        if (true === $data->reviewLaterOnly) {
-            if (null !== $data->reviewLater) {
-                $this->syncReviewQuestion($attempt, $questionId, true === $data->reviewLater);
-            }
+                    return $response;
+                }
 
-            $this->entityManager->flush();
+                if (true === $data->reviewLaterOnly) {
+                    if (null !== $data->reviewLater) {
+                        $this->syncReviewQuestion($attempt, $questionId, true === $data->reviewLater);
+                    }
 
-            $response = $this->createResponse($exerciseId, $attemptId, $questionId);
-            $response->message = 'Review list updated';
+                    $this->entityManager->flush();
 
-            return $response;
-        }
+                    $response = $this->createResponse($exerciseId, $attemptId, $questionId);
+                    $response->message = 'Review list updated';
 
-        if (self::ANSWER_IN_OFFICE_DOC === (int) $question->getType()) {
-            $attemptRow = $this->createOrReuseOnlyofficeAttemptRow(
-                $attempt,
-                $question,
-                $user,
-                max(0, (int) $data->secondsSpent),
-                $course,
-                $session
-            );
+                    return $response;
+                }
 
-            if (null !== $data->reviewLater) {
-                $this->syncReviewQuestion($attempt, $questionId, true === $data->reviewLater);
-            }
+                if (self::ANSWER_IN_OFFICE_DOC === (int) $question->getType()) {
+                    $attemptRow = $this->createOrReuseOnlyofficeAttemptRow(
+                        $attempt,
+                        $question,
+                        $user,
+                        max(0, (int) $data->secondsSpent),
+                        $course,
+                        $session
+                    );
 
-            $categoryReminder = $this->buildCategoryReminderIfNeeded($attempt, $quiz, $question, $navigationAction, true === $data->confirmCategory);
-            if ([] !== $categoryReminder) {
+                    if (null !== $data->reviewLater) {
+                        $this->syncReviewQuestion($attempt, $questionId, true === $data->reviewLater);
+                    }
+
+                    $categoryReminder = $this->buildCategoryReminderIfNeeded($attempt, $quiz, $question, $navigationAction, true === $data->confirmCategory);
+                    if ([] !== $categoryReminder) {
+                        $this->entityManager->flush();
+
+                        $response = $this->createResponse($exerciseId, $attemptId, $questionId);
+                        $response->message = 'Category review required';
+                        $response->categoryReminder = $categoryReminder;
+
+                        return $response;
+                    }
+
+                    $this->blockCategoryIfNeeded($attempt, $quiz, $question, $navigationAction);
+                    $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
+                    $this->entityManager->flush();
+
+                    $response = $this->createResponse($exerciseId, $attemptId, $questionId);
+                    $response->message = 'Office document prepared';
+                    $response->feedback = [
+                        'onlyoffice' => [
+                            'editorUrl' => $this->getOnlyofficeEditorUrl($operation, $attemptRow, $course, $session),
+                            'manualCorrection' => true,
+                        ],
+                    ];
+
+                    return $response;
+                }
+
+                $rows = $this->buildDraftRows($question, $data->answer, max(0, (int) $data->secondsSpent), $attempt);
+                $feedback = $this->buildFeedback($quiz, $attempt, $question, $rows);
+                $marks = [] !== $feedback ? (float) ($feedback['score'] ?? 0.0) : 0.0;
+                $this->deletePreviousDraftRows($attempt, $questionId);
+
+                foreach ($rows as $row) {
+                    $attemptRow = (new TrackEAttempt())
+                        ->setTrackEExercise($attempt)
+                        ->setUser($user)
+                        ->setQuestionId($questionId)
+                        ->setAnswer($row['answer'])
+                        ->setTeacherComment('')
+                        ->setMarks($marks)
+                        ->setPosition($row['position'])
+                        ->setTms(new DateTime())
+                        ->setSecondsSpent($row['secondsSpent'])
+                    ;
+                    $this->entityManager->persist($attemptRow);
+                }
+
+                $this->attemptLogService->record(
+                    $attempt,
+                    $questionId,
+                    [] === $rows ? 'cleared' : 'saved',
+                    $data->answer,
+                    max(0, $data->secondsSpent),
+                );
+
+                if (null !== $data->reviewLater) {
+                    $this->syncReviewQuestion($attempt, $questionId, true === $data->reviewLater);
+                }
+
+                $categoryReminder = $this->buildCategoryReminderIfNeeded($attempt, $quiz, $question, $navigationAction, true === $data->confirmCategory);
+                if ([] !== $categoryReminder) {
+                    $this->entityManager->flush();
+
+                    $response = $this->createResponse($exerciseId, $attemptId, $questionId);
+                    $response->message = 'Category review required';
+                    $response->categoryReminder = $categoryReminder;
+
+                    return $response;
+                }
+
+                $this->blockCategoryIfNeeded($attempt, $quiz, $question, $navigationAction);
+                $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
+
                 $this->entityManager->flush();
 
                 $response = $this->createResponse($exerciseId, $attemptId, $questionId);
-                $response->message = 'Category review required';
-                $response->categoryReminder = $categoryReminder;
+                $response->message = [] === $rows ? 'Draft answer cleared' : 'Draft answer saved';
+                $response->feedback = $feedback;
 
                 return $response;
-            }
-
-            $this->blockCategoryIfNeeded($attempt, $quiz, $question, $navigationAction);
-            $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
-            $this->entityManager->flush();
-
-            $response = $this->createResponse($exerciseId, $attemptId, $questionId);
-            $response->message = 'Office document prepared';
-            $response->feedback = [
-                'onlyoffice' => [
-                    'editorUrl' => $this->getOnlyofficeEditorUrl($operation, $attemptRow, $course, $session),
-                    'manualCorrection' => true,
-                ],
-            ];
-
-            return $response;
-        }
-
-        $rows = $this->buildDraftRows($question, $data->answer, max(0, (int) $data->secondsSpent), $attempt);
-        $feedback = $this->buildFeedback($quiz, $attempt, $question, $rows);
-        $marks = [] !== $feedback ? (float) ($feedback['score'] ?? 0.0) : 0.0;
-        $this->deletePreviousDraftRows($attempt, $questionId);
-
-        foreach ($rows as $row) {
-            $attemptRow = (new TrackEAttempt())
-                ->setTrackEExercise($attempt)
-                ->setUser($user)
-                ->setQuestionId($questionId)
-                ->setAnswer($row['answer'])
-                ->setTeacherComment('')
-                ->setMarks($marks)
-                ->setPosition($row['position'])
-                ->setTms(new DateTime())
-                ->setSecondsSpent($row['secondsSpent'])
-            ;
-            $this->entityManager->persist($attemptRow);
-        }
-
-        $this->attemptLogService->record(
-            $attempt,
-            $questionId,
-            [] === $rows ? 'cleared' : 'saved',
-            $data->answer,
-            max(0, $data->secondsSpent),
+            },
         );
-
-        if (null !== $data->reviewLater) {
-            $this->syncReviewQuestion($attempt, $questionId, true === $data->reviewLater);
-        }
-
-        $categoryReminder = $this->buildCategoryReminderIfNeeded($attempt, $quiz, $question, $navigationAction, true === $data->confirmCategory);
-        if ([] !== $categoryReminder) {
-            $this->entityManager->flush();
-
-            $response = $this->createResponse($exerciseId, $attemptId, $questionId);
-            $response->message = 'Category review required';
-            $response->categoryReminder = $categoryReminder;
-
-            return $response;
-        }
-
-        $this->blockCategoryIfNeeded($attempt, $quiz, $question, $navigationAction);
-        $this->lockPreventBackwardsStepIfNeeded($attempt, $quiz, $questionId, $navigationAction);
-
-        $this->entityManager->flush();
-
-        $response = $this->createResponse($exerciseId, $attemptId, $questionId);
-        $response->message = [] === $rows ? 'Draft answer cleared' : 'Draft answer saved';
-        $response->feedback = $feedback;
-
-        return $response;
     }
 
     private function createResponse(int $exerciseId, int $attemptId, int $questionId): ExerciseRuntimeAnswer
@@ -320,12 +331,12 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
 
     private function syncReviewQuestion(TrackEExercise $attempt, int $questionId, bool $reviewLater): void
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if (!\in_array($questionId, $questionIds, true)) {
             return;
         }
 
-        $reviewQuestionIds = $this->parseQuestionIds((string) $attempt->getQuestionsToCheck());
+        $reviewQuestionIds = AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck());
         $reviewQuestionMap = array_fill_keys($reviewQuestionIds, true);
 
         if ($reviewLater) {
@@ -392,7 +403,7 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
 
     private function getAttemptQuestionIndex(TrackEExercise $attempt, int $questionId): int
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         foreach ($questionIds as $index => $attemptQuestionId) {
             if ($questionId === $attemptQuestionId) {
                 return (int) $index;
@@ -427,7 +438,7 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
         }
 
         $questionIds = $this->getQuestionIdsInCategory($quiz, $categoryId);
-        $orderedAttemptQuestionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $orderedAttemptQuestionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if ([] !== $orderedAttemptQuestionIds) {
             $questionIdMap = array_fill_keys($questionIds, true);
             $questionIds = array_values(array_filter(
@@ -450,7 +461,7 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
     private function isLastRuntimeCategory(TrackEExercise $attempt, CQuiz $quiz, int $categoryId): bool
     {
         $orderedCategoryIds = [];
-        foreach ($this->parseQuestionIds((string) $attempt->getDataTracking()) as $attemptQuestionId) {
+        foreach (AttemptQuestionIds::parse((string) $attempt->getDataTracking()) as $attemptQuestionId) {
             $attemptQuestion = $this->entityManager->getRepository(CQuizQuestion::class)->find($attemptQuestionId);
             if (!$attemptQuestion instanceof CQuizQuestion) {
                 continue;
@@ -534,7 +545,7 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
         }
 
         $lastQuestionId = 0;
-        foreach ($this->parseQuestionIds((string) $attempt->getDataTracking()) as $attemptQuestionId) {
+        foreach (AttemptQuestionIds::parse((string) $attempt->getDataTracking()) as $attemptQuestionId) {
             $attemptQuestion = $this->entityManager->getRepository(CQuizQuestion::class)->find($attemptQuestionId);
             if (!$attemptQuestion instanceof CQuizQuestion) {
                 continue;
@@ -622,41 +633,6 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
         return $quiz;
     }
 
-    private function getIncompleteAttempt(int $attemptId, CQuiz $quiz, Course $course, ?Session $session, User $user): TrackEExercise
-    {
-        $queryBuilder = $this->entityManager->createQueryBuilder()
-            ->select('attempt')
-            ->from(TrackEExercise::class, 'attempt')
-            ->andWhere('attempt.exeId = :attemptId')
-            ->andWhere('IDENTITY(attempt.quiz) = :exerciseId')
-            ->andWhere('IDENTITY(attempt.course) = :courseId')
-            ->andWhere('IDENTITY(attempt.user) = :userId')
-            ->andWhere('attempt.status = :status')
-            ->setParameter('attemptId', $attemptId, Types::INTEGER)
-            ->setParameter('exerciseId', (int) $quiz->getIid(), Types::INTEGER)
-            ->setParameter('courseId', (int) $course->getId(), Types::INTEGER)
-            ->setParameter('userId', (int) $user->getId(), Types::INTEGER)
-            ->setParameter('status', self::STATUS_INCOMPLETE)
-            ->setMaxResults(1)
-        ;
-
-        if (null !== $session) {
-            $queryBuilder
-                ->andWhere('IDENTITY(attempt.session) = :sessionId')
-                ->setParameter('sessionId', (int) $session->getId(), Types::INTEGER)
-            ;
-        } else {
-            $queryBuilder->andWhere('attempt.session IS NULL');
-        }
-
-        $attempt = $queryBuilder->getQuery()->getOneOrNullResult();
-        if (!$attempt instanceof TrackEExercise) {
-            throw new NotFoundHttpException('The requested incomplete attempt was not found.');
-        }
-
-        return $attempt;
-    }
-
     private function getQuestionFromExercise(int $questionId, CQuiz $quiz): ?CQuizQuestion
     {
         $relQuestion = $this->entityManager->createQueryBuilder()
@@ -682,24 +658,12 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
 
     private function questionBelongsToAttempt(int $questionId, TrackEExercise $attempt): bool
     {
-        $attemptQuestionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $attemptQuestionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if ([] === $attemptQuestionIds) {
             return true;
         }
 
         return \in_array($questionId, $attemptQuestionIds, true);
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))));
     }
 
     private function createOrReuseOnlyofficeAttemptRow(
@@ -2619,7 +2583,7 @@ final readonly class ExerciseRuntimeAnswerProcessor implements ProcessorInterfac
             return [];
         }
 
-        return $this->parseQuestionIds((string) ($attempt['questionsToCheck'] ?? ''));
+        return AttemptQuestionIds::parse((string) ($attempt['questionsToCheck'] ?? ''));
     }
 
     /**

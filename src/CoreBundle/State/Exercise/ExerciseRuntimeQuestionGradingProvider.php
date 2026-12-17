@@ -24,6 +24,7 @@ use LiveLMS\CoreBundle\Entity\TrackEAttemptQualify;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
 use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
 use LiveLMS\CourseBundle\Entity\CQuiz;
@@ -209,7 +210,7 @@ final readonly class ExerciseRuntimeQuestionGradingProvider implements ProviderI
             ->andWhere('attempt.status = :status')
             ->andWhere(
                 'EXISTS (SELECT answered.id FROM '.TrackEAttempt::class.' answered'
-                .' WHERE answered."trackExercise" = attempt AND answered."questionId" = :questionId)'
+                .' WHERE answered.trackExercise = attempt AND answered.questionId = :questionId)'
             )
             ->setParameter('exerciseId', (int) $quiz->getIid(), Types::INTEGER)
             ->setParameter('courseId', (int) $course->getId(), Types::INTEGER)
@@ -229,7 +230,7 @@ final readonly class ExerciseRuntimeQuestionGradingProvider implements ProviderI
         if ($onlyUnscored) {
             $queryBuilder->andWhere(
                 'NOT EXISTS (SELECT scored.id FROM '.TrackEAttemptQualify::class.' scored'
-                .' WHERE scored."trackExercise" = attempt AND scored."questionId" = :questionId AND scored.author > 0)'
+                .' WHERE scored.trackExercise = attempt AND scored.questionId = :questionId AND scored.author > 0)'
             );
         }
 
@@ -319,9 +320,9 @@ final readonly class ExerciseRuntimeQuestionGradingProvider implements ProviderI
                 'marks' => $row instanceof TrackEAttempt ? (float) $row->getMarks() : 0.0,
                 'score' => (float) $attempt->getScore(),
                 'maxScore' => (float) $attempt->getMaxScore(),
-                'scoreIsPartial' => [] !== $this->parseQuestionIds((string) $attempt->getQuestionsToCheck()),
+                'scoreIsPartial' => [] !== AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck()),
                 'scored' => isset($scoredAttemptIds[$attemptId]),
-                'awaitingReview' => \in_array($questionId, $this->parseQuestionIds((string) $attempt->getQuestionsToCheck()), true),
+                'awaitingReview' => \in_array($questionId, AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck()), true),
                 'answer' => [
                     'kind' => $kind,
                     'text' => self::FREE_ANSWER === (int) $question->getType() && $row instanceof TrackEAttempt
@@ -460,17 +461,5 @@ final readonly class ExerciseRuntimeQuestionGradingProvider implements ProviderI
         $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         return trim((string) preg_replace("/\n{3,}/", "\n\n", $text));
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), preg_split('/[,;]+/', $value) ?: [])));
     }
 }

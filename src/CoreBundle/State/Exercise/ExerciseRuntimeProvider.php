@@ -29,6 +29,7 @@ use LiveLMS\CoreBundle\Helpers\ExerciseLearnpathVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\TrackEExerciseRepository;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCalculatedAnswerHelper;
 use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
@@ -133,7 +134,7 @@ final readonly class ExerciseRuntimeProvider implements ProviderInterface
 
         $quiz = $this->getExerciseFromCurrentContext($exerciseId, $course, $session, $canManagePermission);
         $attempt = $this->getRuntimeAttempt($request, $quiz, $course, $session, !$runsAsLearner);
-        $attemptQuestionIds = $attempt instanceof TrackEExercise ? $this->parseQuestionIds((string) $attempt->getDataTracking()) : null;
+        $attemptQuestionIds = $attempt instanceof TrackEExercise ? AttemptQuestionIds::parse((string) $attempt->getDataTracking()) : null;
         $questions = $this->getRuntimeQuestions($operation, $quiz, $course, $session, $canManage, $attemptQuestionIds, $attempt);
         $runtimePages = $this->buildRuntimePages($quiz, $questions);
         $settings = $this->getRuntimeSettings($quiz, $course, $session);
@@ -295,7 +296,7 @@ final readonly class ExerciseRuntimeProvider implements ProviderInterface
      */
     private function normalizeAttempt(Operation $operation, TrackEExercise $attempt, array $questions, CQuiz $quiz): array
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         $expiredAt = null;
         $remainingSeconds = null;
         if (method_exists($attempt, 'getExpiredTimeControl')) {
@@ -322,7 +323,7 @@ final readonly class ExerciseRuntimeProvider implements ProviderInterface
             'expiredAt' => $expiredAt,
             'remainingSeconds' => $remainingSeconds,
             'savedAnswers' => $this->getSavedAnswers($operation, (int) $attempt->getExeId(), $attempt->getCourse(), $attempt->getSession()),
-            'reviewQuestionIds' => $this->parseQuestionIds((string) $attempt->getQuestionsToCheck()),
+            'reviewQuestionIds' => AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck()),
         ];
     }
 
@@ -543,18 +544,6 @@ final readonly class ExerciseRuntimeProvider implements ProviderInterface
         ];
 
         return '/plugin/Onlyoffice/editor.php?'.http_build_query($query);
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))));
     }
 
     private function canViewExercises(): bool

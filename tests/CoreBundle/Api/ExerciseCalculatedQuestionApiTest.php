@@ -98,6 +98,10 @@ final class ExerciseCalculatedQuestionApiTest extends AbstractApiTest
             $finished = $client->request('POST', $runtime.'/attempt/'.$attemptId.'/finish'.$context, ['json' => ['confirmedSavedAnswers' => true]])->toArray();
             self::assertTrue($finished['success']);
             self::assertSame($score, (float) $finished['score']);
+            $client->request('POST', $runtime.'/attempt/'.$attemptId.'/finish'.$context, ['json' => ['confirmedSavedAnswers' => true]]);
+            self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+            $client->request('POST', $answerUrl, ['json' => ['questionId' => $id, 'answer' => ['calculated' => $value, 'answerId' => $selected]]]);
+            self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
         }
         $client = $this->createClientWithCredentials($teacherToken);
         $payload['calculatedVariations'] = 4;

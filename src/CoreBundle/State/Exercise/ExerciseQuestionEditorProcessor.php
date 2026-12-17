@@ -20,6 +20,7 @@ use LiveLMS\CoreBundle\Entity\TrackEAttempt;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCalculatedAnswerHelper;
 use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
 use LiveLMS\CoreBundle\Service\Exercise\SimpleTrueFalseQuestion;
@@ -2054,24 +2055,23 @@ final readonly class ExerciseQuestionEditorProcessor implements ProcessorInterfa
             return true;
         }
         // A learner may have opened the question without saving an answer yet.
-        $id = (string) $question->getIid();
-
-        return null !== $this->entityManager->createQueryBuilder()
-            ->select('attempt.exeId')
+        $attempts = $this->entityManager->createQueryBuilder()
+            ->select('attempt.dataTracking AS ids')
             ->from(TrackEExercise::class, 'attempt')
             ->andWhere('attempt.status = :status')
             ->andWhere('IDENTITY(attempt.quiz) IN (SELECT IDENTITY(relation.quiz) FROM '.CQuizRelQuestion::class.' relation WHERE IDENTITY(relation.question) = :questionId)')
             ->setParameter('questionId', (int) $question->getIid(), Types::INTEGER)
-            ->andWhere('attempt."dataTracking" = :id OR LOWER(attempt.dataTracking) LIKE LOWER(:start) OR LOWER(attempt.dataTracking) LIKE LOWER(:middle) OR LOWER(attempt.dataTracking) LIKE LOWER(:end)')
             ->setParameter('status', 'incomplete')
-            ->setParameter('id', $id)
-            ->setParameter('start', $id.',%')
-            ->setParameter('middle', '%,'.$id.',%')
-            ->setParameter('end', '%,'.$id)
-            ->setMaxResults(1)
             ->getQuery()
-            ->getOneOrNullResult()
+            ->toIterable()
         ;
+        foreach ($attempts as $attempt) {
+            if (\in_array((int) $question->getIid(), AttemptQuestionIds::parse((string) $attempt['ids']), true)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

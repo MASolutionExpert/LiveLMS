@@ -29,6 +29,7 @@ use LiveLMS\CoreBundle\Helpers\ExerciseLearnpathVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
 use LiveLMS\CoreBundle\Repository\TrackEExerciseRepository;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCertificateManager;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseRuntimeResultEmailService;
 use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
@@ -132,14 +133,14 @@ final readonly class ExerciseRuntimeResultProvider implements ProviderInterface
             throw new BadRequestHttpException('The requested attempt has not been completed yet.');
         }
 
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if ([] === $questionIds) {
             $questionIds = $this->getExerciseQuestionIds($quiz);
         }
 
         $rowsByQuestion = $this->getAttemptRowsByQuestion((int) $attempt->getExeId());
         $questionIds = $this->normalizeResultQuestionIds($quiz, $questionIds, $rowsByQuestion);
-        $pendingQuestionIds = $this->parseQuestionIds((string) $attempt->getQuestionsToCheck());
+        $pendingQuestionIds = AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck());
         $isReviewMode = $this->isReviewMode($attempt, $canManage, $request);
         $isLastAllowedAttempt = $this->isLastAllowedAttempt($quiz, $attempt, $course, $session);
         $visibility = $this->getResultVisibility($quiz, $isLastAllowedAttempt);
@@ -220,7 +221,7 @@ final readonly class ExerciseRuntimeResultProvider implements ProviderInterface
             throw new AccessDeniedHttpException('You are not allowed to export this attempt.');
         }
 
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if ([] === $questionIds) {
             $questionIds = $this->getExerciseQuestionIds($quiz);
         }
@@ -252,7 +253,7 @@ final readonly class ExerciseRuntimeResultProvider implements ProviderInterface
             $questionIds,
             $rowsByQuestion,
             $visibility,
-            $this->parseQuestionIds((string) $attempt->getQuestionsToCheck()),
+            AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck()),
             true,
             true,
         );
@@ -294,7 +295,7 @@ final readonly class ExerciseRuntimeResultProvider implements ProviderInterface
                     u.firstname,
                     u.lastname
                 FROM track_e_attempt_qualify taq
-                LEFT JOIN \"user\" u ON u.id = taq.author
+                LEFT JOIN "user" u ON u.id = taq.author
                 WHERE taq.exe_id = :attemptId
                 ORDER BY taq.insert_date ASC, taq.id ASC
             SQL,
@@ -483,18 +484,6 @@ final readonly class ExerciseRuntimeResultProvider implements ProviderInterface
             [self::STATUS_LEGACY_COMPLETED, self::STATUS_COMPLETED],
             true,
         );
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))));
     }
 
     /**
@@ -776,7 +765,7 @@ final readonly class ExerciseRuntimeResultProvider implements ProviderInterface
         $passPercentage = (int) ($quiz->getPassPercentage() ?? 0);
         $hasPassPercentage = $passPercentage > 0;
         $passed = $hasPassPercentage ? $percentage >= (float) $passPercentage : null;
-        $questionsToCheck = $this->parseQuestionIds((string) $attempt->getQuestionsToCheck());
+        $questionsToCheck = AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck());
 
         return [
             'attemptId' => (int) $attempt->getExeId(),

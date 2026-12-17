@@ -20,6 +20,7 @@ use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
 use LiveLMS\CoreBundle\Service\Reporting\ReportIpVisibility;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
@@ -212,7 +213,7 @@ final readonly class ExerciseRuntimeReportProvider implements ProviderInterface
     private function normalizeAttempt(TrackEExercise $attempt, CQuiz $quiz, Request $request, bool $lockedByGradebook, string $groupName, bool $showUsername, bool $showIp): array
     {
         $user = $attempt->getUser();
-        $questionsToCheck = $this->parseQuestionIds($attempt->getQuestionsToCheck());
+        $questionsToCheck = AttemptQuestionIds::parse($attempt->getQuestionsToCheck());
         $pendingCorrection = [] !== $questionsToCheck;
         $status = $this->getAttemptStatus($attempt, $pendingCorrection);
         $statusLabel = match ($status) {
@@ -282,22 +283,6 @@ final readonly class ExerciseRuntimeReportProvider implements ProviderInterface
     private function formatDate(DateTimeInterface $date): string
     {
         return $date->format(DateTimeInterface::ATOM);
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        $ids = [];
-        foreach (preg_split('/[,;]+/', $value) ?: [] as $rawId) {
-            $id = (int) trim($rawId);
-            if ($id > 0) {
-                $ids[] = $id;
-            }
-        }
-
-        return array_values(array_unique($ids));
     }
 
     private function applyUserFilters(QueryBuilder $queryBuilder, Request $request): void

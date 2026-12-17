@@ -44,9 +44,9 @@ final class ExercisePendingAttemptsExportController extends AbstractController
                 return;
             }
 
-            fputcsv($handle, CsvFormulaEscaper::escapeRow($headers));
+            fputcsv($handle, CsvFormulaEscaper::escapeRow($headers), escape: '');
             foreach ($rows as $row) {
-                fputcsv($handle, CsvFormulaEscaper::escapeRow($row));
+                fputcsv($handle, CsvFormulaEscaper::escapeRow($row), escape: '');
             }
             fclose($handle);
         });

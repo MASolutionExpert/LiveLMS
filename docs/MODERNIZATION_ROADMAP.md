@@ -1,6 +1,6 @@
 # LiveLMS modernization roadmap
 
-Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts locale negotiation and environment management behind the existing wizard entry points. Phase 2.2 covers [identity and sessions](IDENTITY_AND_SESSIONS.md). Phase 2.3 covers [roles and permissions](ROLES_AND_PERMISSIONS.md). Phase 2.4 covers [courses and enrollment](COURSES_AND_ENROLLMENT.md). Review test evidence before starting 2.5 with owner approval.
+Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts locale negotiation and environment management behind the existing wizard entry points. Phase 2.2 covers [identity and sessions](IDENTITY_AND_SESSIONS.md). Phase 2.3 covers [roles and permissions](ROLES_AND_PERMISSIONS.md). Phase 2.4 covers [courses and enrollment](COURSES_AND_ENROLLMENT.md). Phase 2.5 covers [assessments and grading](ASSESSMENTS_AND_GRADING.md). Review test evidence before starting 2.6 with owner approval.
 
 1. Architecture inventory and behavioral baseline. Completed for the initial scope. See [inventory](LEGACY_INVENTORY.md) and [contracts](BEHAVIOR_BASELINE.md). Unverified scenarios remain explicit.
 2. Backend modernization

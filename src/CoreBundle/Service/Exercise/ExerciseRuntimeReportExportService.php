@@ -68,9 +68,9 @@ final readonly class ExerciseRuntimeReportExportService
                 return;
             }
 
-            fputcsv($handle, CsvFormulaEscaper::escapeRow($exportData['headers']));
+            fputcsv($handle, CsvFormulaEscaper::escapeRow($exportData['headers']), escape: '');
             foreach ($exportData['rows'] as $row) {
-                fputcsv($handle, CsvFormulaEscaper::escapeRow($row));
+                fputcsv($handle, CsvFormulaEscaper::escapeRow($row), escape: '');
             }
             fclose($handle);
         });

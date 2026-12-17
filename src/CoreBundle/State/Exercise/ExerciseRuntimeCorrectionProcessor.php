@@ -27,6 +27,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
@@ -163,7 +164,7 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
         $response->message = $final ? 'Correction saved' : 'Draft saved';
         $response->score = (float) $attempt->getScore();
         $response->maxScore = (float) $attempt->getMaxScore();
-        $response->questionsToCheck = $this->parseQuestionIds((string) $attempt->getQuestionsToCheck());
+        $response->questionsToCheck = AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck());
         $response->scoreIsPartial = [] !== $response->questionsToCheck;
 
         return $response;
@@ -231,7 +232,7 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
         $response->message = 'Score saved';
         $response->score = (float) $attempt->getScore();
         $response->maxScore = (float) $attempt->getMaxScore();
-        $response->questionsToCheck = $this->parseQuestionIds((string) $attempt->getQuestionsToCheck());
+        $response->questionsToCheck = AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck());
         $response->scoreIsPartial = [] !== $response->questionsToCheck;
 
         return $response;
@@ -582,7 +583,7 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
     private function removeQuestionToCheck(TrackEExercise $attempt, int $questionId): void
     {
         $pendingQuestions = array_values(array_filter(
-            $this->parseQuestionIds((string) $attempt->getQuestionsToCheck()),
+            AttemptQuestionIds::parse((string) $attempt->getQuestionsToCheck()),
             static fn (int $pendingQuestionId): bool => $pendingQuestionId !== $questionId,
         ));
 
@@ -805,17 +806,5 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
             'progress' => $progress,
             'progressMode' => '%',
         ];
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), preg_split('/[,;]+/', $value) ?: [])));
     }
 }

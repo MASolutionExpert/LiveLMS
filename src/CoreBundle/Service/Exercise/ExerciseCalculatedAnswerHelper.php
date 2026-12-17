@@ -131,7 +131,7 @@ final class ExerciseCalculatedAnswerHelper
             throw new BadRequestHttpException('Invalid calculated question definition or number of variations (maximum 1000).');
         }
         $metadata = self::PREFIX.base64_encode(json_encode(['text' => $text, 'ranges' => $ranges], JSON_THROW_ON_ERROR));
-        // MySQL TEXT is limited to 65535 bytes. Fail before creating/removing any answers.
+        // Preserve the legacy encoded answer size limit before replacing any variations.
         if (\strlen($text) + \strlen($metadata) + \strlen($formula) > 60000) {
             throw new BadRequestHttpException('The calculated question definition is too long.');
         }
@@ -151,8 +151,11 @@ final class ExerciseCalculatedAnswerHelper
                 }
 
                 try {
-                    $evaluated = (new EvalMath())->evaluate(strtr($formula, $formulaValues));
-                    if (is_numeric($evaluated) && is_finite((float) $evaluated)) {
+                    // Invalid random combinations must not print vendor diagnostics into the JSON response.
+                    $math = new EvalMath();
+                    $math->suppress_errors = true;
+                    $evaluated = $math->evaluate(strtr($formula, $formulaValues));
+                    if (null === $math->last_error && is_numeric($evaluated) && is_finite((float) $evaluated)) {
                         $result = self::formatNumber((float) $evaluated);
 
                         break;

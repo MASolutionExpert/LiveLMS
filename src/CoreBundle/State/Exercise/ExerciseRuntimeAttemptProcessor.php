@@ -27,6 +27,7 @@ use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\TrackEExerciseRepository;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseNotificationManager;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CQuiz;
@@ -974,7 +975,7 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
 
     private function normalizeAttemptResponse(Operation $operation, CQuiz $quiz, Course $course, ?Session $session, Request $request, TrackEExercise $attempt, string $message): ExerciseRuntimeAttempt
     {
-        $questionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $questionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if ([] === $questionIds) {
             $questionIds = $this->buildQuestionList($quiz);
         }
@@ -1083,18 +1084,6 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
         $response->legacyUrls = $this->getLegacyUrls($operation, $quiz, $course, $session, $request);
 
         return $response;
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))));
     }
 
     /**

@@ -156,13 +156,18 @@ final readonly class ExerciseRuntimeReportBulkActionProcessor implements Process
 
     private function recalculateAll(ExerciseRuntimeReportBulkAction $data, CQuiz $quiz, Course $course, ?Session $session): ExerciseRuntimeReportBulkAction
     {
+        $grader = $this->security->getUser();
+        if (!$grader instanceof User) {
+            throw new AccessDeniedHttpException('An authenticated grader is required.');
+        }
+
         $attempts = $this->getAttempts($quiz, $course, $session);
         $processedCount = 0;
         $failedCount = 0;
 
         foreach ($attempts as $attempt) {
             try {
-                $this->scoringService->recalculateAttempt($attempt, $quiz);
+                $this->scoringService->recalculateAttempt($attempt, $quiz, (int) $grader->getId());
                 ++$processedCount;
             } catch (BadRequestHttpException) {
                 ++$failedCount;

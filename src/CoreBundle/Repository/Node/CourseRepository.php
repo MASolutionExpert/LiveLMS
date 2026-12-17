@@ -7,7 +7,6 @@ declare(strict_types=1);
 namespace LiveLMS\CoreBundle\Repository\Node;
 
 use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\Query\Expr\Join;
@@ -255,9 +254,9 @@ class CourseRepository extends ResourceRepository
         );
 
         if (api_is_western_name_order()) {
-            $queryBuilder->orderBy('user.firstname', Criteria::ASC);
+            $queryBuilder->orderBy('user.firstname', 'ASC');
         } else {
-            $queryBuilder->orderBy('user.lastname', Criteria::ASC);
+            $queryBuilder->orderBy('user.lastname', 'ASC');
         }
 
         $wherePart = $queryBuilder->expr()->andx();

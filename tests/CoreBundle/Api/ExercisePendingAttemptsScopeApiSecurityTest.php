@@ -129,6 +129,22 @@ final class ExercisePendingAttemptsScopeApiSecurityTest extends AbstractApiTest
         $this->assertNotContains($attemptId, $this->attemptIds($this->fetchReport($sessionStudent, $course)));
     }
 
+    public function testOngoingFilterUsesAttemptStateAndDeadline(): void
+    {
+        $ctx = $this->createCourseWithPendingAttempt('scope_active');
+        $id = $ctx['attemptId'];
+        $report = fn () => $this->attemptIds($this->fetchReport($ctx['teacher'], $ctx['course'], '&status=5'));
+        self::assertNotContains($id, $report());
+        $em = $this->getEntityManager();
+        $em->find(TrackEExercise::class, $id)->setStatus('incomplete')->setExpiredTimeControl(new DateTime('+1 hour'));
+        $em->flush();
+        self::assertContains($id, $report());
+        $em = $this->getEntityManager();
+        $em->find(TrackEExercise::class, $id)->setExpiredTimeControl(new DateTime('-1 hour'));
+        $em->flush();
+        self::assertNotContains($id, $report());
+    }
+
     /**
      * The qualification date is a sub-select that is NULL for an attempt nobody corrected: the report shows an empty
      * string then (PostgreSQL cannot COALESCE a timestamp with an empty string), and the date of the final correction

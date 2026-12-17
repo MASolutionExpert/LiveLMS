@@ -310,7 +310,7 @@ final readonly class ExercisePendingAttemptsProvider implements ProviderInterfac
         } elseif (self::STATUS_UNCLOSED === $status) {
             $where[] = "te.status = 'incomplete'";
         } elseif (self::STATUS_ONGOING === $status) {
-            $where[] = "(te.exe_date IS NULL OR te.exe_date = '0000-00-00 00:00:00')";
+            $where[] = "te.status = 'incomplete' AND (te.expired_time_control IS NULL OR te.expired_time_control > CURRENT_TIMESTAMP AT TIME ZONE 'UTC')";
         } elseif (self::STATUS_PENDING_CORRECTION === $status) {
             $where[] = $this->pendingCorrectionPredicateSql();
         }
@@ -357,7 +357,7 @@ INNER JOIN resource_link rl
     ON rl.resource_node_id = rn.id
 INNER JOIN course c
     ON c.id = te.c_id
-INNER JOIN \\"user\\" u
+INNER JOIN "user" u
     ON u.id = te.exe_user_id
 WHERE {$whereSql}
     AND rl.c_id = te.c_id
@@ -392,7 +392,7 @@ EXISTS (
     FROM track_e_attempt_qualify taq
     WHERE taq.exe_id = te.exe_id
       AND taq.author > 0
-      AND taq.final = 1
+      AND taq.final IS TRUE
     LIMIT 1
 )
 SQL;
@@ -408,7 +408,7 @@ CASE
         FROM track_e_attempt_qualify taq
         WHERE taq.exe_id = te.exe_id
           AND taq.author > 0
-      AND taq.final = 1
+      AND taq.final IS TRUE
         LIMIT 1
     ) THEN 1
     ELSE 0
@@ -422,11 +422,11 @@ SQL;
 COALESCE((
     SELECT CONCAT(author.firstname, ' ', author.lastname)
     FROM track_e_attempt_qualify taq
-    INNER JOIN \"user\" author
+    INNER JOIN "user" author
         ON author.id = taq.author
     WHERE taq.exe_id = te.exe_id
       AND taq.author > 0
-      AND taq.final = 1
+      AND taq.final IS TRUE
     ORDER BY taq.insert_date DESC
     LIMIT 1
 ), '')
@@ -442,7 +442,7 @@ SQL;
     FROM track_e_attempt_qualify taq
     WHERE taq.exe_id = te.exe_id
       AND taq.author > 0
-      AND taq.final = 1
+      AND taq.final IS TRUE
     ORDER BY taq.insert_date DESC
     LIMIT 1
 )

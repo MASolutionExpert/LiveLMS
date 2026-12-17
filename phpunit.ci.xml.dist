@@ -96,6 +96,23 @@
       <file>tests/CoreBundle/Service/Admin/CourseUserImportFileTest.php</file>
       <file>tests/CoreBundle/State/CourseUser/CourseUserManagerTest.php</file>
       <file>tests/CoreBundle/Service/Enrollment/EnrollmentIdsTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/ExerciseAttemptScoringServiceTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/ExerciseAttemptScoringDraggableTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/ExerciseAttemptScoringExactCombinationTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/ExerciseQuestionBankRulesTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/SelectWordsQuestionTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/SimpleTrueFalseQuestionTest.php</file>
+      <file>tests/CoreBundle/Legacy/ExerciseExactCombinationScoreTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseQuestionGradingApiTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseResultHiddenAnswersApiTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseAttemptLimitApiSecurityTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseQuestionBankExtendedApiTest.php</file>
+      <file>tests/CoreBundle/Api/GradebookScoreCalculationApiTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseCalculatedQuestionApiTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseRuntimeAttemptFileDownloadApiTest.php</file>
+      <file>tests/CoreBundle/Api/ExercisePendingAttemptsScopeApiSecurityTest.php</file>
+      <file>tests/CoreBundle/Api/ExerciseRuntimeAnswerKeyApiSecurityTest.php</file>
+      <file>tests/CoreBundle/Service/Exercise/AttemptQuestionIdsTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>

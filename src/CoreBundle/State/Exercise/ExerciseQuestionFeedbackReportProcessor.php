@@ -21,6 +21,7 @@ use LiveLMS\CoreBundle\Entity\SessionRelCourseRelUser;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
@@ -157,7 +158,7 @@ final readonly class ExerciseQuestionFeedbackReportProcessor implements Processo
 
     private function getQuestionFromAttempt(CQuiz $quiz, TrackEExercise $attempt, int $questionId): CQuizQuestion
     {
-        $attemptQuestionIds = $this->parseQuestionIds((string) $attempt->getDataTracking());
+        $attemptQuestionIds = AttemptQuestionIds::parse((string) $attempt->getDataTracking());
         if (!\in_array($questionId, $attemptQuestionIds, true)) {
             throw new AccessDeniedHttpException('The requested question is not part of this attempt.');
         }
@@ -180,22 +181,6 @@ final readonly class ExerciseQuestionFeedbackReportProcessor implements Processo
         }
 
         return $relation->getQuestion();
-    }
-
-    /**
-     * @return array<int, int>
-     */
-    private function parseQuestionIds(string $value): array
-    {
-        if ('' === trim($value)) {
-            return [];
-        }
-
-        return array_values(
-            array_filter(
-                array_map(static fn (string $id): int => (int) trim($id), explode(',', $value))
-            )
-        );
     }
 
     private function createTeacherMessage(

@@ -14,6 +14,7 @@ use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeAttemptRecalculate;
 use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
+use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
@@ -21,6 +22,7 @@ use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
 use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Repository\CQuizRepository;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -35,6 +37,7 @@ final readonly class ExerciseRuntimeAttemptRecalculateProcessor implements Proce
 {
     public function __construct(
         private CidReqHelper $cidReqHelper,
+        private Security $security,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
         private CQuizRepository $quizRepository,
@@ -75,8 +78,13 @@ final readonly class ExerciseRuntimeAttemptRecalculateProcessor implements Proce
             throw new BadRequestHttpException('This exercise is locked by gradebook.');
         }
 
+        $grader = $this->security->getUser();
+        if (!$grader instanceof User) {
+            throw new AccessDeniedHttpException('An authenticated grader is required.');
+        }
+
         $attempt = $this->getAttempt($attemptId, $quiz, $course, $session);
-        $result = $this->scoringService->recalculateAttempt($attempt, $quiz);
+        $result = $this->scoringService->recalculateAttempt($attempt, $quiz, (int) $grader->getId());
         $this->entityManager->flush();
 
         $response = new ExerciseRuntimeAttemptRecalculate();

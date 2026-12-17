@@ -59,7 +59,7 @@ final readonly class ExerciseGlobalReportExportService
             }
 
             foreach ($rows as $row) {
-                fputcsv($handle, CsvFormulaEscaper::escapeRow($row));
+                fputcsv($handle, CsvFormulaEscaper::escapeRow($row), escape: '');
             }
 
             fclose($handle);

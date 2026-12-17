@@ -140,7 +140,7 @@ class TrackEExerciseRepository extends ServiceEntityRepository
                 'SELECT 1 FROM %s access_session_admin
                  WHERE access_session_admin.session = %s.session
                    AND access_session_admin.user = :access_current_user
-                   AND access_session_admin."relationType" = :access_session_admin_relation',
+                   AND access_session_admin.relationType = :access_session_admin_relation',
                 SessionRelUser::class,
                 $trackExerciseAlias
             ));
@@ -213,7 +213,7 @@ class TrackEExerciseRepository extends ServiceEntityRepository
                 'SELECT 1 FROM %s access_general_coach
                  WHERE access_general_coach.session = %s.session
                    AND access_general_coach.user = :access_current_user
-                   AND access_general_coach."relationType" = :access_general_coach_relation',
+                   AND access_general_coach.relationType = :access_general_coach_relation',
                 SessionRelUser::class,
                 $trackExerciseAlias
             )),
@@ -226,7 +226,7 @@ class TrackEExerciseRepository extends ServiceEntityRepository
             'SELECT 1 FROM %s %s
              WHERE %s.user = %s.user
                AND %s.friend = :access_current_user
-               AND %s."relationType" = :%s',
+               AND %s.relationType = :%s',
             UserRelUser::class,
             $alias,
             $alias,
