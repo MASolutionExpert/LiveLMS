@@ -21,3 +21,8 @@ The unfiltered inherited suite remains available with `vendor/bin/phpunit --no-c
 The Symfony translator is configured to read both `translations/` and `var/translations/`. The latter is a runtime directory and must exist before Composer auto-scripts run. It is retained in source control with `var/translations/.gitkeep`, and CI also creates it explicitly before `composer install`. If a clean-checkout Composer install fails on this path, fix the directory/bootstrap contract rather than disabling Composer scripts.
 
 The production asset workflow uses the repository-pinned Yarn 4.19.0 binary and `yarn.lock`. The jqGrid frontend entry imports `free-jqgrid/css/ui.jqgrid.css`, which is the stylesheet shipped by the locked `free-jqgrid` package; do not reintroduce a Bootstrap-specific filename unless the selected package actually contains it and the resulting UI is verified.
+
+
+## Installer demo fixtures required by regression tests
+
+The CI regression suite characterizes legacy behavior against the two installer demo courses (`AIACT` and `USINGLIVELMS`). Their Moodle backup archives under `src/CoreBundle/Resources/fixtures/courses/` are test inputs and must be committed. The root-level `/courses/` ignore rule must remain anchored; an unanchored `courses` pattern also hides the nested source fixture directory and silently causes the demo fixture loader to skip both courses. CI prepares `var/templates/` because Twig's configured override path must exist in a clean checkout.
