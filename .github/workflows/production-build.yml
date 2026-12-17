@@ -39,6 +39,12 @@ jobs:
       - name: Install JavaScript dependencies
         run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
 
+      - name: Audit JavaScript dependencies
+        run: node .yarn/releases/yarn-4.19.0.cjs npm audit --all
+
+      - name: Test security-sensitive selector dependencies
+        run: node .yarn/releases/yarn-4.19.0.cjs test:security-deps
+
       - name: Build minified production assets
         env:
           NODE_OPTIONS: --max-old-space-size=8192

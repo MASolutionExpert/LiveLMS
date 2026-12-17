@@ -20,7 +20,8 @@
     "test:playwright:partition": "bddgen --config=tests/playwright/playwright.config.ts && node tests/playwright/scripts/run-partition.mjs",
     "test:playwright:ui": "bddgen --config=tests/playwright/playwright.config.ts && playwright test --config=tests/playwright/playwright.config.ts --ui",
     "check:breadcrumb-routes": "node tests/scripts/check-breadcrumb-routes.cjs",
-    "check:rtl-classes": "node tests/scripts/check-rtl-classes.cjs"
+    "check:rtl-classes": "node tests/scripts/check-rtl-classes.cjs",
+    "test:security-deps": "node tests/javascript/css-what-compat.cjs"
   },
   "dependencies": {
     "@fancyapps/fancybox": "^3.5.7",
@@ -164,7 +165,8 @@
     "qs": ">=6.16.1",
     "uuid": ">=11.1.1",
     "websocket-driver": ">=0.8.0",
-    "postcss-selector-parser@npm:6.0.10": "npm:6.1.6"
+    "postcss-selector-parser@npm:6.0.10": "npm:6.1.6",
+    "css-what": "8.1.0"
   },
   "license": "GPL-3.0",
   "packageManager": "yarn@4.19.0"
