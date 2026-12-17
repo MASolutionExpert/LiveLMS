@@ -73,3 +73,7 @@ The development host has previously been operated with approximately 4 GiB RAM a
 ## Secrets and access
 
 GitHub CLI authentication is held in the server user's configuration and must never be printed or copied. GitHub Actions uses its job token with the minimum required permissions. Store SMS, classroom-provider, mail, storage, and other integration credentials in environment/secret storage, never in source files or docs.
+
+## Dependency update automation
+
+Dependabot checks GitHub Actions, Composer, and Yarn/npm dependencies weekly. Non-breaking updates are grouped and major updates are deliberately excluded from automatic PR creation. Some npm/Yarn package candidates were explicitly reported by GitHub Dependabot as quarantined (`YN0016: all versions satisfying the requested range are quarantined`). Those package names are temporarily excluded in `.github/dependabot.yml`; do not bypass GitHub's quarantine by changing registries or disabling integrity checks. Re-evaluate the exclusions when GitHub clears the quarantine, and use the normal immutable install, audit, CI, and production build gates before updating.

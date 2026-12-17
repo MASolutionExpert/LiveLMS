@@ -51,3 +51,15 @@ updates:
       - dependency-name: "@maxgraph/core"
       # Current Symfony Encore copy-files-loader is incompatible with webpack 5.113.0.
       - dependency-name: "webpack"
+      # GitHub's Dependabot registry returned YN0016: all candidates in these
+      # ranges are quarantined. Do not bypass the quarantine by switching registries.
+      # Re-evaluate these entries after GitHub clears the package/version quarantine.
+      - dependency-name: "sweetalert2"
+      - dependency-name: "vue-i18n"
+      - dependency-name: "vue-router"
+      - dependency-name: "@babel/core"
+      - dependency-name: "@playwright/test"
+      - dependency-name: "baseline-browser-mapping"
+      - dependency-name: "eslint"
+      - dependency-name: "postcss"
+      - dependency-name: "prettier"
