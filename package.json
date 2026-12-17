@@ -155,7 +155,7 @@
     "vue-eslint-parser": "^10.4.1",
     "vue-loader": "^17.4.2",
     "webpack": "~5.111.1",
-    "webpack-cli": "^6.0.1",
+    "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^5.2.7",
     "webpack-notifier": "^1.17.0"
   },
