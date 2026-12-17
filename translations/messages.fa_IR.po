@@ -14617,7 +14617,7 @@ msgid "traditional chinese"
 msgstr "چینی سنتی"
 
 msgid "LiveLMS installation"
-msgstr "نصب چامیلو"
+msgstr "نصب LiveLMS"
 
 msgid "Pending invitations"
 msgstr "دعوتنامه های معلق"
