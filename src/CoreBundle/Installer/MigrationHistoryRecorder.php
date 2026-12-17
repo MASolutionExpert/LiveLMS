@@ -139,7 +139,11 @@ final class MigrationHistoryRecorder
     private function hasBaselineSchema(): bool
     {
         try {
-            return $this->dependencyFactory->getConnection()->createSchemaManager()->tablesExist(self::BASELINE_TABLES);
+            // DBAL quotes PostgreSQL reserved identifiers such as "user".
+            $names = $this->dependencyFactory->getConnection()->createSchemaManager()->listTableNames();
+            $tables = array_map(static fn (string $name): string => trim($name, '"'), $names);
+
+            return [] === array_diff(self::BASELINE_TABLES, $tables);
         } catch (Throwable) {
             return false;
         }

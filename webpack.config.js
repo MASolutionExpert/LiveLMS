@@ -258,6 +258,8 @@ const config = Encore.getWebpackConfig()
 
 // Use explicit runtime/chunk global names to reduce collisions
 // when multiple bundles are loaded on the same page.
+// jQuery UI and Blueimp must register their plugins on the same instance.
+config.resolve.alias = { ...config.resolve.alias, jquery$: require.resolve("jquery") }
 config.output = config.output || {}
 config.output.uniqueName = "chamilo"
 config.output.chunkLoadingGlobal = "webpackChunkLiveLMS"

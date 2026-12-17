@@ -1644,11 +1644,11 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         $this->addAccessUrlQueryBuilder($accessUrlId, $qb);
 
         $qb->andWhere($qb->expr()->orX(
-            $qb->expr()->like('u.roles', ':super'),
-            $qb->expr()->like('u.roles', ':admin')
+            'LOCATE(:super, JSONB_TEXT(u.roles)) > 0',
+            'LOCATE(:admin, JSONB_TEXT(u.roles)) > 0'
         ))
-            ->setParameter('super', '%ROLE_GLOBAL_ADMIN%')
-            ->setParameter('admin', '%ROLE_ADMIN%')
+            ->setParameter('super', '"ROLE_GLOBAL_ADMIN"')
+            ->setParameter('admin', '"ROLE_ADMIN"')
             ->orderBy('u.id', 'ASC')
             ->setMaxResults(1)
         ;

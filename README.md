@@ -85,7 +85,7 @@ composer install
 node .yarn/releases/yarn-4.19.0.cjs install --immutable
 ```
 
-Create a local `.env` from `.env.dist`, configure a dedicated PostgreSQL database and application credentials, then follow the installation and environment setup instructions maintained in `docs/`.
+Follow the [first installation guide](docs/INSTALLATION.md#first-installation-on-apache-and-postgresql) for the private Apache setup, PostgreSQL role, filesystem permissions, installer and post-install checks.
 
 Never commit `.env`, credentials, private keys, database dumps, user uploads, generated caches, or production secrets.
 

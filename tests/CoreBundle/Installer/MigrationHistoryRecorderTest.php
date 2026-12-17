@@ -63,7 +63,11 @@ final class MigrationHistoryRecorderTest extends TestCase
     {
         $connection = $this->createStub(Connection::class);
         $schemaManager = $this->createStub(AbstractSchemaManager::class);
-        $schemaManager->method('tablesExist')->willReturn($completeSchema);
+        $tables = ['course', 'resource_node', 'access_url', 'settings', 'permission', 'role'];
+        if ($completeSchema) {
+            $tables[] = '"user"';
+        }
+        $schemaManager->method('listTableNames')->willReturn($tables);
         $connection->method('createSchemaManager')->willReturn($schemaManager);
 
         $version = new Version(self::BASELINE);

@@ -527,40 +527,8 @@ function display_requirements(
 ): array {
     global $_setting, $originalMemoryLimit;
 
-    $dir = api_get_path(SYS_ARCHIVE_PATH).'temp/';
-    $fileToCreate = 'test';
-
-    $perms_dir = [0777, 0755, 0775, 0770, 0750, 0700];
-    $perms_fil = [0666, 0644, 0664, 0660, 0640, 0600];
-    $course_test_was_created = false;
-    $dir_perm_verified = 0777;
-
-    foreach ($perms_dir as $perm) {
-        $r = @mkdir($dir, $perm, true);
-        if (true === $r) {
-            $dir_perm_verified = $perm;
-            $course_test_was_created = true;
-            break;
-        }
-    }
-
-    $fil_perm_verified = 0666;
-    $file_course_test_was_created = false;
-    if (is_dir($dir)) {
-        foreach ($perms_fil as $perm) {
-            if ($file_course_test_was_created) {
-                break;
-            }
-            $r = @touch($dir.'/'.$fileToCreate, $perm);
-            if (true === $r) {
-                $fil_perm_verified = $perm;
-                $file_course_test_was_created = true;
-            }
-        }
-    }
-
-    @unlink($dir.'/'.$fileToCreate);
-    @rmdir($dir);
+    $dir_perm_verified = 0770;
+    $fil_perm_verified = 0660;
 
     //  SERVER REQUIREMENTS
     $timezone = checkPhpSettingExists('date.timezone');
@@ -728,7 +696,7 @@ function display_requirements(
         'status' => checkExtension(
             'xapian',
             get_lang('Yes'),
-            get_lang('No'),
+            get_lang('Optional'),
             true
         ),
     ];
@@ -793,28 +761,7 @@ function display_requirements(
     $dirPerm = '0'.decoct($dir_perm_verified);
     $filePerm = '0'.decoct($fil_perm_verified);
 
-    $pathPermissions = [];
-
-    if (file_exists(api_get_path(SYS_CODE_PATH).'inc/conf/configuration.php')) {
-        $pathPermissions[] = [
-            'requirement' => api_get_path(SYS_CODE_PATH).'inc/conf',
-            'status' => is_writable(api_get_path(SYS_CODE_PATH).'inc/conf'),
-        ];
-    }
-    $basePath = api_get_path(SYMFONY_SYS_PATH);
-
-    $pathPermissions[] = [
-        'item' => $basePath.'var/',
-        'status' => is_writable($basePath.'var'),
-    ];
-    $pathPermissions[] = [
-        'item' => $basePath.'config/',
-        'status' => is_writable($basePath.'config'),
-    ];
-    $pathPermissions[] = [
-        'item' => $basePath.'.env',
-        'status' => checkCanCreateFile($basePath.'.env'),
-    ];
+    $pathPermissions = installerPathChecks(api_get_path(SYMFONY_SYS_PATH));
     $pathPermissions[] = [
         'item' => get_lang('Permissions for new directories'),
         'status' => $dirPerm,
@@ -827,31 +774,14 @@ function display_requirements(
     $notWritable = [];
     $deprecatedToRemove = [];
 
-    $error = false;
+    $error = !$isVersionPassed || in_array('danger', array_column(array_column($extensions, 'status'), 'severity'), true);
 
     if ('update' !== $installType || !empty($updatePath) && !$badUpdatePath) {
-        // First, attempt to set writing permissions if we don't have them yet
-        //$perm = api_get_permissions_for_new_directories();
-        $perm = octdec('0777');
-        //$perm_file = api_get_permissions_for_new_files();
-        $perm_file = octdec('0666');
-
-        if (!$course_test_was_created) {
-            error_log('Installer: Could not create test course - Make sure permissions are fine.');
-            $error = true;
-        }
-
-        $checked_writable = api_get_path(CONFIGURATION_PATH).'configuration.php';
-        if (file_exists($checked_writable) && !is_writable($checked_writable)) {
-            $notWritable[] = $checked_writable;
-            @chmod($checked_writable, $perm_file);
-        }
-
-        // Second, if this fails, report an error
-        //--> The user would have to adjust the permissions manually
-        if (count($notWritable) > 0) {
-            error_log('Installer: At least one needed directory or file is not writeable');
-            $error = true;
+        foreach ($pathPermissions as $check) {
+            if (false === $check['status']) {
+                $notWritable[] = $check['item'];
+                $error = true;
+            }
         }
 
         $deprecated = [
@@ -1482,8 +1412,9 @@ function clearInstallerDatabaseOverrides(string $envFile): void
         throw new \RuntimeException('Could not read '.$localFile.' to synchronize installer database settings.');
     }
 
+    $original = $contents;
     $contents = preg_replace('/^DATABASE_(?:HOST|PORT|NAME|USER|PASSWORD|SERVER_VERSION)=.*(?:\r?\n|$)/m', '', $contents);
-    if (false === file_put_contents($localFile, $contents)) {
+    if ($original !== $contents && false === file_put_contents($localFile, $contents)) {
         throw new \RuntimeException('Could not update '.$localFile.' to synchronize installer database settings.');
     }
 }
@@ -1522,8 +1453,13 @@ function updateEnvFile($distFile, $envFile, $params)
     }
 
     $contents = file_get_contents($distFile);
+    if (false === $contents || '' === $contents) {
+        throw new RuntimeException('Missing installer environment template.');
+    }
     $contents = str_replace(array_keys($escapedParams), array_values($escapedParams), $contents);
-    file_put_contents($envFile, $contents);
+    if (strlen($contents) !== file_put_contents($envFile, $contents, LOCK_EX)) {
+        throw new RuntimeException('Could not write installer environment.');
+    }
     error_log("File env saved here: $envFile");
 }
 
@@ -1543,12 +1479,15 @@ function setEnvDatabaseServerVersion(string $envFile, string $version): void
     }
 
     if (preg_match('/^DATABASE_SERVER_VERSION=.*$/m', $contents)) {
-        $contents = preg_replace('/^DATABASE_SERVER_VERSION=.*$/m', $line, $contents);
+        $original = $contents;
+    $contents = preg_replace('/^DATABASE_SERVER_VERSION=.*$/m', $line, $contents);
     } else {
         $contents = preg_replace('/^(DATABASE_PASSWORD=.*)$/m', "$1\n".$line, $contents, 1);
     }
 
-    file_put_contents($envFile, $contents);
+    if (strlen($contents) !== file_put_contents($envFile, $contents, LOCK_EX)) {
+        throw new RuntimeException('Could not write installer environment.');
+    }
     error_log("Pinned DATABASE_SERVER_VERSION=$version in $envFile");
 }
 
@@ -1854,29 +1793,40 @@ function rrmdir($dir)
  */
 function generateRandomToken()
 {
-    return hash('sha1', uniqid(mt_rand(), true));
+    return bin2hex(random_bytes(20));
 }
 
-/**
- * This function checks if the given file can be created or overwritten.
- *
- * @param string $file Full path to a file
- */
-function checkCanCreateFile(string $file): bool
+/** Check the specific installer targets without creating files or changing permissions. */
+function installerPathChecks(string $root): array
 {
-    if (file_exists($file)) {
-        return is_writable($file);
+    $checks = [];
+    foreach (['var/cache', 'var/log', 'var/upload', '.env'] as $path) {
+        $target = $root.$path;
+        $exists = '.env' === $path ? is_file($target) : is_dir($target) && is_executable($target);
+        $checks[] = ['item' => $target, 'status' => $exists && is_readable($target) && is_writable($target)];
     }
 
-    $write = @file_put_contents($file, '');
-
-    if (false !== $write) {
-        unlink($file);
-
-        return true;
+    foreach (['authentication', 'settings_overrides', 'plugin'] as $name) {
+        $file = $root.'config/'.$name.'.yaml';
+        if (!is_file($file) || !is_readable($file)) {
+            $checks[] = ['item' => $file, 'status' => false];
+        }
     }
 
-    return false;
+    $local = $root.'.env.local';
+    if (is_file($local)) {
+        $contents = is_readable($local) ? file_get_contents($local) : false;
+        if (false === $contents || (preg_match('/^DATABASE_(?:HOST|PORT|NAME|USER|PASSWORD|SERVER_VERSION)=/m', $contents) && !is_writable($local))) {
+            $checks[] = ['item' => $local, 'status' => false];
+        }
+    }
+
+    $jwt = $root.'config/jwt';
+    if (!is_readable($jwt.'/private.pem') || !is_readable($jwt.'/public.pem')) {
+        $checks[] = ['item' => $jwt, 'status' => is_dir($jwt) && is_writable($jwt) && is_executable($jwt)];
+    }
+
+    return $checks;
 }
 
 /**

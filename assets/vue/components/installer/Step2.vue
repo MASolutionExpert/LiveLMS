@@ -157,7 +157,7 @@
     <p
       v-text="
         t(
-          'Some directories and the files they include must be writable by the web server in order for LiveLMS to run (user uploaded files, homepage html files, ...). This might imply a manual change on your server (outside of this interface).',
+          'Prepare the runtime directories and configuration files using the installation guide. Restrict write access again after installation.',
         )
       "
       class="mb-4"
@@ -170,7 +170,7 @@
             v-for="({ item, status }, i) in installerData.stepData.pathPermissions"
             :key="i"
           >
-            <td v-text="item" />
+            <td class="break-words"><bdi v-text="item" /></td>
             <td>
               <BaseTag
                 v-if="true === status"
@@ -179,7 +179,7 @@
               />
               <BaseTag
                 v-else-if="false === status"
-                :label="t('Not writable')"
+                :label="t('Missing or inaccessible')"
                 type="danger"
               />
               <BaseTag

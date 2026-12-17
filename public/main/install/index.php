@@ -14,7 +14,6 @@ use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\ConsoleOutput;
 use Symfony\Component\Dotenv\Dotenv;
-use Symfony\Component\ErrorHandler\Debug;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\Translation\Loader\PoFileLoader;
@@ -126,7 +125,7 @@ define('MAX_FORM_FIELD_LENGTH', 80);
 
 api_check_php_version();
 ob_implicit_flush();
-Debug::enable();
+ini_set('display_errors', '0');
 
 // Create .env file
 /*$envFile = api_get_path(SYMFONY_SYS_PATH).'.env';
@@ -143,8 +142,8 @@ putenv('DATABASE_PORT=');
 putenv('DATABASE_NAME=');
 putenv('DATABASE_USER=');
 putenv('DATABASE_PASSWORD=');
-putenv('APP_ENV=dev');
-putenv('APP_DEBUG=1');
+putenv('APP_ENV=prod');
+putenv('APP_DEBUG=0');
 
 session_start();
 
@@ -737,6 +736,10 @@ if (isset($_POST['step2'])) {
         $stepData['dbDriverForm'] = InstallerDatabase::POSTGRESQL;
     }
 } elseif (isset($_POST['step6'])) {
+    if ('update' !== $installType && in_array(false, array_column(installerPathChecks(api_get_path(SYMFONY_SYS_PATH)), 'status'), true)) {
+        http_response_code(503);
+        exit('Installation prerequisites changed. Review the filesystem checks in step 2.');
+    }
     // STEP 6: PostgreSQL installation
     $current_step = 7;
 
@@ -789,7 +792,8 @@ if (isset($_POST['step2'])) {
             }
         } catch (\Throwable $e) {
             error_log('ERROR during PostgreSQL database preparation: '.$e->getMessage());
-            $result = 1;
+            http_response_code(500);
+            exit('PostgreSQL preparation failed. Check the server log and the target database.');
         }
 
         if (empty($result)) {
@@ -837,8 +841,8 @@ if (isset($_POST['step2'])) {
             }
 
             error_log('Load kernel with PostgreSQL-only configuration');
-            $installerAppEnv = (string) ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'dev');
-            $kernel = new Kernel($installerAppEnv, true);
+            $installerAppEnv = (string) ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'prod');
+            $kernel = new Kernel($installerAppEnv, false);
             $application = new Application($kernel);
 
             error_log('Create PostgreSQL schema from Doctrine mappings');
@@ -925,6 +929,8 @@ if (isset($_POST['step2'])) {
                 error_log('PostgreSQL installation finished');
             } else {
                 error_log('ERROR during PostgreSQL installation.');
+                http_response_code(500);
+                exit('Installation failed. Review the server log before attempting recovery.');
             }
         }
     }

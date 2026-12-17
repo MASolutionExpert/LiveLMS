@@ -34,6 +34,16 @@ final class InstallerDatabaseSystemsTest extends KernelTestCase
         self::assertSame('fa_IR', detectBrowserLanguage($request));
     }
 
+    public function testMissingInstallerPathsAreReportedWithoutCreatingFiles(): void
+    {
+        $root = sys_get_temp_dir().'/livelms-'.bin2hex(random_bytes(8)).'/';
+        $checks = array_column(installerPathChecks($root), 'status', 'item');
+        foreach (['.env', 'var/cache', 'var/log', 'var/upload', 'config/jwt', 'config/plugin.yaml'] as $path) {
+            self::assertFalse($checks[$root.$path]);
+        }
+        self::assertDirectoryDoesNotExist($root);
+    }
+
     protected function setUp(): void
     {
         self::bootKernel();

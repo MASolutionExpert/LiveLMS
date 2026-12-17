@@ -20,6 +20,8 @@ use LiveLMS\CoreBundle\Traits\Repository\RepositoryQueryBuilderTrait;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
+use const JSON_THROW_ON_ERROR;
+
 /**
  * @extends ServiceEntityRepository<SysAnnouncement>
  */
@@ -160,12 +162,11 @@ class SysAnnouncementRepository extends ServiceEntityRepository
     {
         $qb = $this->getOrCreateQueryBuilder($qb);
 
-        $conditions[] = $qb->expr()->like('s.roles', $qb->expr()->literal('%ROLE_ANONYMOUS%'));
-
-        if (!empty($roles)) {
-            foreach ($roles as $role) {
-                $conditions[] = $qb->expr()->like('s.roles', $qb->expr()->literal('%'.$role.'%'));
-            }
+        $conditions = [];
+        foreach (array_unique(['ROLE_ANONYMOUS', ...$roles]) as $index => $role) {
+            $parameter = 'announcementRole'.$index;
+            $conditions[] = 'LOCATE(:'.$parameter.', JSONB_TEXT(s.roles)) > 0';
+            $qb->setParameter($parameter, json_encode($role, JSON_THROW_ON_ERROR));
         }
 
         $orX = $qb->expr()->orX();

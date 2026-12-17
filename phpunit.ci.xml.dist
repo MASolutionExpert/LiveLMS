@@ -62,6 +62,7 @@
       <file>tests/CoreBundle/Controller/Admin/SystemStatusFrankenphpMetricsTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>
+      <file>tests/CoreBundle/Installer/MigrationHistoryRecorderTest.php</file>
       <file>tests/CoreBundle/EventSubscriber/InstallDbGuardSubscriberTest.php</file>
       <file>tests/CoreBundle/Legacy/InstallerDatabaseSystemsTest.php</file>
       <file>tests/CoreBundle/EventListener/CsrfProtectionListenerFunctionalTest.php</file>
