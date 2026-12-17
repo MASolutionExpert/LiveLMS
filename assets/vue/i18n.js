@@ -220,6 +220,7 @@ export async function setLocale(code) {
   i18n.global.locale.value = target.resolved // switch to an existing bundle
 
   if (typeof document !== "undefined") {
+    document.documentElement.lang = target.resolved.replaceAll("_", "-")
     document.documentElement.dataset.lang = target.resolved
     document.documentElement.dir = findTextDirection(target.resolved)
   }

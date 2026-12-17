@@ -1086,6 +1086,10 @@ $installationTextDirection = in_array($installationLanguage, LanguageHelper::get
 <body class="flex min-h-screen p-2 md:px-16 md:py-8 xl:px-32 xl:py-16 bg-gradient-to-br from-primary to-primary-gradient">
 <div id="app" class="m-auto"></div>
 <script>
+  // The shared Vue locale switcher reads direction from the language registry.
+  window.languages = <?php echo json_encode(LanguageHelper::getRtlIsocodes(), JSON_HEX_TAG) ?>.map(
+    isocode => ({ isocode, direction: 'rtl' })
+  );
   var installerData = <?php echo json_encode($installerData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
 <script type="text/javascript" src="<?php echo getEncoreAssetFromManifest('public/build/runtime.js'); ?>"></script>

@@ -15,12 +15,24 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Framework\Container;
 use ReflectionClass;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpFoundation\Request;
 
 /** The legacy installer entry points are pinned to PostgreSQL only. */
 final class InstallerDatabaseSystemsTest extends KernelTestCase
 {
     private ?object $previousManager = null;
     private ?object $previousConnection = null;
+
+    public function testInstallerChoosesBestSupportedLanguage(): void
+    {
+        $request = new Request();
+        $request->headers->set('Accept-Language', 'zh-TW');
+        self::assertSame('zh_TW', detectBrowserLanguage($request));
+
+        $request = new Request();
+        $request->headers->set('Accept-Language', 'xx,fa-IR;q=0.9');
+        self::assertSame('fa_IR', detectBrowserLanguage($request));
+    }
 
     protected function setUp(): void
     {

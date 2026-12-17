@@ -65,3 +65,21 @@ table.requirements-list {
     @apply text-center;
   }
 }
+
+[dir="rtl"] {
+  .install-step-container,
+  .install-steps__step,
+  .install-step .p-select-label {
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .install-step .p-floatlabel > label {
+    left: auto;
+    right: 0.75rem;
+  }
+
+  .install-step button[name="step1"] .p-button-icon {
+    transform: scaleX(-1);
+  }
+}

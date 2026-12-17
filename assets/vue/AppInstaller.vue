@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-3 gap-4 rounded-lg bg-white p-6 mb-4">
+  <div class="grid grid-cols-3 gap-4 rounded-lg bg-white p-3 sm:p-6 text-start mb-4">
     <aside class="install-steps col-span-3 md:col-span-1">
       <a
         class="logo-install"
@@ -41,7 +41,7 @@
       </div>
     </aside>
 
-    <main class="install-step-container col-span-3 md:col-span-2 row-span-2">
+    <main class="install-step-container min-w-0 col-span-3 md:col-span-2 row-span-2">
       <h1
         v-if="'new' === installerData.installType"
         v-text="t('New installation')"

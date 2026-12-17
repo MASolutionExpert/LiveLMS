@@ -2287,15 +2287,17 @@ function detectBrowserLanguage(Request $request): string
 
     $systemAvailableLanguages = array_column(LanguageFixtures::getLanguages(), 'isocode', 'english_name');
 
-    $preferredLanguages = $request->getPreferredLanguage();
+    $locales = array_change_key_case(array_flip($systemAvailableLanguages), CASE_LOWER);
+    foreach ($request->getLanguages() as $preferred) {
+        $locale = strtolower(str_replace('-', '_', $preferred));
+        if (isset($locales[$locale])) {
+            return $systemAvailableLanguages[$locales[$locale]];
+        }
 
-    $clientLanguage = strtolower(str_replace('_', '-', $preferredLanguages ?? ''));
-
-    foreach ($language_index as $code => $language) {
-        if (str_starts_with($clientLanguage, $code)) {
-            if (!empty($systemAvailableLanguages[$language])) {
-                return $systemAvailableLanguages[$language];
-            }
+        $base = explode('_', $locale, 2)[0];
+        $language = $language_index[$base] ?? null;
+        if (isset($systemAvailableLanguages[$language])) {
+            return $systemAvailableLanguages[$language];
         }
     }
 

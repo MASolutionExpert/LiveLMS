@@ -57,6 +57,16 @@ jobs:
           test -s public/build/manifest.json
           test -s public/build/entrypoints.json
           node -e 'const fs = require("node:fs"); const manifest = JSON.parse(fs.readFileSync("public/build/manifest.json", "utf8")); const count = Object.keys(manifest).length; if (count < 100) { console.error(`Unexpectedly small asset manifest: ${count}`); process.exit(1); } console.log(`Manifest entries: ${count}`);'
+          node <<'NODE'
+          const fs = require('node:fs')
+          const manifest = require('./public/build/manifest.json')
+          for (const asset of ['runtime.js', 'vue_installer.js', 'app.css', 'vue.css']) {
+            const url = manifest['public/build/' + asset]
+            if (!url?.startsWith('/build/')) throw new Error('Missing installer asset: ' + asset)
+            const file = fs.statSync('public' + url)
+            if (!file.isFile() || !file.size) throw new Error('Invalid installer asset: ' + url)
+          }
+          NODE
           du -sh public/build
 
       - name: Upload production assets
