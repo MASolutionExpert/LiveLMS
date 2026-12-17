@@ -7060,21 +7060,21 @@
             "dist": {
                 "type": "path",
                 "url": "packages/settings-bundle",
-                "reference": "dbc469482f73a52baa099ee4c49f82fea5c95310"
+                "reference": "9e44ff4a8cc73a1d108eed981e3fea85cc14ba9b"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^1.0|^2.0",
                 "doctrine/orm": "~2.5|^3.0",
                 "php": "^7.4 || ^8.0",
-                "symfony/config": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/dependency-injection": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/event-dispatcher": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/form": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/framework-bundle": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/options-resolver": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/twig-bridge": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/validator": "^4.0|^5.0|^6.0|^7.0",
-                "symfony/yaml": "^4.0|^5.0|^6.0|^7.0"
+                "symfony/config": "7.4.*",
+                "symfony/dependency-injection": "7.4.*",
+                "symfony/event-dispatcher": "7.4.*",
+                "symfony/form": "7.4.*",
+                "symfony/framework-bundle": "7.4.*",
+                "symfony/options-resolver": "7.4.*",
+                "symfony/twig-bridge": "7.4.*",
+                "symfony/validator": "7.4.*",
+                "symfony/yaml": "7.4.*"
             },
             "require-dev": {
                 "phpspec/phpspec": "^7.0",
@@ -25107,5 +25107,5 @@
     "platform-overrides": {
         "php": "8.5.13"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

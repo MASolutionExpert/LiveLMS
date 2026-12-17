@@ -43,3 +43,10 @@ Run `composer audit --locked` after dependency changes. A high-severity Guzzle a
 ## Frontend dependency compatibility holds
 
 Do not automatically update `webpack` beyond the current locked 5.111.1 until the installed Symfony Webpack Encore copy-files-loader no longer imports the removed `webpack/lib/dependencies/LoaderDependency` path. Likewise, keep `@babel/preset-env` and `@maxgraph/core` on their current locked versions until their grouped updates pass the production build and compatibility review. Do not bypass Yarn's package-quarantine errors: treat quarantined releases as a supply-chain hold and wait for registry clearance or investigate through the package's official security channel.
+
+
+### Current transitive security holds
+
+- `css-what` remains on 6.x/7.x through `css-select` 4.x/6.x, including the CommonJS consumers used by the build toolchain. The patched `css-what` 8.1.0 is ESM-only and is not a safe blind override for those consumers. The current paths are build/tooling dependencies (`svgo` and `renderkid`), not application-facing selector endpoints. Do not force the major upgrade until upstream consumers provide a compatible release; track the advisory at <https://github.com/fb55/css-what/security/advisories/GHSA-4x64-245j-54h4> and re-evaluate on each dependency refresh.
+- `postcss-selector-parser` 6.0.10 is pinned exactly by `@tailwindcss/typography` 0.5.20. A Yarn resolution upgrades that exact transitive descriptor to 6.1.6 (same major) while preserving the package's API line. Keep the resolution and verify the production asset build after lockfile regeneration.
+- Do not dismiss open Dependabot alerts merely because a local package audit is clean. Reconcile each alert with the exact current lockfile entry and only close stale alerts after GitHub has re-evaluated the pushed lockfile.
