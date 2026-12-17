@@ -1,5 +1,7 @@
 # Testing
 
+Read [`AGENTS.md`](../AGENTS.md) and [`OPERATIONS.md`](OPERATIONS.md) before running tests. All database-dependent tests must use an isolated PostgreSQL test database; never infer safety from `APP_ENV` alone.
+
 ## CI regression suite
 
 The GitHub Actions backend workflow runs the PostgreSQL-native regression suite:
@@ -13,3 +15,9 @@ It covers the current database/Doctrine baseline, installer safety, authorizatio
 ## Full inherited suite
 
 The unfiltered inherited suite remains available with `vendor/bin/phpunit --no-coverage`. It currently contains thousands of legacy cases outside the CI regression gate. Those cases are being ported to the PostgreSQL-native schema and current Symfony/Doctrine APIs incrementally; expand the CI suite as each area is characterized and passes independently.
+
+## Clean-checkout prerequisites
+
+The Symfony translator is configured to read both `translations/` and `var/translations/`. The latter is a runtime directory and must exist before Composer auto-scripts run. It is retained in source control with `var/translations/.gitkeep`, and CI also creates it explicitly before `composer install`. If a clean-checkout Composer install fails on this path, fix the directory/bootstrap contract rather than disabling Composer scripts.
+
+The production asset workflow uses the repository-pinned Yarn 4.19.0 binary and `yarn.lock`. The jqGrid frontend entry imports `free-jqgrid/css/ui.jqgrid.css`, which is the stylesheet shipped by the locked `free-jqgrid` package; do not reintroduce a Bootstrap-specific filename unless the selected package actually contains it and the resulting UI is verified.

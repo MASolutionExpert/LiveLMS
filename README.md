@@ -15,7 +15,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.5-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4-000000.svg?logo=symfony&logoColor=white)](https://symfony.com/)
 
-[Overview](#overview) · [Capabilities](#platform-capabilities) · [Technology](#technology) · [Development](#development) · [Testing](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
+[Overview](#overview) · [Capabilities](#platform-capabilities) · [Technology](#technology) · [Development](#development) · [Testing](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Product requirements](docs/PRODUCT_REQUIREMENTS.md) · [Agent onboarding](docs/AGENT_ONBOARDING.md) · [Operations](docs/OPERATIONS.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -25,7 +25,7 @@
 
 LiveLMS is an actively evolving learning management platform designed to support structured online education and training. Its long-term direction is a secure, modular, API-oriented system with a PostgreSQL-native data layer, a modern web interface, and maintainable deployment and upgrade workflows.
 
-The project is developed as an independent product. Its architecture, product roadmap, documentation, release process, and future features are governed in this repository.
+The project is developed as an independent, single-organization product. Its architecture, product requirements, documentation, release process, and future features are governed in this repository. Read [Agent onboarding](docs/AGENT_ONBOARDING.md) for a concise engineering handoff and [Product requirements](docs/PRODUCT_REQUIREMENTS.md) for the intended workflows and acceptance criteria.
 
 > **Development status:** LiveLMS is under active development. The current repository is a working engineering baseline, not a declaration that every subsystem has reached production readiness. Features, installation procedures, and operational guarantees are being reviewed and modernized incrementally.
 

@@ -122,5 +122,7 @@ yarn-error.log
 !/var/cache/.gitkeep
 !/var/log/
 !/var/log/.gitkeep
+!/var/translations/
+!/var/translations/.gitkeep
 !/var/upload/
 !/var/upload/.gitkeep
