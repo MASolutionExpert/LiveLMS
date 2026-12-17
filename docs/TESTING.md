@@ -38,3 +38,8 @@ The CI regression suite characterizes legacy behavior against the two installer 
 The application baseline is Symfony 7.4, including transitive Symfony components. Keep components such as error-handler, filesystem, finder, process, routing, type-info, and var-exporter on 7.4; do not accept a dependency-group resolution that mixes Symfony 8 components into this application. The current `symfony/mcp-bundle` 0.12 configuration is not compatible with the 0.15 clients/servers schema and is intentionally excluded from automatic updates until a dedicated migration is implemented.
 
 Run `composer audit --locked` after dependency changes. A high-severity Guzzle advisory affecting versions below 7.19.1 was resolved by locking the direct dependency to `^7.19.1`; the current audit result must remain clean.
+
+
+## Frontend dependency compatibility holds
+
+Do not automatically update `webpack` beyond the current locked 5.111.1 until the installed Symfony Webpack Encore copy-files-loader no longer imports the removed `webpack/lib/dependencies/LoaderDependency` path. Likewise, keep `@babel/preset-env` and `@maxgraph/core` on their current locked versions until their grouped updates pass the production build and compatibility review. Do not bypass Yarn's package-quarantine errors: treat quarantined releases as a supply-chain hold and wait for registry clearance or investigate through the package's official security channel.

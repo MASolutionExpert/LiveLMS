@@ -43,3 +43,5 @@ updates:
       - dependency-name: "@babel/preset-env"
       # 0.x minor updates may change maxGraph APIs/behavior; review them deliberately.
       - dependency-name: "@maxgraph/core"
+      # Current Symfony Encore copy-files-loader is incompatible with webpack 5.113.0.
+      - dependency-name: "webpack"

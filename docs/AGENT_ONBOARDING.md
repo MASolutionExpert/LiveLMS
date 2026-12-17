@@ -64,7 +64,7 @@ The modernization work has included:
 - TinyMCE 8 migration and selected frontend dependency updates;
 - Composer/Yarn lockfile validation and dependency security checks;
 - installer endpoint smoke test and schema safety checks;
-- backend test run previously reported as 629 tests / 3,505 assertions passing on the development host;
+- last fully green mainline backend CI checkpoint (commit `7a65b1bb`): 629 tests / 3,507 assertions passing; rerun against the current HEAD before release;
 - GitHub workflow definitions for backend CI and production asset build;
 - clean-checkout test inputs: tracked installer demo-course archives, plus explicit creation of Twig/translation runtime directories;
 - installer database tests use the configured isolated test connection so they work with both local Unix sockets and GitHub Actions TCP services;
