@@ -32,7 +32,7 @@
     "@maxgraph/core": "^0.15.1",
     "@tinymce/tinymce-vue": "^6.3.0",
     "@types/lodash": "^4.17.27",
-    "@uppy/audio": "^2.2.2",
+    "@uppy/audio": "^4.0.2",
     "@uppy/core": "^4.5.3",
     "@uppy/dashboard": "^4.4.3",
     "@uppy/drag-drop": "^4.2.2",

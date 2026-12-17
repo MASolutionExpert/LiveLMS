@@ -3140,6 +3140,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@uppy/audio@npm:^4.0.2":
+  version: 4.0.2
+  resolution: "@uppy/audio@npm:4.0.2"
+  dependencies:
+    preact: "npm:^10.29.2"
+  peerDependencies:
+    "@uppy/core": ^6.3.0
+  checksum: 10c0/ace042702af101ea0247ac2602e84521dfc31a4a34f47875bf02401361afaa6c280e726b96643ee4f335f9b2e7d92ef15089c1799f202075fb87f0a637ad6f5c
+  languageName: node
+  linkType: hard
+
 "@uppy/box@npm:^3.3.2":
   version: 3.3.2
   resolution: "@uppy/box@npm:3.3.2"
@@ -7914,7 +7925,7 @@ __metadata:
     "@types/leaflet": "npm:^1.9.22"
     "@types/lodash": "npm:^4.17.27"
     "@types/qs": "npm:^6.15.1"
-    "@uppy/audio": "npm:^2.2.2"
+    "@uppy/audio": "npm:^4.0.2"
     "@uppy/core": "npm:^4.5.3"
     "@uppy/dashboard": "npm:^4.4.3"
     "@uppy/drag-drop": "npm:^4.2.2"
@@ -9781,6 +9792,18 @@ __metadata:
     picocolors: "npm:^1.1.1"
     source-map-js: "npm:^1.2.2"
   checksum: 10c0/5fa6cad84e277c2ced965dc7e8e7c0b8d7e5b76a6835591b57a43fde46e671d0c8428d365e9141c080abaae5441d495ed77ffd7472c5bd41d6c2154bd03c01d7
+  languageName: node
+  linkType: hard
+
+"preact@npm:^10.29.2":
+  version: 10.29.8
+  resolution: "preact@npm:10.29.8"
+  peerDependencies:
+    preact-render-to-string: ">=5"
+  peerDependenciesMeta:
+    preact-render-to-string:
+      optional: true
+  checksum: 10c0/505460352139e0ce5b9c971b69d8d9f3b73ea0f316e3ff1c0b3db9a1abe206c9dff6ba385eb796253c38fcc08b5ade70cd8da3d9d6c9e9aec1a2fd59348253ae
   languageName: node
   linkType: hard
 
