@@ -2,25 +2,10 @@ LiveLMS - elearning and course management software
 
 Copyright (c) 2009-2026 Mohammadreza Alborzi 
 Copyright (c) 2009-2026 BeezNest Latino SAC, Peru
-Copyright (c) 2016-2026 NoSoloRed SL, Spain
-Copyright (c) 2016-2026 Contidos Dixitais, Spain
-Copyright (c) 2021-2026 Bâtisseurs Numériques, France
 Copyright (c) 2010-2026 Université de Grenoble, France
-Copyright (c) 2011-2012 CBlue SPRL, Belgium
-Copyright (c) 2012 Université de Genève, Switzerland
-Copyright (c) 2004-2012 Juan Carlos Raña (independent), Spain
-Copyright (c) 2004-2009 Dokeos SPRL, Belgium
-Copyright (c) 2003-2008 Vrije Universiteit Brussel (VUB)
-Copyright (c) 2004-2008 Hoogeschool Gent (HoGent)
-Copyright (c) 2003-2007 Ghent University (UGent)
-Copyright (c) 2001-2004 Universite catholique de Louvain (UCL)
 
-For a full list of contributors detaining copyrights over parts of
-the LiveLMS software, see "documentation/credits.html" and the 
-history of contributions to the project in our issues and PRs lists.
-The full license can be read in "documentation/license.html".
 
-This program is free software: you can redistribute it and/or modify
+This program is opensource software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
