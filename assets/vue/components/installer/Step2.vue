@@ -167,7 +167,7 @@
       <table class="requirements-list">
         <tbody>
           <tr
-            v-for="({ item, status }, i) in installerData.stepData.pathPermissions"
+            v-for="({ item, status, reason }, i) in installerData.stepData.pathPermissions"
             :key="i"
           >
             <td class="break-words"><bdi v-text="item" /></td>
@@ -179,7 +179,7 @@
               />
               <BaseTag
                 v-else-if="false === status"
-                :label="t('Missing or inaccessible')"
+                :label="t(reason || 'Missing or inaccessible')"
                 type="danger"
               />
               <BaseTag

@@ -7,6 +7,8 @@ use LiveLMS\CoreBundle\Entity\AccessUrl;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Entity\UserAuthSource;
 use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Installer\InstallerLocaleResolver;
+use LiveLMS\CoreBundle\Installer\InstallerEnvironment;
 use LiveLMS\CoreBundle\Installer\InstallerDatabase;
 use LiveLMS\CoreBundle\Installer\InstallerGate;
 use LiveLMS\CoreBundle\Installer\InstallerState;
@@ -1375,24 +1377,9 @@ function installSettings(
     installProfileSettings($installationProfile);
 }
 
-/**
- * @param string $distFile
- * @param string $envFile
- * @param array  $params
- */
 function escapeInstallerEnvValue(mixed $value): string
 {
-    $value = (string) $value;
-
-    if (str_contains($value, "\n") || str_contains($value, "\r")) {
-        throw new \InvalidArgumentException('Installer .env values cannot contain line breaks.');
-    }
-
-    // .env.dist wraps values in single quotes, and Dotenv has no backslash
-    // escape inside them. Emit the POSIX '\'' idiom so a quote cannot end the
-    // value and let a trailing $(...) run as a shell command.
-    // Example: x'$(id) -> x'\''$(id) -> KEY='x'\''$(id)' (literal, not executed).
-    return str_replace("'", "'\\''", $value);
+    return (new InstallerEnvironment())->escapeValue($value);
 }
 
 /**
@@ -1402,65 +1389,12 @@ function escapeInstallerEnvValue(mixed $value): string
  */
 function clearInstallerDatabaseOverrides(string $envFile): void
 {
-    $localFile = dirname($envFile).'/.env.local';
-    if (!is_file($localFile)) {
-        return;
-    }
-
-    $contents = file_get_contents($localFile);
-    if (false === $contents) {
-        throw new \RuntimeException('Could not read '.$localFile.' to synchronize installer database settings.');
-    }
-
-    $original = $contents;
-    $contents = preg_replace('/^DATABASE_(?:HOST|PORT|NAME|USER|PASSWORD|SERVER_VERSION)=.*(?:\r?\n|$)/m', '', $contents);
-    if ($original !== $contents && false === file_put_contents($localFile, $contents)) {
-        throw new \RuntimeException('Could not update '.$localFile.' to synchronize installer database settings.');
-    }
+    (new InstallerEnvironment())->clearDatabaseOverrides($envFile);
 }
 
 function updateEnvFile($distFile, $envFile, $params)
 {
-    $requirements = [
-        'DATABASE_HOST',
-        'DATABASE_PORT',
-        'DATABASE_NAME',
-        'DATABASE_USER',
-        'DATABASE_PASSWORD',
-        'APP_INSTALLED',
-        'APP_ENCRYPT_METHOD',
-        'APP_SECRET',
-        'DB_MANAGER_ENABLED',
-        'SOFTWARE_NAME',
-        'SOFTWARE_URL',
-        'DENY_DELETE_USERS',
-        'HOSTING_TOTAL_SIZE_LIMIT',
-        'THEME_FALLBACK',
-        'PACKAGER',
-        'DEFAULT_TEMPLATE',
-        'ADMIN_LIVELMS_ANNOUNCEMENTS_DISABLE',
-    ];
-
-    foreach ($requirements as $requirement) {
-        if (!isset($params['{{'.$requirement.'}}'])) {
-            throw new \Exception("The parameter $requirement is needed in order to edit the .env file");
-        }
-    }
-
-    $escapedParams = [];
-    foreach ($params as $key => $value) {
-        $escapedParams[$key] = escapeInstallerEnvValue($value);
-    }
-
-    $contents = file_get_contents($distFile);
-    if (false === $contents || '' === $contents) {
-        throw new RuntimeException('Missing installer environment template.');
-    }
-    $contents = str_replace(array_keys($escapedParams), array_values($escapedParams), $contents);
-    if (strlen($contents) !== file_put_contents($envFile, $contents, LOCK_EX)) {
-        throw new RuntimeException('Could not write installer environment.');
-    }
-    error_log("File env saved here: $envFile");
+    (new InstallerEnvironment())->writeFromTemplate($distFile, $envFile, $params);
 }
 
 /**
@@ -1471,24 +1405,7 @@ function updateEnvFile($distFile, $envFile, $params)
  */
 function setEnvDatabaseServerVersion(string $envFile, string $version): void
 {
-    $line = "DATABASE_SERVER_VERSION='".escapeInstallerEnvValue($version)."'";
-
-    $contents = file_get_contents($envFile);
-    if (false === $contents) {
-        throw new \Exception("Could not read $envFile to pin DATABASE_SERVER_VERSION");
-    }
-
-    if (preg_match('/^DATABASE_SERVER_VERSION=.*$/m', $contents)) {
-        $original = $contents;
-    $contents = preg_replace('/^DATABASE_SERVER_VERSION=.*$/m', $line, $contents);
-    } else {
-        $contents = preg_replace('/^(DATABASE_PASSWORD=.*)$/m', "$1\n".$line, $contents, 1);
-    }
-
-    if (strlen($contents) !== file_put_contents($envFile, $contents, LOCK_EX)) {
-        throw new RuntimeException('Could not write installer environment.');
-    }
-    error_log("Pinned DATABASE_SERVER_VERSION=$version in $envFile");
+    (new InstallerEnvironment())->pinServerVersion($envFile, $version);
 }
 
 function installTools($container, $manager, $upgrade = false)
@@ -1799,34 +1716,7 @@ function generateRandomToken()
 /** Check the specific installer targets without creating files or changing permissions. */
 function installerPathChecks(string $root): array
 {
-    $checks = [];
-    foreach (['var/cache', 'var/log', 'var/upload', '.env'] as $path) {
-        $target = $root.$path;
-        $exists = '.env' === $path ? is_file($target) : is_dir($target) && is_executable($target);
-        $checks[] = ['item' => $target, 'status' => $exists && is_readable($target) && is_writable($target)];
-    }
-
-    foreach (['authentication', 'settings_overrides', 'plugin'] as $name) {
-        $file = $root.'config/'.$name.'.yaml';
-        if (!is_file($file) || !is_readable($file)) {
-            $checks[] = ['item' => $file, 'status' => false];
-        }
-    }
-
-    $local = $root.'.env.local';
-    if (is_file($local)) {
-        $contents = is_readable($local) ? file_get_contents($local) : false;
-        if (false === $contents || (preg_match('/^DATABASE_(?:HOST|PORT|NAME|USER|PASSWORD|SERVER_VERSION)=/m', $contents) && !is_writable($local))) {
-            $checks[] = ['item' => $local, 'status' => false];
-        }
-    }
-
-    $jwt = $root.'config/jwt';
-    if (!is_readable($jwt.'/private.pem') || !is_readable($jwt.'/public.pem')) {
-        $checks[] = ['item' => $jwt, 'status' => is_dir($jwt) && is_writable($jwt) && is_executable($jwt)];
-    }
-
-    return $checks;
+    return (new InstallerEnvironment())->checks($root);
 }
 
 /**
@@ -2178,78 +2068,5 @@ function createExtraConfigFile(): void {
 
 function detectBrowserLanguage(Request $request): string
 {
-    static $language_index = [
-        'ar' => 'arabic',
-        'ast' => 'asturian',
-        'bg' => 'bulgarian',
-        'bs' => 'bosnian',
-        'ca' => 'catalan',
-        'zh' => 'simpl_chinese',
-        'zh-tw' => 'trad_chinese',
-        'cs' => 'czech',
-        'da' => 'danish',
-        'prs' => 'dari',
-        'de' => 'german',
-        'el' => 'greek',
-        'en' => 'english',
-        'es' => 'spanish',
-        'eo' => 'esperanto',
-        'eu' => 'basque',
-        'fa' => 'persian',
-        'fr' => 'french',
-        'fur' => 'friulian',
-        'gl' => 'galician',
-        'ka' => 'georgian',
-        'hr' => 'croatian',
-        'he' => 'hebrew',
-        'hi' => 'hindi',
-        'id' => 'indonesian',
-        'it' => 'italian',
-        'ko' => 'korean',
-        'lv' => 'latvian',
-        'lt' => 'lithuanian',
-        'mk' => 'macedonian',
-        'hu' => 'hungarian',
-        'ms' => 'malay',
-        'nl' => 'dutch',
-        'ja' => 'japanese',
-        'no' => 'norwegian',
-        'oc' => 'occitan',
-        'ps' => 'pashto',
-        'pl' => 'polish',
-        'pt' => 'portuguese',
-        'pt-br' => 'brazilian',
-        'ro' => 'romanian',
-        'qu' => 'quechua_cusco',
-        'ru' => 'russian',
-        'sk' => 'slovak',
-        'sl' => 'slovenian',
-        'sr' => 'serbian',
-        'fi' => 'finnish',
-        'sv' => 'swedish',
-        'th' => 'thai',
-        'tr' => 'turkish',
-        'uk' => 'ukrainian',
-        'vi' => 'vietnamese',
-        'sw' => 'swahili',
-        'yo' => 'yoruba',
-    ];
-
-    $systemAvailableLanguages = array_column(LanguageFixtures::getLanguages(), 'isocode', 'english_name');
-
-    $locales = array_change_key_case(array_flip($systemAvailableLanguages), CASE_LOWER);
-    foreach ($request->getLanguages() as $preferred) {
-        $locale = strtolower(str_replace('-', '_', $preferred));
-        if (isset($locales[$locale])) {
-            return $systemAvailableLanguages[$locales[$locale]];
-        }
-
-        $base = explode('_', $locale, 2)[0];
-        $language = $language_index[$base] ?? null;
-        if (null !== $language && isset($systemAvailableLanguages[$language])) {
-            return $systemAvailableLanguages[$language];
-        }
-    }
-
-    return 'en_US';
+    return (new InstallerLocaleResolver())->resolve($request);
 }

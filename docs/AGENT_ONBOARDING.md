@@ -4,6 +4,8 @@ This page is the fastest route for a new engineering agent to understand the rep
 
 ## 1. Read first
 
+Resume from the [modernization roadmap](MODERNIZATION_ROADMAP.md) before selecting a phase.
+
 1. `AGENTS.md` — mandatory rules and non-negotiable constraints.
 2. `docs/PRODUCT_REQUIREMENTS.md` — what product is being built and target workflows.
 3. `docs/ARCHITECTURE.md` — current architecture and modernization plan.

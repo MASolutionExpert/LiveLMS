@@ -24,7 +24,15 @@
   <div class="eyebrow">LiveLMS · Documentation</div>
   <h1>Installation guide</h1>
   <p>LiveLMS is a PostgreSQL-first learning management platform. The project is currently in active development and its production installer and upgrade workflow are being modernized.</p>
-  <div class="status"><strong>Development status</strong><br>There is not yet a supported production installation procedure. Do not use legacy installation instructions or MySQL/MariaDB setup guides for LiveLMS.</div>
+  <div class="status"><strong>First installation</strong><br>Use an empty PostgreSQL database and a private HTTPS endpoint. Follow the <a href="https://github.com/MASolutionExpert/LiveLMS/blob/main/docs/INSTALLATION.md">deployment guide</a> for the release you are installing. Validate on staging before production.</div>
+  <h2>Step 2 · File access</h2>
+  <p>Checks run as the web server account. A missing file and a read-only file require different actions.</p>
+  <ul>
+    <li>Prepare <code>var/cache</code>, <code>var/log</code> and <code>var/upload</code> for runtime writes. Keep configuration templates readable.</li>
+    <li>Prepare a dedicated <code>.env</code> for installation. Review database overrides in <code>.env.local</code> privately with the deployment owner. Unrelated settings can remain read-only.</li>
+    <li>Provide a readable JWT key pair or a private writable key directory for initial generation. Revoke temporary write access after setup.</li>
+  </ul>
+  <p lang="fa" dir="rtl">اگر «مجوز نوشتن لازم است» می‌بینید، فایل موجود است. مسئول سرور باید در محیط نصب خصوصی دسترسی موقت را فقط برای مسیر اعلام‌شده فراهم کند. دسترسی عمومی به پوشهٔ پروژه ندهید.</p>
   <h2>Validated development stack</h2>
   <ul>
     <li>PHP 8.5 with the extensions declared in <code>composer.json</code></li>

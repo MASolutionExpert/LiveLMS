@@ -94,3 +94,9 @@ sudo -u www-data php bin/console doctrine:migrations:status --env=prod --no-debu
 ```
 
 Verify the baseline, forward migration status, administrator login, dashboard, news, Persian layout, file storage and mail delivery. Review sample courses, accounts and registration settings. Deny HTTP access to /main/install/ after setup. Back up the database, environment, keys and uploads together and rehearse restoring them on an isolated host. If setup fails, isolate the site and review Apache and PostgreSQL logs. Restore a verified snapshot or provision another fresh staging database. Never clear a database to bypass the installer checks.
+
+### Diagnosing step 2
+
+The installer evaluates access as the Apache worker. Missing paths require provisioning. Read, write and directory traversal failures are reported separately. An existing .env.local containing database overrides needs operator review because it can override wizard settings. Keep the public development endpoint read-only for environment files. Use the private setup procedure above for first installation. Xapian is optional.
+
+InstallerLocaleResolver and InstallerEnvironment run before the application kernel boots. The functions in public/main/install/install.lib.php preserve existing caller signatures. Test changes with InstallerBehaviorTest, including weighted language fallback, literal placeholder values and preservation of unrelated local settings.

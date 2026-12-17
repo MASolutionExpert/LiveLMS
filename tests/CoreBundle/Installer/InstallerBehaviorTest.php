@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace LiveLMS\Tests\CoreBundle\Installer;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
@@ -79,5 +80,44 @@ final class InstallerBehaviorTest extends TestCase
         } finally {
             $fs->remove($root);
         }
+    }
+
+    public function testTemplateSubstitutionDoesNotRewriteUserInput(): void
+    {
+        $fs = new Filesystem();
+        $root = sys_get_temp_dir().'/livelms-env-'.bin2hex(random_bytes(12)).'/';
+
+        try {
+            $fs->mkdir($root, 0700);
+            $template = \dirname(__DIR__, 3).'/.env.dist';
+            preg_match_all('/\{\{[A-Z0-9_]+\}\}/', file_get_contents($template), $matches);
+            $params = array_fill_keys($matches[0], 'example');
+            $params['{{DATABASE_HOST}}'] = 'host-{{DATABASE_PORT}}';
+            $params['{{DATABASE_PORT}}'] = '55439';
+            updateEnvFile($template, $root.'.env', $params);
+            self::assertStringContainsString('host-{{DATABASE_PORT}}', file_get_contents($root.'.env'));
+            setEnvDatabaseServerVersion($root.'.env', '18');
+            setEnvDatabaseServerVersion($root.'.env', '18');
+            self::assertSame(1, substr_count(file_get_contents($root.'.env'), "DATABASE_SERVER_VERSION='18'"));
+            $before = file_get_contents($root.'.env');
+            unset($params['{{SCIM_TOKEN}}']);
+
+            try {
+                updateEnvFile($template, $root.'.env', $params);
+                self::fail('Incomplete configuration was accepted.');
+            } catch (InvalidArgumentException) {
+                self::assertSame($before, file_get_contents($root.'.env'));
+            }
+        } finally {
+            $fs->remove($root);
+        }
+    }
+
+    public function testMissingEnvironmentHasAnExplicitDiagnostic(): void
+    {
+        $root = sys_get_temp_dir().'/livelms-absent-'.bin2hex(random_bytes(12));
+        $checks = array_column(installerPathChecks($root), null, 'item');
+        self::assertSame('Missing path', $checks[$root.'/.env']['reason']);
+        self::assertDirectoryDoesNotExist($root);
     }
 }

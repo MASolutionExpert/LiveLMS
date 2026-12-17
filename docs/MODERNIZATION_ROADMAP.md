@@ -1,0 +1,23 @@
+# LiveLMS modernization roadmap
+
+Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts locale negotiation and environment management behind the existing wizard entry points. Confirm the latest test report before starting 2.2 with owner approval.
+
+1. Architecture inventory and behavioral baseline. Completed for the initial scope. See [inventory](LEGACY_INVENTORY.md) and [contracts](BEHAVIOR_BASELINE.md). Unverified scenarios remain explicit.
+2. Backend modernization
+   - 2.1 Installer and configuration management
+   - 2.2 Authentication, users and sessions
+   - 2.3 Roles and permissions
+   - 2.4 Courses and enrollment
+   - 2.5 Assessments and grading
+   - 2.6 Learning paths
+   - 2.7 Reporting and administration
+   - 2.8 Extraction of shared legacy dependencies
+3. Frontend consolidation and RTL
+4. Plugins and dependencies
+5. Production readiness
+
+For each phase or subphase, confirm existing behavior, add characterization tests where needed, implement the smallest coherent change, test in isolation, report evidence and gaps, then announce readiness and wait for approval. Publish only with authorization. Leave the primary database untouched until first installation is authorized. Backup and restore rehearsal is deferred until functional testing is complete.
+
+## Product gates to keep visible
+
+Trace each change to [product requirements](PRODUCT_REQUIREMENTS.md). Validate the complete operator-to-learner workflow with synthetic data. For the initial single-organization release prioritize super administrator, operator, instructor and enrolled learner roles. Defer provincial and discipline hierarchies. Include approved phone import, OTP, enrollment, class admission and attendance, grading, audit history and Persian mobile UX. Measure simultaneous room and assessment loads separately. Do not equate feature presence with acceptance.
