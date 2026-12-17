@@ -6,8 +6,12 @@ declare(strict_types=1);
 
 namespace LiveLMS\Tests\CoreBundle\Legacy;
 
+use CourseChatUtils;
+use CourseManager;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\ResourceNode;
 use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Repository\ResourceRepository;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use LiveLMSSession;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -48,6 +52,26 @@ final class OnlineLogoutTier3CharacterizationTest extends KernelTestCase
     {
         unset($_SESSION['login_as']);
         parent::tearDown();
+    }
+
+    public function testChatHeartbeatAndLogoutAreScopedToTheUser(): void
+    {
+        $courses = CourseManager::get_courses_list_by_user_id(1);
+        self::assertNotEmpty($courses);
+        $courseId = (int) reset($courses)['real_id'];
+        $node = new ResourceNode();
+        $repo = $this->createStub(ResourceRepository::class);
+        $chat = new CourseChatUtils($courseId, 1, 0, 0, $node, $repo);
+        $other = new CourseChatUtils($courseId, 2, 0, 0, $node, $repo);
+        $chat->keepUserAsConnected();
+        $chat->keepUserAsConnected();
+        $other->keepUserAsConnected();
+        $chat->disconnectInactiveUsers();
+        self::assertSame(2, $chat->countUsersOnline());
+        $this->logout(1);
+        self::assertSame(1, $other->countUsersOnline());
+        $other->keepUserAsConnected();
+        self::assertSame(1, $other->countUsersOnline());
     }
 
     public function testLogoutClosesOnlyTheMostRecentLoginOfTheGivenUser(): void

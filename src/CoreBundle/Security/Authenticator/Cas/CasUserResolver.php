@@ -92,7 +92,7 @@ final readonly class CasUserResolver
     private function checkAccount(User $user): void
     {
         if (!$user->isActive() || $user->getLocked() || $user->getExpired() || User::ANONYMOUS === $user->getStatus()
-            || (null !== $user->getExpirationDate() && $user->getExpirationDate() <= new DateTimeImmutable())
+            || $user->hasExpiredAt(new DateTimeImmutable())
         ) {
             throw new CustomUserMessageAuthenticationException('Authentication failed.');
         }

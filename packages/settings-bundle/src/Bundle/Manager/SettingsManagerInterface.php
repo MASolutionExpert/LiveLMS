@@ -19,7 +19,7 @@ use Sylius\Bundle\SettingsBundle\Model\SettingsInterface;
  */
 interface SettingsManagerInterface
 {
-    public function load(string $schemaAlias, string $namespace = null, bool $ignoreUnknown = true): SettingsInterface;
+    public function load(string $schemaAlias, ?string $namespace = null, bool $ignoreUnknown = true): SettingsInterface;
 
     public function save(SettingsInterface $settings);
 }

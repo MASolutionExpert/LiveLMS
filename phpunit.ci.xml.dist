@@ -60,6 +60,17 @@
       <file>tests/CoreBundle/Command/UploadThemesToRemoteStorageCommandTest.php</file>
       <file>tests/CoreBundle/Api/ColorThemeApiSecurityTest.php</file>
       <file>tests/CoreBundle/Controller/Admin/SystemStatusFrankenphpMetricsTest.php</file>
+      <file>tests/CoreBundle/Controller/LoginJsonRedirectTest.php</file>
+      <file>tests/CoreBundle/Controller/LoginJsonTwoFactorValidationTest.php</file>
+      <file>tests/CoreBundle/Controller/TemporaryPasswordLoginTest.php</file>
+      <file>tests/CoreBundle/Controller/RequiredTwoFactorLoginTest.php</file>
+      <file>tests/CoreBundle/Legacy/LoginInitUserTest.php</file>
+      <file>tests/CoreBundle/Legacy/OnlineLogoutTier3CharacterizationTest.php</file>
+      <file>tests/CoreBundle/Session/ConfigurableSessionHandlerTest.php</file>
+      <file>tests/CoreBundle/Security/TemporaryPasswordPolicyTest.php</file>
+      <file>tests/CoreBundle/Security/RememberMeLifetimeTest.php</file>
+      <file>tests/CoreBundle/Security/LoginRedirectResolverTest.php</file>
+      <file>tests/CoreBundle/Security/IdentityTimingTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>

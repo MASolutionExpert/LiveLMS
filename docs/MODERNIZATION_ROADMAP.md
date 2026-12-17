@@ -1,6 +1,6 @@
 # LiveLMS modernization roadmap
 
-Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts locale negotiation and environment management behind the existing wizard entry points. Confirm the latest test report before starting 2.2 with owner approval.
+Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts locale negotiation and environment management behind the existing wizard entry points. Phase 2.2 covers [identity and sessions](IDENTITY_AND_SESSIONS.md). Review test evidence before starting 2.3 with owner approval.
 
 1. Architecture inventory and behavioral baseline. Completed for the initial scope. See [inventory](LEGACY_INVENTORY.md) and [contracts](BEHAVIOR_BASELINE.md). Unverified scenarios remain explicit.
 2. Backend modernization

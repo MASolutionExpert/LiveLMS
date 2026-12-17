@@ -263,8 +263,7 @@ final class McpBearerAuthenticator extends AbstractAuthenticator implements Auth
             throw new CustomUserMessageAuthenticationException('The MCP user account is inactive.');
         }
 
-        $expirationDate = $user->getExpirationDate();
-        if (null !== $expirationDate && $expirationDate <= new DateTime()) {
+        if ($user->hasExpiredAt(new DateTime())) {
             throw new CustomUserMessageAuthenticationException('The MCP user account has expired.');
         }
 

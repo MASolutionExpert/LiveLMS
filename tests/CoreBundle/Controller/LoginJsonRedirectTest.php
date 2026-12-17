@@ -46,6 +46,24 @@ final class LoginJsonRedirectTest extends WebTestCase
         self::assertSame('/', $data['afterLogin']);
     }
 
+    public function testSessionEndpointsRequireLoginAgainAfterLogout(): void
+    {
+        $client = self::createClient();
+        $this->createUser('login_session_cycle', role: 'ROLE_TEACHER');
+        $this->login($client, 'login_session_cycle');
+        foreach (['/session/expiration' => 'GET', '/session/keep-alive' => 'POST'] as $path => $method) {
+            $client->jsonRequest($method, $path, [], ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
+            self::assertResponseIsSuccessful();
+            $response = $client->getResponse();
+            self::assertTrue($response->headers->hasCacheControlDirective('no-store'));
+            self::assertTrue(json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR)['isAuthenticated']);
+        }
+        $client->request('GET', '/logout');
+        self::assertResponseRedirects();
+        $client->jsonRequest('GET', '/session/expiration');
+        self::assertContains($client->getResponse()->getStatusCode(), [302, 401, 403]);
+    }
+
     private function login(KernelBrowser $client, string $username): array
     {
         $client->jsonRequest(

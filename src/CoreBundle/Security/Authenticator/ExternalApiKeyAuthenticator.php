@@ -126,8 +126,7 @@ final class ExternalApiKeyAuthenticator extends AbstractAuthenticator
             throw new CustomUserMessageAuthenticationException('The external API key user account is inactive.');
         }
 
-        $expirationDate = $user->getExpirationDate();
-        if (null !== $expirationDate && $expirationDate <= new DateTime()) {
+        if ($user->hasExpiredAt(new DateTime())) {
             throw new CustomUserMessageAuthenticationException('The external API key user account has expired.');
         }
 

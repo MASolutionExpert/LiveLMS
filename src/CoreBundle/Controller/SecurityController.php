@@ -6,12 +6,8 @@ declare(strict_types=1);
 
 namespace LiveLMS\CoreBundle\Controller;
 
-use DateTime;
-use DateTimeImmutable;
-use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use LiveLMS\CoreBundle\Entity\ExtraField;
 use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
 use LiveLMS\CoreBundle\Entity\Legal;
 use LiveLMS\CoreBundle\Entity\User;
@@ -30,10 +26,13 @@ use LiveLMS\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
 use LiveLMS\CoreBundle\Security\Authenticator\LoginTokenAuthenticator;
 use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator as OAuth2Authenticator;
 use LiveLMS\CoreBundle\Security\LoginRedirectResolver;
+use LiveLMS\CoreBundle\Security\PasswordRenewal;
+use LiveLMS\CoreBundle\Security\PasswordRenewalPolicy;
 use LiveLMS\CoreBundle\Security\RememberMeLifetime;
 use LiveLMS\CoreBundle\Security\TemporaryPasswordPolicy;
 use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
 use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
+use LiveLMS\CoreBundle\Session\SessionTiming;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -58,8 +57,6 @@ use const JSON_THROW_ON_ERROR;
 
 class SecurityController extends AbstractController
 {
-    private const int SESSION_EXPIRATION_WARNING_SECONDS = 180;
-    private const string SESSION_KEEP_ALIVE_KEY = '_session_keep_alive_at';
     private const int PENDING_2FA_MAX_ATTEMPTS = 5;
 
     public function __construct(
@@ -77,6 +74,8 @@ class SecurityController extends AbstractController
         private readonly LoginRedirectResolver $loginRedirectResolver,
         private readonly TwoFactorCredentials $twoFactorCredentials,
         private readonly TwoFactorPolicy $twoFactorPolicy,
+        private readonly PasswordRenewalPolicy $renewalPolicy,
+        private readonly SessionTiming $sessionTiming,
     ) {}
 
     #[Route('/login_json', name: 'login_json', methods: ['POST'])]
@@ -159,7 +158,7 @@ class SecurityController extends AbstractController
             }
         }
 
-        if (null !== $user->getExpirationDate() && $user->getExpirationDate() <= new DateTime()) {
+        if ($user->hasExpiredAt($this->clock->now())) {
             $message = $translator->trans('Your account has expired.');
 
             $tokenStorage->setToken(null);
@@ -213,7 +212,8 @@ class SecurityController extends AbstractController
             }
         }
 
-        if ($user->mustChangePassword()) {
+        $renewal = $this->renewalPolicy->reason($user);
+        if (PasswordRenewal::Temporary === $renewal) {
             return $this->json([
                 'force_password_change' => true,
                 'temporary_password' => true,
@@ -221,7 +221,7 @@ class SecurityController extends AbstractController
             ]);
         }
 
-        if ($this->mustRenewPasswordAtFirstLogin($user)) {
+        if (PasswordRenewal::FirstLogin === $renewal) {
             return $this->json([
                 'force_password_change' => true,
                 'first_login' => true,
@@ -234,14 +234,14 @@ class SecurityController extends AbstractController
             ]);
         }
 
-        if ($this->mustRenewPasswordOnRequest($user)) {
+        if (PasswordRenewal::Requested === $renewal) {
             return $this->json([
                 'force_password_change' => true,
                 'redirect' => $this->generateUrl('livelms_core_account_change_password'),
             ]);
         }
 
-        if ($this->mustRotatePassword($user)) {
+        if (PasswordRenewal::Rotation === $renewal) {
             return $this->json([
                 'force_password_change' => true,
                 'rotate_password' => true,
@@ -287,7 +287,7 @@ class SecurityController extends AbstractController
             // Opportunistic cleanup of expired remember-me tokens.
             /** @var ValidationTokenRepository $validationTokenRepo */
             $validationTokenRepo = $this->entityManager->getRepository(ValidationToken::class);
-            $validationTokenRepo->deleteExpiredRememberMeTokens((new DateTimeImmutable())->modify('-'.$ttlSeconds.' seconds'));
+            $validationTokenRepo->deleteExpiredRememberMeTokens($this->clock->now()->modify('-'.$ttlSeconds.' seconds'));
 
             $rawToken = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
             $hash = hash('sha256', $rawToken);
@@ -300,7 +300,7 @@ class SecurityController extends AbstractController
             $sig = rtrim(strtr(base64_encode($sigRaw), '+/', '-_'), '=');
 
             $cookieValue = $user->getId().':'.$rawToken.':'.$sig;
-            $expiresAt = (new DateTimeImmutable())->modify('+'.$ttlSeconds.' seconds');
+            $expiresAt = $this->clock->now()->modify('+'.$ttlSeconds.' seconds');
 
             $cookie = new Cookie(
                 'ch_remember_me',
@@ -361,7 +361,7 @@ class SecurityController extends AbstractController
             $trackELoginRepository->touchLastConnection(
                 $user,
                 (string) $request->getClientIp(),
-                $this->getSessionLifetime($request)
+                $this->sessionTiming->lifetime($request->getSession())
             );
         }
 
@@ -388,60 +388,7 @@ class SecurityController extends AbstractController
 
     private function createSessionExpirationResponse(Request $request): JsonResponse
     {
-        $featureEnabled = 'true' === $this->settingsManager->getSetting(
-            'security.session_expiration_warning_enabled',
-            true
-        );
-
-        if (!$featureEnabled) {
-            $response = new JsonResponse([
-                'enabled' => false,
-                'isAuthenticated' => true,
-                'lifetime' => 0,
-                'warningSeconds' => 0,
-                'expiresAt' => 0,
-                'logoutUrl' => '/logout',
-            ]);
-
-            $response->headers->set('Cache-Control', 'no-store, private');
-            $response->headers->set('Pragma', 'no-cache');
-
-            return $response;
-        }
-
-        $session = $request->getSession();
-
-        if (!$session->isStarted()) {
-            $session->start();
-        }
-
-        $now = time();
-        $session->set(self::SESSION_KEEP_ALIVE_KEY, $now);
-
-        $lifetime = $this->getSessionLifetime($request);
-
-        $configuredWarningSeconds = (int) $this->settingsManager->getSetting(
-            'security.session_expiration_warning_seconds',
-            true
-        );
-
-        if ($configuredWarningSeconds <= 0) {
-            $configuredWarningSeconds = self::SESSION_EXPIRATION_WARNING_SECONDS;
-        }
-
-        $warningSeconds = $lifetime > 1
-            ? min($configuredWarningSeconds, $lifetime - 1)
-            : 0;
-
-        $response = new JsonResponse([
-            'enabled' => $lifetime > 1 && $warningSeconds > 0,
-            'isAuthenticated' => true,
-            'lifetime' => $lifetime,
-            'warningSeconds' => $warningSeconds,
-            'expiresAt' => $lifetime > 0 ? $now + $lifetime : 0,
-            'logoutUrl' => '/logout',
-        ]);
-
+        $response = new JsonResponse($this->sessionTiming->status($request));
         $response->headers->set('Cache-Control', 'no-store, private');
         $response->headers->set('Pragma', 'no-cache');
 
@@ -538,11 +485,11 @@ class SecurityController extends AbstractController
         $pending = $session->get(OAuth2Authenticator::PENDING_2FA_SESSION_KEY);
 
         $user = null;
-        if (\is_array($pending) && (int) ($pending['expires_at'] ?? 0) >= time()) {
+        if (\is_array($pending) && (int) ($pending['expires_at'] ?? 0) >= $this->clock->now()->getTimestamp()) {
             $user = $userRepository->find((int) ($pending['user_id'] ?? 0));
         }
 
-        if (!$user instanceof User || !$user->isActive() || !$user->getMfaEnabled()) {
+        if (!$user instanceof User || !$user->isActive() || $user->hasExpiredAt($this->clock->now()) || !$user->getMfaEnabled()) {
             $session->remove(OAuth2Authenticator::PENDING_2FA_SESSION_KEY);
 
             return new RedirectResponse($this->router->generate('login'));
@@ -588,62 +535,5 @@ class SecurityController extends AbstractController
     private function isTOTPValid(User $user, mixed $totpCode): bool
     {
         return $this->twoFactorCredentials->verify($user, $totpCode, $this->twoFactorPolicy->enabled());
-    }
-
-    private function mustRenewPasswordAtFirstLogin(User $user): bool
-    {
-        return 'true' === $this->settingsManager->getSetting('security.force_renew_password_at_first_login', true)
-            && null !== $user->getPasswordRequestedAt()
-            && null === $user->getConfirmationToken();
-    }
-
-    private function mustRenewPasswordOnRequest(User $user): bool
-    {
-        $userId = $user->getId();
-        if (null === $userId) {
-            return false;
-        }
-
-        $value = $this->entityManager
-            ->getRepository(ExtraFieldValues::class)
-            ->getValueByVariableAndItem(
-                'ask_new_password',
-                $userId,
-                ExtraField::USER_FIELD_TYPE,
-            )
-        ;
-
-        return $value instanceof ExtraFieldValues && 1 === (int) $value->getFieldValue();
-    }
-
-    private function mustRotatePassword(User $user): bool
-    {
-        $days = (int) $this->settingsManager->getSetting('security.password_rotation_days', true);
-        if ($days <= 0) {
-            return false;
-        }
-
-        $lastUpdate = $user->getPasswordUpdatedAt() ?? $user->getCreatedAt();
-        if (!$lastUpdate instanceof DateTimeInterface) {
-            return false;
-        }
-
-        $diffDays = (new DateTimeImmutable())->diff($lastUpdate)->days;
-
-        return $diffDays > $days;
-    }
-
-    private function getSessionLifetime(Request $request): int
-    {
-        $lifetime = max(0, (int) $request->getSession()->getMetadataBag()->getLifetime());
-
-        // A cookie lifetime of 0 means "until the browser closes" and does not
-        // describe the server-side inactivity limit. In that standard Symfony
-        // configuration, use PHP's session retention lifetime instead.
-        if ($lifetime <= 1) {
-            $lifetime = max(0, (int) \ini_get('session.gc_maxlifetime'));
-        }
-
-        return $lifetime;
     }
 }

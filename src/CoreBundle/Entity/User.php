@@ -1192,6 +1192,13 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         return $this->expirationDate;
     }
 
+    public function hasExpiredAt(DateTimeInterface $now): bool
+    {
+        $expiration = $this->getExpirationDate();
+
+        return null !== $expiration && $expiration <= $now;
+    }
+
     public function setExpirationDate(?DateTime $expirationDate): self
     {
         $this->expirationDate = $expirationDate;

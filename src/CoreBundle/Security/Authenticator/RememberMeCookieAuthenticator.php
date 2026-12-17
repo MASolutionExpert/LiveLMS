@@ -110,7 +110,7 @@ final class RememberMeCookieAuthenticator extends AbstractAuthenticator
             throw new AuthenticationException('User not active.');
         }
 
-        if (null !== $user->getExpirationDate() && $user->getExpirationDate() <= new DateTime()) {
+        if ($user->hasExpiredAt(new DateTime())) {
             $this->tokenRepository->remove($tokenEntity, true);
             $request->attributes->set('_remember_me_clear', true);
 

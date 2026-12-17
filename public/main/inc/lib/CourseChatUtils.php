@@ -541,27 +541,26 @@ class CourseChatUtils
         }
     }
 
+    private function presenceQuery(string $select): \Doctrine\ORM\QueryBuilder
+    {
+        return Database::getManager()->createQueryBuilder()
+            ->select($select)
+            ->from(CChatConnected::class, 'ccc')
+            ->where('ccc.cId = :course')
+            ->andWhere($this->groupId ? 'ccc.toGroupId = :scope' : 'ccc.sessionId = :scope')
+            ->setParameter('course', $this->courseId)
+            ->setParameter('scope', $this->groupId ?: $this->sessionId);
+    }
+
     private function getConnectedUserIdSet(): array
     {
         $date = new \DateTime(api_get_utc_datetime(), new \DateTimeZone('UTC'));
         $date->modify('-5 seconds');
 
-        $extraCondition = $this->groupId
-            ? 'AND ccc.toGroupId = '.$this->groupId
-            : 'AND ccc.sessionId = '.$this->sessionId;
-
-        $rows = Database::getManager()
-            ->createQuery("
-            SELECT ccc.\"userId\" AS uid
-            FROM LiveLMSCourseBundleEntityCChatConnected ccc
-            WHERE ccc.\"lastConnection\" > :date
-              AND ccc.\"cId\" = :course
-              $extraCondition
-        ")
-            ->setParameters([
-                'date' => $date,
-                'course' => $this->courseId,
-            ])
+        $rows = $this->presenceQuery('ccc.userId AS uid')
+            ->andWhere('ccc.lastConnection > :date')
+            ->setParameter('date', $date)
+            ->getQuery()
             ->getArrayResult();
 
         $set = [];
@@ -658,7 +657,7 @@ class CourseChatUtils
             Database::getManager()
                 ->createQuery('
                     DELETE FROM LiveLMS\\CourseBundle\\Entity\\CChatConnected ccc
-                    WHERE ccc."cId" = :course AND ccc."userId" = :user
+                    WHERE ccc.cId = :course AND ccc.userId = :user
                 ')
                 ->execute([
                     'course' => intval($course['real_id']),
@@ -671,16 +670,8 @@ class CourseChatUtils
     public function disconnectInactiveUsers(): void
     {
         $em = Database::getManager();
-        $extraCondition = $this->groupId
-            ? "AND ccc.toGroupId = {$this->groupId}"
-            : "AND ccc.sessionId = {$this->sessionId}";
-
-        $connectedUsers = $em
-            ->createQuery("
-                SELECT ccc FROM LiveLMSCourseBundleEntityCChatConnected ccc
-                WHERE ccc.\"cId\" = :course $extraCondition
-            ")
-            ->setParameter('course', $this->courseId)
+        $connectedUsers = $this->presenceQuery('ccc')
+            ->getQuery()
             ->getResult();
 
         $now  = new \DateTime(api_get_utc_datetime(), new \DateTimeZone('UTC'));
@@ -698,10 +689,10 @@ class CourseChatUtils
 
             $em->createQuery('
                 DELETE FROM LiveLMS\\CourseBundle\\Entity\\CChatConnected ccc
-                WHERE ccc."cId" = :course
-                  AND ccc."userId" = :user
-                  AND ccc."sessionId" = :sid
-                  AND ccc."toGroupId" = :gid
+                WHERE ccc.cId = :course
+                  AND ccc.userId = :user
+                  AND ccc.sessionId = :sid
+                  AND ccc.toGroupId = :gid
             ')->execute([
                 'course' => $this->courseId,
                 'user'   => $connection->getUserId(),
@@ -715,22 +706,11 @@ class CourseChatUtils
     public function keepUserAsConnected(): void
     {
         $em = Database::getManager();
-        $extraCondition = $this->groupId
-            ? 'AND ccc.toGroupId = '.$this->groupId
-            : 'AND ccc.sessionId = '.$this->sessionId;
-
         $currentTime = new \DateTime(api_get_utc_datetime(), new \DateTimeZone('UTC'));
-
-        /** @var CChatConnected|null $connection */
-        $connection = $em
-            ->createQuery("
-                SELECT ccc FROM LiveLMSCourseBundleEntityCChatConnected ccc
-                WHERE ccc.\"userId\" = :user AND ccc.\"cId\" = :course $extraCondition
-            ")
-            ->setParameters([
-                'user'   => $this->userId,
-                'course' => $this->courseId,
-            ])
+        $connection = $this->presenceQuery('ccc')
+            ->andWhere('ccc.userId = :user')
+            ->setParameter('user', $this->userId)
+            ->getQuery()
             ->getOneOrNullResult();
 
         if ($connection) {
@@ -775,19 +755,10 @@ class CourseChatUtils
         $date = new \DateTime(api_get_utc_datetime(), new \DateTimeZone('UTC'));
         $date->modify('-5 seconds');
 
-        $extraCondition = $this->groupId
-            ? 'AND ccc.toGroupId = '.$this->groupId
-            : 'AND ccc.sessionId = '.$this->sessionId;
-
-        $number = Database::getManager()
-            ->createQuery("
-                SELECT COUNT(ccc.\"userId\") FROM LiveLMSCourseBundleEntityCChatConnected ccc
-                WHERE ccc.\"lastConnection\" > :date AND ccc.\"cId\" = :course $extraCondition
-            ")
-            ->setParameters([
-                'date'   => $date,
-                'course' => $this->courseId,
-            ])
+        $number = $this->presenceQuery('COUNT(ccc.userId)')
+            ->andWhere('ccc.lastConnection > :date')
+            ->setParameter('date', $date)
+            ->getQuery()
             ->getSingleScalarResult();
 
         return (int) $number;
@@ -918,20 +889,12 @@ class CourseChatUtils
         $date = new \DateTime(api_get_utc_datetime(), new \DateTimeZone('UTC'));
         $date->modify('-5 seconds');
 
-        $extraCondition = $this->groupId
-            ? 'AND ccc.toGroupId = '.$this->groupId
-            : 'AND ccc.sessionId = '.$this->sessionId;
-
-        $number = Database::getManager()
-            ->createQuery("
-                SELECT COUNT(ccc.\"userId\") FROM LiveLMSCourseBundleEntityCChatConnected ccc
-                WHERE ccc.\"lastConnection\" > :date AND ccc.\"cId\" = :course AND ccc.\"userId\" = :user $extraCondition
-            ")
-            ->setParameters([
-                'date'   => $date,
-                'course' => $this->courseId,
-                'user'   => $userId,
-            ])
+        $number = $this->presenceQuery('COUNT(ccc.userId)')
+            ->andWhere('ccc.lastConnection > :date')
+            ->setParameter('date', $date)
+            ->andWhere('ccc.userId = :user')
+            ->setParameter('user', $userId)
+            ->getQuery()
             ->getSingleScalarResult();
 
         return (int) $number;
