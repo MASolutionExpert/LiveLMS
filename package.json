@@ -34,7 +34,7 @@
     "@types/lodash": "^4.17.27",
     "@uppy/audio": "^2.2.2",
     "@uppy/core": "^4.5.3",
-    "@uppy/dashboard": "^4.4.3",
+    "@uppy/dashboard": "^6.0.3",
     "@uppy/drag-drop": "^4.2.2",
     "@uppy/file-input": "^4.2.2",
     "@uppy/image-editor": "^3.4.2",

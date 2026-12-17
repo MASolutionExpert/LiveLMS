@@ -2495,6 +2495,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@transloadit/prettier-bytes@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "@transloadit/prettier-bytes@npm:2.0.0"
+  checksum: 10c0/34aaf05cb4c85de549ef5e894460275471d5b4c7568270a262634642f056919d7b4dc44ba49f2e63400a2f4e0e1434e264eb1c03de3927b523ef0c648b51f9b9
+  languageName: node
+  linkType: hard
+
 "@types/body-parser@npm:*":
   version: 1.19.6
   resolution: "@types/body-parser@npm:1.19.6"
@@ -3201,7 +3208,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@uppy/dashboard@npm:^4.4.2, @uppy/dashboard@npm:^4.4.3":
+"@uppy/dashboard@npm:^4.4.2":
   version: 4.4.3
   resolution: "@uppy/dashboard@npm:4.4.3"
   dependencies:
@@ -3219,6 +3226,23 @@ __metadata:
   peerDependencies:
     "@uppy/core": ^4.5.2
   checksum: 10c0/30a172df0d70f84f75592953d95a72c7a3863386be80427633a17e893f3c5e578a06a1c7b7ebf837d549fbb88a6f3e619dee6d25e18fdb34703025025c2d75e4
+  languageName: node
+  linkType: hard
+
+"@uppy/dashboard@npm:^6.0.3":
+  version: 6.0.3
+  resolution: "@uppy/dashboard@npm:6.0.3"
+  dependencies:
+    "@transloadit/prettier-bytes": "npm:^2.0.0"
+    "@uppy/thumbnail-generator": "npm:^6.0.1"
+    classnames: "npm:^2.5.1"
+    lodash: "npm:^4.18.1"
+    nanoid: "npm:^6.0.1"
+    preact: "npm:^10.29.2"
+    shallow-equal: "npm:^3.1.0"
+  peerDependencies:
+    "@uppy/core": ^6.3.1
+  checksum: 10c0/ec1e467aa57677dd2d0586bc47574734906f4441636c2a078e8a956c5f4aae407065ea86a18689c662507bb8bc12fd2e20e7316373f11a8acbc5745cf8060f95
   languageName: node
   linkType: hard
 
@@ -3439,6 +3463,17 @@ __metadata:
   peerDependencies:
     "@uppy/core": ^4.5.3
   checksum: 10c0/50e59da6493cc4cf5d86f5a9b84e6b1b64be4e19f95805f782221e83d831344c14f53fee2c6ce1258250f9351833c90b261d797f6d00fac35f0ffdac3c9573d6
+  languageName: node
+  linkType: hard
+
+"@uppy/thumbnail-generator@npm:^6.0.1":
+  version: 6.0.2
+  resolution: "@uppy/thumbnail-generator@npm:6.0.2"
+  dependencies:
+    exifr: "npm:^7.1.3"
+  peerDependencies:
+    "@uppy/core": ^6.3.2
+  checksum: 10c0/e51501f1598f04d224e2ff07dcfdf80efbc77d3f1480d18c30b543f94d2cfd4642ccff122526151aacfdf143adb94b62c6b488bbb29b7349934a11bf24cde55e
   languageName: node
   linkType: hard
 
@@ -4929,7 +4964,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"classnames@npm:^2.2.6":
+"classnames@npm:^2.2.6, classnames@npm:^2.5.1":
   version: 2.5.1
   resolution: "classnames@npm:2.5.1"
   checksum: 10c0/afff4f77e62cea2d79c39962980bf316bacb0d7c49e13a21adaadb9221e1c6b9d3cdb829d8bb1b23c406f4e740507f37e1dcf506f7e3b7113d17c5bab787aa69
@@ -6544,7 +6579,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"exifr@npm:^7.0.0":
+"exifr@npm:^7.0.0, exifr@npm:^7.1.3":
   version: 7.1.3
   resolution: "exifr@npm:7.1.3"
   checksum: 10c0/296d66941a402f2abc42c622240c8fe943f6f7ff0526ec7aab5fe38e190cca41dadb1d5c4015ebb302ded346429524ed984b93b99815c55b3d9cc00237cee82a
@@ -7916,7 +7951,7 @@ __metadata:
     "@types/qs": "npm:^6.15.1"
     "@uppy/audio": "npm:^2.2.2"
     "@uppy/core": "npm:^4.5.3"
-    "@uppy/dashboard": "npm:^4.4.3"
+    "@uppy/dashboard": "npm:^6.0.3"
     "@uppy/drag-drop": "npm:^4.2.2"
     "@uppy/file-input": "npm:^4.2.2"
     "@uppy/image-editor": "npm:^3.4.2"
@@ -8728,6 +8763,15 @@ __metadata:
   bin:
     nanoid: bin/nanoid.js
   checksum: 10c0/04b4f96237f5639716da0e98f453361b313bebaf458bb67dea2d384724fc8b3340a28f032a4373052150bcf3b801d122e291d81ae4fc522969f55c134f4401a3
+  languageName: node
+  linkType: hard
+
+"nanoid@npm:^6.0.1":
+  version: 6.0.2
+  resolution: "nanoid@npm:6.0.2"
+  bin:
+    nanoid: bin/nanoid.js
+  checksum: 10c0/3c0223d2e658e6bab838af37112731df28eb5146b982e1b89bc1889b7a1476e0a36b4aa37ac6a567e7ebaf22a690d7916a80143a84cef77bd77416d0f1d20b9c
   languageName: node
   linkType: hard
 
@@ -9784,6 +9828,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"preact@npm:^10.29.2":
+  version: 10.29.8
+  resolution: "preact@npm:10.29.8"
+  peerDependencies:
+    preact-render-to-string: ">=5"
+  peerDependenciesMeta:
+    preact-render-to-string:
+      optional: true
+  checksum: 10c0/505460352139e0ce5b9c971b69d8d9f3b73ea0f316e3ff1c0b3db9a1abe206c9dff6ba385eb796253c38fcc08b5ade70cd8da3d9d6c9e9aec1a2fd59348253ae
+  languageName: node
+  linkType: hard
+
 "preact@npm:^10.5.13":
   version: 10.29.1
   resolution: "preact@npm:10.29.1"
@@ -10669,7 +10725,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"shallow-equal@npm:^3.0.0":
+"shallow-equal@npm:^3.0.0, shallow-equal@npm:^3.1.0":
   version: 3.1.0
   resolution: "shallow-equal@npm:3.1.0"
   checksum: 10c0/57079f8741a86b25229b58b86df5d503414aca324e486ec7ddb2423db65914c80c8282149ef66a6803092847dc0d840da8fc338ea5027bbf4fc877f944df9bf6
