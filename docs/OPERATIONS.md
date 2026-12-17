@@ -66,7 +66,7 @@ Expected checks: PostgreSQL 18 service, restricted test role/database, schema an
 
 ### Production assets — `.github/workflows/production-build.yml`
 
-Expected checks: pinned Node/Yarn, immutable dependency installation, minified production build, manifest validation, and upload of `public/build/` as a versioned GitHub Actions artifact.
+Expected checks: pinned Node/Yarn, immutable dependency installation, JavaScript advisory audit, security-sensitive `css-what` compatibility regression test, minified production build, manifest validation, and upload of `public/build/` as a versioned GitHub Actions artifact.
 
 Both workflows must pass on the exact commit intended for release. Read logs for failures; do not mask missing files or dependency errors by disabling validation.
 
