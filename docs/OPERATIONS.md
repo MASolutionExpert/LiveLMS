@@ -6,6 +6,10 @@ The current engineering/test host uses Ubuntu 22.04, Apache, PHP 8.5, Node.js 26
 
 Use the existing checkout as the working tree. Keep source, tests, and generated state in their intended locations. Do not create a second active checkout that can diverge from the canonical project.
 
+### Apache environment-file access
+
+The development Apache worker runs as `www-data`. Symfony must be able to read the project `.env` file to boot the application. Keep the file restricted as `sentinelx:www-data` with mode `0640` (or an equivalently narrow ACL); never make it world-readable (`0644`/`0777`) and never print its contents. Verify access without reading the file with `sudo -u www-data test -r /srv/livelms/.env`. The web root redirects to `/main/install/index.php` while the primary database is still uninstalled/empty; that redirect is expected and is not proof of a completed installation.
+
 ## Database topology and safety
 
 - PostgreSQL 18 is the only supported engine and the only active cluster in the documented host setup.
