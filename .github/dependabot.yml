@@ -24,6 +24,8 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # The current MCP configuration uses the 0.12 schema; 0.15 changes it.
+      - dependency-name: "symfony/mcp-bundle"
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -37,3 +39,7 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # This update currently breaks the production Babel regex transform in DockedChat.vue.
+      - dependency-name: "@babel/preset-env"
+      # 0.x minor updates may change maxGraph APIs/behavior; review them deliberately.
+      - dependency-name: "@maxgraph/core"

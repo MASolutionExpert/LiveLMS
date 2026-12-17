@@ -22,7 +22,7 @@ var/upload/*
 
 /node_modules/
 
-# Chamilo configuration
+# Local installation configuration
 /config/configuration.php
 /main/inc/conf/configuration.php
 

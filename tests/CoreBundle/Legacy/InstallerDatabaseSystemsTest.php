@@ -43,18 +43,42 @@ final class InstallerDatabaseSystemsTest extends KernelTestCase
         parent::tearDown();
     }
 
+    /**
+     * @return array{host: string, user: string, password: string, dbname: string, port: int}
+     */
+    private function getConfiguredConnectionParams(): array
+    {
+        $connection = self::getContainer()->get('doctrine.dbal.default_connection');
+        $params = $connection->getParams();
+
+        return [
+            'host' => (string) ($params['host'] ?? '127.0.0.1'),
+            'user' => (string) ($params['user'] ?? ''),
+            'password' => (string) ($params['password'] ?? ''),
+            'dbname' => (string) ($params['dbname'] ?? ''),
+            'port' => (int) ($params['port'] ?? 5432),
+        ];
+    }
+
+    private function connectToConfiguredTestDatabase(): void
+    {
+        $params = $this->getConfiguredConnectionParams();
+        connectToDatabase($params['host'], $params['user'], $params['password'], $params['dbname'], $params['port']);
+    }
+
     public function testInstallerConnectionAlwaysUsesPostgreSql(): void
     {
-        connectToDatabase('/var/run/postgresql', 'livelms_app', '', null, 5432);
+        $configured = $this->getConfiguredConnectionParams();
+        connectToDatabase($configured['host'], $configured['user'], $configured['password'], null, $configured['port']);
         $params = Database::getConnection()->getParams();
 
         self::assertSame('pdo_pgsql', $params['driver']);
-        self::assertSame('/var/run/postgresql', $params['host']);
-        self::assertSame(5432, $params['port']);
+        self::assertSame($configured['host'], $params['host']);
+        self::assertSame($configured['port'], $params['port']);
         self::assertSame('postgres', $params['dbname']);
 
-        connectToDatabase('/var/run/postgresql', 'livelms_app', '', 'livelms', 5432);
-        self::assertSame('livelms', Database::getConnection()->getParams()['dbname']);
+        $this->connectToConfiguredTestDatabase();
+        self::assertSame($configured['dbname'], Database::getConnection()->getParams()['dbname']);
     }
 
     public function testInstallerReadsThePostgreSqlMajorVersion(): void
@@ -70,6 +94,7 @@ final class InstallerDatabaseSystemsTest extends KernelTestCase
     }
     public function testReservedUserTableIsQuotedByTheDatabaseIdentifierHelper(): void
     {
+        $this->connectToConfiguredTestDatabase();
         self::assertSame('"user"', Database::get_main_table_sql(TABLE_MAIN_USER));
 
         $sql = Database::getConnection()->createQueryBuilder()
@@ -83,7 +108,7 @@ final class InstallerDatabaseSystemsTest extends KernelTestCase
 
     public function testLegacyEntityManagerRegistersPostgreSqlTypes(): void
     {
-        connectToDatabase('/var/run/postgresql', 'livelms_app', '', 'livelms', 5432);
+        $this->connectToConfiguredTestDatabase();
         self::assertInstanceOf(CitextType::class, Type::getType('citext'));
         self::assertInstanceOf(PostgreSqlJsonbType::class, Type::getType('json'));
         self::assertInstanceOf(PostgreSqlJsonbType::class, Type::getType('json_array'));
@@ -91,7 +116,7 @@ final class InstallerDatabaseSystemsTest extends KernelTestCase
 
     public function testLegacyEntityManagerQuotesTheReservedUserEntityTable(): void
     {
-        connectToDatabase('/var/run/postgresql', 'livelms_app', '', 'livelms', 5432);
+        $this->connectToConfiguredTestDatabase();
         $metadata = Database::getManager()->getClassMetadata(User::class);
 
         self::assertSame('user', $metadata->getTableName());

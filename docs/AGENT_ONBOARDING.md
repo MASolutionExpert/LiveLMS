@@ -65,9 +65,11 @@ The modernization work has included:
 - Composer/Yarn lockfile validation and dependency security checks;
 - installer endpoint smoke test and schema safety checks;
 - backend test run previously reported as 629 tests / 3,505 assertions passing on the development host;
-- GitHub workflow definitions for backend CI and production asset build.
+- GitHub workflow definitions for backend CI and production asset build;
+- clean-checkout test inputs: tracked installer demo-course archives, plus explicit creation of Twig/translation runtime directories;
+- installer database tests use the configured isolated test connection so they work with both local Unix sockets and GitHub Actions TCP services.
 
-These are historical checkpoints. Re-run checks on the current HEAD before treating them as current release evidence. Earlier GitHub Actions runs failed because CI's Symfony translator path was absent in a clean checkout and the frontend imported a jqGrid CSS path that does not exist in the locked package. The fixes for these failures are being applied and must be validated by new workflow runs.
+These are historical checkpoints. Re-run checks on the current HEAD before treating them as current release evidence. Earlier GitHub Actions failures exposed missing clean-checkout runtime directories, ignored demo-course backup archives, a nonexistent jqGrid stylesheet path, and installer tests hard-coded to a local PostgreSQL Unix socket. These failure modes are documented in `docs/TESTING.md`; keep their fixes and regression checks intact.
 
 ## 7. Standard commands
 

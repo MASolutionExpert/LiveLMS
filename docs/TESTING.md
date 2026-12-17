@@ -26,3 +26,8 @@ The production asset workflow uses the repository-pinned Yarn 4.19.0 binary and 
 ## Installer demo fixtures required by regression tests
 
 The CI regression suite characterizes legacy behavior against the two installer demo courses (`AIACT` and `USINGLIVELMS`). Their Moodle backup archives under `src/CoreBundle/Resources/fixtures/courses/` are test inputs and must be committed. The root-level `/courses/` ignore rule must remain anchored; an unanchored `courses` pattern also hides the nested source fixture directory and silently causes the demo fixture loader to skip both courses. CI prepares `var/templates/` because Twig's configured override path must exist in a clean checkout.
+
+
+## Installer database connection tests
+
+`InstallerDatabaseSystemsTest` must obtain host, port, user, password, and the suffixed test database name from the active Symfony test connection. Do not hard-code `/var/run/postgresql` or the development database name: GitHub Actions exposes PostgreSQL as a TCP service, while the development host may use a local socket. These tests must never connect to the primary `livelms` database.

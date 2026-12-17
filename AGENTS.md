@@ -38,7 +38,7 @@ When a document conflicts with executable configuration or code, do not silently
 - Frontend: Vue 3, TypeScript where practical, Webpack Encore.
 - Runtime/toolchain baseline: Node.js 26.15.x and the repository-pinned Yarn 4.19.0 at `.yarn/releases/yarn-4.19.0.cjs`.
 - Composer dependencies are locked in `composer.lock`; JavaScript dependencies are locked in `yarn.lock`. Use immutable/reproducible installs in CI.
-- Prefer the latest stable compatible release, not an unreviewed major version. Major upgrades require compatibility analysis, migration notes, lockfile updates, and tests.
+- Prefer the latest stable compatible release, not an unreviewed major version. Major upgrades require compatibility analysis, migration notes, lockfile updates, and tests. Keep `symfony/mcp-bundle` on the current 0.12 line until `config/packages/mcp.yaml` is migrated to the 0.15+ clients/servers schema and covered by tests; Dependabot major/minor labels alone do not prove compatibility.
 - PostgreSQL SQL must be native and parameterized. Use explicit migrations for schema changes. The application role must remain least-privileged and must never be a PostgreSQL superuser.
 
 ## 5. Security, data safety, and operational invariants
