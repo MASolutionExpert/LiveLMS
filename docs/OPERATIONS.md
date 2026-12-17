@@ -70,6 +70,10 @@ Expected checks: pinned Node/Yarn, immutable dependency installation, minified p
 
 Both workflows must pass on the exact commit intended for release. Read logs for failures; do not mask missing files or dependency errors by disabling validation.
 
+### Syncing a production asset artifact to the test host
+
+The production-assets workflow creates an artifact named `livelms-production-assets-<commit-sha>`; it does not deploy automatically. To sync it to the test host, download the artifact for the exact `origin/main` SHA, validate `manifest.json` and `entrypoints.json`, and verify every manifest-referenced file exists. Copy the artifact contents to a temporary directory, move the current `/srv/livelms/public/build` to a timestamped backup under `/srv/livelms/var/backups/`, then atomically move the validated artifact into `public/build`. Verify the installer page and representative CSS/JS URLs return HTTP 200. Never deploy an artifact from a different commit, and keep the previous build backup until the smoke test is complete. Generated assets remain untracked; do not commit them.
+
 ## Resource constraints
 
 The development host has previously been operated with approximately 4 GiB RAM and a 29 GiB disk. Production Webpack builds can exceed the host's available memory; use GitHub-hosted runners for production builds rather than risking OOM on the live development host. Preserve production cache and database backups. Check available disk space before Composer/Yarn operations and avoid unnecessary duplicate dependency trees.

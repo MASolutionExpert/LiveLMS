@@ -64,7 +64,9 @@ The modernization work has included:
 - TinyMCE 8 migration and selected frontend dependency updates;
 - Composer/Yarn lockfile validation and dependency security checks;
 - installer endpoint smoke test and schema safety checks;
-- last fully green mainline backend CI checkpoint (commit `7a65b1bb`): 629 tests / 3,507 assertions passing; rerun against the current HEAD before release;
+- latest fully verified application-code commit `cdceb4b39e211b7dc3c055041b355ae3d20272a7`: backend CI passed with 629 tests / 3,507 assertions; production assets CI passed including `yarn npm audit --all` and the `css-what` 8.1.0 security/compatibility regression test; its artifact contained 1,370 manifest entries and all referenced files. The later `4cc9d9ad0de6fe98dea807ba32290d2b88549427` commit changed operations documentation only. Re-run both workflows on current HEAD before release.
+- GitHub Dependabot's latest scheduled update runs (2026-12-17) passed for GitHub Actions, Composer, and Yarn/npm; there were zero open Dependabot alerts and no open pull requests at the last check. Nine npm/Yarn package names reported as GitHub-quarantined remain temporarily excluded in `.github/dependabot.yml`; do not bypass the quarantine.
+- The current test-host `.env` is restricted as `sentinelx:www-data` / `0640` so Apache can read it without making it world-readable. The root route redirects to the installer while the main database is empty. See `docs/OPERATIONS.md` before changing permissions or completing installation.
 - GitHub workflow definitions for backend CI and production asset build;
 - clean-checkout test inputs: tracked installer demo-course archives, plus explicit creation of Twig/translation runtime directories;
 - installer database tests use the configured isolated test connection so they work with both local Unix sockets and GitHub Actions TCP services;

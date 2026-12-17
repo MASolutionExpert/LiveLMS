@@ -37,7 +37,7 @@ The CI regression suite characterizes legacy behavior against the two installer 
 
 The application baseline is Symfony 7.4, including transitive Symfony components. Keep components such as error-handler, filesystem, finder, process, routing, type-info, and var-exporter on 7.4; do not accept a dependency-group resolution that mixes Symfony 8 components into this application. The current `symfony/mcp-bundle` 0.12 configuration is not compatible with the 0.15 clients/servers schema and is intentionally excluded from automatic updates until a dedicated migration is implemented.
 
-Run `composer audit --locked` after dependency changes. A high-severity Guzzle advisory affecting versions below 7.19.1 was resolved by locking the direct dependency to `^7.19.1`; the current audit result must remain clean.
+Run `composer audit --locked` after dependency changes. A high-severity Guzzle advisory affecting versions below 7.19.1 was resolved by locking the direct dependency to `^7.19.1`; the current audit result must remain clean. If Packagist cannot refresh its index because of a network timeout and Composer falls back to cached advisory metadata, record that limitation and rerun the audit when Packagist is reachable; a cached clean result is not a definitive current-feed check.
 
 
 ## Frontend dependency compatibility holds
