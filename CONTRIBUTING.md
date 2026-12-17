@@ -4,11 +4,12 @@ Thank you for helping improve LiveLMS. This repository is the source of truth fo
 
 ## Before changing code
 
-1. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-2. Check existing tests and interfaces before changing behavior.
-3. Keep changes focused and explain the product or engineering problem they solve.
-4. Do not introduce MySQL or MariaDB compatibility paths; PostgreSQL is the only supported database.
-5. Preserve existing license and copyright notices.
+1. Read the mandatory repository rules in [AGENTS.md](AGENTS.md), then the [agent onboarding guide](docs/AGENT_ONBOARDING.md) and [product requirements](docs/PRODUCT_REQUIREMENTS.md).
+2. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+3. Check existing tests and interfaces before changing behavior.
+4. Keep changes focused and explain the product or engineering problem they solve.
+5. Do not introduce MySQL or MariaDB compatibility paths; PostgreSQL is the only supported database.
+6. Preserve existing license and copyright notices.
 
 ## Development checks
 
