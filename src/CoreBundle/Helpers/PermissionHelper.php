@@ -9,12 +9,14 @@ namespace LiveLMS\CoreBundle\Helpers;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Repository\PermissionRelRoleRepository;
 use LiveLMS\CoreBundle\Repository\RoleRepository;
+use LiveLMS\CoreBundle\Security\CourseCreationAccess;
 
 class PermissionHelper
 {
     public function __construct(
         private PermissionRelRoleRepository $permissionRelRoleRepository,
-        private RoleRepository $roleRepository
+        private RoleRepository $roleRepository,
+        private SessionManagerApiScope $sessionScope,
     ) {}
 
     /**
@@ -24,14 +26,27 @@ class PermissionHelper
      */
     public function hasPermissionForUser(string $permissionSlug, User $user): bool
     {
-        $roles = [];
-        foreach ($user->getRoles() as $role) {
-            if (str_starts_with($role, 'ROLE_') && !str_starts_with($role, 'ROLE_CURRENT_')) {
-                $roles[] = substr($role, 5);
-            }
-        }
+        $roles = array_map(static fn (string $role): string => substr($role, 5), $user->assignedPlatformRoles());
 
         return [] !== $roles && $this->hasPermission($permissionSlug, $roles);
+    }
+
+    public function managesCourse(User $actor, int $courseId, ?int $sessionId): bool
+    {
+        return \in_array('ROLE_SESSION_MANAGER', $actor->assignedPlatformRoles(), true)
+            && $this->sessionScope->includesCourse($actor, $courseId, $sessionId);
+    }
+
+    public function courseCreationAccess(User $user): CourseCreationAccess
+    {
+        $roles = $user->assignedPlatformRoles();
+
+        return match (true) {
+            \in_array('ROLE_GLOBAL_ADMIN', $roles, true), \in_array('ROLE_ADMIN', $roles, true) => CourseCreationAccess::Administrator,
+            \in_array('ROLE_TEACHER', $roles, true) => CourseCreationAccess::Teacher,
+            $this->hasPermissionForUser('course:create', $user) => CourseCreationAccess::Delegated,
+            default => CourseCreationAccess::Denied,
+        };
     }
 
     /**
@@ -63,7 +78,13 @@ class PermissionHelper
      */
     public function hasPermission(string $permissionSlug, array $roles): bool
     {
+        if ([] === $roles || '' === trim($permissionSlug)) {
+            return false;
+        }
+
         $queryBuilder = $this->permissionRelRoleRepository->createQueryBuilder('prr')
+            ->select('1')
+            ->setMaxResults(1)
             ->innerJoin('prr.permission', 'p')
             ->innerJoin('prr.role', 'r')
             ->where('p.slug = :permissionSlug')
@@ -74,8 +95,6 @@ class PermissionHelper
             ->setParameter('changeable', true)
         ;
 
-        $results = $queryBuilder->getQuery()->getResult();
-
-        return \count($results) > 0;
+        return null !== $queryBuilder->getQuery()->getOneOrNullResult();
     }
 }

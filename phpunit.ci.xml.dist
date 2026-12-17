@@ -71,6 +71,16 @@
       <file>tests/CoreBundle/Security/RememberMeLifetimeTest.php</file>
       <file>tests/CoreBundle/Security/LoginRedirectResolverTest.php</file>
       <file>tests/CoreBundle/Security/IdentityTimingTest.php</file>
+      <file>tests/CoreBundle/Api/SessionManagerApiPermissionsTest.php</file>
+      <file>tests/CoreBundle/Api/UserRolesApiSecurityTest.php</file>
+      <file>tests/CoreBundle/Legacy/AdminAccountEditPermissionTest.php</file>
+      <file>tests/CoreBundle/Controller/CourseCreationRolePermissionTest.php</file>
+      <file>tests/CoreBundle/Controller/CourseCreationRolePermissionAcceptanceTest.php</file>
+      <file>tests/CoreBundle/Helpers/IsAllowedToEditHelperTest.php</file>
+      <file>tests/CoreBundle/Security/CourseAccessResolverTest.php</file>
+      <file>tests/CoreBundle/Security/CourseStudentAccessCheckerTest.php</file>
+      <file>tests/CoreBundle/Security/Authorization/Voter/CourseVoterTest.php</file>
+      <file>tests/CoreBundle/Security/SessionCourseRoleTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>

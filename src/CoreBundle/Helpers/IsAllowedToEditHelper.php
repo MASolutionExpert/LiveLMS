@@ -11,9 +11,9 @@ use LiveLMS\CoreBundle\Entity\ExtraField;
 use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
+use LiveLMS\CoreBundle\Security\SessionCourseRole;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Single entry point for "may the current user edit content in this course".
@@ -26,7 +26,6 @@ readonly class IsAllowedToEditHelper
     public function __construct(
         private SettingsManager $settingsManager,
         private Security $security,
-        private RequestStack $requestStack,
         private CidReqHelper $cidReqHelper,
         private SessionVisibilityHelper $sessionVisibilityHelper,
         private StudentViewHelper $studentViewHelper,
@@ -62,17 +61,19 @@ readonly class IsAllowedToEditHelper
 
         // isGranted() applies the role hierarchy, so ROLE_GLOBAL_ADMIN is covered here;
         // User::hasRole() would not have matched it.
-        if ($this->security->isGranted('ROLE_ADMIN')
-            || (
-                $this->security->isGranted('ROLE_SESSION_MANAGER')
-                && 'true' === $this->settingsManager->getSetting('session.session_admins_edit_courses_content', true)
-            )
-        ) {
+        if ($this->security->isGranted('ROLE_ADMIN')) {
             return !$studentViewIsActive;
         }
 
         if ($session instanceof Session && $course instanceof Course && $this->isCourseLockedInsideSessions($course)) {
             return false;
+        }
+
+        if ($course instanceof Course && $this->security->isGranted('ROLE_SESSION_MANAGER')
+            && 'true' === $this->settingsManager->getSetting('session.session_admins_edit_courses_content', true)
+            && $this->permissionHelper->managesCourse($user, (int) $course->getId(), null === $session ? null : (int) $session->getId())
+        ) {
+            return !$studentViewIsActive;
         }
 
         // Restricted to the current course on purpose: Session::hasCoach() also matches a coach
@@ -82,7 +83,8 @@ readonly class IsAllowedToEditHelper
         $isCoachAllowedToEdit = $session instanceof Session
             && !$studentViewIsActive
             && Session::READ_ONLY !== $this->sessionVisibilityHelper->getSessionVisibility($session, $user)
-            && ($session->hasUserAsGeneralCoach($user) || $session->hasCourseCoachInCourse($user, $course));
+            && $course instanceof Course
+            && SessionCourseRole::Instructor === SessionCourseRole::resolve($user, $course, $session);
 
         $coachMayEdit = $isCoachAllowedToEdit
             && 'true' === $this->settingsManager->getSetting('session.allow_coach_to_edit_course_session', true);
@@ -129,18 +131,7 @@ readonly class IsAllowedToEditHelper
             return false;
         }
 
-        // Check literal teacher/admin roles or explicit grants, not the Symfony
-        // role hierarchy (which lets ROLE_HR inherit ROLE_TEACHER).
-        if ($user->isAdmin()) {
-            return true;
-        }
-
-        if ($user->isTeacher() || $this->permissionHelper->hasPermissionForUser('course:create', $user)) {
-            return 'true' === $this->settingsManager->getSetting('workflows.allow_users_to_create_courses', true);
-        }
-
-        // Written by LegacyListener, so it is missing outside a web request.
-        return (bool) $this->requestStack->getSession()->get('is_allowedCreateCourse');
+        return $this->permissionHelper->courseCreationAccess($user)->enabled($this->settingsManager);
     }
 
     /**

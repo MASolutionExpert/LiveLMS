@@ -56,13 +56,12 @@ final class CourseAccessResolver
 
         if (null !== $session) {
             // A general coach only has rights on the courses of the session.
-            if (($session->hasUserAsGeneralCoach($user) && $session->hasCourse($course))
-                || $session->hasCourseCoachInCourse($user, $course)
-            ) {
+            $sessionRole = SessionCourseRole::resolve($user, $course, $session);
+            if (SessionCourseRole::Instructor === $sessionRole) {
                 return [ResourceNodeVoter::ROLE_CURRENT_COURSE_SESSION_TEACHER];
             }
 
-            if ($session->hasUserInCourse($user, $course, Session::STUDENT)) {
+            if (SessionCourseRole::Learner === $sessionRole) {
                 return [ResourceNodeVoter::ROLE_CURRENT_COURSE_SESSION_STUDENT];
             }
         }
@@ -108,13 +107,7 @@ final class CourseAccessResolver
             return false;
         }
 
-        if (null !== $session
-            && (
-                ($session->hasUserAsGeneralCoach($user) && $session->hasCourse($course))
-                || $session->hasCourseCoachInCourse($user, $course)
-                || $session->hasUserInCourse($user, $course, Session::STUDENT)
-            )
-        ) {
+        if (null !== $session && null !== SessionCourseRole::resolve($user, $course, $session)) {
             return false;
         }
 

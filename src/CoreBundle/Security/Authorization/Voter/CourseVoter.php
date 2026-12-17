@@ -17,6 +17,7 @@ use LiveLMS\CoreBundle\Exception\NotAllowedException;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Helpers\CourseFromRequestHelper;
 use LiveLMS\CoreBundle\Security\CourseStudentAccessChecker;
+use LiveLMS\CoreBundle\Security\SessionCourseRole;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -155,13 +156,12 @@ class CourseVoter extends Voter
 
                 // Session-based access.
                 if (null !== $session && $user instanceof User) {
-                    if (($session->hasUserAsGeneralCoach($user) && $session->hasCourse($course))
-                        || $session->hasCourseCoachInCourse($user, $course)
-                    ) {
+                    $sessionRole = SessionCourseRole::resolve($user, $course, $session);
+                    if (SessionCourseRole::Instructor === $sessionRole) {
                         return true;
                     }
 
-                    if ($session->hasUserInCourse($user, $course, Session::STUDENT)) {
+                    if (SessionCourseRole::Learner === $sessionRole) {
                         if ($this->isCourseLockedForUser($user, $course, $session->getId())) {
                             throw new NotAllowedException($this->translator->trans('This course is locked. You must complete the prerequisite(s) first.'), 'warning', 403);
                         }

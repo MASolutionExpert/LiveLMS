@@ -150,7 +150,6 @@ final class LoginRedirectResolverTest extends TestCase
             new IsAllowedToEditHelper(
                 $settings,
                 $security,
-                new RequestStack(),
                 $this->createStub(CidReqHelper::class),
                 new SessionVisibilityHelper($this->createStub(TrackECourseAccessRepository::class), $settings),
                 $this->createStub(StudentViewHelper::class),

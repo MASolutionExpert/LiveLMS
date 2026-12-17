@@ -3110,20 +3110,14 @@ function api_is_platform_admin_by_id($user_id = null, $url = null)
  */
 function api_is_allowed_to_create_course()
 {
-    if (api_is_platform_admin()) {
-        return true;
+    $user = api_get_current_user();
+    if (null === $user) {
+        return false;
     }
 
-    // Teachers can only create courses
-    if (api_is_teacher()) {
-        if ('true' === api_get_setting('workflows.allow_users_to_create_courses')) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    return Session::read('is_allowedCreateCourse');
+    return Container::$container->get(PermissionHelper::class)
+        ->courseCreationAccess($user)
+        ->enabled(Container::getSettingsManager());
 }
 
 /**
@@ -3484,7 +3478,7 @@ function api_is_allowed_to_edit(
     $isAllowed = false;
 
     // If platform admin, allow unless student view is active
-    if (api_is_platform_admin($allowSessionAdminEdit)) {
+    if (api_is_platform_admin()) {
         if ($check_student_view && $studentView) {
             $isAllowed = false;
         } else {
@@ -3502,6 +3496,16 @@ function api_is_allowed_to_edit(
         if (!empty($lock['value'])) {
             return false;
         }
+    }
+
+    if ($allowSessionAdminEdit && ($actor = api_get_current_user()) instanceof User
+        && Container::$container->get(PermissionHelper::class)->managesCourse(
+            $actor,
+            (int) api_get_course_int_id(),
+            $sessionId ? (int) $sessionId : null
+        )
+    ) {
+        return !$check_student_view || !$studentView;
     }
 
     // ---------------------------------------------------------------------

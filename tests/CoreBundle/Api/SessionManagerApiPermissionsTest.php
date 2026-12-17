@@ -12,6 +12,7 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\ExtraField;
 use LiveLMS\CoreBundle\Entity\ExtraFieldValues;
 use LiveLMS\CoreBundle\Entity\Session;
+use LiveLMS\CoreBundle\Helpers\PermissionHelper;
 use LiveLMS\CoreBundle\Helpers\SessionManagerApiScope;
 use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use LiveLMS\CoreBundle\Repository\SessionRepository;
@@ -74,6 +75,13 @@ final class SessionManagerApiPermissionsTest extends AbstractApiTest
         $em->flush();
 
         $scope = self::getContainer()->get(SessionManagerApiScope::class);
+        $permissions = self::getContainer()->get(PermissionHelper::class);
+        self::assertTrue($permissions->managesCourse($manager, $ownedCourse->getId(), $owned->getId()));
+        self::assertTrue($permissions->managesCourse($manager, $ownedCourse->getId(), null));
+        self::assertFalse($permissions->managesCourse($manager, $foreignCourse->getId(), null));
+        self::assertFalse($permissions->managesCourse($manager, $ownedCourse->getId(), $foreign->getId()));
+        self::assertFalse($permissions->managesCourse($otherManager, $ownedCourse->getId(), $owned->getId()));
+        self::assertTrue($permissions->managesCourse($otherManager, $foreignCourse->getId(), $foreign->getId()));
         self::assertContains($owned->getId(), $scope->getSessionIds($manager));
         self::assertNotContains($foreign->getId(), $scope->getSessionIds($manager));
         self::assertContains($ownedCourse->getId(), $scope->getCourseIds($manager));

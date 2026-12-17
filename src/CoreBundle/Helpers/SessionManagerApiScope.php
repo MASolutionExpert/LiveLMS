@@ -16,7 +16,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 
 /**
- * Read-only scope for session-manager integrations. Never expands ROLE_ADMIN privileges.
+ * Assignment scope for session-manager operations. Never expands ROLE_ADMIN privileges.
  * Session managers can read data only in the URL serving the request and only for
  * their assigned sessions unless the existing "manage all sessions" setting is on.
  */
@@ -89,6 +89,39 @@ final readonly class SessionManagerApiScope
         }
 
         return array_map('intval', $this->connection->fetchFirstColumn($sql, $params, $types));
+    }
+
+    /**
+     * A course and a session in two separate allowed lists need not belong together.
+     */
+    public function includesCourse(User $actor, int $courseId, ?int $sessionId): bool
+    {
+        if ($courseId <= 0 || (null !== $sessionId && $sessionId <= 0)) {
+            return false;
+        }
+
+        $urlId = $this->currentUrlIdForActor($actor);
+        if (null === $urlId) {
+            return false;
+        }
+
+        $sql = 'SELECT 1 FROM session_rel_course sc
+                INNER JOIN access_url_rel_session rs ON rs.session_id = sc.session_id AND rs.access_url_id = :urlId
+                INNER JOIN access_url_rel_course rc ON rc.c_id = sc.c_id AND rc.access_url_id = :urlId
+                WHERE sc.c_id = :courseId';
+        $params = ['urlId' => $urlId, 'courseId' => $courseId];
+        if (null !== $sessionId) {
+            $sql .= ' AND sc.session_id = :sessionId';
+            $params['sessionId'] = $sessionId;
+        }
+        if (!$this->mayManageAllSessions()) {
+            $sql .= ' AND EXISTS (SELECT 1 FROM session_rel_user sr WHERE sr.session_id = sc.session_id
+                      AND sr.user_id = :actorId AND sr.relation_type = :adminRelation)';
+            $params['actorId'] = $actor->getId();
+            $params['adminRelation'] = Session::SESSION_ADMIN;
+        }
+
+        return false !== $this->connection->fetchOne($sql.' LIMIT 1', $params, array_fill_keys(array_keys($params), Types::INTEGER));
     }
 
     public function canReadSession(User $actor, Session $session): bool

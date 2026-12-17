@@ -21,7 +21,6 @@ use LiveLMS\CoreBundle\Repository\TrackECourseAccessRepository;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * IsAllowedToEditHelper is the single answer to "may this user edit course content".
@@ -79,6 +78,16 @@ final class IsAllowedToEditHelperTest extends TestCase
                 settings: ['session.session_admins_edit_courses_content' => 'true'],
             )->check(course: $this->course())
         );
+    }
+
+    public function testEditSettingDoesNotExpandAssignments(): void
+    {
+        self::assertFalse($this->build(
+            roles: ['ROLE_SESSION_MANAGER'],
+            settings: ['session.session_admins_edit_courses_content' => 'true'],
+            assigned: false,
+        )->check(course: $this->course()));
+        self::assertFalse($this->build()->check(course: $this->course(), session: $this->session(generalCoach: true, inScope: false)));
     }
 
     public function testCourseTeacherMayEdit(): void
@@ -233,6 +242,7 @@ final class IsAllowedToEditHelperTest extends TestCase
         array $settings = [],
         bool $courseLocked = false,
         bool $withUser = true,
+        bool $assigned = true,
     ): IsAllowedToEditHelper {
         $user ??= $withUser ? $this->createStub(User::class) : null;
 
@@ -262,10 +272,12 @@ final class IsAllowedToEditHelperTest extends TestCase
             $courseLocked ? $this->lockValue() : null
         );
 
+        $permission = $this->createStub(PermissionHelper::class);
+        $permission->method('managesCourse')->willReturn($assigned);
+
         return new IsAllowedToEditHelper(
             $settingsManager,
             $security,
-            new RequestStack(),
             $this->createStub(CidReqHelper::class),
             // Readonly, so it cannot be doubled; the real one falls back to
             // Session::setAccessVisibilityByUser(), which the session double answers.
@@ -276,7 +288,7 @@ final class IsAllowedToEditHelperTest extends TestCase
             $studentViewHelper,
             new UserHelper($security),
             $extraFieldValues,
-            $this->createStub(PermissionHelper::class),
+            $permission,
         );
     }
 
@@ -294,8 +306,10 @@ final class IsAllowedToEditHelperTest extends TestCase
         bool $courseCoachHere = false,
         bool $generalCoach = false,
         int $visibility = Session::AVAILABLE,
+        bool $inScope = true,
     ): Session {
         $session = $this->createStub(Session::class);
+        $session->method('hasCourse')->willReturn($inScope);
         $session->method('getId')->willReturn(7);
         $session->method('getDuration')->willReturn(0);
         $session->method('hasCourseCoachInCourse')->willReturn($courseCoachHere);

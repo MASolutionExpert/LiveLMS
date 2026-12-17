@@ -1668,11 +1668,24 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
     }
 
     /**
-     * Returns the user roles (persisted + temporary).
+     * @return list<string> explicit platform assignments only, independent of the current request
+     */
+    public function assignedPlatformRoles(): array
+    {
+        $roles = array_map('strtoupper', $this->roles);
+
+        return array_values(array_unique(array_filter(
+            $roles,
+            static fn (string $role): bool => str_starts_with($role, 'ROLE_') && !str_starts_with($role, 'ROLE_CURRENT_')
+            && !\in_array($role, ['ROLE_USER', 'ROLE_ANONYMOUS', 'ROLE_'], true)
+        )));
+    }
+
+    /**
+     * Symfony also needs the baseline and transient course roles.
      */
     public function getRoles(): array
     {
-        // Never trust persisted roles to be free of context roles (backward compat safety).
         $persisted = array_map('strtoupper', $this->roles);
         $persisted = array_values(array_diff($persisted, self::CONTEXT_ROLES));
 

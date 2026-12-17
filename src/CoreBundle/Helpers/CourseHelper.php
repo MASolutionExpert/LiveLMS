@@ -60,6 +60,7 @@ use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
 use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
 use LiveLMS\CoreBundle\Search\Xapian\XapianIndexService;
 use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
+use LiveLMS\CoreBundle\Security\CourseCreationAccess;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
 use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
@@ -1924,7 +1925,9 @@ class CourseHelper
             }
         }
 
-        if ($this->security->isGranted('ROLE_ADMIN') && empty($params['user_id'])) {
+        $currentActor = $this->security->getUser();
+        $actorAccess = $currentActor instanceof User ? $this->permissionHelper->courseCreationAccess($currentActor) : null;
+        if (CourseCreationAccess::Administrator === $actorAccess && empty($params['user_id'])) {
             $this->debugLog('createCourse:limit:adminBypass', [
                 'userId' => $ownerUser->getId(),
             ]);
@@ -1933,32 +1936,31 @@ class CourseHelper
         }
 
         // An active service extends benefits, not the right to create a course.
-        $currentActor = $this->security->getUser();
         if ($currentActor instanceof User
-            && !$this->security->isGranted('ROLE_ADMIN')
+            && CourseCreationAccess::Administrator !== $actorAccess
             && 'true' === $this->settingsManager->getSetting('course.course_validation', true)
         ) {
             throw new RuntimeException($this->translator->trans('Course creation requires administrator approval. Submit a course request instead.'));
         }
-        if ($currentActor instanceof User && !$this->hasCourseCreationRole($currentActor)) {
+        if (CourseCreationAccess::Denied === $actorAccess) {
             throw new RuntimeException($this->translator->trans('You do not have permission to create courses.'));
         }
 
         // A delegated role may create its own courses, not assign ownership to another user.
         if ($currentActor instanceof User
-            && !$this->isCourseCreationAdmin($currentActor)
-            && !$this->isCourseCreationTeacher($currentActor)
+            && CourseCreationAccess::Delegated === $actorAccess
             && !empty($params['user_id'])
             && (int) $params['user_id'] !== $currentActor->getId()
         ) {
             throw new RuntimeException($this->translator->trans('You cannot create courses for another user.'));
         }
 
-        if (!$this->isCourseCreationAdmin($ownerUser)) {
-            if (!$this->hasCourseCreationRole($ownerUser)) {
+        $ownerAccess = $ownerUser === $currentActor && null !== $actorAccess ? $actorAccess : $this->permissionHelper->courseCreationAccess($ownerUser);
+        if (CourseCreationAccess::Administrator !== $ownerAccess) {
+            if (CourseCreationAccess::Denied === $ownerAccess) {
                 throw new RuntimeException($this->translator->trans('You do not have permission to create courses.'));
             }
-            if ('true' !== $this->settingsManager->getSetting('workflows.allow_users_to_create_courses', true)) {
+            if (!$ownerAccess->enabled($this->settingsManager)) {
                 throw new RuntimeException($this->translator->trans('Course creation by trainers is disabled on this platform.'));
             }
         }
@@ -1991,7 +1993,8 @@ class CourseHelper
         $globalLimit = $this->resolveBaseMaxCoursesPerUser();
         $serviceLimit = $this->resolveValidBuyCoursesMaxCoursesForUser($user);
 
-        if ($this->isCourseCreationAdmin($user)) {
+        $access = $this->permissionHelper->courseCreationAccess($user);
+        if (CourseCreationAccess::Administrator === $access) {
             return [
                 'canCreate' => true,
                 'currentCount' => 0,
@@ -2002,7 +2005,7 @@ class CourseHelper
             ];
         }
 
-        if (!$this->hasCourseCreationRole($user)) {
+        if (CourseCreationAccess::Denied === $access) {
             return [
                 'canCreate' => false,
                 'currentCount' => 0,
@@ -2013,7 +2016,7 @@ class CourseHelper
             ];
         }
 
-        if ('true' !== $this->settingsManager->getSetting('workflows.allow_users_to_create_courses', true)) {
+        if (!$access->enabled($this->settingsManager)) {
             return [
                 'canCreate' => false,
                 'currentCount' => 0,
@@ -2077,27 +2080,6 @@ class CourseHelper
         ;
 
         return (int) $qb->getQuery()->getSingleScalarResult();
-    }
-
-    private function isCourseCreationAdmin(User $user): bool
-    {
-        $roles = $user->getRoles();
-
-        return \in_array('ROLE_ADMIN', $roles, true) || \in_array('ROLE_GLOBAL_ADMIN', $roles, true);
-    }
-
-    private function isCourseCreationTeacher(User $user): bool
-    {
-        return \in_array('ROLE_TEACHER', $user->getRoles(), true);
-    }
-
-    private function hasCourseCreationRole(User $user): bool
-    {
-        // Preserve the existing administrator and trainer behavior. Other roles
-        // require an explicit course:create grant in the permissions matrix.
-        return $this->isCourseCreationAdmin($user)
-            || $this->isCourseCreationTeacher($user)
-            || $this->permissionHelper->hasPermissionForUser('course:create', $user);
     }
 
     private function resolveBuyCoursesServiceSaleCourseCreationSelection(User $user, int $serviceSaleId): array

@@ -46,12 +46,6 @@ final readonly class CourseStudentAccessChecker
         }
 
         // A sid parameter alone must not bypass the suspended direct subscription.
-        return !$session instanceof Session
-            || !$session->hasCourse($course)
-            || !(
-                $session->hasUserInCourse($user, $course, Session::STUDENT)
-                || $session->hasUserAsGeneralCoach($user)
-                || $session->hasCourseCoachInCourse($user, $course)
-            );
+        return null === $session || null === SessionCourseRole::resolve($user, $course, $session);
     }
 }

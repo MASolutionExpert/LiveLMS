@@ -9,8 +9,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\Entity\Permission;
 use LiveLMS\CoreBundle\Entity\PermissionRelRole;
 use LiveLMS\CoreBundle\Entity\Role;
+use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\CourseHelper;
+use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use LiveLMS\CoreBundle\Helpers\PermissionHelper;
+use LiveLMS\CoreBundle\Security\CourseCreationAccess;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -119,6 +122,40 @@ final class CourseCreationRolePermissionTest extends WebTestCase
         self::assertSame(200, $client->getResponse()->getStatusCode());
 
         return json_decode((string) $client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
+    }
+
+    public function testOperatorGrantAndRevocationReachLegacyAndModernCode(): void
+    {
+        $client = self::createClient();
+        $user = $this->createUser('operator_course_scope', role: 'ROLE_SESSION_MANAGER');
+        self::getContainer()->get(SettingsManager::class)->updateSetting('workflows.allow_users_to_create_courses', 'true');
+        $client->loginUser($user);
+        foreach ([false, true, false] as $enabled) {
+            $this->setCourseCreateGrant('SESSION_MANAGER', $enabled);
+            $client->request('GET', '/course/create-capability');
+            self::assertSame($enabled, $this->capability($client)['canCreate']);
+            self::assertSame($enabled, self::getContainer()->get(IsAllowedToEditHelper::class)->canCreateCourse());
+            self::assertSame($enabled, api_is_allowed_to_create_course());
+        }
+    }
+
+    public function testTemporaryRolesAreNotPlatformAssignments(): void
+    {
+        self::createClient();
+        $this->setCourseCreateGrant('SESSION_MANAGER', true);
+        $user = (new User())->setRoles(['ROLE_STUDENT', 'ROLE_CURRENT_COURSE_TEACHER']);
+        $user->addTemporaryRole('ROLE_SESSION_MANAGER');
+        $user->addTemporaryRole('ROLE_TEACHER');
+        $user->addTemporaryRole('ROLE_ADMIN');
+        self::assertSame(['ROLE_STUDENT'], $user->assignedPlatformRoles());
+        self::assertContains('ROLE_CURRENT_COURSE_TEACHER', $user->getRoles());
+        $helper = self::getContainer()->get(PermissionHelper::class);
+        self::assertFalse($helper->hasPermissionForUser('course:create', $user));
+        self::assertSame(CourseCreationAccess::Denied, $helper->courseCreationAccess($user));
+        $user->addRole('ROLE_SESSION_MANAGER');
+        self::assertSame(CourseCreationAccess::Delegated, $helper->courseCreationAccess($user));
+        $user->addRole('ROLE_GLOBAL_ADMIN');
+        self::assertSame(CourseCreationAccess::Administrator, $helper->courseCreationAccess($user));
     }
 
     private function setCourseCreateGrant(string $roleCode, bool $enabled): void
