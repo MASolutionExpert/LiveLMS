@@ -81,6 +81,11 @@
       <file>tests/CoreBundle/Security/CourseStudentAccessCheckerTest.php</file>
       <file>tests/CoreBundle/Security/Authorization/Voter/CourseVoterTest.php</file>
       <file>tests/CoreBundle/Security/SessionCourseRoleTest.php</file>
+      <file>tests/CoreBundle/Legacy/ExerciseGridResourceTest.php</file>
+      <file>tests/CoreBundle/Legacy/SessionAccessControlTest.php</file>
+      <file>tests/CoreBundle/Legacy/SessionGeneralCoachTrackingAccessTest.php</file>
+      <file>tests/CoreBundle/Legacy/AttendanceAccessControlTest.php</file>
+      <file>tests/CoreBundle/Security/Authorization/Voter/SessionVoterTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>

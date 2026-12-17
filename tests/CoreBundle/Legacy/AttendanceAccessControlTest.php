@@ -61,7 +61,7 @@ final class AttendanceAccessControlTest extends KernelTestCase
     {
         $this->conn->executeStatement(
             'INSERT INTO c_attendance (title, active, attendance_qualify_max, attendance_weight, locked, require_unique)
-             VALUES (?, 1, 0, 1, 0, 0)',
+             VALUES (?, 1, 0, 1, 0, false)',
             ['aa_att_'.(++$this->seq)]
         );
         $id = (int) $this->conn->lastInsertId();
@@ -79,7 +79,7 @@ final class AttendanceAccessControlTest extends KernelTestCase
     private function cal(int $attId, string $dateTime): int
     {
         $this->conn->executeStatement(
-            'INSERT INTO c_attendance_calendar (attendance_id, date_time, done_attendance, blocked) VALUES (?, ?, 0, 0)',
+            'INSERT INTO c_attendance_calendar (attendance_id, date_time, done_attendance, blocked) VALUES (?, ?, false, false)',
             [$attId, $dateTime]
         );
 

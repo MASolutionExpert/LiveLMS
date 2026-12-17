@@ -111,7 +111,7 @@ class Import
             return [];
         }
 
-        $reader = Reader::createFromPath($filename, 'r');
+        $reader = Reader::from($filename, 'r');
         if ($reader) {
             $reader->setDelimiter($delimiter);
             $reader->setHeaderOffset(0);

@@ -20,6 +20,6 @@ An operator is a product mapping to the existing session manager. No new databas
 
 ## Verification and limits
 
-The CI suite includes scoped session API access, global role management, legacy account editing, grant/revocation, creation requests, teacher and learner membership, and course voting. Use isolated fixtures only. The existing subtree administrator test is skipped by PHPUnit because CLI does not resolve a real child host. Test that case in a browser before enabling multi-portal operation.
+The CI suite includes scoped session API access, global role management, legacy account editing, grant/revocation, creation requests, teacher and learner membership, course voting, legacy session administration, coach tracking, exercise lists and attendance records. Use isolated fixtures only. The existing subtree administrator test is skipped by PHPUnit because CLI does not resolve a real child host. Test that case in a browser before enabling multi-portal operation.
 
 The remaining workflows have separate acceptance criteria. Verify enrollment and course visibility in 2.4, grading and attempt ownership in 2.5, and operator reporting and audit history in 2.7. This change does not install a dedicated operator dashboard, enable OTP, or replace every legacy permission check.

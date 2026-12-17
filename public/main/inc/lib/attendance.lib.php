@@ -148,7 +148,7 @@ class Attendance
         return (int) Container::getEntityManager()
             ->createQuery(
                 'UPDATE '.CAttendanceSheet::class.' s SET s.presence = :presence
-                 WHERE s.user = :userId AND s."attendanceCalendar" = :calendarId'
+                 WHERE s.user = :userId AND s.attendanceCalendar = :calendarId'
             )
             ->setParameter('presence', $presence)
             ->setParameter('userId', $userId)
@@ -179,7 +179,7 @@ class Attendance
     private static function deleteCalendarWithSheet(int $calendarId): void
     {
         $em = Container::getEntityManager();
-        $em->createQuery('DELETE FROM '.CAttendanceSheet::class.' s WHERE s."attendanceCalendar" = :calendarId')
+        $em->createQuery('DELETE FROM '.CAttendanceSheet::class.' s WHERE s.attendanceCalendar = :calendarId')
             ->setParameter('calendarId', $calendarId)
             ->execute()
         ;
@@ -933,7 +933,7 @@ class Attendance
 
         // update done_attendance inside attendance calendar table
         Container::getEntityManager()
-            ->createQuery('UPDATE '.CAttendanceCalendar::class.' c SET c."doneAttendance" = true WHERE c.iid = :calendarId')
+            ->createQuery('UPDATE '.CAttendanceCalendar::class.' c SET c.doneAttendance = true WHERE c.iid = :calendarId')
             ->setParameter('calendarId', $calendar_id)
             ->execute()
         ;
@@ -1038,7 +1038,7 @@ class Attendance
         // update attendance qualify max
         $count_done_calendar = self::get_done_attendance_calendar($attendance);
         $em->createQuery(
-            'UPDATE '.CAttendance::class.' a SET a."attendanceQualifyMax" = :qualifyMax WHERE a.iid = :attendanceId'
+            'UPDATE '.CAttendance::class.' a SET a.attendanceQualifyMax = :qualifyMax WHERE a.iid = :attendanceId'
         )
             ->setParameter('qualifyMax', (int) $count_done_calendar)
             ->setParameter('attendanceId', (int) $attendanceId)
@@ -1868,7 +1868,7 @@ class Attendance
         ;
 
         if (!$exists) {
-            $em->createQuery('UPDATE '.CAttendanceCalendar::class.' c SET c."dateTime" = :dateTime WHERE c.iid = :calendarId')
+            $em->createQuery('UPDATE '.CAttendanceCalendar::class.' c SET c.dateTime = :dateTime WHERE c.iid = :calendarId')
                 ->setParameter('dateTime', (string) $this->date_time)
                 ->setParameter('calendarId', $calendar_id)
                 ->execute()

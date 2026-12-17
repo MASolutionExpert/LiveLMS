@@ -86,11 +86,11 @@ final class SessionAccessControlTest extends AbstractApiTest
     {
         $name = 'sa2_'.$suffix.'_'.getmypid().'_'.(++$this->seq);
         $this->conn()->executeStatement(
-            'INSERT INTO user (username, username_canonical, email, email_canonical, firstname, lastname, locale,
+            'INSERT INTO "user" (username, username_canonical, email, email_canonical, firstname, lastname, locale,
                 password, timezone, locked, expired, credentials_expired, salt, roles, status, active, uuid,
                 mfa_enabled, created_at, updated_at, official_code)
-             VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', 0, 0, 0, \'x\', ?, ?, 1,
-                UNHEX(REPLACE(UUID(), \'-\', \'\')), 0, NOW(), NOW(), \'\')',
+             VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', false, false, false, \'x\', ?, ?, 1,
+                gen_random_uuid(), false, NOW(), NOW(), \'\')',
             [$name, $name, $name.'@example.com', $name.'@example.com', 'First'.$suffix, 'Last'.$suffix, json_encode([$role]), $status]
         );
         $id = (int) $this->conn()->lastInsertId();
@@ -128,7 +128,7 @@ final class SessionAccessControlTest extends AbstractApiTest
         $code = strtoupper('sa2_'.$title.'_'.getmypid().'_'.(++$this->seq));
         $this->conn()->executeStatement(
             'INSERT INTO course (language_id, title, code, visual_code, directory, visibility, video_url, sticky, creation_date, subscribe, unsubscribe, popularity)
-             VALUES ((SELECT MIN(id) FROM language), ?, ?, ?, ?, 2, \'\', 0, NOW(), 1, 0, 0)',
+             VALUES ((SELECT MIN(id) FROM language), ?, ?, ?, ?, 2, \'\', false, NOW(), true, false, 0)',
             ['sa2_'.$title, $code, $code, $code]
         );
 
@@ -346,7 +346,7 @@ final class SessionAccessControlTest extends AbstractApiTest
     public function testCsvImportUpdateSkipsSessionsTheUserDoesNotManage(): void
     {
         [$mine, $theirs] = $this->fixture();
-        $this->conn()->executeStatement('UPDATE session SET description = ?, show_description = 0 WHERE id IN (?, ?)', ['orig', $mine, $theirs]);
+        $this->conn()->executeStatement('UPDATE session SET description = ?, show_description = false WHERE id IN (?, ?)', ['orig', $mine, $theirs]);
         $csv = tempnam(sys_get_temp_dir(), 'sa2');
         file_put_contents(
             $csv,
