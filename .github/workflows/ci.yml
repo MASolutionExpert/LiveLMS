@@ -63,7 +63,7 @@ jobs:
           ini-values: memory_limit=1024M, max_execution_time=600
 
       - name: Prepare required runtime directories
-        run: mkdir -p var/translations
+        run: mkdir -p var/templates var/translations
 
       - name: Install PHP dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
