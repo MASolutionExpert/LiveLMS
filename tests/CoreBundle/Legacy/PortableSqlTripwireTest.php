@@ -68,6 +68,7 @@ final class PortableSqlTripwireTest extends TestCase
         'public/main/session/session_list_custom.php' => ['MONTH()/YEAR() DQL' => 'Not SQL: JavaScript date.js Date.today().next().month().'],
         'public/main/work/work_list_all.php' => ['REGEXP/RLIKE' => 'Not SQL: JavaScript variable named regexp (a client-side regular expression).'],
         'src/CourseBundle/Component/CourseCopy/CommonCartridge/Import/Lib/validateurlsyntax.php' => ['REGEXP/RLIKE' => 'Not SQL: a PHP variable named $regexp holding a preg pattern.'],
+        'src/CoreBundle/Twig/Extension/LiveLMSExtension.php' => ['REGEXP/RLIKE' => 'Not SQL: the JavaScript RegExp constructor used by the inline password-strength checker.'],
         'public/main/exercise/answer.class.php' => ['RAND()' => 'readOrderedBy(\'rand()\') is a sentinel the method itself recognises and turns into a PHP shuffle; no RAND() reaches the database.'],
         'public/main/inc/lib/add_course.lib.inc.php' => ['RAND()' => self::PHP_RAND],
         'public/main/inc/lib/nusoap/class.soapclient.php' => ['RAND()' => self::PHP_RAND],
