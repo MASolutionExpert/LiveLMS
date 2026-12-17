@@ -6072,10 +6072,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"easytimer.js@npm:^1.3.2":
-  version: 1.3.2
-  resolution: "easytimer.js@npm:1.3.2"
-  checksum: 10c0/6f4d72048363b1c300eba223132e126a2d13e599e803e40d594e34487c4e8736ba6159ac80d9b048558ddbb0158c1287aec38f3133b4214c8a5315d72da405fc
+"easytimer.js@npm:^4.6.0":
+  version: 4.6.0
+  resolution: "easytimer.js@npm:4.6.0"
+  checksum: 10c0/5aa8efb7953c3d51d960c3d368ee39fc1901dcf1646a1d409dead7e2959c3ad614724c58e7a88cfe1fbe470c9ef9677376516a8c26c431b501e8e087ef8ec7d8
   languageName: node
   linkType: hard
 
@@ -7945,7 +7945,7 @@ __metadata:
     dotenv: "npm:^17.4.2"
     dropzone: "npm:^5.9.3"
     easy-pie-chart: "npm:^2.1.7"
-    easytimer.js: "npm:^1.3.2"
+    easytimer.js: "npm:^4.6.0"
     eslint: "npm:^10.13.0"
     eslint-config-prettier: "npm:^10.1.8"
     eslint-plugin-prettier: "npm:^5.5.7"
