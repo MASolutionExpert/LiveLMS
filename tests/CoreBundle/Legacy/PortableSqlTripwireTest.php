@@ -88,6 +88,8 @@ final class PortableSqlTripwireTest extends TestCase
         'src/CoreBundle/Controller/StudentSuccessLearnerController.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
         'src/CoreBundle/Controller/TwoFactorController.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
         'src/CoreBundle/Helpers/BuyCoursesPurchaseReminderHelper.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
+        'src/CoreBundle/Security/PasswordRenewalPolicy.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
+        'src/CoreBundle/Session/SessionTiming.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
         'src/CoreBundle/Security/TemporaryPasswordPolicy.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
         'src/CoreBundle/Security/TwoFactor/TotpVerifier.php' => ['CURDATE/NOW' => self::PHP_CLOCK_NOW],
         'src/CoreBundle/Security/TwoFactor/TwoFactorCredentials.php' => ['CURDATE/NOW' => 'The SQL is portable (bound timestamp parameter); only the PHP clock->now() call matches.'],

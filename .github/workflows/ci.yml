@@ -99,6 +99,31 @@ jobs:
           php bin/console lint:container --env=test --no-interaction
           php bin/console lint:container --env=prod --no-interaction
 
+      # Functional login tests render Twig pages with real Encore entrypoints.
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26.15.0'
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Verify pinned Yarn
+        run: |
+          node --version
+          node .yarn/releases/yarn-4.19.0.cjs --version
+          test "$(node .yarn/releases/yarn-4.19.0.cjs --version)" = "4.19.0"
+
+      - name: Install JavaScript dependencies
+        run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+
+      - name: Build minified production assets
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: node .yarn/releases/yarn-4.19.0.cjs build
+
+      - name: Verify login template dependencies
+        run: test -s public/build/entrypoints.json && test -s public/build/manifest.json
+
       - name: Run PHPUnit
         run: vendor/bin/phpunit -c phpunit.ci.xml.dist --no-coverage
 
