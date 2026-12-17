@@ -85,3 +85,11 @@ A substantial task is complete only when code, tests, documentation, and server/
 - remaining risks and known technical debt.
 
 Never claim success without tool output proving it. Keep product status explicit: implemented, partially implemented, planned, or unverified.
+
+## Dependency and compatibility policy
+
+- Tested platform baseline: PHP 8.5, Symfony 7.4 LTS, PostgreSQL 18, Doctrine ORM 3.x, Doctrine DBAL 3.x, API Platform 4.4, Node.js 26.15.0, and Yarn 4.19.0. Keep all Symfony components on the 7.4 line; do not mix Symfony 8 components into this application as part of routine updates.
+- Prefer the newest stable patch/minor release within the tested major line. A newer major version is not automatically a better choice.
+- Before a major upgrade, read upstream upgrade notes, inspect the project's actual use of removed APIs/configuration, check all Composer/Yarn constraints, add focused regression tests, run the full backend suite and production asset workflow, and record the migration/hold decision in `docs/TESTING.md`.
+- Current deliberate major-version holds are documented in `docs/TESTING.md`: Doctrine DBAL 4 with DoctrineBundle 3/MigrationsBundle 4, Lexik JWT 3, Endroid QR Code 6, API Platform 5, Guzzle 8, PHPUnit 13, and Symfony MCP Bundle 0.15. Do not bypass these holds without completing the relevant migration.
+- After PHP dependency changes, run `composer audit --locked`; after frontend dependency changes, run `yarn npm audit --all` and the complete production asset build. A cached Composer advisory result is not definitive when Packagist cannot be reached.

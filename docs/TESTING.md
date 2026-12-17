@@ -40,6 +40,35 @@ The application baseline is Symfony 7.4, including transitive Symfony components
 Run `composer audit --locked` after dependency changes. A high-severity Guzzle advisory affecting versions below 7.19.1 was resolved by locking the direct dependency to `^7.19.1`; the current audit result must remain clean. If Packagist cannot refresh its index because of a network timeout and Composer falls back to cached advisory metadata, record that limitation and rerun the audit when Packagist is reachable; a cached clean result is not a definitive current-feed check.
 
 
+### Dependency audit snapshot (2026-12-17)
+
+- `composer audit --locked --no-interaction`: no security vulnerability advisories found.
+- `yarn npm audit --all`: no audit suggestions.
+- `composer outdated --direct --no-dev --minor-only` and `--patch-only`: no direct dependencies have a newer release within their current major line. Remaining direct updates are major-version migrations and must be reviewed individually; Symfony 7.4 LTS remains the framework baseline.
+
+### Validated PHP bundle major upgrades
+
+The current compatible major-version baseline includes:
+
+- `doctrine/doctrine-fixtures-bundle` 4.3.1: requires Doctrine Data Fixtures 2.2+, supports ORM 2/3, DBAL 3+, and Symfony 6.4/7/8. Project fixture loaders already declare `: void` and extend the public `Fixture` base class; do not extend internal bundle classes.
+- `symfony/monolog-bundle` 4.1.0: requires Monolog 3.12+ and Symfony 7.3+. The application uses `excluded_http_codes` and does not use removed handler types or options from 4.0.
+- `vich/uploader-bundle` 3.0.0: requires PHP 8.3+ and Symfony 7.4+. Entity mappings use PHP attributes, not annotations. Custom Asset namers must accept `object|array` and type their mapping argument as `PropertyMappingInterface`; they must reject values that are not `Asset`. No custom storage implementation is registered. `AssetNamerCompatibilityTest` guards these contracts.
+
+Review each package's upstream upgrade notes before changing these constraints again. Keep the application on Symfony 7.4 LTS; do not upgrade the whole framework to Symfony 8 as part of a routine dependency refresh.
+
+### Deferred major migrations
+
+Do not treat the following as routine lockfile refreshes. They need a dedicated migration and focused regression coverage:
+
+- Doctrine DBAL 4 / DoctrineBundle 3 / DoctrineMigrationsBundle 4 are a coordinated platform change. DoctrineBundle 3.4.2 and MigrationsBundle 4.0.1 require DBAL 4; the current tested baseline is DBAL 3.10.7 with ORM 3.8.0.
+- Lexik JWT Authentication Bundle 3.x removes `JWTUserToken`; several current controllers, listeners, and subscribers still use that token class. Keep the compatible 2.x line until the authentication-token migration is complete.
+- Endroid QR Code 6 removes the legacy `ErrorCorrectionLevelHigh` class and changes the builder API. Current QR-generation code still uses those APIs; migrate all call sites together before upgrading.
+- API Platform 5 is a major API/resource-metadata migration. Keep the tested 4.4.12 line until the resource configuration, serializer behavior, and MCP integration are reviewed together.
+- Guzzle 8 is not accepted while the application's dependency constraints remain on Guzzle 7; keep the patched 7.19.1 baseline.
+- PHPUnit 13 is a separate test-framework migration. Keep the passing PHPUnit 12.5.48 baseline until the full suite and extensions are verified.
+- Symfony MCP Bundle 0.15 changes the client/server configuration schema; retain 0.12 until its dedicated configuration migration is implemented.
+- Other Composer-reported major candidates remain unapproved pending usage and API review: A2lix Translation Form Bundle 4, BigBlueButton PHP API 3, Gregwar Captcha Bundle 3, Knp Components 5, Laminas Filter 3, ZipStream 3, Web Push 11, Pagerfanta 4, PHPWord 1.4, Sabre VObject 5, simPod UTCDateTime 0.4, Sonata Exporter 3, and Stripe PHP 23. Where source usage is absent, verify runtime/plugin integrations before deciding whether to remove the direct requirement or migrate it.
+
 ## Frontend dependency compatibility holds
 
 Do not automatically update `webpack` beyond the current locked 5.111.1 until the installed Symfony Webpack Encore copy-files-loader no longer imports the removed `webpack/lib/dependencies/LoaderDependency` path. Likewise, keep `@babel/preset-env` and `@maxgraph/core` on their current locked versions until their grouped updates pass the production build and compatibility review. Do not bypass Yarn's package-quarantine errors: treat quarantined releases as a supply-chain hold and wait for registry clearance or investigate through the package's official security channel. Dependabot version updates use a 7-day release cooldown to avoid immediately adopting newly published or quarantined releases; GitHub security updates remain immediate and are not delayed by this cooldown.

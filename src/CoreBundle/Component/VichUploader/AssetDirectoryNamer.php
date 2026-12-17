@@ -12,7 +12,7 @@ use LiveLMS\CoreBundle\Repository\AssetRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-use Vich\UploaderBundle\Mapping\PropertyMapping;
+use Vich\UploaderBundle\Mapping\PropertyMappingInterface;
 use Vich\UploaderBundle\Naming\ConfigurableInterface;
 use Vich\UploaderBundle\Naming\DirectoryNamerInterface;
 
@@ -54,8 +54,11 @@ class AssetDirectoryNamer implements DirectoryNamerInterface, ConfigurableInterf
         $this->dirs = $options['dirs'];
     }
 
-    public function directoryName($object, PropertyMapping $mapping): string
+    public function directoryName(array|object $object, PropertyMappingInterface $mapping): string
     {
+        if (!$object instanceof Asset) {
+            throw new InvalidArgumentException('Expected object of type Asset.');
+        }
         $fileName = $mapping->getFileName($object);
         $category = $this->propertyAccessor->getValue($object, $this->propertyPath);
 

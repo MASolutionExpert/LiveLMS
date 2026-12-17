@@ -11,7 +11,7 @@ use LiveLMS\CoreBundle\Entity\Asset;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Vich\UploaderBundle\Mapping\PropertyMapping;
+use Vich\UploaderBundle\Mapping\PropertyMappingInterface;
 use Vich\UploaderBundle\Naming\NamerInterface;
 
 use const PATHINFO_EXTENSION;
@@ -30,7 +30,7 @@ class AssetFileNameNamer implements NamerInterface
         $this->translator = $translator;
     }
 
-    public function name($object, PropertyMapping $mapping): string
+    public function name(array|object $object, PropertyMappingInterface $mapping): string
     {
         if (!$object instanceof Asset) {
             throw new InvalidArgumentException('Expected object of type Asset.');
