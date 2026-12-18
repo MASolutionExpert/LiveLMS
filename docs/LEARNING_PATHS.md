@@ -8,4 +8,10 @@ The builder delete and SCORM update POST operations now bind numeric itemId and 
 
 Run the LearningPath tests and LpAccessControlTest listed in phpunit.ci.xml.dist against a disposable PostgreSQL test database with the CI fixtures. Verify the persisted percentage after a completed attempt and check that another view cannot contribute to it.
 
-Scope limits include concurrent submissions, full browser playback, end-to-end deletion and migration of the remaining legacy player. These require separate verification before production rollout.
+## Runtime follow-up
+
+The legacy entry point now uses Doctrine Collections Order. It opens the Vue runtime for the native document course. Legacy display, Vue progress and exercise submission share PathProgress for standard counts. Partial SCORM progress cannot round to 100. Separate score-based and Rise policies remain in place.
+
+Submission and final correction hold a PostgreSQL write lock on the path view until flush and commit. To reproduce the contention test on disposable fixtures, start two processes in separate transactions, each updating a different quiz in one view. Hold the first transaction after record and flush for three seconds. Confirm the second blocks and includes both results after commit. In the 16-item fixture with two completed documents the workers reported 3/16 and 4/16. The stored percentage was 25.
+
+Chromium smoke test on isolated CI fixtures used the admin account, opened the AIACT path through lp_controller.php, verified first and second document content, returned to the first and reloaded. This leaves learner-specific playback, concurrent retries of one quiz, deletion and the remaining legacy entry points for separate testing.

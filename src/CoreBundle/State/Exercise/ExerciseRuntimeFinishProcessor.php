@@ -262,8 +262,7 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
             ->setOrigLpItemViewId((int) $lpItemView->getIid())
         ;
 
-        $lpView->setLastItem($lpItemId);
-        $progressData = $this->pathProgress->update($lpItemView);
+        $progressData = $this->pathProgress->record($lpItemView);
 
         return [
             'enabled' => true,

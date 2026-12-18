@@ -8,6 +8,7 @@ namespace LiveLMS\Tests\CoreBundle\State\LearningPath;
 
 use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
+use LiveLMS\CoreBundle\Service\LearningPath\PathProgress;
 use LiveLMS\CoreBundle\State\LearningPath\LearningPathRuntimeProgressManager;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CLpItem;
@@ -31,6 +32,16 @@ final class LearningPathRuntimeProgressManagerTest extends TestCase
             $this->createStub(EventDispatcherInterface::class),
             new ArticulateRiseSuspendDataDecoder(),
         );
+    }
+
+    public function testProgressRequiresEveryItemBeforeReportingCompletion(): void
+    {
+        self::assertSame(['99', '%'], PathProgress::display(199, 200, '%'));
+        self::assertSame(99, PathProgress::percentage(0.999, 1));
+        self::assertSame(100, PathProgress::percentage(200, 200));
+        self::assertSame([0, '/0'], PathProgress::display(2, 0, 'abs'));
+        self::assertSame([0, '/4'], PathProgress::display(-1, 4, 'abs'));
+        self::assertSame([4, '/4'], PathProgress::display(7, 4, 'abs'));
     }
 
     public function testStandardScormProgressMeasureTakesPriorityOverRiseSuspendData(): void

@@ -11,6 +11,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Enums\ObjectIcon;
 use LiveLMS\CoreBundle\Event\Events;
 use LiveLMS\CoreBundle\Event\LearningPathEndedEvent;
+use LiveLMS\CoreBundle\Service\LearningPath\PathProgress;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
@@ -44,6 +45,7 @@ use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use LiveLMS\CourseBundle\Repository\CLpRelUserRepository;
 use LiveLMSSession as Session;
 use Doctrine\Common\Collections\Criteria;
+use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\QueryBuilder;
 use PhpZip\ZipFile;
 use Symfony\Component\Filesystem\Exception\FileNotFoundException;
@@ -259,8 +261,8 @@ class learnpath
                 ->where($criteria->expr()->neq('path', 'root'))
                 ->orderBy(
                     [
-                        'parent' => Criteria::ASC,
-                        'displayOrder' => Criteria::ASC,
+                        'parent' => Order::Ascending,
+                        'displayOrder' => Order::Ascending,
                     ]
                 );
             $items = $entity->getItems()->matching($criteria);
@@ -962,22 +964,9 @@ class learnpath
     public function get_complete_items_count(bool $failedStatusException = false): int
     {
         $i = 0;
-        $completedStatusList = [
-            'completed',
-            'passed',
-            'succeeded',
-            'browsed',
-        ];
-
-        if (!$failedStatusException) {
-            $completedStatusList[] = 'failed';
-        }
-
-        foreach ($this->items as $id => $dummy) {
-            // Trying failed and browsed considered "progressed" as well.
-            if ($this->items[$id]->status_is($completedStatusList) &&
-                'dir' !== $this->items[$id]->get_type()
-            ) {
+        $statuses = $failedStatusException ? array_diff(PathProgress::FINISHED, ['failed']) : PathProgress::FINISHED;
+        foreach ($this->items as $item) {
+            if (!in_array($item->get_type(), PathProgress::CONTAINERS, true) && $item->status_is($statuses)) {
                 $i++;
             }
         }
@@ -1033,7 +1022,7 @@ class learnpath
     public function getTotalItemsCountWithoutDirs()
     {
         $total = 0;
-        $typeListNotToCount = self::getChapterTypes();
+        $typeListNotToCount = PathProgress::CONTAINERS;
         foreach ($this->items as $temp2) {
             if (!in_array($temp2->get_type(), $typeListNotToCount)) {
                 $total++;
@@ -1999,30 +1988,11 @@ class learnpath
                 return [$percentage, $text];
             }
         }
-        // otherwise just continue the normal processing of progress
-        $total_items = $this->getTotalItemsCountWithoutDirs();
-        $completeItems = $this->get_complete_items_count();
-        if (0 != $add) {
-            $completeItems += $add;
-        }
-        if ($completeItems > $total_items) {
-            $completeItems = $total_items;
-        }
-        if ('%' === $mode) {
-            if ($total_items > 0) {
-                $percentage = ((float) $completeItems / (float) $total_items) * 100;
-            }
-            $percentage = number_format($percentage, 0);
-            $text = '%';
-        } elseif ('abs' === $mode) {
-            $percentage = $completeItems;
-            $text = '/'.$total_items;
-        }
-
-        return [
-            $percentage,
-            $text,
-        ];
+        return PathProgress::display(
+            $this->get_complete_items_count() + (int) $add,
+            $this->getTotalItemsCountWithoutDirs(),
+            (string) $mode
+        );
     }
 
     /**
@@ -2586,7 +2556,7 @@ class learnpath
         $criteria = new Criteria();
         $criteria
             ->where($criteria->expr()->neq('path', 'root'))
-            ->orderBy(['displayOrder' => Criteria::ASC]);
+            ->orderBy(['displayOrder' => Order::Ascending]);
         $items = $lp->getItems()->matching($criteria);
         $items = $items->filter(function (CLpItem $element) use ($parent) {
             if ('root' === $element->getPath()) {

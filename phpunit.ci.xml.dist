@@ -119,6 +119,7 @@
       <file>tests/CoreBundle/Api/LearningPathVideoResumeTest.php</file>
       <file>tests/CoreBundle/Api/LearningPathScormUpdateApiTest.php</file>
       <file>tests/CoreBundle/Service/LearningPath/ScormRuntimeManagerTest.php</file>
+      <file>tests/CoreBundle/State/LearningPath/LearningPathRuntimeProgressManagerTest.php</file>
       <file>tests/CoreBundle/Service/LearningPath/ScormManifestParserTest.php</file>
       <file>tests/CoreBundle/Service/LearningPath/ArticulateRiseSuspendDataDecoderTest.php</file>
       <file>tests/CoreBundle/Service/LearningPathReportingScoresTest.php</file>

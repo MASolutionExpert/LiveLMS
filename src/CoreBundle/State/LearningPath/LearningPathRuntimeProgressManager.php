@@ -13,6 +13,7 @@ use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Event\Events;
 use LiveLMS\CoreBundle\Event\LearningPathEndedEvent;
 use LiveLMS\CoreBundle\Service\LearningPath\ArticulateRiseSuspendDataDecoder;
+use LiveLMS\CoreBundle\Service\LearningPath\PathProgress;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CLpItemView;
@@ -22,8 +23,6 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final readonly class LearningPathRuntimeProgressManager
 {
-    private const array COMPLETED_STATUSES = ['completed', 'passed', 'succeeded', 'browsed', 'failed'];
-
     public function __construct(
         private EntityManagerInterface $entityManager,
         private CLpItemRepository $lpItemRepository,
@@ -192,7 +191,7 @@ final readonly class LearningPathRuntimeProgressManager
         $totalItems = 0;
         $completedItems = 0;
         foreach ($items as $item) {
-            if (\in_array(strtolower(trim($item->getItemType())), ['root', 'dir'], true)) {
+            if (\in_array(strtolower(trim($item->getItemType())), PathProgress::CONTAINERS, true)) {
                 continue;
             }
 
@@ -203,9 +202,7 @@ final readonly class LearningPathRuntimeProgressManager
             }
         }
 
-        $progress = $totalItems > 0 ? (int) round(($completedItems * 100) / $totalItems) : 0;
-
-        return max(0, min(100, $progress));
+        return PathProgress::percentage($completedItems, $totalItems);
     }
 
     /**
@@ -519,7 +516,7 @@ final readonly class LearningPathRuntimeProgressManager
         $fallbackItems = [];
         foreach ($items as $item) {
             $itemType = strtolower(trim($item->getItemType()));
-            if (!\in_array($itemType, ['root', 'dir'], true)) {
+            if (!\in_array($itemType, PathProgress::CONTAINERS, true)) {
                 $fallbackItems[] = $item;
             }
             if ('sco' === $itemType) {
@@ -557,13 +554,11 @@ final readonly class LearningPathRuntimeProgressManager
             return null;
         }
 
-        $progress = (int) round(($progressSum / \count($progressItems)) * 100);
-
-        return max(0, min(100, $progress));
+        return PathProgress::percentage($progressSum, \count($progressItems));
     }
 
     public function isCompletedStatus(string $status): bool
     {
-        return \in_array(strtolower(trim($status)), self::COMPLETED_STATUSES, true);
+        return \in_array(strtolower(trim($status)), PathProgress::FINISHED, true);
     }
 }

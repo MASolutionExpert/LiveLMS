@@ -7,18 +7,29 @@ declare(strict_types=1);
 namespace LiveLMS\CoreBundle\Service\LearningPath;
 
 use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CLpItemView;
 
 final readonly class ExercisePathProgress
 {
-    // Finishing an attempt and passing an assessment are separate outcomes.
-    private const FINISHED = ['completed', 'passed', 'succeeded', 'browsed', 'failed'];
-
     public function __construct(
         private EntityManagerInterface $entityManager
     ) {}
+
+    /**
+     * @return array{completedItems: int, totalItems: int, progress: int, progressMode: string}
+     */
+    public function record(CLpItemView $pending): array
+    {
+        // Refresh under a row lock before computing the aggregate in a new READ COMMITTED snapshot.
+        $view = $pending->getView();
+        $this->entityManager->refresh($view, LockMode::PESSIMISTIC_WRITE);
+        $view->setLastItem((int) $pending->getItem()->getIid());
+
+        return $this->update($pending);
+    }
 
     /**
      * @return array{completedItems: int, totalItems: int, progress: int, progressMode: string}
@@ -28,7 +39,7 @@ final readonly class ExercisePathProgress
         $view = $pending->getView();
         // Substitute the in-memory status for this row without flushing the caller's transaction.
         $finished = 'v.status IN (:statuses) AND v.iid <> :pending';
-        if (\in_array($pending->getStatus(), self::FINISHED, true)) {
+        if (\in_array($pending->getStatus(), PathProgress::FINISHED, true)) {
             $finished = '('.$finished.') OR v.iid = :pending';
         }
 
@@ -39,8 +50,8 @@ final readonly class ExercisePathProgress
             ->where('i.lp = :path AND i.itemType NOT IN (:containers)')
             ->setParameter('path', $view->getLp())
             ->setParameter('view', $view)
-            ->setParameter('containers', ['dir', 'root'], ArrayParameterType::STRING)
-            ->setParameter('statuses', self::FINISHED, ArrayParameterType::STRING)
+            ->setParameter('containers', PathProgress::CONTAINERS, ArrayParameterType::STRING)
+            ->setParameter('statuses', PathProgress::FINISHED, ArrayParameterType::STRING)
             ->setParameter('pending', $pending->getIid())
             ->getQuery()
             ->getSingleResult()
@@ -48,7 +59,7 @@ final readonly class ExercisePathProgress
 
         $total = (int) $counts['total'];
         $done = (int) $counts['done'];
-        $progress = 0 === $total ? 0 : ($done === $total ? 100 : min(99, (int) round(100 * $done / $total)));
+        $progress = PathProgress::percentage($done, $total);
         $view->setProgress($progress);
 
         return ['completedItems' => $done, 'totalItems' => $total, 'progress' => $progress, 'progressMode' => '%'];

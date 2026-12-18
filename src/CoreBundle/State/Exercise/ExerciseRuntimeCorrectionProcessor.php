@@ -141,10 +141,13 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
         if ($final) {
             $this->removeQuestionToCheck($attempt, $questionId);
             $this->recalculateAttemptScore($attempt, $quiz);
-            $this->synchronizeLearnpathTrackingAfterCorrection($attempt, $quiz, $course, $session);
+            $this->entityManager->getConnection()->transactional(function () use ($attempt, $quiz, $course, $session): void {
+                $this->synchronizeLearnpathTrackingAfterCorrection($attempt, $quiz, $course, $session);
+                $this->entityManager->flush();
+            });
+        } else {
+            $this->entityManager->flush();
         }
-
-        $this->entityManager->flush();
 
         // The correction (including a draft) has now been persisted. Keep the attempt-level
         // marker sticky: another answer in this attempt may already have used AI.
@@ -659,7 +662,6 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
             return;
         }
 
-        $lpView = $lpItemView->getView();
         $status = $this->getLearnpathExerciseStatus($quiz, $attempt->getScore(), $attempt->getMaxScore());
 
         $lpItem->setMaxScore((float) $attempt->getMaxScore());
@@ -669,8 +671,7 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
             ->setTotalTime((int) $attempt->getExeDuration())
         ;
 
-        $lpView->setLastItem($lpItemId);
-        $this->pathProgress->update($lpItemView);
+        $this->pathProgress->record($lpItemView);
     }
 
     private function getValidExerciseLpItem(int $lpItemId, int $lpId, CQuiz $quiz): ?CLpItem
