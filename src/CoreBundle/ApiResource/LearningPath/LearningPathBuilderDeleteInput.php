@@ -16,7 +16,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ApiResource(
     operations: [
         new Post(
-            uriTemplate: '/learning_path_builder_items/{"itemId"}/delete',
+            uriTemplate: '/learning_path_builder_items/{itemId}/delete',
             requirements: ['itemId' => '\d+'],
             security: "is_granted('ROLE_ADMIN') or is_granted('ROLE_CURRENT_COURSE_TEACHER') or is_granted('ROLE_CURRENT_COURSE_SESSION_TEACHER')",
             read: false,

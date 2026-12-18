@@ -18,7 +18,7 @@ use LiveLMS\CoreBundle\State\LearningPath\LearningPathScormUpdateProcessor;
 #[ApiResource(
     operations: [
         new Post(
-            uriTemplate: '/learning_paths/{"lpId"}/scorm/update',
+            uriTemplate: '/learning_paths/{lpId}/scorm/update',
             requirements: ['lpId' => '\d+'],
             controller: LearningPathScormUpdateAction::class,
             openapi: new Operation(

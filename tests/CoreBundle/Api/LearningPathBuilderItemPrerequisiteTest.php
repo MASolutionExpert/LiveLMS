@@ -10,8 +10,11 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\ResourceLink;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Service\LearningPath\ExercisePathProgress;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CLpItem;
+use LiveLMS\CourseBundle\Entity\CLpItemView;
+use LiveLMS\CourseBundle\Entity\CLpView;
 use LiveLMS\CourseBundle\Repository\CLpItemRepository;
 use LiveLMS\CourseBundle\Repository\CLpRepository;
 use LiveLMS\Tests\AbstractApiTest;
@@ -24,6 +27,62 @@ use LiveLMS\Tests\LiveLMSTestTrait;
 final class LearningPathBuilderItemPrerequisiteTest extends AbstractApiTest
 {
     use LiveLMSTestTrait;
+
+    public function testPendingExerciseResultCountsBeforeFlushAndOnlyInItsOwnView(): void
+    {
+        [$course, $teacher, $path, $quiz, $document] = $this->bootstrap(bin2hex(random_bytes(4)));
+        $em = $this->getEntityManager();
+        $quiz->setItemType('quiz');
+        $view = (new CLpView())->setLp($path)->setCourse($course)->setUser($teacher)
+            ->setViewCount(1)->setLastItem((int) $quiz->getIid())->setProgress(0)
+        ;
+        $em->persist($view);
+        $pending = (new CLpItemView())->setItem($quiz)->setView($view)->setViewCount(1)
+            ->setStartTime(time())->setTotalTime(0)->setScore(0.0)->setStatus('incomplete')
+        ;
+        $em->persist($pending);
+        $other = (new CLpView())->setLp($path)->setCourse($course)->setUser($teacher)
+            ->setViewCount(2)->setLastItem((int) $document->getIid())->setProgress(50)
+        ;
+        $em->persist($other);
+        $em->persist((new CLpItemView())->setItem($document)->setView($other)->setViewCount(1)
+            ->setStartTime(time())->setTotalTime(0)->setScore(0.0)->setStatus('completed'));
+        $em->flush();
+
+        $service = new ExercisePathProgress($em);
+        self::assertSame(0, $service->update($pending)['progress']);
+        $pending->setStatus('failed');
+        self::assertSame(50, $service->update($pending)['progress']);
+        $em->flush();
+        $pending->setStatus('passed');
+        self::assertSame(1, $service->update($pending)['completedItems']);
+        $pending->setStatus('incomplete');
+        self::assertSame(0, $service->update($pending)['progress']);
+        self::assertSame(0, $view->getProgress());
+        $pending->setStatus('passed');
+        $em->persist((new CLpItemView())->setItem($document)->setView($view)->setViewCount(1)
+            ->setStartTime(time())->setTotalTime(0)->setScore(0.0)->setStatus('completed'));
+        $em->flush();
+        self::assertSame(100, $service->update($pending)['progress']);
+        $em->flush();
+        $em->refresh($view);
+        self::assertSame(100, $view->getProgress());
+    }
+
+    public function testBuilderDeleteRouteAcceptsNumericItemId(): void
+    {
+        $router = self::getContainer()->get('router');
+        $context = $router->getContext();
+        $method = $context->getMethod();
+
+        try {
+            $context->setMethod('POST');
+            $route = $router->match('/api/learning_path_builder_items/123/delete');
+        } finally {
+            $context->setMethod($method);
+        }
+        self::assertSame('123', $route['itemId']);
+    }
 
     public function testTeacherSetsThePrerequisiteOfALaterItem(): void
     {

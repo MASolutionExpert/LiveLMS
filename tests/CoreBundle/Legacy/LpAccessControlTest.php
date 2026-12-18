@@ -61,8 +61,8 @@ final class LpAccessControlTest extends KernelTestCase
     {
         $this->conn()->executeStatement(
             'INSERT INTO resource_node (resource_type_id, title, slug, created_at, updated_at, public, uuid)
-             VALUES (?, ?, ?, NOW(), NOW(), 0, ?)',
-            [$type, $title, $title.'-'.uniqid(), Uuid::v4()->toBinary()]
+             VALUES (?, ?, ?, NOW(), NOW(), FALSE, ?)',
+            [$type, $title, $title.'-'.uniqid(), Uuid::v4()->toRfc4122()]
         );
 
         return (int) $this->conn()->lastInsertId();
@@ -91,7 +91,7 @@ final class LpAccessControlTest extends KernelTestCase
             "INSERT INTO c_lp (lp_type, title, path, force_commit, content_maker, content_license, js_lib, debug, theme,
                 author, prerequisite, hide_toc_frame, seriousgame_mode, autolaunch, max_attempts, subscribe_users,
                 created_on, modified_on)
-             VALUES (1, 'lc2_lp', '', 0, '', '', '', 0, '', '', 0, 0, 0, 0, 0, 0, '2030-01-01 00:00:00', '2030-01-01 00:00:00')"
+             VALUES (1, 'lc2_lp', '', FALSE, '', '', '', FALSE, '', '', 0, FALSE, FALSE, 0, 0, 0, '2030-01-01 00:00:00', '2030-01-01 00:00:00')"
         );
         $lpId = (int) $this->conn()->lastInsertId();
         $node = $this->node('lc2_lp', 40);
@@ -129,12 +129,12 @@ final class LpAccessControlTest extends KernelTestCase
     {
         $name = 'lc2_user_'.(++$this->seq).'_'.substr(md5((string) microtime(true)), 0, 6);
         $this->conn()->executeStatement(
-            "INSERT INTO user (username, username_canonical, locale, password, timezone, email, email_canonical,
+            "INSERT INTO \"user\" (username, username_canonical, locale, password, timezone, email, email_canonical,
                 locked, expired, credentials_expired, salt, roles, status, active, uuid, created_at, updated_at,
                 firstname, lastname, official_code)
-             VALUES (?, ?, 'en_US', 'x', 'UTC', ?, ?, 0, 0, 0, 'x', '[]', 5, 1, ?,
+             VALUES (?, ?, 'en_US', 'x', 'UTC', ?, ?, FALSE, FALSE, FALSE, 'x', '[]', 5, 1, ?,
                 '2001-01-01 00:00:00', '2001-01-01 00:00:00', 'F', 'L', ?)",
-            [$name, $name, $name.'@example.com', $name.'@example.com', UuidV4::v4()->toBinary(), 'LC'.$this->seq]
+            [$name, $name, $name.'@example.com', $name.'@example.com', UuidV4::v4()->toRfc4122(), 'LC'.$this->seq]
         );
 
         return (int) $this->conn()->lastInsertId();
@@ -144,7 +144,7 @@ final class LpAccessControlTest extends KernelTestCase
     {
         $this->conn()->executeStatement(
             'INSERT INTO course_rel_user (user_id, c_id, status, relation_type, sort, user_course_cat, is_tutor, progress)
-             VALUES (?, ?, ?, 0, 0, 0, 0, 0)',
+             VALUES (?, ?, ?, 0, 0, 0, FALSE, 0)',
             [$userId, $courseId, $status]
         );
     }

@@ -98,7 +98,7 @@ trait RawReportingFixturesTrait
     {
         $this->conn()->executeStatement(
             'INSERT INTO course_rel_user (user_id, c_id, relation_type, status, is_tutor, sort, user_course_cat, legal_agreement, progress)
-             VALUES (?, ?, ?, ?, 0, 0, 0, 0, 0)',
+             VALUES (?, ?, ?, ?, FALSE, 0, 0, 0, 0)',
             [$uid, $cid, $relationType, $status]
         );
     }

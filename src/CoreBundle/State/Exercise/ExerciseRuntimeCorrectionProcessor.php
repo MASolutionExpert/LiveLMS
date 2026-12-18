@@ -9,7 +9,6 @@ namespace LiveLMS\CoreBundle\State\Exercise;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use DateTime;
-use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Event;
@@ -29,11 +28,11 @@ use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\Service\LearningPath\ExercisePathProgress;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CLpItemView;
-use LiveLMS\CourseBundle\Entity\CLpView;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizQuestion;
 use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
@@ -60,7 +59,6 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
     private const ANSWER_IN_OFFICE_DOC = 30;
     private const ANNOTATION = 20;
     private const LP_ITEM_TYPE_QUIZ = 'quiz';
-    private const LP_ITEM_TYPE_DIR = 'dir';
     private const LP_STATUS_FAILED = 'failed';
     private const LP_STATUS_PASSED = 'passed';
     private const FEEDBACK_TYPE_DIRECT = 1;
@@ -71,6 +69,7 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
+        private ExercisePathProgress $pathProgress,
         private CQuizRepository $quizRepository,
         private Security $security,
         private GradebookLinkManager $gradebookLinkManager,
@@ -671,7 +670,7 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
         ;
 
         $lpView->setLastItem($lpItemId);
-        $this->updateLearnpathProgress($lpView);
+        $this->pathProgress->update($lpItemView);
     }
 
     private function getValidExerciseLpItem(int $lpItemId, int $lpId, CQuiz $quiz): ?CLpItem
@@ -750,61 +749,5 @@ final readonly class ExerciseRuntimeCorrectionProcessor implements ProcessorInte
         }
 
         return $status;
-    }
-
-    /**
-     * @return array{completedItems: int, totalItems: int, progress: int, progressMode: string}
-     */
-    private function updateLearnpathProgress(CLpView $lpView): array
-    {
-        $lpId = (int) ($lpView->getLp()->getIid() ?? 0);
-        if ($lpId <= 0) {
-            return ['completedItems' => 0, 'totalItems' => 0, 'progress' => 0, 'progressMode' => '%'];
-        }
-
-        $totalItems = (int) $this->entityManager->createQueryBuilder()
-            ->select('COUNT(item.iid)')
-            ->from(CLpItem::class, 'item')
-            ->andWhere('IDENTITY(item.lp) = :lpId')
-            ->andWhere('item.itemType != :directoryType')
-            ->setParameter('lpId', $lpId, Types::INTEGER)
-            ->setParameter('directoryType', self::LP_ITEM_TYPE_DIR)
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-
-        if ($totalItems <= 0) {
-            $lpView->setProgress(0);
-
-            return ['completedItems' => 0, 'totalItems' => 0, 'progress' => 0, 'progressMode' => '%'];
-        }
-
-        $completedItems = (int) $this->entityManager->createQueryBuilder()
-            ->select('COUNT(DISTINCT item.iid)')
-            ->from(CLpItemView::class, 'itemView')
-            ->innerJoin('itemView.item', 'item')
-            ->andWhere('IDENTITY(itemView.view) = :lpViewId')
-            ->andWhere('item.itemType != :directoryType')
-            ->andWhere('itemView.status IN (:completedStatuses)')
-            ->setParameter('lpViewId', (int) $lpView->getIid(), Types::INTEGER)
-            ->setParameter('directoryType', self::LP_ITEM_TYPE_DIR)
-            ->setParameter(
-                'completedStatuses',
-                [self::STATUS_COMPLETED, self::LP_STATUS_PASSED, 'succeeded', 'browsed', self::LP_STATUS_FAILED],
-                ArrayParameterType::STRING,
-            )
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-
-        $progress = max(0, min(100, (int) round(($completedItems / $totalItems) * 100)));
-        $lpView->setProgress($progress);
-
-        return [
-            'completedItems' => $completedItems,
-            'totalItems' => $totalItems,
-            'progress' => $progress,
-            'progressMode' => '%',
-        ];
     }
 }

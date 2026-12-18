@@ -10,7 +10,6 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use DateTime;
 use DateTimeInterface;
-use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseRuntimeFinish;
@@ -30,10 +29,10 @@ use LiveLMS\CoreBundle\Service\Exercise\AttemptWriter;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseAttemptScoringService;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCertificateManager;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseNotificationManager;
+use LiveLMS\CoreBundle\Service\LearningPath\ExercisePathProgress;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CLpItemView;
-use LiveLMS\CourseBundle\Entity\CLpView;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizDestinationResult;
 use LiveLMS\CourseBundle\Entity\CQuizQuestion;
@@ -99,6 +98,7 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
+        private ExercisePathProgress $pathProgress,
         private AttemptWriter $attemptWriter,
         private CQuizRepository $quizRepository,
         private Security $security,
@@ -263,7 +263,7 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
         ;
 
         $lpView->setLastItem($lpItemId);
-        $progressData = $this->updateLearnpathProgress($lpView);
+        $progressData = $this->pathProgress->update($lpItemView);
 
         return [
             'enabled' => true,
@@ -389,58 +389,6 @@ final readonly class ExerciseRuntimeFinishProcessor implements ProcessorInterfac
         $percentage = ($score / $maxScore) * 100;
 
         return $percentage >= $passPercentage ? self::LP_STATUS_PASSED : self::LP_STATUS_FAILED;
-    }
-
-    /**
-     * @return array{completedItems: int, totalItems: int, progress: int, progressMode: string}
-     */
-    private function updateLearnpathProgress(CLpView $lpView): array
-    {
-        $lpId = (int) ($lpView->getLp()->getIid() ?? 0);
-        if ($lpId <= 0) {
-            return ['completedItems' => 0, 'totalItems' => 0, 'progress' => 0, 'progressMode' => '%'];
-        }
-
-        $totalItems = (int) $this->entityManager->createQueryBuilder()
-            ->select('COUNT(item.iid)')
-            ->from(CLpItem::class, 'item')
-            ->andWhere('IDENTITY(item.lp) = :lpId')
-            ->andWhere('item.itemType != :directoryType')
-            ->setParameter('lpId', $lpId, Types::INTEGER)
-            ->setParameter('directoryType', 'dir')
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-
-        if ($totalItems <= 0) {
-            $lpView->setProgress(0);
-
-            return ['completedItems' => 0, 'totalItems' => 0, 'progress' => 0, 'progressMode' => '%'];
-        }
-
-        $completedItems = (int) $this->entityManager->createQueryBuilder()
-            ->select('COUNT(DISTINCT item.iid)')
-            ->from(CLpItemView::class, 'itemView')
-            ->innerJoin('itemView.item', 'item')
-            ->andWhere('IDENTITY(itemView.view) = :lpViewId')
-            ->andWhere('item.itemType != :directoryType')
-            ->andWhere('itemView.status IN (:completedStatuses)')
-            ->setParameter('lpViewId', (int) $lpView->getIid(), Types::INTEGER)
-            ->setParameter('directoryType', 'dir')
-            ->setParameter('completedStatuses', [self::STATUS_COMPLETED, self::LP_STATUS_PASSED, 'succeeded', 'browsed', self::LP_STATUS_FAILED], ArrayParameterType::STRING)
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-
-        $progress = max(0, min(100, (int) round(($completedItems / $totalItems) * 100)));
-        $lpView->setProgress($progress);
-
-        return [
-            'completedItems' => $completedItems,
-            'totalItems' => $totalItems,
-            'progress' => $progress,
-            'progressMode' => '%',
-        ];
     }
 
     private function recordSavedAnswersConfirmation(

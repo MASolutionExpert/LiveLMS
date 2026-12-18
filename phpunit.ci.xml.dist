@@ -113,6 +113,16 @@
       <file>tests/CoreBundle/Api/ExercisePendingAttemptsScopeApiSecurityTest.php</file>
       <file>tests/CoreBundle/Api/ExerciseRuntimeAnswerKeyApiSecurityTest.php</file>
       <file>tests/CoreBundle/Service/Exercise/AttemptQuestionIdsTest.php</file>
+      <file>tests/CoreBundle/Api/LearningPathBuilderItemPrerequisiteTest.php</file>
+      <file>tests/CoreBundle/Api/LearningPathCertificateCompletionTest.php</file>
+      <file>tests/CoreBundle/Api/LearningPathCompletionNotificationTest.php</file>
+      <file>tests/CoreBundle/Api/LearningPathVideoResumeTest.php</file>
+      <file>tests/CoreBundle/Api/LearningPathScormUpdateApiTest.php</file>
+      <file>tests/CoreBundle/Service/LearningPath/ScormRuntimeManagerTest.php</file>
+      <file>tests/CoreBundle/Service/LearningPath/ScormManifestParserTest.php</file>
+      <file>tests/CoreBundle/Service/LearningPath/ArticulateRiseSuspendDataDecoderTest.php</file>
+      <file>tests/CoreBundle/Service/LearningPathReportingScoresTest.php</file>
+      <file>tests/CoreBundle/Legacy/LpAccessControlTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>
