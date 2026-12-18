@@ -827,6 +827,9 @@ if (isset($_POST['step2'])) {
                 setEnvDatabaseServerVersion($envFile, $detectedDbServerVersion);
             }
 
+            // Load generated defaults before booting the kernel on a blank installation.
+            (new Dotenv())->load($envFile);
+
             // Keep the current request environment aligned with the configuration just written.
             foreach ([
                 'DATABASE_HOST' => $dbHostForm,
