@@ -43202,3 +43202,18 @@ msgstr "ورود"
 
 msgid "The instructor has not started the class yet."
 msgstr "مدرس هنوز کلاس را شروع نکرده است."
+
+msgid "Server"
+msgstr "سرور"
+
+msgid "Enter both credentials for a new server. Leave them blank to keep saved credentials."
+msgstr "برای سرور جدید هر دو کلید را وارد کنید. برای حفظ کلیدهای ذخیره‌شده هر دو کادر را خالی بگذارید."
+
+msgid "Whiteboard"
+msgstr "تخته سفید"
+
+msgid "Screen sharing"
+msgstr "اشتراک‌گذاری صفحه"
+
+msgid "Configure the encryption key and allowed servers first."
+msgstr "ابتدا کلید رمزنگاری و سرورهای مجاز را تنظیم کنید."

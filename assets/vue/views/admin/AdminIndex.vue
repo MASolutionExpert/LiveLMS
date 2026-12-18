@@ -248,6 +248,13 @@
       <p class="mb-3 text-body-2">
         {{ t("Project documentation, source code, release information and support are maintained in the LiveLMS repository.") }}
       </p>
+      <a
+        v-if="securityStore.hasRole('ROLE_GLOBAL_ADMIN')"
+        href="/conference/plugnmeet/settings"
+        class="mb-3 block text-primary underline"
+      >
+        plugNmeet
+      </a>
       <ul class="list-disc ps-5 space-y-2">
         <li><a href="https://github.com/MASolutionExpert/LiveLMS" target="_blank" rel="noopener noreferrer">{{ t("Source code") }}</a></li>
         <li><a href="https://github.com/MASolutionExpert/LiveLMS/tree/main/docs" target="_blank" rel="noopener noreferrer">{{ t("Documentation") }}</a></li>

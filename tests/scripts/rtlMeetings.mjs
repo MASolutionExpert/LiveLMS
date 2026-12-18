@@ -7,8 +7,10 @@ import tailwindcss from "tailwindcss"
 import config from "../../tailwind.config.js"
 
 const source = readFileSync("assets/vue/components/conference/CourseMeetings.vue", "utf8")
+const region = parse(readFileSync("assets/vue/components/basecomponents/BaseTableRegion.vue", "utf8")).descriptor
+  .template.content
 const component = compileScript(parse(source).descriptor, { id: "room", inlineTemplate: true }).content
-const css = await postcss([tailwindcss({ ...config, content: [{ raw: source, extension: "vue" }] })]).process(
+const css = await postcss([tailwindcss({ ...config, content: [{ raw: source + region, extension: "vue" }] })]).process(
   "@tailwind base; @tailwind utilities;",
   { from: undefined },
 )
@@ -34,6 +36,8 @@ try {
             body: '<!doctype html><html dir="' + dir + '"><meta charset="utf-8"><div id="app"></div></html>',
           })
         if (path === "/conference/plugnmeet/course/7/2") {
+          if (new URL(req.url()).searchParams.has("attendance"))
+            return route.fulfill({ json: [{ title: "درس", name: "دانشجو", first: now - 80, last: now, seconds: 80 }] })
           if (req.method() === "POST") post = new URLSearchParams(req.postData())
           return route.fulfill({
             json: {
@@ -51,6 +55,10 @@ try {
       await page.addScriptTag({ path: "node_modules/vue/dist/vue.global.prod.js" })
       await page.addScriptTag({ path: "node_modules/vue-i18n/dist/vue-i18n.global.prod.js" })
       const script = component
+        .replace(
+          /import BaseTableRegion from [^\n]+/,
+          () => "const BaseTableRegion = { props:['label'],template:" + JSON.stringify(region) + "}",
+        )
         .replace(
           /import \{([^}]+)\} from ["'](vue|vue-i18n)["']/g,
           (_, names, pkg) =>
@@ -70,13 +78,17 @@ try {
       await page.evaluate(() => {
         window.roomApp = window.mountTest()
       })
-      await page.locator("summary").click()
+      await page.locator("summary").first().click()
       await page.locator("input[dir=auto]").fill("کلاس")
       await page.locator("input[type=datetime-local]").fill("2030-01-02T13:30")
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       await Promise.all([page.waitForRequest((r) => r.method() === "POST"), page.locator("button").click()])
       assert.equal(post.get("_token"), "test-csrf")
       assert.equal(Number(post.get("start")), Date.parse("2030-01-02T10:00:00Z") / 1000)
+      await page.locator("summary").last().click()
+      await page.locator("tbody td").last().waitFor({ timeout: 4000 })
+      assert.equal(await page.locator("tbody td").last().textContent(), "80")
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       teacher = false
       await page.evaluate(() => {
         window.roomApp.unmount()

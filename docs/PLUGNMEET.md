@@ -6,7 +6,17 @@ Set PLUGNMEET_ORIGIN to an HTTPS origin serving both the client and the /auth AP
 
 A ConferenceMeeting needs serviceProvider plugnmeet, a unique remoteId equal to the pre-provisioned room identifier, an access URL, course, explicit start and end, open status and visibility. Do not reuse rooms across courses. GET /conference/plugnmeet/join/{id} renders a confirmation form. POST checks the CSRF token and repeats access checks before a server-side signed request and a no-store redirect. Only enrolled students and course teachers or members of the exact session/course pair are eligible. Student view suppresses moderation. Group rooms are denied until a group-specific policy is tested.
 
-The CI suite uses a mock HTTP transport and isolated PostgreSQL. It verifies access, schedule, role selection, request signing, invalid responses and provider outage. The local suite simulates room status and creation without contacting the provider. It does not write attendance. A token request cannot demonstrate participation. Remaining work includes delegated operator permissions and administrator configuration, authenticated join and leave events with replay handling, and provider sandbox testing with separate instructor and learner accounts.
+The CI suite uses a mock HTTP transport and isolated PostgreSQL. It verifies access, schedule, role selection, request signing, invalid responses and provider outage. The local suite simulates room status and creation without contacting the provider. Admission alone never counts as attendance.
+
+## Administration and attendance
+
+An unrestricted global administrator can use /conference/plugnmeet/settings outside impersonation. Provide PLUGNMEET_CONFIG_KEY (32 random bytes encoded in base64) and PLUGNMEET_ALLOWED_ORIGINS (comma-separated approved HTTPS origins). Persist var/private/{environment}/plugnmeet.enc securely across releases and share it across nodes. Saved settings override environment credentials. Disable in the form when using saved settings. Without a saved file, environment credentials apply. Exclude request bodies and authentication headers from logging. Keep debug and profiling off. Use a provider secret of at least 32 bytes.
+
+An assigned session manager can schedule and review attendance only within the assigned session and its courses. This assignment alone does not grant moderator access. Reports cover the previous 30 days and merge overlapping completed intervals per participant and meeting.
+
+Configure HTTPS POST /conference/plugnmeet/events on the provider. Validate the following contract against the deployed provider version before enabling. The receiver expects a signed HS256 JWT in Hash-Token or Authorization with issuer matching the API key, expiration and base64 SHA-256 of the raw body. Events participant_joined, participant_left and session_ended need a nonempty string id, createdAt in Unix seconds, room.room_id and room.sid. Participant events also need participant.identity (lms- followed by the user ID) and participant.sid. Replayed connections are deduplicated. End events close open intervals.
+
+Before rollout, use separate instructor and learner accounts in an authorized sandbox. Verify concurrent starts, browser audio/video, moderation, revocation on re-entry, reconnection, signed event delivery and report totals against the provider timeline. Keep the integration disabled until this passes.
 
 Protocol references are the [API introduction](https://www.plugnmeet.org/docs/api/intro) and [join endpoint](https://www.plugnmeet.org/docs/api/room/join).
 

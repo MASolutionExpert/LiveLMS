@@ -83,9 +83,66 @@
         </button>
       </form>
     </details>
+    <details
+      v-if="token"
+      class="mt-3"
+      @toggle="showAttendance"
+    >
+      <summary class="cursor-pointer text-primary">{{ t("Attendance (last 30 days)") }}</summary>
+      <p
+        v-if="reportError"
+        role="alert"
+      >
+        {{ t("Unable to load attendance") }}
+      </p>
+      <p v-else-if="report === null">{{ t("Loading") }}</p>
+      <p v-else-if="!report.length">{{ t("No results found") }}</p>
+      <BaseTableRegion
+        v-else
+        :label="t('Attendance')"
+      >
+        <table class="w-full text-start">
+          <thead>
+            <tr>
+              <th
+                v-for="field in ['Title', 'Name', 'First entry', 'Last exit', 'Duration (seconds)']"
+                :key="field"
+                class="p-2 text-start"
+              >
+                {{ t(field) }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(row, index) in report"
+              :key="index"
+              class="border-b border-gray-25"
+            >
+              <td class="p-2">
+                <bdi>{{ row.title }}</bdi>
+              </td>
+              <td class="p-2">
+                <bdi>{{ row.name }}</bdi>
+              </td>
+              <td class="p-2">
+                <bdi>{{ date(row.first) }}</bdi>
+              </td>
+              <td class="p-2">
+                <bdi>{{ date(row.last) }}</bdi>
+              </td>
+              <td class="p-2">
+                <bdi dir="ltr">{{ row.seconds }}</bdi>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </BaseTableRegion>
+    </details>
   </section>
 </template>
 <script setup>
+import BaseTableRegion from "../basecomponents/BaseTableRegion.vue"
 import { ref, onMounted, onUnmounted } from "vue"
 import { useI18n } from "vue-i18n"
 const props = defineProps({ courseId: { type: Number, required: true }, sessionId: { type: Number, required: true } })
@@ -103,6 +160,23 @@ const error = ref(false)
 const now = ref(Date.now() / 1000)
 let timer
 const controller = new AbortController()
+const report = ref(null)
+const reportError = ref(false)
+async function showAttendance(event) {
+  if (!event.target.open) return
+  report.value = null
+  reportError.value = false
+  try {
+    const response = await fetch(
+      "/conference/plugnmeet/course/" + props.courseId + "/" + props.sessionId + "?attendance=1",
+      { cache: "no-store", signal: controller.signal, headers: { Accept: "application/json" } },
+    )
+    if (!response.ok) throw new Error()
+    report.value = await response.json()
+  } catch (e) {
+    if (e.name !== "AbortError") reportError.value = true
+  }
+}
 async function load(body) {
   if (busy.value) return
   busy.value = true

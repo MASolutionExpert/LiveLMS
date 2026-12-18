@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace LiveLMS\CoreBundle\Service\Conference;
 
+use Exception;
+use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -12,15 +15,46 @@ use const JSON_THROW_ON_ERROR;
 
 final readonly class PlugNmeetClient
 {
+    private ?string $origin;
+    private ?string $key;
+    private ?string $secret;
+    private bool $screen;
+    private bool $whiteboard;
+
     public function __construct(
         private HttpClientInterface $http,
         #[Autowire('%env(default::PLUGNMEET_ORIGIN)%')]
-        private ?string $origin,
+        ?string $origin,
         #[Autowire('%env(default::PLUGNMEET_API_KEY)%')]
-        private ?string $key,
+        ?string $key,
         #[Autowire('%env(default::PLUGNMEET_API_SECRET)%')]
-        private ?string $secret,
-    ) {}
+        ?string $secret,
+        ?PlugNmeetSettings $settings = null,
+    ) {
+        $config = $settings?->read();
+        $this->origin = null === $config ? $origin : ($config['enabled'] ? $config['origin'] : null);
+        $this->key = $config['key'] ?? $key;
+        $this->secret = $config['secret'] ?? $secret;
+        $this->screen = $config['screen'] ?? true;
+        $this->whiteboard = $config['whiteboard'] ?? true;
+    }
+
+    public function authentic(string $body, string $token): bool
+    {
+        if (!$this->configured() || \strlen($this->secret) < 32 || \strlen($token) > 8192) {
+            return false;
+        }
+
+        try {
+            $claims = JWT::decode($token, new Key($this->secret, 'HS256'));
+        } catch (Exception) {
+            return false;
+        }
+
+        return ($claims->iss ?? null) === $this->key && isset($claims->exp)
+            && \is_string($claims->sha256 ?? null)
+            && hash_equals(base64_encode(hash('sha256', $body, true)), $claims->sha256);
+    }
 
     public function configured(): bool
     {
@@ -74,7 +108,7 @@ final readonly class PlugNmeetClient
                     'room_duration' => $minutes,
                     'allow_webcams' => true,
                     'mute_on_start' => true,
-                    'allow_screen_share' => true,
+                    'allow_screen_share' => $this->screen,
                     'admin_only_webcams' => true,
                     'allow_view_other_webcams' => true,
                     'allow_view_other_users_list' => false,
@@ -83,7 +117,7 @@ final readonly class PlugNmeetClient
                     'recording_features' => ['is_allow' => false, 'is_allow_cloud' => false, 'is_allow_local' => false],
                     'chat_features' => ['is_allow' => true, 'is_allow_file_upload' => false],
                     'shared_note_pad_features' => ['is_allow' => false],
-                    'whiteboard_features' => ['is_allow' => true],
+                    'whiteboard_features' => ['is_allow' => $this->whiteboard],
                     'external_media_player_features' => ['is_allow' => false],
                     'waiting_room_features' => ['is_active' => false],
                     'breakout_room_features' => ['is_allow' => false],

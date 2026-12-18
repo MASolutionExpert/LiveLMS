@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ app.request.locale|replace({'_':'-'}) }}" dir="{{ app.request.locale starts with 'fa' or app.request.locale starts with 'ar' ? 'rtl' : 'ltr' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>plugNmeet</title>
+<style>body{font:1rem/1.7 system-ui;background:#f4f7fa;color:#17283d}main{max-width:34rem;margin:5vh auto;padding:1.5rem;background:white;border-radius:1rem}input:not([type=checkbox]),select,button{width:100%;box-sizing:border-box;font:inherit;padding:.45rem;border:1px solid #8794ab;border-radius:.5rem}label{display:block;margin-block:1rem}button{color:white;background:#165696}</style></head>
+<body><main>
+<h1>plugNmeet</h1>
+<p>{{ enabled ? 'Configured'|trans : 'Disabled'|trans }}</p>
+{% if writable %}
+<form method="post" autocomplete="off">
+<input type="hidden" name="_token" value="{{ csrf_token('plugnmeet_settings') }}">
+<label>{{ 'Server'|trans }}<select name="origin" dir="ltr">{% for url in origins %}<option value="{{ url }}" {{ origin == url ? 'selected' : '' }}>{{ url }}</option>{% endfor %}</select></label>
+<p>{{ 'Enter both credentials for a new server. Leave them blank to keep saved credentials.'|trans }}</p>
+<label>API Key<input name="key" type="password" dir="ltr" autocomplete="new-password"></label>
+<label>API Secret<input name="secret" type="password" minlength="32" dir="ltr" autocomplete="new-password"></label>
+{% for name,label in {'enabled':'Enable','whiteboard':'Whiteboard','screen':'Screen sharing'} %}
+<label><input name="{{ name }}" type="checkbox" value="1" {{ _context[name] ? 'checked' : '' }}> {{ label|trans }}</label>
+{% endfor %}
+<button>{{ 'Save'|trans }}</button>
+</form>
+{% else %}<p>{{ 'Configure the encryption key and allowed servers first.'|trans }}</p>{% endif %}
+</main></body></html>

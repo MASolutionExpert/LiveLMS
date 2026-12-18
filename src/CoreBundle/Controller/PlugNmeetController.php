@@ -8,6 +8,7 @@ use DateTime;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\Entity\AccessUrl;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
 use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
 use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Session;
@@ -18,6 +19,7 @@ use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
 use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
 use LiveLMS\CoreBundle\Security\CourseAccessResolver;
 use LiveLMS\CoreBundle\Security\SessionCourseRole;
+use LiveLMS\CoreBundle\Service\Conference\PlugNmeetAttendance;
 use LiveLMS\CoreBundle\Service\Conference\PlugNmeetClient;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -127,21 +129,46 @@ final class PlugNmeetController extends BaseController
         return $moderator;
     }
 
-    #[Route('/conference/plugnmeet/course/{cid}/{sid}', name: 'plugnmeet_schedule', requirements: ['cid' => '\d+', 'sid' => '\d+'], methods: ['GET', 'POST'])]
-    public function schedule(int $cid, int $sid, Request $request, EntityManagerInterface $em, AccessUrlHelper $urls, CourseAccessResolver $access, StudentViewHelper $studentView, PlugNmeetClient $provider, CsrfTokenManagerInterface $csrf): Response
+    #[Route('/conference/plugnmeet/course/{meetingCourseId}/{meetingSessionId}', name: 'plugnmeet_schedule', requirements: ['meetingCourseId' => '\d+', 'meetingSessionId' => '\d+'], methods: ['GET', 'POST'])]
+    public function schedule(int $meetingCourseId, int $meetingSessionId, Request $request, EntityManagerInterface $em, AccessUrlHelper $urls, CourseAccessResolver $access, StudentViewHelper $studentView, PlugNmeetClient $provider, CsrfTokenManagerInterface $csrf): Response
     {
         $user = $this->getUser();
         $portal = $urls->getCurrent();
         if (!$provider->configured() || !$user instanceof User || !$user->isActive() || !$portal || 1 !== $portal->getActive()) {
             throw $this->createNotFoundException();
         }
-        $course = $em->find(Course::class, $cid);
-        $session = $sid ? $em->find(Session::class, $sid) : null;
-        if (!$course || ($sid && !$session)) {
+        $course = $em->find(Course::class, $meetingCourseId);
+        $session = $meetingSessionId ? $em->find(Session::class, $meetingSessionId) : null;
+        if (!$course || ($meetingSessionId && !$session)) {
             throw $this->createNotFoundException();
         }
-        $canSchedule = $this->moderator($user, $portal, $course, $session, $access) && !$studentView->isActive();
-        $intent = 'schedule_'.$portal->getId().'_'.$cid.'_'.$sid;
+        $operator = $session && $user->hasRole('ROLE_SESSION_MANAGER')
+            && $session->hasUserAsSessionAdmin($user) && $session->hasCourse($course)
+            && !$course->isHidden()
+            && $session->getUrls()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId())
+            && $course->getUrls()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId())
+            && $user->getPortals()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId());
+        $canSchedule = ($operator || $this->moderator($user, $portal, $course, $session, $access)) && !$studentView->isActive();
+        if ($request->isMethod('GET') && $request->query->getBoolean('attendance')) {
+            if (!$canSchedule) {
+                throw $this->createAccessDeniedException();
+            }
+            $query = $em->createQueryBuilder()
+                ->select('a,m,u')->from(ConferenceActivity::class, 'a')->join('a.meeting', 'm')->join('a.participant', 'u')
+                ->where('m.course = :course AND m.accessUrl = :portal AND m.serviceProvider = :provider AND a.type = :provider')
+                ->andWhere('m.group IS NULL AND m.startAt >= :since AND a.inAt IS NOT NULL AND a.outAt IS NOT NULL')
+                ->setParameter('course', $course)->setParameter('portal', $portal)->setParameter('provider', 'plugnmeet')
+                ->setParameter('since', new DateTimeImmutable('-30 days'))->orderBy('m.startAt', 'DESC')
+            ;
+            if ($session) {
+                $query->andWhere('m.session = :session')->setParameter('session', $session);
+            } else {
+                $query->andWhere('m.session IS NULL');
+            }
+
+            return $this->json((new PlugNmeetAttendance())->summarize($query->getQuery()->getResult()), 200, ['Cache-Control' => 'private, no-store']);
+        }
+        $intent = 'schedule_'.$portal->getId().'_'.$meetingCourseId.'_'.$meetingSessionId;
         if ($request->isMethod('POST')) {
             if (!$canSchedule || !$this->isCsrfTokenValid($intent, $request->request->getString('_token'))) {
                 throw $this->createAccessDeniedException();
