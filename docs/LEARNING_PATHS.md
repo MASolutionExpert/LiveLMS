@@ -14,7 +14,7 @@ The legacy entry point now uses Doctrine Collections Order. It opens the Vue run
 
 Submission and final correction hold a PostgreSQL write lock on the path view until flush and commit. To reproduce the contention test on disposable fixtures, start two processes in separate transactions, each updating a different quiz in one view. Hold the first transaction after record and flush for three seconds. Confirm the second blocks and includes both results after commit. In the 16-item fixture with two completed documents the workers reported 3/16 and 4/16. The stored percentage was 25.
 
-Chromium smoke test on isolated CI fixtures used the admin account, opened the AIACT path through lp_controller.php, verified first and second document content, returned to the first and reloaded. The same flow with a newly enrolled student persisted two completed documents out of 16, 13 percent progress and the first document as the last visited item. Concurrent retries of one quiz, deletion and the remaining legacy entry points require separate testing.
+Chromium smoke test on isolated CI fixtures used the admin account, opened the AIACT path through lp_controller.php, verified first and second document content, returned to the first and reloaded. The same flow with a newly enrolled student persisted two completed documents out of 16, 13 percent progress and the first document as the last visited item. Deletion and nonstandard legacy entry points need separate testing. See the concurrent quiz test below.
 
 ## Compact lesson player
 
@@ -24,4 +24,14 @@ LpVideoPlayer uses browser video controls for playback, captions where available
 
 Run node tests/scripts/lpMedia.mjs from the repository root with FFmpeg (libvpx) and Playwright Chromium installed. CHROMIUM_PATH can select a local Chromium executable. The test generates a synthetic recording, checks playback and error handling, exercises both SCORM API versions with an in-memory commit callback and renders the real layout template with stubbed application services. It does not certify third-party course packages or end-to-end enrollment.
 
-In an isolated PostgreSQL 18 cluster two PHP processes called AttemptWriter on the same incomplete attempt. The first flushed completed with score 7 and held its transaction for three seconds. The second tried to write 9, waited for release and received NotFoundHttpException. The saved row stayed completed with score 7. This checks duplicate completion of a single attempt. Independent attempt creation and scoring through two browser sessions still need end-to-end coverage.
+In an isolated PostgreSQL 18 cluster two PHP processes called AttemptWriter on the same incomplete attempt. The first flushed completed with score 7 and held its transaction for three seconds. The second tried to write 9, waited for release and received NotFoundHttpException. The saved row stayed completed with score 7. This checks duplicate completion of a single attempt. The two-browser regression below covers simultaneous starts and finishes.
+
+## Media and SCORM session boundaries
+
+LpRuntime delegates bookmark tracking and ordered synchronization to lpMediaSession. lpScormSession owns the 1.2 and 2004 browser bridges, queued Toolbox commits and teardown. Each pending commit retains the path and course context captured at launch or enqueue time. Native lessons and SCORM run in Vue. AICC still uses the compatibility entry point. Do not remove that fallback without an AICC replacement and reference fixtures.
+
+A missing scorm_preferences user field previously aborted 2004 commits. Preference validation still runs. When the optional field is absent, profile preferences cannot persist, but the lesson bookmark, suspend data and progress can still be saved.
+
+Run node tests/scripts/lpRuntimeE2E.mjs with Python 3 and Playwright Chromium against a disposable, installed loopback test site with parallel PHP workers. The test imports two synthetic ZIP courses and creates a tracked attempt. Set LP_DISPOSABLE=yes, LP_TEST_URL (HTTP on 127.0.0.1), LP_COURSE (course id), LP_NODE (course resource node), LP_QUIZ (fresh published quiz with questions) and optionally LP_VIDEO_PATH (published path starting with a seekable recording longer than 48 seconds). Supply LP_TEACHER, LP_TEACHER_PASS, LP_LEARNER and LP_LEARNER_PASS from the test environment. Enroll the synthetic learner and allow the teacher to import packages. CHROMIUM_PATH may override the browser executable.
+
+The SCOs write a suspended bookmark and check it on a fresh page load. Vendor-specific extensions, real AICC packages and third-party video providers need separate certification. Keep disposable course files isolated from installed sites.

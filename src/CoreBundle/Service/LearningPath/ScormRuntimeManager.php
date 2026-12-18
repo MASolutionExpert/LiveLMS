@@ -1036,6 +1036,11 @@ final readonly class ScormRuntimeManager
             ExtraField::USER_FIELD_TYPE,
             self::LEARNER_PREFERENCES_FIELD,
         );
+        // Older installations can lack this optional profile field. Preserve SCO progress.
+        if (null === $extraField) {
+            return;
+        }
+
         $merged = array_merge($this->getLearnerPreferences($user), $overrides);
 
         $this->extraFieldValuesRepository->updateItemData(

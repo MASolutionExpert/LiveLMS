@@ -47,11 +47,28 @@ final class ScormRuntimeManagerTest extends TestCase
         self::assertFalse($manager->supportsRuntimeItem($lp, $documentItem));
     }
 
+    public function testScorm2004BookmarkSurvivesMissingOptionalPreferencesField(): void
+    {
+        $view = (new CLpItemView())->setStatus('incomplete');
+        $this->applyRuntimeValues(
+            $view,
+            ['cmi.location' => 'step3', 'cmi.learner_preference.audio_level' => '1', 'cmi.exit' => 'suspend'],
+            ['cmi.location', 'cmi.exit'],
+            false,
+            'commit',
+            false,
+            version: ScormRuntimeManager::VERSION_2004,
+        );
+
+        self::assertSame('step3', $view->getLessonLocation());
+        self::assertSame('suspend', $view->getCoreExit());
+    }
+
     public function testScorm12TerminateKeepsIncompleteStatusWhenCompleteOnLeaveIsDisabled(): void
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -72,7 +89,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -92,7 +109,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -113,7 +130,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -134,7 +151,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -153,7 +170,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -182,7 +199,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -204,7 +221,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('incomplete');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'completed',
@@ -223,7 +240,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = new CLpItemView();
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [],
             [],
@@ -244,7 +261,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('completed')->setTotalTime(600);
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             [
                 'cmi.core.lesson_status' => 'incomplete',
@@ -264,7 +281,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('completed');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             ['cmi.core.lesson_status' => 'passed'],
             ['cmi.core.lesson_status'],
@@ -283,7 +300,7 @@ final class ScormRuntimeManagerTest extends TestCase
     {
         $itemView = (new CLpItemView())->setStatus('completed');
 
-        $this->applyScorm12Values(
+        $this->applyRuntimeValues(
             $itemView,
             ['cmi.core.lesson_status' => 'incomplete'],
             ['cmi.core.lesson_status'],
@@ -300,7 +317,7 @@ final class ScormRuntimeManagerTest extends TestCase
      * @param array<string, string> $values
      * @param array<int, string>    $changedKeys
      */
-    private function applyScorm12Values(
+    private function applyRuntimeValues(
         CLpItemView $itemView,
         array $values,
         array $changedKeys,
@@ -310,6 +327,7 @@ final class ScormRuntimeManagerTest extends TestCase
         string $contentMaker = '',
         string $itemType = '',
         bool $preventReinit = true,
+        string $version = ScormRuntimeManager::VERSION_12,
     ): void {
         $settingsManager = $this->createStub(SettingsManager::class);
         $settingsManager
@@ -336,7 +354,7 @@ final class ScormRuntimeManagerTest extends TestCase
             (new CLpItem())->setItemType($itemType),
             $itemView,
             $user,
-            ScormRuntimeManager::VERSION_12,
+            $version,
             $values,
             $changedKeys,
             $terminated,

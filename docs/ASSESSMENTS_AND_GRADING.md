@@ -19,3 +19,9 @@ Lock scope is one attempt. Filesystem writes and remote mail delivery are outsid
 Use the isolated PostgreSQL procedure in TESTING.md. CI includes scoring formats, calculated question editing and submission, repeated finish and late answer, attempt limits, pending correction scope, manual grading, regrading, question bank operations, answer visibility, file access and gradebook weighting.
 
 For a concurrency check, use a synthetic incomplete attempt and two independent connections in a disposable database. Hold the first AttemptWriter callback while the second starts, complete and flush the first, then verify the second cannot enter its callback and exactly one score persists. This small check does not measure throughput. Before production, test representative simultaneous submissions, file storage failures, actual delivery and certificates, and end-to-end RTL workflows. No schema migration or production installation is required for 2.5.
+
+## Concurrent launch
+
+The runtime start processor acquires a transaction-scoped PostgreSQL advisory lock keyed by course and learner before the resume lookup and attempt limits. This also serializes the daily question budget across quizzes in that course. The first request inserts and commits before sending the start notification. The next request resumes the matching attempt. Independent learners have different lock keys. The existing AttemptWriter row lock still handles finish and answer writes.
+
+See the two-browser procedure in LEARNING_PATHS.md. To widen the race in a disposable cluster, a temporary BEFORE INSERT trigger on track_e_exercises delayed insertion by two seconds. Before the fix both sessions created separate IDs. After the fix both received one ID, one finish succeeded and the duplicate received 404. The delay is a test fixture only.

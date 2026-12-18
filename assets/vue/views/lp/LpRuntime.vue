@@ -578,7 +578,8 @@ import { useCourseSettings } from "../../store/courseSettingStore"
 import lpService from "../../services/lpService"
 import permissionService from "../../services/permissionService"
 import platformConfigService from "../../services/platformConfigService"
-import { createScormRuntimeApi } from "../../services/scormRuntimeApi"
+import { createLpScormSession } from "../../services/lpScormSession"
+import { createLpMediaSession } from "../../services/lpMediaSession"
 import { renderAiMarkdown } from "../../utils/renderAiMarkdown"
 import { makeEmbeddedVideosResponsive } from "../../utils/responsiveEmbeddedVideos"
 import {
@@ -634,16 +635,6 @@ let refreshTimer = null
 const loadedContentFrames = new WeakSet()
 let trackingTimer = null
 let lastBeaconAt = 0
-let runtimeSyncQueue = Promise.resolve()
-let pendingRuntimeSyncs = 0
-let videoBookmarkElement = null
-let videoBookmarkViewId = 0
-let videoBookmarkLastPosition = null
-let scormRuntimeContext = null
-let scormRuntimeKey = ""
-let toolboxCommitQueue = Promise.resolve()
-let toolboxPendingCommit = null
-let toolboxPendingCommitCount = 0
 let restoreTeacherViewPromise = null
 let youtubeApiPromise = null
 let aiHelperFrameCleanup = null
@@ -1106,100 +1097,36 @@ function toggleToc() {
   tocCollapsed.value = !tocCollapsed.value
 }
 
-function clearScormRuntime() {
-  if (window.API === scormRuntimeContext?.api12) {
-    delete window.API
-  }
-  if (window.api === scormRuntimeContext?.api12) {
-    delete window.api
-  }
-  if (window.API_1484_11 === scormRuntimeContext?.api2004) {
-    delete window.API_1484_11
-  }
-  if (window.api_1484_11 === scormRuntimeContext?.api2004) {
-    delete window.api_1484_11
-  }
-
-  scormRuntimeContext?.destroy()
-  scormRuntimeContext = null
-  scormRuntimeKey = ""
-}
-
-async function flushScormRuntime(reason = "flush") {
-  if (!scormRuntimeContext) {
-    return
-  }
-
-  await scormRuntimeContext.flush(reason)
-}
-
-function queueToolboxScormCommit(itemId, payload) {
-  const queuedPayload = {
-    ...payload,
-    values: { ...(payload?.values || {}) },
-    changedKeys: [...(payload?.changedKeys || [])],
-  }
-
-  toolboxPendingCommit = {
-    itemId,
-    payload: queuedPayload,
-  }
-  toolboxPendingCommitCount += 1
-
-  const persist = async () => {
-    let persisted = false
-
-    try {
-      await lpService.commitScormRuntime(lpId.value, itemId, contextParams.value, queuedPayload)
-      persisted = true
-    } catch (error) {
-      console.warn("Unable to persist Toolbox SCORM progress.", error)
-      throw error
-    } finally {
-      toolboxPendingCommitCount = Math.max(0, toolboxPendingCommitCount - 1)
-      if (toolboxPendingCommitCount === 0 && persisted) {
-        toolboxPendingCommit = null
-      }
-    }
-  }
-
-  toolboxCommitQueue = toolboxCommitQueue.then(persist, persist)
-
-  return toolboxCommitQueue
-}
-
-async function waitForToolboxScormCommits() {
-  while (toolboxPendingCommitCount > 0) {
-    const queue = toolboxCommitQueue
-    try {
-      await queue
-    } catch {
-      // The commit failure is already logged by queueToolboxScormCommit().
-    }
-
-    if (queue === toolboxCommitQueue && toolboxPendingCommitCount === 0) {
-      break
-    }
-  }
-}
-
-function flushPendingToolboxCommitBeacon(reason = "pagehide") {
-  if (!toolboxPendingCommit) {
-    return
-  }
-
-  const { itemId, payload } = toolboxPendingCommit
-  const values = { ...(payload.values || {}) }
-  const sessionTimeKey = payload.version === "2004" ? "cmi.session_time" : "cmi.core.session_time"
-  delete values[sessionTimeKey]
-
-  lpService.commitScormRuntimeBeacon(lpId.value, itemId, contextParams.value, {
-    ...payload,
-    values,
-    changedKeys: (payload.changedKeys || []).filter((key) => key !== sessionTimeKey),
-    reason,
-  })
-}
+const {
+  clearScormRuntime,
+  flushScormRuntime,
+  installScormRuntime,
+  queueToolboxScormCommit,
+  waitForToolboxScormCommits,
+  flushPendingToolboxCommitBeacon,
+  scormLog,
+  scormBeacon,
+} = createLpScormSession({ lpService, lpId, contextParams, scheduleRuntimeRefresh, handleScormNavigate })
+const {
+  stopCurrentVideoPlayback,
+  clearVideoBookmark,
+  prepareVideoBookmark,
+  buildRuntimeSyncPayload,
+  enqueueRuntimeSync,
+  flushVideoBookmark,
+  handleVideoBookmarkChange,
+  refreshBookmark,
+} = createLpMediaSession({
+  lpService,
+  lpId,
+  contextParams,
+  runtime,
+  runtimeVideo,
+  isChangingItem,
+  isLoading,
+  isReportingMode,
+  isSyncingRuntime,
+})
 
 function handleScormNavigate(navRequest, data) {
   const request = String(navRequest || "").trim()
@@ -1217,72 +1144,6 @@ function handleScormNavigate(navRequest, data) {
   }
 }
 
-function installScormRuntime(data, { forceRecreate = false } = {}) {
-  const config = data?.scorm || {}
-  const itemId = Number(data?.currentItemId || 0)
-  const itemViewId = Number(config.itemViewId || 0)
-  const version = String(config.version || "")
-  const itemType = String(config.itemType || "").toLowerCase()
-  const toolboxBridgeOwnsRuntime = Boolean(data?.isToolboxContent) || itemType === "toolbox"
-  const key = config.enabled && itemId > 0 && itemViewId > 0 ? `${lpId.value}:${itemId}:${itemViewId}:${version}` : ""
-
-  if (!key || toolboxBridgeOwnsRuntime) {
-    clearScormRuntime()
-    return
-  }
-  if (key === scormRuntimeKey && scormRuntimeContext && !forceRecreate) {
-    return
-  }
-
-  clearScormRuntime()
-
-  scormRuntimeContext = createScormRuntimeApi({
-    version,
-    initialValues: config.values || {},
-    forceCommit: Boolean(config.forceCommit),
-    debug: Boolean(config.debug),
-    lpId: lpId.value,
-    itemId,
-    itemViewId,
-    lpViewId: Number(config.lpViewId || 0),
-    userId: Number(config.userId || 0),
-    lpType: Number(config.lpType || 0),
-    itemType: String(config.itemType || ""),
-    hasNextItem: Boolean(data?.nextItemId),
-    hasPreviousItem: Boolean(data?.previousItemId),
-    commit: async (payload) => {
-      await lpService.commitScormRuntime(lpId.value, itemId, contextParams.value, {
-        ...payload,
-        itemId,
-        itemViewId,
-        version,
-      })
-    },
-    beacon: (payload) =>
-      lpService.commitScormRuntimeBeacon(lpId.value, itemId, contextParams.value, {
-        ...payload,
-        itemId,
-        itemViewId,
-        version,
-      }),
-    onCommitted: scheduleRuntimeRefresh,
-    onNavigate: (navRequest) => handleScormNavigate(navRequest, data),
-  })
-  scormRuntimeKey = key
-
-  if (version === "2004") {
-    window.API_1484_11 = scormRuntimeContext.api2004
-    window.api_1484_11 = scormRuntimeContext.api2004
-    delete window.API
-    delete window.api
-  } else {
-    window.API = scormRuntimeContext.api12
-    window.api = scormRuntimeContext.api12
-    delete window.API_1484_11
-    delete window.api_1484_11
-  }
-}
-
 async function returnToCStudio() {
   if (isReturningToCStudio.value || !cStudioEditorUrl.value) {
     return
@@ -1293,104 +1154,6 @@ async function returnToCStudio() {
   await flushScormRuntime("cstudio-return")
   await restoreTeacherViewAfterRuntime()
   window.location.assign(cStudioEditorUrl.value)
-}
-
-function stopCurrentVideoPlayback() {
-  const video = videoBookmarkElement || runtimeVideo.value?.element
-  if (!(video instanceof HTMLVideoElement)) {
-    return
-  }
-
-  try {
-    video.pause()
-  } catch (error) {
-    console.warn("Unable to stop the current LP video before changing item.", error)
-  }
-}
-
-function clearVideoBookmark() {
-  videoBookmarkElement = null
-  videoBookmarkViewId = 0
-  videoBookmarkLastPosition = null
-}
-
-function prepareVideoBookmark(video) {
-  if (!(video instanceof HTMLVideoElement) || video.readyState < 1) {
-    return
-  }
-
-  const viewId = Number(runtime.value?.videoResumeItemViewId || 0)
-  if (videoBookmarkElement === video && videoBookmarkViewId === viewId) {
-    return
-  }
-
-  videoBookmarkElement = video
-  videoBookmarkViewId = viewId
-  const position = Number(runtime.value?.videoResumePosition || 0)
-  videoBookmarkLastPosition = position
-  if (viewId > 0 && Number.isFinite(video.duration) && position > 0 && position < video.duration) {
-    video.currentTime = position
-  }
-}
-
-function buildRuntimeSyncPayload() {
-  const payload = { itemId: Number(runtime.value?.currentItemId || 0) }
-  const video = videoBookmarkElement
-  if (
-    videoBookmarkViewId > 0 &&
-    videoBookmarkViewId === Number(runtime.value?.videoResumeItemViewId || 0) &&
-    video instanceof HTMLVideoElement &&
-    video.readyState >= 1 &&
-    Number.isFinite(video.duration) &&
-    Number.isFinite(video.currentTime)
-  ) {
-    payload.videoResumeItemViewId = videoBookmarkViewId
-    payload.videoResumePosition = video.ended ? 0 : Math.max(0, Math.min(604800, Math.floor(video.currentTime)))
-  }
-  return payload
-}
-
-// Serialize the existing sync requests so a pause/seek or navigation cannot overtake a timer sync.
-function enqueueRuntimeSync(payload) {
-  const id = lpId.value
-  const params = { ...contextParams.value }
-  if (payload.videoResumeItemViewId) {
-    videoBookmarkLastPosition = payload.videoResumePosition
-  }
-  pendingRuntimeSyncs += 1
-  isSyncingRuntime.value = true
-  runtimeSyncQueue = runtimeSyncQueue.then(async () => {
-    try {
-      await lpService.syncRuntime(id, params, payload)
-    } catch (error) {
-      if (
-        payload.videoResumeItemViewId === videoBookmarkViewId &&
-        payload.videoResumePosition === videoBookmarkLastPosition
-      ) {
-        videoBookmarkLastPosition = null
-      }
-      console.error("[LearningPathRuntime] Unable to synchronize runtime progress.", error)
-    } finally {
-      pendingRuntimeSyncs -= 1
-      isSyncingRuntime.value = pendingRuntimeSyncs > 0
-    }
-  })
-  return runtimeSyncQueue
-}
-
-function flushVideoBookmark() {
-  const payload = buildRuntimeSyncPayload()
-  if (!payload.videoResumeItemViewId || payload.videoResumePosition === videoBookmarkLastPosition) {
-    return runtimeSyncQueue
-  }
-  return enqueueRuntimeSync(payload)
-}
-
-function handleVideoBookmarkChange(event) {
-  if (event?.target !== videoBookmarkElement || isChangingItem.value || isLoading.value || isReportingMode.value) {
-    return
-  }
-  void flushVideoBookmark()
 }
 
 function hideVideoNextOverlay() {
@@ -1761,8 +1524,8 @@ function applyRuntime(data, { contentChanged = false } = {}) {
 
   installScormRuntime(data, { forceRecreate: contentChanged })
   runtime.value = data
-  if (!contentChanged && videoBookmarkElement) {
-    prepareVideoBookmark(videoBookmarkElement)
+  if (!contentChanged) {
+    refreshBookmark()
   }
   if (contentChanged) {
     activeContentUrl.value = String(data?.contentUrl || "")
@@ -1954,8 +1717,8 @@ function handleIframeLoad(event) {
   }
   void setupEmbeddedVideoWatchers(contentFrame.value)
   bindAiLearningHelperFrame()
-  scormRuntimeContext?.logLms("Content iframe load event starts", 2)
-  scormRuntimeContext?.logLms("Content type is SCO; skipping auto LMSInitialize()", 2)
+  scormLog("Content iframe load event starts", 2)
+  scormLog("Content type is SCO; skipping auto LMSInitialize()", 2)
   // The native overview is read-only, and the parent has just fetched the
   // recorded item state. Later loads, completion messages, focus, visibility
   // changes and the tracking timer still refresh progress as before.
@@ -2072,7 +1835,7 @@ function handleVisibilityChange() {
 function handlePageHide() {
   const now = Date.now()
   flushPendingToolboxCommitBeacon("pagehide")
-  scormRuntimeContext?.flushBeacon("pagehide")
+  scormBeacon("pagehide")
   const payload = buildRuntimeSyncPayload()
   if (
     isToolboxTeacherPreview.value ||
@@ -2171,7 +1934,7 @@ onBeforeUnmount(() => {
   window.clearInterval(trackingTimer)
   window.clearTimeout(refreshTimer)
   flushPendingToolboxCommitBeacon("unmount")
-  scormRuntimeContext?.flushBeacon("unmount")
+  scormBeacon("unmount")
   stopCurrentVideoPlayback()
   clearVideoBookmark()
   clearEmbeddedVideoWatchers()

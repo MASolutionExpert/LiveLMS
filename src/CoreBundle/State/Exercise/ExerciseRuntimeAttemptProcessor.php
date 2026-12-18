@@ -200,6 +200,36 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
             );
         }
 
+        $connection = $this->entityManager->getConnection();
+        $attempt = $connection->transactional(function () use ($connection, $operation, $quiz, $course, $session, $request, $user, $questionIds) {
+            // No attempt row exists to lock on first launch. Serialize the daily course limit
+            // and the resume/create decision for this learner until the insert commits.
+            $connection->executeQuery(
+                'SELECT pg_advisory_xact_lock(CAST(? AS integer), CAST(? AS integer))',
+                [(int) $course->getId(), (int) $user->getId()]
+            )->free();
+
+            return $this->resumeOrCreate($operation, $quiz, $course, $session, $request, $user, $questionIds);
+        });
+        if ($attempt instanceof ExerciseRuntimeAttempt) {
+            return $attempt;
+        }
+
+        $this->exerciseNotificationManager->notifyOnStart($quiz, $course, $session, $user, $attempt);
+
+        return $this->normalizeAttemptResponse($operation, $quiz, $course, $session, $request, $attempt, 'Attempt started');
+    }
+
+    /** @param int[] $questionIds */
+    private function resumeOrCreate(
+        Operation $operation,
+        CQuiz $quiz,
+        Course $course,
+        ?Session $session,
+        Request $request,
+        User $user,
+        array $questionIds,
+    ): ExerciseRuntimeAttempt|TrackEExercise {
         // Resolve the learning-path triple once, from a validated lookup instead of the raw URL,
         // and feed the same value to the counting, the resume lookup and the new row. This closes
         // the forged-counter bypass of the attempt limit.
@@ -266,9 +296,7 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
         $this->entityManager->persist($attempt);
         $this->entityManager->flush();
 
-        $this->exerciseNotificationManager->notifyOnStart($quiz, $course, $session, $user, $attempt);
-
-        return $this->normalizeAttemptResponse($operation, $quiz, $course, $session, $request, $attempt, 'Attempt started');
+        return $attempt;
     }
 
     private function canViewExercises(): bool
