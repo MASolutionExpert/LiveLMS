@@ -15,6 +15,7 @@ Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts lo
 3. Frontend consolidation and RTL
    - [Vue RTL review, shared table regions, keyboard regression tests and phase 4 inventory](FRONTEND_RTL.md). Nine reviewed physical matches remain. Authenticated mobile journeys are a release gate.
 4. Plugins and dependencies
+   - [Plugin compatibility and inventory](PLUGIN_COMPATIBILITY.md) and [PostgreSQL regression suite](TESTING.md).
 5. Production readiness
 
 For each phase or subphase, confirm existing behavior, add characterization tests where needed, implement the smallest coherent change, test in isolation, report evidence and gaps, then announce readiness and wait for approval. Publish only with authorization. Leave the primary database untouched until first installation is authorized. Backup and restore rehearsal is deferred until functional testing is complete.

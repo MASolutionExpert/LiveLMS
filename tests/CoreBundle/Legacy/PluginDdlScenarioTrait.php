@@ -27,8 +27,9 @@ trait PluginDdlScenarioTrait
      */
     protected static function runDdlScenario(string $scenario, string $argument = ''): array
     {
+        $database = $_SERVER['DATABASE_NAME'] ?? $_ENV['DATABASE_NAME'] ?? throw new RuntimeException('Missing test database name');
         $script = __DIR__.'/PluginDdlScenario.php';
-        exec('APP_ENV=test APP_INSTALLED=1 DATABASE_NAME=livelms_pg_migration '.escapeshellarg(PHP_BINARY).' -d memory_limit=2G '.escapeshellarg($script).' '.escapeshellarg($scenario).('' !== $argument ? ' '.escapeshellarg($argument) : '').' 2>&1', $out, $status);
+        exec('APP_ENV=test APP_INSTALLED=1 DATABASE_NAME='.escapeshellarg($database).' '.escapeshellarg(PHP_BINARY).' -d memory_limit=2G '.escapeshellarg($script).' '.escapeshellarg($scenario).('' !== $argument ? ' '.escapeshellarg($argument) : '').' 2>&1', $out, $status);
         $output = implode("\n", $out);
         // The updater of a plugin may render a page and exit: the report is what counts, not the exit status.
         if (1 !== preg_match('/##JSON##(.*)$/m', $output, $matches)) {

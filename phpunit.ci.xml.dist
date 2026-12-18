@@ -19,6 +19,26 @@
 
   <testsuites>
     <testsuite name="LiveLMS CI Regression">
+      <file>tests/CoreBundle/Controller/TeamsConferenceJoinAccessTest.php</file>
+      <file>tests/CoreBundle/Controller/XApiStatementsVoidingTest.php</file>
+      <file>tests/CoreBundle/EventSubscriber/BbbAnalyticsUploadValidationTest.php</file>
+      <file>tests/CoreBundle/Helpers/LegacyPluginFactoryTest.php</file>
+      <file>tests/CoreBundle/Helpers/PluginHelperTest.php</file>
+      <file>tests/CoreBundle/Helpers/PluginSchemaHelperTest.php</file>
+      <file>tests/CoreBundle/Legacy/BbbPluginInstallTest.php</file>
+      <file>tests/CoreBundle/Legacy/H5pImportAssetAccessTest.php</file>
+      <file>tests/CoreBundle/Legacy/H5pImportResultTest.php</file>
+      <file>tests/CoreBundle/Legacy/H5pImportTier3CharacterizationTest.php</file>
+      <file>tests/CoreBundle/Legacy/H5pImportUninstallStorageTest.php</file>
+      <file>tests/CoreBundle/Legacy/PluginInstallersDdlTest.php</file>
+      <file>tests/CoreBundle/Legacy/W23ImsLtiRemoveToolsTest.php</file>
+      <file>tests/CoreBundle/Repository/XApiStatementRepositoryTest.php</file>
+      <file>tests/CoreBundle/Service/Conference/BbbAnalyticsReportTest.php</file>
+      <file>tests/CoreBundle/Service/Conference/MicrosoftTeamsGraphClientTest.php</file>
+      <file>tests/CoreBundle/Service/Conference/MicrosoftTeamsJoinAuthenticationServiceTest.php</file>
+      <file>tests/CoreBundle/Service/Conference/TeamsMeetingCalendarSynchronizerTest.php</file>
+      <file>tests/LtiBundle/Entity/ExternalToolLineItemsCourseTest.php</file>
+      <file>tests/LtiBundle/EventSubscriber/LtiProviderRequestSubscriberTest.php</file>
       <directory>tests/CoreBundle/Service/Update</directory>
       <file>tests/CoreBundle/Database/PostgreSqlAdvisoryLockTest.php</file>
       <file>tests/CoreBundle/Doctrine/CaseInsensitiveIdentityPostgreSqlTest.php</file>

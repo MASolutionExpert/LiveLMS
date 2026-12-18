@@ -82,15 +82,9 @@ final class PluginHelper
     {
         $name = $this->resolveTitle($pluginName) ?? $pluginName;
 
-        // Most plugin classes are named "<Title>Plugin" (e.g. BbbPlugin), while "<Title>" may be
-        // an unrelated library class (e.g. Bbb), so the suffixed name is tried first.
-        foreach ([$name.'Plugin', $name] as $class) {
-            if (class_exists($class) && method_exists($class, 'create')) {
-                return $class::create();
-            }
-        }
+        $class = LegacyPluginFactory::resolve($name);
 
-        return null;
+        return null !== $class ? $class::create() : null;
     }
 
     public function getPluginSetting(string $pluginName, string $settingKey): mixed

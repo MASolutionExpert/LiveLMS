@@ -22,28 +22,10 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
  */
 final class H5pImportTier3CharacterizationTest extends KernelTestCase
 {
-    use PluginTier3SchemaTrait;
-    private const USER = 987021;
-    private const OTHER = 987022;
-
-    public static function setUpBeforeClass(): void
-    {
-        parent::setUpBeforeClass();
-        self::ensurePluginTable('H5pImport', 'plugin_h5p_import_results');
-    }
-
-    /**
-     * plugin_h5p_import_results has a foreign key to user: left in the schema, it makes the audit of the foreign keys to
-     * user (UserMergeHelperHardeningTest) fail, so the plugin tables go when the class ends.
-     */
-    public static function tearDownAfterClass(): void
-    {
-        $pdo = PluginTestDatabase::pdo();
-        $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
-        $pdo->exec('DROP TABLE IF EXISTS plugin_h5p_import_results, plugin_h5p_import_rel_libraries, plugin_h5p_import_library, plugin_h5p_import');
-        $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
-        parent::tearDownAfterClass();
-    }
+    private int $userId;
+    private int $otherId;
+    private int $courseId;
+    private int $contentId;
 
     protected function setUp(): void
     {
@@ -58,7 +40,15 @@ final class H5pImportTier3CharacterizationTest extends KernelTestCase
         $request->setLocale('en_US');
         Container::setRequest($request);
 
-        require_once api_get_path(SYS_PLUGIN_PATH).'H5pImport/H5pImportPlugin.php';
+        // PostgreSQL DDL participates in the test transaction. Keep all foreign keys active.
+        H5pImportPlugin::create()->install();
+        [$this->userId, $this->otherId] = array_map('intval', $this->conn()->fetchFirstColumn('SELECT id FROM "user" ORDER BY id LIMIT 2'));
+        $this->courseId = (int) $this->conn()->fetchOne('SELECT id FROM course ORDER BY id LIMIT 1');
+        $this->contentId = (int) $this->conn()->fetchOne(
+            "INSERT INTO plugin_h5p_import (c_id, path, relative_path, created_at, modified_at)
+             VALUES (?, 'fixture', 'fixture', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) RETURNING iid",
+            [$this->courseId]
+        );
     }
 
     /**
@@ -81,13 +71,13 @@ final class H5pImportTier3CharacterizationTest extends KernelTestCase
     public function testTheViewTakesTheSumOfTheUsersResultTimesAndTheSumIsReturned(): void
     {
         $view = $this->itemView(5, 'completed');
-        $this->insertResult(self::USER, $view, 30);
-        $this->insertResult(self::USER, $view, 12);
-        $this->insertResult(self::OTHER, $view, 1000);
+        $this->insertResult($this->userId, $view, 30);
+        $this->insertResult($this->userId, $view, 12);
+        $this->insertResult($this->otherId, $view, 1000);
         $otherView = $this->itemView(9, 'completed');
-        $this->insertResult(self::USER, $otherView, 500);
+        $this->insertResult($this->userId, $otherView, 500);
 
-        $this->assertSame(42, H5pImportPlugin::fixTotalTimeInLpItemView($view, self::USER));
+        $this->assertSame(42, H5pImportPlugin::fixTotalTimeInLpItemView($view, $this->userId));
 
         $row = $this->viewRow($view);
         $this->assertSame('42', (string) $row['total_time']);
@@ -98,25 +88,25 @@ final class H5pImportTier3CharacterizationTest extends KernelTestCase
     public function testWithoutAnyTimeTheViewIsResetToNotAttempted(): void
     {
         $view = $this->itemView(77, 'incomplete');
-        $this->insertResult(self::OTHER, $view, 1000);
+        $this->insertResult($this->otherId, $view, 1000);
         $zero = $this->itemView(78, 'completed');
-        $this->insertResult(self::USER, $zero, 0);
+        $this->insertResult($this->userId, $zero, 0);
 
-        $this->assertSame(0, H5pImportPlugin::fixTotalTimeInLpItemView($view, self::USER));
+        $this->assertSame(0, H5pImportPlugin::fixTotalTimeInLpItemView($view, $this->userId));
         $row = $this->viewRow($view);
         $this->assertSame('0', (string) $row['total_time']);
         $this->assertSame('not attempted', $row['status']);
 
-        $this->assertSame(0, H5pImportPlugin::fixTotalTimeInLpItemView($zero, self::USER));
+        $this->assertSame(0, H5pImportPlugin::fixTotalTimeInLpItemView($zero, $this->userId));
         $this->assertSame('not attempted', $this->viewRow($zero)['status']);
     }
 
     public function testAnUnknownViewReturnsZeroAndWritesNothing(): void
     {
         $view = $this->itemView(5, 'completed');
-        $this->insertResult(self::USER, $view, 30);
+        $this->insertResult($this->userId, $view, 30);
 
-        $this->assertSame(0, H5pImportPlugin::fixTotalTimeInLpItemView($view + 100000, self::USER));
+        $this->assertSame(0, H5pImportPlugin::fixTotalTimeInLpItemView($view + 100000, $this->userId));
         $this->assertSame('5', (string) $this->viewRow($view)['total_time']);
     }
 
@@ -127,26 +117,20 @@ final class H5pImportTier3CharacterizationTest extends KernelTestCase
 
     private function itemView(int $totalTime, string $status): int
     {
-        $this->conn()->executeStatement(
+        return (int) $this->conn()->fetchOne(
             'INSERT INTO c_lp_item_view (lp_item_id, lp_view_id, view_count, start_time, total_time, score, status, core_exit)
-             VALUES (NULL, NULL, 1, 0, ?, 0, ?, \'none\')',
+             VALUES (NULL, NULL, 1, 0, ?, 0, ?, \'none\') RETURNING iid',
             [$totalTime, $status]
         );
-
-        return (int) $this->conn()->lastInsertId();
     }
 
     private function insertResult(int $user, int $view, int $time): void
     {
-        // The results table has foreign keys (user, plugin_h5p_import, ...) that the made-up ids of these tests do not
-        // satisfy; they are switched off for this one insert only and always switched back on.
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
         $this->conn()->executeStatement(
             "INSERT INTO plugin_h5p_import_results (c_id, session_id, plugin_h5p_import_id, user_id, c_lp_item_view_id, start_time, total_time, score, max_score, created_at, modified_at)
-             VALUES (1, NULL, 1, ?, ?, 0, ?, 0, 0, '2030-01-02 03:04:05', '2030-01-02 03:04:05')",
-            [$user, $view, $time]
+             VALUES (?, NULL, ?, ?, ?, 0, ?, 0, 0, '2030-01-02 03:04:05', '2030-01-02 03:04:05')",
+            [$this->courseId, $this->contentId, $user, $view, $time]
         );
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 1');
     }
 
     private function viewRow(int $view): array
