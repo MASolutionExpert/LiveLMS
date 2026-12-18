@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ app.request.locale|replace({'_':'-'}) }}" dir="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+</head>
+<body>
+  <main>
+    <h1 dir="auto">{{ title }}</h1>
+    <form method="post">
+      <input type="hidden" name="_token" value="{{ csrf_token(intent) }}">
+      <button type="submit">{{ 'Join'|trans }}</button>
+    </form>
+  </main>
+</body>
+</html>
