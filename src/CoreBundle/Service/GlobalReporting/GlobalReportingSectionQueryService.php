@@ -6461,7 +6461,7 @@ final readonly class GlobalReportingSectionQueryService
               WHERE '.implode(' AND ', $where).'
            GROUP BY attempt.question_id, question.question, question.ponderation,
                     quiz.iid, quiz.title, course.id, course.title'.$groupUser.'
-           ORDER BY quiz.title ASC, attempt.question_id ASC',
+           ORDER BY quiz.title ASC, attempt.question_id ASC, quiz.iid ASC, course.id ASC'.($detailed ? ', exercise.exe_user_id ASC' : ''),
             $parameters,
             $types,
         );
