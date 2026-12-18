@@ -16,6 +16,7 @@ use Doctrine\DBAL\ParameterType;
 use LiveLMS\CoreBundle\ApiResource\Exercise\ExercisePendingAttempts;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
 use LiveLMS\CoreBundle\Service\Reporting\ReportIpVisibility;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -261,7 +262,7 @@ final readonly class ExercisePendingAttemptsProvider implements ProviderInterfac
         }
 
         if (!$includeSessions) {
-            $currentSessionId = $this->getCurrentSessionId();
+            $currentSessionId = RuntimeAccess::sessionId();
             if ($currentSessionId > 0) {
                 $where[] = 'te.session_id = :currentSessionId';
                 $params['currentSessionId'] = $currentSessionId;
@@ -642,7 +643,7 @@ SQL;
      */
     private function getManagedCourses(bool $includeSessions): array
     {
-        $userId = $this->getCurrentUserId();
+        $userId = RuntimeAccess::learnerId();
         if ($userId <= 0) {
             return [];
         }
@@ -655,33 +656,10 @@ SQL;
         return $this->courseRepository->getCoursesManagedByUser($userId, (int) $accessUrl->getId(), $includeSessions);
     }
 
-    private function getCurrentUserId(): int
-    {
-        if (\function_exists('api_get_user_id')) {
-            return (int) api_get_user_id();
-        }
-
-        $user = $this->security->getUser();
-        if (\is_object($user) && method_exists($user, 'getId')) {
-            return (int) $user->getId();
-        }
-
-        return 0;
-    }
-
-    private function getCurrentSessionId(): int
-    {
-        if (\function_exists('api_get_session_id')) {
-            return (int) api_get_session_id();
-        }
-
-        return 0;
-    }
-
     private function isPlatformAdmin(): bool
     {
         return $this->security->isGranted('ROLE_ADMIN')
-            || (\function_exists('api_is_platform_admin') && api_is_platform_admin());
+            || RuntimeAccess::platformAdmin($this->security);
     }
 
     private function isSettingEnabled(string $name): bool

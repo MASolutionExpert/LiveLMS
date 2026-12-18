@@ -14,11 +14,16 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Exception\NotAllowedException;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Service\CourseSettingReader;
+use LiveLMS\CoreBundle\Service\Legacy\CourseSnapshot;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
+use LiveLMS\CoreBundle\Service\Legacy\UserPresentation;
 use LiveLMS\CoreBundle\Service\MultilingualHtml;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\Tests\AbstractApiTest;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use LiveLMSSession;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
@@ -368,6 +373,47 @@ class ApiLibCharacterizationTest extends AbstractApiTest
     }
 
     // ---------------------------------------------------------------- course settings
+
+    public function testSharedRuntimeAccessKeepsIdentityAndRoleChecksSeparate(): void
+    {
+        $security = self::getContainer()->get(Security::class);
+        self::assertFalse(RuntimeAccess::platformAdmin($security));
+        $this->loginAs(1);
+        LiveLMSSession::write('sid', 27);
+        self::assertSame(1, RuntimeAccess::learnerId());
+        self::assertSame(27, RuntimeAccess::sessionId());
+        self::assertSame(api_is_platform_admin(), RuntimeAccess::platformAdmin($security));
+        self::assertSame(api_is_session_admin(), RuntimeAccess::sessionManager($security));
+        $this->loginAs($this->rawUser('student28'));
+        self::assertFalse(RuntimeAccess::platformAdmin($security));
+    }
+
+    public function testSharedRuntimeProfileAndPaths(): void
+    {
+        $this->loginAs(1);
+        $people = new UserPresentation();
+        self::assertSame([], $people->profile(0));
+        self::assertSame(api_get_user_info(1)['username'], $people->profile(1)['username']);
+        self::assertSame(api_get_person_name('سارا', 'کریمی'), $people->name('سارا', 'کریمی'));
+        self::assertSame(api_is_western_name_order(), $people->westernOrder());
+        self::assertSame((bool) api_sort_by_first_name(), $people->sortByFirstName());
+        $paths = new RuntimePaths();
+        self::assertSame('', $paths->publicUrl(''));
+        self::assertSame(api_get_course_url(1, 42), $paths->courseUrl(1, 42));
+        self::assertStringEndsWith('/mpdf/', $paths->pdfDirectory());
+    }
+
+    public function testSharedRuntimeCourseSnapshotUsesSelectedSource(): void
+    {
+        $this->loginAs(1);
+        $source = $this->getEntityManager()->find(Course::class, 1);
+        $service = new CourseSnapshot();
+        $info = $service->metadata($source);
+        self::assertSame($source->getId(), $info['real_id']);
+        self::assertSame(api_get_course_info($source->getCode())['code'], $info['code']);
+        $copy = $service->capture($source, $info, ['links']);
+        self::assertSame($source->getCode(), $copy->code);
+    }
 
     public function testCourseSettingReaderSharesForcedReloadAndKeepsCourseIsolation(): void
     {

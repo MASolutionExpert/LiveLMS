@@ -16,6 +16,7 @@ use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\CourseProgressHelper;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CThematic;
 use LiveLMS\CourseBundle\Entity\CThematicAdvance;
@@ -41,6 +42,7 @@ use const PHP_SESSION_ACTIVE;
 final readonly class CourseProgressPdfManager
 {
     public function __construct(
+        private RuntimePaths $runtimePaths,
         private CidReqHelper $cidReqHelper,
         private CThematicRepository $thematicRepository,
         private Security $security,
@@ -73,7 +75,7 @@ final readonly class CourseProgressPdfManager
             $mpdf = new Mpdf([
                 'format' => 'A4',
                 'orientation' => $orientation,
-                'tempDir' => api_get_path(SYS_ARCHIVE_PATH).'mpdf/',
+                'tempDir' => $this->runtimePaths->pdfDirectory(),
             ], SafeMpdfHttpClient::container());
             $mpdf->SetTitle($title);
             $mpdf->WriteHTML($html);

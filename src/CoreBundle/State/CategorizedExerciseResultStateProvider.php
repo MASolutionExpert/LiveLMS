@@ -17,6 +17,7 @@ use LiveLMS\CoreBundle\ApiResource\CategorizedExerciseResult;
 use LiveLMS\CoreBundle\Entity\TrackEExercise;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Security\Authorization\Voter\TrackEExerciseVoter;
+use LiveLMS\CoreBundle\Service\Legacy\CourseSnapshot;
 use Question;
 use QuestionOptionsEvaluationPlugin;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -32,6 +33,7 @@ use function count;
 class CategorizedExerciseResultStateProvider implements ProviderInterface
 {
     public function __construct(
+        private readonly CourseSnapshot $courseSnapshot,
         private readonly EntityManagerInterface $entityManager,
         private readonly AuthorizationCheckerInterface $security,
         private readonly UserHelper $userHelper,
@@ -56,7 +58,7 @@ class CategorizedExerciseResultStateProvider implements ProviderInterface
         $course = $trackExercise->getCourse();
 
         $sessionHandler = $this->requestStack->getCurrentRequest()->getSession();
-        $sessionHandler->set('_course', api_get_course_info_by_id($course->getId()));
+        $sessionHandler->set('_course', $this->courseSnapshot->metadata($course));
 
         $objExercise = new Exercise($course->getId());
         $objExercise->read($trackExercise->getQuiz()->getIid());

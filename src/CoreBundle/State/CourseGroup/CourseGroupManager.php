@@ -14,6 +14,7 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Service\Legacy\UserPresentation;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CGroup;
 use LiveLMS\CourseBundle\Entity\CGroupCategory;
@@ -34,6 +35,7 @@ use const PHP_INT_MAX;
 final readonly class CourseGroupManager
 {
     public function __construct(
+        private UserPresentation $presentation,
         private CidReqHelper $cidReqHelper,
         private EntityManagerInterface $entityManager,
         private Security $security,
@@ -644,7 +646,7 @@ final readonly class CourseGroupManager
             $username = trim((string) ($userData['username'] ?? ''));
             $completeName = trim((string) ($userData['complete_name'] ?? ''));
             if ('' === $completeName) {
-                $completeName = api_get_person_name(
+                $completeName = $this->presentation->name(
                     (string) ($userData['firstname'] ?? ''),
                     (string) ($userData['lastname'] ?? ''),
                 );
@@ -1169,14 +1171,14 @@ final readonly class CourseGroupManager
                 'user_id' => $userId,
                 'firstname' => $user->getFirstname(),
                 'lastname' => $user->getLastname(),
-                'complete_name' => api_get_person_name($user->getFirstname(), $user->getLastname()),
+                'complete_name' => $this->presentation->name($user->getFirstname(), $user->getLastname()),
                 'email' => $user->getEmail(),
                 'username' => $user->getUsername(),
                 'official_code' => (string) $user->getOfficialCode(),
             ];
         }
 
-        $sortByFirstName = api_sort_by_first_name();
+        $sortByFirstName = $this->presentation->sortByFirstName();
         uasort($users, static function (array $first, array $second) use ($sortByFirstName): int {
             if ($sortByFirstName) {
                 $comparison = strcasecmp((string) $first['firstname'], (string) $second['firstname']);
@@ -1202,7 +1204,7 @@ final readonly class CourseGroupManager
     private function normalizeLegacyUser(array $item): array
     {
         $userId = (int) ($item['user_id'] ?? $item['id'] ?? 0);
-        $userInfo = api_get_user_info($userId);
+        $userInfo = $this->presentation->profile($userId);
 
         return [
             'id' => $userId,

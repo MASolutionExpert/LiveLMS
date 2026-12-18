@@ -15,6 +15,7 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizAnswer;
@@ -44,6 +45,7 @@ final readonly class ExerciseQuestionActionProcessor implements ProcessorInterfa
     private const LP_ITEM_TYPE_QUIZ = 'quiz';
 
     public function __construct(
+        private SettingsManager $settingsManager,
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -128,7 +130,7 @@ final readonly class ExerciseQuestionActionProcessor implements ProcessorInterfa
 
     private function isSettingEnabled(string $settingName): bool
     {
-        $value = api_get_setting($settingName);
+        $value = $this->settingsManager->getSetting($settingName, true);
 
         return true === $value || 'true' === strtolower((string) $value) || '1' === (string) $value;
     }

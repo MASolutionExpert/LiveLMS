@@ -21,6 +21,9 @@ use LiveLMS\CoreBundle\Entity\SessionRelCourse;
 use LiveLMS\CoreBundle\Entity\SessionRelUser;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
+use LiveLMS\CoreBundle\Service\Legacy\UserPresentation;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use SessionManager;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -40,6 +43,8 @@ final readonly class CourseSessionManager
     public const string VIEW_REGISTERED = 'registered';
 
     public function __construct(
+        private RuntimePaths $runtimePaths,
+        private UserPresentation $presentation,
         private EntityManagerInterface $entityManager,
         private Security $security,
         private SettingsManager $settingsManager,
@@ -79,7 +84,7 @@ final readonly class CourseSessionManager
             return false;
         }
 
-        if (api_is_session_admin() && $this->isEnabled(
+        if (RuntimeAccess::sessionManager($this->security) && $this->isEnabled(
             $this->settingsManager->getSetting('session.allow_session_admins_to_manage_all_sessions', true),
         )) {
             return true;
@@ -204,7 +209,7 @@ final readonly class CourseSessionManager
                 'id' => (int) $course->getId(),
                 'title' => $course->getTitle(),
                 'code' => $course->getVisualCode(),
-                'url' => api_get_course_url((int) $course->getId(), (int) $session->getId()),
+                'url' => $this->runtimePaths->courseUrl((int) $course->getId(), (int) $session->getId()),
                 'coaches' => $coachNames,
                 'nbrUsers' => $sessionRelCourse->getNbrUsers(),
             ];
@@ -571,7 +576,7 @@ final readonly class CourseSessionManager
             ;
         }
 
-        $canManageAll = $this->security->isGranted('ROLE_ADMIN') || (api_is_session_admin() && $this->isEnabled(
+        $canManageAll = $this->security->isGranted('ROLE_ADMIN') || (RuntimeAccess::sessionManager($this->security) && $this->isEnabled(
             $this->settingsManager->getSetting('session.allow_session_admins_to_manage_all_sessions', true),
         ));
 
@@ -669,7 +674,7 @@ final readonly class CourseSessionManager
             }
 
             if ('' !== $firstLetter) {
-                $nameProperty = api_sort_by_first_name() ? 'user.firstname' : 'user.lastname';
+                $nameProperty = $this->presentation->sortByFirstName() ? 'user.firstname' : 'user.lastname';
                 $queryBuilder
                     ->andWhere('LOWER('.$nameProperty.') LIKE LOWER(:firstLetter)')
                     ->setParameter('firstLetter', mb_strtolower($firstLetter).'%', Types::STRING)
@@ -733,7 +738,7 @@ final readonly class CourseSessionManager
             'username' => 'user.username',
             'officialCode' => 'user.officialCode',
         ];
-        $property = $sortMap[$sort] ?? (api_sort_by_first_name() ? 'user.firstname' : 'user.lastname');
+        $property = $sortMap[$sort] ?? ($this->presentation->sortByFirstName() ? 'user.firstname' : 'user.lastname');
 
         $queryBuilder->orderBy($property, $direction);
         if ('user.firstname' === $property) {
@@ -790,7 +795,7 @@ final readonly class CourseSessionManager
      */
     private function assertUsersPerCourseLimits(Session $session, array $userIds): void
     {
-        if (api_is_platform_admin()) {
+        if (RuntimeAccess::platformAdmin($this->security)) {
             return;
         }
 
@@ -977,7 +982,7 @@ final readonly class CourseSessionManager
             return '';
         }
 
-        return api_get_local_time($date->format('Y-m-d H:i:s'));
+        return $this->presentation->localTime($date->format('Y-m-d H:i:s'));
     }
 
     private function formatDateRange(?DateTimeInterface $start, ?DateTimeInterface $end): string

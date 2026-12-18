@@ -24,6 +24,7 @@ use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseCalculatedAnswerHelper;
 use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
 use LiveLMS\CoreBundle\Service\Exercise\SimpleTrueFalseQuestion;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CQuiz;
@@ -34,7 +35,6 @@ use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
 use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
 use LiveLMS\CourseBundle\Repository\CQuizRepository;
-use OnlyofficePlugin;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -47,7 +47,6 @@ use const ENT_HTML5;
 use const ENT_QUOTES;
 use const PATHINFO_EXTENSION;
 use const PHP_EOL;
-use const SYS_PLUGIN_PATH;
 
 /**
  * @implements ProcessorInterface<ExerciseQuestionEditor, ExerciseQuestionEditor>
@@ -89,6 +88,7 @@ final readonly class ExerciseQuestionEditorProcessor implements ProcessorInterfa
     private const LP_ITEM_TYPE_QUIZ = 'quiz';
 
     public function __construct(
+        private RuntimePaths $runtimePaths,
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -232,7 +232,7 @@ final readonly class ExerciseQuestionEditorProcessor implements ProcessorInterfa
                 throw new BadRequestHttpException('OnlyOffice questions must be linked to an exercise.');
             }
 
-            if (!$this->isOnlyofficePluginEnabled()) {
+            if (!$this->runtimePaths->onlyofficeEnabled()) {
                 throw new BadRequestHttpException('OnlyOffice plugin is not enabled.');
             }
         }
@@ -661,7 +661,7 @@ final readonly class ExerciseQuestionEditorProcessor implements ProcessorInterfa
             return;
         }
 
-        if (!$this->isOnlyofficePluginEnabled()) {
+        if (!$this->runtimePaths->onlyofficeEnabled()) {
             throw new BadRequestHttpException('OnlyOffice plugin is not enabled.');
         }
 
@@ -767,31 +767,6 @@ final readonly class ExerciseQuestionEditorProcessor implements ProcessorInterfa
             'extension' => $extension,
             'content' => $content,
         ];
-    }
-
-    private function isOnlyofficePluginEnabled(): bool
-    {
-        try {
-            if (!class_exists('OnlyofficePlugin')) {
-                $pluginPath = api_get_path(SYS_PLUGIN_PATH).'Onlyoffice/lib/onlyofficePlugin.php';
-                if (is_file($pluginPath)) {
-                    require_once $pluginPath;
-                }
-            }
-
-            if (!class_exists('OnlyofficePlugin')) {
-                return false;
-            }
-
-            $plugin = OnlyofficePlugin::create();
-            if (method_exists($plugin, 'isEnabledForCurrentAccessUrl')) {
-                return (bool) $plugin->isEnabledForCurrentAccessUrl();
-            }
-
-            return 'true' === (string) $plugin->get('enable_onlyoffice_plugin');
-        } catch (Throwable) {
-            return false;
-        }
     }
 
     /**

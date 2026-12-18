@@ -20,6 +20,8 @@ use LiveLMS\CoreBundle\Helpers\ExerciseDraggableAnswerHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use LiveLMS\CoreBundle\Service\Exercise\SelectWordsQuestion;
 use LiveLMS\CoreBundle\Service\Exercise\SimpleTrueFalseQuestion;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
+use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CQuizAnswer;
@@ -29,12 +31,10 @@ use LiveLMS\CourseBundle\Entity\CQuizQuestionOption;
 use LiveLMS\CourseBundle\Entity\CQuizRelQuestion;
 use LiveLMS\CourseBundle\Repository\CQuizQuestionRepository;
 use LiveLMS\CourseBundle\Repository\CQuizRepository;
-use OnlyofficePlugin;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Throwable;
 
 /**
  * @implements ProviderInterface<ExerciseQuestion>
@@ -45,6 +45,8 @@ final readonly class ExerciseQuestionProvider implements ProviderInterface
     private const LP_READ_ONLY_MESSAGE = 'This exercise has been included in a learning path, so it cannot be accessed by students directly from here. If you want to put the same exercise available through the exercises tool, please make a copy of the current exercise using the copy icon.';
 
     public function __construct(
+        private SettingsManager $settingsManager,
+        private RuntimePaths $runtimePaths,
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -116,7 +118,7 @@ final readonly class ExerciseQuestionProvider implements ProviderInterface
 
     private function isSettingEnabled(string $settingName): bool
     {
-        $value = api_get_setting($settingName);
+        $value = $this->settingsManager->getSetting($settingName, true);
 
         return true === $value || 'true' === strtolower((string) $value) || '1' === (string) $value;
     }
@@ -742,7 +744,7 @@ final readonly class ExerciseQuestionProvider implements ProviderInterface
         }
 
         if (30 === $type) {
-            return 1 !== $feedbackType && $this->isOnlyofficePluginEnabled();
+            return 1 !== $feedbackType && $this->runtimePaths->onlyofficeEnabled();
         }
 
         return true;
@@ -766,31 +768,6 @@ final readonly class ExerciseQuestionProvider implements ProviderInterface
     private function isVueQuestionEditorType(int $type): bool
     {
         return \in_array($type, [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], true);
-    }
-
-    private function isOnlyofficePluginEnabled(): bool
-    {
-        try {
-            if (!class_exists('OnlyofficePlugin')) {
-                $pluginPath = api_get_path(SYS_PLUGIN_PATH).'Onlyoffice/lib/onlyofficePlugin.php';
-                if (is_file($pluginPath)) {
-                    require_once $pluginPath;
-                }
-            }
-
-            if (!class_exists('OnlyofficePlugin')) {
-                return false;
-            }
-
-            $plugin = OnlyofficePlugin::create();
-            if (method_exists($plugin, 'isEnabledForCurrentAccessUrl')) {
-                return (bool) $plugin->isEnabledForCurrentAccessUrl();
-            }
-
-            return 'true' === (string) $plugin->get('enable_onlyoffice_plugin');
-        } catch (Throwable) {
-            return false;
-        }
     }
 
     private function getQuestionTypeLabel(int $type): string

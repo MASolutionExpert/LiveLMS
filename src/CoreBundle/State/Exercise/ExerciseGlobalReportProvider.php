@@ -11,6 +11,7 @@ use ApiPlatform\State\ProviderInterface;
 use Doctrine\DBAL\Connection;
 use LiveLMS\CoreBundle\ApiResource\Exercise\ExerciseGlobalReport;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
@@ -60,7 +61,7 @@ final readonly class ExerciseGlobalReportProvider implements ProviderInterface
             return;
         }
 
-        if (\function_exists('api_is_platform_admin') && api_is_platform_admin()) {
+        if (RuntimeAccess::platformAdmin($this->security)) {
             return;
         }
 

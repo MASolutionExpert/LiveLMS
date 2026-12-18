@@ -15,6 +15,7 @@ use LiveLMS\CoreBundle\Entity\ResourceNode;
 use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Service\Ai\LearningPathNarrationService;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CGroup;
 use LiveLMS\CourseBundle\Entity\CLp;
@@ -35,6 +36,7 @@ final readonly class LearningPathAiGeneratorProcessor implements ProcessorInterf
     use LearningPathStateHelperTrait;
 
     public function __construct(
+        private RuntimePaths $runtimePaths,
         private EntityManagerInterface $entityManager,
         private RequestStack $requestStack,
         private Security $security,
@@ -89,7 +91,7 @@ final readonly class LearningPathAiGeneratorProcessor implements ProcessorInterf
         );
 
         try {
-            require_once api_get_path(SYS_CODE_PATH).'lp/LpAiHelper.php';
+            $this->runtimePaths->loadLearningPathHelper();
 
             $helper = new LpAiHelper();
             $result = $helper->createLearningPathFromAI(

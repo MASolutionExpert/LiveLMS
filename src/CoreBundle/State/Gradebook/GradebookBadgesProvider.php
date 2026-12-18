@@ -13,6 +13,7 @@ use LiveLMS\CoreBundle\ApiResource\Gradebook\GradebookBadges;
 use LiveLMS\CoreBundle\Entity\GradebookCategory;
 use LiveLMS\CoreBundle\Entity\SkillRelUser;
 use LiveLMS\CoreBundle\Service\Badge\OpenBadgeExportPolicy;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -65,7 +66,7 @@ final readonly class GradebookBadgesProvider implements ProviderInterface
         $assertions = [];
         $exports = [];
         $policy = new OpenBadgeExportPolicy($this->entityManager);
-        $portalId = (int) api_get_current_access_url_id();
+        $portalId = RuntimeAccess::portalId();
         $owner = (int) $resolved->user->getId() === (int) $learner->getId() && !$this->security->isGranted('IS_IMPERSONATOR');
         foreach ($issues as $issue) {
             if (!$issue instanceof SkillRelUser || null === $issue->getId() || null === $issue->getSkill()?->getId()) {

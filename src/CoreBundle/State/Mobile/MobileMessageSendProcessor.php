@@ -18,6 +18,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\MessageRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Service\Legacy\UserPresentation;
 use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
 use LogicException;
 use Notification;
@@ -36,6 +37,7 @@ final readonly class MobileMessageSendProcessor implements ProcessorInterface
     private const int RECIPIENT_CHECK_LIMIT = 100;
 
     public function __construct(
+        private UserPresentation $presentation,
         private MessageRepository $messageRepository,
         private UserRepository $userRepository,
         private EntityManagerInterface $entityManager,
@@ -171,7 +173,7 @@ final readonly class MobileMessageSendProcessor implements ProcessorInterface
             return;
         }
 
-        $senderInfo = api_get_user_info((int) $message->getSender()->getId());
+        $senderInfo = $this->presentation->profile((int) $message->getSender()->getId());
 
         $this->emailOpenTrackingService->prepareForMessageRecipient(
             (int) $message->getId(),

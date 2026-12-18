@@ -19,3 +19,15 @@ The exercise list and survey reports use the current authenticated locale. The l
 Use the disposable database procedure in TESTING.md. Run PHPUnit with phpunit.ci.xml.dist and the filter 'CourseSettingReader|MultilingualHtml|GetCourseSettingReads|SurveyScoreAverageReporting', then the complete CI suite. Regenerate the module inventory with python3 tests/scripts/legacy_inventory.py after adding new files to the index.
 
 This change requires no migration. Rebuild the Symfony container when activating updated code. Remaining integrations include plugin discovery, legacy course-copy data, user display helpers and paths for generated documents. Preserve those compatibility boundaries until each consumer has characterization tests.
+
+## Completion of the state-layer extraction
+
+The second pass removes the remaining direct api_* calls from CoreBundle/State. Run php tests/scripts/check-state-legacy.php to scan the PHP tokens in this layer. The check does not claim that every legacy class or transitive dependency has disappeared.
+
+- RuntimeAccess keeps the remembered-authentication requirement and the separate platform and session manager checks. It preserves the legacy session identifiers and portal-specific configuration.
+- UserPresentation preserves localized name order, sort order and time formatting. A missing profile ID yields no profile instead of resolving the signed-in user.
+- RuntimePaths centralizes path resolution and the OnlyOffice check used by three question handlers. A missing or failing plugin stays unavailable. Existing optional integrations remain supported.
+- CourseSnapshot captures a partial copy from the selected course before creating a target. Restore retains collision renaming, reports failed tools and checks for disabled SCORM import. Authorization, destination validation and error reporting stay in the processor.
+- Announcement and question handlers read SettingsManager directly. No schema change is needed.
+
+The focused suite exercises role checks, name formatting, path resolution and source capture. A full third-party plugin installation and a complete course restore with external media remain integration checks for later phases.

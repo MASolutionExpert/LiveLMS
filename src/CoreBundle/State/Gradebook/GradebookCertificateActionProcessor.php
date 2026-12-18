@@ -24,6 +24,7 @@ use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateExpiryMailer;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateExpiryNotifier;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookCertificateGenerator;
 use LiveLMS\CoreBundle\Service\Gradebook\LegacyGradebookCertificateBridge;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
 use LiveLMS\CourseBundle\Entity\CDocument;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -58,6 +59,7 @@ final readonly class GradebookCertificateActionProcessor implements ProcessorInt
     private const ACTION_CREATE_DEFAULT_DOCUMENT = 'create_default_document';
 
     public function __construct(
+        private RuntimePaths $runtimePaths,
         private RequestStack $requestStack,
         private GradebookContextResolver $contextResolver,
         private GradebookCertificateGenerator $certificateGenerator,
@@ -446,7 +448,7 @@ final readonly class GradebookCertificateActionProcessor implements ProcessorInt
 
             $summary = $this->certificateGenerator->normalizeCertificate($certificate, false);
             $viewUrl = (string) ($summary['viewUrl'] ?? '');
-            $certificateUrl = '' !== $viewUrl ? rtrim((string) api_get_path(WEB_PATH), '/').$viewUrl : '';
+            $certificateUrl = $this->runtimePaths->publicUrl($viewUrl);
 
             // A teacher explicitly selected these certificates from the expirations page, where
             // "last reminder sent" is already visible — honor that choice rather than silently

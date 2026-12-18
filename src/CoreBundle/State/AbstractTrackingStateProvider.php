@@ -13,6 +13,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use LiveLMS\CoreBundle\Repository\SessionRepository;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -116,7 +117,7 @@ abstract class AbstractTrackingStateProvider
         }
 
         if ($currentUser->getId() === $targetUser->getId()
-            || api_is_platform_admin()
+            || RuntimeAccess::platformAdmin($this->security)
             || $this->security->isGranted('ROLE_ADMIN')
         ) {
             return;

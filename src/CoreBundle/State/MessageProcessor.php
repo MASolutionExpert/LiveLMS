@@ -16,6 +16,7 @@ use LiveLMS\CoreBundle\Entity\MessageRelUser;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\ResourceFileHelper;
 use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
+use LiveLMS\CoreBundle\Service\Legacy\UserPresentation;
 use LiveLMS\CoreBundle\Service\Message\MessageEmailOpenTrackingService;
 use LiveLMS\CoreBundle\Service\Message\MessageInboundMailService;
 use LogicException;
@@ -29,6 +30,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 final readonly class MessageProcessor implements ProcessorInterface
 {
     public function __construct(
+        private UserPresentation $presentation,
         private ProcessorInterface $persistProcessor,
         private ProcessorInterface $removeProcessor,
         private EntityManagerInterface $entityManager,
@@ -99,7 +101,7 @@ final readonly class MessageProcessor implements ProcessorInterface
 
     private function saveNotificationForInboxMessage(Message $message): void
     {
-        $sender_info = api_get_user_info(
+        $sender_info = $this->presentation->profile(
             $message->getSender()->getId()
         );
 

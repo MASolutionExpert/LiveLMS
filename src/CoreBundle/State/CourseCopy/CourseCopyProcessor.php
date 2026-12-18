@@ -19,8 +19,7 @@ use LiveLMS\CoreBundle\Helpers\CourseHelper;
 use LiveLMS\CoreBundle\Repository\CourseCategoryRepository;
 use LiveLMS\CoreBundle\Repository\LanguageRepository;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
-use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
-use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
+use LiveLMS\CoreBundle\Service\Legacy\CourseSnapshot;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -66,6 +65,7 @@ final class CourseCopyProcessor implements ProcessorInterface
     private const int MAX_COURSE_TITLE_LENGTH = 255;
 
     public function __construct(
+        private readonly CourseSnapshot $courseSnapshot,
         private readonly EntityManagerInterface $entityManager,
         private readonly CourseRepository $courseRepository,
         private readonly CourseCategoryRepository $courseCategoryRepository,
@@ -129,15 +129,13 @@ final class CourseCopyProcessor implements ProcessorInterface
 
         // Build the source snapshot before creating the destination to avoid an empty course
         // when source preparation fails. Later restore failures can still leave partial data.
-        $sourceInfo = api_get_course_info($source->getCode());
+        $sourceInfo = $this->courseSnapshot->metadata($source);
         if (!\is_array($sourceInfo) || '' === (string) ($sourceInfo['code'] ?? '')) {
             throw new NotFoundHttpException('Source course not found.');
         }
 
         try {
-            $builder = new CourseBuilder('partial', $sourceInfo);
-            $builder->set_tools_to_build($tools);
-            $legacyCourse = $builder->build(0, $source->getCode());
+            $legacyCourse = $this->courseSnapshot->capture($source, $sourceInfo, $tools);
         } catch (Throwable $exception) {
             $this->logger->error('Course copy source preparation failed.', [
                 'source_id' => $source->getId(),
@@ -177,12 +175,7 @@ final class CourseCopyProcessor implements ProcessorInterface
         }
 
         try {
-            $restorer = new CourseRestorer($legacyCourse);
-            if (!\defined('FILE_RENAME')) {
-                \define('FILE_RENAME', 2);
-            }
-            $restorer->set_file_option(FILE_RENAME);
-            $restored = $restorer->restore($target->getCode());
+            $result = $this->courseSnapshot->restore($legacyCourse, $target);
         } catch (Throwable $exception) {
             $this->logger->error('Course copy failed.', [
                 'source_id' => $source->getId(),
@@ -193,13 +186,13 @@ final class CourseCopyProcessor implements ProcessorInterface
             throw new BadRequestHttpException('The course could not be copied.');
         }
 
-        if (false === $restored || [] !== $restorer->getFailedTools() || $restorer->isScormImportDisabled()) {
+        if (!$result['ok']) {
             $this->logger->error('Course copy did not complete all requested tools.', [
                 'source_id' => $source->getId(),
                 'target_id' => $target->getId(),
                 'target_code' => $target->getCode(),
-                'failed_tools' => $restorer->getFailedTools(),
-                'scorm_import_disabled' => $restorer->isScormImportDisabled(),
+                'failed_tools' => $result['failed'],
+                'scorm_import_disabled' => $result['scormDisabled'],
             ]);
 
             throw new BadRequestHttpException('The course could not be copied completely. Check server logs and inspect the target course.');

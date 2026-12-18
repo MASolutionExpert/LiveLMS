@@ -126,7 +126,7 @@ Bootstrap = global.inc.php, DB = Database::, ORM = Doctrine namespace reference,
 | Module | Files | PHP | Vue | JS/TS | Bootstrap | DB | ORM | Session | jQuery | CI / candidate tests | Review |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | (root) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
-| CoreBundle | 2742 | 2514 | 0 | 0 | 3 | 19 | 1241 | 5 | 2 | 0 / 0 | Standard |
+| CoreBundle | 2746 | 2518 | 0 | 0 | 3 | 19 | 1241 | 5 | 2 | 0 / 0 | Standard |
 | CourseBundle | 413 | 391 | 0 | 0 | 0 | 7 | 179 | 0 | 0 | 0 / 0 | Standard |
 | LtiBundle | 27 | 26 | 0 | 0 | 0 | 0 | 10 | 1 | 0 | 0 / 0 | Standard |
 | PluginBundle | 6 | 6 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 / 0 | Standard |

@@ -25,6 +25,7 @@ use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
 use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
 use LiveLMS\CoreBundle\Service\CourseSettingReader;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PortfolioNotifier;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -43,6 +44,7 @@ final readonly class PortfolioCommentFormProcessor implements ProcessorInterface
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private RuntimePaths $runtimePaths,
         private CourseSettingReader $courseSettings,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -239,12 +241,7 @@ final readonly class PortfolioCommentFormProcessor implements ProcessorInterface
     private function notifyPortfolioComment(PortfolioComment $comment): void
     {
         try {
-            if (!class_exists(PortfolioNotifier::class) && \function_exists('api_get_path') && \defined('SYS_CODE_PATH')) {
-                $path = api_get_path(SYS_CODE_PATH).'inc/lib/PortfolioNotifier.php';
-                if (is_file($path)) {
-                    require_once $path;
-                }
-            }
+            $this->runtimePaths->loadPortfolioNotifier();
             if (class_exists(PortfolioNotifier::class)) {
                 PortfolioNotifier::notifyTeachersAndAuthor($comment);
             }

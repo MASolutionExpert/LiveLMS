@@ -25,6 +25,7 @@ use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
 use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
 use LiveLMS\CoreBundle\Service\CourseSettingReader;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimePaths;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use MessageManager;
 use SessionManager;
@@ -44,6 +45,7 @@ final readonly class PortfolioFormProcessor implements ProcessorInterface
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private RuntimePaths $runtimePaths,
         private CourseSettingReader $courseSettings,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -280,9 +282,7 @@ final readonly class PortfolioFormProcessor implements ProcessorInterface
             $path = '/resources/portfolio/'.(int) $course->getResourceNode()?->getId()
                 .'/item/'.(int) $item->getId().'?cid='.(int) $course->getId()
                 .($session instanceof Session ? '&sid='.(int) $session->getId() : '');
-            $url = \function_exists('api_get_path') && \defined('WEB_PATH')
-                ? rtrim((string) api_get_path(WEB_PATH), '/').$path
-                : $path;
+            $url = $this->runtimePaths->publicUrl($path);
             $subject = \sprintf('[Portfolio] New post in course %s', $courseTitle);
             $content = \sprintf(
                 'There is a new post by %s in the portfolio of course %s. <a href="%s">Open it</a>.',

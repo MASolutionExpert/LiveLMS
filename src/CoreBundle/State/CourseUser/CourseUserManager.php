@@ -27,6 +27,8 @@ use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use LiveLMS\CoreBundle\Security\CourseStudentAccessChecker;
 use LiveLMS\CoreBundle\Service\CourseSettingReader;
+use LiveLMS\CoreBundle\Service\Legacy\RuntimeAccess;
+use LiveLMS\CoreBundle\Service\Legacy\UserPresentation;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -40,6 +42,7 @@ final readonly class CourseUserManager
     public const int TYPE_STUDENT = CourseRelUser::STUDENT;
 
     public function __construct(
+        private UserPresentation $presentation,
         private CourseSettingReader $courseSettings,
         private CidReqHelper $cidReqHelper,
         private EntityManagerInterface $entityManager,
@@ -370,7 +373,7 @@ final readonly class CourseUserManager
             'hiddenFields' => $this->getHiddenFields(),
             'showEmail' => $canManage
                 && $this->isEnabled($this->settingsManager->getSetting('show_email_addresses', true)),
-            'westernNameOrder' => api_is_western_name_order(),
+            'westernNameOrder' => $this->presentation->westernOrder(),
             'showLegalAgreement' => $canManage && 1 === (int) $course->getActivateLegal(),
             'warning' => $limitState['warning'],
             'showUpgradeCta' => $limitState['showUpgradeCta'],
@@ -480,7 +483,7 @@ final readonly class CourseUserManager
             'canSubscribe' => $this->canSubscribe($course, $session)
                 && (self::TYPE_TEACHER === $type || !$limitState['reached']),
             'showEmail' => $showEmail,
-            'westernNameOrder' => api_is_western_name_order(),
+            'westernNameOrder' => $this->presentation->westernOrder(),
             'extraFields' => $this->getProfilingFields(),
             'warning' => $limitState['warning'],
             'showUpgradeCta' => $limitState['showUpgradeCta'],
@@ -776,7 +779,7 @@ final readonly class CourseUserManager
             'extraValues' => $extraValues,
             'canReport' => $canManage,
             'canLoginAs' => $this->security->isGranted('ROLE_ADMIN'),
-            'canEdit' => null === $session && $canManage && (bool) api_get_configuration_value('extra'),
+            'canEdit' => null === $session && $canManage && RuntimeAccess::extraFieldsEnabled(),
             'canSetTutor' => $this->canSetTutor($course, $session)
                 && self::TYPE_STUDENT === $type
                 && !$user->isInvitee(),
