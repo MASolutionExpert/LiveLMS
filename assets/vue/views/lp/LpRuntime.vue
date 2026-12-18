@@ -54,78 +54,149 @@
         <span>{{ t("Loading") }}…</span>
       </div>
 
-      <nav
+      <header
         v-if="!isImpressMode"
-        :class="[
-          'lp-runtime-menu',
-          `lp-runtime-menu--${runtime.menuLocation || 'left'}`,
-          { 'lp-runtime-menu--middle': runtime.navigationInTheMiddle },
-        ]"
+        class="lesson-bar"
+        @keydown.esc="menuOpen = false"
       >
-        <BaseButton
-          id="lp-runtime-menu-toggle"
-          :label="t('Options')"
-          icon="menu"
-          only-icon
-          type="primary-alternative"
-          @click="menuOpen = !menuOpen"
-        />
-
-        <div
-          v-show="menuOpen"
-          class="lp-runtime-menu-panel"
+        <nav
+          class="lp-runtime-menu"
+          :class="{ 'lp-runtime-menu--right': runtime.menuLocation === 'right' }"
         >
-          <a
-            v-if="runtime.showHome"
-            :href="runtimeHomeUrl"
-            class="lp-runtime-menu-link"
-            @click.prevent="leaveRuntime(runtimeHomeUrl)"
-          >
-            <BaseIcon
-              :icon="isToolboxContent ? 'settings' : isCStudioContent ? 'learning-paths' : 'home'"
-              size="small"
-            />
-            <span>{{ homeLabel }}</span>
-          </a>
+          <BaseButton
+            id="lp-runtime-menu-toggle"
+            :aria-expanded="menuOpen"
+            :label="t('Options')"
+            icon="menu"
+            only-icon
+            type="primary-alternative"
+            @click="menuOpen = !menuOpen"
+          />
 
-          <button
-            v-if="runtime.canEdit && runtime.showReporting"
-            class="lp-runtime-menu-link"
-            type="button"
-            @click="openRuntimeReporting"
+          <div
+            v-show="menuOpen"
+            class="lp-runtime-menu-panel"
           >
-            <BaseIcon
-              icon="tracking"
-              size="small"
-            />
-            <span>{{ t("Reporting") }}</span>
-          </button>
+            <a
+              v-if="runtime.showHome"
+              :href="runtimeHomeUrl"
+              class="lp-runtime-menu-link"
+              @click.prevent="leaveRuntime(runtimeHomeUrl)"
+            >
+              <BaseIcon
+                :icon="isToolboxContent ? 'settings' : isCStudioContent ? 'learning-paths' : 'home'"
+                size="small"
+              />
+              <span>{{ homeLabel }}</span>
+            </a>
 
-          <router-link
-            v-if="runtime.canEdit && !isCStudioContent && !isToolboxContent"
-            :to="builderRoute"
-            class="lp-runtime-menu-link"
-          >
-            <BaseIcon
-              icon="edit"
-              size="small"
-            />
-            <span>{{ t("Edit") }}</span>
-          </router-link>
+            <button
+              v-if="runtime.canEdit && runtime.showReporting"
+              class="lp-runtime-menu-link"
+              type="button"
+              @click="openRuntimeReporting"
+            >
+              <BaseIcon
+                icon="tracking"
+                size="small"
+              />
+              <span>{{ t("Reporting") }}</span>
+            </button>
 
-          <router-link
-            v-if="runtime.canEdit && !isToolboxContent"
-            :to="settingsRoute"
-            class="lp-runtime-menu-link"
-          >
-            <BaseIcon
-              icon="settings"
-              size="small"
-            />
-            <span>{{ t("Settings") }}</span>
-          </router-link>
+            <router-link
+              v-if="runtime.canEdit && !isCStudioContent && !isToolboxContent"
+              :to="builderRoute"
+              class="lp-runtime-menu-link"
+            >
+              <BaseIcon
+                icon="edit"
+                size="small"
+              />
+              <span>{{ t("Edit") }}</span>
+            </router-link>
+
+            <router-link
+              v-if="runtime.canEdit && !isToolboxContent"
+              :to="settingsRoute"
+              class="lp-runtime-menu-link"
+            >
+              <BaseIcon
+                icon="settings"
+                size="small"
+              />
+              <span>{{ t("Settings") }}</span>
+            </router-link>
+          </div>
+        </nav>
+        <div
+          v-if="!runtime.hideToc && !isImpressMode"
+          :class="['lp-runtime-collapse', { 'lp-runtime-collapse--closed': tocCollapsed }]"
+        >
+          <BaseButton
+            id="lp-runtime-collapse-button"
+            aria-controls="learning_path_left_zone"
+            :aria-expanded="!tocCollapsed"
+            :icon="tocCollapsed ? 'arrow-right' : 'arrow-left'"
+            :label="tocCollapsed ? t('Expand') : t('Collapse')"
+            only-icon
+            type="primary-alternative"
+            @click="toggleToc"
+          />
         </div>
-      </nav>
+
+        <strong
+          class="lesson-title"
+          :title="currentItem?.title || runtime.title"
+          >{{ currentItem?.title || runtime.title }}</strong
+        >
+        <span
+          v-if="!runtime.hideToc"
+          class="lesson-percent"
+          >{{ progressValue }}%</span
+        >
+        <a
+          v-if="
+            !isReportingMode &&
+            !isImpressMode &&
+            !isCStudioContent &&
+            !isToolboxContent &&
+            progressValue >= 100 &&
+            runtime.nextLearningPathUrl
+          "
+          :href="runtime.nextLearningPathUrl"
+          :title="runtime.nextLearningPathTitle"
+          class="lp-runtime-next-learning-path"
+        >
+          {{ t("Next") }}
+          <BaseIcon
+            icon="arrow-right"
+            size="small"
+          />
+        </a>
+        <div
+          v-if="!isReportingMode && !isImpressMode && !runtime.hideArrowNavigation && !isCStudioContent"
+          class="lp-runtime-navigation"
+        >
+          <BaseButton
+            id="lp-runtime-navigation-previous"
+            :disabled="!runtime.previousItemId || isChangingItem"
+            :label="t('Previous')"
+            icon="arrow-left"
+            only-icon
+            type="primary"
+            @click="openItem(runtime.previousItemId)"
+          />
+          <BaseButton
+            id="lp-runtime-navigation-next"
+            :disabled="!runtime.nextItemId || isChangingItem"
+            :label="t('Next')"
+            icon="arrow-right"
+            only-icon
+            type="primary"
+            @click="openItem(runtime.nextItemId)"
+          />
+        </div>
+      </header>
 
       <aside
         v-if="!runtime.hideToc && !isImpressMode"
@@ -252,20 +323,6 @@
         </div>
       </aside>
 
-      <div
-        v-if="!runtime.hideToc && !isImpressMode"
-        :class="['lp-runtime-collapse', { 'lp-runtime-collapse--closed': tocCollapsed }]"
-      >
-        <BaseButton
-          id="lp-runtime-collapse-button"
-          :icon="tocCollapsed ? 'arrow-right' : 'arrow-left'"
-          :label="tocCollapsed ? t('Expand') : t('Collapse')"
-          only-icon
-          type="primary-alternative"
-          @click="toggleToc"
-        />
-      </div>
-
       <main
         id="learning_path_right_zone"
         :class="[
@@ -291,50 +348,6 @@
             <span>— {{ t("Progress and score are not saved in preview mode.") }}</span>
           </div>
         </div>
-
-        <div
-          v-if="!isReportingMode && !isImpressMode && !runtime.hideArrowNavigation && !isCStudioContent"
-          class="lp-runtime-navigation"
-        >
-          <BaseButton
-            id="lp-runtime-navigation-previous"
-            :disabled="!runtime.previousItemId || isChangingItem"
-            :label="t('Previous')"
-            icon="arrow-left"
-            only-icon
-            type="primary"
-            @click="openItem(runtime.previousItemId)"
-          />
-          <BaseButton
-            id="lp-runtime-navigation-next"
-            :disabled="!runtime.nextItemId || isChangingItem"
-            :label="t('Next')"
-            icon="arrow-right"
-            only-icon
-            type="primary"
-            @click="openItem(runtime.nextItemId)"
-          />
-        </div>
-
-        <a
-          v-if="
-            !isReportingMode &&
-            !isImpressMode &&
-            !isCStudioContent &&
-            !isToolboxContent &&
-            progressValue >= 100 &&
-            runtime.nextLearningPathUrl
-          "
-          :href="runtime.nextLearningPathUrl"
-          :title="runtime.nextLearningPathTitle"
-          class="lp-runtime-next-learning-path"
-        >
-          {{ t("Next") }}
-          <BaseIcon
-            icon="arrow-right"
-            size="small"
-          />
-        </a>
 
         <div
           v-if="!isReportingMode && runtime.audioUrl"
@@ -416,16 +429,13 @@
             </a>
           </div>
 
-          <video
+          <LpVideoPlayer
             v-else-if="runtime.contentUrl && isVideoItem"
             ref="runtimeVideo"
             :src="runtime.contentUrl"
             :title="currentItem?.title || runtime.title"
-            class="lp-runtime-video"
-            controls
-            playsinline
-            preload="metadata"
             @loadedmetadata="handleMediaLoad"
+            @error="iframeLoading = false"
             @ended="handleVideoEnded"
             @play="hideVideoNextOverlay"
             @seeking="hideVideoNextOverlay"
@@ -556,6 +566,7 @@ import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseDialog from "../../components/basecomponents/BaseDialog.vue"
 import BaseIcon from "../../components/basecomponents/BaseIcon.vue"
 import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
+import LpVideoPlayer from "../../components/lp/LpVideoPlayer.vue"
 import LpFinalItem from "../../components/lp/LpFinalItem.vue"
 import LpImpressRuntime from "../../components/lp/LpImpressRuntime.vue"
 import LpReporting from "./LpReporting.vue"
@@ -1086,7 +1097,7 @@ function expandCurrentAncestors() {
 }
 
 function collapseTocOnMobile() {
-  if (isNativeLearningPath.value && !isImpressMode.value && mobileTocMediaQuery?.matches) {
+  if (!isImpressMode.value && mobileTocMediaQuery?.matches) {
     tocCollapsed.value = true
   }
 }
@@ -1285,7 +1296,7 @@ async function returnToCStudio() {
 }
 
 function stopCurrentVideoPlayback() {
-  const video = videoBookmarkElement || runtimeVideo.value
+  const video = videoBookmarkElement || runtimeVideo.value?.element
   if (!(video instanceof HTMLVideoElement)) {
     return
   }
@@ -2271,13 +2282,16 @@ body.lp-runtime-document {
 
 .lp-runtime-player {
   --lp-sidebar-width: 300px;
-  --lp-sidebar-collapsed-width: 64px;
+  --lp-sidebar-collapsed-width: 0px;
+  --bar-height: 60px;
+  box-sizing: border-box;
   position: fixed;
   inset: 0;
   z-index: 100;
   display: flex;
   width: 100vw;
   height: 100vh;
+
   overflow: hidden;
   background: #ffffff;
   color: #333333;
@@ -2352,17 +2366,17 @@ body.lp-runtime-document {
 
 .lp-runtime-info {
   flex: 0 0 auto;
-  padding: 80px 28px 26px;
+  padding: 16px 20px;
   border-bottom: 1px solid #e4e9ed;
   text-align: center;
 }
 
 .lp-runtime-preview {
   display: block;
-  width: min(180px, 86%);
+  width: 64px;
   max-width: 180px;
   height: auto;
-  max-height: 150px;
+  max-height: 64px;
   margin: 0 auto 14px;
   border-radius: 16px;
   object-fit: contain;
@@ -2561,7 +2575,7 @@ body.lp-runtime-document {
 }
 
 .lp-runtime-level-1 {
-  padding-inline-start: 34px;
+  padding-inline-start: 0;
 }
 
 .lp-runtime-level-2 {
@@ -2586,14 +2600,14 @@ body.lp-runtime-document {
   height: 100%;
   flex: 1 1 auto;
   overflow: hidden;
-  padding-block: 20px;
-  padding-inline: 38px 30px;
+  padding-block: 0;
+  padding-inline: 0;
   background: #ffffff;
   box-sizing: border-box;
 }
 
 .lp-view-collapsed .lp-runtime-content {
-  padding-inline-start: 34px;
+  padding-inline-start: 0;
 }
 
 #learning_path_main.lp-runtime-player #learning_path_right_zone.lp-runtime-content {
@@ -2602,14 +2616,14 @@ body.lp-runtime-document {
   min-width: 0 !important;
   height: 100% !important;
   margin-inline-start: 0 !important;
-  padding-block: 20px !important;
-  padding-inline: 38px 30px !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
   overflow: hidden !important;
 }
 
 #learning_path_main.lp-runtime-player.lp-view-collapsed #learning_path_right_zone.lp-runtime-content {
   margin-inline-start: 0 !important;
-  padding-inline-start: 34px !important;
+  padding-inline-start: 0 !important;
 }
 
 .lp-runtime-content--reporting,
@@ -2639,8 +2653,7 @@ body.lp-runtime-document {
   box-sizing: border-box;
 }
 
-.lp-runtime-iframe,
-.lp-runtime-video {
+.lp-runtime-iframe {
   display: block;
   width: 100% !important;
   min-width: 100% !important;
@@ -2682,10 +2695,6 @@ body.lp-runtime-document {
   font-weight: 600;
   color: var(--color-primary, #1f6fb2);
   text-decoration: underline;
-}
-
-.lp-runtime-video {
-  object-fit: contain;
 }
 
 .lp-runtime-video-next-overlay {
@@ -2738,23 +2747,70 @@ body.lp-runtime-document {
   transform: translate(-50%, -50%);
 }
 
+@supports (height: 100dvh) {
+  #learning_path_main.lp-runtime-player {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+  }
+}
+#learning_path_main.lp-runtime-player:not(.lp-runtime-impress-mode) {
+  padding-block-start: var(--bar-height) !important;
+}
+.lesson-bar {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--bar-height);
+  padding-inline: 12px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+.lesson-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  color: #17233a;
+}
+.lesson-percent {
+  font-size: 13px;
+  font-weight: 600;
+  color: #11675a;
+  background: #e6f7f2;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
 .lp-runtime-menu {
-  position: fixed;
-  top: 20px;
-  z-index: 150;
+  position: relative;
 }
-
-.lp-runtime-menu--left {
-  left: 14px;
-}
-
 .lp-runtime-menu--right {
-  right: 14px;
+  order: 1;
 }
-
-.lp-runtime-menu--middle {
-  top: 50%;
-  transform: translateY(-50%);
+.lp-runtime-navigation {
+  display: flex;
+  gap: 4px;
+}
+.lesson-bar :deep(.p-button) {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.lesson-bar :deep(.p-button:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.lp-runtime-navigation:dir(rtl) :deep(.mdi),
+.lp-runtime-collapse:dir(rtl) :deep(.mdi) {
+  transform: scaleX(-1);
 }
 
 :deep(#lp-runtime-menu-toggle.p-button) {
@@ -2770,7 +2826,7 @@ body.lp-runtime-document {
 .lp-runtime-menu-panel {
   position: absolute;
   top: 48px;
-  left: 0;
+  inset-inline-start: 0;
   width: 166px;
   overflow: hidden;
   border: 1px solid #e4e9ed;
@@ -2780,8 +2836,8 @@ body.lp-runtime-document {
 }
 
 .lp-runtime-menu--right .lp-runtime-menu-panel {
-  right: 0;
-  left: auto;
+  inset-inline-end: 0;
+  inset-inline-start: auto;
 }
 
 .lp-runtime-menu-link {
@@ -2802,70 +2858,6 @@ button.lp-runtime-menu-link {
 .lp-runtime-menu-link:hover {
   background: #f8fafc;
   color: rgb(var(--color-primary-base));
-}
-
-.lp-runtime-collapse {
-  position: fixed;
-  top: 42px;
-  inset-inline-start: var(--lp-sidebar-width);
-  z-index: 1000;
-  display: inline-flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  pointer-events: auto;
-  transform: translateX(-50%);
-  transition: inset-inline-start 180ms ease;
-}
-
-.lp-view-collapsed .lp-runtime-collapse,
-.lp-runtime-collapse--closed {
-  inset-inline-start: var(--lp-sidebar-collapsed-width);
-}
-
-:deep(#lp-runtime-collapse-button.p-button) {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  width: 40px;
-  min-width: 40px;
-  height: 40px;
-  padding: 0;
-  overflow: visible;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e4e9ed;
-  border-radius: 999px;
-  background: #ffffff;
-  color: rgb(var(--color-primary-base));
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
-  pointer-events: auto;
-}
-
-.lp-runtime-navigation {
-  position: absolute;
-  top: 20px;
-  inset-inline-end: 22px;
-  z-index: 120;
-  display: inline-flex;
-  overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
-}
-
-:deep(#lp-runtime-navigation-previous.p-button),
-:deep(#lp-runtime-navigation-next.p-button) {
-  width: 40px;
-  height: 40px;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-:deep(#lp-runtime-navigation-previous.p-button) {
-  border-inline-end: 1px solid rgb(255 255 255 / 0.32);
 }
 
 .lp-runtime-audio {
@@ -2889,74 +2881,35 @@ button.lp-runtime-menu-link {
 }
 
 .lp-runtime-next-learning-path {
-  position: absolute;
-  top: 22px;
-  left: 50%;
-  z-index: 110;
-  display: inline-flex;
-  min-height: 36px;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 14px;
-  border-radius: 8px;
-  background: rgb(var(--color-primary-base));
-  color: #ffffff;
-  font-size: 13px;
+  gap: 4px;
+  color: rgb(var(--color-primary-base));
   font-weight: 600;
-  text-decoration: none;
-  transform: translateX(-50%);
 }
-
 @media (max-width: 767px) {
   .lp-runtime-player {
     --lp-sidebar-width: 100vw;
-    --lp-sidebar-collapsed-width: 0px;
+    --bar-height: 54px;
   }
-
+  .lesson-bar {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .lesson-percent {
+    display: none;
+  }
   .lp-runtime-sidebar {
     position: absolute;
-    z-index: 110;
+    inset-block-start: var(--bar-height);
+    inset-inline-start: 0;
+    z-index: 145;
   }
-
+  #learning_path_main.lp-runtime-player #learning_path_left_zone.lp-runtime-sidebar {
+    height: calc(100% - var(--bar-height)) !important;
+  }
   .lp-view-collapsed .lp-runtime-sidebar {
-    width: 0;
-    min-width: 0;
-    border-inline-end: 0;
-  }
-
-  .lp-runtime-collapse,
-  .lp-view-collapsed .lp-runtime-collapse,
-  .lp-runtime-collapse--closed {
-    top: 42px;
-    inset-inline-start: auto;
-    inset-inline-end: 12px;
-    transform: none;
-  }
-
-  .lp-runtime-native .lp-runtime-collapse {
-    top: 16px;
-    inset-inline-end: 112px;
-  }
-
-  .lp-runtime-navigation {
-    top: 16px;
-    inset-inline-end: 16px;
-  }
-
-  .lp-runtime-audio {
-    bottom: 12px;
-    width: calc(100% - 24px);
-  }
-
-  .lp-runtime-content,
-  .lp-view-collapsed .lp-runtime-content {
-    padding: 12px;
-  }
-
-  #learning_path_main.lp-runtime-player.lp-runtime-native
-    #learning_path_right_zone.lp-runtime-content:not(.lp-runtime-content--impress):not(.lp-runtime-content--reporting) {
-    padding-block: 64px 12px !important;
-    padding-inline: 12px !important;
+    border: 0;
   }
 }
 

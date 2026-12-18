@@ -43181,3 +43181,18 @@ msgstr "درس"
 msgid "You have been enrolled in %s"
 msgstr "شما در %s ثبت‌نام شده‌اید"
 
+
+msgid "Playback speed"
+msgstr "سرعت پخش"
+
+msgid "Unable to load video"
+msgstr "بارگذاری ویدئو ممکن نشد"
+
+msgid "Back 10 seconds"
+msgstr "۱۰ ثانیه به عقب"
+
+msgid "Forward 10 seconds"
+msgstr "۱۰ ثانیه به جلو"
+
+msgid "Retry"
+msgstr "تلاش دوباره"
