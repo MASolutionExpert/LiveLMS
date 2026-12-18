@@ -18,16 +18,16 @@ final class CourseReportingLpScoreCastTest extends KernelTestCase
 {
     private const ROWS = "SELECT '10' AS v UNION ALL SELECT '' UNION ALL SELECT '2.5' UNION ALL SELECT NULL";
 
-    public function testCastSumEqualsTheImplicitStringSum(): void
+    public function testExplicitNumericSumHandlesBlankAndNullScores(): void
     {
         self::bootKernel();
         $connection = self::getContainer()->get('doctrine')->getConnection();
 
-        $implicit = $connection->fetchOne('SELECT SUM(v) FROM ('.self::ROWS.') t');
+        $expected = $connection->fetchOne('SELECT SUM(v) FROM (VALUES (10), (NULL), (2.5), (NULL)) AS scores(v)');
         $cast = $connection->fetchOne("SELECT SUM(CAST(NULLIF(v, '') AS DECIMAL(20, 4))) FROM (".self::ROWS.') t');
 
-        self::assertEqualsWithDelta(12.5, (float) $implicit, 0.0001);
-        self::assertEqualsWithDelta((float) $implicit, (float) $cast, 0.0001);
+        self::assertEqualsWithDelta(12.5, (float) $expected, 0.0001);
+        self::assertEqualsWithDelta((float) $expected, (float) $cast, 0.0001);
     }
 
     public function testTheServiceCastsTheStringColumnBeforeSummingIt(): void

@@ -225,7 +225,7 @@ final class GlobalReportingAuthorsWorksTest extends KernelTestCase
         $inCourse = $this->rawUser('r3ws4');
         $onlySession = $this->rawUser('r3ws5');
         $hr = $this->rawUser('r3ws6', 4);
-        $this->conn()->executeStatement('UPDATE user SET official_code = ? WHERE id = ?', ['R3CODE', $inCourse]);
+        $this->conn()->executeStatement('UPDATE "user" SET official_code = ? WHERE id = ?', ['R3CODE', $inCourse]);
         $this->sessionUser($session, $inCourse, 0);
         $this->sessionUser($session, $onlySession, 0);
         $this->sessionUser($session, $hr, 1);

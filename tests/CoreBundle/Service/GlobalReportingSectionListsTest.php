@@ -129,7 +129,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
     {
         $this->conn()->executeStatement(
             "INSERT INTO gradebook_category (c_id, parent_id, session_id, title, weight, visible, locked, generate_certificates, is_requirement, calculation_mode)
-             VALUES (?, ?, ?, 'rp_r2cat', 1, 1, 0, 1, 0, 'weighted_average')",
+             VALUES (?, ?, ?, 'rp_r2cat', 1, 1, 0, TRUE, FALSE, 'weighted_average')",
             [$courseId, $parentId, $sessionId]
         );
 
@@ -140,7 +140,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
     {
         $this->conn()->executeStatement(
             'INSERT INTO gradebook_certificate (cat_id, user_id, score_certificate, created_at, path_certificate, publish, expiry_date)
-             VALUES (?, ?, 80, ?, ?, 0, ?)',
+             VALUES (?, ?, 80, ?, ?, FALSE, ?)',
             [$categoryId, $userId, $createdAt, $path, $expiry]
         );
 
@@ -319,7 +319,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $this->conn()->executeStatement(
             "INSERT INTO c_lp (lp_type, title, path, force_commit, content_maker, content_license, js_lib, debug, theme, author,
                 prerequisite, hide_toc_frame, seriousgame_mode, autolaunch, max_attempts, subscribe_users, created_on, modified_on)
-             VALUES (1, ?, '', 0, '', '', '', 0, '', '', 0, 0, 0, 0, 0, 0, '2001-01-01 00:00:00', '2001-01-01 00:00:00')",
+             VALUES (1, ?, '', FALSE, '', '', '', FALSE, '', '', 0, FALSE, FALSE, 0, 0, 0, '2001-01-01 00:00:00', '2001-01-01 00:00:00')",
             [$title]
         );
 
@@ -460,7 +460,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
     {
         $this->conn()->executeStatement(
             "INSERT INTO extra_field (item_type, value_type, variable, display_text, field_order, visible_to_self, visible_to_others, changeable, filter, created_at, auto_remove)
-             VALUES (1, 1, 'company', 'Company', 1, 0, 0, 0, 0, '2020-01-01 00:00:00', 0)"
+             VALUES (1, 1, 'company', 'Company', 1, FALSE, FALSE, FALSE, FALSE, '2020-01-01 00:00:00', FALSE)"
         );
         $fieldId = (int) $this->conn()->lastInsertId();
         $boss = $this->rawUser('r2s0', self::BOSS);
@@ -554,8 +554,8 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $session = $this->rawSession('r2l4');
         $z = $this->rawUser('r2l4z');
         $a = $this->rawUser('r2l4a');
-        $this->conn()->executeStatement('UPDATE user SET lastname = ?, last_login = ? WHERE id = ?', ['R2Zed', '2001-02-03 04:05:06', $z]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['R2Alpha', $a]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ?, last_login = ? WHERE id = ?', ['R2Zed', '2001-02-03 04:05:06', $z]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['R2Alpha', $a]);
         $this->lpView($z, 1, 20, $session);
         $this->lpView($z, 1, 60, $session);
         $this->lpView($a, 1, 100, $session);
@@ -602,7 +602,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $this->conn()->executeStatement(
             "INSERT INTO c_quiz (resource_node_id, title, type, random, random_answers, results_disabled, max_attempt, feedback_type, expired_time,
                 propagate_neg, review_answers, random_by_category, display_category_name, hide_question_title, page_result_configuration)
-             VALUES (?, ?, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '[]')",
+             VALUES (?, ?, 1, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 0, FALSE, '[]')",
             [$node, $title]
         );
         $quiz = (int) $this->conn()->lastInsertId();
@@ -955,7 +955,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $this->sessionCourseUser($s1, 2, $coach, 2);
         $this->sessionCourseUser($s2, 1, $coach, 2);
         $this->conn()->executeStatement("INSERT INTO track_e_login (login_user_id, login_date, user_ip, logout_date) VALUES (?, '2001-01-01 10:00:00', '', NULL), (?, '2001-04-01 10:00:00', '', NULL)", [$coach, $coach]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id IN (?, ?)', ['AAAr2k', $coach, $foreign]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id IN (?, ?)', ['AAAr2k', $coach, $foreign]);
 
         $result = $this->section($this->admin(), 'admin-coaches', ['itemsPerPage' => 100]);
         $row = array_values(array_filter($result['items'], static fn (array $r): bool => $r['id'] === $coach))[0];
@@ -1000,7 +1000,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $ids = [];
         foreach (['a', 'b', 'c'] as $letter) {
             $id = $this->rawUser('r2kp'.$letter, self::TEACHER);
-            $this->conn()->executeStatement('UPDATE user SET lastname = ?, firstname = ? WHERE id = ?', ['0000r2kp'.$letter, 'F', $id]);
+            $this->conn()->executeStatement('UPDATE "user" SET lastname = ?, firstname = ? WHERE id = ?', ['0000r2kp'.$letter, 'F', $id]);
             $ids[] = $id;
         }
         $first = $this->section($this->admin(), 'admin-coaches', ['itemsPerPage' => 10]);
@@ -1122,9 +1122,9 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $z = $this->rawUser('r2sb1z');
         $a = $this->rawUser('r2sb1a');
         $gone = $this->rawUser('r2sb1g', 5, -2);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['Zed', $z]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['Alpha', $a]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ?, locale = ? WHERE id = ?', ['0000r2sb', 'fr_FR', $boss]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['Zed', $z]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['Alpha', $a]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ?, locale = ? WHERE id = ?', ['0000r2sb', 'fr_FR', $boss]);
         foreach ([$z, $a, $gone] as $learner) {
             $this->userRel($learner, $boss, self::REL_BOSS);
         }
@@ -1302,15 +1302,15 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $this->conn()->executeStatement(
             "INSERT INTO c_survey (resource_node_id, code, title, creation_date, invited, answered, invite_mail, reminder_mail, mail_subject, anonymous,
                 shuffle, one_question_per_page, survey_version, survey_type, show_form_profile, form_fields)
-             VALUES (?, 'r2sv', 'rp_r2 survey', '2001-01-01 00:00:00', 0, 0, '', '', '', '0', 0, 0, '', 0, 0, '')",
+             VALUES (?, 'r2sv', 'rp_r2 survey', '2001-01-01 00:00:00', 0, 0, '', '', '', '0', FALSE, FALSE, '', 0, 0, '')",
             [$node1]
         );
         $survey = (int) $this->conn()->lastInsertId();
         $this->linkNode($node1, 2);
         foreach ([1, 2, 3] as $i) {
-            $this->conn()->executeStatement("INSERT INTO c_survey_answer (survey_id, question_id, option_id, value, user, c_lp_item_id) VALUES (?, NULL, '', 1, ?, 0)", [$survey, (string) $user]);
+            $this->conn()->executeStatement("INSERT INTO c_survey_answer (survey_id, question_id, option_id, value, \"user\", c_lp_item_id) VALUES (?, NULL, '', 1, ?, 0)", [$survey, (string) $user]);
         }
-        $this->conn()->executeStatement("INSERT INTO c_survey_answer (survey_id, question_id, option_id, value, user, c_lp_item_id) VALUES (?, NULL, '', 1, 'someone-else', 0)", [$survey]);
+        $this->conn()->executeStatement("INSERT INTO c_survey_answer (survey_id, question_id, option_id, value, \"user\", c_lp_item_id) VALUES (?, NULL, '', 1, 'someone-else', 0)", [$survey]);
 
         $result = $this->section($this->admin(), 'surveys', ['userId' => $user]);
 
@@ -1332,8 +1332,8 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $other = $this->secondUrl();
         $tutor = $this->rawUser('r2tp1', self::TEACHER);
         $tutor2 = $this->rawUser('r2tp2', self::TEACHER);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['0r2tpA', $tutor]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['0r2tpB', $tutor2]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['0r2tpA', $tutor]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['0r2tpB', $tutor2]);
         $late = $this->rawSession('r2tp_late');
         $early = $this->rawSession('r2tp_early');
         $foreign = $this->rawSession('r2tp_foreign', $other);
@@ -1375,12 +1375,12 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
 
     public function testOrganizationReportCountsUsersPerCompanyOrRucValue(): void
     {
-        $this->conn()->executeStatement(
+        $fields = $this->conn()->fetchAllKeyValue(
             "INSERT INTO extra_field (item_type, value_type, variable, display_text, field_order, visible_to_self, visible_to_others, changeable, filter, created_at, auto_remove)
-             VALUES (1, 1, 'company', 'Company', 1, 0, 0, 0, 0, '2020-01-01 00:00:00', 0), (1, 1, 'ruc', 'RUC', 2, 0, 0, 0, 0, '2020-01-01 00:00:00', 0)"
+             VALUES (1, 1, 'company', 'Company', 1, FALSE, FALSE, FALSE, FALSE, '2020-01-01 00:00:00', FALSE), (1, 1, 'ruc', 'RUC', 2, FALSE, FALSE, FALSE, FALSE, '2020-01-01 00:00:00', FALSE) RETURNING variable, id"
         );
-        $company = (int) $this->conn()->lastInsertId();
-        $ruc = $company + 1;
+        $company = (int) $fields['company'];
+        $ruc = (int) $fields['ruc'];
         $values = [['a', $company, 'R2 Zeta'], ['b', $company, 'R2 Alpha'], ['c', $company, 'R2 Alpha'], ['d', $ruc, 'R2 Ruc 1']];
         foreach ($values as [$tag, $field, $value]) {
             $uid = $this->rawUser('r2og'.$tag);

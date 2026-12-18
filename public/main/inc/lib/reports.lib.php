@@ -400,6 +400,11 @@ class ReportRegistry
                 'title' => get_lang('View my progress'),
                 'category' => self::CATEGORY_LEARNING_ANALYTICS,
                 'url' => '/reporting/my-progress',
+                // These detail views require the student's career selection.
+                'detail_routes' => [
+                    'diagram' => ['url' => '/reporting/career-diagram'],
+                    'compact' => ['url' => '/reporting/career-diagram/compact'],
+                ],
                 'roles' => $authenticatedRoles,
                 'permission' => 'reports.learning_analytics',
             ],

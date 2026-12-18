@@ -71,7 +71,7 @@ final class CourseReportingContextResolverTest extends KernelTestCase
     private function userWithRole(string $tag, string $role, int $status = 5): int
     {
         $id = $this->rawUser($tag, $status);
-        $this->conn()->executeStatement('UPDATE user SET roles = ? WHERE id = ?', [json_encode([$role]), $id]);
+        $this->conn()->executeStatement('UPDATE "user" SET roles = ? WHERE id = ?', [json_encode([$role]), $id]);
 
         return $id;
     }

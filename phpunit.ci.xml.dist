@@ -124,6 +124,29 @@
       <file>tests/CoreBundle/Service/LearningPath/ArticulateRiseSuspendDataDecoderTest.php</file>
       <file>tests/CoreBundle/Service/LearningPathReportingScoresTest.php</file>
       <file>tests/CoreBundle/Legacy/LpAccessControlTest.php</file>
+      <file>tests/CoreBundle/Service/Reporting/AccessUrlReportScopeTest.php</file>
+      <file>tests/CoreBundle/Service/Reporting/ReportIpVisibilityTest.php</file>
+      <file>tests/CoreBundle/Service/Reporting/ReportSqlDialectTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingContextResolverTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingHeaderTranslatorTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingLearnersTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingLpScoreCastTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReporting/GlobalExpiredCertificateAccessTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReporting/GlobalReportingMyProgressCareersTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReporting/GlobalReportingSessionLearnerCountTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReporting/ReportRegistryTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReporting/StudentCareerDiagramResultsTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReportingSectionTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReportingAuthorsWorksTest.php</file>
+      <file>tests/CoreBundle/Service/AdminStatistics/AdminStatisticsUserLanguageReportTest.php</file>
+      <file>tests/CoreBundle/Service/AdminStatisticsSocialReportsTest.php</file>
+      <file>tests/CoreBundle/Api/GlobalReportingLearnerDetailTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReportingSectionListsTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingSectionsMoreTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingSectionsTest.php</file>
+      <file>tests/CoreBundle/Service/CourseReportingMetricsTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReportingScopeTest.php</file>
+      <file>tests/CoreBundle/Service/GlobalReportingExerciseLearningPathTitlesTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>

@@ -89,7 +89,7 @@ final class CourseReportingSectionsTest extends KernelTestCase
         $this->conn()->executeStatement(
             "INSERT INTO c_lp (lp_type, title, path, force_commit, content_maker, content_license, js_lib, debug, theme, author,
                 prerequisite, hide_toc_frame, seriousgame_mode, autolaunch, max_attempts, subscribe_users, created_on, modified_on)
-             VALUES (1, 'rp_r2lp', '', 0, '', '', '', 0, '', '', 0, 0, 0, 0, 0, 0, '2001-01-01 00:00:00', '2001-01-01 00:00:00')"
+             VALUES (1, 'rp_r2lp', '', FALSE, '', '', '', FALSE, '', '', 0, FALSE, FALSE, 0, 0, 0, '2001-01-01 00:00:00', '2001-01-01 00:00:00')"
         );
 
         return (int) $this->conn()->lastInsertId();
@@ -114,8 +114,8 @@ final class CourseReportingSectionsTest extends KernelTestCase
     {
         $z = $this->learner('r2c1z');
         $a = $this->learner('r2c1a');
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['R2Zed', $z]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['R2Alpha', $a]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['R2Zed', $z]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['R2Alpha', $a]);
         $teacher = $this->rawUser('r2c1t', 1);
         $this->courseUser($teacher, 1, 1);
         $this->visit($a, '2001-01-01 10:00:00', '2001-01-01 10:30:00');
@@ -147,7 +147,7 @@ final class CourseReportingSectionsTest extends KernelTestCase
         $ids = [];
         foreach (['a', 'b', 'c'] as $tag) {
             $ids[$tag] = $this->learner('r2c2'.$tag);
-            $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['R2Page'.$tag, $ids[$tag]]);
+            $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['R2Page'.$tag, $ids[$tag]]);
         }
         $keyword = $this->section('total-time', ['keyword' => 'R2PAGEb']);
         $this->assertSame([$ids['b']], array_column($keyword['items'], 'id'), 'case-insensitive, over name, username, code and e-mail');
@@ -167,7 +167,7 @@ final class CourseReportingSectionsTest extends KernelTestCase
     {
         $alive = $this->learner('r2c3a');
         $gone = $this->learner('r2c3b');
-        $this->conn()->executeStatement('UPDATE user SET active = -2 WHERE id = ?', [$gone]);
+        $this->conn()->executeStatement('UPDATE "user" SET active = -2 WHERE id = ?', [$gone]);
 
         $result = $this->section('total-time');
 
@@ -218,7 +218,7 @@ final class CourseReportingSectionsTest extends KernelTestCase
     {
         $a = $this->learner('r2ac6');
         $b = $this->learner('r2ac7');
-        foreach ([[$a, 'document', '2001-05-01 10:00:00'], [$b, 'document', '2001-05-02 10:00:00'], [$a, 'document', '2001-05-03 10:00:00'], [$a, '', '2001-05-04 10:00:00'], [$a, 'forum', '2000-12-31 10:00:00']] as [$user, $tool, $date]) {
+        foreach ([[$a, 'document', '2001-05-01 10:00:00'], [$b, 'document', '2001-05-02 10:00:00'], [$a, 'document', '2001-05-03 10:00:00'], [$a, '', '2001-05-04 10:00:00'], [$b, 'wiki', '2001-05-04 11:00:00'], [$a, 'forum', '2000-12-31 10:00:00']] as [$user, $tool, $date]) {
             $this->conn()->executeStatement(
                 "INSERT INTO track_e_access (access_user_id, access_date, c_id, access_tool, session_id, user_ip) VALUES (?, ?, 1, ?, 0, '')",
                 [$user, $date, $tool]
@@ -234,7 +234,8 @@ final class CourseReportingSectionsTest extends KernelTestCase
         $this->assertSame(1, $resources['unknown']['accesses'], 'an empty tool name is reported as unknown');
         $this->assertArrayNotHasKey('forum', $resources, 'before the reset date');
         $this->assertSame('2001-01-01', $result['meta']['startDate']);
-        $this->assertSame('unknown', array_column(array_column($result['sections'], null, 'key')['resources']['items'], 'id')[1] ?? 'unknown', 'ties sorted by tool name');
+        $orderedTools = array_values(array_intersect(array_keys($resources), ['document', 'unknown', 'wiki']));
+        $this->assertSame(['document', 'unknown', 'wiki'], $orderedTools, 'access count descending, ties sorted by tool name');
     }
 
     // -------------------------------------------------------------- session
@@ -289,12 +290,12 @@ final class CourseReportingSectionsTest extends KernelTestCase
     private function message(int $from, int $to, string $title, string $date, string $content = 'hello'): int
     {
         $this->conn()->executeStatement(
-            'INSERT INTO message (user_sender_id, msg_type, status, send_date, title, content, mail_answer) VALUES (?, 1, 0, ?, ?, ?, 0)',
+            'INSERT INTO message (user_sender_id, msg_type, status, send_date, title, content, mail_answer) VALUES (?, 1, 0, ?, ?, ?, FALSE)',
             [$from, $date, $title, $content]
         );
         $id = (int) $this->conn()->lastInsertId();
         $this->conn()->executeStatement(
-            'INSERT INTO message_rel_user (message_id, user_id, msg_read, receiver_type, starred) VALUES (?, ?, 0, 1, 0), (?, ?, 0, 8, 0)',
+            'INSERT INTO message_rel_user (message_id, user_id, msg_read, receiver_type, starred) VALUES (?, ?, FALSE, 1, FALSE), (?, ?, FALSE, 8, FALSE)',
             [$id, $to, $id, $from]
         );
 

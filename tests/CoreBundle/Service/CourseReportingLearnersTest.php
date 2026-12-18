@@ -139,7 +139,7 @@ final class CourseReportingLearnersTest extends KernelTestCase
         $ids = [];
         foreach (['b', 'a', 'c'] as $i => $letter) {
             $ids[$letter] = $this->learner('kw_'.$letter);
-            $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['Kw'.$letter, $ids[$letter]]);
+            $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['Kw'.$letter, $ids[$letter]]);
         }
         $filters = ['keyword' => 'Kw', 'itemsPerPage' => 2, 'sort' => 'lastname'];
         $page1 = $this->service->getLearners($this->ctx(), $filters);

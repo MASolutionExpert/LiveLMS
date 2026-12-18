@@ -495,8 +495,8 @@ final class CourseReportingSectionsMoreTest extends KernelTestCase
         $this->lpItemView($new, $this->newLpItem($lp, 'video'), 0, '100', 30, 1000003600);
         $this->lpItemView($old, $quiz, 0, '4', 999, 5);
         $this->conn()->executeStatement("UPDATE c_lp_view SET completion_date = '2001-09-09' WHERE iid = ?", [$new]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['R3Alpha', $a]);
-        $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', ['R3Beta', $b]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['R3Alpha', $a]);
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', ['R3Beta', $b]);
 
         $result = $this->section('learning-paths', ['mode' => 'users', 'keyword' => 'r3_lpu_']);
 
@@ -507,7 +507,7 @@ final class CourseReportingSectionsMoreTest extends KernelTestCase
         $this->assertSame(100.0, round($first['score'], 2), 'the video counts toward time, not the grade');
         $this->assertSame('2001-09-09', $first['completionDate']);
         $this->assertSame('r3_lpu_a', $first['title']);
-        $this->assertSame($this->conn()->fetchOne('SELECT FROM_UNIXTIME(1000000000)'), $first['firstAccess'], 'earliest started item of the latest view');
+        $this->assertSame($this->conn()->fetchOne('SELECT CAST(TO_TIMESTAMP(1000000000) AS TIMESTAMP)'), $first['firstAccess'], 'earliest started item of the latest view');
         $this->assertSame(2, $result['total']);
         $this->assertSame('users', $result['meta']['mode']);
         $byUserName = $this->section('learning-paths', ['mode' => 'users', 'keyword' => 'rp_r3lp2b_']);

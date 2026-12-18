@@ -35,7 +35,6 @@ final class GlobalReportingExerciseLearningPathTitlesTest extends KernelTestCase
     public function testTitlesAreDistinctSortedAndJoinedPerExercise(): void
     {
         self::bootKernel();
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
         $beta = $this->learningPath('beta');
         $beta2 = $this->learningPath('beta');
         $alpha = $this->learningPath('Alpha');
@@ -53,6 +52,5 @@ final class GlobalReportingExerciseLearningPathTitlesTest extends KernelTestCase
 
         $this->assertSame([994001 => 'Alpha, beta', 994002 => 'Gamma'], $titles);
         $this->assertSame([], (new ReflectionMethod($service, 'exerciseLearningPathTitles'))->invoke($service, []));
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 1');
     }
 }

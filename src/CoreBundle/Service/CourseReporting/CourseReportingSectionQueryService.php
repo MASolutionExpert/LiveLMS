@@ -438,8 +438,8 @@ final class CourseReportingSectionQueryService
                     resource_node.parent_id AS "parentResourceNodeId",
                     creator.id AS "userId",
                     creator.username,
-                    '.$this->dialect()->concatWords('creator.firstname', 'creator.lastname').' AS fullName,
-                    session.id AS sessionId,
+                    '.$this->dialect()->concatWords('creator.firstname', 'creator.lastname').' AS "fullName",
+                    session.id AS "sessionId",
                     session.title AS session,
                     '.$ipExpression.' AS "userIp",
                     rl.created_at AS date
@@ -954,7 +954,7 @@ final class CourseReportingSectionQueryService
         $where = [
             'audit.c_id = :courseId',
             'audit.session_id = :sessionId',
-            'user.active <> -2',
+            'usr.active <> -2',
         ];
         $params = [
             'courseId' => $context->courseId(),
@@ -963,9 +963,9 @@ final class CourseReportingSectionQueryService
 
         $keyword = trim((string) ($filters['keyword'] ?? ''));
         if ('' !== $keyword) {
-            $where[] = '("user".username ILIKE :keyword
-                OR "user".firstname ILIKE :keyword
-                OR "user".lastname ILIKE :keyword
+            $where[] = '(usr.username ILIKE :keyword
+                OR usr.firstname ILIKE :keyword
+                OR usr.lastname ILIKE :keyword
                 OR audit.default_event_type ILIKE :keyword
                 OR audit.default_value_type ILIKE :keyword
                 OR audit.default_value ILIKE :keyword)';
@@ -976,7 +976,7 @@ final class CourseReportingSectionQueryService
         $total = (int) $this->connection->fetchOne(
             'SELECT COUNT(*)
                FROM track_e_default audit
-               LEFT JOIN "user" "user" ON "user".id = audit.default_user_id
+               LEFT JOIN "user" usr ON usr.id = audit.default_user_id
               WHERE '.$whereSql,
             $params
         );
@@ -985,7 +985,7 @@ final class CourseReportingSectionQueryService
             'eventType' => 'audit.default_event_type',
             'dataType' => 'audit.default_value_type',
             'value' => 'audit.default_value',
-            'username' => 'user.username',
+            'username' => 'usr.username',
             'date' => 'audit.default_date',
         ];
         $sort = (string) ($filters['sort'] ?? 'date');
@@ -1014,12 +1014,12 @@ final class CourseReportingSectionQueryService
                     audit.default_date AS date,
                     audit.c_id AS "courseId",
                     audit.session_id AS "sessionId",
-                    "user".username,
-                    '.$this->dialect()->concatWords('user.firstname', 'user.lastname').' AS fullName,
-                    '.$ipExpression.' AS userIp,
+                    usr.username,
+                    '.$this->dialect()->concatWords('usr.firstname', 'usr.lastname').' AS "fullName",
+                    '.$ipExpression.' AS "userIp",
                     '.$sessionExpression.' AS session
                FROM track_e_default audit
-               LEFT JOIN "user" "user" ON "user".id = audit.default_user_id
+               LEFT JOIN "user" usr ON usr.id = audit.default_user_id
               WHERE '.$whereSql.'
            ORDER BY '.$orderBy.' '.$direction.'
               LIMIT :limit OFFSET :offset',
@@ -1212,12 +1212,12 @@ final class CourseReportingSectionQueryService
                            WHERE '.implode(' AND ', $latestWhere).'
                         GROUP BY candidate.user_id, candidate.lp_id';
 
-        $where = ['(user.id IS NULL OR user.active <> -2)'];
+        $where = ['(usr.id IS NULL OR usr.active <> -2)'];
         $keyword = trim((string) ($filters['keyword'] ?? ''));
         if ('' !== $keyword) {
-            $where[] = '("user".username ILIKE :keyword
-                OR "user".firstname ILIKE :keyword
-                OR "user".lastname ILIKE :keyword
+            $where[] = '(usr.username ILIKE :keyword
+                OR usr.firstname ILIKE :keyword
+                OR usr.lastname ILIKE :keyword
                 OR lp.title ILIKE :keyword)';
             $params['keyword'] = '%'.$keyword.'%';
         }
@@ -1227,7 +1227,7 @@ final class CourseReportingSectionQueryService
             'SELECT COUNT(*)
                FROM ('.$latestViewSql.') latest
                INNER JOIN c_lp_view view ON view.iid = latest."latestId"
-               LEFT JOIN "user" "user" ON "user".id = view.user_id
+               LEFT JOIN "user" usr ON usr.id = view.user_id
                LEFT JOIN c_lp lp ON lp.iid = view.lp_id
                '.$whereSql,
             $params
@@ -1266,20 +1266,20 @@ final class CourseReportingSectionQueryService
             'SELECT view.iid AS id,
                     view.user_id AS "userId",
                     view.lp_id AS "learningPathId",
-                    '.$this->dialect()->concatWords('user.firstname', 'user.lastname').' AS fullName,
-                    user.username,
+                    '.$this->dialect()->concatWords('usr.firstname', 'usr.lastname').' AS "fullName",
+                    usr.username,
                     lp.title,
                     view.progress,
                     '.$scoreExpression.' AS score,
-                    '.$totalTimeExpression.' AS totalTime,
-                    '.$firstAccessExpression.' AS firstAccess,
+                    '.$totalTimeExpression.' AS "totalTime",
+                    '.$firstAccessExpression.' AS "firstAccess",
                     '.$completionExpression.' AS "completionDate"
                FROM ('.$latestViewSql.') latest
                INNER JOIN c_lp_view view ON view.iid = latest."latestId"
-               LEFT JOIN "user" "user" ON "user".id = view.user_id
+               LEFT JOIN "user" usr ON usr.id = view.user_id
                LEFT JOIN c_lp lp ON lp.iid = view.lp_id
                '.$whereSql.'
-           ORDER BY "user".lastname ASC, "user".firstname ASC, lp.title ASC
+           ORDER BY usr.lastname ASC, usr.firstname ASC, lp.title ASC
               LIMIT :limit OFFSET :offset',
             $params + [
                 'limit' => $pagination['itemsPerPage'],
@@ -1648,30 +1648,30 @@ final class CourseReportingSectionQueryService
                   FROM track_e_course_access access_log
                  WHERE access_log.c_id = :courseId
                    AND COALESCE(access_log.session_id, 0) = :accessSessionId
-                   AND access_log.user_id = "user".id)'
+                   AND access_log.user_id = usr.id)'
             : 'NULL';
         $lastAccessExpression = $this->tableExists('track_e_course_access')
             ? '(SELECT MAX(access_log.login_course_date)
                   FROM track_e_course_access access_log
                  WHERE access_log.c_id = :courseId
                    AND COALESCE(access_log.session_id, 0) = :accessSessionId
-                   AND access_log.user_id = "user".id)'
+                   AND access_log.user_id = usr.id)'
             : 'NULL';
 
-        $select = 'SELECT DISTINCT "user".id,
-                           "user".official_code AS "officialCode",
-                           "user".firstname AS "firstName",
-                           "user".lastname AS "lastName",
-                           "user".username,
-                           "user".email,
-                           '.$this->dialect()->concatWords('user.firstname', 'user.lastname').' AS fullName,
-                           '.$firstAccessExpression.' AS firstAccess,
-                           '.$lastAccessExpression.' AS lastAccess';
+        $select = 'SELECT DISTINCT usr.id,
+                           usr.official_code AS "officialCode",
+                           usr.firstname AS "firstName",
+                           usr.lastname AS "lastName",
+                           usr.username,
+                           usr.email,
+                           '.$this->dialect()->concatWords('usr.firstname', 'usr.lastname').' AS "fullName",
+                           '.$firstAccessExpression.' AS "firstAccess",
+                           '.$lastAccessExpression.' AS "lastAccess"';
 
         if ($context->sessionId() > 0) {
             $sql = $select.'
                       FROM session_rel_course_rel_user relation
-                      INNER JOIN "user" ON "user".id = relation.user_id
+                      INNER JOIN "user" usr ON usr.id = relation.user_id
                      WHERE relation.c_id = :courseId
                        AND relation.session_id = :sessionId
                        AND relation.status = :studentStatus';
@@ -1681,27 +1681,27 @@ final class CourseReportingSectionQueryService
         } else {
             $sql = $select.'
                       FROM course_rel_user relation
-                      INNER JOIN "user" ON "user".id = relation.user_id
+                      INNER JOIN "user" usr ON usr.id = relation.user_id
                      WHERE relation.c_id = :courseId
                        AND relation.status = :studentStatus';
         }
 
         // Same accounts as the learners table: removed (-2) and inactive (0) accounts are never listed.
-        $sql .= ' AND user.active = :activeStatus';
+        $sql .= ' AND usr.active = :activeStatus';
         $params['activeStatus'] = 1;
 
         if ($context->groupId > 0 && $this->tableExists('c_group_rel_user')) {
             $sql .= ' AND EXISTS (
                 SELECT 1
                   FROM c_group_rel_user group_user
-                 WHERE group_user.user_id = "user".id
+                 WHERE group_user.user_id = usr.id
                    AND group_user.group_id = :groupId
                    AND group_user.c_id = :courseId
             )';
             $params['groupId'] = $context->groupId;
         }
 
-        $sql .= ' ORDER BY "user".lastname ASC, "user".firstname ASC, "user".username ASC';
+        $sql .= ' ORDER BY usr.lastname ASC, usr.firstname ASC, usr.username ASC';
 
         $rows = $this->connection->fetchAllAssociative($sql, $params);
         foreach ($rows as &$row) {
@@ -1759,11 +1759,11 @@ final class CourseReportingSectionQueryService
 
         $placeholders = implode(',', array_fill(0, \count($learnerIds), '?'));
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT "user".id,
-                    "user".username,
-                    '.$this->dialect()->concatWords('user.firstname', 'user.lastname').' AS fullName,
-                    MIN(access_log.login_course_date) AS firstAccess,
-                    MAX(access_log.login_course_date) AS lastAccess,
+            'SELECT usr.id,
+                    usr.username,
+                    '.$this->dialect()->concatWords('usr.firstname', 'usr.lastname').' AS "fullName",
+                    MIN(access_log.login_course_date) AS "firstAccess",
+                    MAX(access_log.login_course_date) AS "lastAccess",
                     COUNT(*) AS accesses,
                     COALESCE(SUM(
                         CASE
@@ -1773,12 +1773,12 @@ final class CourseReportingSectionQueryService
                         END
                     ), 0) AS "totalTime"
                FROM track_e_course_access access_log
-               INNER JOIN "user" ON "user".id = access_log.user_id
+               INNER JOIN "user" usr ON usr.id = access_log.user_id
               WHERE access_log.c_id = ?
                 AND COALESCE(access_log.session_id, 0) = ?
                 AND access_log.login_course_date >= ?
                 AND access_log.user_id IN ('.$placeholders.')
-           GROUP BY "user".id, "user".username, "user".firstname, "user".lastname
+           GROUP BY usr.id, usr.username, usr.firstname, usr.lastname
            ORDER BY "lastAccess" DESC',
             [$context->courseId(), $context->sessionId(), $startDate->format('Y-m-d H:i:s'), ...$learnerIds]
         );
@@ -1908,17 +1908,17 @@ final class CourseReportingSectionQueryService
                 && $this->columnExists('c_lp_item_view', 'max_score')
                 && $this->tableExists('c_lp_item')
             ) {
-                $select[] = "COALESCE(100 * SUM(CASE WHEN item.item_type IN ('quiz', 'sco', 'toolbox') THEN item_view.score END) / NULLIF(SUM(CASE WHEN item.item_type IN ('quiz', 'sco', 'toolbox') THEN CAST(NULLIF(item_view.max_score, '') AS DECIMAL(20, 4)) END), 0), 0) AS averageScore";
+                $select[] = "COALESCE(100 * SUM(CASE WHEN item.item_type IN ('quiz', 'sco', 'toolbox') THEN item_view.score END) / NULLIF(SUM(CASE WHEN item.item_type IN ('quiz', 'sco', 'toolbox') THEN CAST(NULLIF(item_view.max_score, '') AS DECIMAL(20, 4)) END), 0), 0) AS \"averageScore\"";
                 $itemJoin = 'LEFT JOIN c_lp_item item ON item.iid = item_view.lp_item_id AND item.lp_id = view.lp_id';
             } else {
-                $select[] = '0 AS averageScore';
+                $select[] = '0 AS "averageScore"';
             }
             $select[] = $this->columnExists('c_lp_item_view', 'total_time')
-                ? 'COALESCE(SUM(item_view.total_time), 0) AS totalTime'
-                : '0 AS totalTime';
+                ? 'COALESCE(SUM(item_view.total_time), 0) AS "totalTime"'
+                : '0 AS "totalTime"';
             $select[] = $this->columnExists('c_lp_item_view', 'start_time')
-                ? 'MIN(CASE WHEN item_view.start_time > 0 THEN '.$this->dialect()->fromUnixTime('item_view.start_time').' END) AS firstAccess'
-                : 'NULL AS firstAccess';
+                ? 'MIN(CASE WHEN item_view.start_time > 0 THEN '.$this->dialect()->fromUnixTime('item_view.start_time').' END) AS "firstAccess"'
+                : 'NULL AS "firstAccess"';
 
             $itemRow = $this->connection->fetchAssociative(
                 'SELECT '.implode(', ', $select).'

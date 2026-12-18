@@ -467,7 +467,6 @@ final class CourseReportingMetricsTest extends KernelTestCase
         $answered = $this->learner('r3sv1');
         $other = $this->learner('r3sv2');
         $none = $this->learner('r3sv3');
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
         $surveys = [];
         foreach (['one', 'two'] as $title) {
             $node = $this->node('surveys', 'r3 survey '.$title);
@@ -482,7 +481,6 @@ final class CourseReportingMetricsTest extends KernelTestCase
         $unlinked = $this->node('surveys', 'r3 survey elsewhere');
         $this->insert('c_survey', ['resource_node_id' => $unlinked, 'code' => 'r3off', 'title' => 'r3 survey elsewhere']);
         $this->insert('c_survey_answer', ['survey_id' => (int) $this->conn()->lastInsertId(), 'user' => (string) $answered, 'c_lp_item_id' => 0]);
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 1');
 
         $method = new ReflectionMethod($this->service, 'getSurveyProgress');
         $progress = $method->invoke($this->service, $this->ctx(), [$answered, $other, $none]);
@@ -504,7 +502,7 @@ final class CourseReportingMetricsTest extends KernelTestCase
         foreach (range(1, 25) as $i) {
             $ids[] = $this->learner('r3x'.str_pad((string) $i, 2, '0', STR_PAD_LEFT));
         }
-        $this->conn()->executeStatement('UPDATE user SET lastname = CONCAT(\'R3X\', id) WHERE id IN ('.implode(',', $ids).')');
+        $this->conn()->executeStatement('UPDATE "user" SET lastname = CONCAT(\'R3X\', id) WHERE id IN ('.implode(',', $ids).')');
 
         $all = $this->service->getLearnersForExport($this->ctx(), ['keyword' => 'rp_r3x', 'page' => 3, 'itemsPerPage' => 5]);
         $this->assertCount(25, $all, 'paging filters are overridden: the export is the whole list');

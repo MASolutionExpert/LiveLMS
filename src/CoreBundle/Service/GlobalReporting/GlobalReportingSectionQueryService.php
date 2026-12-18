@@ -753,8 +753,8 @@ final readonly class GlobalReportingSectionQueryService
             'firstname' => 'usr.firstname',
             'username' => 'usr.username',
             'lastLogin' => 'usr.last_login',
-            'courseCount' => 'courseCount',
-            'sessionCount' => 'sessionCount',
+            'courseCount' => '"courseCount"',
+            'sessionCount' => '"sessionCount"',
         ];
         $sort = $sortMap[(string) $filters['sort']] ?? 'usr.lastname';
         $direction = $this->direction((string) $filters['direction']);
@@ -3393,8 +3393,8 @@ final readonly class GlobalReportingSectionQueryService
             }
         }
         $acquiredSelect = null === $acquiredColumn
-            ? 'NULL AS acquiredAt'
-            : 'relation.'.$acquiredColumn.' AS acquiredAt';
+            ? 'NULL AS "acquiredAt"'
+            : 'relation.'.$acquiredColumn.' AS "acquiredAt"';
         $relationStatusCondition = $this->hasColumns('skill_rel_user', ['status'])
             ? ' AND relation.status = 1'
             : '';
@@ -3942,7 +3942,7 @@ final readonly class GlobalReportingSectionQueryService
                            CASE
                                WHEN COUNT(advance.iid) = 0 THEN 0
                                ELSE ROUND(
-                                   SUM(CASE WHEN advance.done_advance = 1 THEN 1 ELSE 0 END) * 100
+                                   SUM(CASE WHEN advance.done_advance IS TRUE THEN 1 ELSE 0 END) * 100.0
                                    / COUNT(advance.iid)
                                )
                            END AS \"thematicAverage\"
@@ -6436,7 +6436,7 @@ final readonly class GlobalReportingSectionQueryService
         }
 
         $selectUser = $detailed
-            ? ", exercise.exe_user_id AS userId, CONCAT(usr.firstname, ' ', usr.lastname) AS user"
+            ? ", exercise.exe_user_id AS \"userId\", CONCAT(usr.firstname, ' ', usr.lastname) AS user"
             : '';
         $joinUser = $detailed ? 'LEFT JOIN "user" usr ON usr.id = exercise.exe_user_id' : '';
         $groupUser = $detailed ? ', exercise.exe_user_id, usr.firstname, usr.lastname' : '';
@@ -6450,7 +6450,7 @@ final readonly class GlobalReportingSectionQueryService
                     quiz.title AS test,
                     question.question,
                     COUNT(*) AS attempts,
-                    ROUND(CAST(AVG(attempt.marks) AS DECIMAL(20, 4)), 2) AS averageMarks,
+                    ROUND(CAST(AVG(attempt.marks) AS DECIMAL(20, 4)), 2) AS "averageMarks",
                     question.ponderation AS weighting'.$selectUser.'
                FROM track_e_attempt attempt
                INNER JOIN track_e_exercises exercise ON exercise.exe_id = attempt.exe_id

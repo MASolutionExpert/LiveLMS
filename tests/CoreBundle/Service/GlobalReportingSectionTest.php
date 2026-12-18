@@ -108,10 +108,10 @@ final class GlobalReportingSectionTest extends KernelTestCase
         $id = $this->rawUser($suffix, self::STUDENT, $extra['active'] ?? 1);
         $this->courseUser($id, 1, 5);
         if (isset($extra['lastname'])) {
-            $this->conn()->executeStatement('UPDATE user SET lastname = ? WHERE id = ?', [$extra['lastname'], $id]);
+            $this->conn()->executeStatement('UPDATE "user" SET lastname = ? WHERE id = ?', [$extra['lastname'], $id]);
         }
         if (isset($extra['lastLogin'])) {
-            $this->conn()->executeStatement('UPDATE user SET last_login = ? WHERE id = ?', [$extra['lastLogin'], $id]);
+            $this->conn()->executeStatement('UPDATE "user" SET last_login = ? WHERE id = ?', [$extra['lastLogin'], $id]);
         }
 
         return $id;
@@ -285,6 +285,8 @@ final class GlobalReportingSectionTest extends KernelTestCase
         $this->assertSame($ids[1], $fallback['items'][0]['id']);
         $byCount = $this->section($ctx, 'learners', ['sort' => 'courseCount', 'direction' => 'DESC']);
         $this->assertSame(12, $byCount['total']);
+        $bySessions = $this->section($ctx, 'learners', ['sort' => 'sessionCount', 'direction' => 'DESC']);
+        $this->assertSame(12, $bySessions['total']);
     }
 
     public function testLearnersListIsEmptyWithoutAnyFollowedLearner(): void

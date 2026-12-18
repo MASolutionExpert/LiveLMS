@@ -38,7 +38,7 @@ trait RawReportingFixturesTrait
              VALUES (?, ?, ?, ?, ?, ?, \'en_US\', \'x\', \'UTC\', FALSE, FALSE, FALSE, \'x\', \'[]\', ?, ?,
                 gen_random_uuid(), FALSE, \'2020-01-01 00:00:00\', \'2020-01-01 00:00:00\', \'\')
              RETURNING id',
-            [$name, $name, $name.'@example.com', $name.'@example.com', 'First'.$suffix, 'Last'.$suffix, $status, 1 === $active]
+            [$name, $name, $name.'@example.com', $name.'@example.com', 'First'.$suffix, 'Last'.$suffix, $status, $active]
         );
         if (null !== $urlId) {
             $this->conn()->executeStatement('INSERT INTO access_url_rel_user (access_url_id, user_id) VALUES (?, ?)', [$urlId, $id]);

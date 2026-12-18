@@ -402,8 +402,8 @@ final class GlobalReportingScopeTest extends KernelTestCase
         $this->courseUser($s2, 2, 5); // Not taught by the viewer.
         $this->courseUser($boss, 1, 5);
         // s1 never logged in (inactive); s2 logged in far in the future (active); only active accounts count.
-        $this->conn()->executeStatement('UPDATE user SET last_login = ? WHERE id = ?', ['2099-01-01 00:00:00', $s2]);
-        $this->conn()->executeStatement('UPDATE user SET last_login = ? WHERE id = ?', ['2001-01-01 00:00:00', $s1]);
+        $this->conn()->executeStatement('UPDATE "user" SET last_login = ? WHERE id = ?', ['2099-01-01 00:00:00', $s2]);
+        $this->conn()->executeStatement('UPDATE "user" SET last_login = ? WHERE id = ?', ['2001-01-01 00:00:00', $s1]);
         // 10 minutes on the platform for s1, a still-open visit (NULL logout) for s2.
         $this->conn()->executeStatement(
             "INSERT INTO track_e_login (login_user_id, login_date, user_ip, logout_date) VALUES
