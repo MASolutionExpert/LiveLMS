@@ -318,7 +318,7 @@ export function useSidebarMenu() {
           label: item.title,
           url: item.url,
           icon: item.icon ? `mdi ${item.icon}` : "mdi mdi-menu-right",
-          class: "pl-4",
+          class: "ps-4",
         }
 
         if (item.target === "_blank") {
@@ -383,7 +383,7 @@ export function useSidebarMenu() {
     if (Array.isArray(item.items) && item.items.length > 0) {
       menuItem.items = item.items.map((child, index) => ({
         ...toPluginMenuItem(child, `${key}-${index}`, "mdi-menu-right"),
-        class: "pl-4",
+        class: "ps-4",
       }))
     }
 
@@ -662,7 +662,7 @@ export function useSidebarMenu() {
         const styledSocialItems = socialItems.value.map((item) => {
           const newItem = {
             ...item,
-            class: `${isActive(item) ? "p-focus" : ""} pl-4`,
+            class: `${isActive(item) ? "p-focus" : ""} ps-4`,
             icon: item.icon ? item.icon : undefined,
           }
 
@@ -748,7 +748,7 @@ export function useSidebarMenu() {
             label: t("Questions"),
             route: { name: "AdminQuestionBank" },
             icon: "mdi mdi-comment-question-outline",
-            class: "pl-4",
+            class: "ps-4",
           },
         ]
 
@@ -767,31 +767,31 @@ export function useSidebarMenu() {
           label: t("Dashboard"),
           route: { name: "AdminDashboard" },
           icon: "mdi mdi-view-dashboard-outline",
-          class: "pl-4",
+          class: "ps-4",
         },
         {
           label: t("Favorite courses"),
           route: { name: "AdminFavoritesCourses" },
           icon: "mdi mdi-star-outline",
-          class: "pl-4",
+          class: "ps-4",
         },
         {
           label: t("Completed courses"),
           route: { name: "AdminCompletedCourses" },
           icon: "mdi mdi-check-circle-outline",
-          class: "pl-4",
+          class: "ps-4",
         },
         {
           label: t("Incomplete courses"),
           route: { name: "AdminIncompleteCourses" },
           icon: "mdi mdi-progress-close",
-          class: "pl-4",
+          class: "ps-4",
         },
         {
           label: t("Restartable courses"),
           route: { name: "AdminRestartCourses" },
           icon: "mdi mdi-history",
-          class: "pl-4",
+          class: "ps-4",
         },
       ]
 

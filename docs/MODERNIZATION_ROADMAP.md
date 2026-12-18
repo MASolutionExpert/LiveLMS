@@ -13,6 +13,7 @@ Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts lo
    - 2.7 Reporting and administration
    - 2.8 Extraction of shared legacy dependencies
 3. Frontend consolidation and RTL
+   - 3.1 In progress. Sidebar indentation, reporting column separators and learner durations follow the page direction. Support tree, toolbox and welfare views use logical utilities. Run `node tests/scripts/rtlReporting.mjs` with Playwright Chromium or set `CHROMIUM_PATH`. The check mounts the learner table with sample records and probes sidebar and separator classes at 360 and 1280 pixels in both directions. Full authenticated navigation remains unverified. Review the remaining 22 matches in 18 files from `node tests/scripts/check-rtl-classes.cjs assets/vue` individually for intentional positions.
 4. Plugins and dependencies
 5. Production readiness
 

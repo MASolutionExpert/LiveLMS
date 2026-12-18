@@ -164,7 +164,7 @@
             >
               <button
                 type="button"
-                class="w-full break-all rounded-lg border border-gray-25 px-3 py-2 text-left text-sm text-primary underline disabled:opacity-50"
+                class="w-full break-all rounded-lg border border-gray-25 px-3 py-2 text-start text-sm text-primary underline disabled:opacity-50"
                 :title="attachment.filename"
                 :disabled="downloadingEvidenceId === attachment.id"
                 @click="downloadEvidence(attachment)"

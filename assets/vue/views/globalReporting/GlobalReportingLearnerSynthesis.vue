@@ -110,9 +110,9 @@
               class="w-full text-body-2"
             >
               <thead>
-                <tr class="border-b border-gray-25 text-left text-caption text-gray-50">
+                <tr class="border-b border-gray-25 text-start text-caption text-gray-50">
                   <th class="py-2 font-semibold">{{ t("Week") }}</th>
-                  <th class="py-2 text-right font-semibold">{{ t("Time spent") }}</th>
+                  <th class="py-2 text-end font-semibold">{{ t("Time spent") }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -122,7 +122,9 @@
                   class="border-b border-gray-20 text-gray-90"
                 >
                   <td class="py-2">{{ week.label }}</td>
-                  <td class="py-2 text-right">{{ formatDuration(week.timeSeconds) }}</td>
+                  <td class="py-2 text-end">
+                    <bdi dir="ltr">{{ formatDuration(week.timeSeconds) }}</bdi>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -152,12 +154,12 @@
           data-testid="learner-time-report"
         >
           <thead>
-            <tr class="border-b border-gray-25 text-left text-caption text-gray-50">
+            <tr class="border-b border-gray-25 text-start text-caption text-gray-50">
               <th class="p-2">{{ t("Session name") }}</th>
               <th class="p-2">{{ t("Course name") }}</th>
               <th class="p-2">{{ t("Starting access date") }}</th>
               <th class="p-2">{{ t("Ending access date") }}</th>
-              <th class="p-2 text-right">{{ t("Time spent") }}</th>
+              <th class="p-2 text-end">{{ t("Time spent") }}</th>
             </tr>
           </thead>
           <tbody
@@ -173,16 +175,20 @@
               <td class="p-2">{{ connection.courseTitle }}</td>
               <td class="p-2">{{ connection.loginDate }}</td>
               <td class="p-2">{{ connection.logoutDate }}</td>
-              <td class="p-2 text-right">{{ formatDuration(connection.timeSeconds) }}</td>
+              <td class="p-2 text-end">
+                <bdi dir="ltr">{{ formatDuration(connection.timeSeconds) }}</bdi>
+              </td>
             </tr>
             <tr class="border-b border-gray-25 font-semibold">
               <td
-                class="p-2 text-right"
+                class="p-2 text-end"
                 colspan="4"
               >
                 {{ t("Total") }}
               </td>
-              <td class="p-2 text-right">{{ formatDuration(day.timeSeconds) }}</td>
+              <td class="p-2 text-end">
+                <bdi dir="ltr">{{ formatDuration(day.timeSeconds) }}</bdi>
+              </td>
             </tr>
           </tbody>
         </table>

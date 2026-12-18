@@ -462,7 +462,7 @@ onMounted(loadTree)
 
       <div class="rounded-xl border border-gray-20 bg-white p-5 text-sm text-gray-600 shadow-sm">
         <p class="font-medium text-gray-700">{{ t("Decision tree rules") }}</p>
-        <ul class="mt-2 list-disc space-y-1 pl-5">
+        <ul class="mt-2 list-disc space-y-1 ps-5">
           <li>{{ t("Every node must contain at least one option.") }}</li>
           <li>{{ t("A final node must end the conversation or create a support ticket.") }}</li>
           <li>{{ t("Go-to links must not create cycles in v1.") }}</li>
@@ -495,7 +495,7 @@ onMounted(loadTree)
           >
             <button
               :aria-label="nodeLabel(node, index)"
-              class="w-full text-left text-sm font-medium text-gray-800"
+              class="w-full text-start text-sm font-medium text-gray-800"
               type="button"
               @click="selectedNodeRef = node.ref"
             >

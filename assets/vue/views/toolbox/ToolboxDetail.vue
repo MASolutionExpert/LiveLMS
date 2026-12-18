@@ -99,7 +99,7 @@
           </div>
 
           <div
-            class="flex flex-col justify-center gap-3 border-t border-gray-20 bg-gray-10 p-6 lg:border-l lg:border-t-0"
+            class="flex flex-col justify-center gap-3 border-t border-gray-20 bg-gray-10 p-6 lg:border-s lg:border-t-0"
           >
             <BaseButton
               v-if="item.launchUrl"

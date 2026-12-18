@@ -299,7 +299,7 @@
                 :key="cell.key"
                 :rowspan="cell.rowspan"
                 :colspan="cell.colspan"
-                :header-class="cell.group ? 'border-l border-gray-25 !text-center' : undefined"
+                :header-class="cell.group ? 'border-s border-gray-25 !text-center' : undefined"
               >
                 <template #header>
                   <span
@@ -318,7 +318,7 @@
                 v-for="column in groupedColumns"
                 :key="column.key"
                 :header="t(column.label)"
-                :header-class="groupStartKeys.has(column.key) ? 'border-l border-gray-25' : undefined"
+                :header-class="groupStartKeys.has(column.key) ? 'border-s border-gray-25' : undefined"
               />
             </Row>
           </ColumnGroup>
@@ -327,7 +327,7 @@
             :key="column.key"
             :field="column.key"
             :sortable="Boolean(column.sortable)"
-            :body-class="groupStartKeys.has(column.key) ? 'border-l border-gray-25' : undefined"
+            :body-class="groupStartKeys.has(column.key) ? 'border-s border-gray-25' : undefined"
           >
             <template #header>
               <span class="inline-flex items-center gap-1">
