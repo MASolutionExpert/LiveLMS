@@ -18,6 +18,7 @@ use LiveLMS\CoreBundle\Entity\Tag;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -32,6 +33,7 @@ final readonly class PortfolioManagementProcessor implements ProcessorInterface
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private EntityManagerInterface $entityManager,
         private Security $security,
         private UserHelper $userHelper,

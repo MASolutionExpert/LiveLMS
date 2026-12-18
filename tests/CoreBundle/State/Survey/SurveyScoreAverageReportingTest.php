@@ -11,7 +11,6 @@ use LiveLMS\CoreBundle\State\Survey\SurveyReportingProvider;
 use LiveLMS\CourseBundle\Entity\CSurveyAnswer;
 use LiveLMS\CourseBundle\Entity\CSurveyQuestion;
 use LiveLMS\CourseBundle\Entity\CSurveyQuestionOption;
-use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -163,7 +162,7 @@ final class SurveyScoreAverageReportingTest extends KernelTestCase
      */
     private function report(CSurveyQuestion $question, array $options, array $answers): array
     {
-        $provider = (new ReflectionClass(SurveyReportingProvider::class))->newInstanceWithoutConstructor();
+        $provider = self::getContainer()->get(SurveyReportingProvider::class);
         $method = new ReflectionMethod(SurveyReportingProvider::class, 'buildQuestionReports');
         $reports = $method->invoke($provider, [$question], [(int) $question->getIid() => $options], $answers);
 

@@ -26,6 +26,7 @@ use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
 use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use LiveLMS\CoreBundle\Security\CourseStudentAccessChecker;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,6 +40,7 @@ final readonly class CourseUserManager
     public const int TYPE_STUDENT = CourseRelUser::STUDENT;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private CidReqHelper $cidReqHelper,
         private EntityManagerInterface $entityManager,
         private Security $security,
@@ -549,7 +551,7 @@ final readonly class CourseUserManager
 
     public function getCourseSettingAsInt(Course $course, string $name): int
     {
-        return (int) api_get_course_setting($name, api_get_course_info($course->getCode()));
+        return (int) $this->courseSettings->get($course, $name);
     }
 
     public function buildLegacyUrl(string $path, Course $course, ?Session $session, array $extra = []): string

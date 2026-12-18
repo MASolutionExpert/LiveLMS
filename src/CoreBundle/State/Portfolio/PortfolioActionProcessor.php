@@ -23,6 +23,7 @@ use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -37,6 +38,7 @@ final readonly class PortfolioActionProcessor implements ProcessorInterface
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private EntityManagerInterface $entityManager,
         private PortfolioRepository $portfolioRepository,
         private ResourceLinkRepository $resourceLinkRepository,

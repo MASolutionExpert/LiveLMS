@@ -9,9 +9,12 @@ namespace LiveLMS\Tests\CoreBundle\Legacy;
 use Certificate;
 use Database;
 use Doctrine\DBAL\Connection;
+use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Exception\NotAllowedException;
 use LiveLMS\CoreBundle\Framework\Container;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
+use LiveLMS\CoreBundle\Service\MultilingualHtml;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\Tests\AbstractApiTest;
 use LiveLMS\Tests\LiveLMSTestTrait;
@@ -365,6 +368,50 @@ class ApiLibCharacterizationTest extends AbstractApiTest
     }
 
     // ---------------------------------------------------------------- course settings
+
+    public function testCourseSettingReaderSharesForcedReloadAndKeepsCourseIsolation(): void
+    {
+        $reader = self::getContainer()->get(CourseSettingReader::class);
+        $course = $this->getEntityManager()->find(Course::class, 1);
+        $this->conn()->executeStatement("INSERT INTO c_course_setting (c_id, variable, type, category, value, title) VALUES (1, 'lp28_check', 'checkbox', 'qa', 'yes', 'qa')");
+        self::assertSame('yes', api_get_course_setting('lp28_check', $course, true));
+        self::assertTrue($reader->enabled($course, 'lp28_check'));
+        self::assertSame(-1, $reader->get(2, 'lp28_check'));
+        $this->conn()->executeStatement("UPDATE c_course_setting SET value = '0' WHERE c_id = 1 AND variable = 'lp28_check'");
+        self::assertSame('yes', $reader->get(1, 'lp28_check'));
+        self::assertSame('0', api_get_course_setting('lp28_check', ['real_id' => 1], true));
+        self::assertFalse($reader->enabled($course, 'lp28_check'));
+    }
+
+    public function testCourseSettingReaderPreservesRecipientLists(): void
+    {
+        $name = 'email_alert_manager_on_new_quiz';
+        $this->conn()->executeStatement('DELETE FROM c_course_setting WHERE c_id = 1 AND variable = ?', [$name]);
+        $this->conn()->executeStatement("INSERT INTO c_course_setting (c_id, variable, type, category, value, title) VALUES (1, ?, 'text', 'qa', '3,9', 'qa')", [$name]);
+        self::assertSame(['3', '9'], api_get_course_setting($name, ['real_id' => 1], true));
+    }
+
+    public function testMultilingualHtmlHonoursEditorSwitchAndUserLocale(): void
+    {
+        $html = '<span lang="fr">Autre</span><span lang="en">English</span>';
+        $this->loginAs(1);
+        $service = self::getContainer()->get(MultilingualHtml::class);
+        $this->setSetting('editor.translate_html', 'false');
+        self::assertSame($html, $service->forCurrentUser($html));
+        $this->setSetting('editor.translate_html', 'true');
+        self::assertSame('English', $service->forCurrentUser($html));
+        self::assertSame('English', api_get_filtered_multilingual_HTML_string($html, 'en'));
+    }
+
+    public function testMultilingualHtmlPreservesEditorLanguagePriorityAndFallback(): void
+    {
+        $select = MultilingualHtml::select(...);
+        self::assertSame('سلام جهان', $select('<span lang="fa-IR">منطقه</span><span lang="fa">سلام</span><span lang="FA"> جهان</span>', 'fa_IR'));
+        self::assertSame('<b>متن</b>', $select('<div class="mce-translatehtml" lang="fa-ir"><b>متن</b></div>', 'fa_IR'));
+        self::assertSame('un', $select('<span lang="fr">un</span><span lang="de">zwei</span>', 'fa_IR'));
+        self::assertSame('<div lang="en">keep</div>', $select('<div lang="en">keep</div>', 'fa_IR'));
+        self::assertSame('', $select('<span lang="fa"></span><span lang="en">x</span>', 'fa_IR'));
+    }
 
     public function testGetCourseSettingReadsTheCourseValueAndMinusOneForUnknownOnes(): void
     {

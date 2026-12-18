@@ -22,7 +22,9 @@ use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\ExerciseScoreVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
+use LiveLMS\CoreBundle\Service\MultilingualHtml;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CoreBundle\State\Gradebook\GradebookLinkResourceResolver;
 use LiveLMS\CourseBundle\Entity\CLpItem;
@@ -45,6 +47,8 @@ final readonly class ExerciseListProvider implements ProviderInterface
     private const LP_READ_ONLY_MESSAGE = 'This exercise has been included in a learning path, so it cannot be accessed by students directly from here. If you want to put the same exercise available through the exercises tool, please make a copy of the current exercise using the copy icon.';
 
     public function __construct(
+        private MultilingualHtml $multilingualHtml,
+        private CourseSettingReader $courseSettings,
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -487,7 +491,7 @@ final readonly class ExerciseListProvider implements ProviderInterface
             'disableNewAttempts' => $this->isSettingEnabled('exercise.exercises_disable_new_attempts'),
             'hideAttemptsTableOnStartPage' => $this->isSettingEnabled('exercise.quiz_hide_attempts_table_on_start_page'),
             'limitTeacherAccess' => $this->isSettingEnabled('exercise.limit_exercise_teacher_access'),
-            'exerciseGeneratorEnabled' => $this->isCourseSettingEnabled($course, 'exercise_generator'),
+            'exerciseGeneratorEnabled' => $this->courseSettings->enabled($course, 'exercise_generator'),
             'canCleanAllResults' => $this->canCleanResults(),
             'showPendingExerciseAttempts' => $this->isSettingEnabled('exercise.my_courses_show_pending_exercise_attempts'),
         ];
@@ -523,7 +527,7 @@ final readonly class ExerciseListProvider implements ProviderInterface
         return [
             'iid' => (int) $quiz->getIid(),
             'title' => $quiz->getTitle(),
-            'description' => api_get_filtered_multilingual_HTML_string((string) $quiz->getDescription()),
+            'description' => $this->multilingualHtml->forCurrentUser((string) $quiz->getDescription()),
             'categoryId' => null !== $category && null !== $category->getId() ? (int) $category->getId() : 0,
             'categoryTitle' => null !== $category ? $category->getTitle() : '',
             'visible' => $visible,
@@ -639,17 +643,6 @@ final readonly class ExerciseListProvider implements ProviderInterface
         }
 
         return $date->format(DateTimeInterface::ATOM);
-    }
-
-    private function isCourseSettingEnabled(Course $course, string $name): bool
-    {
-        if (!\function_exists('api_get_course_setting')) {
-            return false;
-        }
-
-        $value = api_get_course_setting($name, $course);
-
-        return \in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
     }
 
     private function isSettingEnabled(string $name): bool

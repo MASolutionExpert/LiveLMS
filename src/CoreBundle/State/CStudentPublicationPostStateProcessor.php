@@ -19,6 +19,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Event\AssignmentCreatedEvent;
 use LiveLMS\CoreBundle\Event\Events;
 use LiveLMS\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Service\Gradebook\GradebookLinkManager;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CoreBundle\State\CourseGroup\CourseGroupManager;
@@ -42,6 +43,7 @@ use Throwable;
 final class CStudentPublicationPostStateProcessor implements ProcessorInterface
 {
     public function __construct(
+        private readonly CourseSettingReader $courseSettings,
         private readonly ProcessorInterface $persistProcessor,
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
@@ -457,7 +459,7 @@ final class CStudentPublicationPostStateProcessor implements ProcessorInterface
         Course $course,
         ?Session $session
     ): void {
-        $sendEmailAlert = api_get_course_setting('email_alert_students_on_new_homework');
+        $sendEmailAlert = $this->courseSettings->get($course, 'email_alert_students_on_new_homework');
 
         switch ($sendEmailAlert) {
             case 1:

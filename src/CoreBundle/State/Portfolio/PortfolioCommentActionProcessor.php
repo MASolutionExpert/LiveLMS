@@ -20,6 +20,7 @@ use LiveLMS\CoreBundle\Event\PortfolioCommentScoredEvent;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -34,6 +35,7 @@ final readonly class PortfolioCommentActionProcessor implements ProcessorInterfa
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private EntityManagerInterface $entityManager,
         private ResourceLinkRepository $resourceLinkRepository,
         private Security $security,

@@ -23,6 +23,7 @@ use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\CsvFormulaEscaper;
 use LiveLMS\CoreBundle\Helpers\SpreadsheetFormulaEscaper;
+use LiveLMS\CoreBundle\Service\MultilingualHtml;
 use LiveLMS\CoreBundle\Service\Survey\SurveyPersonalityManager;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CGroup;
@@ -71,6 +72,7 @@ final readonly class SurveyReportingProvider implements ProviderInterface
     public const int MAX_CLASS_REPORT_SURVEYS = 50;
 
     public function __construct(
+        private MultilingualHtml $multilingualHtml,
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -1675,7 +1677,7 @@ final readonly class SurveyReportingProvider implements ProviderInterface
 
     private function cleanText(string $value): string
     {
-        $filtered = api_get_filtered_multilingual_HTML_string($value);
+        $filtered = $this->multilingualHtml->forCurrentUser($value);
         $decoded = html_entity_decode($filtered, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $withoutTags = strip_tags($decoded);
 

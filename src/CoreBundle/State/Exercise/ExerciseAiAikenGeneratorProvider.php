@@ -16,6 +16,7 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\ResourceFile;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\IsAllowedToEditHelper;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CDocument;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -30,6 +31,7 @@ use const PATHINFO_EXTENSION;
 final readonly class ExerciseAiAikenGeneratorProvider implements ProviderInterface
 {
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private CidReqHelper $cidReqHelper,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
@@ -56,7 +58,7 @@ final readonly class ExerciseAiAikenGeneratorProvider implements ProviderInterfa
         $course = $this->cidReqHelper->requireDoctrineCourseEntity();
         $textProviders = $this->getTextProviderOptions();
         $documentProviders = $this->getDocumentProviderOptions();
-        $courseGeneratorEnabled = $this->isCourseSettingEnabled($course, 'exercise_generator');
+        $courseGeneratorEnabled = $this->courseSettings->enabled($course, 'exercise_generator');
         $aiHelpersEnabled = $this->isSettingEnabled('ai_helpers.enable_ai_helpers');
 
         $response = new ExerciseAiAikenGenerator();
@@ -81,29 +83,9 @@ final readonly class ExerciseAiAikenGeneratorProvider implements ProviderInterfa
         return 'true' === $this->settingsManager->getSetting($settingName, true);
     }
 
-    private function isCourseSettingEnabled(Course $course, string $settingName): bool
-    {
-        if (!\function_exists('api_get_course_setting')) {
-            return false;
-        }
-
-        $value = api_get_course_setting($settingName, $course);
-
-        return \in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
-    }
-
     private function getCourseLanguage(Course $course): string
     {
-        if (!\function_exists('api_get_course_info_by_id')) {
-            return 'en';
-        }
-
-        $courseInfo = api_get_course_info_by_id((int) $course->getId());
-        if (!\is_array($courseInfo)) {
-            return 'en';
-        }
-
-        $language = trim((string) ($courseInfo['language'] ?? ''));
+        $language = trim($course->getCourseLanguage());
 
         return '' !== $language ? $language : 'en';
     }

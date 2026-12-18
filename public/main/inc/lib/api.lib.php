@@ -23,14 +23,13 @@ use LiveLMS\CoreBundle\Enums\ActionIcon;
 use LiveLMS\CoreBundle\Enums\ObjectIcon;
 use LiveLMS\CoreBundle\Exception\NotAllowedException;
 use LiveLMS\CoreBundle\Framework\Container;
-use LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Helpers\MailHelper;
 use LiveLMS\CoreBundle\Helpers\PermissionHelper;
 use LiveLMS\CoreBundle\Helpers\ThemeHelper;
 use LiveLMS\CourseBundle\Entity\CAnnouncement;
 use LiveLMS\CourseBundle\Entity\CAttendance;
 use LiveLMS\CourseBundle\Entity\CCalendarEvent;
-use LiveLMS\CourseBundle\Entity\CCourseSetting;
 use LiveLMS\CourseBundle\Entity\CDocument;
 use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CGroup;
@@ -1967,46 +1966,12 @@ function api_get_course_setting($settingName, $courseInfo = null, $force = false
         return -1;
     }
 
-    static $courseSettingInfo = [];
-
+    $reader = Container::$container->get(CourseSettingReader::class);
     if ($force) {
-        $courseSettingInfo = [];
+        $reader->reset();
     }
 
-    if (!isset($courseSettingInfo[$courseId])) {
-        $settingName = Database::escape_string($settingName);
-
-        $result = Container::getEntityManager()->createQueryBuilder()
-            ->select('s.variable AS variable', 's.value AS value')
-            ->from(CCourseSetting::class, 's')
-            ->where('s.cId = :courseId')
-            ->setParameter('courseId', (int) $courseId)
-            ->getQuery()
-            ->getArrayResult()
-        ;
-        if ([] !== $result) {
-            $courseSettingInfo[$courseId] = array_column($result, 'value', 'variable');
-
-            if (isset($courseSettingInfo[$courseId]['email_alert_manager_on_new_quiz'])) {
-                $value = $courseSettingInfo[$courseId]['email_alert_manager_on_new_quiz'];
-                if (!is_null($value)) {
-                    $result = explode(',', $value);
-                    $courseSettingInfo[$courseId]['email_alert_manager_on_new_quiz'] = $result;
-                }
-            }
-        }
-    }
-
-    $courseValue = $courseSettingInfo[$courseId][$settingName] ?? null;
-    $policyManager = Container::$container->get(CourseSettingPolicyManager::class);
-    $effective = $policyManager->effectiveValue($settingName, $courseValue, -1, $category);
-
-    if ('email_alert_manager_on_new_quiz' === $settingName && \is_string($effective)
-        && '-1' !== $effective && '' !== $effective) {
-        return explode(',', $effective);
-    }
-
-    return $effective;
+    return $reader->get((int) $courseId, (string) $settingName, $category);
 }
 
 function api_get_course_plugin_setting($plugin, $settingName, $courseInfo = [])

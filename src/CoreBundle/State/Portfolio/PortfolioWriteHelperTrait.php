@@ -391,22 +391,12 @@ trait PortfolioWriteHelperTrait
 
     private function isPortfolioCourseSettingEnabled(string $variable, Course $course): bool
     {
-        if (!\function_exists('api_get_course_setting') || !\function_exists('api_get_course_info')) {
-            return false;
-        }
-
-        return 1 === (int) api_get_course_setting(
-            $variable,
-            api_get_course_info($course->getCode()),
-        );
+        return 1 === (int) $this->courseSettings->get($course, $variable);
     }
 
     private function resolvePortfolioMaxScore(Course $course): float
     {
-        $courseInfo = \function_exists('api_get_course_info') ? api_get_course_info($course->getCode()) : [];
-        $maxScore = \function_exists('api_get_course_setting')
-            ? (float) api_get_course_setting('portfolio_max_score', $courseInfo)
-            : 0.0;
+        $maxScore = (float) $this->courseSettings->get($course, 'portfolio_max_score');
 
         return $maxScore > 0 ? $maxScore : 100.0;
     }

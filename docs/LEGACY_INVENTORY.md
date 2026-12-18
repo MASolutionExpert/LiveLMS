@@ -126,7 +126,7 @@ Bootstrap = global.inc.php, DB = Database::, ORM = Doctrine namespace reference,
 | Module | Files | PHP | Vue | JS/TS | Bootstrap | DB | ORM | Session | jQuery | CI / candidate tests | Review |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | (root) | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
-| CoreBundle | 2740 | 2512 | 0 | 0 | 3 | 19 | 1240 | 5 | 2 | 0 / 0 | Standard |
+| CoreBundle | 2742 | 2514 | 0 | 0 | 3 | 19 | 1241 | 5 | 2 | 0 / 0 | Standard |
 | CourseBundle | 413 | 391 | 0 | 0 | 0 | 7 | 179 | 0 | 0 | 0 / 0 | Standard |
 | LtiBundle | 27 | 26 | 0 | 0 | 0 | 0 | 10 | 1 | 0 | 0 / 0 | Standard |
 | PluginBundle | 6 | 6 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 / 0 | Standard |
@@ -136,7 +136,7 @@ Bootstrap = global.inc.php, DB = Database::, ORM = Doctrine namespace reference,
 | Module | Files | PHP | Vue | JS/TS | Bootstrap | DB | ORM | Session | jQuery | CI / candidate tests | Review |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | (root) | 5 | 0 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
-| components | 295 | 0 | 287 | 7 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
+| components | 296 | 0 | 288 | 7 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
 | composables | 54 | 0 | 0 | 54 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
 | config | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 / 9 | Standard |
 | constants | 8 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |
@@ -147,7 +147,7 @@ Bootstrap = global.inc.php, DB = Database::, ORM = Doctrine namespace reference,
 | pages | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 1 / 3 | Standard |
 | plugins | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 1 | 0 / 1 | Standard |
 | router | 56 | 0 | 0 | 56 | 0 | 0 | 0 | 0 | 0 | 0 / 1 | Standard |
-| services | 105 | 0 | 0 | 105 | 0 | 0 | 0 | 0 | 0 | 0 / 2 | Standard |
+| services | 107 | 0 | 0 | 107 | 0 | 0 | 0 | 0 | 0 | 0 / 2 | Standard |
 | store | 14 | 0 | 0 | 14 | 0 | 0 | 0 | 0 | 0 | 1 / 10 | Standard |
 | utils | 27 | 0 | 0 | 27 | 0 | 0 | 0 | 0 | 0 | 0 / 1 | Standard |
 | validators | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | Standard |

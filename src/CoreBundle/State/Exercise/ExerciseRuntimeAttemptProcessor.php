@@ -27,6 +27,7 @@ use LiveLMS\CoreBundle\Helpers\SessionVisibilityHelper;
 use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\TrackEExerciseRepository;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Service\Exercise\AttemptQuestionIds;
 use LiveLMS\CoreBundle\Service\Exercise\ExerciseNotificationManager;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
@@ -82,6 +83,7 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
     private const LEGACY_RUNTIME_REASON_UNSUPPORTED_QUESTION = 'This exercise contains a question type that requires a different test player.';
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private CidReqHelper $cidReqHelper,
         private StudentViewHelper $studentViewHelper,
         private RequestStack $requestStack,
@@ -943,11 +945,7 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
 
     private function getCourseSettingInt(Course $course, string $settingName): int
     {
-        if (!\function_exists('api_get_course_setting')) {
-            return 0;
-        }
-
-        return (int) api_get_course_setting($settingName, $course);
+        return (int) $this->courseSettings->get($course, $settingName);
     }
 
     private function isSettingEnabled(string $name): bool

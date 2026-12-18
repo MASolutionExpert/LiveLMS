@@ -24,6 +24,7 @@ use LiveLMS\CoreBundle\Repository\Node\PortfolioCommentRepository;
 use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
 use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use PortfolioNotifier;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -42,6 +43,7 @@ final readonly class PortfolioCommentFormProcessor implements ProcessorInterface
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
         private PortfolioRepository $portfolioRepository,

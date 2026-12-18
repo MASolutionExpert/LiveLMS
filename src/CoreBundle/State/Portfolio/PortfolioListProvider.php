@@ -31,6 +31,7 @@ use LiveLMS\CoreBundle\Repository\Node\PortfolioCommentRepository;
 use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
 use LiveLMS\CoreBundle\Repository\ResourceNodeRepository;
 use LiveLMS\CoreBundle\Repository\TagRepository;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -46,6 +47,7 @@ final readonly class PortfolioListProvider implements ProviderInterface
     use PortfolioAccessHelperTrait;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
         private PortfolioRepository $portfolioRepository,
@@ -787,10 +789,6 @@ final readonly class PortfolioListProvider implements ProviderInterface
 
     private function getCourseSettingInt(string $variable, Course $course): int
     {
-        if (!\function_exists('api_get_course_setting') || !\function_exists('api_get_course_info')) {
-            return 0;
-        }
-
-        return max(0, (int) api_get_course_setting($variable, api_get_course_info($course->getCode())));
+        return max(0, (int) $this->courseSettings->get($course, $variable));
     }
 }

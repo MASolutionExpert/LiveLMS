@@ -24,6 +24,7 @@ use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
 use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
 use LiveLMS\CoreBundle\Security\Upload\UploadFilenamePolicy;
+use LiveLMS\CoreBundle\Service\CourseSettingReader;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use MessageManager;
 use SessionManager;
@@ -43,6 +44,7 @@ final readonly class PortfolioFormProcessor implements ProcessorInterface
     use PortfolioWriteHelperTrait;
 
     public function __construct(
+        private CourseSettingReader $courseSettings,
         private RequestStack $requestStack,
         private EntityManagerInterface $entityManager,
         private PortfolioRepository $portfolioRepository,
@@ -255,8 +257,7 @@ final readonly class PortfolioFormProcessor implements ProcessorInterface
         ?Session $session,
     ): void {
         if (!$course instanceof Course
-            || !\function_exists('api_get_course_setting')
-            || 1 !== (int) api_get_course_setting('email_alert_teachers_new_post', api_get_course_info($course->getCode()))
+            || 1 !== (int) $this->courseSettings->get($course, 'email_alert_teachers_new_post')
             || !class_exists(MessageManager::class)
         ) {
             return;

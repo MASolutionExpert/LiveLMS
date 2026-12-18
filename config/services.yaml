@@ -126,6 +126,10 @@ services:
     LiveLMS\PluginBundle\CourseSettings\:
         resource: '../src/PluginBundle/CourseSettings/'
 
+    # The legacy course-setting function also resolves this reader by class.
+    LiveLMS\CoreBundle\Service\CourseSettingReader:
+        public: true
+
     # This Settings service is excluded from CoreBundle's automatic service scan.
     LiveLMS\CoreBundle\Settings\CourseSettingPolicyManager: ~
 
