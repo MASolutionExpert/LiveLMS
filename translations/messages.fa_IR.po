@@ -43196,3 +43196,9 @@ msgstr "۱۰ ثانیه به جلو"
 
 msgid "Retry"
 msgstr "تلاش دوباره"
+
+msgid "Join"
+msgstr "ورود"
+
+msgid "The instructor has not started the class yet."
+msgstr "مدرس هنوز کلاس را شروع نکرده است."

@@ -37,7 +37,7 @@ final readonly class PlugNmeetClient
             return null;
         }
         $origin = rtrim($this->origin, '/');
-        $body = json_encode([
+        $data = $this->request('getJoinToken', [
             'room_id' => $room,
             'user_info' => [
                 'user_id' => 'lms-'.$userId,
@@ -45,10 +45,65 @@ final readonly class PlugNmeetClient
                 'is_admin' => $moderator,
                 'user_metadata' => ['record_webcam' => false],
             ],
-        ], JSON_THROW_ON_ERROR);
+        ]);
+        $token = $data['token'] ?? null;
+        if (true !== ($data['status'] ?? false) || !\is_string($token) || '' === trim($token)) {
+            return null;
+        }
+
+        return $origin.'/?access_token='.rawurlencode($token);
+    }
+
+    public function active(string $room): ?bool
+    {
+        $result = $this->request('isRoomActive', ['room_id' => $room]);
+
+        return true === ($result['status'] ?? false) && \is_bool($result['is_active'] ?? null) ? $result['is_active'] : null;
+    }
+
+    public function start(string $room, string $title, int $minutes): bool
+    {
+        if ($minutes < 1) {
+            return false;
+        }
+        $result = $this->request('create', [
+            'room_id' => $room,
+            'metadata' => [
+                'room_title' => $title,
+                'room_features' => [
+                    'room_duration' => $minutes,
+                    'allow_webcams' => true,
+                    'mute_on_start' => true,
+                    'allow_screen_share' => true,
+                    'admin_only_webcams' => true,
+                    'allow_view_other_webcams' => true,
+                    'allow_view_other_users_list' => false,
+                    'allow_raise_hand' => true,
+                    'auto_gen_user_id' => false,
+                    'recording_features' => ['is_allow' => false, 'is_allow_cloud' => false, 'is_allow_local' => false],
+                    'chat_features' => ['is_allow' => true, 'is_allow_file_upload' => false],
+                    'shared_note_pad_features' => ['is_allow' => false],
+                    'whiteboard_features' => ['is_allow' => true],
+                    'external_media_player_features' => ['is_allow' => false],
+                    'waiting_room_features' => ['is_active' => false],
+                    'breakout_room_features' => ['is_allow' => false],
+                    'display_external_link_features' => ['is_allow' => false],
+                ],
+            ],
+        ]);
+
+        return true === ($result['status'] ?? false);
+    }
+
+    private function request(string $method, array $payload): ?array
+    {
+        if (!$this->configured()) {
+            return null;
+        }
+        $body = json_encode($payload, JSON_THROW_ON_ERROR);
 
         try {
-            $response = $this->http->request('POST', $origin.'/auth/room/getJoinToken', [
+            $response = $this->http->request('POST', rtrim($this->origin, '/').'/auth/room/'.$method, [
                 'headers' => [
                     'Content-Type' => 'application/json',
                     'API-KEY' => $this->key,
@@ -62,15 +117,10 @@ final readonly class PlugNmeetClient
             if (200 !== $response->getStatusCode()) {
                 return null;
             }
-            $data = $response->toArray();
+
+            return $response->toArray();
         } catch (ExceptionInterface) {
             return null;
         }
-        $token = $data['token'] ?? null;
-        if (true !== ($data['status'] ?? false) || !\is_string($token) || '' === trim($token)) {
-            return null;
-        }
-
-        return $origin.'/?access_token='.rawurlencode($token);
     }
 }

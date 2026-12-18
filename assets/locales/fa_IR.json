@@ -5136,7 +5136,7 @@
     "The meeting was created.": "The meeting was created.",
     "The meeting was scheduled.": "The meeting was scheduled.",
     "The meeting was updated.": "The meeting was updated.",
-    "Upcoming": "Upcoming",
+    "Upcoming": "\u067e\u06cc\u0634 \u0631\u0648",
     "Upcoming conferences": "Upcoming conferences",
     "You are not allowed to manage Microsoft Teams meetings in this context.": "You are not allowed to manage Microsoft Teams meetings in this context.",
     "{0} conference": "{0} conference",
@@ -5836,5 +5836,10 @@
     "Upgrade LiveLMS installation": "Upgrade LiveLMS installation",
     "The upgrade process will apply database migrations to your LiveLMS installation. Create and verify a full backup before proceeding.": "The upgrade process will apply database migrations to your LiveLMS installation. Create and verify a full backup before proceeding.",
     "LiveLMS uses PostgreSQL exclusively. Enter the connection details for the database that will store this installation. Do not use the PostgreSQL superuser as the application account.": "LiveLMS uses PostgreSQL exclusively. Enter the connection details for the database that will store this installation. Do not use the PostgreSQL superuser as the application account.",
-    "A dedicated PostgreSQL role for LiveLMS": "A dedicated PostgreSQL role for LiveLMS"
+    "A dedicated PostgreSQL role for LiveLMS": "A dedicated PostgreSQL role for LiveLMS",
+    "Online classes": "\u06a9\u0644\u0627\u0633\u200c\u0647\u0627\u06cc \u0622\u0646\u0644\u0627\u06cc\u0646",
+    "Schedule online class": "\u0632\u0645\u0627\u0646\u200c\u0628\u0646\u062f\u06cc \u06a9\u0644\u0627\u0633 \u0622\u0646\u0644\u0627\u06cc\u0646",
+    "Start time": "\u0632\u0645\u0627\u0646 \u0634\u0631\u0648\u0639",
+    "Join": "\u0648\u0631\u0648\u062f",
+    "Unable to load or save the class. Please try again.": "\u062f\u0631\u06cc\u0627\u0641\u062a \u06cc\u0627 \u0630\u062e\u06cc\u0631\u0647\u0654 \u06a9\u0644\u0627\u0633 \u0645\u0645\u06a9\u0646 \u0646\u0634\u062f. \u062f\u0648\u0628\u0627\u0631\u0647 \u062a\u0644\u0627\u0634 \u06a9\u0646\u06cc\u062f."
 }

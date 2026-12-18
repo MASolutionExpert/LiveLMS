@@ -8,9 +8,12 @@
 <body>
   <main>
     <h1 dir="auto">{{ title }}</h1>
+    {% if waiting|default(false) %}
+      <p role="status">{{ 'The instructor has not started the class yet.'|trans }}</p>
+    {% endif %}
     <form method="post">
       <input type="hidden" name="_token" value="{{ csrf_token(intent) }}">
-      <button type="submit">{{ 'Join'|trans }}</button>
+      <button type="submit">{{ waiting|default(false) ? 'Try again'|trans : 'Join'|trans }}</button>
     </form>
   </main>
 </body>

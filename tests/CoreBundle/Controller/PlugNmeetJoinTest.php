@@ -19,6 +19,63 @@ use const JSON_THROW_ON_ERROR;
 final class PlugNmeetJoinTest extends WebTestCase
 {
     use LiveLMSTestTrait;
+    public function testTeacherSchedulesAndStartsRoomWhileStudentCanOnlyJoin(): void
+    {
+        $client = self::createClient();
+        $client->disableReboot();
+        $em = $this->getEntityManager();
+        $teacher = $this->createUser('pnm_scheduler');
+        $learner = $this->createUser('pnm_attendee');
+        $course = $this->createCourse('pnm_schedule');
+        $course->addUserAsTeacher($teacher)->addUserAsStudent($learner);
+        $em->persist($course);
+        $em->flush();
+        $calls = [];
+        $http = new MockHttpClient(static function ($method, $url, $options) use (&$calls) {
+            $action = basename($url);
+            $calls[] = $action;
+            $data = json_decode($options['body'], true, 512, JSON_THROW_ON_ERROR);
+            self::assertStringStartsWith('lms-scheduled-', $data['room_id']);
+            if ('create' === $action) {
+                self::assertSame('آموزش', $data['metadata']['room_title']);
+                self::assertGreaterThan(0, $data['metadata']['room_features']['room_duration']);
+            }
+
+            return new MockResponse(json_encode(['status' => true, 'is_active' => \in_array('create', $calls, true), 'token' => 'join-test'], JSON_THROW_ON_ERROR));
+        });
+        self::getContainer()->set(PlugNmeetClient::class, new PlugNmeetClient($http, 'https://room.example.test', 'key', 'secret'));
+        $path = '/conference/plugnmeet/course/'.$course->getId().'/0';
+        $client->loginUser($teacher);
+        $client->request('GET', $path);
+        self::assertResponseIsSuccessful();
+        $token = json_decode($client->getResponse()->getContent(), true)['token'];
+        $payload = ['_token' => $token, 'start' => time() - 1, 'minutes' => 45, 'title' => 'آموزش'];
+        $client->request('POST', $path, ['minutes' => -1] + $payload);
+        self::assertResponseStatusCodeSame(400);
+        $client->request('POST', $path, $payload);
+        self::assertResponseIsSuccessful();
+        $items = json_decode($client->getResponse()->getContent(), true)['items'];
+        self::assertCount(1, $items);
+        self::assertSame([], $calls);
+        $join = $items[0]['join'];
+        $client->loginUser($learner);
+        $client->request('GET', $path);
+        self::assertNull(json_decode($client->getResponse()->getContent(), true)['token']);
+        $client->request('POST', $path, $payload);
+        self::assertResponseStatusCodeSame(403);
+        foreach ([[$learner, 409], [$teacher, 303], [$learner, 303]] as [$actor,$status]) {
+            $client->loginUser($actor);
+            $page = $client->request('GET', $join);
+            self::assertResponseIsSuccessful();
+            $client->request('POST', $join, ['_token' => $page->filter('input[name="_token"]')->attr('value')]);
+            self::assertResponseStatusCodeSame($status);
+            if (409 === $status) {
+                self::assertSelectorExists('p[role="status"]');
+                self::assertSelectorExists('form input[name="_token"]');
+            }
+        }
+        self::assertSame(['isRoomActive', 'isRoomActive', 'create', 'getJoinToken', 'isRoomActive', 'getJoinToken'], $calls);
+    }
 
     #[DataProvider('scenarios')]
     public function testJoin(string $case, int $code): void

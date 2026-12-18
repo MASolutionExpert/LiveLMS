@@ -84,6 +84,13 @@
         }}
       </p>
 
+      <CourseMeetings
+        v-if="securityStore.isAuthenticated"
+        :key="[course.id, session?.id, platformConfigStore.isStudentViewActive].join('-')"
+        :course-id="Number(course.id)"
+        :session-id="Number(session?.id || 0)"
+      />
+
       <LearnerCoachEntry
         v-if="
           securityStore.isAuthenticated &&
@@ -354,6 +361,7 @@ import {
   resolveIntroductionLayout,
 } from "../../utils/introductionPosition"
 import CourseThematicProgress from "../../components/course/CourseThematicProgress.vue"
+import CourseMeetings from "../../components/conference/CourseMeetings.vue"
 import LearnerCoachEntry from "../../components/studentSuccess/LearnerCoachEntry.vue"
 import PluginRegion from "../../components/layout/PluginRegion.vue"
 import { useStudentViewRefresh } from "../../composables/useStudentViewRefresh"
