@@ -91,7 +91,7 @@ class AccessUrlCoursesController extends AbstractController
         if (null !== $managedUrlIds) {
             $coursesQb
                 ->andWhere(
-                    'c.id IN (SELECT IDENTITY("scopeRel".course) FROM '.AccessUrlRelCourse::class.' "scopeRel" WHERE IDENTITY("scopeRel".url) IN (:scopeUrlIds))'
+                    'c.id IN (SELECT IDENTITY(scopeRel.course) FROM '.AccessUrlRelCourse::class.' scopeRel WHERE IDENTITY(scopeRel.url) IN (:scopeUrlIds))'
                 )
                 ->setParameter('scopeUrlIds', [] === $managedUrlIds ? [0] : $managedUrlIds)
             ;

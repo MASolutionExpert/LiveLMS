@@ -282,8 +282,8 @@ class AccessUrlListController extends AbstractController
         // setFirstResult()/setMaxResults() pagination below is applied at the SQL level.
         if (null !== $managedUrlIds) {
             $qb->andWhere(
-                'u.id IN (SELECT IDENTITY("scopeRel".user) FROM '.AccessUrlRelUser::class.' scopeRel '
-                .'WHERE "scopeRel".url IN (:managedUrlIds))'
+                'u.id IN (SELECT IDENTITY(scopeRel.user) FROM '.AccessUrlRelUser::class.' scopeRel '
+                .'WHERE scopeRel.url IN (:managedUrlIds))'
             )->setParameter('managedUrlIds', $managedUrlIds);
         }
 
@@ -418,8 +418,8 @@ class AccessUrlListController extends AbstractController
         // setFirstResult()/setMaxResults() pagination below is applied at the SQL level.
         if (null !== $managedUrlIds) {
             $qb->andWhere(
-                'c.id IN (SELECT IDENTITY("scopeRel".course) FROM '.AccessUrlRelCourse::class.' scopeRel '
-                .'WHERE "scopeRel".url IN (:managedUrlIds))'
+                'c.id IN (SELECT IDENTITY(scopeRel.course) FROM '.AccessUrlRelCourse::class.' scopeRel '
+                .'WHERE scopeRel.url IN (:managedUrlIds))'
             )->setParameter('managedUrlIds', $managedUrlIds);
         }
 

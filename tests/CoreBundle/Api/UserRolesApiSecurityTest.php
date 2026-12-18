@@ -89,22 +89,19 @@ final class UserRolesApiSecurityTest extends AbstractApiTest
 
     public function testSubtreeScopedGlobalAdminCannotGrantGlobalAdminRoleToAnotherUser(): void
     {
-        // AccessUrlHelper::getCurrent() returns the first access URL whenever
-        // PHP_SAPI is 'cli', which it always is under PHPUnit, so the test client
-        // cannot present itself as a child URL. A user scoped to a child URL is
-        // therefore rejected at login ("Account inactive for this URL") before the
-        // role guard under test can run. Covering this needs Playwright, where the
-        // host is real.
-        self::markTestSkipped('Multi-URL scoping cannot be exercised from PHPUnit: getCurrent() ignores the host under CLI.');
-
         $child = $this->createChildUrl();
         $subtreeAdmin = $this->createUserOnUrl('roles_sec_subtree_admin', $child, 'ROLE_GLOBAL_ADMIN');
         $target = $this->createUserOnUrl('roles_sec_subtree_target', $child, 'ROLE_ADMIN');
 
-        $token = $this->getUserTokenFromUser($subtreeAdmin);
+        $base = $child->getUrl();
+        $response = self::createClient()->request('POST', $base.'api/authentication_token', [
+            'json' => ['username' => $subtreeAdmin->getUsername(), 'password' => $subtreeAdmin->getUsername()],
+        ]);
+        $this->assertResponseIsSuccessful();
+        $token = $response->toArray()['token'];
         $this->createClientWithCredentials($token)->request(
             'PATCH',
-            '/api/users/'.$target->getId(),
+            $base.'api/users/'.$target->getId(),
             [
                 'headers' => ['content-type' => ['application/merge-patch+json']],
                 'json' => ['roles' => ['ROLE_ADMIN', 'ROLE_GLOBAL_ADMIN']],
@@ -112,6 +109,11 @@ final class UserRolesApiSecurityTest extends AbstractApiTest
         );
 
         $this->assertResponseStatusCodeSame(403);
+        $manager = $this->getEntityManager();
+        $manager->clear();
+        $stored = $manager->find(User::class, $target->getId());
+        self::assertInstanceOf(User::class, $stored);
+        self::assertFalse($stored->hasRole('ROLE_GLOBAL_ADMIN'));
     }
 
     public function testUnrestrictedGlobalAdminCanGrantGlobalAdminRole(): void

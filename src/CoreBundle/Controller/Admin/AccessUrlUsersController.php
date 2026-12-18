@@ -264,7 +264,7 @@ class AccessUrlUsersController extends AbstractController
         }
 
         $qb->andWhere(
-            'u.id IN (SELECT IDENTITY("scopeRel".user) FROM '.AccessUrlRelUser::class.' "scopeRel" WHERE IDENTITY("scopeRel".url) IN (:scopeUrlIds))'
+            'u.id IN (SELECT IDENTITY(scopeRel.user) FROM '.AccessUrlRelUser::class.' scopeRel WHERE IDENTITY(scopeRel.url) IN (:scopeUrlIds))'
         )->setParameter('scopeUrlIds', [] === $managedUrlIds ? [0] : $managedUrlIds);
     }
 

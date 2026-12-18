@@ -9,11 +9,14 @@ namespace LiveLMS\Tests\CoreBundle\Helpers;
 use LiveLMS\CoreBundle\Entity\AccessUrl;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Entity\UserAuthSource;
+use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
 use LiveLMS\CoreBundle\Repository\Node\AccessUrlRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * A global admin registered in a URL with no parent (the topmost URL of a tree) is
@@ -95,6 +98,22 @@ class AccessUrlScopeHelperTest extends KernelTestCase
         $grandchildAdmin = $this->createUserOnUrl('scopegrandchildadmin', $grandchild);
 
         return compact('root', 'child', 'grandchild', 'orphanRoot', 'rootAdmin', 'childAdmin', 'grandchildAdmin');
+    }
+
+    public function testMainRequestDeterminesPortalAndSubrequestsCannotChangeIt(): void
+    {
+        $tree = $this->buildTree();
+        $stack = new RequestStack();
+        $helper = new AccessUrlHelper(static::getContainer()->get(AccessUrlRepository::class), $stack);
+
+        self::assertSame($tree['root']->getId(), $helper->getCurrent()?->getId());
+        $stack->push(Request::create($tree['child']->getUrl()));
+        self::assertSame($tree['child']->getId(), $helper->getCurrent()?->getId());
+        $stack->push(Request::create($tree['orphanRoot']->getUrl()));
+        self::assertSame($tree['child']->getId(), $helper->getCurrent()?->getId());
+        $stack->pop();
+        $stack->pop();
+        self::assertSame($tree['root']->getId(), $helper->getCurrent()?->getId());
     }
 
     public function testRootAdminIsUnrestrictedAndManagesEverything(): void

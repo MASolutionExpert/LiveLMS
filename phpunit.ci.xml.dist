@@ -93,6 +93,9 @@
       <file>tests/CoreBundle/Security/IdentityTimingTest.php</file>
       <file>tests/CoreBundle/Api/SessionManagerApiPermissionsTest.php</file>
       <file>tests/CoreBundle/Api/UserRolesApiSecurityTest.php</file>
+      <file>tests/CoreBundle/Helpers/AccessUrlScopeHelperTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/AccessUrlScopeAssignTest.php</file>
+      <file>tests/CoreBundle/Controller/Admin/AccessUrlScopeFunctionalTest.php</file>
       <file>tests/CoreBundle/Legacy/AdminAccountEditPermissionTest.php</file>
       <file>tests/CoreBundle/Controller/CourseCreationRolePermissionTest.php</file>
       <file>tests/CoreBundle/Controller/CourseCreationRolePermissionAcceptanceTest.php</file>

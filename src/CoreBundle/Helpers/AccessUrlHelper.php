@@ -14,7 +14,6 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Throwable;
 
-use const PHP_SAPI;
 use const PHP_URL_HOST;
 
 readonly class AccessUrlHelper
@@ -60,18 +59,15 @@ readonly class AccessUrlHelper
         // Safe fallback (may be null during install)
         $accessUrl = $this->getFirstAccessUrl();
 
-        if ('cli' === PHP_SAPI) {
+        // A console command has no main request. HTTP kernels can also run under CLI.
+        $request = $this->requestStack->getMainRequest();
+        if (null === $request) {
             return $accessUrl;
         }
 
         // If multi-URL is enabled, try to match the current host.
         // All DB errors are caught to avoid breaking the install bootstrap.
         if ($this->isMultiple()) {
-            $request = $this->requestStack->getMainRequest();
-            if (null === $request) {
-                return $accessUrl;
-            }
-
             try {
                 $url = $request->getSchemeAndHttpHost().'/';
                 $matched = $this->accessUrlRepository->findOneBy(['url' => $url]);

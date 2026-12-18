@@ -19,6 +19,7 @@ Agreed sequence. Phase 1 baseline published at 4e10f02e2a. Phase 2.1 extracts lo
 5. Production readiness
    - 5.1 Isolated PostgreSQL and synthetic file recovery rehearsal. See [testing](TESTING.md#phase-5-isolated-recovery-rehearsal).
    - 5.2 [Fresh installation, login and enrollment](TESTING.md#phase-52-fresh-installation-and-enrollment).
+   - 5.3 [Portal and role boundaries](TESTING.md#phase-53-portal-and-role-boundaries).
 
 For each phase or subphase, confirm existing behavior, add characterization tests where needed, implement the smallest coherent change, test in isolation, report evidence and gaps, then announce readiness and wait for approval. Publish only with authorization. Leave the primary database untouched until first installation is authorized. Backup and restore rehearsal is deferred until functional testing is complete.
 

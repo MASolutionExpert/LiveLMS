@@ -138,6 +138,23 @@ class AccessUrlScopeAssignTest extends WebTestCase
         return [$client, $child, $root];
     }
 
+    public function testConsolidatedDirectoriesLimitRowsAndCountsToTheManagedBranch(): void
+    {
+        [$client, $child, $root] = $this->loginScopedAdmin();
+        $prefix = 'directory_'.uniqid();
+        $own = $this->createUserOnUrl($prefix.'_own', $child);
+        $this->createUserOnUrl($prefix.'_outside', $root);
+        $this->conn()->executeStatement('INSERT INTO access_url_rel_course (c_id, access_url_id) VALUES (1, ?)', [$child->getId()]);
+
+        foreach (['users?search='.$prefix => $own->getId(), 'courses' => 1] as $path => $expected) {
+            $client->request('GET', '/admin/urls-data/'.$path);
+            $this->assertResponseIsSuccessful();
+            $data = json_decode((string) $client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
+            self::assertSame(1, $data['totalItems']);
+            self::assertSame([$expected], array_column($data['items'], 'id'));
+        }
+    }
+
     public function testUsersAssignIgnoresAUserOfAnotherBranch(): void
     {
         [$client, $child, $root] = $this->loginScopedAdmin();

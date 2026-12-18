@@ -90,7 +90,7 @@ class AccessUrlUserGroupsController extends AbstractController
         if (null !== $managedUrlIds) {
             $groupsQb
                 ->andWhere(
-                    'g.id IN (SELECT IDENTITY("scopeRel"."userGroup") FROM '.AccessUrlRelUserGroup::class.' "scopeRel" WHERE IDENTITY("scopeRel".url) IN (:scopeUrlIds))'
+                    'g.id IN (SELECT IDENTITY(scopeRel.userGroup) FROM '.AccessUrlRelUserGroup::class.' scopeRel WHERE IDENTITY(scopeRel.url) IN (:scopeUrlIds))'
                 )
                 ->setParameter('scopeUrlIds', [] === $managedUrlIds ? [0] : $managedUrlIds)
             ;
