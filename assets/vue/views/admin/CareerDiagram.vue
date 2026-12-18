@@ -309,7 +309,7 @@ function position(item) {
             </div>
             <div class="min-h-0 flex-1 overflow-auto p-2 text-sm">
               <p class="whitespace-pre-wrap break-words">{{ node.notes }}</p>
-              <p class="text-right">[{{ node.id }}]</p>
+              <p class="text-end">[{{ node.id }}]</p>
               <template v-if="student && node.results?.length">
                 <details
                   v-for="result in node.results"

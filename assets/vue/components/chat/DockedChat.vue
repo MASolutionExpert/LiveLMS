@@ -3901,7 +3901,7 @@ onBeforeUnmount(() => {
 
 .chd-support-options :deep(.p-button) {
   justify-content: flex-start;
-  text-align: left;
+  text-align: start;
   white-space: normal;
 }
 

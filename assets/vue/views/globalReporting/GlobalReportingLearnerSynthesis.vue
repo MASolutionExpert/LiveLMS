@@ -145,9 +145,9 @@
       >
         {{ t("No results found") }}
       </p>
-      <div
+      <BaseTableRegion
         v-else
-        class="overflow-x-auto"
+        :label="t('Time report')"
       >
         <table
           class="w-full text-body-2 text-gray-90"
@@ -192,12 +192,13 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      </BaseTableRegion>
     </BaseDialog>
   </section>
 </template>
 
 <script setup>
+import BaseTableRegion from "../../components/basecomponents/BaseTableRegion.vue"
 import ProgressBar from "primevue/progressbar"
 import { computed, ref } from "vue"
 import { useI18n } from "vue-i18n"

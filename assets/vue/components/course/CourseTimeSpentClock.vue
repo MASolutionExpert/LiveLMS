@@ -5,7 +5,7 @@
     id="course-time-spent-clock"
     :aria-label="t('Time spent in the course')"
     :title="t('Time spent in the course')"
-    class="fixed bottom-16 left-4 z-[1050] flex items-center gap-2 rounded-full border border-gray-25 bg-white px-3 py-1 text-gray-90 shadow-md"
+    class="fixed bottom-16 start-4 z-[1050] flex items-center gap-2 rounded-full border border-gray-25 bg-white px-3 py-1 text-gray-90 shadow-md"
     role="timer"
   >
     <BaseIcon
@@ -13,6 +13,7 @@
       size="small"
     />
     <span
+      dir="ltr"
       class="font-mono text-body-2"
       v-text="formattedTime"
     />

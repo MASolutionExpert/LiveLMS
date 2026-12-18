@@ -329,7 +329,7 @@
           >
             <summary class="cursor-pointer break-words text-sm font-medium text-gray-90">
               {{ entry.subject }}
-              <span class="ml-2 text-xs font-normal text-gray-500">{{ formatDate(entry.sentAt) }} · {{ t('Recipients') }}: {{ entry.recipientCount }}</span>
+              <span class="ms-2 text-xs font-normal text-gray-500">{{ formatDate(entry.sentAt) }} · {{ t('Recipients') }}: {{ entry.recipientCount }}</span>
             </summary>
             <div class="mt-3 border-t border-gray-25 pt-3">
               <p class="mb-1 text-xs font-semibold text-gray-500">{{ t('E-mail message') }}</p>

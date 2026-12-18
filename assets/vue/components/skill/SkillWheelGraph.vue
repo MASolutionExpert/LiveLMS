@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
     <div class="pointer-events-none absolute inset-x-16 top-10 h-40 rounded-full bg-blue-20 opacity-35 blur-3xl" />
     <div class="pointer-events-none absolute inset-x-1/4 bottom-6 h-24 rounded-full bg-blue-20 opacity-20 blur-3xl" />
 
-    <div class="absolute left-4 top-4 z-20 max-w-[72%] md:left-6 md:top-6">
+    <div class="absolute start-4 top-4 z-20 max-w-[72%] md:start-6 md:top-6">
       <div class="rounded-xl border border-white/70 bg-white/92 px-2 py-1.5 shadow-sm backdrop-blur md:px-3 md:py-2">
         <div class="flex min-w-0 items-center gap-1.5">
           <div class="flex min-w-0 items-center gap-1 overflow-hidden">
@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
 
     <div
       v-if="visibleSkillCount"
-      class="pointer-events-none absolute right-4 top-4 z-20 rounded-full border border-white/70 bg-white/85 px-3 py-1.5 text-xs font-semibold text-gray-70 shadow-sm backdrop-blur md:right-6 md:top-6"
+      class="pointer-events-none absolute end-4 top-4 z-20 rounded-full border border-white/70 bg-white/85 px-3 py-1.5 text-xs font-semibold text-gray-70 shadow-sm backdrop-blur md:end-6 md:top-6"
     >
       {{ visibleSkillCount }} {{ t("Skills") }}
     </div>

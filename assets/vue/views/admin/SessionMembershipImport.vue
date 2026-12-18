@@ -155,7 +155,7 @@ watch([sessionId, () => props.hrm], load, { immediate: true })
     >
     <ul
       v-if="errors.length"
-      class="list-disc space-y-1 pl-6"
+      class="list-disc space-y-1 ps-6"
     >
       <li
         v-for="(item, index) in errors"

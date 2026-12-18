@@ -248,7 +248,7 @@
       <p class="mb-3 text-body-2">
         {{ t("Project documentation, source code, release information and support are maintained in the LiveLMS repository.") }}
       </p>
-      <ul class="list-disc pl-5 space-y-2">
+      <ul class="list-disc ps-5 space-y-2">
         <li><a href="https://github.com/MASolutionExpert/LiveLMS" target="_blank" rel="noopener noreferrer">{{ t("Source code") }}</a></li>
         <li><a href="https://github.com/MASolutionExpert/LiveLMS/tree/main/docs" target="_blank" rel="noopener noreferrer">{{ t("Documentation") }}</a></li>
         <li><a href="https://github.com/MASolutionExpert/LiveLMS/releases" target="_blank" rel="noopener noreferrer">{{ t("Releases") }}</a></li>
@@ -267,7 +267,6 @@ import BaseCard from "../../components/basecomponents/BaseCard.vue"
 
 import { useSecurityStore } from "../../store/securityStore"
 import { useIndexBlocks } from "../../composables/admin/indexBlocks"
-import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import baseService from "../../services/baseService"
 import BaseDialogConfirmCancel from "../../components/basecomponents/BaseDialogConfirmCancel.vue"
 import { useNotification } from "../../composables/notification"

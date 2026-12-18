@@ -234,7 +234,7 @@ onBeforeUnmount(() => {
     :data-focus-mode="focusMode ? 'true' : 'false'"
     :class="['relative', focusMode ? 'fixed inset-0 z-[60] bg-white p-2 md:p-3' : '']"
   >
-    <div class="absolute right-4 top-16 z-40 flex flex-col gap-2 md:right-6 md:top-20">
+    <div class="absolute end-4 top-16 z-40 flex flex-col gap-2 md:end-6 md:top-20">
       <BaseButton
         :aria-label="t('What skills are you looking for?')"
         :title="t('What skills are you looking for?')"
@@ -287,7 +287,7 @@ onBeforeUnmount(() => {
     <aside
       v-if="showSkillDetail && skillDetail"
       data-testid="skill-wheel-inspector"
-      class="absolute right-16 top-24 z-40 max-h-[calc(100%-7rem)] w-[min(24rem,calc(100%-5rem))] overflow-auto rounded-2xl border border-gray-20 bg-white/95 shadow-xl backdrop-blur md:right-20 md:top-24"
+      class="absolute end-16 top-24 z-40 max-h-[calc(100%-7rem)] w-[min(24rem,calc(100%-5rem))] overflow-auto rounded-2xl border border-gray-20 bg-white/95 shadow-xl backdrop-blur md:end-20 md:top-24"
     >
       <div
         class="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-gray-20 bg-white/95 p-4 backdrop-blur"

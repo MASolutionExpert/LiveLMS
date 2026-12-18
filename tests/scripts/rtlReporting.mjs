@@ -7,6 +7,10 @@ import config from "../../tailwind.config.js"
 import { parse } from "vue/compiler-sfc"
 
 const source = (path) => readFileSync("assets/vue/" + path, "utf8")
+const region = source("components/basecomponents/BaseTableRegion.vue")
+const regionTemplate = parse(region).descriptor.template.content
+const timer = source("components/course/CourseTimeSpentClock.vue")
+const timerTemplate = parse(timer).descriptor.template.content
 const report = source("views/globalReporting/GlobalReportingLearnerSynthesis.vue")
 const groups = source("views/globalReporting/GlobalReportingSectionView.vue")
 const sidebar = source("composables/sidebarMenu.js")
@@ -19,7 +23,7 @@ assert.ok(indent)
 const border = groups.match(/groupStartKeys\.has\(column.key\) \? '(border-s) /)?.[1]
 assert.ok(border)
 const css = await postcss([
-  tailwindcss({ ...config, content: [{ raw: report + groups + sidebar, extension: "html" }] }),
+  tailwindcss({ ...config, content: [{ raw: report + groups + sidebar + region + timer, extension: "html" }] }),
 ]).process("@tailwind base; @tailwind utilities;", { from: undefined })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 try {
@@ -28,17 +32,24 @@ try {
   await page.addStyleTag({ content: css.css })
   await page.addScriptTag({ path: "node_modules/vue/dist/vue.global.prod.js" })
   await page.evaluate(
-    ({ table, indent, border }) => {
+    ({ table, indent, border, timerTemplate, regionTemplate }) => {
       window.Vue.createApp({
+        components: {
+          BaseIcon: { template: "<i></i>" },
+          BaseTableRegion: { props: ["label"], template: regionTemplate },
+        },
         template:
-          '<div id="nav" class="' +
+          '<div id="nav" tabindex="-1" class="' +
           indent +
           " " +
           border +
-          '">دوره‌ها</div><div class="overflow-x-auto">' +
+          '">دوره‌ها</div><BaseTableRegion label="گزارش زمان">' +
           table +
-          "</div>",
+          "</BaseTableRegion>" +
+          timerTemplate,
         data: () => ({
+          enabled: true,
+          formattedTime: "01:02:03",
           connectionDays: [
             {
               date: "2026-01-03",
@@ -58,9 +69,9 @@ try {
         methods: { formatDuration: () => "01:02:03", t: (k) => k },
       }).mount("#app")
     },
-    { table, indent, border },
+    { table, indent, border, timerTemplate, regionTemplate },
   )
-  for (const width of [360, 1280]) {
+  for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 720 })
     for (const dir of ["rtl", "ltr"]) {
       const state = await page.evaluate((dir) => {
@@ -91,6 +102,36 @@ try {
         "01:02:03",
         true,
       ])
+      const timerState = await page.getByRole("timer").evaluate((el) => {
+        const rect = el.getBoundingClientRect()
+        return [
+          Math.round(rect.left),
+          Math.round(innerWidth - rect.right),
+          getComputedStyle(el.querySelector("span")).direction,
+        ]
+      })
+      assert.equal(timerState[rtl ? 1 : 0], 16)
+      assert.equal(timerState[2], "ltr")
+      const panel = page.getByRole("region", { name: "گزارش زمان" })
+      await page.locator("#nav").focus()
+      await page.keyboard.press("Tab")
+      assert.ok(
+        await panel.evaluate((el) => el === document.activeElement && getComputedStyle(el).overflowX === "auto"),
+      )
+      if (width <= 360) {
+        await panel.evaluate((el) => {
+          el.querySelector("table").style.minWidth = "700px"
+          el.scrollLeft = 0
+        })
+        await page.keyboard.press(rtl ? "ArrowLeft" : "ArrowRight")
+        await page.waitForFunction(() => Math.abs(document.querySelector('[role="region"]').scrollLeft) > 0)
+        assert.ok(
+          await panel.evaluate(
+            (el) => el.scrollWidth > el.clientWidth && document.documentElement.scrollWidth <= innerWidth,
+          ),
+        )
+        await panel.evaluate((el) => el.querySelector("table").style.removeProperty("min-width"))
+      }
       console.log(width, dir, "passed")
     }
   }

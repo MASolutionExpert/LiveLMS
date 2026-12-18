@@ -212,7 +212,7 @@ function moveFromGroup(user) {
 
 function moveAllToGroup() {
   if (isExtraFieldLoading.value || extraFieldError.value) return
-  // Only move currently visible (filtered) left-panel users
+  // Only move currently visible (filtered) users in the available list
   selectedIds.value = new Set([...selectedIds.value, ...usersNotInGroup.value.map((u) => u.id)])
 }
 

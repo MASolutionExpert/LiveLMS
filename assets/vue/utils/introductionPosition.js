@@ -11,7 +11,7 @@ export function normalizeIntroductionPosition(value) {
  * Left and right only apply at desktop widths; they stack as "above" on
  * smaller screens. When the course sequence column is shown, "right" falls
  * back to "above" so the introduction does not compete with the sequence
- * for the right-hand column.
+ * for the sequence column.
  */
 export function resolveIntroductionLayout(position, { showSequence = false, isDesktop = true } = {}) {
   const normalized = normalizeIntroductionPosition(position)

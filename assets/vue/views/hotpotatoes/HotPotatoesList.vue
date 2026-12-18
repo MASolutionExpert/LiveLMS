@@ -128,16 +128,20 @@
             @click="confirmDelete(activity)"
           />
         </div>
-        <div
+        <BaseTableRegion
           v-if="canManage && attemptsFor === activity.id"
-          class="w-full overflow-x-auto rounded border border-gray-20 p-3"
+          :label="t('Attempts')"
+          class="w-full rounded border border-gray-20 p-3"
         >
           <p class="mb-2 text-sm text-gray-60">
             Activity attempts and teacher-assessed scores (latest 100). Scores are not automatically sent to Gradebook.
           </p>
           <p v-if="attemptsLoading" class="text-sm">{{ t('Loading') }}...</p>
           <p v-else-if="!attemptRows.length" class="text-sm">{{ t('No results found') }}</p>
-          <table v-else class="w-full text-left text-sm">
+          <table
+            v-else
+            class="w-full text-start text-sm"
+          >
             <thead>
               <tr>
                 <th scope="col" class="p-2">{{ t('User') }} ID</th>
@@ -193,7 +197,7 @@
               </tr>
             </tbody>
           </table>
-        </div>
+        </BaseTableRegion>
         <form
           v-if="canManage && activity.editable && editingId === activity.id"
           class="mt-3 flex w-full items-center gap-2"
@@ -235,6 +239,7 @@
 </template>
 
 <script setup>
+import BaseTableRegion from "../../components/basecomponents/BaseTableRegion.vue"
 import { computed, onMounted, ref, watch } from "vue"
 import { useI18n } from "vue-i18n"
 import { useRoute } from "vue-router"

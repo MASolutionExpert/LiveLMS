@@ -1,0 +1,17 @@
+[
+  ["assets/vue/views/lp/LpRuntime.vue", "const aiHelperMenuPosition = ref({ left: 24, top: 24 })"],
+  ["assets/vue/views/lp/LpRuntime.vue", "left: 50%;"],
+  ["assets/vue/views/lp/LpRuntime.vue", "left: 50%;"],
+  ["assets/vue/components/admin/AdminBlockExtraContent.vue", "align=\"right\""],
+  ["assets/vue/components/basecomponents/BaseTinyEditor.vue", "return { top: 0, left: 0 }"],
+  [
+    "assets/vue/components/lp/LpCardItem.vue",
+    "class=\"absolute -top-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ring-2 ring-white\""
+  ],
+  ["assets/vue/components/lp/LpImpressRuntime.vue", "left: 50%;"],
+  [
+    "assets/vue/views/attendance/AttendanceSheetList.vue",
+    "style=\"top: 40px; left: 50%; transform: translateX(-50%)\""
+  ],
+  ["assets/vue/views/exercise/ExerciseQuestionEditorView.vue", "class=\"pointer-events-none absolute left-2 top-2\""]
+]
