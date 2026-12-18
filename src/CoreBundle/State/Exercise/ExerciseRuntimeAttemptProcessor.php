@@ -220,7 +220,9 @@ final readonly class ExerciseRuntimeAttemptProcessor implements ProcessorInterfa
         return $this->normalizeAttemptResponse($operation, $quiz, $course, $session, $request, $attempt, 'Attempt started');
     }
 
-    /** @param int[] $questionIds */
+    /**
+     * @param int[] $questionIds
+     */
     private function resumeOrCreate(
         Operation $operation,
         CQuiz $quiz,
