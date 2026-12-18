@@ -1,0 +1,28 @@
+{% extends '@LiveLMSCore/Learner/layout.html.twig' %}
+{% block content %}
+{% set token=csrf_token('approvals_' ~ portal) %}
+<h1>مدیریت ورود پیامکی</h1>
+{% if error %}<p role="alert">تغییری ثبت نشد. تنظیمات درگاه، شماره‌های ثبت‌شده، وضعیت حساب‌ها و تداخل شماره‌ها را بررسی کنید.</p>
+{% elseif app.request.query.get('saved') %}<p role="status">تغییرات ثبت شد.</p>{% endif %}
+{% if admin %}
+<section><h2>تنظیمات درگاه پیامک</h2>
+{% if not urls %}<p>ابتدا نشانی مجاز درگاه و کلید رمزنگاری را روی سرور تنظیم کنید.</p>{% endif %}
+<form method="post">
+<input type="hidden" name="_token" value="{{ token }}">
+<label>درگاه<select name="url" dir="ltr">{% for url in urls %}<option {{ url==config.url?'selected':'' }}>{{ url }}</option>{% endfor %}</select></label>
+<label>کلید دسترسی درگاه<input type="password" dir="ltr" name="secret" autocomplete="new-password"></label>
+<p>برای حفظ کلید درگاه فعلی این قسمت را خالی بگذارید.</p>
+<label>شناسه مدیر دوره برای مدیریت فهرست این سامانه (صفر برای لغو مجوز)<input type="number" dir="ltr" name="operator" value="{{ config.operator }}" min="0" required></label>
+<label><input name="enabled" type="checkbox" value="1" {{ config.enabled?'checked':'' }}> فعال‌سازی ورود پیامکی</label>
+<button name="action" value="settings">ذخیره تنظیمات</button></form></section>
+{% endif %}
+<section><h2>تأیید گروهی دانشجویان</h2>
+<form method="post"><input type="hidden" name="_token" value="{{ token }}">
+<label>هر سطر شامل شناسه عددی دانشجو و شماره موبایل ثبت‌شده با جداکنندهٔ کامای انگلیسی است. حداکثر ۵۰۰ سطر بدون عنوان وارد کنید.
+<textarea dir="ltr" rows="5" name="rows" required maxlength="32000" spellcheck="false"></textarea></label>
+<button name="action" value="approve">تأیید فهرست</button></form></section>
+<section><h2>شناسه‌های تأییدشده</h2><ul>
+{% for id in ids|slice(0,50) %}<li><form method="post"><input type="hidden" name="_token" value="{{ token }}"><input type="hidden" name="id" value="{{ id }}">{{ id }}<button name="action" value="revoke" aria-label="لغو تأیید {{ id }}">لغو تأیید</button></form></li>
+{% else %}<li>فهرست خالی است.</li>{% endfor %}
+</ul><nav>{% if page>0 %}<a href="?page={{ page-1 }}">قبلی</a>{% endif %}{% if ids|length>50 %}<a href="?page={{ page+1 }}">بعدی</a>{% endif %}</nav></section>
+{% endblock %}

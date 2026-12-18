@@ -8,7 +8,9 @@
 - Legacy online_logout closes the latest login unless impersonating. Course chat heartbeats retain the existing group or session scope. Logout removes the user's connections across their listed courses.
 - No migration, provisioning, new login channel or role grant is part of 2.2.
 
-## Approved learner OTP (design only)
+## Approved learner OTP
+
+See [phase 5.5](LEARNER_SMS.md) for the implemented subset, configuration and outstanding acceptance checks. The following criteria describe the target.
 
 1. An authorized operator imports normalized phone numbers scoped to the organization. Deduplicate within each batch and against existing approvals. Track actor, batch and stable learner ID. Require review for conflicting assignments. Keep course enrollment separate.
 2. Respond uniformly to requests. Apply limits per identity, source and organization before dispatch. Create a purpose-bound challenge only for approved active identities. Store a keyed verifier, short expiry, attempt budget and consumption state. Invalidate prior challenges on resend.

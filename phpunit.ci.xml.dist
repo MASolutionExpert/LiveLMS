@@ -22,6 +22,7 @@
       <file>tests/CoreBundle/Controller/TeamsConferenceJoinAccessTest.php</file>
       <file>tests/CoreBundle/Controller/PlugNmeetJoinTest.php</file>
       <file>tests/CoreBundle/Controller/PlugNmeetOperationsTest.php</file>
+      <file>tests/CoreBundle/Controller/LearnerAccessTest.php</file>
       <file>tests/CoreBundle/Service/Conference/PlugNmeetClientTest.php</file>
       <file>tests/CoreBundle/Controller/XApiStatementsVoidingTest.php</file>
       <file>tests/CoreBundle/EventSubscriber/BbbAnalyticsUploadValidationTest.php</file>

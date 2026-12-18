@@ -13,6 +13,7 @@ export const usePlatformConfig = defineStore("platformConfig", () => {
   const oauth2Providers = ref([])
   const ldapAuth = ref(null)
   const casAuth = ref(null)
+  const learnerSms = ref(false)
   const forcedLoginMethod = ref(null)
 
   function isValidConfiguration(data) {
@@ -75,6 +76,7 @@ export const usePlatformConfig = defineStore("platformConfig", () => {
       oauth2Providers.value = data.oauth2_providers
       ldapAuth.value = data.ldap_auth
       casAuth.value = data.cas_auth ?? null
+      learnerSms.value = data.learner_sms === true
       forcedLoginMethod.value = data.forced_login_method
     } catch (error) {
       // Keep the last successfully loaded configuration after a transient error.
@@ -111,6 +113,7 @@ export const usePlatformConfig = defineStore("platformConfig", () => {
     oauth2Providers,
     ldapAuth,
     casAuth,
+    learnerSms,
     forcedLoginMethod,
     setStudentViewEnabled,
   }

@@ -11,6 +11,14 @@
       {{ t("Sign in") }}
     </h2>
 
+    <a
+      v-if="platformConfigStore.learnerSms && !platformConfigStore.forcedLoginMethod"
+      href="/learner/sign-in"
+      class="mb-4 block text-primary underline"
+    >
+      {{ t("Student sign-in by SMS") }}
+    </a>
+
     <form
       v-if="[null, 'ldap'].includes(platformConfigStore.forcedLoginMethod)"
       class="login-section__form"
@@ -158,6 +166,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: "PlatformLogin" })
+
 import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import Button from "primevue/button"

@@ -238,6 +238,19 @@
     </BaseDialogConfirmCancel>
 
     <BaseCard
+      v-if="securityStore.hasRole('ROLE_GLOBAL_ADMIN') || securityStore.hasRole('ROLE_SESSION_MANAGER')"
+      class="admin-index__block-container"
+    >
+      <template #title>{{ t("Student sign-in by SMS") }}</template>
+      <a
+        href="/learner/approvals"
+        class="text-primary underline"
+      >
+        {{ t("Manage approved learners") }}
+      </a>
+    </BaseCard>
+
+    <BaseCard
       v-if="securityStore.hasRole('ROLE_GLOBAL_ADMIN')"
       class="admin-index__block-container"
     >

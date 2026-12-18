@@ -175,6 +175,7 @@ security:
 
             custom_authenticators:
                 - LiveLMS\CoreBundle\Security\Authenticator\LoginTokenAuthenticator
+                - LiveLMS\CoreBundle\Security\Authenticator\LearnerCodeAuthenticator
                 - LiveLMS\CoreBundle\Security\Authenticator\OAuth2\GenericAuthenticator
                 - LiveLMS\CoreBundle\Security\Authenticator\OAuth2\FacebookAuthenticator
                 - LiveLMS\CoreBundle\Security\Authenticator\OAuth2\KeycloakAuthenticator

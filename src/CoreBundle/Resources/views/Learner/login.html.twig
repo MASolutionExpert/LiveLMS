@@ -1,0 +1,15 @@
+{% extends '@LiveLMSCore/Learner/layout.html.twig' %}
+{% block content %}
+<section><h1>ورود دانشجو با پیامک</h1>
+{% if sent %}<p role="status">اگر شماره تأیید شده باشد، کد ورود ارسال می‌شود. اعتبار کد دو دقیقه است.</p>{% endif %}
+{% if retry %}<p role="alert">ورود انجام نشد. شماره و کد را بررسی کنید یا کد جدید بگیرید.</p>{% endif %}
+<form method="post" action="{{ path('learner_sign_in') }}">
+<input type="hidden" name="_token" value="{{ csrf_token('learner') }}">
+<label>شماره موبایل<input type="tel" dir="ltr" name="phone" autocomplete="tel" required maxlength="24"></label>
+{% if sent or retry %}
+<label>کد شش‌رقمی<input name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+<button formaction="{{ path('learner_verify') }}">ورود</button>
+<a href="{{ path('learner_sign_in') }}">درخواست کد جدید</a>
+{% else %}<button>دریافت کد</button>{% endif %}
+</form></section>
+{% endblock %}

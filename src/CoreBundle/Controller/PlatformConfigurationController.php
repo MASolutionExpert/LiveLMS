@@ -22,6 +22,7 @@ use LiveLMS\CoreBundle\Helpers\TicketProjectHelper;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Repository\Node\CourseRepository;
 use LiveLMS\CoreBundle\Security\Authenticator\Cas\CasConfiguration;
+use LiveLMS\CoreBundle\Security\Learner\LearnerAccess;
 use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
 use LiveLMS\CoreBundle\Service\Conference\TeamsPluginConfigurationInterface;
 use LiveLMS\CoreBundle\Service\Mcp\McpAccessPolicy;
@@ -58,6 +59,7 @@ class PlatformConfigurationController extends AbstractController
     public function list(
         SettingsManager $settingsManager,
         AuthenticationConfigHelper $authenticationConfigHelper,
+        LearnerAccess $learnerAccess,
         McpAccessPolicy $mcpAccessPolicy,
         UrlGeneratorInterface $urlGenerator,
         PluginHelper $pluginHelper,
@@ -121,6 +123,7 @@ class PlatformConfigurationController extends AbstractController
                 : null,
             'ldap_auth' => null,
             'forced_login_method' => $forcedLoginMethod,
+            'learner_sms' => $learnerAccess->available(),
         ];
 
         if ($requestSession->isStarted()) {
