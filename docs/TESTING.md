@@ -87,3 +87,9 @@ Retain the locked SDKs in [the compatibility catalog](PLUGIN_COMPATIBILITY.md) a
 Use the isolated PostgreSQL setup in CI. The plugin DDL child inherits the configured database base name and Doctrine adds the test suffix. H5P uses two seeded users, one course and transaction-local installation with real keys. Run the normal CI suite with `vendor/bin/phpunit -c phpunit.ci.xml.dist --no-coverage`. Run `node tests/scripts/rtlLti.mjs` with Playwright Chromium or CHROMIUM_PATH for a synthetic launch frame without contacting an external provider.
 
 Phase 5 starts with a restore rehearsal on isolated infrastructure, role-based Persian journeys, external classroom and grade-return acceptance with approved test credentials, concurrent room and quiz load checks, and release rollback verification. No primary installation or automatic plugin activation is included.
+
+### Phase 5 isolated recovery rehearsal
+
+Run `bash tests/scripts/rehearse-restore.sh` from the development checkout with PostgreSQL 18 tools, the test dependencies and an unprivileged OS account. The script starts a private socket-only cluster under a new restricted temporary directory. It verifies the effective Doctrine target, creates the schema and fixtures, archives the test database and a synthetic Persian document, checks SHA-256 digests and restores into a second database. It compares row digests and counts for public tables, sequence last values and document bytes, then checks Doctrine mapping. Exit cleanup stops the temporary cluster and removes its files.
+
+This proves a fixture round trip only. A deployment rehearsal still needs persistent upload and configuration recovery, service cutover, measured downtime at representative scale and authenticated journeys. Never point this script at an existing installation.
