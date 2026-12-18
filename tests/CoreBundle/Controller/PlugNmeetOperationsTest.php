@@ -12,6 +12,7 @@ use LiveLMS\CoreBundle\Service\Conference\PlugNmeetSettings;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 use const JSON_THROW_ON_ERROR;
 
@@ -26,6 +27,8 @@ final class PlugNmeetOperationsTest extends WebTestCase
         $path = sys_get_temp_dir().'/pnm-'.bin2hex(random_bytes(12)).'.enc';
         $settings = new PlugNmeetSettings($path, base64_encode(random_bytes(32)), 'https://room.example.test,https://second.example.test');
         self::getContainer()->set(PlugNmeetSettings::class, $settings);
+        $http = new MockHttpClient(new MockResponse('{"status":true,"is_active":false}'));
+        self::getContainer()->set(PlugNmeetClient::class, new PlugNmeetClient($http, 'https://room.example.test', 'fixture-key', bin2hex(random_bytes(32))));
         $client->loginUser($this->createUser('pnm_admin', role: 'ROLE_ADMIN'));
         $client->request('GET', '/conference/plugnmeet/settings');
         self::assertResponseStatusCodeSame(403);
@@ -39,6 +42,10 @@ final class PlugNmeetOperationsTest extends WebTestCase
             $client->request('POST', '/conference/plugnmeet/settings', $payload);
             self::assertResponseStatusCodeSame(403);
             $payload['_token'] = $page->filter('input[name="_token"]')->attr('value');
+            $client->request('POST', '/conference/plugnmeet/settings', ['action' => 'test', '_token' => $payload['_token']]);
+            self::assertResponseIsSuccessful();
+            self::assertSame(1, $http->getRequestsCount());
+            self::assertNull($settings->read());
             $client->request('POST', '/conference/plugnmeet/settings', $payload);
             self::assertResponseStatusCodeSame(303);
             self::assertSame($secret, $settings->read()['secret']);

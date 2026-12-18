@@ -95,14 +95,19 @@ final readonly class PlugNmeetClient
         return true === ($result['status'] ?? false) && \is_bool($result['is_active'] ?? null) ? $result['is_active'] : null;
     }
 
-    public function start(string $room, string $title, int $minutes): bool
+    public function start(string $room, string $title, int $minutes, string $portalUrl): bool
     {
         if ($minutes < 1) {
             return false;
         }
+        // Never derive an event destination from the request Host header.
+        $callback = [];
+        if (preg_match('~\Ahttps://[a-z0-9.-]+(?::[0-9]{1,5})?(?:/[\w./-]*)?\z~i', $portalUrl)) {
+            $callback['webhook_url'] = rtrim($portalUrl, '/').'/conference/plugnmeet/events';
+        }
         $result = $this->request('create', [
             'room_id' => $room,
-            'metadata' => [
+            'metadata' => $callback + [
                 'room_title' => $title,
                 'room_features' => [
                     'room_duration' => $minutes,

@@ -11,6 +11,20 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 
 final class PlugNmeetClientTest extends TestCase
 {
+    public function testCallbackOnlyUsesTheConfiguredHttpsPortal(): void
+    {
+        foreach (['https://school.example/lms/' => 'https://school.example/lms/conference/plugnmeet/events', 'http://localhost/' => null, 'https://a.example@b.example' => null] as $portal => $expected) {
+            $http = new MockHttpClient(static function ($method, $url, $options) use ($expected) {
+                $data = json_decode($options['body'], true);
+                self::assertSame($expected, $data['metadata']['webhook_url'] ?? null);
+
+                return new MockResponse('{"status":true}');
+            });
+            $provider = new PlugNmeetClient($http, 'https://example.test', 'key', 'secret');
+            self::assertTrue($provider->start('room', 'Lesson', 60, $portal));
+        }
+    }
+
     public function testInvalidConfigurationNeverSendsCredentials(): void
     {
         $http = new MockHttpClient();

@@ -14,7 +14,9 @@ An unrestricted global administrator can use /conference/plugnmeet/settings outs
 
 An assigned session manager can schedule and review attendance only within the assigned session and its courses. This assignment alone does not grant moderator access. Reports cover the previous 30 days and merge overlapping completed intervals per participant and meeting.
 
-Configure HTTPS POST /conference/plugnmeet/events on the provider. Validate the following contract against the deployed provider version before enabling. The receiver expects a signed HS256 JWT in Hash-Token or Authorization with issuer matching the API key, expiration and base64 SHA-256 of the raw body. Events participant_joined, participant_left and session_ended need a nonempty string id, createdAt in Unix seconds, room.room_id and room.sid. Participant events also need participant.identity (lms- followed by the user ID) and participant.sid. Replayed connections are deduplicated. End events close open intervals.
+After saving and enabling the integration, use Test saved connection on the plugNmeet card in Administration. This checks isRoomActive with a random probe ID without creating a room. It does not test the media path or callback delivery.
+
+For rooms created by LiveLMS, the server sends metadata.webhook_url using the stored HTTPS portal URL and /conference/plugnmeet/events. Ensure the provider can reach that URL and accepts room-level webhooks. For pre-provisioned rooms configure the HTTPS POST destination on the provider. A non-HTTPS portal does not supply an automatic callback. Validate the following contract against the deployed provider version before enabling. The receiver expects a signed HS256 JWT in Hash-Token or Authorization with issuer matching the API key, expiration and base64 SHA-256 of the raw body. Events participant_joined, participant_left and session_ended need a nonempty string id, createdAt in Unix seconds, room.room_id and room.sid. Participant events also need participant.identity (lms- followed by the user ID) and participant.sid. Replayed connections are deduplicated. End events close open intervals.
 
 Before rollout, use separate instructor and learner accounts in an authorized sandbox. Verify concurrent starts, browser audio/video, moderation, revocation on re-entry, reconnection, signed event delivery and report totals against the provider timeline. Keep the integration disabled until this passes.
 
@@ -27,3 +29,8 @@ A course teacher or instructor for the matching session can schedule from course
 The lms-scheduled- prefix is reserved for LMS-generated identifiers. For these rooms the admission POST checks [activity](https://www.plugnmeet.org/docs/api/room/is-active) and allows only the instructor to [start](https://www.plugnmeet.org/docs/api/room/create) an inactive room. Learners can retry from the waiting page. Recording and file uploads are disabled by default. Room duration rounds up to whole minutes. The LMS checks the exact end time for new admissions. It does not disconnect existing users. Concurrent starts, provider clock behavior, live media and reconnection still require sandbox tests.
 
 Run node tests/scripts/rtlMeetings.mjs with CHROMIUM_PATH set to the Playwright Chromium executable. It mounts the compiled component with simulated HTTP responses in English and Persian. The backend tests exercise real course membership and a simulated provider transport.
+
+
+## LTI alternative
+
+The IMS/LTI client plugin can register an [external plugNmeet tool](https://www.plugnmeet.org/docs/user-guide/lti) at /lti/v1. LtiProvider exposes LiveLMS content to another platform. Neither plugin is needed for the native API flow documented here. Do not mix separate LTI launches into attendance totals without a verified mapping of meeting and participant IDs.

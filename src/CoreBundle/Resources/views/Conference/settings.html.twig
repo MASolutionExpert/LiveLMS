@@ -5,6 +5,13 @@
 <body><main>
 <h1>plugNmeet</h1>
 <p>{{ enabled ? 'Configured'|trans : 'Disabled'|trans }}</p>
+{% if enabled %}
+<form method="post">
+<input type="hidden" name="_token" value="{{ csrf_token('plugnmeet_settings') }}">
+<button name="action" value="test">{{ 'Test saved connection'|trans }}</button>
+</form>
+{% endif %}
+{% if tested is not null %}<p role="status">{{ tested ? 'API connection successful'|trans : 'Could not verify API connection'|trans }}</p>{% endif %}
 {% if writable %}
 <form method="post" autocomplete="off">
 <input type="hidden" name="_token" value="{{ csrf_token('plugnmeet_settings') }}">

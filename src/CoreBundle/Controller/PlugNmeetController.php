@@ -81,7 +81,7 @@ final class PlugNmeetController extends BaseController
                 if ($seconds <= 0) {
                     throw $this->createNotFoundException();
                 }
-                if (!$active && !$provider->start($meeting->getRemoteId(), $meeting->getTitle(), (int) ceil($seconds / 60))) {
+                if (!$active && !$provider->start($meeting->getRemoteId(), $meeting->getTitle(), (int) ceil($seconds / 60), $portal->getUrl())) {
                     throw new ServiceUnavailableHttpException();
                 }
             }

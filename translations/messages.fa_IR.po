@@ -43217,3 +43217,12 @@ msgstr "اشتراک‌گذاری صفحه"
 
 msgid "Configure the encryption key and allowed servers first."
 msgstr "ابتدا کلید رمزنگاری و سرورهای مجاز را تنظیم کنید."
+
+msgid "Test saved connection"
+msgstr "آزمایش اتصال ذخیره‌شده"
+
+msgid "API connection successful"
+msgstr "اتصال به API برقرار شد"
+
+msgid "Could not verify API connection"
+msgstr "اتصال به API تأیید نشد"
