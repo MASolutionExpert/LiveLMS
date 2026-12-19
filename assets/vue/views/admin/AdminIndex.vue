@@ -14,14 +14,32 @@
     v-else
     class="admin-index"
   >
-    <a
+    <div
       v-if="securityStore.hasRole('ROLE_GLOBAL_ADMIN')"
-      class="col-span-full rounded-lg bg-primary p-4 text-white"
+      class="col-span-full flex flex-wrap gap-4"
       dir="rtl"
-      href="/academy"
     >
-      <strong>پنل آموزش</strong> · مدیریت اپراتورها، استادها، کاربران، دوره‌ها و جلسات آنلاین
-    </a>
+      <a
+        class="rounded-lg bg-primary p-4 text-white"
+        href="/academy"
+        >داشبورد مدیریت</a
+      >
+      <a
+        class="rounded-lg bg-primary p-4 text-white"
+        href="/admin/user-add"
+        >افزودن کاربر</a
+      >
+      <a
+        class="rounded-lg bg-primary p-4 text-white"
+        href="/admin/course-list"
+        >مدیریت دوره‌ها</a
+      >
+      <a
+        class="rounded-lg bg-primary p-4 text-white"
+        href="/admin/session-add"
+        >ساخت کنفرانس</a
+      >
+    </div>
     <!-- Main admin blocks -->
     <AdminBlock
       v-if="blockUsers"
@@ -49,20 +67,6 @@
       :title="t('Course management')"
       :bg-index="1"
       icon="courses"
-    />
-
-    <AdminBlock
-      v-if="blockSessions"
-      :id="blockSessions.id"
-      :section-route="{ name: 'AdminSessionsSection' }"
-      v-model:extra-content="blockSessions.extraContent"
-      :description="t('Create course packages for a certain time with training sessions')"
-      :editable="blockSessions.editable"
-      :items="blockSessions.items"
-      :search-url="blockSessions.searchUrl"
-      :title="t('Sessions management')"
-      :bg-index="2"
-      icon="sessions"
     />
 
     <AdminBlock
@@ -362,7 +366,6 @@ const { showErrorNotification, showSuccessNotification } = useNotification()
 const {
   blockUsers,
   blockCourses,
-  blockSessions,
   blockGradebook,
   blockSkills,
   blockPrivacy,

@@ -34,7 +34,7 @@ final readonly class AcademyPeople
         return $user->isActive() && !$user->hasExpiredAt(new DateTimeImmutable()) && $user->getPortals()->exists(static fn ($k, $link) => $link->getUrl()?->getId() === $portal->getId());
     }
 
-    public function make(array $data, AcademyProfile $role, User $actor, AccessUrl $portal, #[SensitiveParameter] string $password): User
+    public function make(array $data, ?AcademyProfile $role, User $actor, AccessUrl $portal, #[SensitiveParameter] string $password): User
     {
         [$login,$first,$last,$email,$phone] = $data;
         if (!preg_match('/^[a-zA-Z0-9][a-zA-Z0-9_.@-]{2,79}$/D', $login) || !filter_var($email, FILTER_VALIDATE_EMAIL) || \strlen($email) > 180 || !$first || !$last || mb_strlen($first) > 90 || mb_strlen($last) > 90 || preg_match('/[<>\x00-\x1f]/', $first.$last)) {
@@ -51,7 +51,7 @@ final readonly class AcademyPeople
         }
         $user = $this->users->createUser()->setUsername($login)->setFirstname($first)->setLastname($last)
             ->setEmail($email)->setPhone($phone ?: null)->setPlainPassword($password)->setActive(User::ACTIVE)
-            ->setStatus(5)->setRoles(['ROLE_STUDENT', $role->value])->setCreator($actor)->setCurrentUrl($portal)
+            ->setStatus($role ? 5 : 1)->setRoles($role ? ['ROLE_STUDENT', $role->value] : ['ROLE_GLOBAL_ADMIN', 'ROLE_ADMIN'])->setCreator($actor)->setCurrentUrl($portal)
             ->addAuthSourceByAuthentication(UserAuthSource::PLATFORM, $portal)
         ;
         $this->temporary->issue($user);

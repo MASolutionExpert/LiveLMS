@@ -22,6 +22,7 @@ use LiveLMS\CoreBundle\Repository\AssetRepository;
 use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
 use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
+use LiveLMS\CoreBundle\Security\AcademyProfile;
 use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorCredentials;
 use LiveLMS\CoreBundle\Security\TwoFactor\TwoFactorPolicy;
 use Psr\Log\LoggerInterface;
@@ -136,6 +137,7 @@ final class UserEditController extends AbstractController
             'adminsCanSetUsersPass' => $adminsCanSetUsersPass,
             'hideFields' => $hideFields,
             'authSources' => $this->buildAuthSources(),
+            'academyRole' => AcademyProfile::forUser($user)?->value ?? ($user->hasRole('ROLE_GLOBAL_ADMIN') ? 'ROLE_GLOBAL_ADMIN' : null),
             'roleOptions' => $this->buildRoleOptions(),
             'extraFields' => $this->buildExtraFieldDefinitions(),
             'extraValues' => $this->buildExtraFieldValues($userId),
@@ -224,7 +226,8 @@ final class UserEditController extends AbstractController
             return $this->json(['error' => $this->translator->trans('This login is already in use')], Response::HTTP_CONFLICT);
         }
 
-        $roles = array_values(array_unique(array_map(
+        $originalProfile = AcademyProfile::forUser($user);
+        $roles = $originalProfile ? ['ROLE_STUDENT'] : array_values(array_unique(array_map(
             'api_normalize_role_code',
             array_filter((array) $payload->all('roles'), static fn (mixed $role): bool => \is_scalar($role) && '' !== (string) $role)
         )));
@@ -448,7 +451,7 @@ final class UserEditController extends AbstractController
 
         $userEntity = $this->userRepository->find($userId);
         if ($userEntity instanceof User) {
-            $userEntity->setRoles($roles);
+            $userEntity->setRoles($originalProfile ? ['ROLE_STUDENT', $originalProfile->value] : $roles);
             $this->userRepository->updateUser($userEntity);
         }
 

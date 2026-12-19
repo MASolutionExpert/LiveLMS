@@ -93,6 +93,13 @@ class IndexBlocksController extends BaseController
             return $this->buildBlocks();
         });
 
+        if ($this->isGlobalAdmin) {
+            $json['sessions']['items'] = [
+                ['class' => 'item-session-list', 'url' => '/admin/session-list', 'label' => 'کنفرانس‌ها'],
+                ['class' => 'item-session-add', 'url' => '/admin/session-add', 'label' => 'ساخت کنفرانس'],
+            ];
+        }
+
         return $this->json($json);
     }
 

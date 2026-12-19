@@ -265,7 +265,7 @@ class SecurityController extends AbstractController
             flags: JSON_THROW_ON_ERROR,
         );
         // The client goes there: only the server reads the redirect settings.
-        if (AcademyProfile::forUser($user)) {
+        if (AcademyProfile::forUser($user) || $user->hasRole('ROLE_GLOBAL_ADMIN')) {
             $data['redirect'] = '/academy';
         }
         $data['afterLogin'] = $this->loginRedirectResolver->resolve($user);

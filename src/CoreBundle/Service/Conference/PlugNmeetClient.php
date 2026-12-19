@@ -72,11 +72,22 @@ final readonly class PlugNmeetClient
         if (!$this->configured() || '' === trim($room) || $userId < 1 || '' === trim($displayName)) {
             return null;
         }
+
+        return $this->issueJoinUrl($room, 'lms-'.$userId, $displayName, $moderator);
+    }
+
+    public function guestUrl(string $room, string $name): ?string
+    {
+        return $this->issueJoinUrl($room, 'guest-'.bin2hex(random_bytes(16)), $name, false);
+    }
+
+    private function issueJoinUrl(string $room, string $identity, string $displayName, bool $moderator): ?string
+    {
         $origin = rtrim($this->origin, '/');
         $data = $this->request('getJoinToken', [
             'room_id' => $room,
             'user_info' => [
-                'user_id' => 'lms-'.$userId,
+                'user_id' => $identity,
                 'name' => $displayName,
                 'is_admin' => $moderator,
                 'user_metadata' => ['record_webcam' => false],

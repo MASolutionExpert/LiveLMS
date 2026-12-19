@@ -35,7 +35,7 @@ final readonly class AcademyAccessSubscriber implements EventSubscriberInterface
         $request = $event->getRequest();
         $route = $request->attributes->get('_route');
         if (!$request->request->getBoolean('load_legacy') && \in_array($route, [
-            'academy_home', 'academy_course', 'academy_account', 'academy_create', 'academy_add', 'academy_video', 'academy_end',
+            'academy_home', 'academy_users', 'academy_courses', 'academy_new_course', 'academy_rooms', 'academy_new_room', 'academy_join', 'academy_guest', 'academy_course', 'academy_account', 'academy_create', 'academy_add', 'academy_video', 'academy_end',
             'plugnmeet_join', 'logout', 'login_json', 'login_2fa', 'account_two_factor_setup', 'account_two_factor_verify',
             'livelms_core_account_change_password', 'theme_asset', 'theme_logo', 'platform_config_list',
         ], true)) {

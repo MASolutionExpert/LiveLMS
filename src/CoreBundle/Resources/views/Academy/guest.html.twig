@@ -1,0 +1,4 @@
+<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>دعوت به کنفرانس</title>
+<style>body{background:#edf3f7;font:16px/2 Tahoma;color:#152f45;padding:1rem}main{max-width:28rem;margin:10vh auto;background:white;padding:2rem;border-radius:20px}input,button{box-sizing:border-box;font:inherit;width:100%;margin:1rem 0;padding:.5rem;border:1px solid #ccc;border-radius:8px}button{background:#09695e;color:white;cursor:pointer}</style>
+<main><small>دعوت به کنفرانس · LiveLMS</small><h2>{{ m.title }}</h2>{{ m.startAt|date('Y/m/d H:i','Asia/Tehran') }} به وقت تهران
+<p role="status">{{ notice }}</p><form method="post"><input type="hidden" name="_token" value="{{ csrf_token(intent) }}"><label>نام نمایشی<input name="name" required maxlength="60"></label><button>ورود به عنوان مهمان</button></form></main></html>

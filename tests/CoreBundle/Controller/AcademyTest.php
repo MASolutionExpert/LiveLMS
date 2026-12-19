@@ -6,6 +6,7 @@ namespace LiveLMS\Tests\CoreBundle\Controller;
 
 use DateTime;
 use DateTimeZone;
+use LiveLMS\CoreBundle\Entity\ConferenceActivity;
 use LiveLMS\CoreBundle\Entity\ConferenceMeeting;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Service\Conference\PlugNmeetClient;
@@ -30,7 +31,11 @@ final class AcademyTest extends WebTestCase
         $http = new MockHttpClient(static function ($method, $url, $options) use (&$calls) {
             $calls[] = basename($url);
             if ('getJoinToken' === basename($url)) {
-                self::assertSame(\count($calls) > 2, json_decode($options['body'], true, 512, JSON_THROW_ON_ERROR)['user_info']['is_admin']);
+                $info = json_decode($options['body'], true, 512, JSON_THROW_ON_ERROR)['user_info'];
+                self::assertSame(6 === \count($calls), $info['is_admin']);
+                if (2 === \count($calls)) {
+                    self::assertStringStartsWith('guest-', $info['user_id']);
+                }
             }
 
             return new MockResponse('{"status":true,"is_active":true,"token":"fixture"}');
@@ -49,7 +54,11 @@ final class AcademyTest extends WebTestCase
             $client->request('POST', '/academy/accounts', ['_token' => $token($html), 'role' => 'ROLE_LMS_'.$role, 'login' => $name, 'first' => 'نام', 'last' => 'نمونه', 'email' => $name.'@example.org', 'password' => $initial]);
         };
         $admin = $this->createUser('adm'.$suffix, role: 'ROLE_GLOBAL_ADMIN');
-        $create($home($admin), 'op'.$suffix, 'OPERATOR');
+        self::assertStringNotContainsString('دوره‌های من', $home($admin)->text());
+        $add = $client->request('GET', '/admin/user-add');
+        self::assertResponseIsSuccessful();
+        self::assertSame(['دانشجو', 'استاد', 'اپراتور', 'مدیر'], $add->filter('select[name="role"] option')->each(static fn ($node) => $node->text()));
+        $create($add, 'op'.$suffix, 'OPERATOR');
         self::assertResponseIsSuccessful();
         $em->clear();
         $op = $this->getUser('op'.$suffix);
@@ -72,7 +81,12 @@ final class AcademyTest extends WebTestCase
         self::assertResponseRedirects();
         $op = $this->getUser('op'.$suffix);
         self::assertFalse($op->mustChangePassword());
-        $html = $home($op);
+        $home($op);
+        foreach (['course-add', 'course-list', 'session-add', 'session-list', 'user-add'] as $page) {
+            $html = $client->request('GET', '/admin/'.$page);
+            self::assertResponseIsSuccessful();
+        }
+        self::assertCount(2, $html->filter('select[name="role"] option'));
         $client->request('GET', '/admin', [], [], ['HTTP_ACCEPT' => 'text/html']);
         self::assertResponseRedirects('/academy', 303);
         self::assertCount(0, $html->filter('option[value="ROLE_LMS_OPERATOR"]'));
@@ -118,6 +132,25 @@ final class AcademyTest extends WebTestCase
         $client->request('POST', '/academy/create', ['standalone' => '1', 'title' => 'همایش', 'members' => 'q'.$suffix] + $base);
         self::assertResponseStatusCodeSame(303);
         $room = $client->getResponse()->headers->get('Location');
+        $roomPage = $client->request('GET', $room);
+        self::assertResponseIsSuccessful();
+        $invitation = $roomPage->filter('input[type="url"]')->attr('value');
+        self::assertStringContainsString('/invite/', $invitation);
+        $client->request('GET', $invitation.'x');
+        self::assertResponseStatusCodeSame(404);
+        $client->getCookieJar()->clear();
+        $guest = $client->request('GET', $invitation);
+        self::assertResponseIsSuccessful();
+        $client->request('POST', $invitation, ['_token' => $token($guest), 'name' => 'نمونه', 'moderator' => true]);
+        self::assertResponseStatusCodeSame(303);
+        $client->loginUser($this->getUser('op'.$suffix));
+        $form = $client->request('GET', '/admin/session-add');
+        $client->request('POST', '/academy/create', ['_token' => $token($form), 'title' => 'میزبانی بدون استاد', 'standalone' => '1', 'engine' => 'bbb', 'start' => (new DateTime('+10 minutes', new DateTimeZone('Asia/Tehran')))->format('Y-m-d\TH:i'), 'minutes' => 30]);
+        self::assertResponseStatusCodeSame(303);
+        $bbb = $client->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('BigBlueButton', $bbb->text());
+        self::assertCount(1, $bbb->filter('input[type="url"]'));
         $student = $this->getUser('p'.$suffix);
         $student->clearTemporaryPassword();
         $em->flush();
@@ -136,11 +169,12 @@ final class AcademyTest extends WebTestCase
         $html = $client->request('GET', $path);
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('شرکت‌کنندگان', $html->text());
-        $join = '/conference/plugnmeet/join/'.$meeting->getId();
+        $join = '/academy/join/'.$meeting->getId();
         $client->request('POST', $join, ['_token' => $token($html)]);
         self::assertResponseStatusCodeSame(303);
         $client->request('POST', $end, ['_token' => $token($html)]);
         self::assertResponseStatusCodeSame(403);
+        $em->persist((new ConferenceActivity())->setMeeting($em->find(ConferenceMeeting::class, $meeting->getId()))->setParticipant($this->getUser('p'.$suffix))->setType('plugnmeet')->setInAt(new DateTime('@1710000000'))->setOutAt(new DateTime('@1710000900'))->setClose(true));
         $teacher = $this->getUser('teacher'.$suffix);
         $teacher->clearTemporaryPassword();
         $em->flush();
@@ -150,6 +184,7 @@ final class AcademyTest extends WebTestCase
         self::assertStringContainsString('یک', $html->text());
         $client->request('POST', $join, ['_token' => $token($html)]);
         self::assertResponseStatusCodeSame(303);
+        self::assertSame('15', $html->filter('tbody tr td')->last()->text());
         $csrf = $html->filter('form[action="'.$end.'"] input')->attr('value');
         $client->request('POST', $path.'/add', ['_token' => $csrf, 'members' => 'p'.$suffix]);
         self::assertResponseStatusCodeSame(403);
@@ -157,7 +192,7 @@ final class AcademyTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
         $client->request('POST', $end, ['_token' => $csrf]);
         self::assertResponseStatusCodeSame(303);
-        self::assertSame(['isRoomActive', 'getJoinToken', 'isRoomActive', 'getJoinToken', 'endRoom'], $calls);
+        self::assertSame(['isRoomActive', 'getJoinToken', 'isRoomActive', 'getJoinToken', 'isRoomActive', 'getJoinToken', 'endRoom'], $calls);
         $client->request('GET', '/conference/plugnmeet/join/'.$meeting->getId());
         self::assertResponseStatusCodeSame(404);
     }

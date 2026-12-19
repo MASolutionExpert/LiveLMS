@@ -465,7 +465,17 @@ export function useSidebarMenu() {
     return item
   }
 
+  const managesPlatform = computed(() => securityStore.hasRole("ROLE_GLOBAL_ADMIN"))
   const menuItemsBeforeMyCourse = computed(() => {
+    if (managesPlatform.value) {
+      return [
+        { key: "dashboard", label: "داشبورد مدیریت", icon: "mdi mdi-view-dashboard-outline", url: "/academy" },
+        { key: "users", label: "کاربران", icon: "mdi mdi-account-group-outline", route: { name: "AdminUsersSection" } },
+        { key: "courses", label: "مدیریت دوره‌ها", icon: "mdi mdi-school-outline", url: "/admin/course-list" },
+        { key: "conference", label: "کنفرانس‌ها", icon: "mdi mdi-video-outline", url: "/academy?tab=rooms" },
+        { key: "admin", label: "اداره", icon: "mdi mdi-cog-outline", route: { name: "AdminIndex" } },
+      ]
+    }
     const items = []
     items.push(createMenuItem("campus_homepage", "mdi-home", "Home", "Home"))
     return items.filter(Boolean)
@@ -494,6 +504,7 @@ export function useSidebarMenu() {
   })
 
   const menuItemMyCourse = computed(() => {
+    if (managesPlatform.value) return []
     const items = []
 
     if (securityStore.isAuthenticated && isMenuTabEnabled("my_courses")) {
@@ -555,6 +566,7 @@ export function useSidebarMenu() {
   })
 
   const menuItemsAfterMyCourse = computed(() => {
+    if (managesPlatform.value) return []
     const items = []
     if (securityStore.isAuthenticated && welfareAvailable.value && welfareCanInvestigate.value) {
       items.push({
@@ -850,6 +862,7 @@ export function useSidebarMenu() {
   })
 
   async function initialize() {
+    if (managesPlatform.value) return
     // In parallel: the plugin entries must not wait for the enrollment check, which can be slow.
     await Promise.all([enrolledStore.initialize(), loadExtraMenuFromWebserviceItems(), loadPluginMenuItems()])
   }

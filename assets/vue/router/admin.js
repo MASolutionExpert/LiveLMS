@@ -2,6 +2,13 @@ import courseCategoryRoutes from "./coursecategory"
 import { activeReportLabelKey } from "../utils/statisticsReports"
 import { useSecurityStore } from "../store/securityStore"
 
+// The same URLs serve full management pages on a direct request.
+function openManagementPage(to) {
+  if (!useSecurityStore().hasRole("ROLE_GLOBAL_ADMIN")) return true
+  window.location.assign(to.fullPath)
+  return false
+}
+
 // Fixed breadcrumb ancestors, shared by the pages that hang from a list page.
 // Labels are translation keys; the breadcrumb component translates them.
 const adminCrumb = { label: "Administration", route: { name: "AdminIndex" } }
@@ -367,6 +374,7 @@ export default {
     },
     {
       name: "AdminUserAdd",
+      beforeEnter: openManagementPage,
       path: "user-add",
       meta: {
         breadcrumbParents: sectionCrumbs("users"),
@@ -473,6 +481,7 @@ export default {
     },
     {
       name: "AdminCourseAdd",
+      beforeEnter: openManagementPage,
       path: "course-add",
       meta: {
         breadcrumbParents: [...sectionCrumbs("courses"), { label: "Course list", route: { name: "AdminCourseList" } }],
@@ -553,6 +562,7 @@ export default {
     },
     {
       name: "AdminCourseList",
+      beforeEnter: openManagementPage,
       path: "course-list",
       meta: {
         breadcrumbParents: sectionCrumbs("courses"),
@@ -625,6 +635,7 @@ export default {
     },
     {
       name: "AdminSessionAdd",
+      beforeEnter: openManagementPage,
       path: "session-add",
       meta: {
         breadcrumbParents: [
@@ -1179,6 +1190,7 @@ export default {
     },
     {
       name: "AdminSessionList",
+      beforeEnter: openManagementPage,
       path: "session-list",
       meta: {
         breadcrumbParents: sectionCrumbs("sessions"),
