@@ -131,7 +131,7 @@ final class LearnerAccess
     {
         $user = $this->em->find(User::class, $id);
         $url = $this->urls->getCurrent();
-        if (!$user || !$user->isActive() || 5 !== $user->getStatus() || !$user->isStudent() || array_diff($user->getRoles(), ['ROLE_USER', 'ROLE_STUDENT'])
+        if (!$user || !$user->isActive() || 5 !== $user->getStatus() || !$user->isStudent() || array_diff($user->getRoles(), ['ROLE_USER', 'ROLE_STUDENT', 'ROLE_LMS_LEARNER'])
             || !$user->getAuthSourceByAuthentication(UserAuthSource::PLATFORM, $url)
             || !$user->getPortals()->exists(static fn ($k, $link) => $link->getUrl()?->getId() === $url->getId())
             || $user->hasExpiredAt(new DateTimeImmutable()) || !$user->isAccountNonExpired() || !$user->isCredentialsNonExpired()

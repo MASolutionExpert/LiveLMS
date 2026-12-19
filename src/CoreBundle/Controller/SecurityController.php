@@ -22,6 +22,7 @@ use LiveLMS\CoreBundle\Repository\TrackELoginRecordRepository;
 use LiveLMS\CoreBundle\Repository\TrackELoginRepository;
 use LiveLMS\CoreBundle\Repository\TrackEOnlineRepository;
 use LiveLMS\CoreBundle\Repository\ValidationTokenRepository;
+use LiveLMS\CoreBundle\Security\AcademyProfile;
 use LiveLMS\CoreBundle\Security\Authenticator\Ldap\LdapAuthenticator;
 use LiveLMS\CoreBundle\Security\Authenticator\LoginTokenAuthenticator;
 use LiveLMS\CoreBundle\Security\Authenticator\OAuth2\AbstractAuthenticator as OAuth2Authenticator;
@@ -264,6 +265,9 @@ class SecurityController extends AbstractController
             flags: JSON_THROW_ON_ERROR,
         );
         // The client goes there: only the server reads the redirect settings.
+        if (AcademyProfile::forUser($user)) {
+            $data['redirect'] = '/academy';
+        }
         $data['afterLogin'] = $this->loginRedirectResolver->resolve($user);
 
         return $this->withRememberMeCookie(new JsonResponse($data), $request, $user, $rememberRequested);

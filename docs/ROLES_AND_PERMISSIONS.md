@@ -23,3 +23,17 @@ An operator is a product mapping to the existing session manager. No new databas
 The CI suite includes scoped session API access, global role management, legacy account editing, grant/revocation, creation requests, teacher and learner membership, course voting, legacy session administration, coach tracking, exercise lists and attendance records. Use isolated fixtures only. The existing subtree administrator test is skipped by PHPUnit because CLI does not resolve a real child host. Test that case in a browser before enabling multi-portal operation.
 
 The remaining workflows have separate acceptance criteria. Verify enrollment and course visibility in 2.4, grading and attempt ownership in 2.5, and operator reporting and audit history in 2.7. This change does not install a dedicated operator dashboard, enable OTP, or replace every legacy permission check.
+
+## Persian training panel
+
+Open /academy from the main administrator page. An unrestricted global administrator keeps the full interface. Only this administrator can create operators in the panel. Operators create instructors and learners and manage additions to their own courses and independent meetings. Instructors can read their assigned courses and rosters, enter as moderator and end a current class for everyone. Learners can view their enrolled content and enter as participants. New accounts carry a restricted platform profile alongside the existing student baseline. Course teacher status is granted only for the selected course. Existing accounts keep their previous permissions.
+
+Create the instructor first and enter their username when scheduling. Every instructor assigned to a course moderates all its sessions. An independent meeting uses a private registered-only course for its roster and can therefore appear in the full administrator's reports and count toward quotas. All meeting times use Asia/Tehran. Configure plugNmeet in the existing administrator settings before live use. Room operations are serialized on a single application host.
+
+The CSV format is UTF-8, comma-separated, up to 256 KiB and 100 participants per submission. Use just the username header for a list of existing students. For mixed lists leave all other columns empty on existing rows.
+
+    username,first,last,email,phone
+    existing_student,,,,
+    new_student,مینا,نمونه,student@example.org,
+
+Distribute the initial passwords privately. Generated passwords are shown once and must be replaced on first sign-in. Credentials expire according to the configured temporary password lifetime, with a 24-hour fallback. The portal must include the fa_IR language. Back up var/upload/academy_prod with the database. Keep it outside the document root and writable by the app. Video storage supports MP4 and WebM, subject to the PHP request and course quota limits.

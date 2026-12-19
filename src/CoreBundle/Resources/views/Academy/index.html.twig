@@ -1,0 +1,101 @@
+{% macro person(required) %}
+<div class="grid">
+{% for key,label in {login:'نام کاربری',first:'نام',last:'نام خانوادگی',email:'ایمیل',phone:'موبایل (اختیاری)'} %}
+<label>{{ label }}<input name="{{ key }}" type="{{ key=='email'?'email':'text' }}" dir="auto" {{ required and key!='phone'?'required':'' }}></label>
+{% endfor %}
+</div>
+{% endmacro %}
+{% macro editor(intent,room,course) %}
+<form action="{{ course?path('academy_add',{id:course.id}):path('academy_create') }}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="_token" value="{{ csrf_token(intent) }}">
+{% if not course %}
+<input type="hidden" name="standalone" value="{{ room?1:0 }}">
+<label>{{ room?'عنوان جلسه':'نام دوره' }}<input name="title" maxlength="150" required></label>
+{% endif %}
+{% if not room or not course %}
+<label>نام کاربری استاد {{ course?'جدید':'' }}<input dir="ltr" name="instructor" {{ room?'required':'' }}></label>
+{% if not room %}
+<fieldset><legend>فیلم‌های آموزشی</legend>
+<label>انتخاب حداکثر ۱۰ فیلم MP4 یا WebM<input name="videos[]" type="file" multiple accept="video/mp4,video/webm"></label>
+<label>عنوان دلخواه<input name="label" placeholder="پیش‌فرض، نام هر فایل است"></label>
+</fieldset>
+<fieldset><legend>جلسهٔ آنلاین اختیاری</legend>
+<label>عنوان جلسه<input name="topic" maxlength="150"></label>
+{% else %}<fieldset><legend>زمان جلسه</legend>{% endif %}
+<div class="grid">
+<label>شروع به وقت تهران<input type="datetime-local" name="start" dir="ltr" {{ room?'required':'' }}></label>
+<label>مدت به دقیقه<input name="minutes" type="number" value="60" min="1" max="1440"></label>
+</div></fieldset>
+{% endif %}
+<fieldset><legend>شرکت‌کنندگان</legend>
+<label>نام کاربری اعضای موجود، هر نفر در یک خط<textarea name="members" dir="ltr"></textarea></label>
+<details><summary>ساخت یک کاربر جدید</summary>{{ _self.person(false) }}</details>
+<label>افزودن گروهی با CSV<input type="file" name="csv" accept=".csv"></label>
+<p>تا ۱۰۰ نفر در هر نوبت. فایل UTF-8 با ستون‌های زیر و جداکنندهٔ ویرگول انگلیسی. برای حساب موجود فقط نام کاربری را پر کنید.</p>
+<code dir="ltr">username,first,last,email,phone</code>
+</fieldset>
+<button>{{ course?'ثبت موارد جدید':(room?'ساخت جلسه':'ساخت دوره') }}</button>
+</form>
+{% endmacro %}
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل آموزش | LiveLMS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#172d42;font:16px/1.9 Tahoma,Arial,sans-serif;overflow-wrap:anywhere}
+main,nav{max-width:980px;margin:auto;padding:16px}nav,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{background:#102e40;color:white}nav a{color:white}nav strong{margin-inline-end:auto}a{color:#08685f;text-decoration:none}a:hover{text-decoration:underline}
+section,.card{display:block;background:white;padding:clamp(16px,3vw,26px);border:1px solid #dfe7ed;border-radius:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.grid .card{margin:0}.grid>*{min-width:0}h1{font-size:1.55rem}h2,summary{font-size:1.1rem;font-weight:bold;margin:0}summary{cursor:pointer;color:#08685f}
+input,textarea,button,.btn{font:inherit;border:1px solid #bbcbd5;border-radius:9px;padding:7px 12px}
+input,textarea{width:100%;display:block;background:#fcfdff;min-width:0}label,fieldset,details details{display:block;margin:14px 0;min-width:0}
+fieldset{border:0;border-top:1px solid #dee6ec;padding:6px 0}legend{font-weight:bold;padding-inline-end:12px}
+button,.btn{background:#09695e;color:white;cursor:pointer;border:none}button:hover,.btn:hover{background:#064d46}
+.danger{background:#a52a38}p,small{color:#506477}video{width:100%;max-height:420px;background:#102e40;border-radius:10px}code{display:block;white-space:normal;unicode-bidi:isolate}hr{border:0;border-top:1px solid #e0e8ed}
+</style><body>
+<header><nav><strong>LiveLMS · پنل آموزش</strong><a href="/academy">خانه</a>{% if admin %}<a href="/admin">مدیریت سامانه</a>{% endif %}<a href="/logout">خروج</a></nav></header>
+<main>
+{% if error is defined %}<section role="alert">{{ error }}</section><a href="/academy">بازگشت به پنل</a>
+{% elseif academyMessage is defined %}
+<section><h2>{{ academyMessage }}</h2><code dir="ltr">{{ username|default('') }}</code>
+{% for name,password in credentials|default([]) %}<hr><div dir="ltr"><b>{{ name }}</b><code>{{ password }}</code></div>{% endfor %}
+</section><a class="btn" href="{{ target is defined?path('academy_course',{id:target}):'/academy' }}">ادامه</a>
+{% elseif meetings is defined %}
+{% set room=course.code starts with 'ROOM' %}
+<small>{{ room?'جلسهٔ مستقل':'دورهٔ آموزشی' }}</small><h1>{{ course.title }}</h1>
+{% for m in meetings %}
+<section><h2>{{ m.title }}</h2>
+<p>{{ m.startAt|date('Y/m/d · H:i','Asia/Tehran') }} تا {{ m.endAt|date('Y/m/d · H:i','Asia/Tehran') }} به وقت تهران</p>
+{% if not m.open or m.closedAt or date()>=m.endAt %}پایان‌یافته
+{% elseif not configured %}اتصال کلاس آنلاین هنوز تنظیم نشده است.
+{% elseif date()<m.startAt %}در انتظار شروع
+{% elseif not manager %}
+<div class="line"><form method="post" action="{{ path('plugnmeet_join',{id:m.id}) }}" target="_blank">
+<input type="hidden" name="_token" value="{{ csrf_token('plugnmeet_join_'~m.id) }}"><button>{{ teacher?'ورود به عنوان استاد':'شرکت در کلاس' }}</button></form>
+{% if teacher %}<details><summary>پایان کلاس</summary><form method="post" action="{{ path('academy_end',{id:m.id}) }}">
+<input type="hidden" name="_token" value="{{ csrf_token(intent) }}"><button class="danger">تأیید پایان برای همه</button></form></details>{% endif %}</div>
+{% else %}زمان برگزاری{% endif %}</section>
+{% endfor %}
+{% for video in videos %}<section><h2>{{ video.name }}</h2><video controls playsinline preload="none" src="{{ path('academy_video',{id:course.id,video:video.id}) }}"></video></section>{% endfor %}
+{% if not meetings and not videos %}<p>هنوز محتوایی برای این دوره ثبت نشده است.</p>{% endif %}
+{% if teacher or manager %}
+<section><h2>شرکت‌کنندگان</h2>{% for member in course.studentSubscriptions %}<div>{{ member.user.fullName }}</div>{% else %}<p>هنوز کسی ثبت‌نام نکرده است.</p>{% endfor %}</section>
+{% endif %}
+{% if manager %}<details class="card"><summary>{{ room?'افزودن شرکت‌کننده':'افزودن فیلم، جلسه، استاد یا کاربر' }}</summary>{{ _self.editor(intent,room,course) }}</details>{% endif %}
+{% else %}
+<h1>{{ actor.fullName }}</h1>
+<p>{{ admin?'مدیر کل':(manager?'اپراتور':(teacher?'استاد':'کاربر')) }}</p>
+{% if manager %}
+<details class="card"><summary>ساخت حساب</summary>
+<form method="post" action="{{ path('academy_account') }}"><input type="hidden" name="_token" value="{{ csrf_token(intent) }}">
+<label>نقش <select name="role"><option value="ROLE_LMS_LEARNER">کاربر</option><option value="ROLE_LMS_INSTRUCTOR">استاد</option>{% if admin %}<option value="ROLE_LMS_OPERATOR">اپراتور</option>{% endif %}</select></label>
+{{ _self.person(true) }}<label>رمز اولیه، حداقل ۱۲ نویسه (تغییر در اولین ورود)<input type="password" dir="ltr" name="password" minlength="12" autocomplete="new-password" required></label>
+<button>ساخت حساب</button></form></details>
+<details class="card"><summary>ساخت دوره</summary>{{ _self.editor(intent,false,null) }}</details>
+<details class="card"><summary>ساخت جلسهٔ مستقل</summary>{{ _self.editor(intent,true,null) }}</details>
+{% endif %}
+{% for label,items in {'دوره‌های من':courses,'جلسات مستقل':rooms} %}
+<h1>{{ label }}</h1><div class="grid">{% for item in items %}<a class="card" href="{{ path('academy_course',{id:item.id}) }}"><strong>{{ item.title }}</strong><br>مشاهده ←</a>{% else %}<small>موردی برای نمایش وجود ندارد.</small>{% endfor %}</div>
+{% endfor %}
+{% endif %}
+</main></body></html>

@@ -14,6 +14,14 @@
     v-else
     class="admin-index"
   >
+    <a
+      v-if="securityStore.hasRole('ROLE_GLOBAL_ADMIN')"
+      class="col-span-full rounded-lg bg-primary p-4 text-white"
+      dir="rtl"
+      href="/academy"
+    >
+      <strong>پنل آموزش</strong> · مدیریت اپراتورها، استادها، کاربران، دوره‌ها و جلسات آنلاین
+    </a>
     <!-- Main admin blocks -->
     <AdminBlock
       v-if="blockUsers"

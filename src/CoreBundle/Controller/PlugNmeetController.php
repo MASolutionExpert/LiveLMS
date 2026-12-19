@@ -16,6 +16,7 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
 use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
+use LiveLMS\CoreBundle\Security\AcademyProfile;
 use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
 use LiveLMS\CoreBundle\Security\CourseAccessResolver;
 use LiveLMS\CoreBundle\Security\SessionCourseRole;
@@ -37,6 +38,7 @@ final class PlugNmeetController extends BaseController
     {
         $user = $this->getUser();
         $portal = $urls->getCurrent();
+        $lock = $request->isMethod('POST') ? $provider->roomLock($id) : null;
         $meeting = $meetings->find($id);
         $course = $meeting?->getCourse();
         $now = new DateTimeImmutable();
@@ -54,6 +56,11 @@ final class PlugNmeetController extends BaseController
 
         $moderator = $this->moderator($user, $portal, $course, $meeting->getSession(), $access) && !$studentView->isActive();
 
+        $profile = AcademyProfile::forUser($user);
+        if ($profile && ($meeting->getSession() || $user->hasExpiredAt($now)
+            || $profile !== ($moderator ? AcademyProfile::Instructor : AcademyProfile::Learner))) {
+            throw $this->createAccessDeniedException();
+        }
         // Group-scoped rooms require a separate membership policy.
         if ($meeting->getGroup()) {
             throw $this->createAccessDeniedException();
