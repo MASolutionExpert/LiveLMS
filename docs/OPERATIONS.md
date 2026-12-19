@@ -85,3 +85,5 @@ GitHub CLI authentication is held in the server user's configuration and must ne
 ## Dependency update automation
 
 Dependabot checks GitHub Actions, Composer, and Yarn/npm dependencies weekly. Non-breaking updates are grouped and major updates are deliberately excluded from automatic PR creation. Some npm/Yarn package candidates were explicitly reported by GitHub Dependabot as quarantined (`YN0016: all versions satisfying the requested range are quarantined`). Those package names are temporarily excluded in `.github/dependabot.yml`; do not bypass GitHub's quarantine by changing registries or disabling integrity checks. Re-evaluate the exclusions when GitHub clears the quarantine, and use the normal immutable install, audit, CI, and production build gates before updating.
+
+See [managed installer HTTPS](INSTALLER_HTTPS.md) for the optional Caddy domain approval, proxy, verification and rollback process.

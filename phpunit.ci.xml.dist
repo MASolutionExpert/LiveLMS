@@ -176,6 +176,7 @@
       <file>tests/CoreBundle/Service/GlobalReportingExerciseLearningPathTitlesTest.php</file>
       <file>tests/CoreBundle/Session/DatabaseSessionHandlerFactoryTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerBehaviorTest.php</file>
+      <file>tests/CoreBundle/Installer/InstallerDomainTest.php</file>
       <file>tests/CoreBundle/Installer/InstallerGateTest.php</file>
       <file>tests/CoreBundle/Installer/MigrationHistoryRecorderTest.php</file>
       <file>tests/CoreBundle/EventSubscriber/InstallDbGuardSubscriberTest.php</file>

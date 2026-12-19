@@ -2,6 +2,12 @@
   <div class="install-step">
     <SectionHeader :title="t('Step 2 - Requirements')" />
 
+    <InstallerDomain
+      v-if="installerData.domainSetup"
+      :setup="installerData.domainSetup"
+      :locale="installerData.langIso"
+    />
+
     <p class="RequirementText mb-4">
       <strong v-text="t('Please read the following requirements thoroughly.')" />
     </p>
@@ -338,7 +344,13 @@
         </div>
         <div class="field">
           <BaseButton
-            :disabled="Boolean(installerData.stepData.installError || installerData.isUpdateAvailable)"
+            :disabled="
+              Boolean(
+                installerData.stepData.installError ||
+                installerData.isUpdateAvailable ||
+                (installerData.domainSetup && !installerData.domainSetup.ready),
+              )
+            "
             :label="t('New installation')"
             icon="next"
             is-submit
@@ -369,10 +381,13 @@ import { useI18n } from "vue-i18n"
 import { inject, ref, watch } from "vue"
 
 import Message from "primevue/message"
+import InstallerDomain from "./InstallerDomain.vue"
 import SectionHeader from "../layout/SectionHeader.vue"
 import BaseButton from "../basecomponents/BaseButton.vue"
 import BaseInputText from "../basecomponents/BaseInputText.vue"
 import BaseTag from "../basecomponents/BaseTag.vue"
+
+defineOptions({ name: "InstallerRequirements" })
 
 const { t } = useI18n()
 

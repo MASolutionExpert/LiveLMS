@@ -6,6 +6,7 @@ use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\LanguageHelper;
 use LiveLMS\CoreBundle\Helpers\ScimHelper;
 use LiveLMS\CoreBundle\Installer\InstallerDatabase;
+use LiveLMS\CoreBundle\Installer\InstallerDomain;
 use LiveLMS\CoreBundle\Installer\MigrationHistoryRecorder;
 use LiveLMS\CoreBundle\Installer\InstallerGate;
 use LiveLMS\CoreBundle\Installer\InstallerState;
@@ -117,6 +118,20 @@ if (null !== $pcreJitError) {
 
 require_once __DIR__.'/../../../vendor/autoload.php';
 
+$httpsDomain = InstallerDomain::state('ready', InstallerDomain::configuration());
+if ($httpsDomain) {
+    if (!InstallerDomain::proxied($_SERVER, $httpsDomain)) {
+        // Never forward an HTTP POST containing database or administrator credentials.
+        header('Location: https://'.$httpsDomain.'/main/install/index.php', true, 303);
+        exit;
+    }
+    $_SERVER['HTTPS'] = 'on';
+    $_SERVER['SERVER_PORT'] = '443';
+    ini_set('session.cookie_secure', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+}
+
 define('SYSTEM_INSTALLATION', 1);
 define('INSTALL_TYPE_UPDATE', 'update');
 define('FORM_FIELD_DISPLAY_LENGTH', 40);
@@ -201,6 +216,33 @@ if (isInstallerLocked()) {
     }
 
     echo '</div>';
+    exit;
+}
+
+if (InstallerState::FreshInstall === resolveInstallerState() && InstallerDomain::configuration()
+    && !$httpsDomain && !isset($_GET['activateDomain'])
+    && array_intersect(['step2_install', 'step2', 'step3', 'step4', 'step5', 'step6'], array_keys($_POST))) {
+    http_response_code(409);
+    exit('Enable HTTPS in step 2 before submitting installation settings.');
+}
+
+if (isset($_GET['activateDomain'])) {
+    header('Content-Type: application/json');
+    header('Cache-Control: no-store');
+    if ('POST' !== $_SERVER['REQUEST_METHOD'] || InstallerState::FreshInstall !== resolveInstallerState()
+        || !isset($_SESSION['domain_csrf']) || !hash_equals($_SESSION['domain_csrf'], $_SERVER['HTTP_X_DOMAIN_TOKEN'] ?? '')
+        || !is_string($_POST['domain'] ?? null)) {
+        http_response_code(403);
+        echo '{"status":"forbidden"}';
+        exit;
+    }
+    session_write_close();
+    try {
+        $result = InstallerDomain::activate($_POST['domain']);
+        echo json_encode(['status' => $result, 'domain' => 'ready' === $result ? InstallerDomain::normalize($_POST['domain']) : null]);
+    } catch (Throwable) {
+        echo '{"status":"unavailable"}';
+    }
     exit;
 }
 
@@ -490,6 +532,11 @@ if (!isset($_GET['running'])) {
     foreach ($_POST as $key => $val) {
         $GLOBALS[$key] = $val;
     }
+}
+
+$canonical = InstallerDomain::state('ready', InstallerDomain::configuration());
+if ($canonical && 'update' !== $installType) {
+    $urlForm = 'https://'.$canonical.'/';
 }
 
 // Only a PHP timezone identifier may reach the settings table.
@@ -964,6 +1011,11 @@ if ($isUpdateAvailable) {
     $installType = 'update';
 }
 $installerData = [
+    'domainSetup' => 2 === $current_step && InstallerState::FreshInstall === resolveInstallerState() && InstallerDomain::configuration() ? [
+        'token' => $_SESSION['domain_csrf'] ??= bin2hex(random_bytes(32)),
+        'ready' => InstallerDomain::state('ready', InstallerDomain::configuration()),
+        'ip' => InstallerDomain::configuration()['ip'],
+    ] : null,
     'poweredBy' => 'Powered by <a href="https://github.com/MASolutionExpert/LiveLMS" target="_blank" rel="noopener noreferrer">LiveLMS</a> &copy; '.date('Y'),
 
     'phpRequiredVersion' => REQUIRED_PHP_VERSION,
