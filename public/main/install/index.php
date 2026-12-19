@@ -6,6 +6,7 @@ use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\LanguageHelper;
 use LiveLMS\CoreBundle\Helpers\ScimHelper;
 use LiveLMS\CoreBundle\Installer\InstallerDatabase;
+use LiveLMS\CoreBundle\Installer\InstallerEnvironment;
 use LiveLMS\CoreBundle\Installer\InstallerDomain;
 use LiveLMS\CoreBundle\Installer\MigrationHistoryRecorder;
 use LiveLMS\CoreBundle\Installer\InstallerGate;
@@ -797,6 +798,12 @@ if (isset($_POST['step2'])) {
         error_log('------------------------------');
         error_log('LiveLMS PostgreSQL installation starts: ('.date('Y-m-d H:i:s').')');
 
+        $installLock = fopen(\dirname(__DIR__, 3).'/var/cache/.fresh-install.lock', 'c');
+        if (!$installLock || !flock($installLock, LOCK_EX | LOCK_NB)) {
+            http_response_code(409);
+            exit('Another installation is running or the installer lock is unavailable.');
+        }
+
         set_file_folder_permissions();
         $dbNameForm = preg_replace('/[^a-zA-Z0-9_]/', '', $dbNameForm);
         $detectedDbServerVersion = null;
@@ -826,11 +833,9 @@ if (isset($_POST['step2'])) {
             // rejected so a mistaken installer run cannot erase production data.
             $tables = $conn->createSchemaManager()->listTableNames();
             if ([] !== $tables) {
-                throw new \RuntimeException(sprintf(
-                    'The PostgreSQL database "%s" is not empty (%d tables found). Select an empty database or stop the installer; existing data will not be deleted.',
-                    $dbNameForm,
-                    count($tables),
-                ));
+                error_log('Fresh installation refused: target contains '.count($tables).' tables.');
+                http_response_code(409);
+                exit('The database already contains tables. No data was removed. Check for an interrupted installation before retrying.');
             }
 
             $citextError = InstallerDatabase::createCitextExtension($conn);
@@ -892,12 +897,22 @@ if (isset($_POST['step2'])) {
 
             error_log('Load kernel with PostgreSQL-only configuration');
             $installerAppEnv = (string) ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'prod');
-            $kernel = new Kernel($installerAppEnv, false);
-            $application = new Application($kernel);
+            try {
+                if ('prod' === $installerAppEnv) {
+                    (new InstallerEnvironment())->retireProductionCache(\dirname(__DIR__, 3));
+                }
+                $kernel = new Kernel($installerAppEnv, false);
+                $application = new Application($kernel);
+                // Compile the container before schema creation. Fixture services need the tables.
+                $command = $application->find('doctrine:schema:create');
+            } catch (\Throwable $error) {
+                error_log('Installer service initialization failed: '.get_class($error).' at '.$error->getFile().':'.$error->getLine());
+                http_response_code(500);
+                exit('Installation services could not start. Check the production cache and server log. No application tables were created.');
+            }
 
             error_log('Create PostgreSQL schema from Doctrine mappings');
             $input = new ArrayInput([]);
-            $command = $application->find('doctrine:schema:create');
             $result = $command->run($input, new ConsoleOutput());
 
             if (0 === $result) {

@@ -7,8 +7,10 @@ declare(strict_types=1);
 namespace LiveLMS\Tests\CoreBundle\Installer;
 
 use InvalidArgumentException;
+use LiveLMS\CoreBundle\Installer\InstallerEnvironment;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -108,6 +110,32 @@ final class InstallerBehaviorTest extends TestCase
             } catch (InvalidArgumentException) {
                 self::assertSame($before, file_get_contents($root.'.env'));
             }
+        } finally {
+            $fs->remove($root);
+        }
+    }
+
+    public function testFreshInstallQuarantinesOnlyTheProductionContainer(): void
+    {
+        $fs = new Filesystem();
+        $root = sys_get_temp_dir().'/livelms-cache-'.bin2hex(random_bytes(12));
+        $cache = $root.'/var/cache';
+        $environment = new InstallerEnvironment();
+
+        try {
+            $environment->retireProductionCache($root);
+            self::assertDirectoryDoesNotExist($root);
+            $fs->dumpFile($cache.'/prod/compiled.php', 'previous release');
+            $fs->dumpFile($cache.'/test/keep', 'untouched');
+            $environment->retireProductionCache($root);
+            self::assertDirectoryDoesNotExist($cache.'/prod');
+            self::assertSame('untouched', file_get_contents($cache.'/test/keep'));
+            $archive = glob($cache.'/.before-install-*/prod/compiled.php');
+            self::assertCount(1, $archive);
+            self::assertSame('previous release', file_get_contents($archive[0]));
+            $fs->symlink($cache.'/test', $cache.'/prod');
+            $this->expectException(RuntimeException::class);
+            $environment->retireProductionCache($root);
         } finally {
             $fs->remove($root);
         }

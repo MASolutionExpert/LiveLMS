@@ -31,6 +31,10 @@ test ! -s .env.local
 for path in config/jwt var/upload var/cache var/log /run/postgresql; do
     mount -t tmpfs -o size=350m tmpfs "$path"
 done
+# A previous release may have left a read-only compiled container behind.
+mkdir -p var/cache/prod
+echo "<?php throw new RuntimeException('Stale installer container loaded');" > var/cache/prod/LiveLMS_KernelProdContainer.php
+chmod 0555 var/cache/prod
 export HOME=$d TMPDIR=$d
 php -d memory_limit=1G -d max_execution_time=240 -d session.save_path="$d" -S 127.0.0.1:18523 -t public > "$d/web.log" 2>&1 &
 server=$!

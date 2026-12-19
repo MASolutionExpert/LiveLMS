@@ -62,6 +62,30 @@ final class InstallerEnvironment
         return $checks;
     }
 
+    /**
+     * A non-debug kernel trusts its generated container even across deployments.
+     * Retire only the standard production cache after checking the empty target.
+     */
+    public function retireProductionCache(string $root): void
+    {
+        $base = rtrim($root, '/').'/var/cache';
+        $cache = $base.'/prod';
+        if (is_link($cache) || (file_exists($cache) && !is_dir($cache))) {
+            throw new RuntimeException('Unexpected production cache path.');
+        }
+        if (!is_dir($cache)) {
+            return;
+        }
+
+        $archive = $base.'/.before-install-'.bin2hex(random_bytes(12));
+        if (!mkdir($archive, 0700) || !rename($cache, $archive.'/prod')) {
+            throw new RuntimeException('Cannot move the previous production cache.');
+        }
+        if (\function_exists('opcache_invalidate')) {
+            opcache_invalidate($cache.'/LiveLMS_KernelProdContainer.php', true);
+        }
+    }
+
     public function escapeValue(mixed $value): string
     {
         $value = (string) $value;
