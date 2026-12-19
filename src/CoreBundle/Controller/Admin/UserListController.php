@@ -46,10 +46,7 @@ class UserListController extends AbstractController
         'ROLE_QUESTION_MANAGER' => 'Question manager',
         'ROLE_ADMIN' => 'Administrator',
         'ROLE_PLATFORM_ADMIN' => 'Administrator',
-        'ROLE_GLOBAL_ADMIN' => 'مدیر',
-        'ROLE_LMS_OPERATOR' => 'اپراتور',
-        'ROLE_LMS_INSTRUCTOR' => 'استاد',
-        'ROLE_LMS_LEARNER' => 'دانشجو',
+        'ROLE_GLOBAL_ADMIN' => 'Global Administrator',
     ];
 
     public function __construct(
@@ -225,7 +222,7 @@ class UserListController extends AbstractController
                 'username' => $row['username'] ?? '',
                 'email' => $row['email'] ?? '',
                 'active' => $activeValue,
-                'roles' => $isUserAdmin ? ['ROLE_GLOBAL_ADMIN'] : (array_values(array_intersect($filteredRoles, ['ROLE_LMS_OPERATOR', 'ROLE_LMS_INSTRUCTOR', 'ROLE_LMS_LEARNER'])) ?: $filteredRoles),
+                'roles' => $filteredRoles,
                 'isAdmin' => $isUserAdmin,
                 'isAnonymous' => $isAnonymous,
                 'isStudent' => $isStudent,

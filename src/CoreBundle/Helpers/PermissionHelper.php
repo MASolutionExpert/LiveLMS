@@ -44,7 +44,6 @@ class PermissionHelper
         return match (true) {
             \in_array('ROLE_GLOBAL_ADMIN', $roles, true), \in_array('ROLE_ADMIN', $roles, true) => CourseCreationAccess::Administrator,
             \in_array('ROLE_TEACHER', $roles, true) => CourseCreationAccess::Teacher,
-            \in_array('ROLE_LMS_OPERATOR', $roles, true) => CourseCreationAccess::Operator,
             $this->hasPermissionForUser('course:create', $user) => CourseCreationAccess::Delegated,
             default => CourseCreationAccess::Denied,
         };

@@ -603,10 +603,14 @@ const roleLabelsMap = ref({})
 const loginAsToken = ref("")
 
 const roleOptions = {
-  ROLE_GLOBAL_ADMIN: "مدیر",
-  ROLE_LMS_OPERATOR: "اپراتور",
-  ROLE_LMS_INSTRUCTOR: "استاد",
-  ROLE_LMS_LEARNER: "دانشجو",
+  ROLE_STUDENT: "Learner",
+  ROLE_TEACHER: "Teacher",
+  ROLE_HR: "Human Resources Manager",
+  ROLE_SESSION_MANAGER: "Session administrator",
+  ROLE_STUDENT_BOSS: "Superior (n+1)",
+  ROLE_INVITEE: "Invitee",
+  ROLE_QUESTION_MANAGER: "Question manager",
+  ROLE_PLATFORM_ADMIN: "Administrator",
 }
 
 function formatRole(role) {

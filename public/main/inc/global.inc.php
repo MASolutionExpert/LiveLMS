@@ -7,7 +7,6 @@ declare(strict_types=1);
 use LiveLMS\CoreBundle\Component\LegacyCliBootstrapper;
 use LiveLMS\CoreBundle\Controller\ErrorController;
 use LiveLMS\CoreBundle\EventListener\ExceptionListener;
-use LiveLMS\CoreBundle\EventSubscriber\AcademyAccessSubscriber;
 use LiveLMS\CoreBundle\EventSubscriber\CourseToolAccessSubscriber;
 use LiveLMS\CoreBundle\EventSubscriber\TemporaryPasswordGuardSubscriber;
 use LiveLMS\CoreBundle\EventSubscriber\TwoFactorEnforcementSubscriber;
@@ -132,7 +131,7 @@ if ($isCli) {
     }
 
     // A direct legacy script must not continue after the temporary password guard blocked it.
-    if ($response->headers->has(AcademyAccessSubscriber::BLOCKED_HEADER) || $response->headers->has(TemporaryPasswordGuardSubscriber::BLOCKED_HEADER) || $response->headers->has(TwoFactorEnforcementSubscriber::BLOCKED_HEADER) || $response->headers->has(CourseToolAccessSubscriber::BLOCKED_HEADER)) {
+    if ($response->headers->has(TemporaryPasswordGuardSubscriber::BLOCKED_HEADER) || $response->headers->has(TwoFactorEnforcementSubscriber::BLOCKED_HEADER) || $response->headers->has(CourseToolAccessSubscriber::BLOCKED_HEADER)) {
         $response->send();
 
         exit;

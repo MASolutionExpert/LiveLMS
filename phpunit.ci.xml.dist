@@ -20,7 +20,6 @@
   <testsuites>
     <testsuite name="LiveLMS CI Regression">
       <file>tests/CoreBundle/Controller/TeamsConferenceJoinAccessTest.php</file>
-      <file>tests/CoreBundle/Controller/AcademyTest.php</file>
       <file>tests/CoreBundle/Controller/PlugNmeetJoinTest.php</file>
       <file>tests/CoreBundle/Controller/PlugNmeetOperationsTest.php</file>
       <file>tests/CoreBundle/Controller/LearnerAccessTest.php</file>

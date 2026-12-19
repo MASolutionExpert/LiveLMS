@@ -190,19 +190,7 @@
 
       <Fieldset :legend="t('Account')">
         <div class="flex flex-col gap-4">
-          <p v-if="data.academyRole">
-            نقش ·
-            {{
-              {
-                ROLE_GLOBAL_ADMIN: "مدیر",
-                ROLE_LMS_OPERATOR: "اپراتور",
-                ROLE_LMS_INSTRUCTOR: "استاد",
-                ROLE_LMS_LEARNER: "دانشجو",
-              }[data.academyRole]
-            }}
-          </p>
           <BaseMultiSelect
-            v-else
             v-model="form.roles"
             :label="t('Roles')"
             :options="data.roleOptions"

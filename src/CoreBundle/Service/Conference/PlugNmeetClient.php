@@ -7,13 +7,11 @@ namespace LiveLMS\CoreBundle\Service\Conference;
 use Exception;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
-use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 use const JSON_THROW_ON_ERROR;
-use const LOCK_EX;
 
 final readonly class PlugNmeetClient
 {
@@ -72,22 +70,11 @@ final readonly class PlugNmeetClient
         if (!$this->configured() || '' === trim($room) || $userId < 1 || '' === trim($displayName)) {
             return null;
         }
-
-        return $this->issueJoinUrl($room, 'lms-'.$userId, $displayName, $moderator);
-    }
-
-    public function guestUrl(string $room, string $name): ?string
-    {
-        return $this->issueJoinUrl($room, 'guest-'.bin2hex(random_bytes(16)), $name, false);
-    }
-
-    private function issueJoinUrl(string $room, string $identity, string $displayName, bool $moderator): ?string
-    {
         $origin = rtrim($this->origin, '/');
         $data = $this->request('getJoinToken', [
             'room_id' => $room,
             'user_info' => [
-                'user_id' => $identity,
+                'user_id' => 'lms-'.$userId,
                 'name' => $displayName,
                 'is_admin' => $moderator,
                 'user_metadata' => ['record_webcam' => false],
@@ -99,27 +86,6 @@ final readonly class PlugNmeetClient
         }
 
         return $origin.'/?access_token='.rawurlencode($token);
-    }
-
-    /**
-     * Serialize join and end on this host. The caller retains the handle until response.
-     */
-    public function roomLock(int $id)
-    {
-        $path = sys_get_temp_dir().'/livelms-room-'.hash('sha256', __DIR__).'-'.($id % 256);
-        $lock = fopen($path, 'c');
-        if (!$lock || !flock($lock, LOCK_EX)) {
-            throw new RuntimeException('Room busy');
-        }
-
-        return $lock;
-    }
-
-    public function end(string $room): bool
-    {
-        $result = $this->request('endRoom', ['room_id' => $room]);
-
-        return true === ($result['status'] ?? false);
     }
 
     public function active(string $room): ?bool

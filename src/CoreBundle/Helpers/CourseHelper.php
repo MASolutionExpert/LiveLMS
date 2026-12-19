@@ -309,7 +309,7 @@ class CourseHelper
                 )
             );
 
-            $addTeacher = $rawParams['add_user_as_teacher'] ?? true;
+            $addTeacher = $params['add_user_as_teacher'] ?? true;
             $user = $currentUser ?? $this->getFallbackAdminUser();
             if (!empty($params['user_id'])) {
                 $user = $this->userRepository->find((int) $params['user_id']);
@@ -1948,7 +1948,7 @@ class CourseHelper
 
         // A delegated role may create its own courses, not assign ownership to another user.
         if ($currentActor instanceof User
-            && \in_array($actorAccess, [CourseCreationAccess::Delegated, CourseCreationAccess::Operator], true)
+            && CourseCreationAccess::Delegated === $actorAccess
             && !empty($params['user_id'])
             && (int) $params['user_id'] !== $currentActor->getId()
         ) {

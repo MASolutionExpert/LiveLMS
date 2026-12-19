@@ -14,13 +14,12 @@ enum CourseCreationAccess
     case Administrator;
     case Teacher;
     case Delegated;
-    case Operator;
     case Denied;
 
     public function enabled(SettingsManager $settings): bool
     {
         return match ($this) {
-            self::Administrator, self::Operator => true,
+            self::Administrator => true,
             self::Denied => false,
             self::Teacher, self::Delegated => 'true' === $settings->getSetting('workflows.allow_users_to_create_courses', true),
         };
