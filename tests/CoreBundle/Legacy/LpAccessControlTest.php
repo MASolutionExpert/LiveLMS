@@ -208,6 +208,11 @@ final class LpAccessControlTest extends KernelTestCase
         return $code;
     }
 
+    public function testRetiredForumActionIsAbsent(): void
+    {
+        $this->assertStringNotContainsString('dissociate_forum', $this->source('public/main/lp/lp_controller.php'));
+    }
+
     /**
      * The source of one `case 'name':` block of lp_controller.php (up to the next case at the same indentation).
      */
@@ -477,7 +482,7 @@ final class LpAccessControlTest extends KernelTestCase
             'delete', 'delete_lp_category', 'move_up_category', 'move_down_category', 'toggle_category_visibility',
             'toggle_visible', 'toggle_category_publish', 'toggle_publish', 'move_lp_up', 'move_lp_down', 'auto_launch',
             'copy', 'toggle_seriousgame', 'switch_force_commit', 'switch_attempt_mode', 'switch_scorm_debug',
-            'switch_view_mode', 'set_previous_step_as_prerequisite', 'clear_prerequisites', 'dissociate_forum',
+            'switch_view_mode', 'set_previous_step_as_prerequisite', 'clear_prerequisites',
         ];
 
         return array_combine($names, array_map(static fn (string $n): array => [$n], $names));
