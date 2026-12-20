@@ -38,7 +38,6 @@ use LiveLMS\CoreBundle\Repository\Node\MessageAttachmentRepository;
 use LiveLMS\CoreBundle\Repository\Node\PersonalFileRepository;
 use LiveLMS\CoreBundle\Repository\Node\PortfolioCommentRepository;
 use LiveLMS\CoreBundle\Repository\Node\PortfolioRepository;
-use LiveLMS\CoreBundle\Repository\Node\SocialPostAttachmentRepository;
 use LiveLMS\CoreBundle\Repository\Node\TicketMessageAttachmentRepository;
 use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
 use LiveLMS\CoreBundle\Repository\Node\UserRepository;
@@ -50,7 +49,6 @@ use LiveLMS\CoreBundle\Repository\SequenceRepository;
 use LiveLMS\CoreBundle\Repository\SequenceResourceRepository;
 use LiveLMS\CoreBundle\Repository\SessionRepository;
 use LiveLMS\CoreBundle\Repository\SkillRepository;
-use LiveLMS\CoreBundle\Repository\SocialPostRepository;
 use LiveLMS\CoreBundle\Repository\SysAnnouncementRepository;
 use LiveLMS\CoreBundle\Repository\TagRepository;
 use LiveLMS\CoreBundle\Repository\TrackEDownloadsRepository;
@@ -318,11 +316,6 @@ class Container
     public static function getTicketMessageAttachmentRepository(): TicketMessageAttachmentRepository
     {
         return self::$container->get(TicketMessageAttachmentRepository::class);
-    }
-
-    public static function getSocialPostAttachmentRepository(): SocialPostAttachmentRepository
-    {
-        return self::$container->get(SocialPostAttachmentRepository::class);
     }
 
     public static function getCourseRepository(): CourseRepository
@@ -686,11 +679,6 @@ class Container
         /** @var EntityManager $em */
         $em = $doctrine->getManager();
         Database::setManager($em);
-    }
-
-    public static function getSocialPostRepository(): SocialPostRepository
-    {
-        return self::$container->get(SocialPostRepository::class);
     }
 
     public static function getTrackELoginRepository(): TrackELoginRepository

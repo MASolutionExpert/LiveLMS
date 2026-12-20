@@ -6,7 +6,6 @@ declare(strict_types=1);
 
 namespace LiveLMS\CoreBundle\Settings;
 
-use LiveLMS\CoreBundle\Form\Type\YesNoType;
 use Sylius\Bundle\SettingsBundle\Schema\AbstractSettingsBuilder;
 use Symfony\Component\Form\FormBuilderInterface;
 
@@ -17,13 +16,13 @@ class SocialSettingsSchema extends AbstractSettingsSchema
         $builder
             ->setDefaults(
                 [
-                    'allow_social_tool' => 'true',
+                    'allow_social_tool' => 'false',
                     'allow_students_to_create_groups_in_social' => 'false',
                     'social_enable_messages_feedback' => 'false',
                     'disable_dislike_option' => 'false',
                     'social_show_language_flag_in_profile' => 'false',
                     'social_make_teachers_friend_all' => 'false',
-                    'hide_social_groups_block' => 'false',
+                    'hide_social_groups_block' => 'true',
                 ]
             )
         ;
@@ -36,18 +35,5 @@ class SocialSettingsSchema extends AbstractSettingsSchema
         $this->setMultipleAllowedTypes($allowedTypes, $builder);
     }
 
-    public function buildForm(FormBuilderInterface $builder): void
-    {
-        $builder
-            ->add('allow_social_tool', YesNoType::class)
-            ->add('allow_students_to_create_groups_in_social', YesNoType::class)
-            ->add('social_enable_messages_feedback', YesNoType::class)
-            ->add('disable_dislike_option', YesNoType::class)
-            ->add('social_show_language_flag_in_profile', YesNoType::class)
-            ->add('social_make_teachers_friend_all', YesNoType::class)
-            ->add('hide_social_groups_block', YesNoType::class)
-        ;
-
-        $this->updateFormFieldsFromSettingsInfo($builder);
-    }
+    public function buildForm(FormBuilderInterface $builder): void {}
 }

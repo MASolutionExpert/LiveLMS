@@ -9,7 +9,6 @@ namespace LiveLMS\CoreBundle\State;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use Exception;
-use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Entity\Usergroup;
 use LiveLMS\CoreBundle\Repository\Node\IllustrationRepository;
 use LiveLMS\CoreBundle\Repository\Node\UsergroupRepository;
@@ -46,7 +45,7 @@ final class UsergroupStateProvider implements ProviderInterface
 
             $group = $this->usergroupRepository->findGroupById($groupId);
 
-            if (!$group) {
+            if (!$group || Usergroup::NORMAL_CLASS !== $group->getGroupType()) {
                 throw new NotFoundHttpException('Group not found.');
             }
 
@@ -73,45 +72,7 @@ final class UsergroupStateProvider implements ProviderInterface
             return $groups;
         }
 
-        switch ($operationName) {
-            case 'get_my_usergroups':
-                // "my" groups are always the current user's. Ignore any client-supplied
-                // userId so an authenticated user cannot disclose another user's group
-                // memberships (IDOR).
-                /** @var User|null $user */
-                $user = $this->security->getUser();
-                $userId = $user?->getId();
-                if (!$userId) {
-                    throw new Exception('User ID is required');
-                }
-                $groups = $this->usergroupRepository->getGroupsByUser($userId, 0);
-
-                break;
-
-            case 'get_newest_usergroups':
-                $groups = $this->usergroupRepository->getNewestGroups();
-
-                break;
-
-            case 'get_popular_usergroups':
-                $groups = $this->usergroupRepository->getPopularGroups();
-
-                break;
-
-            default:
-                $groups = [];
-
-                break;
-        }
-
-        if (\in_array($operationName, ['get_my_usergroups', 'get_newest_usergroups', 'get_popular_usergroups'])) {
-            /** @var Usergroup $group */
-            foreach ($groups as $group) {
-                $this->setGroupDetails($group);
-            }
-        }
-
-        return $groups;
+        return [];
     }
 
     public function supports(Operation $operation, array $uriVariables = [], array $context = []): bool

@@ -18,7 +18,6 @@ use LiveLMS\CoreBundle\Entity\SessionRelUser;
 use LiveLMS\CoreBundle\Entity\TrackEAccess;
 use LiveLMS\CoreBundle\Entity\TrackELastaccess;
 use LiveLMS\CoreBundle\Entity\User;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Enums\ActionIcon;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\LiveLMSHelper;
@@ -1352,49 +1351,6 @@ class Statistics
         }
 
         return $messages_sent;
-    }
-
-    /**
-     * Count the number of friends for each social network users.
-     *
-     * @throws Exception
-     */
-    public static function getFriends(): array
-    {
-        $accessUrlUtil = Container::getAccessUrlUtil();
-
-        $qb = Container::getEntityManager()->createQueryBuilder()
-            ->select(
-                'u.lastname AS lastname',
-                'u.firstname AS firstname',
-                'u.username AS username',
-                'COUNT(uf.friend) AS count_friend'
-            )
-            ->from(UserRelUser::class, 'uf')
-            ->innerJoin('uf.user', 'u')
-            ->where('u.active <> :softDeleted')
-            ->andWhere('uf.relationType <> :rrhh')
-            ->setParameter('softDeleted', USER_SOFT_DELETED)
-            ->setParameter('rrhh', UserRelUser::USER_RELATION_TYPE_RRHH)
-            ->groupBy('uf.user')
-            ->addGroupBy('u.id')
-            ->orderBy('COUNT(uf.friend)', 'DESC')
-        ;
-        if ($accessUrlUtil->isMultiple()) {
-            $accessUrl = $accessUrlUtil->getCurrent();
-            $qb
-                ->innerJoin(AccessUrlRelUser::class, 'url', 'WITH', 'url.user = uf.user')
-                ->andWhere('IDENTITY(url.url) = :urlId')
-                ->setParameter('urlId', (int) $accessUrl->getId())
-            ;
-        }
-        $list_friends = [];
-        foreach ($qb->getQuery()->getArrayResult() as $friends) {
-            $users = api_get_person_name($friends['firstname'], $friends['lastname']).'<br />('.$friends['username'].')';
-            $list_friends[$users] = $friends['count_friend'];
-        }
-
-        return $list_friends;
     }
 
     /**

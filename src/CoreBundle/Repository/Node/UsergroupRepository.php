@@ -287,8 +287,8 @@ class UsergroupRepository extends ResourceRepository
     public function searchGroups(string $searchTerm, int $limit = 50): array
     {
         $qb = $this->createQueryBuilder('g')
-            ->where('g.groupType = :socialClass')
-            ->setParameter('socialClass', Usergroup::SOCIAL_CLASS)
+            ->where('g.groupType = :normalClass')
+            ->setParameter('normalClass', Usergroup::NORMAL_CLASS)
             ->andWhere('LOWER(g.title) LIKE LOWER(:searchTerm)')
             ->setParameter('searchTerm', '%'.$searchTerm.'%')
             ->setMaxResults($limit)

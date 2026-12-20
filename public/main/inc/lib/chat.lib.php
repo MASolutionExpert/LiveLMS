@@ -2,7 +2,6 @@
 /* For licensing terms, see /license.txt */
 
 use LiveLMS\CoreBundle\Entity\Chat as ChatEntity;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
 use LiveLMSSession as Session;
@@ -409,11 +408,7 @@ class Chat extends Model
         $fromUserId = (int) $fromUserId;
         $to_user_id = (int) $to_user_id;
 
-        $relation = SocialManager::get_relation_between_contacts($fromUserId, $to_user_id);
-
-        if ($relation === UserRelUser::USER_RELATION_TYPE_FRIEND
-            || $relation === UserRelUser::USER_RELATION_TYPE_GOODFRIEND
-        ) {
+        if (Container::getUserRepository()->canContactEducationalUser($fromUserId, $to_user_id)) {
             $now = api_get_utc_datetime();
             $user_info = api_get_user_info($to_user_id, true);
 

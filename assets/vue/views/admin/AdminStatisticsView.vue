@@ -1239,7 +1239,6 @@ const modernReports = new Set([
   "quarterly_report",
   "messagesent",
   "messagereceived",
-  "friends",
   "session_by_date",
 ])
 
@@ -1278,7 +1277,6 @@ const legacyTitlelessReports = new Set([
   "user_session",
   "messagesent",
   "messagereceived",
-  "friends",
   "zombies",
   "duplicated_users",
 ])

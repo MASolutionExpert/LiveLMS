@@ -24,7 +24,6 @@ use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\SessionRelUser;
 use LiveLMS\CoreBundle\Entity\TrackEAccess;
 use LiveLMS\CoreBundle\Entity\User;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Repository\LanguageRepository;
 use LiveLMS\CoreBundle\Repository\ResourceLinkRepository;
@@ -48,7 +47,6 @@ final readonly class AdminStatisticsQueryService
         'courses_usage',
         'messagesent',
         'messagereceived',
-        'friends',
         'session_by_date',
     ];
 
@@ -110,7 +108,6 @@ final readonly class AdminStatisticsQueryService
             'courses_usage' => $this->getCoursesUsageReport($parameters),
             'messagesent' => $this->getMessagesReport(MessageRelUser::TYPE_SENDER),
             'messagereceived' => $this->getMessagesReport(MessageRelUser::TYPE_TO),
-            'friends' => $this->getFriendsReport(),
             'session_by_date' => $this->getSessionByDateReport($parameters),
             default => throw new NotFoundHttpException('Unknown statistics report.'),
         };
@@ -617,7 +614,7 @@ final readonly class AdminStatisticsQueryService
 
         $values = [];
         foreach ($queryBuilder->getQuery()->getArrayResult() as $row) {
-            $values[$this->formatLegacySocialUserLabel($row, true)] = (int) $row['total'];
+            $values[$this->formatMessageUserLabel($row, true)] = (int) $row['total'];
         }
 
         $sent = MessageRelUser::TYPE_SENDER === $receiverType;
@@ -631,58 +628,6 @@ final readonly class AdminStatisticsQueryService
             'meta' => [
                 'legacyStatsTable' => true,
                 'statsTitle' => $title,
-                'showStatsPercentage' => false,
-            ],
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function getFriendsReport(): array
-    {
-        $queryBuilder = $this->entityManager->createQueryBuilder();
-        $queryBuilder
-            ->select(
-                'IDENTITY(relation.user) AS userId',
-                'user.firstname AS firstname',
-                'user.lastname AS lastname',
-                'user.username AS username',
-                'COUNT(relation.id) AS total'
-            )
-            ->from(UserRelUser::class, 'relation')
-            ->innerJoin('relation.user', 'user', Join::WITH, 'user.active <> :softDeleted')
-            ->andWhere('relation.relationType <> :hrRelation')
-            ->setParameter('hrRelation', UserRelUser::USER_RELATION_TYPE_HRM, Types::INTEGER)
-            ->setParameter('softDeleted', User::SOFT_DELETED, Types::INTEGER)
-            ->groupBy('relation.user, user.firstname, user.lastname, user.username')
-            ->orderBy('COUNT(relation.id)', 'DESC')
-        ;
-
-        if ($this->accessUrlHelper->isMultiple()) {
-            $currentUrl = $this->accessUrlHelper->getCurrent();
-            if (null !== $currentUrl && null !== $currentUrl->getId()) {
-                $queryBuilder
-                    ->innerJoin('relation.user', 'friendScopeUser')
-                    ->innerJoin('friendScopeUser.portals', 'friendPortal')
-                    ->andWhere('IDENTITY(friendPortal.url) = :friendPortalUrlId')
-                    ->setParameter('friendPortalUrlId', (int) $currentUrl->getId(), Types::INTEGER)
-                ;
-            }
-        }
-
-        $values = [];
-        foreach ($queryBuilder->getQuery()->getArrayResult() as $row) {
-            $values[$this->formatLegacySocialUserLabel($row, false)] = (int) $row['total'];
-        }
-
-        return [
-            'title' => $this->trans('Contacts count'),
-            'description' => '',
-            'stats' => $this->buildStats($values),
-            'meta' => [
-                'legacyStatsTable' => true,
-                'statsTitle' => $this->trans('Contacts count'),
                 'showStatsPercentage' => false,
             ],
         ];
@@ -1125,7 +1070,7 @@ final readonly class AdminStatisticsQueryService
     /**
      * @param array<string, mixed> $row
      */
-    private function formatLegacySocialUserLabel(array $row, bool $unknownUsername): string
+    private function formatMessageUserLabel(array $row, bool $unknownUsername): string
     {
         $firstname = trim((string) ($row['firstname'] ?? ''));
         $lastname = trim((string) ($row['lastname'] ?? ''));

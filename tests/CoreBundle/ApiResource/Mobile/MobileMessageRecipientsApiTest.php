@@ -12,16 +12,14 @@ use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\Tests\AbstractApiTest;
 use LiveLMS\Tests\LiveLMSTestTrait;
 
-/**
- * With the social network on and messages to every platform user off (the default), the mobile composer
- * may only find and write to the sender's confirmed friends.
- */
+/** Mobile recipients follow educational contacts, not legacy friendships. */
 final class MobileMessageRecipientsApiTest extends AbstractApiTest
 {
     use LiveLMSTestTrait;
 
     private User $sender;
     private User $friend;
+    private User $teacher;
     private User $requested;
     private User $stranger;
 
@@ -39,13 +37,18 @@ final class MobileMessageRecipientsApiTest extends AbstractApiTest
         $this->requested = $this->createUser('mrecip_requested');
         $this->stranger = $this->createUser('mrecip_stranger');
 
+        $this->teacher = $this->createUser('mrecip_teacher');
+        $course = $this->createCourse('mobile recipients');
+        $course->addUserAsStudent($this->sender)->addUserAsTeacher($this->teacher);
+        $this->getEntityManager()->flush();
+
         // Accepted friendship (stored both ways) and a friend request still pending.
         $this->relate($this->sender, $this->friend, 3);
         $this->relate($this->friend, $this->sender, 3);
         $this->relate($this->sender, $this->requested, 10);
     }
 
-    public function testRecipientSearchListsOnlyConfirmedFriends(): void
+    public function testRecipientSearchListsOnlyEducationalContacts(): void
     {
         $response = $this->createClientWithCredentials($this->getUserTokenFromUser($this->sender))
             ->request('GET', '/api/mobile_message_recipients', [
@@ -55,14 +58,14 @@ final class MobileMessageRecipientsApiTest extends AbstractApiTest
         ;
 
         $this->assertResponseIsSuccessful();
-        $this->assertSame([$this->friend->getId()], array_column($response->toArray(), 'id'));
+        $this->assertSame([$this->teacher->getId()], array_column($response->toArray(), 'id'));
     }
 
-    public function testFriendCanBeWrittenToButOthersCannot(): void
+    public function testTeacherCanBeWrittenToButLegacyFriendsCannot(): void
     {
         $client = $this->createClientWithCredentials($this->getUserTokenFromUser($this->sender));
 
-        foreach ([[$this->friend, 201], [$this->requested, 403], [$this->stranger, 403]] as [$recipient, $status]) {
+        foreach ([[$this->teacher, 201], [$this->friend, 403], [$this->requested, 403], [$this->stranger, 403]] as [$recipient, $status]) {
             $client->request('POST', '/api/mobile_messages', [
                 'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'],
                 'json' => [

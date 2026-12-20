@@ -17,12 +17,10 @@ import messageRelUserService from "./services/messagereluser"
 import messageTagService from "./services/messagetag"
 import userService from "./services/user"
 import userGroupService from "./services/usergroup"
-import userRelUserService from "./services/userreluser"
 import calendarEventService from "./services/ccalendarevent"
 import toolIntroService from "./services/ctoolintro"
 import pageService from "./services/page"
 import sessionService from "./services/session"
-import socialPostService from "./services/socialpost"
 import branchService from "./services/branchService"
 import roomService from "./services/roomService"
 
@@ -147,13 +145,6 @@ store.registerModule(
 )
 
 store.registerModule(
-  "userreluser",
-  makeCrudModule({
-    service: userRelUserService,
-  }),
-)
-
-store.registerModule(
   "user",
   makeCrudModule({
     service: userService,
@@ -164,13 +155,6 @@ store.registerModule(
   "usergroup",
   makeCrudModule({
     service: userGroupService,
-  }),
-)
-
-store.registerModule(
-  "socialpost",
-  makeCrudModule({
-    service: socialPostService,
   }),
 )
 

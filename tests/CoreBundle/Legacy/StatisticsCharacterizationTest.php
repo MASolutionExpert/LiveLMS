@@ -12,7 +12,6 @@ use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
 use InvalidArgumentException;
 use LiveLMS\CoreBundle\Entity\MessageRelUser;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\Tests\AbstractApiTest;
@@ -236,15 +235,6 @@ class StatisticsCharacterizationTest extends AbstractApiTest
         }
 
         return $id;
-    }
-
-    private function rawFriend(int $userId, int $friendId, int $type = UserRelUser::USER_RELATION_TYPE_FRIEND): void
-    {
-        $this->conn()->executeStatement(
-            'INSERT INTO user_rel_user (user_id, friend_user_id, relation_type, created_at, updated_at)
-             VALUES (?, ?, ?, \'2020-01-01 00:00:00\', \'2020-01-01 00:00:00\')',
-            [$userId, $friendId, $type]
-        );
     }
 
     /**
@@ -965,55 +955,6 @@ class StatisticsCharacterizationTest extends AbstractApiTest
         $received = Statistics::getMessages('received');
         $this->assertNotNull($this->keyFor($received, $a));
         $this->assertNull($this->keyFor($received, $b));
-    }
-
-    // ----------------------------------------------------------------- friends
-
-    public function testGetFriendsCountsRelationsExceptHrAndOrdersByCount(): void
-    {
-        $a = $this->rawUser('fa');
-        $b = $this->rawUser('fb');
-        $c = $this->rawUser('fc');
-        $this->rawFriend($a, $b);
-        $this->rawFriend($a, $c);
-        $this->rawFriend($a, $c, UserRelUser::USER_RELATION_TYPE_GOODFRIEND);
-        $this->rawFriend($a, $b, UserRelUser::USER_RELATION_TYPE_RRHH);
-        $this->rawFriend($b, $a);
-        $this->rawFriend($c, $a, UserRelUser::USER_RELATION_TYPE_RRHH);
-
-        $friends = Statistics::getFriends();
-        $this->assertSame(3, (int) $friends[$this->keyFor($friends, $a)], 'HR relations (type 7) are not friends');
-        $this->assertSame(1, (int) $friends[$this->keyFor($friends, $b)]);
-        $this->assertNull($this->keyFor($friends, $c), 'its only relation is an HR one');
-        $this->assertSame($this->keyFor($friends, $a), array_key_first($friends), 'most friends first');
-    }
-
-    public function testGetFriendsLeavesSoftDeletedUsersOut(): void
-    {
-        $a = $this->rawUser('ffa');
-        $gone = $this->rawUser('ffgone', ['active' => -2]);
-        $this->rawFriend($a, $gone);
-        $this->rawFriend($gone, $a);
-        $this->rawFriend($gone, $a, UserRelUser::USER_RELATION_TYPE_GOODFRIEND);
-
-        $friends = Statistics::getFriends();
-        $this->assertSame(1, (int) $friends[$this->keyFor($friends, $a)]);
-        // Soft-deleted users are left out (they used to be counted under a blank "<br />()" key).
-        $this->assertNull($this->keyFor($friends, $gone));
-        $this->assertArrayNotHasKey(api_get_person_name('', '').'<br />()', $friends);
-    }
-
-    public function testGetFriendsIsScopedToTheCurrentUrlWhenMultiUrl(): void
-    {
-        $second = $this->enableMultiUrl();
-        $a = $this->rawUser('fua', ['url' => 1]);
-        $b = $this->rawUser('fub', ['url' => $second]);
-        $this->rawFriend($a, $b);
-        $this->rawFriend($b, $a);
-
-        $friends = Statistics::getFriends();
-        $this->assertNotNull($this->keyFor($friends, $a));
-        $this->assertNull($this->keyFor($friends, $b));
     }
 
     // ------------------------------------------------------ not logged in stats

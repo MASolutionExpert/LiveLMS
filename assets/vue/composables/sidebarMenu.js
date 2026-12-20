@@ -4,7 +4,6 @@ import { useSecurityStore } from "../store/securityStore"
 import { usePlatformConfig } from "../store/platformConfig"
 import { useEnrolledStore } from "../store/enrolledStore"
 import { useRoute } from "vue-router"
-import { useSocialMenuItems } from "./useSocialMenuItems"
 import { useWelfareAvailability } from "./useWelfareAvailability"
 
 const ROLE_MAP = {
@@ -26,7 +25,6 @@ const KNOWN_MENU_TABS = [
   "reporting",
   "platform_administration",
   "my_agenda",
-  "social",
   "videoconference",
   "diagnostics",
   "catalogue",
@@ -216,10 +214,8 @@ export function useSidebarMenu() {
   const securityStore = useSecurityStore()
   const platformConfigStore = usePlatformConfig()
   const enrolledStore = useEnrolledStore()
-  const { items: socialItems } = useSocialMenuItems()
   const { available: welfareAvailable, canInvestigate: welfareCanInvestigate } = useWelfareAvailability()
 
-  const allowSocialTool = computed(() => platformConfigStore.getSetting("social.allow_social_tool") !== "false")
   const allowSearchFeature = computed(() => platformConfigStore.getSetting("search.search_enabled") === "true")
 
   const displayTabs = computed(() => resolveDisplayTabsConfig(platformConfigStore, securityStore))
@@ -655,35 +651,6 @@ export function useSidebarMenu() {
         label: t("Reporting"),
         items: subItems,
       })
-    }
-
-    if (isMenuTabEnabled("social")) {
-      if (allowSocialTool.value) {
-        const styledSocialItems = socialItems.value.map((item) => {
-          const newItem = {
-            ...item,
-            class: `${isActive(item) ? "p-focus" : ""} ps-4`,
-            icon: item.icon ? item.icon : undefined,
-          }
-
-          if (newItem.isLink && newItem.route) {
-            newItem.url = newItem.route
-          } else if (newItem.route) {
-            // nothing to do
-          } else if (newItem.link) {
-            newItem.url = newItem.link
-          }
-
-          return newItem
-        })
-
-        items.push({
-          icon: "mdi mdi-sitemap-outline",
-          label: t("Social network"),
-          items: styledSocialItems,
-          expanded: isActive({ items: styledSocialItems }),
-        })
-      }
     }
 
     if (isMenuTabEnabled("videoconference")) {

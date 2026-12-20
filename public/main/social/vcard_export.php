@@ -34,14 +34,9 @@ if (empty($userInfo)) {
     exit;
 }
 
-/* Get the relationship between current user and vCard user */
+// Contact details are restricted to the account owner and platform administrators.
 $currentUserId = api_get_user_id();
-$hasRelation = 0 !== SocialManager::get_relation_between_contacts(
-    $currentUserId,
-    $userId
-);
-
-if ($currentUserId !== $userId && !api_is_platform_admin() && !$hasRelation) {
+if ($currentUserId !== $userId && !api_is_platform_admin()) {
     http_response_code(403);
     echo get_lang('You are not allowed to see this page.');
     exit;

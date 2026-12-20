@@ -193,7 +193,6 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         'user_json:read',
         'message:read',
         'user_rel_user:read',
-        'social_post:read',
         'user_subscriptions:sessions',
         'course_catalogue:read',
     ])]
@@ -227,7 +226,6 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         'message:read',
         'page:read',
         'user_rel_user:read',
-        'social_post:read',
         'track_e_exercise:read',
         'user_subscriptions:sessions',
         'student_publication_rel_user:read',
@@ -743,7 +741,6 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
     #[Groups([
         'user:read',
         'user_json:read',
-        'social_post:read',
         'user:read:public',
         'course:read',
         'course_rel_user:read',
@@ -783,12 +780,6 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
      * @var string[]
      */
     private array $temporaryRoles = [];
-    #[ORM\OneToMany(mappedBy: 'sender', targetEntity: SocialPost::class, orphanRemoval: true)]
-    private Collection $sentSocialPosts;
-    #[ORM\OneToMany(mappedBy: 'userReceiver', targetEntity: SocialPost::class)]
-    private Collection $receivedSocialPosts;
-    #[ORM\OneToMany(mappedBy: 'user', targetEntity: SocialPostFeedback::class, orphanRemoval: true)]
-    private Collection $socialPostsFeedbacks;
 
     /**
      * @var Collection<int, UserAuthSource>
@@ -854,9 +845,6 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         $this->dateOfBirth = null;
         $this->expiresAt = new DateTime();
         $this->passwordRequestedAt = new DateTime();
-        $this->sentSocialPosts = new ArrayCollection();
-        $this->receivedSocialPosts = new ArrayCollection();
-        $this->socialPostsFeedbacks = new ArrayCollection();
         $this->authSources = new ArrayCollection();
     }
 
@@ -2441,90 +2429,12 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         return $this->friendsWithMe->matching($criteria);
     }
 
-    public function getFriendsOfFriends(): array
-    {
-        $friendsOfFriends = [];
-        foreach ($this->getFriends() as $friendRelation) {
-            foreach ($friendRelation->getFriend()->getFriends() as $friendOfFriendRelation) {
-                $friendsOfFriends[] = $friendOfFriendRelation->getFriend();
-            }
-        }
-
-        return $friendsOfFriends;
-    }
-
     /**
      * @return Collection<int, UserRelUser>
      */
     public function getFriends(): Collection
     {
         return $this->friends;
-    }
-
-    /**
-     * @return Collection<int, SocialPost>
-     */
-    public function getSentSocialPosts(): Collection
-    {
-        return $this->sentSocialPosts;
-    }
-
-    public function addSentSocialPost(SocialPost $sentSocialPost): self
-    {
-        if (!$this->sentSocialPosts->contains($sentSocialPost)) {
-            $this->sentSocialPosts[] = $sentSocialPost;
-            $sentSocialPost->setSender($this);
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, SocialPost>
-     */
-    public function getReceivedSocialPosts(): Collection
-    {
-        return $this->receivedSocialPosts;
-    }
-
-    public function addReceivedSocialPost(SocialPost $receivedSocialPost): self
-    {
-        if (!$this->receivedSocialPosts->contains($receivedSocialPost)) {
-            $this->receivedSocialPosts[] = $receivedSocialPost;
-            $receivedSocialPost->setUserReceiver($this);
-        }
-
-        return $this;
-    }
-
-    public function getSocialPostFeedbackBySocialPost(SocialPost $post): ?SocialPostFeedback
-    {
-        $filtered = $this->getSocialPostsFeedbacks()->filter(
-            fn (SocialPostFeedback $postFeedback) => $postFeedback->getSocialPost() === $post
-        );
-        if ($filtered->count() > 0) {
-            return $filtered->first();
-        }
-
-        return null;
-    }
-
-    /**
-     * @return Collection<int, SocialPostFeedback>
-     */
-    public function getSocialPostsFeedbacks(): Collection
-    {
-        return $this->socialPostsFeedbacks;
-    }
-
-    public function addSocialPostFeedback(SocialPostFeedback $socialPostFeedback): self
-    {
-        if (!$this->socialPostsFeedbacks->contains($socialPostFeedback)) {
-            $this->socialPostsFeedbacks[] = $socialPostFeedback;
-            $socialPostFeedback->setUser($this);
-        }
-
-        return $this;
     }
 
     public function getSubscriptionToSession(Session $session): ?SessionRelUser

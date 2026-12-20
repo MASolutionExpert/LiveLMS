@@ -5,13 +5,6 @@ export default {
   component: () => import("../components/user/Layout.vue"),
   children: [
     {
-      name: "UserGroupShow",
-      //path: ':id',
-      path: "show",
-      meta: { breadcrumb: "Show" },
-      component: () => import("../views/usergroup/Show.vue"),
-    },
-    {
       name: "PersonalData",
       path: "personal_data",
       meta: { breadcrumb: "Personal data" },

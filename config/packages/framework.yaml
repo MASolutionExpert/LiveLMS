@@ -45,10 +45,6 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 minute'
-        opengraph_fetch:
-            policy: 'sliding_window'
-            limit: 5
-            interval: '1 minute'
         mcp_authentication:
             policy: 'sliding_window'
             limit: 120

@@ -7,7 +7,6 @@ declare(strict_types=1);
 namespace LiveLMS\Tests\CoreBundle\Controller;
 
 use Database;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\Tests\LiveLMSTestTrait;
 use SocialManager;
@@ -46,12 +45,8 @@ final class ChatContactsHtmlEscapingTest extends KernelTestCase
 
         $em = $this->getEntityManager();
         $em->persist($contact);
-        $em->persist(
-            (new UserRelUser())
-                ->setUser($viewer)
-                ->setFriend($contact)
-                ->setRelationType(UserRelUser::USER_RELATION_TYPE_FRIEND)
-        );
+        $course = $this->createCourse('chat contacts');
+        $course->addUserAsStudent($viewer)->addUserAsTeacher($contact);
         $em->flush();
 
         $html = SocialManager::listMyFriendsBlock((int) $viewer->getId(), '', true);

@@ -98,15 +98,6 @@ class UserVoter extends Voter
                 return true;
             }
 
-            if ($user->hasFriendWithRelationType($currentUser, UserRelUser::USER_RELATION_TYPE_FRIEND)) {
-                return true;
-            }
-
-            $friendsOfFriends = $currentUser->getFriendsOfFriends();
-            if (\in_array($user, $friendsOfFriends, true)) {
-                return true;
-            }
-
             if (
                 $user->hasFriendWithRelationType($currentUser, UserRelUser::USER_RELATION_TYPE_BOSS)
                 || $user->isFriendWithMeByRelationType($currentUser, UserRelUser::USER_RELATION_TYPE_BOSS)
@@ -117,18 +108,6 @@ class UserVoter extends Voter
             if ($this->haveSharedMessages($currentUser, $user)) {
                 return true;
             }
-        }
-
-        return false;
-    }
-
-    private function isFromSocialPage(): bool
-    {
-        $request = $this->requestStack->getCurrentRequest();
-        if ($request) {
-            $pageOrigin = $request->query->get('page_origin');
-
-            return 'social' === $pageOrigin;
         }
 
         return false;

@@ -882,9 +882,6 @@ final class UserMergeHelper
             ['table' => 'page_category', 'field' => 'creator_id'],
             ['table' => 'sequence_value', 'field' => 'user_id'],
             ['table' => 'message', 'field' => 'user_sender_id'],
-            ['table' => 'social_post', 'field' => 'sender_id'],
-            ['table' => 'social_post', 'field' => 'user_receiver_id'],
-            ['table' => 'social_post_feedback', 'field' => 'user_id'],
 
             ['table' => 'track_e_access_complete', 'field' => 'user_id'],
             ['table' => 'gradebook_score_log', 'field' => 'user_id'],
@@ -985,8 +982,6 @@ final class UserMergeHelper
             ['table' => 'track_e_attempt_qualify', 'field' => 'author'],
             ['table' => 'usergroup', 'field' => 'author_id'],
             ['table' => 'user', 'field' => 'creator_id'],
-            ['table' => 'social_post_attachments', 'field' => 'sys_insert_user_id'],
-            ['table' => 'social_post_attachments', 'field' => 'sys_lastedit_user_id'],
             ['table' => 'ticket_ticket', 'field' => 'sys_insert_user_id'],
             ['table' => 'ticket_ticket', 'field' => 'sys_lastedit_user_id'],
             ['table' => 'ai_requests', 'field' => 'user_id'],

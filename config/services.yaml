@@ -214,11 +214,6 @@ services:
       bind:
         $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
 
-    LiveLMS\CoreBundle\State\UserRelUserStateProcessor:
-      bind:
-        $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
-        $removeProcessor: '@api_platform.doctrine.orm.state.remove_processor'
-
     LiveLMS\CoreBundle\State\MessageProcessor:
         bind:
             $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'

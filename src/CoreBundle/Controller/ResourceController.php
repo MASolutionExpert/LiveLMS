@@ -786,14 +786,6 @@ class ResourceController extends AbstractResourceController implements CourseCon
         // image extensions here so /view can use the image pipeline without changing stored data.
         $mimeType = $this->normalizeImageMimeType($mimeType, (string) $fileName);
 
-        // Defense-in-depth: social post and blog attachments must never render HTML inline (XSS mitigation).
-        // This covers files uploaded before the MIME-type allowlist was introduced.
-        $isSocialAttachment = \in_array(
-            (string) $request->attributes->get('type'),
-            ['social_post_attachments', 'blog'],
-            true
-        );
-
         // The files a user attaches to an exercise answer are opened by the teachers who grade it.
         // The node type is checked, not the type in the URL, because the node is found by its UUID only.
         $isAttemptFile = 'attempt_file' === $resourceNode->getResourceType()?->getTitle();
@@ -805,13 +797,16 @@ class ResourceController extends AbstractResourceController implements CourseCon
             true
         );
 
+        // Same for the files attached to a blog post.
+        $isBlogFile = 'blog' === $resourceNode->getResourceType()?->getTitle();
+
         // Such files are always delivered as a neutral download, so the browser can never
         // execute them in the LiveLMS origin, whatever the requested mode is.
         // XML counts too (an XHTML document runs script), except SVG, which is sanitized below.
-        $forceSocialHtmlDownload = ($isSocialAttachment || $isAttemptFile || $isAssignmentFile)
+        $forceHtmlDownload = ($isAttemptFile || $isAssignmentFile || $isBlogFile)
             && (str_contains($mimeType, 'html')
                 || (str_contains($mimeType, 'xml') && !str_contains($mimeType, 'svg')));
-        if ($forceSocialHtmlDownload) {
+        if ($forceHtmlDownload) {
             $mimeType = 'application/octet-stream';
         }
 
@@ -845,7 +840,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
 
             case 'show':
             default:
-                $forceDownload = $forceSocialHtmlDownload;
+                $forceDownload = $forceHtmlDownload;
 
                 // If it's an image then send it to Glide.
                 if (str_contains($mimeType, 'image')) {
@@ -879,7 +874,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
                 }
 
                 // Modify the HTML content before displaying it.
-                if (str_contains($mimeType, 'html') && !$isSocialAttachment) {
+                if (str_contains($mimeType, 'html')) {
                     $content = $resourceNodeRepo->getResourceNodeFileContent($resourceNode, $resourceFile);
 
                     if (null !== $allUserInfo) {
@@ -1040,7 +1035,7 @@ class ResourceController extends AbstractResourceController implements CourseCon
         $response->headers->set('Content-Disposition', $disposition);
         $response->headers->set('Content-Type', $mimeType ?: 'application/octet-stream');
 
-        if ($forceSocialHtmlDownload) {
+        if ($forceHtmlDownload) {
             $response->headers->set('X-Content-Type-Options', 'nosniff');
         }
 

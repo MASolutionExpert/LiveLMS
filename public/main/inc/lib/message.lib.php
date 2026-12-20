@@ -6,8 +6,6 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Message;
 use LiveLMS\CoreBundle\Entity\MessageAttachment;
 use LiveLMS\CoreBundle\Entity\MessageRelUser;
-use LiveLMS\CoreBundle\Entity\SocialPost;
-use LiveLMS\CoreBundle\Entity\SocialPostFeedback;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Enums\ActionIcon;
 use LiveLMS\CoreBundle\Framework\Container;
@@ -998,7 +996,6 @@ class MessageManager
             );
         }
 
-        $links .= self::getLikesButton($main_message['id'], $current_user_id, $groupId);
 
         $urlReply = $webCodePath.'social/message_for_group_form.inc.php?'
             .http_build_query(
@@ -1139,7 +1136,6 @@ class MessageManager
                     );
                 }
 
-                $links .= self::getLikesButton($topic['id'], $current_user_id, $groupId);
 
                 $links .= Display::toolbarButton(
                     $langReply,
@@ -1346,21 +1342,6 @@ class MessageManager
             'content',
             get_lang('Message'),
             ['id' => 'content_id', 'rows' => '5']
-        );
-
-        return $form->returnForm();
-    }
-
-    /**
-     * @return string
-     */
-    public static function generate_invitation_form()
-    {
-        $form = new FormValidator('send_invitation');
-        $form->addTextarea(
-            'content',
-            get_lang('Add a personal message'),
-            ['id' => 'content_invitation_id', 'rows' => 5]
         );
 
         return $form->returnForm();
@@ -1768,82 +1749,6 @@ class MessageManager
         foreach ($admins as $admin) {
             self::send_message_simple($admin['user_id'], $subject, $message, $senderId);
         }
-    }
-
-    /**
-     * @param int $messageId
-     * @param int $userId
-     *
-     * @return array
-     */
-    public static function countLikesAndDislikes($messageId, $userId): array
-    {
-        if ('true' !== api_get_setting('social.social_enable_messages_feedback')) {
-            return [];
-        }
-
-        $user = Container::getUserRepository()->find($userId);
-        $socialPost = Container::getSocialPostRepository()->find($messageId);
-
-        $userLike = $user->getSocialPostFeedbackBySocialPost($socialPost);
-
-        return [
-            'likes' => $socialPost->getCountFeedbackLikes(),
-            'dislikes' => $socialPost->getCountFeedbackDislikes(),
-            'user_liked' => $userLike ? $userLike->isLiked() : false,
-            'user_disliked' => $userLike ? $userLike->isDisliked() : false,
-        ];
-    }
-
-    /**
-     * @param int $messageId
-     * @param int $userId
-     * @param int $groupId   Optional.
-     *
-     * @return string
-     */
-    public static function getLikesButton($messageId, $userId, $groupId = 0)
-    {
-        if ('true' !== api_get_setting('social.social_enable_messages_feedback')) {
-            return '';
-        }
-
-        $countLikes = self::countLikesAndDislikes($messageId, $userId);
-
-        $class = $countLikes['user_liked'] ? 'btn--primary' : 'btn--plain';
-
-        $btnLike = Display::button(
-            'like',
-            Display::getMdiIcon('thumb-up')
-                .PHP_EOL.'<span>'.$countLikes['likes'].'</span>',
-            [
-                'title' => get_lang('like'),
-                'class' => 'btn  social-like '.$class,
-                'data-status' => 'like',
-                'data-message' => $messageId,
-                'data-group' => $groupId,
-            ]
-        );
-
-        $btnDislike = '';
-        if ('true' !== api_get_setting('social.disable_dislike_option')) {
-            $disabled = $countLikes['user_disliked'] ? 'btn--danger' : 'btn--plain';
-
-            $btnDislike = Display::button(
-                'like',
-                Display::getMdiIcon('thumb-down')
-                .PHP_EOL.'<span>'.$countLikes['dislikes'].'</span>',
-                [
-                    'title' => get_lang('Dislike'),
-                    'class' => 'btn social-like '.$disabled,
-                    'data-status' => 'dislike',
-                    'data-message' => $messageId,
-                    'data-group' => $groupId,
-                ]
-            );
-        }
-
-        return $btnLike.PHP_EOL.$btnDislike;
     }
 
 }

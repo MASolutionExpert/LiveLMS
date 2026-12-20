@@ -103,7 +103,7 @@ final class UserCollectionStateProvider implements ProviderInterface
                 ->setParameter('anonStatus', User::ANONYMOUS)
             ;
         } else {
-            $qb->andWhere($this->userRepository->getRelatedUsersCondition($qb, 'u', (int) $currentUser->getId()));
+            $qb->andWhere($this->userRepository->getEducationalContactsCondition($qb, 'u', (int) $currentUser->getId()));
         }
 
         // Unprivileged callers receive the "user:read:public" group (no email), so

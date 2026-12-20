@@ -10,9 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\User;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Security\CourseAccessResolver;
-use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use LiveLMS\CourseBundle\Entity\CGroup;
 use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
@@ -30,7 +28,6 @@ readonly class AgendaHelper
         private UserHelper $userHelper,
         private RequestStack $requestStack,
         private Security $security,
-        private SettingsManager $settingsManager,
     ) {}
 
     /**
@@ -223,30 +220,8 @@ readonly class AgendaHelper
      */
     private function canInviteUser(User $user, int $inviteeId): bool
     {
-        if ($inviteeId === $user->getId()
-            || $this->security->isGranted('ROLE_ADMIN')
-            || 'true' === $this->settingsManager->getSetting('message.allow_send_message_to_all_platform_users')
-        ) {
-            return true;
-        }
-
-        $relations = (int) $this->entityManager->createQueryBuilder()
-            ->select('COUNT(relation.id)')
-            ->from(UserRelUser::class, 'relation')
-            ->where('(relation.user = :user AND relation.friend = :invitee) OR (relation.user = :invitee AND relation.friend = :user)')
-            ->andWhere('relation.relationType NOT IN (:excludedTypes)')
-            ->setParameter('user', (int) $user->getId())
-            ->setParameter('invitee', $inviteeId)
-            ->setParameter('excludedTypes', [
-                UserRelUser::USER_RELATION_TYPE_DELETED,
-                UserRelUser::USER_RELATION_TYPE_FRIEND_REQUEST,
-                UserRelUser::USER_RELATION_TYPE_HRM_REQUEST,
-            ])
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-
-        return $relations > 0;
+        return $inviteeId === $user->getId()
+            || $this->security->isGranted('ROLE_ADMIN');
     }
 
     /**

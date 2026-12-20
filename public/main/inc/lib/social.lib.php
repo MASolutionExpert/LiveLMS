@@ -3,8 +3,6 @@
 /* For licensing terms, see /license.txt */
 
 use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
-use LiveLMS\CoreBundle\Entity\Message;
-use LiveLMS\CoreBundle\Entity\MessageAttachment;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Entity\UserFriendRelationType;
 use LiveLMS\CoreBundle\Entity\UserRelUser;
@@ -13,8 +11,6 @@ use LiveLMS\CoreBundle\Enums\ObjectIcon;
 use LiveLMS\CoreBundle\Enums\StateIcon;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper;
-use LiveLMS\CourseBundle\Entity\CForumPost;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 
 /**
  * Class SocialManager.
@@ -24,9 +20,6 @@ use LiveLMS\CourseBundle\Entity\CForumThread;
  */
 class SocialManager extends UserManager
 {
-    const DEFAULT_WALL_POSTS = 10;
-    const DEFAULT_SCROLL_NEW_POST = 5;
-
     /**
      * Constructor.
      */
@@ -181,55 +174,6 @@ class SocialManager extends UserManager
             } else {
                 $list[] = $row;
             }
-        }
-
-        return $list;
-    }
-
-    /**
-     * Get invitation list received by user.
-     *
-     * @author isaac flores paz
-     *
-     * @param int $userId
-     * @param int $limit
-     *
-     * @return array
-     *
-     * Queries message.user_receiver_id/msg_status, columns that no longer exist: it always fails. Still called from inc/ajax/message.ajax.php (get_notifications_friends).
-     */
-    public static function get_list_invitation_of_friends_by_user_id($userId, $limit = 0)
-    {
-        $userId = (int) $userId;
-        $limit = (int) $limit;
-
-        if (empty($userId)) {
-            return [];
-        }
-
-        // The recipients live in message_rel_user and the status column of `message` is `status`: the invitations
-        // still waiting for an answer are the messages of the invitation type received by this user.
-        $qb = Container::getEntityManager()->createQueryBuilder()
-            ->select('IDENTITY(m.sender) AS user_sender_id', 'm.sendDate AS send_date', 'm.title AS title', 'm.content AS content')
-            ->from(Message::class, 'm')
-            ->innerJoin('m.receivers', 'mr')
-            ->where('IDENTITY(mr.receiver) = :userId')
-            ->andWhere('m.msgType = :type')
-            ->andWhere('m.status = :status')
-            ->orderBy('m.sendDate', 'DESC')
-            ->addOrderBy('m.id', 'DESC')
-            ->setParameter('userId', $userId)
-            ->setParameter('type', Message::MESSAGE_TYPE_INVITATION)
-            ->setParameter('status', Message::MESSAGE_STATUS_INVITATION_PENDING)
-        ;
-        if ($limit > 0) {
-            $qb->setMaxResults($limit);
-        }
-        $list = [];
-        foreach ($qb->getQuery()->getArrayResult() as $row) {
-            // The old query returned the date as the string of the column.
-            $row['send_date'] = $row['send_date'] instanceof DateTimeInterface ? $row['send_date']->format('Y-m-d H:i:s') : $row['send_date'];
-            $list[] = $row;
         }
 
         return $list;
@@ -394,91 +338,6 @@ class SocialManager extends UserManager
         }
 
         return $html;
-    }
-
-    /**
-     * @param string $content
-     * @param string $span_count
-     *
-     * @return string
-     */
-    public static function social_wrapper_div($content, $span_count)
-    {
-        $span_count = (int) $span_count;
-        $html = '<div class="span'.$span_count.'">';
-        $html .= '<div class="well_border">';
-        $html .= $content;
-        $html .= '</div></div>';
-
-        return $html;
-    }
-
-    /**
-     * Dummy function.
-     */
-    public static function get_plugins($place = SOCIAL_CENTER_PLUGIN)
-    {
-        $content = '';
-        switch ($place) {
-            case SOCIAL_CENTER_PLUGIN:
-                $social_plugins = [1, 2];
-                if (is_array($social_plugins) && count($social_plugins) > 0) {
-                    $content .= '<div id="social-plugins">';
-                    foreach ($social_plugins as $plugin) {
-                        $content .= '<div class="social-plugin-item">';
-                        $content .= $plugin;
-                        $content .= '</div>';
-                    }
-                    $content .= '</div>';
-                }
-                break;
-            case SOCIAL_LEFT_PLUGIN:
-                break;
-            case SOCIAL_RIGHT_PLUGIN:
-                break;
-        }
-
-        return $content;
-    }
-
-    /**
-     * @return array
-     */
-    public static function getAttachmentPreviewList(Message $message)
-    {
-        $list = [];
-        //if (empty($message['group_id'])) {
-        $files = $message->getAttachments();
-        if ($files) {
-            $repo = Container::getMessageAttachmentRepository();
-            /** @var MessageAttachment $file */
-            foreach ($files as $file) {
-                $url = $repo->getResourceFileUrl($file);
-                $display = Display::fileHtmlGuesser($file->getFilename(), $url);
-                $list[] = $display;
-            }
-        }
-        /*} else {
-            $list = MessageManager::getAttachmentLinkList($messageId, 0);
-        }*/
-
-        return $list;
-    }
-
-    /**
-     * @param array $message
-     *
-     * @return string
-     */
-    public static function getPostAttachment($message)
-    {
-        $previews = self::getAttachmentPreviewList($message);
-
-        if (empty($previews)) {
-            return '';
-        }
-
-        return implode('', $previews);
     }
 
     /**
@@ -685,8 +544,15 @@ class SocialManager extends UserManager
      */
     public static function listMyFriendsBlock($user_id, $link_shared = '', $showLinkToChat = false)
     {
-        //SOCIALGOODFRIEND , USER_RELATION_TYPE_FRIEND, USER_RELATION_TYPE_PARENT
-        $friends = self::get_friends($user_id, UserRelUser::USER_RELATION_TYPE_FRIEND);
+        $friends = [];
+        foreach (Container::getUserRepository()->findEducationalContacts((int) $user_id) as $contact) {
+            $friends[] = [
+                'friend_user_id' => $contact->getId(),
+                'firstName' => $contact->getFirstname(),
+                'lastName' => $contact->getLastname(),
+                'user_info' => api_get_user_info($contact->getId(), true),
+            ];
+        }
         $numberFriends = count($friends);
         $friendHtml = '';
 
@@ -697,7 +563,7 @@ class SocialManager extends UserManager
             usort(
                 $friends,
                 function ($a, $b) {
-                    return strcmp($b['user_info']['user_is_online_in_chat'], $a['user_info']['user_is_online_in_chat']);
+                    return strcmp((string) ($b['user_info']['user_is_online_in_chat'] ?? ''), (string) ($a['user_info']['user_is_online_in_chat'] ?? ''));
                 }
             );
 
@@ -732,11 +598,6 @@ class SocialManager extends UserManager
                 );
                 $friend_avatar = '<img src="'.$friendAvatarMedium.'" id="imgfriend_'.$friend['friend_user_id'].'" title="'.$nameHtml.'" class="user-image"/>';
 
-                $relation = self::get_relation_between_contacts(
-                    $friend['friend_user_id'],
-                    api_get_user_id()
-                );
-
                 if ($showLinkToChat) {
                     $friendHtml .= '<a onclick="javascript:chatWith(\''.$friend['friend_user_id'].'\', '.$nameJs.', \''.$status.'\',\''.$friendAvatarSmall.'\')" href="javascript:void(0);" class="list-group-item">';
                     $friendHtml .= $friend_avatar.' <span class="username">'.$nameHtml.'</span>';
@@ -754,63 +615,10 @@ class SocialManager extends UserManager
             }
             $friendHtml .= '</div>';
         } else {
-            $friendHtml = Display::return_message(get_lang('No friends in your contact list'), 'warning');
+            $friendHtml = Display::return_message(get_lang('No contacts'), 'warning');
         }
 
         return $friendHtml;
-    }
-
-    /**
-     * @param string $urlForm
-     *
-     * @return string
-     */
-    public static function getWallForm($urlForm)
-    {
-        $userId = isset($_GET['u']) ? '?u='.intval($_GET['u']) : '';
-        $form = new FormValidator(
-            'social_wall_main',
-            'post',
-            $urlForm.$userId,
-            null,
-            ['enctype' => 'multipart/form-data'],
-            FormValidator::LAYOUT_HORIZONTAL
-        );
-
-        $socialWallPlaceholder = isset($_GET['u']) ? get_lang('Write something on your friend\'s wall') : get_lang(
-            'What are you thinking about?'
-        );
-
-        $form->addTextarea(
-            'social_wall_new_msg_main',
-            null,
-            [
-                'placeholder' => $socialWallPlaceholder,
-                'cols-size' => [1, 12, 1],
-                'aria-label' => $socialWallPlaceholder,
-            ]
-        );
-        $form->addHtml('<div class="form-group">');
-        $form->addHtml('<div class="col-sm-6">');
-        $form->addFile('picture', get_lang('File upload'), ['custom' => true]);
-        $form->addHtml('</div>');
-        $form->addHtml('<div class="col-sm-6 "><div class="pull-right">');
-        $form->addButtonSend(
-            get_lang('Post'),
-            'wall_post_button',
-            false,
-            [
-                'cols-size' => [1, 10, 1],
-                'custom' => true,
-            ]
-        );
-        $form->addHtml('</div></div>');
-        $form->addHtml('</div>');
-        $form->addHidden('url_content', '');
-        $form->protect();
-        $html = Display::panel($form->returnForm(), get_lang('Social wall'));
-
-        return $html;
     }
 
     /**
@@ -1123,196 +931,6 @@ class SocialManager extends UserManager
     }
 
     /**
-     * @param int $userId
-     *
-     * @return array
-     */
-    public static function getThreadList($userId)
-    {
-        return [];
-        $forumCourseId = (int) api_get_setting('forum.global_forums_course_id');
-
-        $threads = [];
-        if (!empty($forumCourseId)) {
-            $courseInfo = api_get_course_info_by_id($forumCourseId);
-            /*getNotificationsPerUser($userId, true, $forumCourseId);
-            $notification = Session::read('forum_notification');
-            Session::erase('forum_notification');*/
-
-            $threadUrlBase = api_get_path(WEB_CODE_PATH).'forum/viewthread.php?'.http_build_query([
-                'cid' => $courseInfo['real_id'],
-            ]).'&';
-            if (isset($notification['thread']) && !empty($notification['thread'])) {
-                $threadList = array_filter(array_unique($notification['thread']));
-                $repo = Container::getForumThreadRepository();
-                foreach ($threadList as $threadId) {
-                    /** @var CForumThread $thread */
-                    $thread = $repo->find($threadId);
-                    if ($thread) {
-                        $threadUrl = $threadUrlBase.http_build_query([
-                            'forum' => $thread->getForum()->getIid(),
-                            'thread' => $thread->getIid(),
-                        ]);
-                        $threads[] = [
-                            'id' => $threadId,
-                            'url' => Display::url(
-                                $thread->getTitle(),
-                                $threadUrl
-                            ),
-                            'name' => Display::url(
-                                $thread->getTitle(),
-                                $threadUrl
-                            ),
-                            'description' => '',
-                        ];
-                    }
-                }
-            }
-        }
-
-        return $threads;
-    }
-
-    /**
-     * @param int $userId
-     *
-     * @return string
-     */
-    public static function getGroupBlock($userId)
-    {
-        $threadList = self::getThreadList($userId);
-        $userGroup = new UserGroupModel();
-
-        $forumCourseId = (int) api_get_setting('forum.global_forums_course_id');
-        $courseInfo = null;
-        if (!empty($forumCourseId)) {
-            $courseInfo = api_get_course_info_by_id($forumCourseId);
-        }
-
-        $social_group_block = '';
-        if (!empty($courseInfo)) {
-            if (!empty($threadList)) {
-                $social_group_block .= '<div class="list-group">';
-                foreach ($threadList as $group) {
-                    $social_group_block .= ' <li class="list-group-item">';
-                    $social_group_block .= $group['name'];
-                    $social_group_block .= '</li>';
-                }
-                $social_group_block .= '</div>';
-            }
-
-            $social_group_block .= Display::url(
-                get_lang('See all communities'),
-                getForumToolUrl((int) $courseInfo['real_id'])
-            );
-
-            if (!empty($social_group_block)) {
-                $social_group_block = Display::panelCollapse(
-                    get_lang('My communities'),
-                    $social_group_block,
-                    'sm-groups',
-                    null,
-                    'grups-acordion',
-                    'groups-collapse'
-                );
-            }
-        } else {
-            // Load my groups
-            $results = $userGroup->get_groups_by_user(
-                $userId,
-                [
-                    GROUP_USER_PERMISSION_ADMIN,
-                    GROUP_USER_PERMISSION_READER,
-                    GROUP_USER_PERMISSION_MODERATOR,
-                    GROUP_USER_PERMISSION_HRM,
-                ]
-            );
-
-            $myGroups = [];
-            if (!empty($results)) {
-                foreach ($results as $result) {
-                    $id = $result['id'];
-                    $result['description'] = Security::remove_XSS($result['description'], STUDENT, true);
-                    $result['name'] = Security::remove_XSS($result['name'], STUDENT, true);
-
-                    $group_url = "group_view.php?id=$id";
-
-                    $link = Display::url(
-                        api_ucwords(cut($result['name'], 40, true)),
-                        $group_url
-                    );
-
-                    $result['name'] = $link;
-
-                    $picture = $userGroup->get_picture_group(
-                        $id,
-                        $result['picture'],
-                        null,
-                        GROUP_IMAGE_SIZE_BIG
-                    );
-
-                    $result['picture'] = '<img class="img-responsive" src="'.$picture.'" />';
-                    $group_actions = '<div class="group-more"><a class="btn btn--plain" href="groups.php?#tab_browse-2">'.
-                        get_lang('See more').'</a></div>';
-                    $group_info = '<div class="description"><p>'.cut($result['description'], 120, true)."</p></div>";
-                    $myGroups[] = [
-                        'url' => Display::url(
-                            $result['picture'],
-                            $group_url
-                        ),
-                        'name' => $result['name'],
-                        'description' => $group_info.$group_actions,
-                    ];
-                }
-
-                $social_group_block .= '<div class="list-group">';
-                foreach ($myGroups as $group) {
-                    $social_group_block .= ' <li class="list-group-item">';
-                    $social_group_block .= $group['name'];
-                    $social_group_block .= '</li>';
-                }
-                $social_group_block .= '</div>';
-
-                $form = new FormValidator(
-                    'find_groups_form',
-                    'get',
-                    api_get_path(WEB_CODE_PATH).'social/search.php?search_type=2',
-                    null,
-                    null,
-                    FormValidator::LAYOUT_BOX_NO_LABEL
-                );
-                $form->addHidden('search_type', 2);
-
-                $form->addText(
-                    'q',
-                    get_lang('Search'),
-                    false,
-                    [
-                        'aria-label' => get_lang('Search'),
-                        'custom' => true,
-                        'placeholder' => get_lang('Search'),
-                    ]
-                );
-
-                $social_group_block .= $form->returnForm();
-
-                if (!empty($social_group_block)) {
-                    $social_group_block = Display::panelCollapse(
-                        get_lang('My groups'),
-                        $social_group_block,
-                        'sm-groups',
-                        null,
-                        'grups-acordion',
-                        'groups-collapse'
-                    );
-                }
-            }
-        }
-
-        return $social_group_block;
-    }
-
-    /**
      * @param string $selected
      *
      * @return string
@@ -1361,96 +979,5 @@ class SocialManager extends UserManager
         }
 
         return $tabs;
-    }
-
-    /**
-     * Returns the formatted header message post.
-     *
-     * @param int   $authorInfo
-     * @param int   $receiverInfo
-     * @param array $message      Message data
-     *
-     * @return string $html       The formatted header message post
-     */
-    private static function headerMessagePost($authorInfo, $receiverInfo, $message)
-    {
-        $currentUserId = api_get_user_id();
-        $authorId = (int) $authorInfo['user_id'];
-        $receiverId = (int) $receiverInfo['user_id'];
-        $iconStatus = $authorInfo['icon_status'];
-
-        $date = Display::dateToStringAgoAndLongDate($message['send_date']);
-        $avatarAuthor = $authorInfo['avatar'];
-        $urlAuthor = api_get_path(WEB_CODE_PATH).'social/profile.php?u='.$authorId;
-        $nameCompleteAuthor = $authorInfo['complete_name'];
-
-        $urlReceiver = api_get_path(WEB_CODE_PATH).'social/profile.php?u='.$receiverId;
-        $nameCompleteReceiver = $receiverInfo['complete_name'];
-
-        $htmlReceiver = '';
-        if ($authorId !== $receiverId) {
-            $htmlReceiver = ' > <a href="'.$urlReceiver.'">'.$nameCompleteReceiver.'</a> ';
-        }
-
-        if (!empty($message['group_info'])) {
-            $htmlReceiver = ' > <a href="'.$message['group_info']['url'].'">'.$message['group_info']['name'].'</a> ';
-        }
-        $canEdit = ($currentUserId == $authorInfo['user_id'] || $currentUserId == $receiverInfo['user_id']) && empty($message['group_info']);
-
-        if (!empty($message['thread_id'])) {
-            $htmlReceiver = ' > <a href="'.$message['thread_url'].'">'.$message['forum_title'].'</a> ';
-            $canEdit = false;
-        }
-
-        $postAttachment = self::getPostAttachment($message);
-
-        $html = '<div class="top-mediapost" >';
-        $html .= '<div class="pull-right btn-group btn-group-sm">';
-
-        $html .= MessageManager::getLikesButton(
-            $message['id'],
-            $currentUserId,
-            !empty($message['group_info']['id']) ? (int) $message['group_info']['id'] : 0
-        );
-
-        if ($canEdit) {
-            $htmlDelete = Display::url(
-                Display::getMdiIcon(ActionIcon::DELETE, 'ch-tool-icon', null, ICON_SIZE_SMALL),
-                'javascript:void(0)',
-                [
-                    'id' => 'message_'.$message['id'],
-                    'title' => get_lang('Delete comment'),
-                    'onclick' => 'deleteMessage('.$message['id'].')',
-                    'class' => 'btn btn--plain',
-                ]
-            );
-
-            $html .= $htmlDelete;
-        }
-        $html .= '</div>';
-
-        $html .= '<div class="user-image" >';
-        $html .= '<a href="'.$urlAuthor.'">
-                    <img class="avatar-thumb" src="'.$avatarAuthor.'" alt="'.$nameCompleteAuthor.'"></a>';
-        $html .= '</div>';
-        $html .= '<div class="user-data">';
-        $html .= $iconStatus;
-        $html .= '<div class="username"><a href="'.$urlAuthor.'">'.$nameCompleteAuthor.'</a>'.$htmlReceiver.'</div>';
-        $html .= '<div class="post-date">'.$date.'</div>';
-        $html .= '</div>';
-        $html .= '<div class="msg-content">';
-        if (!empty($postAttachment)) {
-            $html .= '<div class="post-attachment thumbnail">';
-            $html .= $postAttachment;
-            $html .= '</div>';
-        }
-        $html .= '<div>'.Security::remove_XSS($message['content']).'</div>';
-        $html .= '</div>';
-        $html .= '</div>'; // end mediaPost
-
-        // Popularity post functionality
-        $html .= '<div class="popularity-mediapost"></div>';
-
-        return $html;
     }
 }

@@ -520,8 +520,8 @@ class UserRepositoryTest extends AbstractApiTest
         $studentId = (int) $student->getId();
 
         $this->assertTrue($userRepo->isRelatedUser($studentId, $studentId));
-        $this->assertTrue($userRepo->isRelatedUser($studentId, (int) $friend->getId()));
-        $this->assertTrue($userRepo->isRelatedUser((int) $friend->getId(), $studentId));
+        $this->assertFalse($userRepo->isRelatedUser($studentId, (int) $friend->getId()));
+        $this->assertFalse($userRepo->isRelatedUser((int) $friend->getId(), $studentId));
         $this->assertTrue($userRepo->isRelatedUser($studentId, (int) $teacher->getId()));
         $this->assertTrue($userRepo->isRelatedUser((int) $teacher->getId(), $studentId));
         $this->assertTrue($userRepo->isRelatedUser($studentId, (int) $coach->getId()));

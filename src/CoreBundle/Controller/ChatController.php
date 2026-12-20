@@ -21,7 +21,7 @@ use LiveLMS\CoreBundle\Entity\Message;
 use LiveLMS\CoreBundle\Entity\MessageRelUser;
 use LiveLMS\CoreBundle\Entity\MessageTag;
 use LiveLMS\CoreBundle\Entity\User;
-use LiveLMS\CoreBundle\Entity\UserRelUser;
+use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
 use LiveLMS\CoreBundle\Helpers\AiHelper;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
@@ -42,7 +42,6 @@ use LiveLMS\CourseBundle\Repository\CChatConversationRepository;
 use LiveLMS\CourseBundle\Repository\CDocumentRepository;
 use LiveLMS\CourseBundle\Settings\SettingsCourseManager;
 use Security;
-use SocialManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -1259,8 +1258,7 @@ final class ChatController extends AbstractController
             return new JsonResponse(['ok' => false, 'error' => 'peer_not_found'], 404);
         }
 
-        $relation = SocialManager::get_relation_between_contacts((int) $me, $to);
-        if (!\in_array($relation, [UserRelUser::USER_RELATION_TYPE_FRIEND, UserRelUser::USER_RELATION_TYPE_GOODFRIEND], true)) {
+        if (!Container::getUserRepository()->canContactEducationalUser((int) $me, $to)) {
             return new JsonResponse(['ok' => false, 'error' => 'peer_not_allowed'], 403);
         }
 

@@ -14,10 +14,8 @@ use LiveLMS\Tests\AbstractApiTest;
 use LiveLMS\Tests\LiveLMSTestTrait;
 
 /**
- * An invitation puts a personal event in the invitee's own calendar, so the API must only accept
- * the invitees the interface offers: the user's contacts, unless the platform lets users message
- * everyone. Each denied case asserts the invitee got no link to the event, not only the status
- * code, and has a positive twin proving the denial does not come from a broken setup.
+ * Personal calendar invitations are restricted to administrators, regardless of legacy
+ * social relationships or messaging settings. Denied requests must not create recipient links.
  */
 final class CCalendarEventInvitationApiTest extends AbstractApiTest
 {
@@ -33,14 +31,14 @@ final class CCalendarEventInvitationApiTest extends AbstractApiTest
         $this->assertSame([], $this->invitedUserIds('StrangerEvent'));
     }
 
-    public function testCanInviteAContact(): void
+    public function testCannotInviteALegacyContact(): void
     {
         $ctx = $this->bootstrapScenario('contact');
 
         $this->createEvent($ctx['inviter'], 'ContactEvent', $ctx['contact']);
-        $this->assertResponseStatusCodeSame(201);
+        $this->assertResponseStatusCodeSame(403);
 
-        $this->assertSame([(int) $ctx['contact']->getId()], $this->invitedUserIds('ContactEvent'));
+        $this->assertSame([], $this->invitedUserIds('ContactEvent'));
     }
 
     public function testPendingRequestIsNotAContact(): void
@@ -53,7 +51,7 @@ final class CCalendarEventInvitationApiTest extends AbstractApiTest
         $this->assertSame([], $this->invitedUserIds('PendingEvent'));
     }
 
-    public function testCanInviteAStrangerWhenMessagingAllUsersIsAllowed(): void
+    public function testCannotInviteAStrangerWhenMessagingAllUsersIsAllowed(): void
     {
         $ctx = $this->bootstrapScenario('message_all');
         self::getContainer()->get(SettingsManager::class)->updateSetting(
@@ -62,9 +60,9 @@ final class CCalendarEventInvitationApiTest extends AbstractApiTest
         );
 
         $this->createEvent($ctx['inviter'], 'MessageAllEvent', $ctx['stranger']);
-        $this->assertResponseStatusCodeSame(201);
+        $this->assertResponseStatusCodeSame(403);
 
-        $this->assertSame([(int) $ctx['stranger']->getId()], $this->invitedUserIds('MessageAllEvent'));
+        $this->assertSame([], $this->invitedUserIds('MessageAllEvent'));
     }
 
     public function testAdminCanInviteAStranger(): void
@@ -90,16 +88,16 @@ final class CCalendarEventInvitationApiTest extends AbstractApiTest
         $this->assertSame([], $this->invitedUserIds('UpdateStrangerEvent'));
     }
 
-    public function testUpdateCanAddAContact(): void
+    public function testUpdateCannotAddALegacyContact(): void
     {
         $ctx = $this->bootstrapScenario('update_contact');
         $eventId = $this->createEvent($ctx['inviter'], 'UpdateContactEvent');
         $this->assertResponseStatusCodeSame(201);
 
         $this->updateEvent($ctx['inviter'], $eventId, 'UpdateContactEvent', $ctx['contact']);
-        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseStatusCodeSame(403);
 
-        $this->assertSame([(int) $ctx['contact']->getId()], $this->invitedUserIds('UpdateContactEvent'));
+        $this->assertSame([], $this->invitedUserIds('UpdateContactEvent'));
     }
 
     /**

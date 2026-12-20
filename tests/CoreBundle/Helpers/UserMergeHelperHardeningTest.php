@@ -288,7 +288,7 @@ final class UserMergeHelperHardeningTest extends KernelTestCase
             'c_forum_mailcue.user_id', 'c_forum_notification.user_id', 'c_wiki.user_id', 'c_wiki_mailcue.user_id', 'c_chat_connected.user_id',
             'exercise_attempt_recycle_bin.user_id', 'learning_path_tracking_recycle_bin.user_id', 'hotpotatoes_attempt.user_id',
             'hotpotatoes_attempt_review.reviewed_by_user_id', 'track_e_attempt_qualify.author', 'usergroup.author_id', 'user.creator_id',
-            'social_post_attachments.sys_insert_user_id', 'social_post_attachments.sys_lastedit_user_id', 'ticket_ticket.sys_insert_user_id',
+            'ticket_ticket.sys_insert_user_id',
             'ticket_ticket.sys_lastedit_user_id', 'ai_requests.user_id', 'welfare_report.target_user_id',
         ] as $entry) {
             $this->assertContains($entry, $update);

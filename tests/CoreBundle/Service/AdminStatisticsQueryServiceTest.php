@@ -278,25 +278,6 @@ final class AdminStatisticsQueryServiceTest extends KernelTestCase
         $this->assertCount(0, array_filter($names, static fn (string $l): bool => str_contains($l, 'rp_m5')));
     }
 
-    // ------------------------------------------------------------- friends
-
-    public function testContactsCountIgnoresHumanResourcesRelationsAndIsPerUser(): void
-    {
-        $a = $this->rawUser('f1');
-        $b = $this->rawUser('f2');
-        $c = $this->rawUser('f3');
-        $this->userRel($a, $b, 3);
-        $this->userRel($a, $c, 3);
-        $this->userRel($b, $a, 3);
-        $this->userRel($c, $a, 7);
-        $stats = $this->report('friends')['stats'];
-        $mine = array_values(array_filter($stats, static fn (array $r): bool => str_contains($r['label'], 'rp_f')));
-        $this->assertCount(2, $mine);
-        $this->assertSame(2, $mine[0]['value']);
-        $this->assertStringContainsString('Firstf1 Lastf1', $mine[0]['label']);
-        $this->assertSame(1, $mine[1]['value']);
-    }
-
     // ------------------------------------------------------ courses reports
 
     public function testCoursesByLanguageCountsEveryCourseOnce(): void

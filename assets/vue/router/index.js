@@ -7,14 +7,11 @@ import accountRoutes from "./account"
 import personalFileRoutes from "./personalfile"
 import messageRoutes from "./message"
 import userRoutes from "./user"
-import userGroupRoutes from "./usergroup"
-import userRelUserRoutes from "./userreluser"
 import calendarEventRoutes from "./ccalendarevent"
 import toolIntroRoutes from "./ctoolintro"
 import pageRoutes from "./page"
 import pageLayoutRoutes from "./pageLayout"
 import publicPageRoutes from "./publicPage"
-import socialNetworkRoutes from "./social"
 import fileManagerRoutes from "./filemanager"
 import skillRoutes from "./skill"
 import accessUrlRoutes from "./accessurl"
@@ -609,7 +606,6 @@ const router = createRouter({
     },
     fileManagerRoutes,
     ...portfolio,
-    socialNetworkRoutes,
     catalogue,
     adminRoutes,
     courseRoutes,
@@ -648,8 +644,6 @@ const router = createRouter({
     personalFileRoutes,
     messageRoutes,
     userRoutes,
-    userGroupRoutes,
-    userRelUserRoutes,
     calendarEventRoutes,
     toolIntroRoutes,
     pageRoutes,

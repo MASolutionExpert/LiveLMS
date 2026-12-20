@@ -17,7 +17,7 @@ class ReportRegistry
     public const CATEGORY_SECURITY = 'security';
     public const CATEGORY_LEARNING_ANALYTICS = 'learning_analytics';
     public const CATEGORY_GRADEBOOK = 'gradebook';
-    public const CATEGORY_SOCIAL = 'social';
+    public const CATEGORY_MESSAGING = 'messaging';
     public const CATEGORY_EXPORT = 'export';
 
     /**
@@ -48,7 +48,7 @@ class ReportRegistry
             self::CATEGORY_COURSE => get_lang('Course reports'),
             self::CATEGORY_LEARNING_ANALYTICS => get_lang('Learning analytics'),
             self::CATEGORY_GRADEBOOK => get_lang('Gradebook reports'),
-            self::CATEGORY_SOCIAL => get_lang('Social reports'),
+            self::CATEGORY_MESSAGING => get_lang('Messages'),
             self::CATEGORY_EXPORT => get_lang('Exports'),
         ];
     }
@@ -325,8 +325,8 @@ class ReportRegistry
             [
                 'id' => 'social_messages_received',
                 'title' => get_lang('Number of messages received'),
-                'description' => get_lang('Social messages received report.'),
-                'category' => self::CATEGORY_SOCIAL,
+                'description' => get_lang('Messages received report.'),
+                'category' => self::CATEGORY_MESSAGING,
                 'url' => '/admin/statistics?report=messagereceived',
                 'roles' => $admin,
                 'permission' => 'reports.platform',
@@ -334,18 +334,9 @@ class ReportRegistry
             [
                 'id' => 'social_messages_sent',
                 'title' => get_lang('Number of messages sent'),
-                'description' => get_lang('Social messages sent report.'),
-                'category' => self::CATEGORY_SOCIAL,
+                'description' => get_lang('Messages sent report.'),
+                'category' => self::CATEGORY_MESSAGING,
                 'url' => '/admin/statistics?report=messagesent',
-                'roles' => $admin,
-                'permission' => 'reports.platform',
-            ],
-            [
-                'id' => 'social_contacts_count',
-                'title' => get_lang('Contacts count'),
-                'description' => get_lang('Social contacts count report.'),
-                'category' => self::CATEGORY_SOCIAL,
-                'url' => '/admin/statistics?report=friends',
                 'roles' => $admin,
                 'permission' => 'reports.platform',
             ],
@@ -1079,7 +1070,7 @@ class ReportRegistry
                 'id' => 'social_skills_report',
                 'title' => get_lang('Skills report'),
                 'description' => get_lang('User skills report.'),
-                'category' => self::CATEGORY_SOCIAL,
+                'category' => self::CATEGORY_LEARNING_ANALYTICS,
                 'url' => '/main/social/my_skills_report.php',
                 'roles' => $learningFollowUp,
                 'permission' => 'reports.learning_analytics',

@@ -130,7 +130,7 @@ const findUsergroup = async (query) => {
       :edit-status="false"
       :show-status="false"
       link-list-name="resourceLinkList"
-      links-type="user_rel_users"
+      links-type="users"
       show-share-with-user
     />
     <BaseCheckbox

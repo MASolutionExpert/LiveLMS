@@ -18,11 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session as HttpSession;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 
-/**
- * Who a user may write to when the social network is on and messages to every platform user are not
- * allowed (the default): only confirmed friends and good friends. This list feeds the message
- * composer's recipient search (web and mobile) and the mobile send check.
- */
+/** Recipient search is independent of legacy social relations. */
 final class UserRepositoryMessageRecipientsTest extends KernelTestCase
 {
     use LiveLMSTestTrait;
@@ -47,7 +43,7 @@ final class UserRepositoryMessageRecipientsTest extends KernelTestCase
     }
 
     #[DataProvider('relationProvider')]
-    public function testOnlyConfirmedFriendsAreRecipients(int $relationType, bool $isRecipient): void
+    public function testLegacyRelationsDoNotGrantMessagingAccess(int $relationType, bool $isRecipient): void
     {
         $sender = $this->createUser('recipients_sender');
         $other = $this->createUser('recipients_other');
@@ -63,9 +59,9 @@ final class UserRepositoryMessageRecipientsTest extends KernelTestCase
 
     public static function relationProvider(): iterable
     {
-        yield 'friend' => [3, true];
+        yield 'friend' => [3, false];
 
-        yield 'good friend' => [4, true];
+        yield 'good friend' => [4, false];
 
         yield 'deleted' => [6, false];
 
@@ -78,14 +74,14 @@ final class UserRepositoryMessageRecipientsTest extends KernelTestCase
         yield 'friend request' => [10, false];
     }
 
-    public function testRelationOnlyGivesAccessToTheSideThatOwnsIt(): void
+    public function testNeitherSideOfLegacyRelationGetsAccess(): void
     {
         $sender = $this->createUser('recipients_sender');
         $other = $this->createUser('recipients_other');
         // One-way row (sender -> other): other is a recipient for sender, not the reverse.
         $this->relate($sender, $other, 3);
 
-        $this->assertContains($other->getId(), $this->recipientIds($sender, 'recipients_'));
+        $this->assertNotContains($other->getId(), $this->recipientIds($sender, 'recipients_'));
         $this->assertNotContains($sender->getId(), $this->recipientIds($other, 'recipients_'));
     }
 
@@ -101,7 +97,7 @@ final class UserRepositoryMessageRecipientsTest extends KernelTestCase
 
         $ids = $this->recipientIds($sender, 'recipients_');
 
-        $this->assertSame([$friend->getId()], $ids);
+        $this->assertSame([], $ids);
     }
 
     public function testSearchFilterStillApplies(): void
@@ -109,8 +105,9 @@ final class UserRepositoryMessageRecipientsTest extends KernelTestCase
         $sender = $this->createUser('recipients_sender');
         $alice = $this->createUser('recipients_alice');
         $bob = $this->createUser('recipients_bob');
-        $this->relate($sender, $alice, 3);
-        $this->relate($sender, $bob, 3);
+        $course = $this->createCourse('recipient search');
+        $course->addUserAsStudent($sender)->addUserAsTeacher($alice)->addUserAsTeacher($bob);
+        $this->getEntityManager()->flush();
 
         $this->assertSame([$alice->getId()], $this->recipientIds($sender, 'alice'));
     }

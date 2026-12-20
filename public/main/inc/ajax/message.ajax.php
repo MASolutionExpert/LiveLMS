@@ -14,33 +14,6 @@ require_once __DIR__.'/../global.inc.php';
 $action = $_GET['a'];
 
 switch ($action) {
-    case 'get_notifications_friends':
-        $userId = api_get_user_id();
-        // Close the session as we don't need it any further
-        session_write_close();
-        $listInvitations = [];
-        $temp = [];
-        if ('true' === api_get_setting('allow_social_tool')) {
-            $list = SocialManager::get_list_invitation_of_friends_by_user_id($userId, 3);
-
-            foreach ($list as $row) {
-                if (empty($row['user_sender_id'])) {
-                    continue;
-                }
-                $user = api_get_user_info($row['user_sender_id']);
-                $temp['title'] = $row['title'];
-                $temp['content'] = $row['content'];
-                $temp['date'] = $row['send_date'];
-                $temp['user_id'] = $user['id'];
-                $temp['fullname'] = $user['complete_name'];
-                $temp['email'] = $user['email'];
-                $temp['avatar'] = $user['avatar_small'];
-                $listInvitations[] = $temp;
-            }
-        }
-        header('Content-type:application/json');
-        echo json_encode($listInvitations);
-        break;
     case 'send_message':
         api_block_anonymous_users(false);
 
@@ -75,7 +48,14 @@ switch ($action) {
             }
         }
 
-        $result = MessageManager::send_message($_REQUEST['user_id'], $subject, $messageContent);
+        $recipientId = (int) ($_REQUEST['user_id'] ?? 0);
+        $allowedRecipients = Container::getUserRepository()->findUsersToSendMessage(api_get_user_id());
+        if (!in_array($recipientId, array_map(static fn ($user): int => (int) $user->getId(), $allowedRecipients), true)) {
+            http_response_code(403);
+            exit;
+        }
+
+        $result = MessageManager::send_message($recipientId, $subject, $messageContent);
         if ($result) {
             echo Display::return_message(get_lang('Your message has been sent.'), 'confirmation');
         } else {
@@ -84,26 +64,6 @@ switch ($action) {
                 'confirmation'
             );
         }
-        break;
-    case 'send_invitation':
-        api_block_anonymous_users(false);
-
-        // SocialManager::sendInvitationToUser() was called here but does not
-        // exist anywhere in the codebase (a real, pre-existing bug — every
-        // call to this action 500s). The actual, currently-working
-        // implementation lives in MessageRepository::sendInvitationToFriend(),
-        // used by the modern /social-network/user-action controller
-        // (SocialController::user(), case 'send_invitation') — delegating to
-        // the same method here instead of leaving this legacy action broken.
-        $subject = isset($_REQUEST['subject']) ? trim($_REQUEST['subject']) : '';
-        $invitationContent = isset($_REQUEST['content']) ? trim($_REQUEST['content']) : '';
-        $senderUser = api_get_user_entity(api_get_user_id());
-        $receiverUser = api_get_user_entity((int) $_REQUEST['user_id']);
-
-        $result = $senderUser && $receiverUser
-            ? Container::getMessageRepository()->sendInvitationToFriend($senderUser, $receiverUser, $subject, $invitationContent)
-            : false;
-        echo $result ? 1 : 0;
         break;
     case 'find_users':
         if (api_is_anonymous()) {

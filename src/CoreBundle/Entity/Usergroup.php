@@ -37,33 +37,12 @@ use Symfony\Component\Validator\Constraints as Assert;
             name: 'get_usergroup',
             provider: UsergroupStateProvider::class
         ),
-        new Put(security: "is_granted('EDIT', object)"),
-        new Patch(security: "is_granted('EDIT', object)"), new Delete(security: "is_granted('DELETE', object)"),
-        new GetCollection(
-            uriTemplate: '/usergroup/list/my',
-            normalizationContext: ['groups' => ['usergroup:read']],
-            security: "is_granted('ROLE_USER')",
-            name: 'get_my_usergroups',
-            provider: UsergroupStateProvider::class
-        ),
-        new GetCollection(
-            uriTemplate: '/usergroup/list/newest',
-            normalizationContext: ['groups' => ['usergroup:read']],
-            security: "is_granted('ROLE_USER')",
-            name: 'get_newest_usergroups',
-            provider: UsergroupStateProvider::class
-        ),
-        new GetCollection(
-            uriTemplate: '/usergroup/list/popular',
-            normalizationContext: ['groups' => ['usergroup:read']],
-            security: "is_granted('ROLE_USER')",
-            name: 'get_popular_usergroups',
-            provider: UsergroupStateProvider::class
-        ),
+        new Put(security: "is_granted('EDIT', object)", securityPostDenormalize: 'object.getGroupType() == 0'),
+        new Patch(security: "is_granted('EDIT', object)", securityPostDenormalize: 'object.getGroupType() == 0'), new Delete(security: "is_granted('DELETE', object)"),
         new GetCollection(
             uriTemplate: '/usergroups/search',
             normalizationContext: ['groups' => ['usergroup:read']],
-            security: "is_granted('ROLE_USER')",
+            security: "is_granted('ROLE_ADMIN')",
             name: 'search_usergroups',
             provider: UsergroupStateProvider::class
         ),
@@ -75,7 +54,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             provider: GroupMembersStateProvider::class
         ),
         new Post(
-            securityPostDenormalize: "is_granted('CREATE', object)",
+            securityPostDenormalize: "is_granted('CREATE', object) and object.getGroupType() == 0",
             processor: UsergroupPostStateProcessor::class
         ),
     ],

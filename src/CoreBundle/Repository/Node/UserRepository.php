@@ -28,8 +28,6 @@ use LiveLMS\CoreBundle\Entity\SessionRelUser;
 use LiveLMS\CoreBundle\Entity\Tag;
 use LiveLMS\CoreBundle\Entity\TrackELogin;
 use LiveLMS\CoreBundle\Entity\User;
-use LiveLMS\CoreBundle\Entity\Usergroup;
-use LiveLMS\CoreBundle\Entity\UsergroupRelUser;
 use LiveLMS\CoreBundle\Entity\UserRelTag;
 use LiveLMS\CoreBundle\Entity\UserRelUser;
 use LiveLMS\CoreBundle\Helpers\QueryCacheHelper;
@@ -344,11 +342,6 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
             ['table' => 'skill_rel_item_rel_user', 'field' => 'user_id', 'action' => 'delete'],
             ['table' => 'skill_rel_user', 'field' => 'user_id', 'action' => 'delete'],
             ['table' => 'skill_rel_user_comment', 'field' => 'feedback_giver_id', 'action' => 'delete'],
-            ['table' => 'social_post', 'field' => 'sender_id', 'action' => 'update'],
-            ['table' => 'social_post', 'field' => 'user_receiver_id', 'action' => 'update'],
-            ['table' => 'social_post_attachments', 'field' => 'sys_insert_user_id', 'action' => 'update'],
-            ['table' => 'social_post_attachments', 'field' => 'sys_lastedit_user_id', 'action' => 'update'],
-            ['table' => 'social_post_feedback', 'field' => 'user_id', 'action' => 'update'],
             ['table' => 'templates', 'field' => 'user_id', 'action' => 'update'],
             ['table' => 'ticket_assigned_log', 'field' => 'user_id', 'action' => 'update'],
             ['table' => 'ticket_assigned_log', 'field' => 'sys_insert_user_id', 'action' => 'update'],
@@ -833,14 +826,13 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
 
     /**
      * Condition matching the users that an unprivileged user may see: themselves, users related
-     * through UserRelUser, students of the courses they teach and of the session courses they coach.
+     * through courses: students of the courses they teach and of the session courses they coach.
      * The parameters are set on the given QueryBuilder.
      */
     public function getRelatedUsersCondition(QueryBuilder $qb, string $alias, int $currentUserId): Orx
     {
         $qb
             ->setParameter('currentUser', $currentUserId)
-            ->setParameter('deletedRel', [UserRelUser::USER_RELATION_TYPE_DELETED])
             ->setParameter('teacherStatus', CourseRelUser::TEACHER)
             ->setParameter('courseCoachStatus', Session::COURSE_COACH)
         ;
@@ -848,20 +840,6 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         return $qb->expr()->orX(
             // The user themselves.
             "$alias = :currentUser",
-            // Relationships the current user initiated.
-            $qb->expr()->exists(
-                'SELECT 1 FROM '.UserRelUser::class." uru1
-                 WHERE uru1.user = :currentUser
-                   AND uru1.friend = $alias
-                   AND uru1.relationType NOT IN (:deletedRel)"
-            ),
-            // Relationships where the current user is the target.
-            $qb->expr()->exists(
-                'SELECT 1 FROM '.UserRelUser::class." uru2
-                 WHERE uru2.friend = :currentUser
-                   AND uru2.user = $alias
-                   AND uru2.relationType NOT IN (:deletedRel)"
-            ),
             // Students of courses where the current user is a teacher.
             $qb->expr()->exists(
                 'SELECT 1 FROM '.CourseRelUser::class.' cru_t
@@ -888,6 +866,40 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         );
     }
 
+    public function getEducationalContactsCondition(QueryBuilder $qb, string $alias, int $currentUserId): Orx
+    {
+        $condition = $this->getRelatedUsersCondition($qb, $alias, $currentUserId);
+        // Teachers of the courses the current user is subscribed to.
+        $condition->add(
+            $qb->expr()->exists(
+                'SELECT 1 FROM '.CourseRelUser::class." cru_m
+                 WHERE cru_m.user = :currentUser
+                   AND EXISTS (
+                       SELECT 1 FROM '.CourseRelUser::class.' cru_tt
+                       WHERE cru_tt.user = $alias
+                         AND cru_tt.course = cru_m.course
+                         AND cru_tt.status = :teacherStatus
+                   )"
+            )
+        );
+        // Course coaches of the session courses the current user is subscribed to.
+        $condition->add(
+            $qb->expr()->exists(
+                'SELECT 1 FROM '.SessionRelCourseRelUser::class." srcru_m
+                 WHERE srcru_m.user = :currentUser
+                   AND EXISTS (
+                       SELECT 1 FROM '.SessionRelCourseRelUser::class.' srcru_cc
+                       WHERE srcru_cc.user = $alias
+                         AND srcru_cc.session = srcru_m.session
+                         AND srcru_cc.course = srcru_m.course
+                         AND srcru_cc.status = :courseCoachStatus
+                   )"
+            )
+        );
+
+        return $condition;
+    }
+
     /**
      * Whether an unprivileged user may see the given user: the users of getRelatedUsersCondition(),
      * plus the teachers of their courses and the course coaches of their session courses.
@@ -895,35 +907,7 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
     public function isRelatedUser(int $currentUserId, int $userId): bool
     {
         $qb = $this->createQueryBuilder('u');
-
-        $condition = $this->getRelatedUsersCondition($qb, 'u', $currentUserId);
-        // Teachers of the courses the current user is subscribed to.
-        $condition->add(
-            $qb->expr()->exists(
-                'SELECT 1 FROM '.CourseRelUser::class.' cru_m
-                 WHERE cru_m.user = :currentUser
-                   AND EXISTS (
-                       SELECT 1 FROM '.CourseRelUser::class.' cru_tt
-                       WHERE cru_tt.user = u
-                         AND cru_tt.course = cru_m.course
-                         AND cru_tt.status = :teacherStatus
-                   )'
-            )
-        );
-        // Course coaches of the session courses the current user is subscribed to.
-        $condition->add(
-            $qb->expr()->exists(
-                'SELECT 1 FROM '.SessionRelCourseRelUser::class.' srcru_m
-                 WHERE srcru_m.user = :currentUser
-                   AND EXISTS (
-                       SELECT 1 FROM '.SessionRelCourseRelUser::class.' srcru_cc
-                       WHERE srcru_cc.user = u
-                         AND srcru_cc.session = srcru_m.session
-                         AND srcru_cc.course = srcru_m.course
-                         AND srcru_cc.status = :courseCoachStatus
-                   )'
-            )
-        );
+        $condition = $this->getEducationalContactsCondition($qb, 'u', $currentUserId);
 
         $qb
             ->select('COUNT(u.id)')
@@ -931,6 +915,33 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
             ->andWhere($condition)
             ->setParameter('userId', $userId)
         ;
+
+        return (int) $qb->getQuery()->getSingleScalarResult() > 0;
+    }
+
+    private function educationalContactsQuery(int $senderId): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('u');
+        $this->addActiveAndNotAnonUserQueryBuilder($qb);
+        $this->addAccessUrlQueryBuilder(api_get_multiple_access_url() ? api_get_current_access_url_id() : 1, $qb);
+        $this->addNotCurrentUserQueryBuilder($senderId, $qb);
+        $qb->andWhere($this->getEducationalContactsCondition($qb, 'u', $senderId));
+
+        return $qb;
+    }
+
+    public function findEducationalContacts(int $senderId): array
+    {
+        return $senderId > 0 ? $this->educationalContactsQuery($senderId)->getQuery()->getResult() : [];
+    }
+
+    public function canContactEducationalUser(int $senderId, int $recipientId): bool
+    {
+        if ($senderId <= 0 || $recipientId <= 0 || $senderId === $recipientId) {
+            return false;
+        }
+        $qb = $this->educationalContactsQuery($senderId);
+        $qb->select('COUNT(u.id)')->andWhere('u.id = :recipientId')->setParameter('recipientId', $recipientId);
 
         return (int) $qb->getQuery()->getSingleScalarResult() > 0;
     }
@@ -960,54 +971,9 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         $this->addActiveAndNotAnonUserQueryBuilder($qb);
         $this->addAccessUrlQueryBuilder($accessUrlId, $qb);
 
-        $dql = null;
-        if ('true' === api_get_setting('allow_social_tool')) {
-            // All users
-            if ('true' === $allowSendMessageToAllUsers || api_is_platform_admin()) {
-                $this->addNotCurrentUserQueryBuilder($currentUserId, $qb);
-            /*$dql = "SELECT DISTINCT U
-                    FROM LiveLMS\CoreBundle\Entity\User U
-                    LEFT JOIN LiveLMS\CoreBundle\Entity\AccessUrlRelUser R
-                    WITH U = R.user
-                    WHERE
-                        U.active = 1 AND
-                        U.status != 6  AND
-                        U.id != {$currentUserId} AND
-                        R.url = {$accessUrlId}";*/
-            } else {
-                $this->addOnlyMyFriendsQueryBuilder($currentUserId, $qb);
-                /*$dql = 'SELECT DISTINCT U
-                        FROM LiveLMS\CoreBundle\Entity\AccessUrlRelUser R, LiveLMS\CoreBundle\Entity\UserRelUser UF
-                        INNER JOIN LiveLMS\CoreBundle\Entity\User AS U
-                        WITH UF.friendUserId = U
-                        WHERE
-                            U.active = 1 AND
-                            U.status != 6 AND
-                            UF.relationType NOT IN('.USER_RELATION_TYPE_DELETED.', '.USER_RELATION_TYPE_RRHH.") AND
-                            UF.user = {$currentUserId} AND
-                            UF.friendUserId != {$currentUserId} AND
-                            U = R.user AND
-                            R.url = {$accessUrlId}";*/
-            }
-        } else {
-            if ('true' === $allowSendMessageToAllUsers) {
-                $this->addNotCurrentUserQueryBuilder($currentUserId, $qb);
-            } else {
-                return [];
-            }
-
-            /*else {
-                $time_limit = (int) api_get_setting('time_limit_whosonline');
-                $online_time = time() - ($time_limit * 60);
-                $limit_date = api_get_utc_datetime($online_time);
-                $dql = "SELECT DISTINCT U
-                        FROM LiveLMS\CoreBundle\Entity\User U
-                        INNER JOIN LiveLMS\CoreBundle\Entity\TrackEOnline T
-                        ON U.id = T.loginUserId
-                        WHERE
-                          U.active = 1 AND
-                          T.loginDate >= '".$limit_date."'";
-            }*/
+        $this->addNotCurrentUserQueryBuilder($currentUserId, $qb);
+        if ('true' !== $allowSendMessageToAllUsers && !api_is_platform_admin()) {
+            $qb->andWhere($this->getEducationalContactsCondition($qb, 'u', $currentUserId));
         }
 
         if (!empty($searchFilter)) {
@@ -1137,24 +1103,6 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         return $qb;
     }
 
-    private function addOnlyMyFriendsQueryBuilder(int $userId, ?QueryBuilder $qb = null): QueryBuilder
-    {
-        $qb = $this->getOrCreateQueryBuilder($qb, 'u');
-        // u is the friend side of a confirmed relation owned by $userId (user_rel_user.user_id = $userId).
-        $qb
-            ->innerJoin('u.friendsWithMe', 'relations')
-            ->andWhere('relations.user = :user AND u.id <> :user')
-            ->andWhere('relations.relationType IN (:friendRelationTypes)')
-            ->setParameter('user', $userId, Types::INTEGER)
-            ->setParameter(
-                'friendRelationTypes',
-                [UserRelUser::USER_RELATION_TYPE_FRIEND, UserRelUser::USER_RELATION_TYPE_GOODFRIEND]
-            )
-        ;
-
-        return $qb;
-    }
-
     private function addNotCurrentUserQueryBuilder(int $userId, ?QueryBuilder $qb = null): QueryBuilder
     {
         $qb = $this->getOrCreateQueryBuilder($qb, 'u');
@@ -1164,36 +1112,6 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         ;
 
         return $qb;
-    }
-
-    public function getFriendsNotInGroup(int $userId, int $groupId)
-    {
-        $entityManager = $this->getEntityManager();
-
-        $subQueryBuilder = $entityManager->createQueryBuilder();
-        $subQuery = $subQueryBuilder
-            ->select('IDENTITY(ugr.user)')
-            ->from(UsergroupRelUser::class, 'ugr')
-            ->where('ugr.usergroup = :subGroupId')
-            ->andWhere('ugr.relationType IN (:subRelationTypes)')
-            ->getDQL()
-        ;
-
-        $queryBuilder = $entityManager->createQueryBuilder();
-        $query = $queryBuilder
-            ->select('u')
-            ->from(User::class, 'u')
-            ->leftJoin('u.friendsWithMe', 'uruf')
-            ->leftJoin('u.friends', 'urut')
-            ->where('uruf.friend = :userId OR urut.user = :userId')
-            ->andWhere($queryBuilder->expr()->notIn('u.id', $subQuery))
-            ->setParameter('userId', $userId)
-            ->setParameter('subGroupId', $groupId)
-            ->setParameter('subRelationTypes', [Usergroup::GROUP_USER_PERMISSION_PENDING_INVITATION])
-            ->getQuery()
-        ;
-
-        return $query->getResult();
     }
 
     public function getExtraUserData(int $userId, bool $prefix = false, bool $allVisibility = true, bool $splitMultiple = false, ?int $fieldFilter = null): array

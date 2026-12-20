@@ -28,7 +28,6 @@ const KNOWN_MENU_TABS = [
   "reporting",
   "platform_administration",
   "my_agenda",
-  "social",
   "videoconference",
   "diagnostics",
   "catalogue",

@@ -8,7 +8,6 @@ namespace LiveLMS\CoreBundle\Tool;
 
 use LiveLMS\CoreBundle\Entity\MessageAttachment;
 use LiveLMS\CoreBundle\Entity\PersonalFile;
-use LiveLMS\CoreBundle\Entity\SocialPostAttachment;
 use LiveLMS\CoreBundle\Entity\TicketMessageAttachment;
 
 class User extends AbstractTool implements ToolInterface
@@ -44,7 +43,6 @@ class User extends AbstractTool implements ToolInterface
             'files' => PersonalFile::class,
             'message_attachments' => MessageAttachment::class,
             'ticket_message_attachments' => TicketMessageAttachment::class,
-            'social_post_attachments' => SocialPostAttachment::class,
         ];
     }
 }

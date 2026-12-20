@@ -7,7 +7,7 @@ export function useCalendarInvitations() {
 
   const isPersonalCalendar = null === cidReqStore.course
 
-  const allowCollectiveInvitations = isPersonalCalendar
+  const allowCollectiveInvitations = securirtyStore.isAdmin && isPersonalCalendar
   const allowSubscriptions = securirtyStore.isAdmin && isPersonalCalendar
 
   return {

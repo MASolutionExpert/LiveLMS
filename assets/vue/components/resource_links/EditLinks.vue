@@ -30,9 +30,7 @@ import { ref } from "vue"
 import VueMultiselect from "vue-multiselect"
 import isEmpty from "lodash/isEmpty"
 import { RESOURCE_LINK_PUBLISHED } from "../../constants/entity/resourcelink.js"
-import { useSecurityStore } from "../../store/securityStore"
 import userService from "../../services/userService"
-import userRelUserService from "../../services/userRelUserService"
 import { useCidReqStore } from "../../store/cidReq"
 import { storeToRefs } from "pinia"
 import sessionRelCourseRelUserService from "../../services/sessionRelCourseRelUserService"
@@ -74,7 +72,6 @@ const users = ref([])
 const selectedUsers = ref([])
 const isLoading = ref(false)
 
-const securityStore = useSecurityStore()
 const cidReqStore = useCidReqStore()
 
 const { course, session } = storeToRefs(cidReqStore)
@@ -101,13 +98,6 @@ function findUsers(query) {
   userService
     .findBySearchTerm(query)
     .then(({ items }) => (users.value = items))
-    .finally(() => (isLoading.value = false))
-}
-
-function findUserRelUsers(query) {
-  userRelUserService
-    .searchRelationshipByUsername(securityStore.user["@id"], query)
-    .then(({ items }) => (users.value = items.map((relationship) => relationship.friend)))
     .finally(() => (isLoading.value = false))
 }
 
@@ -157,10 +147,6 @@ function asyncFind(query) {
   switch (props.linksType) {
     case "users":
       findUsers(query)
-      break
-
-    case "user_rel_users":
-      findUserRelUsers(query)
       break
 
     case "course_students":

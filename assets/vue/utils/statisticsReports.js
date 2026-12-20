@@ -40,11 +40,10 @@ export const reportGroups = [
     ],
   },
   {
-    label: "Social",
+    label: "Messages",
     items: [
       { report: "messagereceived", label: "Number of messages received" },
       { report: "messagesent", label: "Number of messages sent" },
-      { report: "friends", label: "Contacts count" },
     ],
   },
   {
