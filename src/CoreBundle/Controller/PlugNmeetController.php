@@ -14,6 +14,7 @@ use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Entity\Session;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
+use LiveLMS\CoreBundle\Helpers\AccessUrlScopeHelper;
 use LiveLMS\CoreBundle\Helpers\StudentViewHelper;
 use LiveLMS\CoreBundle\Repository\ConferenceMeetingRepository;
 use LiveLMS\CoreBundle\Security\Authorization\Voter\SessionVoter;
@@ -33,7 +34,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class PlugNmeetController extends BaseController
 {
     #[Route('/conference/plugnmeet/join/{id}', name: 'plugnmeet_join', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function join(int $id, Request $request, ConferenceMeetingRepository $meetings, AccessUrlHelper $urls, CourseAccessResolver $access, StudentViewHelper $studentView, PlugNmeetClient $provider): Response
+    public function join(AccessUrlScopeHelper $scope, int $id, Request $request, ConferenceMeetingRepository $meetings, AccessUrlHelper $urls, CourseAccessResolver $access, StudentViewHelper $studentView, PlugNmeetClient $provider): Response
     {
         $user = $this->getUser();
         $portal = $urls->getCurrent();
@@ -52,7 +53,8 @@ final class PlugNmeetController extends BaseController
             throw $this->createNotFoundException();
         }
 
-        $moderator = $this->moderator($user, $portal, $course, $meeting->getSession(), $access) && !$studentView->isActive();
+        $moderator = ($this->canManageCourse($scope, $user, $portal, $course, $meeting->getSession())
+            || $this->moderator($user, $portal, $course, $meeting->getSession(), $access)) && !$studentView->isActive();
 
         // Group-scoped rooms require a separate membership policy.
         if ($meeting->getGroup()) {
@@ -102,6 +104,14 @@ final class PlugNmeetController extends BaseController
 
     private const PREFIX = 'lms-scheduled-';
 
+    private function canManageCourse(AccessUrlScopeHelper $scope, User $user, AccessUrl $portal, Course $course, ?Session $session): bool
+    {
+        return $scope->canGrantGlobalAdminRole($user) && !$this->isGranted('IS_IMPERSONATOR')
+            && $course->getUrls()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId())
+            && (!$session || ($session->hasCourse($course)
+                && $session->getUrls()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId())));
+    }
+
     private function moderator(User $user, AccessUrl $portal, Course $course, ?Session $session, CourseAccessResolver $access): bool
     {
         $onPortal = static fn ($key, $link): bool => $link->getUrl()?->getId() === $portal->getId();
@@ -130,11 +140,11 @@ final class PlugNmeetController extends BaseController
     }
 
     #[Route('/conference/plugnmeet/course/{meetingCourseId}/{meetingSessionId}', name: 'plugnmeet_schedule', requirements: ['meetingCourseId' => '\d+', 'meetingSessionId' => '\d+'], methods: ['GET', 'POST'])]
-    public function schedule(int $meetingCourseId, int $meetingSessionId, Request $request, EntityManagerInterface $em, AccessUrlHelper $urls, CourseAccessResolver $access, StudentViewHelper $studentView, PlugNmeetClient $provider, CsrfTokenManagerInterface $csrf): Response
+    public function schedule(AccessUrlScopeHelper $scope, int $meetingCourseId, int $meetingSessionId, Request $request, EntityManagerInterface $em, AccessUrlHelper $urls, CourseAccessResolver $access, StudentViewHelper $studentView, PlugNmeetClient $provider, CsrfTokenManagerInterface $csrf): Response
     {
         $user = $this->getUser();
         $portal = $urls->getCurrent();
-        if (!$provider->configured() || !$user instanceof User || !$user->isActive() || !$portal || 1 !== $portal->getActive()) {
+        if (!$user instanceof User || !$user->isActive() || !$portal || 1 !== $portal->getActive()) {
             throw $this->createNotFoundException();
         }
         $course = $em->find(Course::class, $meetingCourseId);
@@ -142,13 +152,26 @@ final class PlugNmeetController extends BaseController
         if (!$course || ($meetingSessionId && !$session)) {
             throw $this->createNotFoundException();
         }
+        $administrator = $this->canManageCourse($scope, $user, $portal, $course, $session);
         $operator = $session && $user->hasRole('ROLE_SESSION_MANAGER')
             && $session->hasUserAsSessionAdmin($user) && $session->hasCourse($course)
             && !$course->isHidden()
             && $session->getUrls()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId())
             && $course->getUrls()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId())
             && $user->getPortals()->exists(static fn ($k, $rel) => $rel->getUrl()?->getId() === $portal->getId());
-        $canSchedule = ($operator || $this->moderator($user, $portal, $course, $session, $access)) && !$studentView->isActive();
+        $canSchedule = ($administrator || $operator || $this->moderator($user, $portal, $course, $session, $access)) && !$studentView->isActive();
+        if (!$provider->configured()) {
+            if (!$request->isMethod('GET') || $request->query->getBoolean('attendance')) {
+                throw new ServiceUnavailableHttpException();
+            }
+
+            return $this->json([
+                'items' => [],
+                'token' => null,
+                'configured' => false,
+                'settings' => $administrator && $canSchedule ? $this->generateUrl('plugnmeet_settings') : null,
+            ], 200, ['Cache-Control' => 'private, no-store']);
+        }
         if ($request->isMethod('GET') && $request->query->getBoolean('attendance')) {
             if (!$canSchedule) {
                 throw $this->createAccessDeniedException();

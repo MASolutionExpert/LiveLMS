@@ -865,9 +865,7 @@ class MessageManager
                 $image = $user_sender_info['avatar'];
 
                 $user_info = '<div class="author"><img class="img-responsive img-circle" src="'.$image.'" alt="'.$name.'"  width="64" height="64" title="'.$name.'" /></div>';
-                $user_info .= '<div class="name"><a href="'.api_get_path(
-                        WEB_PATH
-                    ).'main/social/profile.php?u='.$topic['user_sender_id'].'">'.$name.'&nbsp;</a></div>';
+                $user_info .= '<div class="name">'.Security::remove_XSS($name).'</div>';
 
                 $html .= '<div class="col-xs-4 col-md-2">';
                 $html .= $user_info;
@@ -1066,10 +1064,7 @@ class MessageManager
             .(!empty($files_attachments) ? implode('<br />', $files_attachments) : '')
             .'</div>';
         $main_content .= '<div class="col-md-10">';
-        $user_link = Display::url(
-            $name,
-            $webCodePath.'social/profile.php?u='.$main_message['user_sender_id']
-        );
+        $user_link = Security::remove_XSS($name);
         $main_content .= '<div class="message-content"> ';
         $main_content .= '<div class="username">'.$user_link.'</div>';
         $main_content .= $date;
@@ -1161,10 +1156,7 @@ class MessageManager
                 $links .= '</div>';
 
                 $userPicture = $user_sender_info['avatar'];
-                $user_link = Display::url(
-                    $name,
-                    $webCodePath.'social/profile.php?u='.$topic['user_sender_id']
-                );
+                $user_link = Security::remove_XSS($name);
                 $html_items .= '<div class="row">';
                 $html_items .= '<div class="col-md-2">';
                 $html_items .= '<div class="avatar-author">';

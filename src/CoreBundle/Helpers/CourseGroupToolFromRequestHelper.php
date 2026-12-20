@@ -20,7 +20,6 @@ final class CourseGroupToolFromRequestHelper
      * the Vue routes of each tool.
      */
     private const array PATH_PREFIXES = [
-        '/main/forum/' => CourseGroupTool::FORUM,
         '/resources/document/' => CourseGroupTool::DOCUMENTS,
         '/main/calendar/' => CourseGroupTool::CALENDAR,
         '/resources/ccalendarevent' => CourseGroupTool::CALENDAR,

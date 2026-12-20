@@ -4,10 +4,32 @@ declare(strict_types=1);
 
 namespace LiveLMS\Tests\CoreBundle\State;
 
-use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use LiveLMS\Tests\LiveLMSTestTrait;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-final class NativeCourseToolsTest extends KernelTestCase
+use const JSON_THROW_ON_ERROR;
+
+final class NativeCourseToolsTest extends WebTestCase
 {
+    use LiveLMSTestTrait;
+
+    public function testNativeAdminAndCourseDataExcludeRetiredTools(): void
+    {
+        $client = self::createClient();
+        $client->loginUser($this->getAdmin());
+        foreach (['/admin/index', '/api/c_tools?cid=1&sid=0', '/course/1/home.json?sid=0', '/conference/plugnmeet/course/1/0'] as $url) {
+            $client->request('GET', $url, [], [], ['HTTP_ACCEPT' => str_starts_with($url, '/api/') ? 'application/ld+json' : 'application/json']);
+            self::assertSame(200, $client->getResponse()->getStatusCode(), $url);
+            $body = (string) $client->getResponse()->getContent();
+            self::assertNotEmpty(json_decode($body, true, flags: JSON_THROW_ON_ERROR));
+            self::assertDoesNotMatchRegularExpression('~/(?:academy|social|main/social|resources/forum)(?:/|")~i', str_replace('\/', '/', $body));
+            if (str_starts_with($url, '/api/')) {
+                self::assertStringContainsString('document', $body);
+                self::assertDoesNotMatchRegularExpression('~"title"\s*:\s*"(?:forum|social|community)"~i', $body);
+            }
+        }
+    }
+
     public function testRetiredRoutesAreAbsentAndAccountServicesRemain(): void
     {
         self::bootKernel();

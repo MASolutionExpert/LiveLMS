@@ -43244,3 +43244,6 @@ msgstr "دریافت گزارش حضور و غیاب ممکن نشد"
 
 msgid "Unable to load or save the class. Please try again."
 msgstr "دریافت یا ذخیره کلاس ممکن نشد. دوباره تلاش کنید."
+
+msgid "Online classes are not enabled yet."
+msgstr "کلاس آنلاین هنوز فعال نشده است."

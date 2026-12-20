@@ -500,11 +500,6 @@ final class CourseStudentInfoHelper
                 'label' => 'Exercises',
                 'url' => $this->buildLegacyToolUrl('exercises', $courseId, $sessionId),
             ],
-            'forum' => [
-                'key' => 'forums',
-                'label' => 'Forums',
-                'url' => $this->buildLegacyToolUrl('forums', $courseId, $sessionId),
-            ],
             'student_publication' => [
                 'key' => 'assignments',
                 'label' => 'Assignments',
@@ -557,10 +552,6 @@ final class CourseStudentInfoHelper
             return ['key' => 'exercises', 'label' => 'Exercises', 'url' => $this->buildLegacyToolUrl('exercises', $courseId, $sessionId)];
         }
 
-        if (str_contains($titles, 'forums') || str_contains($titles, 'forum_')) {
-            return ['key' => 'forums', 'label' => 'Forums', 'url' => $this->buildLegacyToolUrl('forums', $courseId, $sessionId)];
-        }
-
         if (str_contains($titles, 'wikis') || str_contains($titles, 'wiki')) {
             return ['key' => 'wikis', 'label' => 'Wikis', 'url' => $this->buildLegacyToolUrl('wikis', $courseId, $sessionId)];
         }
@@ -598,7 +589,6 @@ final class CourseStudentInfoHelper
             'documents' => $base.'resources/document/'.$parentResourceNodeId.'/?'.$qs,
             'learnpaths' => $base.'resources/lp/'.$parentResourceNodeId.'/?'.$qs,
             'exercises' => $base.'resources/exercise/'.$parentResourceNodeId.'/?'.$qs,
-            'forums' => $base.'resources/forum/'.$parentResourceNodeId.'/?'.$qs,
             'wikis' => $base.'resources/wiki/'.$parentResourceNodeId.'/?'.$qs,
             'links' => $base.'resources/links/'.$parentResourceNodeId.'/?'.$qs,
             'surveys' => $base.'resources/survey/'.$parentResourceNodeId.'/?'.$qs,
@@ -1999,9 +1989,6 @@ final class CourseStudentInfoHelper
             // Learnpath: allow lps + internal lp_* types (but categories are excluded above).
             'learnpath' => 'lps' === $t || str_starts_with($t, 'lp_'),
 
-            // Forum: allow forums + forum_* (categories excluded above).
-            'forum' => 'forums' === $t || str_starts_with($t, 'forum_'),
-
             // Survey: surveys + survey_questions.
             'survey' => 'surveys' === $t || 'survey_questions' === $t,
 
@@ -2101,13 +2088,6 @@ final class CourseStudentInfoHelper
                 'label' => 'Exercises',
                 'url' => $this->buildLegacyToolUrl('exercises', $courseId, $sessionId),
                 'trackTools' => ['quiz', 'exercise'],
-            ],
-
-            'forum' => [
-                'key' => 'forums',
-                'label' => 'Forums',
-                'url' => $this->buildLegacyToolUrl('forums', $courseId, $sessionId),
-                'trackTools' => ['forum'],
             ],
 
             'wiki' => [

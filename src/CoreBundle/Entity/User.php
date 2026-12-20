@@ -1880,11 +1880,6 @@ class User implements UserInterface, EquatableInterface, ResourceInterface, Reso
         return $this;
     }
 
-    public function getProfileUrl(): string
-    {
-        return '/main/social/profile.php?u='.$this->id;
-    }
-
     public function getIconStatus(): string
     {
         $hasCertificates = $this->getGradeBookCertificates()->count() > 0;

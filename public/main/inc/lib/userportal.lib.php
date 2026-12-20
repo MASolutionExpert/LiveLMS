@@ -329,13 +329,8 @@ class IndexManager
             $userPicture = UserManager::getUserPicture(api_get_user_id(), USER_IMAGE_SIZE_ORIGINAL);
             $content = null;
 
-            if ('true' == api_get_setting('allow_social_tool')) {
-                $content .= '<a style="text-align:center" href="'.api_get_path(WEB_CODE_PATH).'social/home.php">
-                <img class="img-circle" src="'.$userPicture.'"></a>';
-            } else {
-                $content .= '<a style="text-align:center" href="'.api_get_path(WEB_CODE_PATH).'auth/profile.php">
-                <img class="img-circle" title="'.get_lang('Edit profile').'" src="'.$userPicture.'"></a>';
-            }
+            $content .= '<a style="text-align:center" href="'.api_get_path(WEB_CODE_PATH).'auth/profile.php">
+            <img class="img-circle" title="'.get_lang('Edit profile').'" src="'.$userPicture.'"></a>';
 
             $html = $this->showRightBlock(
                 null,
@@ -354,10 +349,6 @@ class IndexManager
     public function return_navigation_links()
     {
         $items = [];
-        // Deleting the myprofile link.
-        if ('true' == api_get_setting('allow_social_tool')) {
-            unset($this->tpl->menu_navigation['myprofile']);
-        }
 
         $hideMenu = ('true' === api_get_setting('display.hide_main_navigation_menu'));
         if (true === $hideMenu) {

@@ -216,8 +216,6 @@ class CourseToolAccessTracker
             'glossary' => 'glossary',
             'links' => 'link',
             'link' => 'link',
-            'forum' => 'forum',
-            'forums' => 'forum',
             'quiz' => 'quiz',
             'quizzes' => 'quiz',
             'exercise' => 'quiz',

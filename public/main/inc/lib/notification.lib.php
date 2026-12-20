@@ -178,30 +178,6 @@ class Notification extends Model
             case self::NOTIFICATION_TYPE_DIRECT_MESSAGE:
                 $newTitle = $title;
                 break;
-            case self::NOTIFICATION_TYPE_INVITATION:
-                if (!empty($senderInfo)) {
-                    $senderName = api_get_person_name(
-                        $senderInfo['firstname'],
-                        $senderInfo['lastname'],
-                        null,
-                        PERSON_NAME_EMAIL_ADDRESS
-                    );
-                    $newTitle .= sprintf(get_lang('You have a new invitation from %s', $recipientLanguage), $senderName);
-                }
-                break;
-            case self::NOTIFICATION_TYPE_GROUP:
-                if (!empty($senderInfo)) {
-                    $senderName = $senderInfo['group_info']['title'];
-                    $newTitle .= sprintf(get_lang('You have received a new message in group %s', $recipientLanguage), $senderName);
-                    $senderName = api_get_person_name(
-                        $senderInfo['user_info']['firstname'],
-                        $senderInfo['user_info']['lastname'],
-                        null,
-                        PERSON_NAME_EMAIL_ADDRESS
-                    );
-                    $newTitle .= $senderName;
-                }
-                break;
         }
 
         if ($forceTitleWhenSendingEmail) {
@@ -254,14 +230,8 @@ class Notification extends Model
                 $defaultStatus = self::NOTIFY_MESSAGE_AT_ONCE;
                 break;
             case self::NOTIFICATION_TYPE_INVITATION:
-                $settingToCheck = 'mail_notify_invitation';
-                $defaultStatus = self::NOTIFY_INVITATION_AT_ONCE;
-                break;
             case self::NOTIFICATION_TYPE_GROUP:
-                $settingToCheck = 'mail_notify_group_message';
-                $defaultStatus = self::NOTIFY_GROUP_AT_ONCE;
-                $avoid_my_self = true;
-                break;
+                return false;
             default:
                 $defaultStatus = self::NOTIFY_MESSAGE_AT_ONCE;
                 break;
@@ -413,32 +383,6 @@ class Notification extends Model
                     get_lang('See message', $recipientLanguage),
                     $baseUrl . '/resources/messages/show?id=/api/messages/' . $messageId
                 );
-                break;
-            case self::NOTIFICATION_TYPE_INVITATION:
-                if (!empty($senderInfo)) {
-                    $newMessageText = sprintf(
-                        get_lang('You have a new invitation from %s', $recipientLanguage),
-                        $senderInfoName
-                    );
-                }
-                $linkToNewMessage = Display::url(
-                    get_lang('See invitation', $recipientLanguage),
-                    $baseUrl . '/main/social/invitations.php'
-                );
-                break;
-            case self::NOTIFICATION_TYPE_GROUP:
-                $topicPage = isset($_REQUEST['topics_page_nr']) ? (int) $_REQUEST['topics_page_nr'] : 0;
-                if (!empty($senderInfo)) {
-                    $senderName = $senderInfo['group_info']['title'];
-                    $newMessageText = sprintf(get_lang('You have received a new message in group %s', $recipientLanguage), $senderName);
-                    $senderName = Display::url(
-                        $senderInfoName,
-                        $baseUrl . '/main/social/profile.php?' . $senderInfo['user_info']['user_id']
-                    );
-                    $newMessageText .= '<br />' . get_lang('User', $recipientLanguage) . ': ' . $senderName;
-                }
-                $groupUrl = $baseUrl . '/resources/usergroups/show/' . $senderInfo['group_info']['id'];
-                $linkToNewMessage = Display::url(get_lang('See message', $recipientLanguage), $groupUrl);
                 break;
         }
         $preferenceUrl = $baseUrl . '/main/auth/profile.php';

@@ -1,6 +1,10 @@
 <template>
   <section class="rounded-xl border border-gray-25 bg-white p-4">
     <p v-if="busy && !items.length">{{ t("Loading") }}</p>
+    <p v-else-if="!configured">
+      {{ t("Online classes are not enabled yet.") }}
+      <a v-if="settings" :href="settings" class="text-primary underline">{{ t("Settings") }}</a>
+    </p>
     <p v-else-if="!error && !items.length">{{ t("No online classes scheduled") }}</p>
     <p
       v-if="error"
@@ -149,6 +153,8 @@ const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
 const date = (value) =>
   new Date(value * 1000).toLocaleString(locale.value.replaceAll("_", "-"), { dateStyle: "medium", timeStyle: "short" })
 const items = ref([])
+const configured = ref(true)
+const settings = ref(null)
 const token = ref(null)
 const title = ref("")
 const start = ref("")
@@ -194,6 +200,8 @@ async function load(body) {
     if (!response.ok) throw new Error()
     const result = await response.json()
     items.value = result.items
+    configured.value = result.configured !== false
+    settings.value = result.settings || null
     token.value = result.token
     if (body) {
       title.value = ""
