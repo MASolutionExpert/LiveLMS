@@ -1012,9 +1012,9 @@ img.course-tool__icon {
 html:lang(fa) body,
 html[lang^="fa_"] body {
   --font-family: Tahoma, "Noto Sans Arabic", sans-serif;
-  font-family: var(--font-family);
+  font-family: var(--font-family) !important;
 
   button, input, textarea, select, .p-component, h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-family);
+    font-family: var(--font-family) !important;
   }
 }
