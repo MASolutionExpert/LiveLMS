@@ -819,7 +819,6 @@ final readonly class CourseSettingsManager
             ], collapsed: true);
         }
 
-
         $sections[] = $this->section('assignments', 'Assignments', 'file-text', [
             $this->field('show_score', 'Default setting for the visibility of newly posted files', 'radio', options: [
                 ['label' => 'New documents are visible for all users', 'value' => 0],

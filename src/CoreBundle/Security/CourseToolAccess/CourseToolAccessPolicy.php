@@ -15,7 +15,9 @@ final readonly class CourseToolAccessPolicy
 {
     public const array RETIRED_TYPES = ['forums', 'forum_categories', 'forum_threads', 'forum_posts', 'forum_attachments'];
 
-    public function __construct(private EntityManagerInterface $entityManager) {}
+    public function __construct(
+        private EntityManagerInterface $entityManager
+    ) {}
 
     public function canAccessNode(ResourceNode $node): bool
     {

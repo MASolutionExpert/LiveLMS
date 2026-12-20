@@ -114,7 +114,7 @@ final class CToolStateProvider implements ProviderInterface
         foreach ($courseTools as $cTool) {
             $storedName = $this->getStoredCourseToolName($cTool);
             $canonicalName = $this->normalizeCourseToolKey($storedName);
-            if (in_array($canonicalName, ['forum', 'social', 'community'], true)) {
+            if (\in_array($canonicalName, ['forum', 'social', 'community'], true)) {
                 continue;
             }
 
@@ -149,7 +149,6 @@ final class CToolStateProvider implements ProviderInterface
             if ('teams' === $resolvedName && !$this->pluginHelper->isPluginEnabled('Teams')) {
                 continue;
             }
-
 
             if ($this->shouldHideToolFromTeacher($cTool, $resolvedName, $hiddenToolsFromTeachers, $user)) {
                 continue;

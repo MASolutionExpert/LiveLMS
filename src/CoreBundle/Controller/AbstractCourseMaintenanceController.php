@@ -1568,7 +1568,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
 
         $getBucket = fn (array $a, string $key): array => (isset($a[$key]) && \is_array($a[$key])) ? $a[$key] : [];
 
-
         // ---------- Generic + quiz/survey/gradebook ----------
         $keep = [];
         foreach ($selected as $type => $ids) {

@@ -11,7 +11,6 @@ use LiveLMS\CourseBundle\Entity\CForumAttachment;
 use LiveLMS\CourseBundle\Entity\CForumCategory;
 use LiveLMS\CourseBundle\Entity\CForumPost;
 use LiveLMS\CourseBundle\Entity\CForumThread;
-
 use Symfony\Component\DependencyInjection\Attribute\When;
 
 // Reproduce historical resource IDs for archived-data tests only.
