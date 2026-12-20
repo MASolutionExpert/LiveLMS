@@ -37,7 +37,7 @@ class PortfolioNotifier
             );
         } else {
             $path = sprintf(
-                'social/portfolio/item/%d#portfolio-comment-%d',
+                'account/portfolio/item/%d#portfolio-comment-%d',
                 (int) $item->getId(),
                 (int) $comment->getId(),
             );

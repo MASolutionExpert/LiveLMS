@@ -187,7 +187,7 @@ class PortfolioController
     {
         global $this_section;
 
-        $this_section = $this->course ? SECTION_COURSES : SECTION_SOCIAL;
+        $this_section = $this->course ? SECTION_COURSES : SECTION_MYPROFILE;
 
         $view = new Template($toolName);
 

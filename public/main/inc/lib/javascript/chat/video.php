@@ -20,7 +20,7 @@ if (!$chatVideo) {
     exit;
 }
 
-$friend_html = SocialManager::listMyFriendsBlock($user_id, '', false);
+$friend_html = UserManager::renderCourseContacts($user_id, false);
 $isSender = $chatVideo->getFromUser() === api_get_user_id();
 $isReceiver = $chatVideo->getToUser() === api_get_user_id();
 

@@ -75,7 +75,7 @@ $template = new Template($nameTools);
 $template->assign('user', $user);
 $template->assign(
     'user_avatar',
-    SocialManager::show_social_avatar_block('home', 0, $user->getId())
+    Display::img(UserManager::getUserPicture($user->getId(), USER_IMAGE_SIZE_MEDIUM), '')
 );
 $template->assign(
     'gamification_stars',

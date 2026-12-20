@@ -10,11 +10,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use LiveLMS\CoreBundle\Entity\Course;
 use LiveLMS\CoreBundle\Helpers\UserHelper;
 use LiveLMS\CoreBundle\Security\Authorization\Voter\CourseVoter;
-use SocialManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use UserManager;
 
 /**
  * @author Julio Montoya <gugli100@gmail.com>.
@@ -32,7 +32,7 @@ class OnlineController extends BaseController
     {
         // @todo don't use legacy code
         $users = who_is_online(0, MAX_ONLINE_USERS);
-        $users = SocialManager::display_user_list($users);
+        $users = UserManager::display_user_list($users);
 
         return $this->render(
             '@LiveLMSCore/Online/index.html.twig',
@@ -58,7 +58,7 @@ class OnlineController extends BaseController
             $course->getCode()
         );
 
-        $users = SocialManager::display_user_list($users);
+        $users = UserManager::display_user_list($users);
 
         return $this->render(
             '@LiveLMSCore/Online/index.html.twig',
@@ -88,7 +88,7 @@ class OnlineController extends BaseController
             $cidReq
         );
 
-        $users = SocialManager::display_user_list($users);
+        $users = UserManager::display_user_list($users);
 
         return $this->render(
             '@LiveLMSCore/Online/index.html.twig',

@@ -96,7 +96,7 @@ class Chat extends Model
      */
     public function getContacts(): string
     {
-        $html = (string) SocialManager::listMyFriendsBlock(api_get_user_id(), '', true);
+        $html = (string) UserManager::renderCourseContacts(api_get_user_id(), true);
 
         // Add AI Tutor contact when enabled (global chat).
         $aiFeatureAccessHelper = Container::$container->get(AiFeatureAccessHelper::class);

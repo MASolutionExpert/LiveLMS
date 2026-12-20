@@ -812,7 +812,7 @@ class CourseChatUtils
             'lastname'      => $user->getLastname(),
             'status'        => $status,
             'image_url'     => UserManager::getUserPicture($user->getId()),
-            'profile_url'   => api_get_path(WEB_CODE_PATH).'social/profile.php?u='.$user->getId(),
+            "profile_url" => "",
             'complete_name' => $completeName,
             'username'      => $username,
             'email'         => $user->getEmail(),

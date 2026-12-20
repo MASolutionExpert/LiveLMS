@@ -201,7 +201,6 @@ define('SECTION_COURSE_ADMIN', 'course_admin');
 define('SECTION_PLATFORM_ADMIN', 'platform_admin');
 define('SECTION_MYGRADEBOOK', 'mygradebook');
 define('SECTION_TRACKING', 'session_my_space');
-define('SECTION_SOCIAL', 'social-network');
 define('SECTION_DASHBOARD', 'dashboard');
 define('SECTION_REPORTS', 'reports');
 define('SECTION_GLOBAL', 'global');
@@ -1528,7 +1527,7 @@ function _api_format_user($user, $add_password = false, $loadAvatars = true)
         $result['profile_completed'] = $user['profile_completed'];
     }
 
-    $result['profile_url'] = api_get_path(WEB_CODE_PATH).'social/profile.php?u='.$user_id;
+    $result["profile_url"] = "";
 
     // Send message link
     $sendMessage = api_get_path(WEB_AJAX_PATH).'user_manager.ajax.php?a=get_user_popup&user_id='.$user_id;
@@ -1806,7 +1805,7 @@ function api_get_user_info_from_entity(
         $result['password'] = $user->getPassword();
     }
 
-    $result['profile_url'] = api_get_path(WEB_CODE_PATH).'social/profile.php?u='.$user_id;
+    $result["profile_url"] = "";
 
     // Send message link
     $sendMessage = api_get_path(WEB_AJAX_PATH).'user_manager.ajax.php?a=get_user_popup&user_id='.$user_id;
@@ -6433,8 +6432,7 @@ function api_is_global_chat_enabled()
 {
     return
         !api_is_anonymous() &&
-        'true' === api_get_setting('chat.allow_global_chat') &&
-        'true' === api_get_setting('social.allow_social_tool');
+        'true' === api_get_setting('chat.allow_global_chat');
 }
 
 /**

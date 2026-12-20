@@ -127,7 +127,6 @@
         <file name="public/main/inc/lib/SkillRelSkillModel.php"/>
         <file name="public/main/inc/lib/SkillRelUserModel.php"/>
 
-        <file name="public/main/inc/lib/social.lib.php"/>
         <file name="public/main/inc/lib/sortable_table.class.php"/>
         <file name="public/main/inc/lib/SortableTableFromArray.php"/>
         <file name="public/main/inc/lib/SortableTableFromArrayConfig.php"/>

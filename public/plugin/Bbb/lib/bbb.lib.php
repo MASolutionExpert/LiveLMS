@@ -21,6 +21,70 @@ use LiveLMS\CoreBundle\Framework\Container;
  */
 class Bbb
 {
+    /**
+     * Check if a URL is safe to fetch server-side (not targeting internal resources).
+     *
+     * Blocks private/reserved IP ranges, non-HTTP schemes, and unresolvable hosts
+     * to prevent SSRF attacks (CWE-918).
+     */
+    private static function isUrlSafe(string $url): bool
+    {
+        $parsed = parse_url($url);
+
+        // Allow only http and https schemes
+        if (!isset($parsed['scheme']) || !in_array($parsed['scheme'], ['http', 'https'], true)) {
+            return false;
+        }
+
+        $host = $parsed['host'] ?? '';
+        if (empty($host)) {
+            return false;
+        }
+
+        // Resolve hostname to IP
+        $ip = gethostbyname($host);
+        if ($ip === $host) {
+            // DNS resolution failed
+            return false;
+        }
+
+        // Block private and reserved IP ranges
+        if (false === filter_var(
+                $ip,
+                FILTER_VALIDATE_IP,
+                FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+            )) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * verify if Url Exist - Using Curl.
+     */
+    private static function verifyUrl(string $uri): bool
+    {
+        if (!self::isUrlSafe($uri)) {
+            return false;
+        }
+
+        try {
+            $response = \LiveLMS\CoreBundle\Helpers\SafeHttpClientHelper::create()->request('GET', $uri, [
+                'timeout' => 10,
+                'max_redirects' => 3,
+                'headers' => [
+                    'User-Agent' => $_SERVER['HTTP_USER_AGENT'] ?? 'LiveLMS',
+                ],
+            ]);
+
+            return 200 === $response->getStatusCode();
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+
     public $url;
     public $salt;
     public $api;
@@ -2563,7 +2627,7 @@ class Bbb
             return false;
         }
 
-        $hasCapture = SocialManager::verifyUrl($meetingInfo['videoUrl'].'/capture.m4v');
+        $hasCapture = self::verifyUrl($meetingInfo['videoUrl'].'/capture.m4v');
 
         if ($hasCapture) {
             $qb = $em->createQueryBuilder();

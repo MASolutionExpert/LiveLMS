@@ -2627,13 +2627,6 @@ function generateSettingsForm($settings, $settings_by_access_list)
                 foreach ($rowsOfVariable as $rowkeys) {
                     // The raw rows came back with the numeric keys as well.
                     $rowkeys = array_merge($rowkeys, array_values($rowkeys));
-                    // Profile tab option should be hidden when the social tool is enabled.
-                    if ('true' == api_get_setting('allow_social_tool')) {
-                        if ('show_tabs' === $rowkeys['variable'] && 'my_profile' === $rowkeys['subkey']) {
-                            continue;
-                        }
-                    }
-
                     // Hiding the gradebook option.
                     if ('show_tabs' === $rowkeys['variable'] && 'my_gradebook' === $rowkeys['subkey']) {
                         continue;

@@ -217,9 +217,7 @@ function return_navigation_array()
         }
 
         // My Profile
-        if (in_array('my_profile', $tabs) &&
-            'true' != api_get_setting('allow_social_tool')
-        ) {
+        if (in_array("my_profile", $tabs, true)) {
             $navigation['myprofile'] = $possible_tabs['myprofile'];
         } else {
             $menu_navigation['myprofile'] = $possible_tabs['myprofile'];
@@ -254,15 +252,6 @@ function return_navigation_array()
             } else {
                 $menu_navigation['session_my_space'] = $possible_tabs['session_my_progress'];
             }
-        }
-
-        // Social Networking
-        if (in_array('social', $tabs)) {
-            if ('true' == api_get_setting('allow_social_tool')) {
-                $navigation['social'] = isset($possible_tabs['social']) ? $possible_tabs['social'] : null;
-            }
-        } else {
-            $menu_navigation['social'] = isset($possible_tabs['social']) ? $possible_tabs['social'] : null;
         }
 
         // Dashboard

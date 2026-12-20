@@ -207,33 +207,17 @@ if (!empty($_GET['export'])) {
     }
 }
 
-$allowSocial = 'true' === api_get_setting('allow_social_tool');
 
 $nameTools = get_lang('Personal data');
 $show_message = null;
 
-if ($allowSocial) {
-    $this_section = SECTION_SOCIAL;
-    $interbreadcrumb[] = [
-        'url' => api_get_path(WEB_PATH).'account/home',
-        'name' => get_lang('Social network'),
-    ];
-} else {
-    $this_section = SECTION_MYPROFILE;
-    $interbreadcrumb[] = [
-        'url' => api_get_path(WEB_PATH).'main/auth/profile.php',
-        'name' => get_lang('Profile'),
-    ];
-}
+$this_section = SECTION_MYPROFILE;
+$interbreadcrumb[] = [
+    'url' => api_get_path(WEB_PATH).'main/auth/profile.php',
+    'name' => get_lang('Profile'),
+];
 
 $interbreadcrumb[] = ['url' => '#', 'name' => get_lang('Personal data')];
-
-// LEFT CONTENT
-$socialMenuBlock = '';
-if ($allowSocial) {
-    // Block Social Menu
-    //$socialMenuBlock = SocialManager::show_social_menu('personal-data');
-}
 
 // MAIN CONTENT
 $personalDataContent = '<ul>';
@@ -245,10 +229,7 @@ foreach ($properties as $key => $value) {
         switch ($key) {
             case 'classes':
                 foreach ($value as $category => $subValue) {
-                    $categoryName = 'Social group';
-                    if (0 == $category) {
-                        $categoryName = 'Class';
-                    }
+                    $categoryName = get_lang("Class");
                     $personalDataContent .= '<li class="advanced_options" id="personal-data-list-'.$category.'">';
                     $personalDataContent .= '<u>'.$categoryName.'</u> &gt;</li>';
                     $personalDataContent .= '<ul id="personal-data-list-'.$category.'_options" style="display:none;">';
@@ -444,17 +425,9 @@ if ($showWarningMessage) {
     Display::addFlash(Display::return_message(get_lang('More data available in the database but trunked for efficiency reasons.')));
 }
 
-// Block Social Avatar
-SocialManager::setSocialUserBlock($tpl, api_get_user_id(), 'messages');
-if ('true' === api_get_setting('allow_social_tool')) {
-    $tpl->assign('social_menu_block', $socialMenuBlock);
-} else {
-    $tpl->assign('social_menu_block', '');
-    $tpl->assign('personal_data_block', $personalDataContent);
-}
+$tpl->assign("personal_data_block", $personalDataContent);
 
 $tpl->assign('personal_data', $personalData);
 $tpl->assign('permission', $permissionBlock);
 $tpl->assign('term_link', $termLink);
-$socialLayout = $tpl->get_template('social/personal_data.tpl');
-$tpl->display($socialLayout);
+$tpl->display($tpl->get_template("account/personal_data.tpl"));

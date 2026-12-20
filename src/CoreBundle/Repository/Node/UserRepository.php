@@ -872,10 +872,10 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         // Teachers of the courses the current user is subscribed to.
         $condition->add(
             $qb->expr()->exists(
-                'SELECT 1 FROM '.CourseRelUser::class." cru_m
+                'SELECT 1 FROM '.CourseRelUser::class.' cru_m
                  WHERE cru_m.user = :currentUser
                    AND EXISTS (
-                       SELECT 1 FROM '.CourseRelUser::class.' cru_tt
+                       SELECT 1 FROM '.CourseRelUser::class." cru_tt
                        WHERE cru_tt.user = $alias
                          AND cru_tt.course = cru_m.course
                          AND cru_tt.status = :teacherStatus
@@ -885,10 +885,10 @@ class UserRepository extends ResourceRepository implements PasswordUpgraderInter
         // Course coaches of the session courses the current user is subscribed to.
         $condition->add(
             $qb->expr()->exists(
-                'SELECT 1 FROM '.SessionRelCourseRelUser::class." srcru_m
+                'SELECT 1 FROM '.SessionRelCourseRelUser::class.' srcru_m
                  WHERE srcru_m.user = :currentUser
                    AND EXISTS (
-                       SELECT 1 FROM '.SessionRelCourseRelUser::class.' srcru_cc
+                       SELECT 1 FROM '.SessionRelCourseRelUser::class." srcru_cc
                        WHERE srcru_cc.user = $alias
                          AND srcru_cc.session = srcru_m.session
                          AND srcru_cc.course = srcru_m.course

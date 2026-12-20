@@ -30,7 +30,7 @@ if ($course) {
     $nodeId = (int) ($course->getResourceNode()?->getId() ?? 0);
     $target = '/resources/portfolio/'.$nodeId.'/';
 } else {
-    $target = '/social/portfolio';
+    $target = '/account/portfolio';
 }
 
 switch ($action) {

@@ -123,10 +123,7 @@ switch ($action) {
                 }
             }
         } else {
-            echo Display::url(
-                $userData,
-                api_get_path(WEB_CODE_PATH).'social/profile.php?u='.$user_info['user_id']
-            );
+            echo $userData;
         }
         echo '</div>';
         echo '</div>';

@@ -9,18 +9,18 @@ namespace LiveLMS\Tests\CoreBundle\Controller;
 use Database;
 use LiveLMS\CoreBundle\Framework\Container;
 use LiveLMS\Tests\LiveLMSTestTrait;
-use SocialManager;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use UserManager;
 
 /**
  * Regression test for the chat contact list advisory.
  *
  * The server builds the HTML of the contact list and the chat widget injects it as it is, so a
  * user who sets their own name to markup must not reach the screen of the people who list them.
- * The list is built by SocialManager::listMyFriendsBlock(), which takes the user explicitly.
+ * The list is built by UserManager::renderCourseContacts(), which takes the user explicitly.
  */
 final class ChatContactsHtmlEscapingTest extends KernelTestCase
 {
@@ -49,7 +49,7 @@ final class ChatContactsHtmlEscapingTest extends KernelTestCase
         $course->addUserAsStudent($viewer)->addUserAsTeacher($contact);
         $em->flush();
 
-        $html = SocialManager::listMyFriendsBlock((int) $viewer->getId(), '', true);
+        $html = UserManager::renderCourseContacts((int) $viewer->getId(), true);
 
         $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $html, 'The name is shown, escaped.');
         $this->assertStringNotContainsString('<img src=x onerror', $html);

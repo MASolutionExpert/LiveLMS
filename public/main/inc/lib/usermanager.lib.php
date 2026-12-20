@@ -1,6 +1,8 @@
 <?php
 /* For licensing terms, see /license.txt */
 
+use LiveLMS\CoreBundle\Enums\ObjectIcon;
+use LiveLMS\CoreBundle\Enums\StateIcon;
 use LiveLMS\CoreBundle\Entity\AccessUrlRelUser;
 use LiveLMS\CoreBundle\Entity\ExtraField as EntityExtraField;
 use LiveLMS\CoreBundle\Entity\ExtraFieldOptions;
@@ -4604,96 +4606,148 @@ class UserManager
         return array_merge($first, $others);
     }
 
-    /**
-     * Show the search form.
-     *
-     * @param string $query the value of the search box
-     *
-     * @throws Exception
-     *
-     * @return string HTML form
-     */
-    public static function get_search_form($query, $defaultParams = [])
+    public static function display_user_list($user_list, $wrap = true)
     {
-        $searchType = isset($_GET['search_type']) ? $_GET['search_type'] : null;
-        $form = new FormValidator(
-            'search_user',
-            'get',
-            api_get_path(WEB_PATH).'main/social/search.php',
-            '',
-            [],
-            FormValidator::LAYOUT_HORIZONTAL
-        );
+        $html = '';
 
-        $query = Security::remove_XSS($query);
-
-        if (!empty($query)) {
-            $form->addHeader(get_lang('Results and feedback').' "'.$query.'"');
+        if (isset($_GET['id']) || count($user_list) < 1) {
+            return false;
         }
 
-        $form->addText(
-            'q',
-            get_lang('Users, Groups'),
-            false,
-            [
-                'id' => 'q',
-            ]
-        );
-        $options = [
-            0 => get_lang('Select'),
-            1 => get_lang('User'),
-            2 => get_lang('Group'),
-        ];
-        $form->addSelect(
-            'search_type',
-            get_lang('Type'),
-            $options,
-            ['onchange' => 'javascript: extra_field_toogle();', 'id' => 'search_type']
-        );
-
-        // Extra fields
-        $extraFields = self::getExtraFilterableFields();
-        $defaults = [];
-        if (is_array($extraFields) && count($extraFields) > 0) {
-            foreach ($extraFields as $extraField) {
-                $varName = 'field_'.$extraField['variable'];
-                $options = [
-                    0 => get_lang('Select'),
-                ];
-                foreach ($extraField['data'] as $option) {
-                    if (isset($_GET[$varName])) {
-                        if ($_GET[$varName] == $option[1]) {
-                            $defaults[$option[1]] = true;
-                        }
-                    }
-
-                    $options[$option[1]] = $option[1];
-                }
-                $form->addSelect($varName, $extraField['name'], $options);
-            }
+        $course_url = '';
+        if (isset($_GET['cidReq']) && strlen($_GET['cidReq']) > 0) {
+            $course_url = '&amp;cidReq='.Security::remove_XSS($_GET['cidReq']);
         }
 
-        $defaults['search_type'] = (int) $searchType;
-        $defaults['q'] = $query;
-
-        if (!empty($defaultParams)) {
-            $defaults = array_merge($defaults, $defaultParams);
-        }
-        $form->setDefaults($defaults);
-        $form->addButtonSearch(get_lang('Search'));
-
-        $js = '<script>
-        extra_field_toogle();
-        function extra_field_toogle() {
-            if (jQuery("select[name=search_type]").val() != "1") {
-                jQuery(".extra_field").hide();
+        $hide = ('true' === api_get_setting('display.hide_complete_name_in_whoisonline'));
+        foreach ($user_list as $uid) {
+            $user_info = api_get_user_info($uid, true);
+            $lastname = htmlspecialchars((string) $user_info['lastname'], ENT_QUOTES, 'UTF-8');
+            $firstname = htmlspecialchars((string) $user_info['firstname'], ENT_QUOTES, 'UTF-8');
+            $completeName = $firstname.', '.$lastname;
+            $user_rol = 1 == $user_info['status'] ? Display::getMdiIcon(ObjectIcon::TEACHER, 'ch-tool-icon', null, ICON_SIZE_TINY, get_lang('Trainer')) : Display::getMdiIcon(ObjectIcon::USER, 'ch-tool-icon', null, ICON_SIZE_TINY, get_lang('Learner'));
+            $status_icon_chat = null;
+            if (isset($user_info['user_is_online_in_chat']) && 1 == $user_info['user_is_online_in_chat']) {
+                $status_icon_chat = Display::getMdiIcon(StateIcon::ONLINE, 'ch-tool-icon', null, ICON_SIZE_SMALL, get_lang('Online'));
             } else {
-                jQuery(".extra_field").show();
+                $status_icon_chat = Display::getMdiIcon(StateIcon::OFFLINE, 'ch-tool-icon', null, ICON_SIZE_SMALL, get_lang('Offline'));
             }
-        }
-        </script>';
 
-        return $js.$form->returnForm();
+            $userPicture = $user_info['avatar'];
+            $officialCode = '';
+            if ('true' === api_get_setting('show_official_code_whoisonline')) {
+                $officialCode .= '<div class="items-user-official-code">
+                    <p style="min-height: 30px;" title="'.get_lang('Code').'">'.htmlspecialchars((string) $user_info['official_code'], ENT_QUOTES, 'UTF-8').'</p></div>';
+            }
+
+            if (true === $hide) {
+                $completeName = '';
+                $firstname = '';
+                $lastname = '';
+            }
+
+            $img = '<img class="img-responsive img-circle" title="'.$completeName.'" alt="'.$completeName.'" src="'.$userPicture.'">';
+
+            $url = null;
+            // Anonymous users can't have access to the profile
+            if (!api_is_anonymous()) {
+                $url = '?id='.$uid.$course_url;
+            } else {
+                $url = null;
+            }
+            $name = '<a href="'.$url.'">'.$firstname.'<br>'.$lastname.'</a>';
+
+            $html .= '<div class="col-xs-6 col-md-2">
+                        <div class="items-user">
+                            <div class="items-user-avatar"><a href="'.$url.'">'.$img.'</a></div>
+                            <div class="items-user-name">
+                            '.$name.'
+                            </div>
+                            '.$officialCode.'
+                            <div class="items-user-status">'.$status_icon_chat.' '.$user_rol.'</div>
+                        </div>
+                      </div>';
+        }
+
+        return $html;
+    }
+
+    public static function renderCourseContacts($user_id, $showLinkToChat = false)
+    {
+        $contacts = [];
+        foreach (Container::getUserRepository()->findEducationalContacts((int) $user_id) as $contact) {
+            $contacts[] = [
+                'contact_user_id' => $contact->getId(),
+                'firstName' => $contact->getFirstname(),
+                'lastName' => $contact->getLastname(),
+                'user_info' => api_get_user_info($contact->getId(), true),
+            ];
+        }
+        $contactCount = count($contacts);
+        $contactHtml = '';
+
+        if (!empty($contactCount)) {
+            $contactHtml .= '<div class="list-group contact-list">';
+            $j = 1;
+
+            usort(
+                $contacts,
+                function ($a, $b) {
+                    return strcmp((string) ($b['user_info']['user_is_online_in_chat'] ?? ''), (string) ($a['user_info']['user_is_online_in_chat'] ?? ''));
+                }
+            );
+
+            foreach ($contacts as $contact) {
+                if ($j > $contactCount) {
+                    break;
+                }
+                $name_user = api_get_person_name($contact['firstName'], $contact['lastName']);
+                $nameHtml = htmlspecialchars($name_user, ENT_QUOTES, 'UTF-8');
+                // JS string literal for the onclick attribute: encoded for JS first, then for HTML.
+                $nameJs = htmlspecialchars(
+                    json_encode($name_user, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
+                    ENT_QUOTES,
+                    'UTF-8'
+                );
+                $user_info_contact = api_get_user_info($contact['contact_user_id'], true);
+
+                $statusIcon = Display::getMdiIcon(StateIcon::OFFLINE, 'ch-tool-icon', null, ICON_SIZE_SMALL, get_lang('Offline'));
+                $status = 0;
+                if (!empty($user_info_contact['user_is_online_in_chat'])) {
+                    $statusIcon = Display::getMdiIcon(StateIcon::ONLINE, 'ch-tool-icon', null, ICON_SIZE_SMALL, get_lang('Online'));
+                    $status = 1;
+                }
+
+                $contactAvatarMedium = UserManager::getUserPicture(
+                    $contact['contact_user_id'],
+                    USER_IMAGE_SIZE_MEDIUM
+                );
+                $contactAvatarSmall = UserManager::getUserPicture(
+                    $contact['contact_user_id'],
+                    USER_IMAGE_SIZE_SMALL
+                );
+                $contact_avatar = '<img src="'.$contactAvatarMedium.'" id="imgfriend_'.$contact['contact_user_id'].'" title="'.$nameHtml.'" class="user-image"/>';
+
+                if ($showLinkToChat) {
+                    $contactHtml .= '<a onclick="javascript:chatWith(\''.$contact['contact_user_id'].'\', '.$nameJs.', \''.$status.'\',\''.$contactAvatarSmall.'\')" href="javascript:void(0);" class="list-group-item">';
+                    $contactHtml .= $contact_avatar.' <span class="username">'.$nameHtml.'</span>';
+                    $contactHtml .= '<span class="status">'.$statusIcon.'</span>';
+                } else {
+                    $contactHtml .= '<a class="list-group-item">';
+                    $contactHtml .= $contact_avatar.' <span class="username">'.$nameHtml.'</span>';
+                    $contactHtml .= '<span class="status">'.$statusIcon.'</span>';
+                }
+
+                $contactHtml .= '</a>';
+
+                $j++;
+            }
+            $contactHtml .= '</div>';
+        } else {
+            $contactHtml = Display::return_message(get_lang('No contacts'), 'warning');
+        }
+
+        return $contactHtml;
     }
 
     /**

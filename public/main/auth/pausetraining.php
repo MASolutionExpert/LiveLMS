@@ -65,14 +65,9 @@ if ($form->validate()) {
     exit;
 }
 
-$tabs = SocialManager::getHomeProfileTabs('pausetraining');
-$content = $tabs.$form->returnForm();
+$content = $form->returnForm();
 
 $tpl = new Template(get_lang('Profile'));
 
-SocialManager::setSocialUserBlock($tpl, api_get_user_id(), 'home');
-
-$tpl->assign('social_right_content', $content);
-$social_layout = $tpl->get_template('social/edit_profile.tpl');
-
-$tpl->display($social_layout);
+$tpl->assign('content', $content);
+$tpl->display_one_col_template();

@@ -49,8 +49,7 @@ final class UsergroupStateProvider implements ProviderInterface
                 throw new NotFoundHttpException('Group not found.');
             }
 
-            // A closed group is readable by its members and admins only, as
-            // main/social/group_topics.php did in 1.11.x. An open one stays readable.
+            // Restrict closed classes to members and administrators.
             if (Usergroup::GROUP_PERMISSION_CLOSED === (int) $group->getVisibility()
                 && !$this->security->isGranted(UsergroupVoter::VIEW, $group)
             ) {

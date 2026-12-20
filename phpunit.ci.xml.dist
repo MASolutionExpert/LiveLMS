@@ -64,6 +64,7 @@
       <file>tests/CoreBundle/Repository/SessionRepositoryTest.php</file>
       <file>tests/CoreBundle/Service/Reporting/SessionTimeLimitTest.php</file>
       <file>tests/CoreBundle/State/NativeCourseToolsTest.php</file>
+      <file>tests/CoreBundle/Controller/ChatContactsHtmlEscapingTest.php</file>
       <file>tests/CoreBundle/State/Survey/SurveyScoreAverageReportingTest.php</file>
       <file>tests/CourseBundle/Api/CStudentPublicationUpdateSecurityTest.php</file>
       <file>tests/CourseBundle/Entity/CSurveyAnswerTimestampsTest.php</file>

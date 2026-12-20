@@ -154,10 +154,6 @@ if (
             unset($update_values['pdf_export_watermark_path']);
         }
 
-        if (isset($values['allow_social_tool']) && 'true' === $values['allow_social_tool']) {
-            $values['allow_message_tool'] = 'true';
-        }
-
         foreach ($settings as $item) {
             $key = $item['variable'];
 

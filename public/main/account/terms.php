@@ -43,14 +43,6 @@ $term['date_text'] = get_lang('Publication date').': '.
         true
     );
 
-$socialMenuBlock = '';
-$allowSocial = 'true' === api_get_setting('allow_social_tool');
-
-if ($allowSocial) {
-    // Block Social Menu
-    //$socialMenuBlock = SocialManager::show_social_menu('personal-data');
-}
-
 $tpl = new Template(null);
 
 $actions = Display::url(
@@ -60,14 +52,5 @@ $actions = Display::url(
 
 $tpl->assign('actions', Display::toolbarAction('toolbar', [$actions]));
 
-// Block Social Avatar
-SocialManager::setSocialUserBlock($tpl, api_get_user_id(), 'messages');
-if ('true' === api_get_setting('allow_social_tool')) {
-    $tpl->assign('social_menu_block', $socialMenuBlock);
-} else {
-    $tpl->assign('social_menu_block', '');
-}
-$tpl->assign('term', $term);
-
-$socialLayout = $tpl->get_template('social/terms.tpl');
-$tpl->display($socialLayout);
+$tpl->assign('content', $term['content'] ?? '');
+$tpl->display_one_col_template();
