@@ -215,7 +215,7 @@ $show_message = null;
 if ($allowSocial) {
     $this_section = SECTION_SOCIAL;
     $interbreadcrumb[] = [
-        'url' => api_get_path(WEB_PATH).'main/social/home.php',
+        'url' => api_get_path(WEB_PATH).'account/home',
         'name' => get_lang('Social network'),
     ];
 } else {
@@ -429,14 +429,14 @@ $tpl = new Template(null);
 
 $actions = Display::url(
     Display::getMdiIcon(ActionIcon::EXPORT_SPREADSHEET, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Export')),
-    api_get_path(WEB_CODE_PATH).'social/personal_data.php?export=1'
+    api_get_path(WEB_CODE_PATH).'account/personal_data.php?export=1'
 );
 
 $tpl->assign('actions', Display::toolbarAction('toolbar', [$actions]));
 
 $termLink = '';
 if ('true' === api_get_setting('allow_terms_conditions')) {
-    $url = api_get_path(WEB_CODE_PATH).'social/terms.php';
+    $url = api_get_path(WEB_CODE_PATH).'account/terms.php';
     $termLink = Display::url(get_lang('Read the Terms and Conditions'), $url);
 }
 

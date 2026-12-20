@@ -22,7 +22,7 @@ class LoginAttemptLoggerHelper
 
     public function __construct(KernelInterface $kernel, TranslatorInterface $translator)
     {
-        $this->logDir = $kernel->getLogDir().'/ids';
+        $this->logDir = $kernel->getLogDir().('test' === $kernel->getEnvironment() ? '/test/ids' : '/ids');
         $this->translator = $translator;
         $this->maxLogs = 90; // for how many iterations to keep log files
 

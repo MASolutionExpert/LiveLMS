@@ -40,16 +40,6 @@
                     </div>
                 </div>
             </div>
-            <div class="items-tools">
-                <div class="item">
-                    {{ 'tool_forum.png' | icon(64, 'Add forum'|trans ) }}
-                    <div class="caption">
-                        <a href="/resources/forum/{{ course.resourceNode.id }}/?{{ { 'cid': course.id, 'sid': 0, 'gid': 0}|url_encode }}" class="btn btn-outline-primary">
-                            <em class="fa fa-users"></em> {{ 'Add forum'|trans }}
-                        </a>
-                    </div>
-                </div>
-            </div>
             {% if ("allow_user_course_subscription_by_course_admin" | api_get_setting) == 'true' or is_granted('ROLE_ADMIN') %}
                 <div class="items-tools">
                     <div class="item">

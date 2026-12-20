@@ -211,7 +211,6 @@ const dashboard = reactive({
   averageTimeSpentSeconds: null,
   averageLearningPathProgress: null,
   averageScore: null,
-  forumPosts: null,
   averageAssignments: null,
 })
 const filters = reactive({
@@ -310,7 +309,6 @@ const genericMetricCards = computed(() => [
   { label: "Time spent on portal", value: formatDuration(dashboard.averageTimeSpentSeconds) },
   { label: "Progress in courses", value: formatPercentage(dashboard.averageLearningPathProgress) },
   { label: "Average score in learning paths", value: formatPercentage(dashboard.averageScore) },
-  { label: "Posts in forum", value: dashboard.forumPosts ?? 0 },
   { label: "Average assignments per learner", value: formatNumber(dashboard.averageAssignments, 2) },
 ])
 

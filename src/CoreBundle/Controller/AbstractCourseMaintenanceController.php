@@ -137,7 +137,7 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
         $all = [
             'documents', 'links', 'quizzes', 'quiz_questions', 'surveys', 'survey_questions',
             'announcements', 'events', 'course_descriptions', 'glossary', 'wiki', 'thematic',
-            'attendance', 'works', 'gradebook', 'learnpath_category', 'learnpaths', 'tool_intro', 'forums',
+            'attendance', 'works', 'gradebook', 'learnpath_category', 'learnpaths', 'tool_intro',
         ];
 
         // Implied dependencies
@@ -180,8 +180,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
             'documents' => 'documents',
             'link' => 'links',
             'links' => 'links',
-            'forum' => 'forums',
-            'forums' => 'forums',
             'quiz' => 'quizzes',
             'quizzes' => 'quizzes',
             'exercise' => 'quizzes',
@@ -855,25 +853,12 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
             $skipTypes['document'] = true;
         }
 
-        // Forums block
-        $hasForumData =
-            (!empty($resources['forum']) || !empty($resources['Forum']))
-            || (!empty($resources['forum_category']) || !empty($resources['Forum_Category']))
-            || (!empty($resources['forum_topic']) || !empty($resources['ForumTopic']))
-            || (!empty($resources['thread']) || !empty($resources['post']) || !empty($resources['forum_post']));
-
-        if ($hasForumData) {
-            $tree[] = $this->buildForumTreeForVue(
-                $course,
-                $legacyTitles['forum'] ?? ($fallbackTitles['forum'] ?? 'Forums')
-            );
-            $skipTypes['forum'] = true;
-            $skipTypes['forum_category'] = true;
-            $skipTypes['forum_topic'] = true;
-            $skipTypes['forum_post'] = true;
-            $skipTypes['thread'] = true;
-            $skipTypes['post'] = true;
-        }
+        $skipTypes['forum'] = true;
+        $skipTypes['forum_category'] = true;
+        $skipTypes['forum_topic'] = true;
+        $skipTypes['forum_post'] = true;
+        $skipTypes['thread'] = true;
+        $skipTypes['post'] = true;
 
         // Links block (Category → Link)
         $hasLinkData =
@@ -993,238 +978,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
         }
 
         return $tree;
-    }
-
-    /**
-     * Build forum tree (Category → Forum → Topic) for the UI.
-     * Uses only "items" (no "children") and sets UI hints (has_children, item_count).
-     */
-    protected function buildForumTreeForVue(object $course, string $groupTitle): array
-    {
-        $this->logDebug('[buildForumTreeForVue] start');
-
-        $res = \is_array($course->resources ?? null) ? $course->resources : [];
-
-        // Buckets (defensive: accept legacy casings / aliases)
-        $catRaw = $res['forum_category'] ?? $res['Forum_Category'] ?? [];
-        $forumRaw = $res['forum'] ?? $res['Forum'] ?? [];
-        $topicRaw = $res['forum_topic'] ?? $res['ForumTopic'] ?? ($res['thread'] ?? []);
-        $postRaw = $res['forum_post'] ?? $res['Forum_Post'] ?? ($res['post'] ?? []);
-
-        $this->logDebug('[buildForumTreeForVue] raw counts', [
-            'categories' => \is_array($catRaw) ? \count($catRaw) : 0,
-            'forums' => \is_array($forumRaw) ? \count($forumRaw) : 0,
-            'topics' => \is_array($topicRaw) ? \count($topicRaw) : 0,
-            'posts' => \is_array($postRaw) ? \count($postRaw) : 0,
-        ]);
-
-        // Quick classifiers (defensive)
-        $isForum = function (object $o): bool {
-            $e = (isset($o->obj) && \is_object($o->obj)) ? $o->obj : $o;
-            if (isset($e->forum_title) && \is_string($e->forum_title)) {
-                return true;
-            }
-            if (isset($e->default_view) || isset($e->allow_anonymous)) {
-                return true;
-            }
-            if ((isset($e->forum_category) || isset($e->forum_category_id) || isset($e->category_id)) && !isset($e->forum_id)) {
-                return true;
-            }
-
-            return false;
-        };
-        $isTopic = function (object $o) use ($isForum): bool {
-            $e = (isset($o->obj) && \is_object($o->obj)) ? $o->obj : $o;
-            if (isset($e->forum_id) && (isset($e->thread_title) || isset($e->thread_date) || isset($e->poster_name))) {
-                return true;
-            }
-            if (isset($e->forum_id) && !isset($e->forum_title)) {
-                return true;
-            }
-            if ($isForum($o)) {
-                return false;
-            }
-
-            return false;
-        };
-        $getForumCategoryId = function (object $forum): int {
-            $e = (isset($forum->obj) && \is_object($forum->obj)) ? $forum->obj : $forum;
-            $cid = (int) ($e->forum_category ?? 0);
-            if ($cid <= 0) {
-                $cid = (int) ($e->forum_category_id ?? 0);
-            }
-            if ($cid <= 0) {
-                $cid = (int) ($e->category_id ?? 0);
-            }
-
-            return $cid;
-        };
-
-        // Categories
-        /** @var array<int, array<string, mixed>> $cats */
-        $cats = [];
-        foreach ($catRaw as $id => $obj) {
-            $id = (int) $id;
-            if ($id <= 0 || !\is_object($obj)) {
-                continue;
-            }
-            $label = $this->resolveItemLabel('forum_category', $this->objectEntity($obj), $id);
-            $cats[$id] = [
-                'id' => $id,
-                'type' => 'forum_category',
-                'label' => ('' !== $label ? $label : 'Category #'.$id).'/',
-                'selectable' => true,
-                'items' => [],
-                'has_children' => false,
-                'item_count' => 0,
-                'extra' => ['filetype' => 'folder'],
-            ];
-        }
-
-        // Virtual "Uncategorized"
-        $uncatKey = -9999;
-        $cats[$uncatKey] ??= [
-            'id' => $uncatKey,
-            'type' => 'forum_category',
-            'label' => 'Uncategorized/',
-            'selectable' => true,
-            'items' => [],
-            '_virtual' => true,
-            'has_children' => false,
-            'item_count' => 0,
-            'extra' => ['filetype' => 'folder'],
-        ];
-
-        // Forums
-        $forums = [];
-        foreach ($forumRaw as $id => $obj) {
-            $id = (int) $id;
-            if ($id <= 0 || !\is_object($obj)) {
-                continue;
-            }
-            if (!$isForum($obj)) {
-                $this->logDebug('[buildForumTreeForVue] skipped non-forum in forum bucket', ['id' => $id]);
-
-                continue;
-            }
-            $forums[$id] = $this->objectEntity($obj);
-        }
-
-        // Topics (+ post counts)
-        $topics = [];
-        $postCountByTopic = [];
-        foreach ($topicRaw as $id => $obj) {
-            $id = (int) $id;
-            if ($id <= 0 || !\is_object($obj)) {
-                continue;
-            }
-            if (!$isTopic($obj)) {
-                continue;
-            }
-            $topics[$id] = $this->objectEntity($obj);
-        }
-        foreach ($postRaw as $id => $obj) {
-            $id = (int) $id;
-            if ($id <= 0 || !\is_object($obj)) {
-                continue;
-            }
-            $e = $this->objectEntity($obj);
-            $tid = (int) ($e->thread_id ?? 0);
-            if ($tid > 0) {
-                $postCountByTopic[$tid] = ($postCountByTopic[$tid] ?? 0) + 1;
-            }
-        }
-
-        // Attach topics to forums and forums to categories
-        foreach ($forums as $fid => $f) {
-            $catId = $getForumCategoryId($f);
-            if (!isset($cats[$catId])) {
-                $catId = $uncatKey;
-            }
-
-            $forumNode = [
-                'id' => $fid,
-                'type' => 'forum',
-                'label' => $this->resolveItemLabel('forum', $f, $fid),
-                'extra' => $this->buildExtra('forum', $f) ?: new stdClass(),
-                'selectable' => true,
-                'items' => [],
-                // UI hints
-                'has_children' => false,
-                'item_count' => 0,
-                'ui_depth' => 2,
-            ];
-
-            foreach ($topics as $tid => $t) {
-                if ((int) ($t->forum_id ?? 0) !== $fid) {
-                    continue;
-                }
-
-                $author = (string) ($t->thread_poster_name ?? $t->poster_name ?? '');
-                $date = (string) ($t->thread_date ?? '');
-                $nPosts = (int) ($postCountByTopic[$tid] ?? 0);
-
-                $topicLabel = $this->resolveItemLabel('forum_topic', $t, $tid);
-
-                $meta = [];
-                if ('' !== $author) {
-                    $meta[] = $author;
-                }
-                if ('' !== $date) {
-                    $meta[] = $date;
-                }
-                if ($meta) {
-                    $topicLabel .= ' ('.implode(', ', $meta).')';
-                }
-                if ($nPosts > 0) {
-                    $topicLabel .= ' — '.$nPosts.' post'.(1 === $nPosts ? '' : 's');
-                }
-
-                $forumNode['items'][] = [
-                    'id' => $tid,
-                    'type' => 'forum_topic',
-                    'label' => $topicLabel,
-                    'extra' => new stdClass(),
-                    'selectable' => true,
-                    'ui_depth' => 3,
-                    'item_count' => 0,
-                ];
-            }
-
-            if (!empty($forumNode['items'])) {
-                usort($forumNode['items'], static fn ($a, $b) => strcasecmp((string) $a['label'], (string) $b['label']));
-                $forumNode['has_children'] = true;
-                $forumNode['item_count'] = \count($forumNode['items']);
-            }
-
-            $cats[$catId]['items'][] = $forumNode;
-        }
-
-        // Remove empty virtual category; sort forums inside each category and finalize hints
-        $catNodes = array_values(array_filter($cats, static function ($c) {
-            if (!empty($c['_virtual']) && empty($c['items'])) {
-                return false;
-            }
-
-            return true;
-        }));
-
-        foreach ($catNodes as &$cat) {
-            if (!empty($cat['items'])) {
-                usort($cat['items'], static fn ($a, $b) => strcasecmp((string) $a['label'], (string) $b['label']));
-            }
-            $cat['has_children'] = !empty($cat['items']);
-            $cat['item_count'] = \count($cat['items'] ?? []);
-        }
-        unset($cat);
-
-        $this->logDebug('[buildForumTreeForVue] end', ['categories' => \count($catNodes)]);
-
-        return [
-            'type' => 'forum',
-            'title' => $groupTitle,
-            'items' => $catNodes,
-        ];
     }
 
     /**
@@ -1393,8 +1146,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
             'course_description' => 'Course descriptions',
             'learnpath' => 'Learning paths',
             'learnpath_category' => 'Learning path categories',
-            'forum' => 'Forums',
-            'forum_category' => 'Forum categories',
             'quiz' => 'Quizzes',
             'test_category' => 'Test categories',
             'wiki' => 'Wikis',
@@ -1817,107 +1568,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
 
         $getBucket = fn (array $a, string $key): array => (isset($a[$key]) && \is_array($a[$key])) ? $a[$key] : [];
 
-        // ---------- Forums flow ----------
-        if (!empty($selected['forum'])) {
-            /** @var array<int|string, true> $selForums numeric keys become int */
-            $selForums = array_fill_keys(array_map('strval', array_keys($selected['forum'])), true);
-            if (!empty($selForums)) {
-                $forums = $this->findBucket($orig, 'forum');
-                $threads = $this->findBucket($orig, 'forum_topic');
-                $posts = $this->findBucket($orig, 'forum_post');
-
-                $catsToKeep = [];
-
-                foreach ($forums as $fid => $f) {
-                    if (!isset($selForums[(string) (int) $fid]) && !isset($selForums[(string) $fid])) {
-                        continue;
-                    }
-                    $e = (isset($f->obj) && \is_object($f->obj)) ? $f->obj : $f;
-                    $cid = (int) ($e->forum_category ?? $e->forum_category_id ?? $e->category_id ?? 0);
-                    if ($cid > 0) {
-                        $catsToKeep[$cid] = true;
-                    }
-                }
-
-                $threadToKeep = [];
-                foreach ($threads as $tid => $t) {
-                    $e = (isset($t->obj) && \is_object($t->obj)) ? $t->obj : $t;
-                    $fid = (string) ((int) ($e->forum_id ?? 0));
-                    if ('' !== $fid && isset($selForums[$fid])) {
-                        $threadToKeep[(int) $tid] = true;
-                    }
-                }
-
-                $postToKeep = [];
-                foreach ($posts as $pid => $p) {
-                    $e = (isset($p->obj) && \is_object($p->obj)) ? $p->obj : $p;
-                    if (isset($threadToKeep[(int) ($e->thread_id ?? 0)])) {
-                        $postToKeep[(int) $pid] = true;
-                    }
-                }
-
-                $out = [];
-                foreach ($selected as $type => $ids) {
-                    if (!\is_array($ids) || empty($ids)) {
-                        continue;
-                    }
-                    $bucket = $this->findBucket($orig, (string) $type);
-                    $key = $this->findBucketKey($orig, (string) $type);
-                    if (null !== $key && !empty($bucket)) {
-                        $idsMap = array_fill_keys(array_map('strval', array_keys($ids)), true);
-                        $out[$key] = $this->intersectBucketByIds($bucket, $idsMap);
-                    }
-                }
-
-                $forumCat = $this->findBucket($orig, 'forum_category');
-                $forumBucket = $this->findBucket($orig, 'forum');
-                $threadBucket = $this->findBucket($orig, 'forum_topic');
-                $postBucket = $this->findBucket($orig, 'forum_post');
-
-                if (!empty($forumCat) && !empty($catsToKeep)) {
-                    $out[$this->findBucketKey($orig, 'forum_category') ?? 'Forum_Category'] =
-                        array_intersect_key(
-                            $forumCat,
-                            array_fill_keys(array_map('strval', array_keys($catsToKeep)), true)
-                        );
-                }
-
-                if (!empty($forumBucket)) {
-                    $out[$this->findBucketKey($orig, 'forum') ?? 'forum'] =
-                        array_intersect_key($forumBucket, $selForums);
-                }
-                if (!empty($threadBucket)) {
-                    $out[$this->findBucketKey($orig, 'forum_topic') ?? 'thread'] =
-                        array_intersect_key(
-                            $threadBucket,
-                            array_fill_keys(array_map('strval', array_keys($threadToKeep)), true)
-                        );
-                }
-                if (!empty($postBucket)) {
-                    $out[$this->findBucketKey($orig, 'forum_post') ?? 'post'] =
-                        array_intersect_key(
-                            $postBucket,
-                            array_fill_keys(array_map('strval', array_keys($postToKeep)), true)
-                        );
-                }
-
-                // If we kept forums but no category bucket exists, keep original categories (best effort)
-                if (!empty($out['forum']) && empty($out['Forum_Category']) && !empty($forumCat)) {
-                    $out['Forum_Category'] = $forumCat;
-                }
-
-                $this->hydrateSelectedQuestionDependencies($orig, $out);
-
-                $out = array_filter($out);
-                $course->resources = !empty($__metaBuckets) ? ($__metaBuckets + $out) : $out;
-
-                $this->logDebug('[filterSelection] end (forums)', [
-                    'kept_types' => array_keys((array) $course->resources),
-                ]);
-
-                return $course;
-            }
-        }
 
         // ---------- Generic + quiz/survey/gradebook ----------
         $keep = [];
@@ -2068,7 +1718,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
         $out = [
             'documents' => [],
             'links' => [],
-            'forums' => [],
         ];
 
         // Documents: if a selected doc is a folder, include all docs under its path prefix
@@ -2130,15 +1779,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
             }
         }
 
-        // Forums: keep as-is
-        $selectedForums = (array) ($sel['forums'] ?? []);
-        foreach (array_keys($selectedForums) as $idStr) {
-            $id = (int) $idStr;
-            if ($id > 0) {
-                $out['forums'][(string) $id] = true;
-            }
-        }
-
         return $out;
     }
 
@@ -2169,14 +1809,6 @@ abstract class AbstractCourseMaintenanceController extends AbstractController
             $lnkKey = $this->firstExistingKey($orig, ['link', 'Link']);
             if ($lnkKey) {
                 $out[$lnkKey] = $this->intersectBucketByIds((array) ($orig[$lnkKey] ?? []), $selected['links']);
-            }
-        }
-
-        // forums -> forum bucket
-        if (!empty($selected['forums'])) {
-            $fKey = $this->firstExistingKey($orig, ['forum', 'Forum']);
-            if ($fKey) {
-                $out[$fKey] = $this->intersectBucketByIds((array) ($orig[$fKey] ?? []), $selected['forums']);
             }
         }
 

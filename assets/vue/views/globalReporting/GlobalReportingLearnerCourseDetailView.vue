@@ -219,11 +219,6 @@
                 :value="course.tools?.assignments || 0"
               />
               <MetricCard
-                icon="comment"
-                :label="t('Number of posts for this user')"
-                :value="course.tools?.forumPosts || 0"
-              />
-              <MetricCard
                 icon="upload"
                 :label="t('Uploaded documents')"
                 :value="course.tools?.uploadedDocuments || 0"

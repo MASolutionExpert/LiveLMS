@@ -21,7 +21,6 @@ import buycoursesRoutes from "./buycourses"
 import documents from "./documents"
 import assignments from "./assignments"
 import links from "./links"
-import forum from "./forum"
 import survey from "./survey"
 import exercise from "./exercise"
 import gradebook from "./gradebook"
@@ -79,96 +78,6 @@ import { getLpExerciseFrameContext, readLpExerciseParentContext } from "../utils
 // Helpers
 // ---------------------------------------------------------------------------
 
-// Parses an internal (same-origin) URL and appends the course context
-// (cid, and sid when present) without overriding params already there.
-// Returns an origin-relative URL, or null for external/malformed URLs —
-// the result is assigned to window.location.href, so rejecting foreign
-// origins here is the open-redirect defense.
-function appendCourseContext(url, courseId, sessionId) {
-  if (!url || typeof url !== "string") {
-    return null
-  }
-
-  let parsedUrl
-
-  try {
-    parsedUrl = new URL(url, window.location.origin)
-  } catch {
-    return null
-  }
-
-  if (parsedUrl.origin !== window.location.origin) {
-    return null
-  }
-
-  if (!parsedUrl.searchParams.has("cid")) {
-    parsedUrl.searchParams.set("cid", courseId)
-  }
-
-  if (sessionId && !parsedUrl.searchParams.has("sid")) {
-    parsedUrl.searchParams.set("sid", sessionId)
-  }
-
-  return parsedUrl.pathname + parsedUrl.search + parsedUrl.hash
-}
-
-function isForumCourseTool(tool) {
-  const title = String(tool?.title || tool?.tool?.title || "").toLowerCase()
-
-  return title === "forum"
-}
-
-function buildForumToolUrlFromResourceNode(tool, courseId, sessionId) {
-  const nodeId = parseInt(tool?.resourceNode?.id || tool?.resourceNodeId || 0)
-
-  if (!nodeId) {
-    return null
-  }
-
-  const query = new URLSearchParams({ cid: String(courseId) })
-
-  if (sessionId) {
-    query.set("sid", String(sessionId))
-  }
-
-  return `/resources/forum/${nodeId}/?${query.toString()}`
-}
-
-async function resolveForumAutoLaunchUrl(courseId, sessionId, course) {
-  try {
-    const cTools = await courseService.loadCTools(courseId, sessionId || 0)
-    const forumTool = Array.isArray(cTools) ? cTools.find(isForumCourseTool) : null
-
-    if (forumTool) {
-      const toolUrl = appendCourseContext(forumTool.url, courseId, sessionId)
-
-      if (toolUrl && !toolUrl.includes("/main/forum/")) {
-        return toolUrl
-      }
-
-      const resourceNodeUrl = buildForumToolUrlFromResourceNode(forumTool, courseId, sessionId)
-
-      if (resourceNodeUrl) {
-        return resourceNodeUrl
-      }
-    }
-  } catch (error) {
-    console.error("[CourseHome] Failed to resolve forum tool URL", error)
-  }
-
-  const courseResourceNodeUrl = buildForumToolUrlFromResourceNode(
-    { resourceNode: course?.resourceNode },
-    courseId,
-    sessionId,
-  )
-
-  if (courseResourceNodeUrl) {
-    return courseResourceNodeUrl
-  }
-
-  return null
-}
-
 /**
  * Applies "page-*" marker classes on both the DOM marker and the <body>.
  * This keeps stable theming hooks during SPA navigation (issue #6047).
@@ -224,10 +133,6 @@ function derivePageTypeClasses(to) {
 
   if (p.startsWith("/catalogue")) {
     return ["page-catalogue"]
-  }
-
-  if (p.startsWith("/social")) {
-    return ["page-social"]
   }
 
   if (p.startsWith("/account")) {
@@ -371,22 +276,6 @@ async function courseHomeBeforeEnter(to) {
 
         return false
       }
-    }
-
-    // Forum auto-launch
-    const forumAutoLaunch = parseInt(courseSettingsStore.getSetting("enable_forum_auto_launch"), 10) || 0
-
-    if (forumAutoLaunch === 1) {
-      const forumAutoLaunchUrl = await resolveForumAutoLaunchUrl(courseId, sessionId, cidReqStore.course)
-
-      if (forumAutoLaunchUrl) {
-        sessionStorage.setItem(autoLaunchKey, "true")
-        window.location.href = forumAutoLaunchUrl
-
-        return false
-      }
-
-      console.warn("[CourseHome] Forum auto-launch is enabled but the Vue forum URL could not be resolved.")
     }
   } catch (error) {
     console.error("Error during CourseHome route guard:", error)
@@ -612,7 +501,6 @@ const router = createRouter({
     documents,
     assignments,
     links,
-    forum,
     survey,
     exercise,
     gradebook,

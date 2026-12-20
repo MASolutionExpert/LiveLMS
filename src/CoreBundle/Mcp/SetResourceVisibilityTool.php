@@ -25,7 +25,7 @@ use Throwable;
 
 /**
  * Generic counterpart of the "eye" icon shown next to any course resource (document, link,
- * test, learning path, forum, announcement...). Works on the resource node, whatever the type,
+ * test, learning path, announcement...). Works on the resource node, whatever the type,
  * and applies the same rule as ResourceRepository::setVisibilityPublished()/setVisibilityDraft().
  */
 final readonly class SetResourceVisibilityTool
@@ -40,7 +40,7 @@ final readonly class SetResourceVisibilityTool
      */
     #[McpTool(
         name: 'set_resource_visibility',
-        description: 'Change the visibility of ANY resource of a course managed by the authenticated teacher (a document, folder, link, test, learning path, forum, announcement, assignment, etc.): visible = true makes it visible to the students (published), visible = false makes it invisible to the students (draft, only teachers still see it). Identify the resource with its resourceNodeId (the resource node ID returned by the tools that list or create resources) and its courseId. Changing a folder does not change the visibility of its content. Use sessionId only to change the visibility inside a specific course session (the resource must already be linked to that session). To show or hide a whole course-homepage tool instead, use set_course_tool_visibility.',
+        description: 'Change the visibility of ANY resource of a course managed by the authenticated teacher (a document, folder, link, test, learning path, announcement, assignment, etc.): visible = true makes it visible to the students (published), visible = false makes it invisible to the students (draft, only teachers still see it). Identify the resource with its resourceNodeId (the resource node ID returned by the tools that list or create resources) and its courseId. Changing a folder does not change the visibility of its content. Use sessionId only to change the visibility inside a specific course session (the resource must already be linked to that session). To show or hide a whole course-homepage tool instead, use set_course_tool_visibility.',
     )]
     public function setResourceVisibility(
         int $courseId,

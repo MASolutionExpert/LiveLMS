@@ -274,12 +274,12 @@
 </template>
 
 <script setup>
-import { computed, inject, ref, watch } from "vue"
+import { computed, ref, watch } from "vue"
 import BaseCard from "../basecomponents/BaseCard.vue"
 import BaseButton from "../basecomponents/BaseButton.vue"
 import BaseIcon from "../basecomponents/BaseIcon.vue"
 import { useI18n } from "vue-i18n"
-import socialService from "../../services/socialService"
+import accountService from "../../services/accountService"
 import { useSecurityStore } from "../../store/securityStore"
 import { usePlatformConfig } from "../../store/platformConfig"
 import BaseUserAvatar from "../basecomponents/BaseUserAvatar.vue"
@@ -288,8 +288,8 @@ import { usePushSubscription } from "../../composables/usePushSubscription"
 const { t } = useI18n()
 const securityStore = useSecurityStore()
 const platformConfigStore = usePlatformConfig()
-const user = inject("social-user")
-const isCurrentUser = inject("is-current-user")
+const user = computed(() => securityStore.user)
+const isCurrentUser = ref(true)
 const extraInfo = ref([])
 const chatEnabled = ref(true)
 const isUserOnline = ref(false)
@@ -341,7 +341,7 @@ function toggleDetails() {
 
 async function fetchUserProfile(userId) {
   try {
-    const data = await socialService.getUserProfile(userId)
+    const data = await accountService.getUserProfile(userId)
 
     languageInfo.value = data.language
     vCardUserLink.value = data.vCardUserLink

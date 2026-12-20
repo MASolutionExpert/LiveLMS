@@ -43,7 +43,6 @@ function iconFor(item) {
     quiz: "multiple-marked",
     link: "link",
     student_publication: "inbox",
-    forum: "comment",
     thread: "comment",
     survey: "form-dropdown",
   }

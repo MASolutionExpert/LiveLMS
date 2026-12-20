@@ -168,10 +168,10 @@ const resultSections = computed(() =>
 
 function downloadExampleCsv() {
   const rows = [
-    '"category","group","description","announcements_state","calendar_state","chat_state","doc_state","forum_state","work_state","wiki_state","max_student","self_reg_allowed","self_unreg_allowed","groups_per_user","students","tutors"',
-    '"Category 1","","This is a category","2","2","2","2","2","2","2","0","0","0","0","",""',
-    '"","Group 1","This is a group with no category","2","2","2","2","2","2","2","0","0","0","","username1,username2","username3,username4"',
-    '"Category 1","Group 2","This is a group in Category 1","2","2","2","2","2","2","2","0","0","0","","username1,username2","username3,username4"',
+    '"category","group","description","announcements_state","calendar_state","chat_state","doc_state","work_state","wiki_state","max_student","self_reg_allowed","self_unreg_allowed","groups_per_user","students","tutors"',
+    '"Category 1","","This is a category","2","2","2","2","2","2","0","0","0","0","",""',
+    '"","Group 1","This is a group with no category","2","2","2","2","2","2","0","0","0","","username1,username2","username3,username4"',
+    '"Category 1","Group 2","This is a group in Category 1","2","2","2","2","2","2","0","0","0","","username1,username2","username3,username4"',
   ]
   const blob = new Blob([`\uFEFF${rows.join("\n")}\n`], { type: "text/csv;charset=utf-8" })
   const url = URL.createObjectURL(blob)

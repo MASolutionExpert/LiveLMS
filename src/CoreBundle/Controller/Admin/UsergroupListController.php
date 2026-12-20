@@ -268,7 +268,7 @@ class UsergroupListController extends AbstractController
         $ug = new Usergroup();
         $ug->setTitle($title)
             ->setDescription((string) $request->request->get('description', ''))
-            ->setGroupType($this->sanitizedGroupType($request, 'groupType'))
+            ->setGroupType(Usergroup::NORMAL_CLASS)
             ->setUrl((string) $request->request->get('url', ''))
             ->setVisibility($this->sanitizedVisibility($request, 'visibility'))
             ->setAllowMembersToLeaveGroup((int) (bool) $request->request->get('allowMembersToLeaveGroup', 0))
@@ -318,7 +318,7 @@ class UsergroupListController extends AbstractController
 
         $ug->setTitle($title)
             ->setDescription((string) $request->request->get('description', ''))
-            ->setGroupType($this->sanitizedGroupType($request, 'groupType'))
+            ->setGroupType(Usergroup::NORMAL_CLASS)
             ->setUrl((string) $request->request->get('url', ''))
             ->setVisibility($this->sanitizedVisibility($request, 'visibility'))
             ->setAllowMembersToLeaveGroup((int) (bool) $request->request->get('allowMembersToLeaveGroup', 0))
@@ -358,6 +358,7 @@ class UsergroupListController extends AbstractController
 
     private function applyAccessUrlFilter(QueryBuilder $qb): void
     {
+        $qb->andWhere('ug.groupType = :classType')->setParameter('classType', Usergroup::NORMAL_CLASS);
         if (!$this->accessUrlHelper->isMultiple()) {
             return;
         }
@@ -375,6 +376,9 @@ class UsergroupListController extends AbstractController
 
     private function belongsToCurrentUrl(Usergroup $ug): bool
     {
+        if (Usergroup::NORMAL_CLASS !== $ug->getGroupType()) {
+            return false;
+        }
         if (!$this->accessUrlHelper->isMultiple()) {
             return true;
         }
@@ -393,13 +397,6 @@ class UsergroupListController extends AbstractController
         }
 
         return false;
-    }
-
-    private function sanitizedGroupType(Request $request, string $key): int
-    {
-        $value = (int) $request->request->get($key, Usergroup::NORMAL_CLASS);
-
-        return \in_array($value, [Usergroup::NORMAL_CLASS, Usergroup::SOCIAL_CLASS], true) ? $value : Usergroup::NORMAL_CLASS;
     }
 
     private function sanitizedVisibility(Request $request, string $key): string

@@ -58,3 +58,9 @@ Significant architectural changes should be recorded under `docs/decisions/` wit
 ## RTL modernization status
 
 Persian localization and right-to-left rendering remain supported requirements. The legacy interface and vendored plugins still contain physical-direction CSS declarations. The optional `tests/scripts/check-rtl-classes.cjs` audit currently reports 2,233 occurrences across 272 files; this is technical debt, not a clean bill of health. Convert LiveLMS-owned components incrementally to logical CSS properties and keep third-party/vendor assets isolated. Do not apply a blind global replacement because some physical alignment is intentional for numbers, media controls, or embedded content.
+
+## Native course and administration screens
+
+Use the existing Vue course tools grid, account pages and administration menus. Keep a single authenticated navigation flow. The online class action opens CourseMeetings inside CourseHome, with permissions enforced by PlugNmeetController. No alternate dashboard or duplicate course directory should be introduced.
+
+Social groups and discussion forums are retired. Personal data, consent, profile and skills remain account features. Normal teaching classes must remain available. Historical discussion resources may exist on upgraded databases. Keep them out of generic resource reads, course creation, scheduling and reporting. FormerDiscussionFixtures is registered only in the test environment to exercise legacy data. Removing physical tables requires a separate reviewed migration covering linked grades, learning paths, files and imported records.

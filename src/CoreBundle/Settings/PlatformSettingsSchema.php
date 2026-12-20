@@ -24,7 +24,6 @@ class PlatformSettingsSchema extends AbstractSettingsSchema
         'MenuReporting' => 'reporting',
         'MenuPlatformAdministration' => 'platform_administration',
         'MenuMyAgenda' => 'my_agenda',
-        'MenuSocial' => 'social',
         'MenuVideoConference' => 'videoconference',
         'MenuDiagnostics' => 'diagnostics',
         'MenuCatalogue' => 'catalogue',

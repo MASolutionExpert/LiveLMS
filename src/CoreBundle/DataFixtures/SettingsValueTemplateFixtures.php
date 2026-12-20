@@ -102,14 +102,6 @@ class SettingsValueTemplateFixtures extends Fixture implements FixtureGroupInter
                     ],
                 ],
             ],
-            'forum' => [
-                [
-                    'variable' => 'community_managers_user_list',
-                    'json_example' => [
-                        'users' => [1],
-                    ],
-                ],
-            ],
             'tracking' => [
                 [
                     'variable' => 'my_progress_course_tools_order',
@@ -128,7 +120,6 @@ class SettingsValueTemplateFixtures extends Fixture implements FixtureGroupInter
                             'reporting' => true,
                             'platform_administration' => true,
                             'my_agenda' => true,
-                            'social' => true,
                             'videoconference' => false,
                             'diagnostics' => false,
                             'catalogue' => true,
@@ -193,7 +184,6 @@ class SettingsValueTemplateFixtures extends Fixture implements FixtureGroupInter
                         ],
                         'INVITEE' => [
                             'menu' => [
-                                'social' => false,
                                 'reporting' => false,
                             ],
                         ],
@@ -475,12 +465,6 @@ class SettingsValueTemplateFixtures extends Fixture implements FixtureGroupInter
                 ],
             ],
             'course' => [
-                [
-                    'variable' => 'tool_access_rules',
-                    'json_example' => [
-                        ['course_id' => 13, 'tool' => 'forum', 'field' => 'tool_access_age', 'operator' => 'gte', 'value' => 18],
-                    ],
-                ],
                 [
                     'variable' => 'course_log_hide_columns',
                     'json_example' => ['columns' => [1, 9]],
@@ -791,12 +775,6 @@ class SettingsValueTemplateFixtures extends Fixture implements FixtureGroupInter
                     'variable' => 'user_search_on_extra_fields',
                     'json_example' => [
                         'extra_fields' => ['variable1', 'variable2'],
-                    ],
-                ],
-                [
-                    'variable' => 'allow_social_map_fields',
-                    'json_example' => [
-                        'fields' => ['terms_villedustage', 'terms_ville'],
                     ],
                 ],
             ],

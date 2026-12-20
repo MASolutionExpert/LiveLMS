@@ -350,7 +350,7 @@ import LayoutFormButtons from "../../components/layout/LayoutFormButtons.vue"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
 import { useNotification } from "../../composables/notification"
-import socialService from "../../services/socialService"
+import accountService from "../../services/accountService"
 import { useSecurityStore } from "../../store/securityStore"
 
 const { t } = useI18n()
@@ -441,7 +441,7 @@ function openExportDialog(action) {
 
 async function fetchExportOptions() {
   try {
-    const options = await socialService.fetchPersonalDataExportOptions()
+    const options = await accountService.fetchPersonalDataExportOptions()
     exportOptions.allowExportToUrl = Boolean(options?.allow_export_to_url)
     exportOptions.csrfToken = options?.csrf_token || ""
   } catch {
@@ -466,14 +466,14 @@ async function submitExport() {
   isExporting.value = true
   try {
     if (exportAction.value === "push") {
-      const response = await socialService.sendPersonalDataToUrl({
+      const response = await accountService.sendPersonalDataToUrl({
         password: exportPassword.value,
         csrfToken: exportOptions.csrfToken,
         url: exportUrl.value.trim(),
       })
       showSuccessNotification(response.message || t("Your personal data was sent to the destination URL."))
     } else {
-      await socialService.downloadPersonalData({
+      await accountService.downloadPersonalData({
         password: exportPassword.value,
         csrfToken: exportOptions.csrfToken,
         format: exportAction.value === "download-xml" ? "xml" : "json",
@@ -541,7 +541,7 @@ async function fetchPersonalData() {
   }
 
   try {
-    personalData.data = await socialService.fetchPersonalData(userId)
+    personalData.data = await accountService.fetchPersonalData(userId)
   } catch (error) {
     console.error("Error fetching personal data:", error)
     showErrorNotification("Error fetching personal data.")
@@ -556,7 +556,7 @@ async function fetchTermsAndConditions() {
   }
 
   try {
-    const res = await socialService.fetchTermsAndConditions(userId)
+    const res = await accountService.fetchTermsAndConditions(userId)
 
     if (!res?.items?.length) {
       resetTermsAndConditions()
@@ -612,7 +612,7 @@ async function submitPrivacyRequest(requestType) {
   }
 
   try {
-    const response = await socialService.submitPrivacyRequest({
+    const response = await accountService.submitPrivacyRequest({
       userId,
       explanation,
       requestType,
@@ -664,7 +664,7 @@ async function submitAcceptTerm() {
   isSubmittingAcceptTerms.value = true
 
   try {
-    const response = await socialService.submitAcceptTerm(userId)
+    const response = await accountService.submitAcceptTerm(userId)
 
     if (response.success) {
       showSuccessNotification(response.message)
@@ -688,7 +688,7 @@ async function fetchLegalStatus() {
   }
 
   try {
-    const legalStatusData = await socialService.fetchLegalStatus(userId)
+    const legalStatusData = await accountService.fetchLegalStatus(userId)
 
     Object.assign(legalStatus, {
       ...createEmptyLegalStatus(),

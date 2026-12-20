@@ -18,8 +18,6 @@ use LiveLMS\CoreBundle\Helpers\AiDisclosureHelper;
 use LiveLMS\CoreBundle\Service\Mcp\McpCourseAiFeatureManager;
 use LiveLMS\CoreBundle\Service\Mcp\McpTextAiService;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumPost;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CStudentPublication;
@@ -53,7 +51,7 @@ final readonly class McpCourseQualityReviewer
             'review_course_quality',
         );
 
-        $client?->progress(0.0, 1.0, 'Gathering the course inventory (documents, tests, learning paths, surveys, assignments, forums)...');
+        $client?->progress(0.0, 1.0, 'Gathering the course inventory (documents, tests, learning paths, surveys, assignments)...');
 
         $providerName = $this->aiService->resolveProvider($user, $provider);
         $teacherPrompt = trim(strip_tags((string) $focus));
@@ -70,8 +68,6 @@ final readonly class McpCourseQualityReviewer
             'learning_paths' => $this->summarizeResources(CLp::class, $course),
             'surveys' => $this->summarizeResources(CSurvey::class, $course),
             'assignments' => $this->summarizeResources(CStudentPublication::class, $course),
-            'forums' => $this->summarizeResources(CForum::class, $course),
-            'forum_posts' => $this->summarizeResources(CForumPost::class, $course),
         ];
         $inventory = [
             'documents' => $inventoryByVisibility['documents']['total'],
@@ -79,9 +75,6 @@ final readonly class McpCourseQualityReviewer
             'learning_paths' => $inventoryByVisibility['learning_paths']['total'],
             'surveys' => $inventoryByVisibility['surveys']['total'],
             'assignments' => $inventoryByVisibility['assignments']['total'],
-            'forums' => $inventoryByVisibility['forums']['total'],
-            'forum_posts' => $inventoryByVisibility['forum_posts']['total'],
-            'visible_forum_posts' => $inventoryByVisibility['forum_posts']['published'],
         ];
 
         $teacherPrompt .= "\n\nVerified base-course inventory for teacher review. Draft and pending resources are intentional work in progress and must still be analyzed:"
@@ -89,9 +82,7 @@ final readonly class McpCourseQualityReviewer
             ."\n- Tests: ".$this->formatInventorySummary($inventoryByVisibility['tests'])
             ."\n- Learning paths: ".$this->formatInventorySummary($inventoryByVisibility['learning_paths'])
             ."\n- Surveys: ".$this->formatInventorySummary($inventoryByVisibility['surveys'])
-            ."\n- Assignments: ".$this->formatInventorySummary($inventoryByVisibility['assignments'])
-            ."\n- Forums: ".$this->formatInventorySummary($inventoryByVisibility['forums'])
-            ."\n- Forum posts: ".$this->formatInventorySummary($inventoryByVisibility['forum_posts']);
+            ."\n- Assignments: ".$this->formatInventorySummary($inventoryByVisibility['assignments']);
 
         $client?->progress(0.5, 1.0, 'Analyzing the course with the AI provider...');
 
@@ -224,12 +215,6 @@ final readonly class McpCourseQualityReviewer
 
         if (CStudentPublication::class === $resourceClass) {
             $queryBuilder->andWhere("resource.filetype = 'folder'");
-        }
-
-        if (CForumPost::class === $resourceClass) {
-            $queryBuilder->andWhere('resource.visible = :visible')
-                ->setParameter('visible', true, Types::BOOLEAN)
-            ;
         }
 
         return (int) $queryBuilder->getQuery()->getSingleScalarResult();

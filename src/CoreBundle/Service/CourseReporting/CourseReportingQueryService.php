@@ -285,7 +285,6 @@ final class CourseReportingQueryService
                 'score' => round((float) $userMetrics['score'], 2),
                 'bestScore' => round((float) $userMetrics['bestScore'], 2),
                 'assignments' => $courseCounts['assignments'],
-                'messages' => $courseCounts['messages'],
                 'classes' => $classes[$userId] ?? [],
                 'survey' => $surveyProgress[$userId] ?? '0 / 0',
                 'registeredAt' => $registrationDates[$userId] ?? null,
@@ -564,74 +563,6 @@ final class CourseReportingQueryService
             );
         }
 
-        $forumPosts = [];
-        if ($this->hasTables(['c_forum_post', 'c_forum_thread', 'c_forum_forum', 'resource_link'])) {
-            $postSessionCondition = $context->sessionId() > 0
-                ? 'AND post_link.session_id = :sessionId'
-                : 'AND (post_link.session_id IS NULL OR post_link.session_id = 0)';
-            $threadSessionCondition = $context->sessionId() > 0
-                ? 'AND thread_link.session_id = :sessionId'
-                : 'AND (thread_link.session_id IS NULL OR thread_link.session_id = 0)';
-
-            $forumPosts = $this->connection->fetchAllAssociative(
-                "SELECT
-                    post.iid AS post_id,
-                    post.title AS post_title,
-                    post.post_date,
-                    post.visible,
-                    post.status,
-                    thread.iid AS thread_id,
-                    thread.title AS thread_title,
-                    forum.iid AS forum_id,
-                    forum.title AS forum_title
-                FROM c_forum_post post
-                LEFT JOIN c_forum_thread thread
-                    ON thread.iid = post.thread_id
-                LEFT JOIN c_forum_forum forum
-                    ON forum.iid = post.forum_id
-                LEFT JOIN resource_link post_link
-                    ON post_link.resource_node_id = post.resource_node_id
-                    AND post_link.c_id = :courseId
-                    $postSessionCondition
-                LEFT JOIN resource_link thread_link
-                    ON thread_link.resource_node_id = thread.resource_node_id
-                    AND thread_link.c_id = :courseId
-                    $threadSessionCondition
-                WHERE post.poster_id = :userId
-                    AND (post_link.id IS NOT NULL OR thread_link.id IS NOT NULL)
-                ORDER BY post.post_date DESC
-                LIMIT :limit",
-                $parameters,
-                ['limit' => ParameterType::INTEGER]
-            );
-        }
-
-        $forumThreads = [];
-        if ($this->hasTables(['c_forum_thread', 'c_forum_forum', 'resource_link'])) {
-            $forumThreads = $this->connection->fetchAllAssociative(
-                "SELECT
-                    thread.iid AS thread_id,
-                    thread.title AS thread_title,
-                    thread.thread_date,
-                    thread.thread_replies,
-                    thread.thread_views,
-                    forum.iid AS forum_id,
-                    forum.title AS forum_title
-                FROM c_forum_thread thread
-                LEFT JOIN c_forum_forum forum
-                    ON forum.iid = thread.forum_id
-                INNER JOIN resource_link rl
-                    ON rl.resource_node_id = thread.resource_node_id
-                WHERE thread.thread_poster_id = :userId
-                    AND rl.c_id = :courseId
-                    $sessionCondition
-                ORDER BY thread.thread_date DESC
-                LIMIT :limit",
-                $parameters,
-                ['limit' => ParameterType::INTEGER]
-            );
-        }
-
         $courseAccess = $this->connection->fetchAllAssociative(
             'SELECT
                 course_access_id,
@@ -688,8 +619,6 @@ final class CourseReportingQueryService
                 'pictureUri' => (string) ($user['picture_uri'] ?? ''),
             ],
             'downloads' => array_values($downloads),
-            'forumThreads' => array_values($forumThreads),
-            'forumPosts' => array_values($forumPosts),
             'courseAccess' => array_values($courseAccess),
             'resourceAccess' => array_values($resourceAccess),
         ];
@@ -1424,13 +1353,12 @@ final class CourseReportingQueryService
     }
 
     /**
-     * @return array{assignments: int, messages: int}
+     * @return array{assignments: int}
      */
     private function getCourseWideCounts(CourseReportingContext $context): array
     {
         return [
             'assignments' => $this->countLinkedResources('c_student_publication', $context),
-            'messages' => $this->countLinkedResources('c_forum_post', $context),
         ];
     }
 
@@ -1442,7 +1370,7 @@ final class CourseReportingQueryService
             return 0;
         }
 
-        if (!\in_array($resourceTable, ['c_student_publication', 'c_forum_post'], true)) {
+        if (!\in_array($resourceTable, ['c_student_publication'], true)) {
             return 0;
         }
 

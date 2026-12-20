@@ -65,7 +65,6 @@ use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
 use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
 use LiveLMS\CourseBundle\Entity\CCourseSetting;
-use LiveLMS\CourseBundle\Entity\CForum;
 use LiveLMS\CourseBundle\Entity\CGroupCategory;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Repository\CDocumentRepository;
@@ -519,9 +518,6 @@ class CourseHelper
             'allow_user_edit_agenda' => ['default' => 0, 'category' => 'agenda'],
             'allow_user_edit_announcement' => ['default' => 0, 'category' => 'announcement'],
             'email_alert_manager_on_new_quiz' => ['default' => $defaultEmailExerciseAlert, 'category' => 'quiz'],
-            'allow_user_image_forum' => ['default' => 1, 'category' => 'forum'],
-            'hide_forum_notifications' => ['default' => 0, 'category' => 'forum'],
-            'subscribe_users_to_forum_notifications' => ['default' => 0, 'category' => 'forum'],
             'course_theme' => ['default' => '', 'category' => 'theme'],
             'allow_learning_path_theme' => ['default' => 1, 'category' => 'theme'],
             'allow_open_chat_window' => ['default' => 1, 'category' => 'chat'],
@@ -615,9 +611,6 @@ class CourseHelper
         $announcementId = null;
         $agendaAdded = false;
         $exerciseId = null;
-        $forumCategoryId = null;
-        $forumId = null;
-        $threadId = null;
 
         $this->debugLog('insertExampleContent:begin', ['courseId' => $course->getId()]);
 
@@ -921,42 +914,6 @@ class CourseHelper
             $this->debugLog('insertExampleContent:exercise:error', ['msg' => $e->getMessage()]);
         }
 
-        try {
-            $params = [
-                'forum_category_title' => $this->translator->trans('Example Forum Category'),
-                'forum_category_comment' => '',
-            ];
-            $forumCategoryId = saveForumCategory($params, $courseInfo, false);
-            $this->debugLog('insertExampleContent:forum:category', ['forumCategoryId' => $forumCategoryId]);
-
-            $params = [
-                'forum_category' => $forumCategoryId,
-                'forum_title' => $this->translator->trans('Example Forum'),
-                'forum_comment' => '',
-                'default_view_type_group' => ['default_view_type' => 'flat'],
-            ];
-            $forumId = store_forum($params, $courseInfo, true);
-            $this->debugLog('insertExampleContent:forum:forum', ['forumId' => $forumId]);
-
-            $repo = $this->entityManager->getRepository(CForum::class);
-            $forumEntity = $repo->find($forumId);
-
-            $params = [
-                'post_title' => $this->translator->trans('Example Thread'),
-                'forum_id' => $forumId,
-                'post_text' => $this->translator->trans('Example content'),
-                'calification_notebook_title' => '',
-                'numeric_calification' => '',
-                'weight_calification' => '',
-                'forum_category' => $forumCategoryId,
-                'thread_peer_qualify' => 0,
-            ];
-            $threadId = saveThread($forumEntity, $params, $courseInfo, false);
-            $this->debugLog('insertExampleContent:forum:thread', ['threadId' => $threadId]);
-        } catch (Throwable $e) {
-            $this->debugLog('insertExampleContent:forum:error', ['msg' => $e->getMessage()]);
-        }
-
         $this->debugLog('insertExampleContent:end', [
             'courseId' => $course->getId(),
             'docsCreated' => $docsCreated,
@@ -966,9 +923,6 @@ class CourseHelper
             'agendaAdded' => $agendaAdded,
             'announcementId' => $announcementId,
             'exerciseId' => $exerciseId,
-            'forumCategoryId' => $forumCategoryId,
-            'forumId' => $forumId,
-            'threadId' => $threadId,
         ]);
     }
 

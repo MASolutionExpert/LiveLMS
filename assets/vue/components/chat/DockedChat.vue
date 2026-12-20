@@ -2822,7 +2822,7 @@ function isSelectionInsideEditable(selection) {
 
 function isTextSelectionContextAllowed() {
   const tool = String(route?.meta?.tool || "").toLowerCase()
-  if (["document", "forum", "wiki", "portfolio"].includes(tool)) return true
+  if (["document", "wiki", "portfolio"].includes(tool)) return true
 
   const routeName = String(route?.name || "").toLowerCase()
   const routePath = String(route?.path || "").toLowerCase()
@@ -2834,7 +2834,7 @@ function isTextSelectionContextAllowed() {
   if (routeName.startsWith("lp") || context.includes("/resources/lp") || context.includes("learnpath")) return true
   if (context.includes("lp_id=") || context.includes("origin=learnpath")) return true
 
-  return ["document", "forum", "wiki", "portfolio"].some((name) => {
+  return ["document", "wiki", "portfolio"].some((name) => {
     return (
       routeName.includes(name) ||
       context.includes(`/resources/${name}`) ||

@@ -176,21 +176,7 @@ class ForumParticipationLink extends AbstractLink
 
     public function get_link()
     {
-        $thread = $this->getThread();
-        if (null === $thread) {
-            return '';
-        }
-
-        $forumId = $thread->getForum() ? $thread->getForum()->getIid() : 0;
-
-        return getForumToolUrl(
-            (int) $this->getCourseId(),
-            (int) $this->get_session_id(),
-            0,
-            $forumId,
-            (int) $this->get_ref_id(),
-            ['gradebook' => 'view']
-        );
+        return '';
     }
 
     public function get_icon_name(): string

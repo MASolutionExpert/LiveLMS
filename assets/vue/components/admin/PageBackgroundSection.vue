@@ -25,7 +25,6 @@ const slotLabels = {
   landscape: ["My courses", "My sessions"],
   cityscape: ["Administration"],
   fieldscape: ["Sessions management"],
-  seascape: ["Social network"],
 }
 
 const backgrounds = ref([])

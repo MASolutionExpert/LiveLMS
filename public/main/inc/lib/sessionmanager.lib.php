@@ -1561,15 +1561,6 @@ class SessionManager
             }
         }
 
-        /**
-         * Forums.
-         */
-        $forums_total = CourseManager::getCountForum(
-            $course['real_id'],
-            $sessionId,
-            $getAllSessions
-        );
-
         $wikiQuery = [
             'cid' => (int) $course['real_id'],
             'report' => 'statistics',
@@ -1695,26 +1686,12 @@ class SessionManager
                 $surveys_progress = 0;
             }
 
-            //Forums
-            $forums_done = CourseManager::getCountForumPerUser(
-                $userId,
-                $courseRealId,
-                $userSessionId
-            );
-            $forums_left = $forums_total - $forums_done;
-            if (!empty($forums_total)) {
-                $forums_progress = round((($forums_done * 100) / $forums_total), 2);
-            } else {
-                $forums_progress = 0;
-            }
-
             // Overall Total
-            $overall_total = ($course_description_progress + $exercises_progress + $forums_progress + $assignments_progress + $wiki_progress + $surveys_progress) / 6;
+            $overall_total = ($course_description_progress + $exercises_progress + $assignments_progress + $wiki_progress + $surveys_progress) / 5;
 
             $link = '<a href="/reporting/learners/'.$userId.'/courses/'.(int) $course['real_id'].'?'.http_build_query([
                 'sid' => (int) $sessionId,
             ]).'"> %s </a>';
-            $linkForum = '<a href="'.getForumToolUrl((int) $course['real_id'], (int) $sessionId).'"> %s </a>';
             $linkWork = '<a href="'.api_get_path(WEB_CODE_PATH).'work/work.php?cid='.$course['real_id'].'&sid='.$sessionId.'"> %s </a>';
             // The survey tool lives at /resources/survey/{courseResourceNodeId}/; the legacy
             // list it used to point at links on to survey/reporting.php, which now denies
@@ -1735,7 +1712,6 @@ class SessionManager
                 'courses' => sprintf($link, $course_description_progress.'%'),
                 'lessons' => sprintf($link, $lessons_progress.'%'),
                 'exercises' => sprintf($link, $exercises_progress.'%'),
-                'forums' => sprintf($link, $forums_progress.'%'),
                 'homeworks' => sprintf($link, $assignments_progress.'%'),
                 'wikis' => sprintf($link, $wiki_progress.'%'),
                 'surveys' => sprintf($link, $surveys_progress.'%'),
@@ -1751,11 +1727,6 @@ class SessionManager
                 'exercises_done' => sprintf($link, $exercises_done),
                 'exercises_left' => sprintf($link, $exercises_left),
                 'exercises_progress' => sprintf($link, $exercises_progress.'%'),
-                //forums
-                'forums_total' => sprintf($linkForum, $forums_total),
-                'forums_done' => sprintf($linkForum, $forums_done),
-                'forums_left' => sprintf($linkForum, $forums_left),
-                'forums_progress' => sprintf($linkForum, $forums_progress.'%'),
                 //assignments
                 'assignments_total' => sprintf($linkWork, $assignments_total),
                 'assignments_done' => sprintf($linkWork, $assignments_done),
@@ -2975,120 +2946,6 @@ class SessionManager
         );
 
         return true;
-    }
-
-    private static function subscribeUsersToCourseForumNotifications(
-        array $studentIds,
-        int $courseId,
-        int $sessionId
-    ): void {
-        $studentIds = array_values(array_unique(array_filter(array_map('intval', $studentIds))));
-
-        if (empty($studentIds) || empty($courseId) || empty($sessionId)) {
-            return;
-        }
-
-        $courseInfo = api_get_course_info_by_id($courseId);
-
-        if (empty($courseInfo)) {
-            return;
-        }
-
-        $subscribe = (int) api_get_course_setting(
-            'subscribe_users_to_forum_notifications',
-            $courseInfo
-        );
-
-        if (1 !== $subscribe) {
-            return;
-        }
-
-        $forums = self::getForumsForNotificationSubscription($courseId, $sessionId);
-
-        if (empty($forums)) {
-            return;
-        }
-
-        self::loadForumNotificationFunctions();
-
-        foreach ($studentIds as $studentId) {
-            $userInfo = api_get_user_info($studentId);
-
-            if (empty($userInfo)) {
-                continue;
-            }
-
-            foreach ($forums as $forum) {
-                $forumId = self::getForumIdForNotificationSubscription($forum);
-
-                if (empty($forumId)) {
-                    continue;
-                }
-
-                set_notification('forum', $forumId, true, $userInfo, $courseInfo);
-            }
-        }
-    }
-
-    private static function getForumsForNotificationSubscription(int $courseId, int $sessionId): array
-    {
-        if (empty($courseId) || empty($sessionId)) {
-            return [];
-        }
-
-        self::loadForumNotificationFunctions();
-
-        $forumsById = [];
-
-        foreach (get_forums($courseId, $sessionId) as $forum) {
-            $forumId = self::getForumIdForNotificationSubscription($forum);
-
-            if (empty($forumId)) {
-                continue;
-            }
-
-            $forumsById[$forumId] = $forum;
-        }
-
-        $includeBaseCourseForums = 'true' === api_get_setting(
-                'forum.subscribe_users_to_forum_notifications_also_in_base_course'
-            );
-
-        if ($includeBaseCourseForums) {
-            foreach (get_forums($courseId, 0) as $forum) {
-                $forumId = self::getForumIdForNotificationSubscription($forum);
-
-                if (empty($forumId)) {
-                    continue;
-                }
-
-                $forumsById[$forumId] = $forum;
-            }
-        }
-
-        return array_values($forumsById);
-    }
-
-    private static function getForumIdForNotificationSubscription($forum): int
-    {
-        if (is_object($forum) && method_exists($forum, 'getIid')) {
-            return (int) $forum->getIid();
-        }
-
-        if (is_array($forum)) {
-            return (int) ($forum['iid'] ?? $forum['forum_id'] ?? 0);
-        }
-
-        return 0;
-    }
-
-    private static function loadForumNotificationFunctions(): void
-    {
-        if (function_exists('get_forums') && function_exists('set_notification')) {
-            return;
-        }
-
-        require_once api_get_path(SYS_CODE_PATH).'forum/forumfunction.inc.php';
     }
 
     /**
@@ -10880,12 +10737,6 @@ class SessionManager
 
         $em->persist($session);
         $em->flush();
-
-        self::subscribeUsersToCourseForumNotifications(
-            $usersToInsert,
-            $courseId,
-            $sessionId
-        );
 
         if ($sendNotification) {
             foreach ($usersToInsert as $userId) {

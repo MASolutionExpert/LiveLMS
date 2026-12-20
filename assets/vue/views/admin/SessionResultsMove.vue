@@ -283,7 +283,7 @@ onMounted(async () => {
               )
             }}</Message
           >
-          <p class="text-sm">{{ t("Forums, surveys and gradebook results are not relocated by this tool.") }}</p>
+          <p class="text-sm">{{ t("Surveys and gradebook results are not relocated by this tool.") }}</p>
           <div class="flex flex-wrap justify-end gap-2">
             <BaseButton
               type="secondary"

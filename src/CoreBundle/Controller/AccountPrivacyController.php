@@ -37,8 +37,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use UserManager;
 
 #[IsGranted('ROLE_USER')]
-#[Route('/social-network')]
-class SocialController extends AbstractController
+#[Route('/account')]
+class AccountPrivacyController extends AbstractController
 {
     private const array TERMS_SECTIONS = [
         0 => ['title' => 'Terms and Conditions', 'subtitle' => null],
@@ -64,7 +64,7 @@ class SocialController extends AbstractController
         private readonly DateTimeHelper $dateTimeHelper,
     ) {}
 
-    #[Route('/personal-data/{userId}', name: 'livelms_core_social_personal_data', requirements: ['userId' => '\d+'])]
+    #[Route('/personal-data/{userId}', name: 'livelms_core_account_personal_data', requirements: ['userId' => '\d+'])]
     public function getPersonalData(
         int $userId,
         #[CurrentUser]
@@ -93,7 +93,7 @@ class SocialController extends AbstractController
         return $this->json($dataForVue);
     }
 
-    #[Route('/terms-and-conditions/{userId}', name: 'livelms_core_social_terms')]
+    #[Route('/terms-and-conditions/{userId}', name: 'livelms_core_account_terms')]
     public function getLegalTerms(
         int $userId,
         Request $request,
@@ -183,7 +183,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/legal-status/{userId}', name: 'livelms_core_social_legal_status')]
+    #[Route('/legal-status/{userId}', name: 'livelms_core_account_legal_status')]
     public function getLegalStatus(
         int $userId,
         #[CurrentUser]
@@ -251,7 +251,7 @@ class SocialController extends AbstractController
             'message' => '',
         ]);
     }
-    #[Route('/send-legal-term', name: 'livelms_core_social_send_legal_term', methods: ['POST'])]
+    #[Route('/send-legal-term', name: 'livelms_core_account_send_legal_term', methods: ['POST'])]
     public function sendLegalTerm(
         Request $request,
         #[CurrentUser]
@@ -338,7 +338,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/delete-legal', name: 'livelms_core_social_delete_legal', methods: ['POST'])]
+    #[Route('/delete-legal', name: 'livelms_core_account_delete_legal', methods: ['POST'])]
     public function deleteLegal(
         #[CurrentUser]
         User $currentUser,
@@ -382,7 +382,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/handle-privacy-request', name: 'livelms_core_social_handle_privacy_request', methods: ['POST'])]
+    #[Route('/handle-privacy-request', name: 'livelms_core_account_handle_privacy_request', methods: ['POST'])]
     public function handlePrivacyRequest(
         Request $request,
         #[CurrentUser]
@@ -469,7 +469,7 @@ class SocialController extends AbstractController
         ]);
     }
 
-    #[Route('/user-profile/{userId}', name: 'livelms_core_social_user_profile')]
+    #[Route('/user-profile/{userId}', name: 'livelms_core_account_user_profile')]
     public function getUserProfile(
         int $userId,
         SettingsManager $settingsManager,
@@ -492,7 +492,7 @@ class SocialController extends AbstractController
             ? $decoded['options']
             : [];
 
-        $vCardUserLink = $profileFieldsVisibility['vcard'] ?? true ? $baseUrl.'/main/social/vcard_export.php?userId='.(int) $userId : '';
+        $vCardUserLink = $profileFieldsVisibility['vcard'] ?? true ? $baseUrl.'/main/account/vcard_export.php?userId='.(int) $userId : '';
 
         $languageInfo = null;
         if ($profileFieldsVisibility['language'] ?? true) {
@@ -592,7 +592,7 @@ class SocialController extends AbstractController
         return $extraFieldsFormatted;
     }
 
-    #[Route('/terms-restrictions/{userId}', name: 'livelms_core_social_terms_restrictions')]
+    #[Route('/terms-restrictions/{userId}', name: 'livelms_core_account_terms_restrictions')]
     public function checkTermsRestrictions(
         int $userId,
         UserRepository $userRepo,

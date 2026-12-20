@@ -9,8 +9,6 @@
             {% set icon = 'clipboard-text-outline' %}
         {% elseif normalizedType in ['student_publication', 'assignment', 'work', 'homework'] %}
             {% set icon = 'file-upload-outline' %}
-        {% elseif normalizedType in ['forum', 'thread'] %}
-            {% set icon = 'forum-outline' %}
         {% elseif normalizedType in ['link'] %}
             {% set icon = 'link-variant' %}
         {% elseif normalizedType in ['video'] %}

@@ -42,7 +42,6 @@ final class LearnerActivityProjectionTest extends TestCase
         self::assertSame([
             'learningPaths' => ['available' => true, 'recordCount' => 5, 'progress' => ['notStarted' => 1, 'inProgress' => 1, 'completed' => 1, 'unknown' => 2]],
             'exercises' => ['available' => true, 'recordCount' => 1],
-            'forums' => ['available' => true, 'recordCount' => 1],
             'assignments' => ['available' => true, 'recordCount' => 0],
             'surveys' => ['available' => true, 'recordCount' => 1],
             'attendance' => ['available' => false, 'recordCount' => null],

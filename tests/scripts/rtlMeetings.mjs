@@ -103,3 +103,11 @@ try {
 } finally {
   await browser.close()
 }
+
+const home = parse(readFileSync("assets/vue/views/course/CourseHome.vue", "utf8")).descriptor
+const markup = home.template.content
+const grid = markup.slice(markup.indexOf('id="course-tools"'), markup.indexOf("<ShortCutList"))
+assert.match(grid, /<CourseTool\s/)
+assert.match(grid, /@click="showMeetings = true"/)
+assert.match(markup, /<BaseDialog[^>]*showMeetings[^>]*>\s*<CourseMeetings/)
+assert.doesNotMatch(home.source, /\/academy|forumAutoLaunch/)

@@ -53,10 +53,8 @@ final readonly class GradebookLinkResourceResolver
         self::LINK_HOTPOTATOES,
         self::LINK_STUDENT_PUBLICATION,
         self::LINK_LEARNING_PATH,
-        self::LINK_FORUM_THREAD,
         self::LINK_ATTENDANCE,
         self::LINK_SURVEY,
-        self::LINK_FORUM_PARTICIPATION,
     ];
 
     public function __construct(
@@ -318,10 +316,6 @@ final readonly class GradebookLinkResourceResolver
                 ->getResourcesByCourse($course, $session)
                 ->getQuery()
                 ->getResult(),
-            self::LINK_FORUM_THREAD, self::LINK_FORUM_PARTICIPATION => $this->forumThreadRepository
-                ->findAllByCourse($course, $session)
-                ->getQuery()
-                ->getResult(),
             self::LINK_ATTENDANCE => $this->attendanceRepository->getAttendanceListForCourse($course, $session),
             self::LINK_SURVEY => $this->surveyRepository
                 ->getResourcesByCourse($course, $session)
@@ -548,11 +542,6 @@ final readonly class GradebookLinkResourceResolver
             self::LINK_LEARNING_PATH => $resource instanceof CLp
                 ? '/resources/lp/'.$courseNodeId.'/'.(int) $resource->getIid().'/runtime?'.$query
                 : null,
-            self::LINK_FORUM_THREAD, self::LINK_FORUM_PARTICIPATION => $this->buildForumUrl(
-                $resource,
-                $courseNodeId,
-                $query,
-            ),
             self::LINK_ATTENDANCE => $resource instanceof CAttendance
                 ? '/resources/attendance/'.$courseNodeId.'/'.(int) $resource->getIid().'/sheet-list?'.$query
                 : null,
@@ -623,21 +612,6 @@ final readonly class GradebookLinkResourceResolver
         }
 
         return '/resources/exercise/'.$courseNodeId.'/'.(int) $quiz->getIid().'/overview?'.$defaultQuery;
-    }
-
-    private function buildForumUrl(object $resource, int $courseNodeId, string $query): ?string
-    {
-        if (!$resource instanceof CForumThread) {
-            return null;
-        }
-
-        $forumId = (int) ($resource->getForum()?->getIid() ?? 0);
-        $threadId = (int) ($resource->getIid() ?? 0);
-        if ($forumId <= 0 || $threadId <= 0) {
-            return null;
-        }
-
-        return '/resources/forum/'.$courseNodeId.'/forum/'.$forumId.'/thread/'.$threadId.'?'.$query;
     }
 
     private function buildForumParticipationDescription(GradebookLink $link): string

@@ -50,12 +50,6 @@
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-xl font-semibold text-gray-900">{{ usergroup.title }}</h2>
-          <span
-            class="rounded-full px-2 py-1 text-xs"
-            :class="usergroup.groupType === SOCIAL_GROUP ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'"
-          >
-            {{ t(usergroup.groupTypeLabel) }}
-          </span>
         </div>
         <p class="mt-3 whitespace-pre-line text-gray-700">{{ usergroup.description || "-" }}</p>
       </article>
@@ -71,7 +65,6 @@ import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseToolbar from "../../components/basecomponents/BaseToolbar.vue"
 import courseClassService from "../../services/courseClassService"
 
-const SOCIAL_GROUP = 1
 
 const { t } = useI18n()
 const route = useRoute()

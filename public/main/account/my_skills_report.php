@@ -65,7 +65,7 @@ $isDRH = api_is_drh();
 
 
 if (!$isStudent && !$isStudentBoss && !$isDRH) {
-    header('Location: '.api_get_path(WEB_CODE_PATH).'social/skills_wheel.php');
+    header('Location: '.api_get_path(WEB_CODE_PATH).'account/skills_wheel.php');
     exit;
 }
 

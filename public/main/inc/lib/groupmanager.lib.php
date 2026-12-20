@@ -201,7 +201,6 @@ class GroupManager
         $calendarState = CGroup::TOOL_PRIVATE;
         $workState = CGroup::TOOL_PRIVATE;
         $anonuncementState = CGroup::TOOL_PRIVATE;
-        $forumState = CGroup::TOOL_PRIVATE;
         $wikiState = CGroup::TOOL_PRIVATE;
         $chatState = CGroup::TOOL_PRIVATE;
         $selfRegAllowed = 0;
@@ -221,7 +220,6 @@ class GroupManager
             $calendarState = $category['calendar_state'];
             $workState = $category['work_state'];
             $anonuncementState = $category['announcements_state'];
-            $forumState = $category['forum_state'];
             $wikiState = $category['wiki_state'];
             $chatState = $category['chat_state'];
             $selfRegAllowed = $category['self_reg_allowed'];
@@ -245,7 +243,7 @@ class GroupManager
             ->setDocState($docState)
             ->setCalendarState($calendarState)
             ->setWorkState($workState)
-            ->setForumState($forumState)
+            ->setForumState(CGroup::TOOL_NOT_AVAILABLE)
             ->setWikiState($wikiState)
             ->setAnnouncementsState($anonuncementState)
             ->setChatState($chatState)
@@ -259,43 +257,6 @@ class GroupManager
         $repo = Container::getGroupRepository();
         $repo->create($group);
         $lastId = $group->getIid();
-
-        if ($lastId) {
-            // create a forum if needed
-            if ($forumState >= 0) {
-                $forumName = get_lang('Group forums');
-                $repo = Container::getForumCategoryRepository();
-                $category = $repo->findCourseResourceByTitle($forumName, $course->getResourceNode(), $course);
-                /*$criteria = ['cId' => $course_id, 'catTitle' => $forumName];
-                $category = $repo->findOneBy($criteria);*/
-
-                if (empty($category)) {
-                    $categoryId = saveForumCategory(['forum_category_title' => $forumName]);
-                } else {
-                    $categoryId = $category->getIid();
-                }
-
-                $values = [];
-                $values['forum_title'] = $name;
-                $values['group_id'] = $lastId;
-                $values['forum_category'] = $categoryId;
-                $values['allow_anonymous_group']['allow_anonymous'] = 0;
-                $values['students_can_edit_group']['students_can_edit'] = 0;
-                $values['approval_direct_group']['approval_direct'] = 0;
-                $values['allow_attachments_group']['allow_attachments'] = 1;
-                $values['allow_new_threads_group']['allow_new_threads'] = 1;
-                $values['default_view_type_group']['default_view_type'] = api_get_setting('default_forum_view');
-                $values['group_forum'] = $lastId;
-                if ('1' == $forumState) {
-                    $values['public_private_group_forum_group']['public_private_group_forum'] = 'public';
-                } elseif ('2' == $forumState) {
-                    $values['public_private_group_forum_group']['public_private_group_forum'] = 'private';
-                } elseif ('0' == $forumState) {
-                    $values['public_private_group_forum_group']['public_private_group_forum'] = 'unavailable';
-                }
-                store_forum($values);
-            }
-        }
 
         return $lastId;
     }
@@ -2538,7 +2499,7 @@ class GroupManager
                         $data['work_state'],
                         $data['calendar_state'],
                         $data['announcements_state'],
-                        $data['forum_state'],
+                        CGroup::TOOL_NOT_AVAILABLE,
                         $data['wiki_state'],
                         $data['chat_state'],
                         $data['self_reg_allowed'],
@@ -2558,7 +2519,7 @@ class GroupManager
                         $data['work_state'],
                         $data['calendar_state'],
                         $data['announcements_state'],
-                        $data['forum_state'],
+                        CGroup::TOOL_NOT_AVAILABLE,
                         $data['wiki_state'],
                         $data['chat_state'],
                         $data['self_reg_allowed'],
@@ -2608,7 +2569,7 @@ class GroupManager
                             $data['work_state'],
                             $data['calendar_state'],
                             $data['announcements_state'],
-                            $data['forum_state'],
+                            CGroup::TOOL_NOT_AVAILABLE,
                             $data['wiki_state'],
                             $data['chat_state'],
                             $data['self_reg_allowed'],
@@ -2631,7 +2592,7 @@ class GroupManager
                         $data['work_state'],
                         $data['calendar_state'],
                         $data['announcements_state'],
-                        $data['forum_state'],
+                        CGroup::TOOL_NOT_AVAILABLE,
                         $data['wiki_state'],
                         $data['chat_state'],
                         $data['self_reg_allowed'],
@@ -2757,7 +2718,6 @@ class GroupManager
             'calendar_state',
             'chat_state',
             'doc_state',
-            'forum_state',
             'work_state',
             'wiki_state',
             'max_student',
@@ -2785,7 +2745,6 @@ class GroupManager
                     $categoryInfo['calendar_state'],
                     $categoryInfo['chat_state'],
                     $categoryInfo['doc_state'],
-                    $categoryInfo['forum_state'],
                     $categoryInfo['work_state'],
                     $categoryInfo['wiki_state'],
                     $categoryInfo['max_student'],
@@ -2843,7 +2802,6 @@ class GroupManager
                 $groupSettings['calendar_state'],
                 $groupSettings['chat_state'],
                 $groupSettings['doc_state'],
-                $groupSettings['forum_state'],
                 $groupSettings['work_state'],
                 $groupSettings['wiki_state'],
                 $groupSettings['maximum_number_of_students'],

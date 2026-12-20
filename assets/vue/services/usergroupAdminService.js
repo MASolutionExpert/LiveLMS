@@ -95,8 +95,8 @@ export default {
    * @param {string|number} relation
    * @returns {Promise<Object>}
    */
-  getAddUsersData(groupId, relation) {
-    return baseService.get(`/admin/usergroups/${groupId}/add-users-data`, { relation })
+  getAddUsersData(groupId) {
+    return baseService.get(`/admin/usergroups/${groupId}/add-users-data`)
   },
 
   /**

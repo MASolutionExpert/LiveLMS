@@ -7330,29 +7330,6 @@ class Tracking
             $headerListForCSV[] = $item[0];
         }
 
-        $courseForumInformationArray = getForumCreatedByUser(
-            $userId,
-            $courseInfo,
-            $sessionId
-        );
-
-        if (!empty($courseForumInformationArray)) {
-            $csvContent[] = [];
-            $csvContent[] = [get_lang('Forums')];
-            $csvContent[] = $headerListForCSV;
-            foreach ($courseForumInformationArray as $row) {
-                $csvContent[] = $row;
-            }
-
-            $courseToolInformation .= Display::page_subheader2(
-                get_lang('Forums')
-            );
-            $courseToolInformation .= Display::return_sortable_table(
-                $headerTool,
-                $courseForumInformationArray
-            );
-        }
-
         $courseWorkInformationArray = getWorkCreatedByUser(
             $userId,
             $courseInfo['real_id'],

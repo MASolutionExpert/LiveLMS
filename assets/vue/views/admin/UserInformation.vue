@@ -252,13 +252,6 @@ watch(
               />
             </div>
           </dl>
-          <div
-            v-if="data.socialEnabled"
-            class="mt-4 border-t border-gray-30 pt-4"
-          >
-            <h3 class="font-semibold">{{ t("Social") }}</h3>
-            <p class="text-sm text-gray-70">—</p>
-          </div>
         </section>
       </div>
       <section
@@ -345,11 +338,6 @@ watch(
           <Column
             field="time"
             :header="t('Time spent in the course')"
-            sortable
-          />
-          <Column
-            field="posts"
-            :header="t('Total posts in all forums.')"
             sortable
           />
           <Column :header="t('Detail')"

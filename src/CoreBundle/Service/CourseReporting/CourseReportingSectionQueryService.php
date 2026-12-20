@@ -324,7 +324,6 @@ final class CourseReportingSectionQueryService
             $row['progress'] = round($this->getGroupLearningPathProgress($context, $groupId), 2);
             $row['score'] = round($this->getGroupLearningPathScore($context, $groupId), 2);
             $row['works'] = $this->getGroupPublicationCount($context, $groupId);
-            $row['messages'] = $this->getGroupForumPostCount($context, $groupId);
             $row['details'] = $groupId;
         }
         unset($row);
@@ -345,7 +344,6 @@ final class CourseReportingSectionQueryService
                 ['key' => 'progress', 'label' => 'Progress', 'type' => 'percent'],
                 ['key' => 'score', 'label' => 'Score', 'type' => 'percent'],
                 ['key' => 'works', 'label' => 'Assignments', 'type' => 'number'],
-                ['key' => 'messages', 'label' => 'Messages', 'type' => 'number'],
                 ['key' => 'details', 'label' => 'Details', 'type' => 'group-detail'],
             ],
             $rows
@@ -510,9 +508,6 @@ final class CourseReportingSectionQueryService
         $metrics = [
             $this->toolMetric('Learning paths', 'c_lp', $context),
             $this->toolMetric('Tests', 'c_quiz', $context),
-            $this->toolMetric('Forums', 'c_forum_forum', $context),
-            $this->toolMetric('Forum threads', 'c_forum_thread', $context),
-            $this->toolMetric('Forum posts', 'c_forum_post', $context),
             $this->toolMetric('Documents', 'c_document', $context),
             $this->toolMetric('Links', 'c_link', $context),
             $this->toolMetric('Assignments', 'c_student_publication', $context),
@@ -2220,43 +2215,6 @@ final class CourseReportingSectionQueryService
                 AND rl.deleted_at IS NULL
                 AND '.$sessionCondition.'
                 '.$parentCondition,
-            $params
-        );
-    }
-
-    private function getGroupForumPostCount(CourseReportingContext $context, int $groupId): int
-    {
-        if (
-            !$this->tableExists('c_group_rel_user')
-            || !$this->tableExists('c_forum_post')
-            || !$this->tableExists('resource_link')
-        ) {
-            return 0;
-        }
-
-        $sessionCondition = $context->sessionId() > 0
-            ? '(rl.session_id IS NULL OR rl.session_id = 0 OR rl.session_id = :sessionId)'
-            : '(rl.session_id IS NULL OR rl.session_id = 0)';
-        $params = [
-            'groupId' => $groupId,
-            'courseId' => $context->courseId(),
-        ];
-        if ($context->sessionId() > 0) {
-            $params['sessionId'] = $context->sessionId();
-        }
-
-        return (int) $this->connection->fetchOne(
-            'SELECT COUNT(DISTINCT post.iid)
-               FROM c_forum_post post
-               INNER JOIN c_group_rel_user group_user
-                       ON group_user.user_id = post.poster_id
-                      AND group_user.group_id = :groupId
-                      AND group_user.c_id = :courseId
-               INNER JOIN "user" member ON member.id = group_user.user_id AND member.active <> -2
-               INNER JOIN resource_link rl ON rl.resource_node_id = post.resource_node_id
-              WHERE rl.c_id = :courseId
-                AND rl.deleted_at IS NULL
-                AND '.$sessionCondition,
             $params
         );
     }

@@ -1071,7 +1071,7 @@ class ReportRegistry
                 'title' => get_lang('Skills report'),
                 'description' => get_lang('User skills report.'),
                 'category' => self::CATEGORY_LEARNING_ANALYTICS,
-                'url' => '/main/social/my_skills_report.php',
+                'url' => '/main/account/my_skills_report.php',
                 'roles' => $learningFollowUp,
                 'permission' => 'reports.learning_analytics',
             ],

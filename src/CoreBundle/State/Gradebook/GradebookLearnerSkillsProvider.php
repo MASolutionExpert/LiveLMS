@@ -15,7 +15,6 @@ use LiveLMS\CoreBundle\Entity\SkillRelItem;
 use LiveLMS\CoreBundle\Entity\SkillRelItemRelUser;
 use LiveLMS\CoreBundle\Entity\SkillRelUser;
 use LiveLMS\CourseBundle\Entity\CAttendance;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use LiveLMS\CourseBundle\Entity\CStudentPublication;
@@ -39,7 +38,6 @@ final readonly class GradebookLearnerSkillsProvider implements ProviderInterface
     private const SKILL_ITEM_TYPE_STUDENT_PUBLICATION = 6;
     private const SKILL_ITEM_TYPE_ATTENDANCE = 8;
     private const SKILL_ITEM_TYPE_SURVEY = 9;
-    private const SKILL_ITEM_TYPE_FORUM_THREAD = 10;
 
     public function __construct(
         private RequestStack $requestStack,
@@ -217,17 +215,6 @@ final readonly class GradebookLearnerSkillsProvider implements ProviderInterface
                     $title = trim(strip_tags((string) $survey->getTitle()));
                     $spa = true;
                     $url = '/resources/survey/'.$courseNodeId.'/'.$itemId.'/reporting?'.$query;
-                }
-
-                break;
-
-            case self::SKILL_ITEM_TYPE_FORUM_THREAD:
-                $thread = $this->entityManager->getRepository(CForumThread::class)->find($itemId);
-                $forumId = (int) ($thread?->getForum()?->getIid() ?? 0);
-                if ($thread instanceof CForumThread && $forumId > 0) {
-                    $title = trim((string) $thread->getTitle());
-                    $spa = true;
-                    $url = '/resources/forum/'.$courseNodeId.'/forum/'.$forumId.'/thread/'.$itemId.'?'.$query;
                 }
 
                 break;

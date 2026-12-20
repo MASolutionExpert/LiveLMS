@@ -34,7 +34,6 @@ const form = ref({
   id: null,
   title: "",
   description: "",
-  groupType: 0,
   url: "",
   visibility: "1",
   allowMembersToLeaveGroup: 0,
@@ -78,7 +77,6 @@ function openAddDialog() {
     id: null,
     title: "",
     description: "",
-    groupType: 0,
     url: "",
     visibility: "1",
     allowMembersToLeaveGroup: 0,
@@ -96,7 +94,6 @@ function openEditDialog(item) {
     id: item.id,
     title: item.title,
     description: item.description ?? "",
-    groupType: item.groupType,
     url: item.url ?? "",
     visibility: item.visibility ?? "1",
     allowMembersToLeaveGroup: item.allowMembersToLeaveGroup ?? 0,
@@ -121,7 +118,6 @@ async function saveForm() {
     const payload = new FormData()
     payload.append("title", form.value.title.trim())
     payload.append("description", form.value.description)
-    payload.append("groupType", String(form.value.groupType))
     payload.append("url", form.value.url)
     payload.append("visibility", form.value.visibility)
     payload.append("allowMembersToLeaveGroup", String(form.value.allowMembersToLeaveGroup))
@@ -174,14 +170,6 @@ async function performDelete(item) {
   } catch {
     errorMessage.value = t("An error occurred")
   }
-}
-
-function groupTypeLabel(type) {
-  return 1 === type ? t("Social") : t("Class")
-}
-
-function groupTypeBadgeClass(type) {
-  return 1 === type ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
 }
 
 onMounted(() => {
@@ -292,13 +280,6 @@ onMounted(() => {
         field="sessionCount"
         :header="t('Course sessions')"
       />
-      <Column :header="t('Type')">
-        <template #body="{ data }">
-          <span :class="['inline-block rounded px-2 py-0.5 text-xs font-medium', groupTypeBadgeClass(data.groupType)]">
-            {{ groupTypeLabel(data.groupType) }}
-          </span>
-        </template>
-      </Column>
       <Column :header="t('Actions')">
         <template #body="{ data }">
           <div class="flex items-center gap-1">
@@ -430,18 +411,6 @@ onMounted(() => {
               <option value="1">{{ t("Open") }}</option>
               <option value="2">{{ t("Closed") }}</option>
             </select>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <input
-              v-model="form.groupType"
-              name="groupType"
-              :true-value="1"
-              :false-value="0"
-              class="w-4 h-4"
-              type="checkbox"
-            />
-            <label class="text-sm text-gray-700">{{ t("Social group") }}</label>
           </div>
 
           <div class="flex items-center gap-2">

@@ -64,7 +64,6 @@ final readonly class AdminStatisticsQueryService
         'quiz',
         'student_publication',
         'user',
-        'forum',
         'glossary',
     ];
 

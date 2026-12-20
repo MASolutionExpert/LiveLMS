@@ -270,8 +270,6 @@ const TOOL_LABELS = {
   attendance: "Attendances",
   course_descriptions: "Course description",
   events: "Agenda",
-  forum_category: "Forums",
-  forums: "Forums",
   glossary: "Glossary",
   quizzes: "Tests",
   test_category: "Tests",

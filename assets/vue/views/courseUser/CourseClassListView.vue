@@ -52,13 +52,6 @@
       @submit.prevent="applySearch"
     >
       <div class="flex flex-col gap-3 md:flex-row md:items-start">
-        <BaseSelect
-          id="course-class-group-filter"
-          v-model="groupFilterDraft"
-          :label="t('Groups')"
-          name="group_filter"
-          :options="groupFilterOptions"
-        />
         <BaseInputText
           id="course-class-search"
           v-model="searchDraft"
@@ -153,21 +146,6 @@
         </template>
       </Column>
 
-      <Column
-        field="groupType"
-        :header="t('Type')"
-        sortable
-      >
-        <template #body="{ data }">
-          <span
-            class="rounded-full px-2 py-1 text-xs"
-            :class="data.groupType === SOCIAL_GROUP ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'"
-          >
-            {{ t(data.groupTypeLabel) }}
-          </span>
-        </template>
-      </Column>
-
       <Column :header="t('Detail')">
         <template #body="{ data }">
           <div class="flex items-center justify-center gap-2">
@@ -229,7 +207,6 @@ import { useI18n } from "vue-i18n"
 import { useRoute, useRouter } from "vue-router"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
 import BaseInputText from "../../components/basecomponents/BaseInputText.vue"
-import BaseSelect from "../../components/basecomponents/BaseSelect.vue"
 import BaseTable from "../../components/basecomponents/BaseTable.vue"
 import BaseToolbar from "../../components/basecomponents/BaseToolbar.vue"
 import { useConfirmation } from "../../composables/useConfirmation"
@@ -240,8 +217,6 @@ import SectionHeader from "../../components/layout/SectionHeader.vue"
 
 const REGISTERED = "registered"
 const AVAILABLE = "not_registered"
-const CLASS_GROUP = 0
-const SOCIAL_GROUP = 1
 const STUDENT = 5
 const TEACHER = 1
 
@@ -265,24 +240,15 @@ const sortField = ref("title")
 const sortOrder = ref("asc")
 const searchDraft = ref("")
 const activeSearch = ref("")
-const groupFilterDraft = ref(CLASS_GROUP)
-const activeGroupFilter = ref(CLASS_GROUP)
 
 const currentView = computed(() => (route.query.view === AVAILABLE ? AVAILABLE : REGISTERED))
 const isRegisteredView = computed(() => currentView.value === REGISTERED)
-const groupFilterOptions = computed(() => [
-  { label: t("All"), value: -1 },
-  { label: t("Social groups"), value: SOCIAL_GROUP },
-  { label: t("Classes"), value: CLASS_GROUP },
-])
-
 function requestParams() {
   return {
     cid: cid.value,
     sid: sid.value,
     gid: gid.value,
     view: currentView.value,
-    groupFilter: activeGroupFilter.value,
     search: activeSearch.value,
     page: page.value,
     itemsPerPage: itemsPerPage.value,
@@ -342,7 +308,6 @@ function toggleView() {
 
 function applySearch() {
   activeSearch.value = searchDraft.value.trim()
-  activeGroupFilter.value = Number(groupFilterDraft.value)
   page.value = 1
   loadClasses()
 }
@@ -350,8 +315,6 @@ function applySearch() {
 function clearSearch() {
   searchDraft.value = ""
   activeSearch.value = ""
-  groupFilterDraft.value = CLASS_GROUP
-  activeGroupFilter.value = CLASS_GROUP
   page.value = 1
   loadClasses()
 }

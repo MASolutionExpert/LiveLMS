@@ -28,7 +28,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[IsGranted('ROLE_USER')]
-#[Route('/social-network/personal-data')]
+#[Route('/account/personal-data')]
 class PersonalDataExportController extends AbstractController
 {
     public const string CSRF_INTENT = 'personal_data_export';
@@ -43,7 +43,7 @@ class PersonalDataExportController extends AbstractController
         private readonly TranslatorInterface $translator,
     ) {}
 
-    #[Route('/export-options', name: 'livelms_core_social_personal_data_export_options', methods: ['GET'])]
+    #[Route('/export-options', name: 'livelms_core_account_personal_data_export_options', methods: ['GET'])]
     public function exportOptions(): JsonResponse
     {
         if ($this->isGdprDisabled()) {
@@ -61,7 +61,7 @@ class PersonalDataExportController extends AbstractController
         ]);
     }
 
-    #[Route('/export-download', name: 'livelms_core_social_personal_data_export_download', methods: ['POST'])]
+    #[Route('/export-download', name: 'livelms_core_account_personal_data_export_download', methods: ['POST'])]
     public function download(
         Request $request,
         #[CurrentUser]
@@ -118,7 +118,7 @@ class PersonalDataExportController extends AbstractController
         return $response;
     }
 
-    #[Route('/export-to-url', name: 'livelms_core_social_personal_data_export_to_url', methods: ['POST'])]
+    #[Route('/export-to-url', name: 'livelms_core_account_personal_data_export_to_url', methods: ['POST'])]
     public function exportToUrl(
         Request $request,
         #[CurrentUser]

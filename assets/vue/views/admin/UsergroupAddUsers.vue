@@ -16,8 +16,6 @@ const router = useRouter()
 const groupId = computed(() => Number(route.params.id))
 
 const groupTitle = ref("")
-const isSocialGroup = ref(false)
-const relationType = ref(2)
 const orderByOfficialCode = ref(false)
 
 // Full platform user list — loaded once on mount and on relation change only
@@ -84,14 +82,6 @@ const isLoading = ref(false)
 const isSaving = ref(false)
 const errorMessage = ref("")
 const successMessage = ref("")
-
-const relationOptions = [
-  { value: 1, label: "Admin" },
-  { value: 2, label: "Reader" },
-  { value: 3, label: "Pending invitation" },
-  { value: 5, label: "Moderator" },
-  { value: 7, label: "Human Resources Manager" },
-]
 
 const letterOptions = [
   { label: "--", value: "%" },
@@ -177,9 +167,8 @@ async function loadData() {
   isLoading.value = true
   errorMessage.value = ""
   try {
-    const data = await usergroupAdminService.getAddUsersData(groupId.value, relationType.value)
+    const data = await usergroupAdminService.getAddUsersData(groupId.value)
     groupTitle.value = data.groupTitle
-    isSocialGroup.value = data.isSocialGroup
     orderByOfficialCode.value = true === data.orderByOfficialCode
     searchableExtraFields.value = data.searchableExtraFields || []
     if (!searchableExtraFields.value.some((field) => field.id === selectedExtraFieldId.value)) {
@@ -193,11 +182,6 @@ async function loadData() {
   } finally {
     isLoading.value = false
   }
-}
-
-function onRelationChange() {
-  // Reload from server — new relation means different group membership
-  loadData()
 }
 
 function moveToGroup(user) {
@@ -221,16 +205,11 @@ function moveAllFromGroup() {
 }
 
 async function save() {
-  if (isSocialGroup.value && !relationType.value) {
-    errorMessage.value = t("Select role")
-    return
-  }
   isSaving.value = true
   errorMessage.value = ""
   successMessage.value = ""
   try {
     const formData = new FormData()
-    formData.append("relationType", String(relationType.value))
     selectedIds.value.forEach((id) => formData.append("userIds[]", String(id)))
     await usergroupAdminService.saveUsers(groupId.value, formData)
     await router.push({ name: "AdminUsergroupList" })
@@ -305,20 +284,6 @@ onMounted(() => {
           size="small"
           :disabled="!keyword && (!firstLetter || firstLetter === '%') && !selectedExtraFieldId"
           @click="clearFilters"
-        />
-      </div>
-
-      <div
-        v-if="isSocialGroup"
-        class="assignment-filter-control mb-5 max-w-sm"
-      >
-        <BaseSelect
-          id="usergroup-relation-type"
-          v-model="relationType"
-          name="relationType"
-          :label="t('Relation type')"
-          :options="relationOptions.map((option) => ({ ...option, label: t(option.label) }))"
-          @change="onRelationChange"
         />
       </div>
 

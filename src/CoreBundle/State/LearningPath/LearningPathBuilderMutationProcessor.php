@@ -42,8 +42,6 @@ use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
 use LiveLMS\CoreBundle\Service\LearningPath\LearningPathItemPrerequisiteService;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CGroup;
 use LiveLMS\CourseBundle\Entity\CLink;
 use LiveLMS\CourseBundle\Entity\CLp;
@@ -1031,8 +1029,6 @@ final readonly class LearningPathBuilderMutationProcessor implements ProcessorIn
             'quiz' => CQuiz::class,
             'link' => CLink::class,
             'student_publication' => CStudentPublication::class,
-            'forum' => CForum::class,
-            'thread' => CForumThread::class,
             'survey' => CSurvey::class,
             'toolbox' => CToolbox::class,
             default => throw new BadRequestHttpException('Unsupported learning path resource type.'),
@@ -1087,7 +1083,7 @@ final readonly class LearningPathBuilderMutationProcessor implements ProcessorIn
         }
 
         return match ($resourceType) {
-            'document', 'video', 'quiz', 'hotpotatoes', 'link', 'student_publication', 'forum', 'thread', 'survey', 'toolbox' => $resourceType,
+            'document', 'video', 'quiz', 'hotpotatoes', 'link', 'student_publication', 'survey', 'toolbox' => $resourceType,
             default => throw new BadRequestHttpException('Unsupported learning path item type.'),
         };
     }
@@ -1099,8 +1095,6 @@ final readonly class LearningPathBuilderMutationProcessor implements ProcessorIn
             $resource instanceof CQuiz,
             $resource instanceof CLink,
             $resource instanceof CStudentPublication,
-            $resource instanceof CForum,
-            $resource instanceof CForumThread,
             $resource instanceof CSurvey,
             $resource instanceof CToolbox => $resource->getTitle(),
             default => throw new BadRequestHttpException('The selected resource has no title.'),

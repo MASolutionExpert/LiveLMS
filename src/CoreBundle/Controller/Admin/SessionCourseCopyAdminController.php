@@ -405,41 +405,12 @@ final class SessionCourseCopyAdminController extends AbstractCourseMaintenanceCo
                 foreach ($ids as $id) {
                     if (isset($bucket[$id])) {
                         $selected[$type][$id] = true;
-                        if ('forum' === $type) {
-                            foreach ($all[RESOURCE_FORUMTOPIC] ?? [] as $topicId => $topic) {
-                                if ((int) ($this->objectEntity($topic)->forum_id ?? 0) === (int) $id) {
-                                    $selected['forum_topic'][$topicId] = true;
-                                }
-                            }
-                        }
                     }
                 }
             }
         }
-        // Preserve the exact selected forum topics. The generic maintenance filter expands any
-        // selected forum to all topics and returns early, dropping other dependency handling.
-        $forumSelection = $selected['forum'] ?? [];
-        $topicSelection = $selected['forum_topic'] ?? [];
-        $categorySelection = $selected['forum_category'] ?? [];
-        foreach (array_intersect_key($all[RESOURCE_FORUMTOPIC] ?? [], $topicSelection) as $topic) {
-            $forumSelection[(int) ($this->objectEntity($topic)->forum_id ?? 0)] = true;
-        }
-        foreach (array_intersect_key($all[RESOURCE_FORUM] ?? [], $forumSelection) as $forum) {
-            $categorySelection[(int) ($this->objectEntity($forum)->forum_category ?? 0)] = true;
-        }
         unset($selected['forum'], $selected['forum_topic'], $selected['forum_category']);
         $this->filterLegacyCourseBySelection($course, $selected);
-        foreach ([RESOURCE_FORUM => $forumSelection, RESOURCE_FORUMCATEGORY => $categorySelection, RESOURCE_FORUMTOPIC => $topicSelection] as $type => $ids) {
-            $items = array_intersect_key($all[$type] ?? [], $ids);
-            if ($items) {
-                $course->resources[$type] = $items;
-            }
-        }
-        foreach ($all[RESOURCE_FORUMPOST] ?? [] as $id => $post) {
-            if (isset($topicSelection[(int) ($this->objectEntity($post)->thread_id ?? 0)])) {
-                $course->resources[RESOURCE_FORUMPOST][$id] = $post;
-            }
-        }
         foreach ($all[RESOURCE_SCORM] ?? [] as $id => $scorm) {
             if (isset($selected['learnpath'][(int) ($this->objectEntity($scorm)->source_lp_id ?? 0)])) {
                 $course->resources[RESOURCE_SCORM][$id] = $scorm;

@@ -15,8 +15,6 @@ export default function useResourceSelection() {
       links: "link",
       announcements: "announcement",
       events: "event",
-      forums: "forum",
-      forum_category: "forum_category",
       thread: "thread",
       post: "post",
       course_descriptions: "course_description",

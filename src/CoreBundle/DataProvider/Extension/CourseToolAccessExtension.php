@@ -12,25 +12,12 @@ use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use LiveLMS\CoreBundle\Entity\ResourceFile;
 use LiveLMS\CoreBundle\Entity\ResourceNode;
-use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
-use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessRules;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumAttachment;
-use LiveLMS\CourseBundle\Entity\CForumCategory;
-use LiveLMS\CourseBundle\Entity\CForumPost;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CTool;
-use Symfony\Bundle\SecurityBundle\Security;
 
 /** Additional restriction on generic resource collection queries, before count and pagination. */
 final readonly class CourseToolAccessExtension implements QueryCollectionExtensionInterface
 {
-    public function __construct(
-        private Security $security,
-        private CourseToolAccessPolicy $policy,
-    ) {}
-
     public function applyToCollection(
         QueryBuilder $queryBuilder,
         QueryNameGeneratorInterface $queryNameGenerator,
@@ -38,12 +25,7 @@ final readonly class CourseToolAccessExtension implements QueryCollectionExtensi
         ?Operation $operation = null,
         array $context = [],
     ): void {
-        if (!\in_array($resourceClass, [ResourceNode::class, ResourceFile::class, CForum::class, CForumCategory::class, CForumThread::class, CForumPost::class, CForumAttachment::class], true) || $this->security->isGranted('ROLE_ADMIN')) {
-            return;
-        }
-        $user = $this->security->getUser();
-        $denied = $this->policy->deniedForumCourseIds($user instanceof User ? $user : null);
-        if ([] === $denied) {
+        if (!\in_array($resourceClass, [ResourceNode::class, ResourceFile::class], true)) {
             return;
         }
         $node = $queryBuilder->getRootAliases()[0];
@@ -54,21 +36,14 @@ final readonly class CourseToolAccessExtension implements QueryCollectionExtensi
         }
         $typeParam = $queryNameGenerator->generateParameterName('course_tool_forum_types');
         $toolParam = $queryNameGenerator->generateParameterName('course_tool_forum');
-        $queryBuilder->setParameter($typeParam, CourseToolAccessRules::FORUM_TYPES)->setParameter($toolParam, 'forum');
+        $queryBuilder->setParameter($typeParam, CourseToolAccessPolicy::RETIRED_TYPES)->setParameter($toolParam, 'forum');
         $forumPath = "(cta_forum.id = $node.id OR (cta_forum.path IS NOT NULL AND LOCATE(cta_forum.path, $node.path) = 1))";
         $toolPath = "(cta_tool_node.id = $node.id OR (cta_tool_node.path IS NOT NULL AND LOCATE(cta_tool_node.path, $node.path) = 1))";
         $forumWhere = "cta_forum_type.title IN (:$typeParam) AND $forumPath";
         $toolWhere = "cta_tool_model.title = :$toolParam AND $toolPath";
-        if (null !== $denied) {
-            $courseParam = $queryNameGenerator->generateParameterName('course_tool_denied_courses');
-            $queryBuilder->setParameter($courseParam, $denied);
-            // Unlinked forum resources are not admitted when the user's policy has restrictions.
-            $forumWhere .= " AND (cta_forum_link.course IN (:$courseParam) OR cta_forum_link.course IS NULL)";
-            $toolWhere .= " AND cta_tool.course IN (:$courseParam)";
-        }
         $queryBuilder->andWhere(
             'NOT EXISTS (SELECT cta_forum.id FROM '.ResourceNode::class.' cta_forum'
-            .' JOIN cta_forum.resourceType cta_forum_type LEFT JOIN cta_forum.resourceLinks cta_forum_link WHERE '.$forumWhere.')'
+            .' JOIN cta_forum.resourceType cta_forum_type WHERE '.$forumWhere.')'
         )->andWhere(
             'NOT EXISTS (SELECT cta_tool.iid FROM '.CTool::class.' cta_tool'
             .' JOIN cta_tool.resourceNode cta_tool_node JOIN cta_tool.tool cta_tool_model WHERE '.$toolWhere.')'

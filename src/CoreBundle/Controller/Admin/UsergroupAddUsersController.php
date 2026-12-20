@@ -30,14 +30,6 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/admin/usergroups/{id}/add-users-data', requirements: ['id' => '\d+'])]
 class UsergroupAddUsersController extends AbstractController
 {
-    private const array ALLOWED_RELATION_TYPES = [
-        Usergroup::GROUP_USER_PERMISSION_ADMIN,
-        Usergroup::GROUP_USER_PERMISSION_READER,
-        Usergroup::GROUP_USER_PERMISSION_PENDING_INVITATION,
-        Usergroup::GROUP_USER_PERMISSION_MODERATOR,
-        Usergroup::GROUP_USER_PERMISSION_HRM,
-    ];
-
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly SettingsManager $settingsManager,
@@ -48,14 +40,8 @@ class UsergroupAddUsersController extends AbstractController
     public function data(Request $request, int $id): JsonResponse
     {
         $usergroup = $this->em->find(Usergroup::class, $id);
-        if (null === $usergroup) {
+        if (null === $usergroup || Usergroup::NORMAL_CLASS !== $usergroup->getGroupType()) {
             return $this->json(['error' => 'Not found'], Response::HTTP_NOT_FOUND);
-        }
-
-        $isSocialGroup = Usergroup::SOCIAL_CLASS === $usergroup->getGroupType();
-        $relationType = (int) $request->query->get('relation', (string) Usergroup::GROUP_USER_PERMISSION_READER);
-        if (!\in_array($relationType, self::ALLOWED_RELATION_TYPES, true)) {
-            $relationType = Usergroup::GROUP_USER_PERMISSION_READER;
         }
 
         // Get users already in the group for this relation
@@ -66,11 +52,6 @@ class UsergroupAddUsersController extends AbstractController
             ->setParameter('ugId', $id, Types::INTEGER)
         ;
 
-        if ($isSocialGroup) {
-            $membersQb->andWhere('ru.relationType = :rel')
-                ->setParameter('rel', $relationType, Types::INTEGER)
-            ;
-        }
         // A normal class has no per-user "role" — every UsergroupRelUser row is a member,
         // whichever screen or CSV import created it, regardless of its relationType. Filtering
         // by Usergroup::GROUP_USER_PERMISSION_READER here (a Doctrine-entity constant that,
@@ -164,8 +145,6 @@ class UsergroupAddUsersController extends AbstractController
         return $this->json([
             'groupId' => $id,
             'groupTitle' => $usergroup->getTitle(),
-            'isSocialGroup' => $isSocialGroup,
-            'relationType' => $relationType,
             'orderByOfficialCode' => $orderByOfficialCode,
             'usersInGroup' => $usersInGroup,
             'usersNotInGroup' => $usersNotInGroup,
@@ -176,7 +155,7 @@ class UsergroupAddUsersController extends AbstractController
     #[Route('/extra-field-matches', name: 'admin_usergroup_extra_field_matches', methods: ['GET'])]
     public function extraFieldMatches(Request $request, int $id): JsonResponse
     {
-        if (null === $this->em->find(Usergroup::class, $id)) {
+        if (Usergroup::NORMAL_CLASS !== $this->em->find(Usergroup::class, $id)?->getGroupType()) {
             return $this->json(['error' => 'Not found'], Response::HTTP_NOT_FOUND);
         }
 
@@ -316,24 +295,8 @@ class UsergroupAddUsersController extends AbstractController
     public function save(Request $request, int $id): JsonResponse
     {
         $usergroup = $this->em->find(Usergroup::class, $id);
-        if (null === $usergroup) {
+        if (null === $usergroup || Usergroup::NORMAL_CLASS !== $usergroup->getGroupType()) {
             return $this->json(['error' => 'Not found'], Response::HTTP_NOT_FOUND);
-        }
-
-        $isSocialGroup = Usergroup::SOCIAL_CLASS === $usergroup->getGroupType();
-        $relationType = (int) $request->request->get('relationType', Usergroup::GROUP_USER_PERMISSION_READER);
-
-        if ($isSocialGroup) {
-            if (!\in_array($relationType, self::ALLOWED_RELATION_TYPES, true)) {
-                return $this->json(['error' => 'Invalid relation type'], Response::HTTP_BAD_REQUEST);
-            }
-        } else {
-            // Must match every other class-membership writer (CSV imports, legacy
-            // ClassId user import) so subscribeUsers()'s own "current members" diff — which
-            // reads every relation_type back — doesn't wipe members those wrote. See the
-            // matching comment in data() above for why this isn't
-            // Usergroup::GROUP_USER_PERMISSION_READER.
-            $relationType = 0;
         }
 
         $rawIds = $request->request->all('userIds');
@@ -343,7 +306,7 @@ class UsergroupAddUsersController extends AbstractController
         // (un)subscribes users to/from every session and course linked to this
         // usergroup, persists the usergroup_rel_user rows, and re-syncs any
         // course groups linked to the usergroup.
-        $this->usergroupHelper->subscribeUsers($id, $userIds, true, $relationType);
+        $this->usergroupHelper->subscribeUsers($id, $userIds, true, 0);
 
         return $this->json(['success' => true]);
     }
@@ -352,7 +315,7 @@ class UsergroupAddUsersController extends AbstractController
     public function export(int $id): StreamedResponse
     {
         $usergroup = $this->em->find(Usergroup::class, $id);
-        if (null === $usergroup) {
+        if (null === $usergroup || Usergroup::NORMAL_CLASS !== $usergroup->getGroupType()) {
             return new StreamedResponse(static function (): void {}, Response::HTTP_NOT_FOUND);
         }
 

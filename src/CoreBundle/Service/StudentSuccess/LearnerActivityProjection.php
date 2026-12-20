@@ -13,7 +13,7 @@ namespace LiveLMS\CoreBundle\Service\StudentSuccess;
 final class LearnerActivityProjection
 {
     private const array SECTIONS = [
-        'learningPaths', 'exercises', 'forums', 'assignments', 'surveys', 'attendance',
+        'learningPaths', 'exercises', 'assignments', 'surveys', 'attendance',
     ];
 
     /**

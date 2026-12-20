@@ -435,7 +435,7 @@ final class GlobalReportingScopeTest extends KernelTestCase
         $this->assertSame(300, $d['averageTimeSpentSeconds']);
         $this->assertSame(0.0, $d['averageLearningPathProgress']);
         $this->assertSame(0.0, $d['averageScore']);
-        $this->assertSame(0, $d['forumPosts']);
+        $this->assertArrayNotHasKey('forumPosts', $d);
         $this->assertEquals(0.0, $d['averageAssignments']);
     }
 
@@ -498,7 +498,7 @@ final class GlobalReportingScopeTest extends KernelTestCase
         $this->courseUser($me, 2, 1);
         $skipped = $this->service->getDashboard($this->ctx($me, ['skipGeneric' => true]));
         $this->assertNull($skipped['averageCoursesPerStudent']);
-        $this->assertNull($skipped['forumPosts']);
+        $this->assertArrayNotHasKey('forumPosts', $skipped);
         $this->assertSame(0, $skipped['students']);
         $this->assertFalse($skipped['canManageFollowedScope'], 'addUsersByCoach is off');
 

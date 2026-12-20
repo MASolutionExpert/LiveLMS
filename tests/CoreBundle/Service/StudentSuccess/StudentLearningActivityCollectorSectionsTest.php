@@ -40,16 +40,11 @@ final class StudentLearningActivityCollectorSectionsTest extends KernelTestCase
         self::bootKernel();
         $this->collector = self::getContainer()->get(StudentLearningActivityCollector::class);
         $this->sid = $this->rawSession('sv3');
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
         $this->nodes = array_map('intval', $this->conn()->fetchFirstColumn(
             'SELECT rn.id FROM resource_node rn
-             WHERE rn.id NOT IN (SELECT resource_node_id FROM c_forum_post WHERE resource_node_id IS NOT NULL)
-               AND rn.id NOT IN (SELECT resource_node_id FROM c_student_publication WHERE resource_node_id IS NOT NULL)
+               WHERE rn.id NOT IN (SELECT resource_node_id FROM c_student_publication WHERE resource_node_id IS NOT NULL)
                AND rn.id NOT IN (SELECT resource_node_id FROM c_survey WHERE resource_node_id IS NOT NULL)
                AND rn.id NOT IN (SELECT resource_node_id FROM c_attendance WHERE resource_node_id IS NOT NULL)
-               AND rn.id NOT IN (SELECT resource_node_id FROM c_forum_category WHERE resource_node_id IS NOT NULL)
-               AND rn.id NOT IN (SELECT resource_node_id FROM c_forum_forum WHERE resource_node_id IS NOT NULL)
-               AND rn.id NOT IN (SELECT resource_node_id FROM c_forum_thread WHERE resource_node_id IS NOT NULL)
              ORDER BY rn.id DESC LIMIT 40'
         ));
         if ([] !== $this->nodes) {
@@ -59,12 +54,6 @@ final class StudentLearningActivityCollectorSectionsTest extends KernelTestCase
         if (\count($this->nodes) < 20) {
             $this->markTestSkipped('Not enough unlinked resource nodes.');
         }
-    }
-
-    protected function tearDown(): void
-    {
-        $this->conn()->executeStatement('SET FOREIGN_KEY_CHECKS = 1');
-        parent::tearDown();
     }
 
     private function node(): int
@@ -103,54 +92,6 @@ final class StudentLearningActivityCollectorSectionsTest extends KernelTestCase
             null === $sessionId ? null : $em->find(Session::class, $sessionId),
             $this->entityUser($userId)
         )['sections'];
-    }
-
-    public function testForumPostsOfTheLearnerOrderedNewestFirstWithTheLatestThreadGrade(): void
-    {
-        $u = $this->rawUser('learner');
-        $other = $this->rawUser('other');
-        $cat = $this->row('c_forum_category', ['title' => '<b>Cat</b>']);
-        $forum = $this->row('c_forum_forum', ['title' => 'Forum A', 'forum_category' => $cat]);
-        $thread = $this->row('c_forum_thread', ['title' => 'Thread&nbsp;1', 'forum_id' => $forum, 'thread_qualify_max' => 10]);
-        $old = $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $u, 'title' => 'old', 'post_text' => "<p>Hello   <i>world</i></p>\n", 'post_date' => '2020-01-01 10:00:00', 'resource_node_id' => $this->linkedNode()]);
-        $newA = $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $u, 'title' => 'new', 'post_text' => 'second', 'post_date' => '2020-02-01 10:00:00', 'resource_node_id' => $this->linkedNode()]);
-        $newB = $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $u, 'title' => 'new same date', 'post_text' => 'third', 'post_date' => '2020-02-01 10:00:00', 'resource_node_id' => $this->linkedNode()]);
-        $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $other, 'title' => 'other', 'post_date' => '2020-03-01 10:00:00', 'resource_node_id' => $this->linkedNode()]);
-        $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $u, 'title' => 'other course', 'post_date' => '2020-04-01 10:00:00', 'resource_node_id' => $this->linkedNode(2)]);
-        $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $u, 'title' => 'session post', 'post_date' => '2020-05-01 10:00:00', 'resource_node_id' => $this->linkedNode(1, $this->sid)]);
-        $this->row('c_forum_thread_qualify', ['user_id' => $u, 'thread_id' => $thread, 'c_id' => 1, 'qualify' => 4.5, 'qualify_time' => '2020-03-01 00:00:00']);
-        $this->row('c_forum_thread_qualify', ['user_id' => $u, 'thread_id' => $thread, 'c_id' => 1, 'qualify' => 8.5, 'qualify_time' => '2020-03-05 00:00:00']);
-        $this->row('c_forum_thread_qualify', ['user_id' => $other, 'thread_id' => $thread, 'c_id' => 1, 'qualify' => 1.0, 'qualify_time' => '2020-03-09 00:00:00']);
-        $this->row('c_forum_thread_qualify', ['user_id' => $u, 'thread_id' => $thread, 'c_id' => 2, 'qualify' => 2.0, 'qualify_time' => '2020-03-09 00:00:00']);
-
-        $items = $this->collect($u)['forums']['items'];
-
-        $this->assertSame([$newB, $newA, $old], array_map(static fn (array $i): int => $i['post']['id'], $items), 'Newest first, ties by id desc; other learner, other course and session posts excluded');
-        $first = $items[0];
-        $this->assertSame(['id' => $cat, 'title' => 'Cat'], $first['category']);
-        $this->assertSame(['id' => $forum, 'title' => 'Forum A'], $first['forum']);
-        $this->assertSame('Thread 1', $first['thread']['title']);
-        $this->assertSame(10.0, $first['thread']['maxScore']);
-        $this->assertSame(['score' => 8.5, 'gradedAt' => '2020-03-05 00:00:00'], $first['thread']['grade'], 'The latest grade of this learner in this course');
-        $this->assertSame('Hello world', $items[2]['post']['message'], 'HTML stripped, spaces collapsed');
-        $this->assertSame('2020-01-01 10:00:00', $items[2]['post']['postedAt']);
-        $this->assertSame(['session post'], array_map(static fn (array $i): string => $i['post']['title'], $this->collect($u, $this->sid)['forums']['items']), 'Session context');
-        $this->assertSame([], $this->collect($this->rawUser('silent'))['forums']['items']);
-    }
-
-    public function testForumPostWithoutCategoryHasNullCategoryAndNoGrade(): void
-    {
-        $u = $this->rawUser('learner');
-        $forum = $this->row('c_forum_forum', ['title' => 'Loose', 'forum_category' => null]);
-        $thread = $this->row('c_forum_thread', ['title' => 'T', 'forum_id' => $forum]);
-        $this->row('c_forum_post', ['thread_id' => $thread, 'forum_id' => $forum, 'poster_id' => $u, 'post_date' => '2020-01-01 10:00:00', 'resource_node_id' => $this->linkedNode()]);
-
-        $item = $this->collect($u)['forums']['items'][0];
-
-        $this->assertNull($item['category']['id']);
-        // PINNED QUIRK: thread_qualify_max is NOT NULL, so "no maximum" is reported as 0.0, never null.
-        $this->assertSame(0.0, $item['thread']['maxScore']);
-        $this->assertNull($item['thread']['grade']);
     }
 
     public function testAssignmentGradesAreCollectedWithoutTheSubmissionContent(): void

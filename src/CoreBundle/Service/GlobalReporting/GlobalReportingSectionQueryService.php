@@ -374,7 +374,6 @@ final readonly class GlobalReportingSectionQueryService
         $progressMetrics = $this->getAdminCourseProgressMetrics($pageCourseIds);
         $scoreMetrics = $this->getTrackedCourseLearningPathScore($pageCourseIds, 0, $learnerMetrics);
         $testMetrics = $this->getAdminCourseTestMetrics($pageCourseIds);
-        $messageMetrics = $this->getTrackedCourseResourceCounts('c_forum_post', $pageCourseIds, 0);
         $assignmentMetrics = $this->getTrackedCourseResourceCounts(
             'c_student_publication',
             $pageCourseIds,
@@ -406,7 +405,6 @@ final readonly class GlobalReportingSectionQueryService
             $row['averageLearningPathScore'] = isset($scoreMetrics[$courseId])
                 ? round((float) $scoreMetrics[$courseId], 2)
                 : null;
-            $row['messages'] = (int) ($messageMetrics[$courseId] ?? 0);
             $row['assignments'] = (int) ($assignmentMetrics[$courseId] ?? 0);
             $row['scoreObtained'] = round($scoreObtained, 2);
             $row['scorePossible'] = round($scorePossible, 2);
@@ -1258,8 +1256,7 @@ final readonly class GlobalReportingSectionQueryService
                     COALESCE(lp_metrics."learningPathProgress", 0) AS "learningPathProgress",
                     COALESCE(exercise_metrics."exerciseAverage", 0) AS score,
                     COALESCE(exercise_metrics.attempts, 0) AS attempts,
-                    COALESCE(work_metrics.assignments, 0) AS assignments,
-                    COALESCE(forum_metrics."forumPosts", 0) AS "forumPosts"
+                    COALESCE(work_metrics.assignments, 0) AS assignments
                FROM (
                     SELECT c_id, 0 AS session_id, MAX(progress) AS progress
                       FROM course_rel_user
@@ -1321,18 +1318,6 @@ final readonly class GlobalReportingSectionQueryService
                   GROUP BY resource_link.c_id, COALESCE(resource_link.session_id, 0)
                ) work_metrics ON work_metrics.c_id = course.id
                              AND work_metrics.session_id = subscription.session_id
-               LEFT JOIN (
-                    SELECT resource_link.c_id,
-                           COALESCE(resource_link.session_id, 0) AS session_id,
-                           COUNT(post.iid) AS "forumPosts"
-                      FROM c_forum_post post
-                      INNER JOIN resource_link ON resource_link.resource_node_id = post.resource_node_id
-                     WHERE post.poster_id = :userId
-                       AND post.visible = TRUE
-                       AND resource_link.deleted_at IS NULL
-                  GROUP BY resource_link.c_id, COALESCE(resource_link.session_id, 0)
-               ) forum_metrics ON forum_metrics.c_id = course.id
-                              AND forum_metrics.session_id = subscription.session_id
               WHERE '.implode(' AND ', $detailWhere).'
            ORDER BY subscription.session_id ASC, course.title ASC',
             $detailParameters,
@@ -1364,7 +1349,6 @@ final readonly class GlobalReportingSectionQueryService
             $row['score'] = round((float) $row['score'], 2);
             $row['attempts'] = (int) $row['attempts'];
             $row['assignments'] = (int) $row['assignments'];
-            $row['forumPosts'] = (int) $row['forumPosts'];
             $row['sessionTitle'] = null === $row['sessionTitle'] ? null : (string) $row['sessionTitle'];
             $row += $row['subscribed']
                 ? $this->getLearnerAttendanceAndGradebook($userId, $row['id'], $row['sessionId'])
@@ -1728,7 +1712,6 @@ final readonly class GlobalReportingSectionQueryService
                 'score' => 0,
                 'attempts' => 0,
                 'assignments' => 0,
-                'forumPosts' => 0,
                 'subscribed' => false,
             ];
         }
@@ -2837,7 +2820,6 @@ final readonly class GlobalReportingSectionQueryService
                 'links' => $links,
                 'documents' => $documents,
                 'assignments' => (int) $courseRow['assignments'],
-                'forumPosts' => (int) $courseRow['forumPosts'],
                 'uploadedDocuments' => $uploadedDocuments,
                 'chatLastConnection' => $chatLastConnection,
                 'accessDates' => $accessDates,
@@ -3509,7 +3491,6 @@ final readonly class GlobalReportingSectionQueryService
             $learnerMetrics,
         );
         $thematicProgressByCourse = $this->getTrackedCourseThematicProgress($pageCourseIds, $sessionId);
-        $forumPostsByCourse = $this->getTrackedCourseResourceCounts('c_forum_post', $pageCourseIds, $sessionId);
         $assignmentsByCourse = $this->getTrackedCourseResourceCounts(
             'c_student_publication',
             $pageCourseIds,
@@ -3531,7 +3512,6 @@ final readonly class GlobalReportingSectionQueryService
             $row['thematicProgress'] = $thematicProgress;
             $row['learningPathProgress'] = $progressByCourse[$courseId] ?? null;
             $row['averageLearningPathScore'] = $scoreByCourse[$courseId] ?? null;
-            $row['forumPosts'] = $forumPostsByCourse[$courseId] ?? null;
             $row['assignments'] = $assignmentsByCourse[$courseId] ?? null;
             $row['thematicUrl'] = null;
             $row['attendanceUrl'] = null;
@@ -3982,7 +3962,7 @@ final readonly class GlobalReportingSectionQueryService
     {
         if (
             [] === $courseIds
-            || !\in_array($resourceTable, ['c_forum_post', 'c_student_publication'], true)
+            || !\in_array($resourceTable, ['c_student_publication'], true)
             || !$this->hasTables([$resourceTable, 'resource_link'])
         ) {
             return [];
@@ -4087,7 +4067,6 @@ final readonly class GlobalReportingSectionQueryService
                 'type' => 'nullable-percent',
                 'help' => 'Average of all learners in all courses',
             ],
-            ['key' => 'forumPosts', 'label' => 'Messages per learner', 'type' => 'nullable-number'],
             ['key' => 'assignments', 'label' => 'Assignments', 'type' => 'nullable-number'],
             ['key' => 'attendanceUrl', 'label' => 'Attendances', 'type' => 'attendance-link'],
             ['key' => 'actions', 'label' => 'Details', 'type' => 'course-reporting'],
@@ -6651,15 +6630,6 @@ final readonly class GlobalReportingSectionQueryService
                            AND COALESCE(exercise.orig_lp_id, 0) > 0
                     ) AS "averageLearningPathScore",
                     COALESCE((
-                        SELECT COUNT(post.iid)
-                          FROM c_forum_post post
-                          INNER JOIN resource_link post_link
-                              ON post_link.resource_node_id = post.resource_node_id
-                         WHERE post.poster_id = membership.user_id
-                           AND post_link.c_id = course.id
-                           AND post_link.deleted_at IS NULL
-                    ), 0) AS messages,
-                    COALESCE((
                         SELECT COUNT(publication.iid)
                           FROM c_student_publication publication
                           INNER JOIN resource_link publication_link
@@ -6718,7 +6688,6 @@ final readonly class GlobalReportingSectionQueryService
                 'averageLearningPathScore' => null === $row['averageLearningPathScore']
                     ? null
                     : round((float) $row['averageLearningPathScore'], 2),
-                'messages' => (int) $row['messages'],
                 'assignments' => (int) $row['assignments'],
                 'testsAnswered' => (int) $row['testsAnswered'],
                 'lastAccess' => $row['lastAccess'],

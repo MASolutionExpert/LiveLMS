@@ -604,7 +604,7 @@ function showDlgConfirmDeleteMultiple() {
 
 onMounted(() => {
   if (!messagingEnabled.value) {
-    router.replace("/social")
+    router.replace("/")
     return
   }
   showInbox()

@@ -402,7 +402,7 @@ final class CourseReportingMetricsTest extends KernelTestCase
         $this->assertSame('r3_doc_file', $detail['downloads'][0]['resource_title']);
     }
 
-    public function testLearnerDetailListsForumPostsAndThreadsOfTheCourse(): void
+    public function testLearnerDetailExcludesArchivedDiscussions(): void
     {
         $a = $this->learner('r3d4');
         $forumNode = $this->node('forums', 'r3_forum');
@@ -426,10 +426,8 @@ final class CourseReportingMetricsTest extends KernelTestCase
 
         $detail = $this->service->getLearnerDetail($this->ctx(), $a);
 
-        $this->assertSame(['r3_post_title'], array_column($detail['forumPosts'], 'post_title'));
-        $this->assertSame('r3_thread_title', $detail['forumPosts'][0]['thread_title']);
-        $this->assertSame('r3_forum_title', $detail['forumPosts'][0]['forum_title']);
-        $this->assertSame(['r3_thread_title'], array_column($detail['forumThreads'], 'thread_title'));
+        $this->assertArrayNotHasKey('forumPosts', $detail);
+        $this->assertArrayNotHasKey('forumThreads', $detail);
     }
 
     /**

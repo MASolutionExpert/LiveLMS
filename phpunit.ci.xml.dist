@@ -54,8 +54,6 @@
       <file>tests/CoreBundle/Legacy/CourseManagerSubscriptionAndSettingTest.php</file>
       <file>tests/CoreBundle/Legacy/ExtraFieldCharacterizationTest.php</file>
       <file>tests/CoreBundle/Legacy/ExtraFieldFilterApplierTest.php</file>
-      <file>tests/CoreBundle/Legacy/ForumCharacterizationTest.php</file>
-      <file>tests/CoreBundle/Legacy/ForumTier2CharacterizationTest.php</file>
       <file>tests/CoreBundle/Legacy/GradebookCategoryCharacterizationTest.php</file>
       <file>tests/CoreBundle/Legacy/GradebookCategoryTier2CharacterizationTest.php</file>
       <file>tests/CoreBundle/Legacy/PortableSqlTripwireTest.php</file>
@@ -65,13 +63,7 @@
       <file>tests/CoreBundle/Repository/ExtraFieldValuesRepositoryTest.php</file>
       <file>tests/CoreBundle/Repository/SessionRepositoryTest.php</file>
       <file>tests/CoreBundle/Service/Reporting/SessionTimeLimitTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumReplyVisibilityTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumReplyWordMinimumTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumSessionSharingTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumThreadContextTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumThreadGradingTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumThreadParticipationTest.php</file>
-      <file>tests/CoreBundle/State/Forum/ForumThreadPostsOrderTest.php</file>
+      <file>tests/CoreBundle/State/NativeCourseToolsTest.php</file>
       <file>tests/CoreBundle/State/Survey/SurveyScoreAverageReportingTest.php</file>
       <file>tests/CourseBundle/Api/CStudentPublicationUpdateSecurityTest.php</file>
       <file>tests/CourseBundle/Entity/CSurveyAnswerTimestampsTest.php</file>

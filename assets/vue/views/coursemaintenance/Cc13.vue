@@ -148,7 +148,6 @@
                     </div>
                   </template>
 
-                  <!-- Links & Forums (now exportable) -->
                   <template v-else>
                     <div
                       v-for="cat in group.items"
@@ -311,13 +310,12 @@ const open = ref({})
 const selected = ref({})
 
 /** CC 1.3 UI gate: documents (webcontent), links (imswl), discussions (imsdt) */
-const CC13_ALLOWED_TYPES = ["document", "link", "forum"]
+const CC13_ALLOWED_TYPES = ["document", "link"]
 
 /** Payload key mapping expected by backend CourseBuilder */
 const PAYLOAD_KEYS = {
   document: "documents",
   link: "links",
-  forum: "forums",
 }
 
 /** File picker */

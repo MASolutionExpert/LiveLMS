@@ -119,7 +119,6 @@ final readonly class GlobalReportingQueryService
             'averageTimeSpentSeconds' => null,
             'averageLearningPathProgress' => null,
             'averageScore' => null,
-            'forumPosts' => null,
             'averageAssignments' => null,
         ];
 
@@ -743,7 +742,6 @@ final readonly class GlobalReportingQueryService
                 'averageTimeSpentSeconds' => 0,
                 'averageLearningPathProgress' => 0.0,
                 'averageScore' => 0.0,
-                'forumPosts' => 0,
                 'averageAssignments' => 0.0,
             ];
         }
@@ -824,15 +822,6 @@ final readonly class GlobalReportingQueryService
             ? ((float) ($scoreRow['sum_score'] ?? 0.0) / $sumMaxScore) * 100.0
             : 0.0;
 
-        $forumPosts = (int) $this->connection->fetchOne(
-            'SELECT COUNT(post.iid)
-               FROM c_forum_post post
-              WHERE post.poster_id IN (:studentIds)
-                AND post.visible = TRUE',
-            ['studentIds' => $studentIds],
-            ['studentIds' => ArrayParameterType::INTEGER],
-        );
-
         $assignments = (int) $this->connection->fetchOne(
             'SELECT COUNT(publication.iid)
                FROM c_student_publication publication
@@ -849,7 +838,6 @@ final readonly class GlobalReportingQueryService
             'averageTimeSpentSeconds' => (int) ($totalTimeSpent / $studentCount),
             'averageLearningPathProgress' => $progressSum / $studentCount,
             'averageScore' => $averageScore,
-            'forumPosts' => $forumPosts,
             'averageAssignments' => $assignments / $studentCount,
         ];
     }

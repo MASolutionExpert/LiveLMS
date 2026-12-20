@@ -73,24 +73,6 @@
         {{ lpAutoLaunchMessage }}
       </p>
 
-      <p
-        v-if="isAllowedToEdit && (forumAutoLaunch === 1 || forumAutoLaunch === 2)"
-        class="text-sm text-gray-600"
-      >
-        {{
-          t(
-            "The forum's auto-launch setting is on. Students will be redirected to the forum tool when entering this course.",
-          )
-        }}
-      </p>
-
-      <CourseMeetings
-        v-if="securityStore.isAuthenticated"
-        :key="[course.id, session?.id, platformConfigStore.isStudentViewActive].join('-')"
-        :course-id="Number(course.id)"
-        :session-id="Number(session?.id || 0)"
-      />
-
       <LearnerCoachEntry
         v-if="
           securityStore.isAuthenticated &&
@@ -242,6 +224,32 @@
               @customize="openCustomizeDialog"
             />
 
+            <div
+              v-if="securityStore.isAuthenticated && !isSorting && !isCustomizing"
+              class="course-tool"
+            >
+              <button
+                type="button"
+                class="course-tool__link hover:primary-gradient"
+                aria-haspopup="dialog"
+                :aria-label="t('Online classes')"
+                @click="showMeetings = true"
+              >
+                <span
+                  class="course-tool__icon mdi mdi-video-outline"
+                  aria-hidden="true"
+                />
+              </button>
+              <button
+                type="button"
+                class="course-tool__title"
+                aria-haspopup="dialog"
+                @click="showMeetings = true"
+              >
+                {{ t("Online classes") }}
+              </button>
+            </div>
+
             <ShortCutList
               v-for="(shortcut, index) in shortcuts"
               :key="'shortcut-' + index.toString()"
@@ -258,6 +266,18 @@
           <NextCourseSequence />
         </div>
       </div>
+
+      <BaseDialog
+        v-model:is-visible="showMeetings"
+        :title="t('Online classes')"
+      >
+        <CourseMeetings
+          v-if="showMeetings && securityStore.isAuthenticated"
+          :key="[course.id, session?.id, platformConfigStore.isStudentViewActive].join('-')"
+          :course-id="Number(course.id)"
+          :session-id="Number(session?.id || 0)"
+        />
+      </BaseDialog>
 
       <BaseDialog
         v-model:is-visible="showCustomizeDialog"
@@ -378,6 +398,7 @@ const { getSetting } = storeToRefs(platformConfigStore)
 const { isAllowedToEdit } = useIsAllowedToEdit()
 const cacheRole = computed(() => (isAllowedToEdit.value ? "edit" : "view"))
 
+const showMeetings = ref(false)
 const tools = ref([])
 const shortcuts = ref([])
 
@@ -467,7 +488,6 @@ const routerTools = [
   "course_description",
   "course_progress",
   "dropbox",
-  "forum",
   "gradebook",
   "group",
   "learnpath",
@@ -522,7 +542,6 @@ function getCourseSettingInt(variable) {
 const documentAutoLaunch = computed(() => getCourseSettingInt("enable_document_auto_launch"))
 const exerciseAutoLaunch = computed(() => getCourseSettingInt("enable_exercise_auto_launch"))
 const lpAutoLaunch = computed(() => getCourseSettingInt("enable_lp_auto_launch"))
-const forumAutoLaunch = computed(() => getCourseSettingInt("enable_forum_auto_launch"))
 
 const exerciseAutoLaunchMessage = computed(() => {
   if (exerciseAutoLaunch.value === 2) {

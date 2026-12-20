@@ -38,7 +38,6 @@ final readonly class StudentLearningActivityCollector
     private const int MAX_LP_ITEM_VIEWS = 600;
     private const int MAX_EXERCISE_ATTEMPTS = 80;
     private const int MAX_QUESTION_ATTEMPTS = 800;
-    private const int MAX_FORUM_POSTS = 150;
     private const int MAX_ASSIGNMENTS = 100;
     private const int MAX_SURVEY_ANSWERS = 400;
     private const int MAX_ATTENDANCE_ROWS = 500;
@@ -69,10 +68,6 @@ final readonly class StudentLearningActivityCollector
             'exercises' => $this->safeSection(
                 'exercises',
                 fn (): array => $this->collectExercises($courseId, $sessionId, $userId),
-            ),
-            'forums' => $this->safeSection(
-                'forums',
-                fn (): array => $this->collectForums($courseId, $sessionId, $userId),
             ),
             'assignments' => $this->safeSection(
                 'assignments',
@@ -362,122 +357,6 @@ final readonly class StudentLearningActivityCollector
     }
 
     /**
-     * @return array<string, mixed>
-     */
-    private function collectForums(int $courseId, int $sessionId, int $userId): array
-    {
-        $rows = $this->connection->fetchAllAssociative(
-            'SELECT post.iid AS post_id,
-                    post.title AS post_title,
-                    post.post_text,
-                    post.post_date,
-                    thread.iid AS thread_id,
-                    thread.title AS thread_title,
-                    thread.thread_qualify_max,
-                    forum.iid AS forum_id,
-                    forum.title AS forum_title,
-                    category.iid AS category_id,
-                    category.title AS category_title
-               FROM c_forum_post post
-               INNER JOIN c_forum_thread thread ON thread.iid = post.thread_id
-               INNER JOIN c_forum_forum forum ON forum.iid = post.forum_id
-               LEFT JOIN c_forum_category category ON category.iid = forum.forum_category
-               INNER JOIN resource_link post_link ON post_link.resource_node_id = post.resource_node_id
-              WHERE post.poster_id = :userId
-                AND post_link.c_id = :courseId
-                AND COALESCE(post_link.session_id, 0) = :sessionId
-              ORDER BY post.post_date DESC, post.iid DESC
-              LIMIT '.self::MAX_FORUM_POSTS,
-            [
-                'courseId' => $courseId,
-                'sessionId' => $sessionId,
-                'userId' => $userId,
-            ],
-            [
-                'courseId' => Types::INTEGER,
-                'sessionId' => Types::INTEGER,
-                'userId' => Types::INTEGER,
-            ],
-        );
-
-        if ([] === $rows) {
-            return ['items' => []];
-        }
-
-        $threadIds = array_values(array_unique(array_map(
-            static fn (array $row): int => (int) $row['thread_id'],
-            $rows,
-        )));
-        $grades = [];
-        if ([] !== $threadIds) {
-            $gradeRows = $this->connection->executeQuery(
-                'SELECT qualification.thread_id,
-                        qualification.qualify,
-                        qualification.qualify_time
-                   FROM c_forum_thread_qualify qualification
-                  WHERE qualification.user_id = :userId
-                    AND qualification.c_id = :courseId
-                    AND qualification.thread_id IN (:threadIds)
-                  ORDER BY qualification.qualify_time DESC, qualification.iid DESC',
-                [
-                    'userId' => $userId,
-                    'courseId' => $courseId,
-                    'threadIds' => $threadIds,
-                ],
-                [
-                    'userId' => Types::INTEGER,
-                    'courseId' => Types::INTEGER,
-                    'threadIds' => ArrayParameterType::INTEGER,
-                ],
-            )->fetchAllAssociative();
-
-            foreach ($gradeRows as $gradeRow) {
-                $threadId = (int) $gradeRow['thread_id'];
-                if (isset($grades[$threadId])) {
-                    continue;
-                }
-                $grades[$threadId] = [
-                    'score' => (float) $gradeRow['qualify'],
-                    'gradedAt' => null !== $gradeRow['qualify_time'] ? (string) $gradeRow['qualify_time'] : null,
-                ];
-            }
-        }
-
-        $items = [];
-        foreach ($rows as $row) {
-            $threadId = (int) $row['thread_id'];
-            $threadGrade = $grades[$threadId] ?? null;
-            $items[] = [
-                'category' => [
-                    'id' => null !== $row['category_id'] ? (int) $row['category_id'] : null,
-                    'title' => $this->cleanText((string) ($row['category_title'] ?? '')),
-                ],
-                'forum' => [
-                    'id' => (int) $row['forum_id'],
-                    'title' => $this->cleanText((string) ($row['forum_title'] ?? '')),
-                ],
-                'thread' => [
-                    'id' => $threadId,
-                    'title' => $this->cleanText((string) ($row['thread_title'] ?? '')),
-                    'maxScore' => null !== $row['thread_qualify_max'] ? (float) $row['thread_qualify_max'] : null,
-                    'grade' => $threadGrade,
-                ],
-                'post' => [
-                    'id' => (int) $row['post_id'],
-                    'title' => $this->cleanText((string) ($row['post_title'] ?? '')),
-                    'message' => $this->cleanText((string) ($row['post_text'] ?? '')),
-                    'postedAt' => null !== $row['post_date'] ? (string) $row['post_date'] : null,
-                ],
-            ];
-        }
-
-        return ['items' => $items];
-    }
-
-    /**
-     * Only assignment grades/metadata are collected. Submission text and files
-     * are deliberately excluded because they may directly identify a learner.
-     *
      * @return array<string, mixed>
      */
     private function collectAssignments(int $courseId, int $sessionId, int $userId): array

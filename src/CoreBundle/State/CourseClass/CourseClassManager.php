@@ -110,10 +110,7 @@ final readonly class CourseClassManager
         $view = self::VIEW_AVAILABLE === (string) $request->query->get('view')
             ? self::VIEW_AVAILABLE
             : self::VIEW_REGISTERED;
-        $groupFilter = $request->query->getInt('groupFilter', Usergroup::NORMAL_CLASS);
-        if (!\in_array($groupFilter, [-1, Usergroup::NORMAL_CLASS, Usergroup::SOCIAL_CLASS], true)) {
-            $groupFilter = Usergroup::NORMAL_CLASS;
-        }
+        $groupFilter = Usergroup::NORMAL_CLASS;
 
         $registeredGroups = $session instanceof Session
             ? $this->usergroupRepository->findBySession($session, true)
@@ -175,6 +172,7 @@ final readonly class CourseClassManager
         }
 
         $queryBuilder = $this->usergroupRepository->createQueryBuilder('ug')
+            ->andWhere('ug.groupType = :classType')->setParameter('classType', Usergroup::NORMAL_CLASS)
             ->innerJoin('ug.users', 'membership')
             ->andWhere('membership.user = :userId')
             ->setParameter('userId', (int) $user->getId(), Types::INTEGER)
@@ -208,7 +206,6 @@ final readonly class CourseClassManager
                 'title' => $group->getTitle(),
                 'description' => (string) $group->getDescription(),
                 'groupType' => $group->getGroupType(),
-                'groupTypeLabel' => Usergroup::SOCIAL_CLASS === $group->getGroupType() ? 'Social' : 'Class',
             ],
             $groups,
         );
@@ -320,7 +317,7 @@ final readonly class CourseClassManager
         }
 
         $usergroup = $queryBuilder->getQuery()->getOneOrNullResult();
-        if (!$usergroup instanceof Usergroup) {
+        if (!$usergroup instanceof Usergroup || Usergroup::NORMAL_CLASS !== $usergroup->getGroupType()) {
             throw new BadRequestHttpException('The requested class was not found.');
         }
 
@@ -448,7 +445,6 @@ final readonly class CourseClassManager
             'users' => $memberCount,
             'status' => $this->roleToString($role),
             'groupType' => $group->getGroupType(),
-            'groupTypeLabel' => Usergroup::SOCIAL_CLASS === $group->getGroupType() ? 'Social' : 'Class',
             'isRegistered' => self::VIEW_REGISTERED === $view,
             'canAdd' => self::VIEW_AVAILABLE === $view,
             'canRemove' => self::VIEW_REGISTERED === $view,

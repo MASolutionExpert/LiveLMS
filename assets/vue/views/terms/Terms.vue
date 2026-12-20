@@ -49,7 +49,7 @@ import { onMounted, ref } from "vue"
 import { useSecurityStore } from "../../store/securityStore"
 import { useI18n } from "vue-i18n"
 import BaseButton from "../../components/basecomponents/BaseButton.vue"
-import socialService from "../../services/socialService"
+import accountService from "../../services/accountService"
 
 const { t } = useI18n()
 
@@ -64,7 +64,7 @@ const securityStore = useSecurityStore()
 const fetchTerms = async () => {
   try {
     const userId = securityStore.user.id
-    term.value = await socialService.fetchTermsAndConditions(userId)
+    term.value = await accountService.fetchTermsAndConditions(userId)
   } catch (error) {
     console.error("Error fetching terms:", error)
   }
@@ -73,7 +73,7 @@ const fetchTerms = async () => {
 const checkAcceptance = async () => {
   try {
     const userId = securityStore.user.id
-    const response = await socialService.fetchLegalStatus(userId)
+    const response = await accountService.fetchLegalStatus(userId)
     accepted.value = response.isAccepted
     acceptanceDate.value = response.acceptDate
   } catch (error) {
@@ -84,7 +84,7 @@ const checkAcceptance = async () => {
 const checkRestrictions = async () => {
   try {
     const userId = securityStore.user.id
-    const response = await socialService.checkTermsRestrictions(userId)
+    const response = await accountService.checkTermsRestrictions(userId)
     blockButton.value = response.blockButton
     infoMessage.value = response.infoMessage
   } catch (error) {
@@ -95,7 +95,7 @@ const checkRestrictions = async () => {
 const acceptTerms = async () => {
   try {
     const userId = securityStore.user.id
-    await socialService.submitAcceptTerm(userId)
+    await accountService.submitAcceptTerm(userId)
     await checkAcceptance()
   } catch (error) {
     console.error("Error accepting terms:", error)
@@ -105,7 +105,7 @@ const acceptTerms = async () => {
 const revokeAcceptance = async () => {
   try {
     const userId = securityStore.user.id
-    await socialService.revokeAcceptTerm(userId)
+    await accountService.revokeAcceptTerm(userId)
     await checkAcceptance()
   } catch (error) {
     console.error("Error revoking acceptance:", error)

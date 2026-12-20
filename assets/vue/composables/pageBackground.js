@@ -9,7 +9,6 @@ const pageBackgrounds = {
   "page-administration-session": "fieldscape",
   "page-my-courses": "landscape",
   "page-sessions": "landscape",
-  "page-social": "seascape",
 }
 
 export function usePageBackground() {

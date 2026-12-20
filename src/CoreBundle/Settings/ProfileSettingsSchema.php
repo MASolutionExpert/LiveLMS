@@ -45,7 +45,6 @@ class ProfileSettingsSchema extends AbstractSettingsSchema
                 'profile_fields_visibility' => '',
                 'user_import_settings' => '',
                 'user_search_on_extra_fields' => '',
-                'allow_social_map_fields' => '',
                 'linkedin_organization_id' => 'false',
                 'visible_options' => ['name', 'officialcode', 'email', 'picture', 'login', 'password', 'language', 'phone', 'theme'],
                 'show_terms_if_profile_completed' => 'false',
@@ -118,7 +117,6 @@ class ProfileSettingsSchema extends AbstractSettingsSchema
             ->add('profile_fields_visibility', TextareaType::class)
             ->add('user_import_settings', TextareaType::class)
             ->add('user_search_on_extra_fields', TextareaType::class)
-            ->add('allow_social_map_fields', TextareaType::class)
             ->add('linkedin_organization_id', YesNoType::class)
             ->add('show_terms_if_profile_completed', YesNoType::class)
         ;

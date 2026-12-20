@@ -1,9 +1,7 @@
 <template>
-  <section
-    v-if="token || items.length || error"
-    class="rounded-xl border border-gray-25 bg-white p-4"
-  >
-    <h2 class="text-lg font-semibold">{{ t("Online classes") }}</h2>
+  <section class="rounded-xl border border-gray-25 bg-white p-4">
+    <p v-if="busy && !items.length">{{ t("Loading") }}</p>
+    <p v-else-if="!error && !items.length">{{ t("No online classes scheduled") }}</p>
     <p
       v-if="error"
       role="alert"
@@ -189,7 +187,10 @@ async function load(body) {
       signal: controller.signal,
       cache: "no-store",
     })
-    if (!body && [401, 403, 404].includes(response.status)) return
+    if (!body && [401, 403, 404].includes(response.status)) {
+      error.value = true
+      return
+    }
     if (!response.ok) throw new Error()
     const result = await response.json()
     items.value = result.items

@@ -157,7 +157,6 @@ class ToolChain
             'attendance',
             'course_progress',
             'agenda',
-            'forum',
             'dropbox',
             'blog',
             'member',

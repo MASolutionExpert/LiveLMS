@@ -51,7 +51,6 @@ const supportedToolKeys = new Set([
   "hotpotatoes",
   "links",
   "assignments",
-  "forums",
   "sections",
   "surveys",
   "toolbox",
@@ -138,7 +137,6 @@ const tools = computed(() => [
   { key: "hotpotatoes", label: t("Hot Potatoes"), icon: "import" },
   { key: "links", label: t("Links"), icon: "link" },
   { key: "assignments", label: t("Assignments"), icon: "inbox" },
-  { key: "forums", label: t("Forums"), icon: "comment" },
   { key: "sections", label: t("Add section"), icon: "folder-multiple-plus" },
   { key: "surveys", label: t("Create survey"), icon: "form-dropdown" },
   ...(builder.value?.toolboxEnabled ? [{ key: "toolbox", label: t("Toolbox"), icon: "settings" }] : []),
@@ -688,10 +686,6 @@ function openRoute(name, params = {}, query = {}) {
   })
 }
 
-function openCreateForum() {
-  return openRoute("ForumList", {}, { action: "add", create: "forum" })
-}
-
 function openCreateAssignment() {
   return openRoute("AssignmentsCreate")
 }
@@ -1178,51 +1172,6 @@ function goBack() {
                 :items="resources.assignments?.items || []"
                 @add="addResource"
               />
-            </template>
-
-            <template v-else-if="activeTool === 'forums'">
-              <div class="flex justify-end">
-                <BaseButton
-                  :label="t('Create a new forum')"
-                  icon="plus"
-                  type="success"
-                  @click="openCreateForum"
-                />
-              </div>
-              <div
-                v-if="resources.forums?.items?.length"
-                class="space-y-3"
-              >
-                <div
-                  v-for="forum in resources.forums.items"
-                  :key="forum.id"
-                  class="rounded-lg border border-gray-20"
-                >
-                  <div class="p-2">
-                    <LpBuilderResourceList
-                      :can-manage="canManage"
-                      :items="[forum]"
-                      @add="addResource"
-                    />
-                  </div>
-                  <div
-                    v-if="forum.threads?.length"
-                    class="border-t border-gray-20 bg-gray-10 p-2 ps-6"
-                  >
-                    <LpBuilderResourceList
-                      :can-manage="canManage"
-                      :items="forum.threads"
-                      @add="addResource"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div
-                v-else
-                class="rounded-lg border border-dashed border-gray-25 p-6 text-center text-gray-50"
-              >
-                {{ t("No data available") }}
-              </div>
             </template>
 
             <template v-else-if="activeTool === 'sections'">

@@ -71,11 +71,6 @@ services:
             - {name: livelms_course.settings_schema, alias: livelms_course.settings.quiz, namespace: quiz}
 
     # Course settings
-    livelms_course.settings.forum:
-        class: LiveLMS\CourseBundle\Settings\ForumCourseSettingsSchema
-        tags:
-            - {name: livelms_course.settings_schema, alias: livelms_course.settings.forum, namespace: forum}
-
     # Course settings
     livelms_course.settings.glossary:
         class: LiveLMS\CourseBundle\Settings\GlossaryCourseSettingsSchema

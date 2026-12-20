@@ -18,8 +18,6 @@ use LiveLMS\CourseBundle\Component\CourseCopy\CourseArchiver;
 use LiveLMS\CourseBundle\Component\CourseCopy\CourseBuilder;
 use LiveLMS\CourseBundle\Component\CourseCopy\Resources\Document as CourseCopyDocument;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CLpItem;
 use RuntimeException;
@@ -109,39 +107,6 @@ final class LearningPathLiveLMSBackupExportService
                 );
             }
 
-            if ([] !== $dependencies['forumCategories']) {
-                $builder->build_forum_category(
-                    $builder->course,
-                    $course,
-                    $session,
-                    $dependencies['forumCategories'],
-                );
-            }
-
-            if ([] !== $dependencies['forums']) {
-                $builder->build_forums(
-                    $builder->course,
-                    $course,
-                    $session,
-                    $dependencies['forums'],
-                );
-            }
-
-            if ([] !== $dependencies['threads']) {
-                $builder->build_forum_topics(
-                    $builder->course,
-                    $course,
-                    $session,
-                    $dependencies['threads'],
-                );
-                $builder->build_forum_posts(
-                    $builder->course,
-                    $course,
-                    $session,
-                    $dependencies['threads'],
-                );
-            }
-
             if ([] !== $dependencies['links']) {
                 $builder->build_links(
                     $builder->course,
@@ -223,9 +188,6 @@ final class LearningPathLiveLMSBackupExportService
      * @return array{
      *     documents: list<int>,
      *     quizzes: list<int>,
-     *     threads: list<int>,
-     *     forums: list<int>,
-     *     forumCategories: list<int>,
      *     links: list<int>,
      *     works: list<int>
      * }
@@ -234,9 +196,6 @@ final class LearningPathLiveLMSBackupExportService
     {
         $documents = [];
         $quizzes = [];
-        $threads = [];
-        $forums = [];
-        $forumCategories = [];
         $links = [];
         $works = [];
 
@@ -263,35 +222,6 @@ final class LearningPathLiveLMSBackupExportService
 
                     break;
 
-                case 'thread':
-                    $threads[$resourceId] = $resourceId;
-                    $thread = $this->entityManager->getRepository(CForumThread::class)->find($resourceId);
-                    if ($thread instanceof CForumThread) {
-                        $forum = $thread->getForum();
-                        $forumId = (int) ($forum?->getIid() ?? 0);
-                        if ($forumId > 0) {
-                            $forums[$forumId] = $forumId;
-                        }
-                        $categoryId = (int) ($forum?->getForumCategory()?->getIid() ?? 0);
-                        if ($categoryId > 0) {
-                            $forumCategories[$categoryId] = $categoryId;
-                        }
-                    }
-
-                    break;
-
-                case 'forum':
-                    $forums[$resourceId] = $resourceId;
-                    $forum = $this->entityManager->getRepository(CForum::class)->find($resourceId);
-                    if ($forum instanceof CForum) {
-                        $categoryId = (int) ($forum->getForumCategory()?->getIid() ?? 0);
-                        if ($categoryId > 0) {
-                            $forumCategories[$categoryId] = $categoryId;
-                        }
-                    }
-
-                    break;
-
                 case 'link':
                 case 'weblink':
                 case 'url':
@@ -310,9 +240,6 @@ final class LearningPathLiveLMSBackupExportService
         return [
             'documents' => array_values($documents),
             'quizzes' => array_values($quizzes),
-            'threads' => array_values($threads),
-            'forums' => array_values($forums),
-            'forumCategories' => array_values($forumCategories),
             'links' => array_values($links),
             'works' => array_values($works),
         ];
@@ -581,11 +508,11 @@ final class LearningPathLiveLMSBackupExportService
     }
 
     /**
-     * @param array{documents: list<int>, quizzes: list<int>, threads: list<int>, forums: list<int>, forumCategories: list<int>, links: list<int>, works: list<int>} $dependencies
+     * @param array{documents: list<int>, quizzes: list<int>, links: list<int>, works: list<int>} $dependencies
      */
     private function hasNonDocumentDependencies(array $dependencies, CLp $learningPath): bool
     {
-        foreach (['quizzes', 'threads', 'forums', 'forumCategories', 'links', 'works'] as $key) {
+        foreach (['quizzes', 'links', 'works'] as $key) {
             if ([] !== ($dependencies[$key] ?? [])) {
                 return true;
             }

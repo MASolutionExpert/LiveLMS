@@ -52,8 +52,6 @@ final readonly class CourseReportingLearnerDetailProvider implements ProviderInt
         $resource = new CourseReportingLearnerDetail();
         $resource->user = $data['user'];
         $resource->downloads = $data['downloads'];
-        $resource->forumThreads = $data['forumThreads'];
-        $resource->forumPosts = $data['forumPosts'];
         $resource->courseAccess = $data['courseAccess'];
         $resource->resourceAccess = $data['resourceAccess'];
 

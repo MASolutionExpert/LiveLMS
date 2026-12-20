@@ -401,10 +401,8 @@ final readonly class GradebookLinkManager
             GradebookLinkResourceResolver::LINK_EXERCISE,
             GradebookLinkResourceResolver::LINK_STUDENT_PUBLICATION,
             GradebookLinkResourceResolver::LINK_LEARNING_PATH,
-            GradebookLinkResourceResolver::LINK_FORUM_THREAD,
             GradebookLinkResourceResolver::LINK_ATTENDANCE,
             GradebookLinkResourceResolver::LINK_SURVEY,
-            GradebookLinkResourceResolver::LINK_FORUM_PARTICIPATION,
         ];
         if (!\in_array($type, $supportedTypes, true)) {
             throw new BadRequestHttpException('Unsupported Gradebook online activity type.');
@@ -414,9 +412,6 @@ final readonly class GradebookLinkManager
         }
         if ($weight < 0 || $minScore < 0) {
             throw new BadRequestHttpException('Gradebook scores and weights must be zero or greater.');
-        }
-        if ((null !== $pointsOne && $pointsOne < 0) || (null !== $pointsMany && $pointsMany < 0)) {
-            throw new BadRequestHttpException('Forum participation points must be zero or greater.');
         }
     }
 

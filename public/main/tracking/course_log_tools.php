@@ -327,58 +327,6 @@ if ($exerciseReporting && $hasCourseEntity) {
 }
 
 // -----------------------------------------------------------------------------
-// Forum reporting
-// -----------------------------------------------------------------------------
-$filterByUsers = [];
-if (!empty($groupId)) {
-    $filterByUsers = $student_ids;
-}
-
-$count_number_of_forums_by_course = Tracking::count_number_of_forums_by_course(
-    $course_id,
-    $session_id,
-    $groupId
-);
-
-$count_number_of_threads_by_course = Tracking::count_number_of_threads_by_course(
-    $course_id,
-    $session_id,
-    $groupId
-);
-
-$count_number_of_posts_by_course = Tracking::count_number_of_posts_by_course(
-    $course_id,
-    $session_id,
-    $groupId
-);
-
-if ($export_csv) {
-    $csv_content[] = [get_lang('Forum')];
-    $csv_content[] = [get_lang('Forums Number'), $count_number_of_forums_by_course];
-    $csv_content[] = [get_lang('Threads number'), $count_number_of_threads_by_course];
-    $csv_content[] = [get_lang('Posts number'), $count_number_of_posts_by_course];
-}
-
-echo '<div class="report_section">';
-echo Display::page_subheader(
-    Display::getMdiIcon(
-        ToolIcon::QUIZ,
-        'ch-tool-icon',
-        null,
-        ICON_SIZE_SMALL,
-        get_lang('Forum')
-    ).' '.
-    get_lang('Forum').'&nbsp;-&nbsp;<a href="'.getForumToolUrl(api_get_course_int_id(), api_get_session_id(), api_get_group_id()).'">'.
-    get_lang('See detail').'</a>'
-);
-echo '<table class="data_table">';
-echo '<tr><td>'.get_lang('Forums Number').'</td><td style="text-align:end;">'.$count_number_of_forums_by_course.'</td></tr>';
-echo '<tr><td>'.get_lang('Threads number').'</td><td style="text-align:end;">'.$count_number_of_threads_by_course.'</td></tr>';
-echo '<tr><td>'.get_lang('Posts number').'</td><td style="text-align:end;">'.$count_number_of_posts_by_course.'</td></tr>';
-echo '</table></div>';
-echo '<div class="clear"></div>';
-
-// -----------------------------------------------------------------------------
 // Chat reporting
 // -----------------------------------------------------------------------------
 if ($showChatReporting) {

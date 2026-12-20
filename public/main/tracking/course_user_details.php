@@ -57,8 +57,6 @@ $legacyDetailsUrl = api_get_path(WEB_CODE_PATH).'my_space/myStudents.php?details
     .'&student='.$studentId;
 
 $downloads = TrackingCourseLog::getCourseUserDownloadedDocuments($studentId, $courseId, $sessionId, 200);
-$forumThreads = TrackingCourseLog::getCourseUserForumThreads($studentId, $courseId, $sessionId, 200);
-$forumPosts = TrackingCourseLog::getCourseUserForumPosts($studentId, $courseId, $sessionId, 200);
 $courseAccessList = TrackingCourseLog::getCourseUserAccessList($studentId, $courseId, $sessionId, 200);
 $resourceAccessList = TrackingCourseLog::getCourseUserResourceAccessList($studentId, $courseId, $sessionId, 200);
 
@@ -102,18 +100,6 @@ echo renderTrackingSection(
     get_lang('Downloaded documents'),
     get_lang('List of documents downloaded by this learner in this course.'),
     renderDownloadsTable($downloads)
-);
-
-echo renderTrackingSection(
-    get_lang('Forum topics'),
-    get_lang('Forum topics opened by this learner in this course.'),
-    renderForumThreadsTable($forumThreads)
-);
-
-echo renderTrackingSection(
-    get_lang('Forum posts'),
-    get_lang('Forum posts written by this learner in this course.'),
-    renderForumPostsTable($forumPosts)
 );
 
 echo renderTrackingSection(
@@ -175,70 +161,6 @@ function renderDownloadsTable(array $rows): string
     return $html.'</tbody></table>';
 }
 
-function renderForumThreadsTable(array $rows): string
-{
-    if (empty($rows)) {
-        return Display::return_message(get_lang('No data available'), 'info', false);
-    }
-
-    $html = '<table class="data_table"><thead><tr>'
-        .'<th>'.get_lang('Topic').'</th>'
-        .'<th>'.get_lang('Forum').'</th>'
-        .'<th>'.get_lang('Replies').'</th>'
-        .'<th>'.get_lang('Views').'</th>'
-        .'<th>'.get_lang('Date').'</th>'
-        .'</tr></thead><tbody>';
-
-    foreach ($rows as $row) {
-        $html .= '<tr>'
-            .'<td>'.renderForumThreadLink($row).'</td>'
-            .'<td>'.Security::remove_XSS((string) ($row['forum_title'] ?? '')).'</td>'
-            .'<td>'.(int) ($row['thread_replies'] ?? 0).'</td>'
-            .'<td>'.(int) ($row['thread_views'] ?? 0).'</td>'
-            .'<td>'.formatTrackingDate($row['thread_date'] ?? null).'</td>'
-            .'</tr>';
-    }
-
-    return $html.'</tbody></table>';
-}
-
-function renderForumPostsTable(array $rows): string
-{
-    if (empty($rows)) {
-        return Display::return_message(get_lang('No data available'), 'info', false);
-    }
-
-    $html = '<table class="data_table"><thead><tr>'
-        .'<th>'.get_lang('Post').'</th>'
-        .'<th>'.get_lang('Topic').'</th>'
-        .'<th>'.get_lang('Forum').'</th>'
-        .'<th>'.get_lang('Date').'</th>'
-        .'</tr></thead><tbody>';
-
-    foreach ($rows as $row) {
-        $postTitle = $row['post_title'] ?: $row['thread_title'];
-        $postTitle = Security::remove_XSS((string) $postTitle);
-        $threadLink = renderForumThreadLink($row);
-        $postId = (int) ($row['post_id'] ?? 0);
-
-        if ($postId > 0 && !empty($threadLink)) {
-            $postTitle = Display::url(
-                $postTitle,
-                buildForumThreadUrl($row).'#post'.$postId
-            );
-        }
-
-        $html .= '<tr>'
-            .'<td>'.$postTitle.'</td>'
-            .'<td>'.$threadLink.'</td>'
-            .'<td>'.Security::remove_XSS((string) ($row['forum_title'] ?? '')).'</td>'
-            .'<td>'.formatTrackingDate($row['post_date'] ?? null).'</td>'
-            .'</tr>';
-    }
-
-    return $html.'</tbody></table>';
-}
-
 function renderCourseAccessTable(array $rows): string
 {
     if (empty($rows)) {
@@ -287,24 +209,6 @@ function renderResourceAccessTable(array $rows): string
     }
 
     return $html.'</tbody></table>';
-}
-
-function renderForumThreadLink(array $row): string
-{
-    $threadTitle = Security::remove_XSS((string) ($row['thread_title'] ?? ''));
-    if (empty($threadTitle)) {
-        return '';
-    }
-
-    return Display::url($threadTitle, buildForumThreadUrl($row));
-}
-
-function buildForumThreadUrl(array $row): string
-{
-    $forumId = (int) ($row['forum_id'] ?? 0);
-    $threadId = (int) ($row['thread_id'] ?? 0);
-
-    return getForumToolUrl(api_get_course_int_id(), api_get_session_id(), api_get_group_id(), $forumId, $threadId);
 }
 
 function formatTrackingDate($value): string

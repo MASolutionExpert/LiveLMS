@@ -247,7 +247,7 @@ const isLearnpathEmbeddedRoute = computed(() => {
   }
 
   // Authoring screens launched from the LP add-item screen must keep the full
-  // course layout. This is used by Exercise, Forum and Survey creation flows.
+  // course layout. This is used by Exercise and Survey creation flows.
   if (isTruthyQueryValue(qp.get("returnToLp"))) {
     return false
   }

@@ -1007,3 +1007,14 @@ img.course-tool__icon {
   @apply hidden;
 }
 
+
+/* Keep Persian course, administration and legacy form controls consistent. */
+html:lang(fa) body,
+html[lang^="fa_"] body {
+  --font-family: Tahoma, "Noto Sans Arabic", sans-serif;
+  font-family: var(--font-family);
+
+  button, input, textarea, select, .p-component, h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family);
+  }
+}

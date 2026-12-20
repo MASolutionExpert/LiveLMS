@@ -154,7 +154,6 @@ const form = reactive({
   workState: 2,
   calendarState: 2,
   announcementsState: 2,
-  forumState: 2,
   wikiState: 2,
   chatState: 2,
   documentAccess: 0,
@@ -174,7 +173,6 @@ const toolFields = [
   { key: "workState", label: "Assignments" },
   { key: "calendarState", label: "Agenda" },
   { key: "announcementsState", label: "Announcements" },
-  { key: "forumState", label: "Forum" },
   { key: "wikiState", label: "Wiki" },
   { key: "chatState", label: "Chat" },
 ]
@@ -242,7 +240,6 @@ async function saveCategory() {
       workState: Number(form.workState),
       calendarState: Number(form.calendarState),
       announcementsState: Number(form.announcementsState),
-      forumState: Number(form.forumState),
       wikiState: Number(form.wikiState),
       chatState: Number(form.chatState),
       documentAccess: Number(form.documentAccess),

@@ -14,7 +14,7 @@ use SkillModel;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * SkillModel::listAcquiredByUser, the query of the student boss report of social/my_skills_report.php.
+ * SkillModel::listAcquiredByUser, the query of the student boss report of account/my_skills_report.php.
  */
 final class W4cSkillsReportTest extends KernelTestCase
 {
@@ -107,7 +107,7 @@ final class W4cSkillsReportTest extends KernelTestCase
 
     public function testTheStudentBossReportOnlyReadsTheSkillsOfAFollowedLearner(): void
     {
-        $source = (string) file_get_contents(__DIR__.'/../../../public/main/social/my_skills_report.php');
+        $source = (string) file_get_contents(__DIR__.'/../../../public/main/account/my_skills_report.php');
 
         // The selected learner comes from the query string: a boss must not read the skills of anybody else.
         $guard = strpos($source, 'isset($followedStudents[$selectedStudent])');

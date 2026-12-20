@@ -29,8 +29,6 @@ use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesArchiveService;
 use LiveLMS\CoreBundle\Service\HotPotatoes\HotPotatoesEntrypoints;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CGroup;
 use LiveLMS\CourseBundle\Entity\CLink;
 use LiveLMS\CourseBundle\Entity\CLp;
@@ -244,7 +242,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
             $type = trim($item->getItemType());
             $path = trim((string) $item->getPath());
             $resourceId = ctype_digit($path) ? (int) $path : 0;
-            $forumId = 0;
             $editableContent = false;
             $exportConfigurable = false;
             $content = '';
@@ -259,13 +256,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
                 ? $this->buildDocumentResourceUrl($audioDocument, $course, $session, $group)
                 : '';
             $maxScore = (float) ($item->getMaxScore() ?? 0.0);
-
-            if ('thread' === $type && $resourceId > 0) {
-                $thread = $this->entityManager->getRepository(CForumThread::class)->find($resourceId);
-                if ($thread instanceof CForumThread && $thread->getForum() instanceof CForum) {
-                    $forumId = (int) $thread->getForum()->getIid();
-                }
-            }
 
             if ('link' === $type && $resourceId > 0) {
                 $link = $this->entityManager->getRepository(CLink::class)->find($resourceId);
@@ -315,7 +305,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
                 'path' => $item->getPath(),
                 'resourceId' => $resourceId,
                 'resourceType' => $this->normalizeResourceType($type),
-                'forumId' => $forumId,
                 'parentId' => $parentId,
                 'level' => (int) ($item->getLvl() ?? 0),
                 'displayOrder' => (int) $item->getDisplayOrder(),
@@ -641,7 +630,7 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
     private function normalizeResourceType(string $itemType): string
     {
         return match ($itemType) {
-            'document', 'video', 'quiz', 'hotpotatoes', 'link', 'student_publication', 'forum', 'thread', 'survey', 'toolbox' => $itemType,
+            'document', 'video', 'quiz', 'hotpotatoes', 'link', 'student_publication', 'survey', 'toolbox' => $itemType,
             default => '',
         };
     }
@@ -838,31 +827,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
             );
         }
 
-        $forumRows = [];
-        $forumsById = [];
-        foreach ($this->findContextResources(CForum::class, $course, $session, $group) as $resource) {
-            if (!$resource instanceof CForum || !$resource->isVisible($course, $session)) {
-                continue;
-            }
-            $row = $this->resourceRow($resource, 'forum', $course, $session, $group, $includeLaunchUrls);
-            $row['threads'] = [];
-            $forumsById[(int) $resource->getIid()] = \count($forumRows);
-            $forumRows[] = $row;
-        }
-
-        foreach ($this->findContextResources(CForumThread::class, $course, $session, $group) as $resource) {
-            if (!$resource instanceof CForumThread || !$resource->getForum() instanceof CForum) {
-                continue;
-            }
-            $forumId = (int) $resource->getForum()->getIid();
-            if (!isset($forumsById[$forumId])) {
-                continue;
-            }
-            $threadRow = $this->resourceRow($resource, 'thread', $course, $session, $group, $includeLaunchUrls);
-            $threadRow['forumId'] = $forumId;
-            $forumRows[$forumsById[$forumId]]['threads'][] = $threadRow;
-        }
-
         $surveys = [];
         foreach ($this->findContextResources(CSurvey::class, $course, $session, $group) as $resource) {
             if (!$resource instanceof CSurvey) {
@@ -907,7 +871,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
             'hotpotatoes' => ['items' => $hotPotatoesRows],
             'links' => ['items' => array_values($linkGroups)],
             'assignments' => ['items' => $assignments],
-            'forums' => ['items' => $forumRows],
             'sections' => ['items' => []],
             'surveys' => ['items' => $surveys],
             'toolbox' => ['items' => $toolboxItems],
@@ -1043,8 +1006,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
             $resource instanceof CQuiz,
             $resource instanceof CLink,
             $resource instanceof CStudentPublication,
-            $resource instanceof CForum,
-            $resource instanceof CForumThread,
             $resource instanceof CSurvey,
             $resource instanceof CToolbox => (int) $resource->getIid(),
             default => 0,
@@ -1054,8 +1015,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
             $resource instanceof CQuiz,
             $resource instanceof CLink,
             $resource instanceof CStudentPublication,
-            $resource instanceof CForum,
-            $resource instanceof CForumThread,
             $resource instanceof CSurvey,
             $resource instanceof CToolbox => $resource->getTitle(),
             default => '',
@@ -1102,8 +1061,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
             $resource instanceof CQuiz,
             $resource instanceof CLink,
             $resource instanceof CStudentPublication,
-            $resource instanceof CForum,
-            $resource instanceof CForumThread,
             $resource instanceof CSurvey => (int) $resource->getIid(),
             default => 0,
         };
@@ -1142,25 +1099,6 @@ final readonly class LearningPathBuilderProvider implements ProviderInterface
 
             return $this->appendQuery(
                 '/resources/assignment/'.$assignmentNodeId.'/submission/'.$resourceId,
-                $params,
-            );
-        }
-
-        if ($resource instanceof CForum && 'forum' === $resourceType && $courseNodeId > 0) {
-            return $this->appendQuery(
-                '/resources/forum/'.$courseNodeId.'/forum/'.$resourceId,
-                $params,
-            );
-        }
-
-        if ($resource instanceof CForumThread && 'thread' === $resourceType && $courseNodeId > 0) {
-            $forumId = (int) ($resource->getForum()?->getIid() ?? 0);
-            if ($forumId <= 0) {
-                return '';
-            }
-
-            return $this->appendQuery(
-                '/resources/forum/'.$courseNodeId.'/forum/'.$forumId.'/thread/'.$resourceId,
                 $params,
             );
         }

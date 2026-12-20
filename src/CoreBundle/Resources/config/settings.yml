@@ -84,11 +84,6 @@ services:
         tags:
             - {name: sylius.settings_schema, alias: livelms_core.settings.exercise, namespace: exercise}
 
-    livelms_core.settings.forum:
-        class: LiveLMS\CoreBundle\Settings\ForumSettingsSchema
-        tags:
-            - {name: sylius.settings_schema, alias: livelms_core.settings.forum, namespace: forum}
-
     livelms_core.settings.glossary:
         class: LiveLMS\CoreBundle\Settings\GlossarySettingsSchema
         tags:
@@ -158,11 +153,6 @@ services:
         class: LiveLMS\CoreBundle\Settings\SkillSettingsSchema
         tags:
             - {name: sylius.settings_schema, alias: livelms_core.settings.skill, namespace: skill}
-
-    livelms_core.settings.social:
-        class: LiveLMS\CoreBundle\Settings\SocialSettingsSchema
-        tags:
-            - {name: sylius.settings_schema, alias: livelms_core.settings.social, namespace: social}
 
     livelms_core.settings.survey:
         class: LiveLMS\CoreBundle\Settings\SurveySettingsSchema

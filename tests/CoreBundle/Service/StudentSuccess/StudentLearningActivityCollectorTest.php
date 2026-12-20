@@ -117,8 +117,8 @@ final class StudentLearningActivityCollectorTest extends KernelTestCase
         $this->assertFalse($payload['privacy']['ipAddressIncluded']);
         $this->assertSame(0, $this->collect($user)['context']['sessionId'], 'No session is 0');
         $this->assertFalse($payload['sections']['chat']['available']);
-        $this->assertSame(['learningPaths', 'exercises', 'forums', 'assignments', 'surveys', 'attendance', 'gradebook', 'chat'], array_keys($payload['sections']));
-        $this->assertSame(['learningPaths', 'exercises', 'forums', 'assignments', 'surveys', 'attendance', 'gradebook', 'chat'], array_keys($payload['stats']));
+        $this->assertSame(['learningPaths', 'exercises', 'assignments', 'surveys', 'attendance', 'gradebook', 'chat'], array_keys($payload['sections']));
+        $this->assertSame(['learningPaths', 'exercises', 'assignments', 'surveys', 'attendance', 'gradebook', 'chat'], array_keys($payload['stats']));
         $this->assertStringNotContainsString($this->entityUser($user)->getEmail(), json_encode($payload));
     }
 

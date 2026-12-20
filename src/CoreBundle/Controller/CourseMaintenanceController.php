@@ -55,7 +55,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
 
     private const array LEGACY_SNAPSHOT_TOOLS = [
         'documents',
-        'forums',
         'tool_intro',
         'links',
         'quizzes',
@@ -79,7 +78,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
     private const array MOODLE_EXPORT_DEFAULT_TOOLS = [
         'documents',
         'links',
-        'forums',
         'announcements',
         'events',
         'attendance',
@@ -100,7 +98,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
     private const array MOODLE_EXPORT_RESOURCE_PICKER_DEFAULT_TOOLS = [
         'documents',
         'links',
-        'forums',
         'announcements',
         'events',
         'attendance',
@@ -699,7 +696,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
         $tools = [
             ['value' => 'documents', 'label' => 'Documents (files & root HTML pages)'],
             ['value' => 'links', 'label' => 'Links (URL)'],
-            ['value' => 'forums', 'label' => 'Forums'],
             ['value' => 'announcements', 'label' => 'Announcements'],
             ['value' => 'events', 'label' => 'Events'],
             ['value' => 'attendance', 'label' => 'Attendance'],
@@ -914,7 +910,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
         return $this->json([
             'defaults' => ['scope' => 'full'],
             'supportedTypes' => Cc13Capabilities::exportableTypes(),
-            'message' => 'Common Cartridge 1.3: documents (webcontent) and links (HTML stub as webcontent). Forums not exported yet.',
+            'message' => 'Common Cartridge 1.3: documents (webcontent) and links (HTML stub as webcontent).',
         ]);
     }
 
@@ -924,7 +920,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
         $this->setDebugFromRequest($req);
 
         $cb = new CourseBuilder();
-        $cb->set_tools_to_build(['documents', 'links', 'forums']);
+        $cb->set_tools_to_build(['documents', 'links']);
         $course = $cb->build(0, (string) $cidReqHelper->getCourseEntity()?->getCode());
 
         $treeAll = $this->buildResourceTreeForVue($course);
@@ -936,17 +932,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
                 continue;
             }
 
-            if (($group['type'] ?? '') === 'forum') {
-                foreach ($group['items'] as $cat) {
-                    foreach (($cat['items'] ?? []) as $forumNode) {
-                        if (($forumNode['type'] ?? '') === 'forum') {
-                            $exportableCount++;
-                        }
-                    }
-                }
-            } else {
-                $exportableCount += \count($group['items'] ?? []);
-            }
+            $exportableCount += \count($group['items'] ?? []);
         }
 
         return $this->json([
@@ -954,7 +940,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
             'tree' => $tree,
             'preview' => ['counts' => ['total' => $exportableCount]],
             'warnings' => (0 === $exportableCount)
-                ? ['This course has no CC 1.3 exportable resources (documents, links or forums).']
+                ? ['This course has no CC 1.3 exportable resources (documents or links).']
                 : [],
         ]);
     }
@@ -971,7 +957,7 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
 
         $normSel = Cc13Capabilities::filterSelection($selected);
 
-        $tools = ['documents', 'links', 'forums'];
+        $tools = ['documents', 'links'];
         $cb = new CourseBuilder();
         $courseCode = (string) $cidReqHelper->getCourseEntity()?->getCode();
 
@@ -995,9 +981,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
                 if (!empty($expanded['links'])) {
                     $map['links'] = array_map('intval', array_keys($expanded['links']));
                 }
-                if (!empty($expanded['forums'])) {
-                    $map['forums'] = array_map('intval', array_keys($expanded['forums']));
-                }
 
                 if (empty($map)) {
                     return $this->jsonError('Please select at least one resource.', 400);
@@ -1016,13 +999,12 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
                 $safeSelected = [
                     'documents' => array_fill_keys(array_map('intval', array_keys($normSel['documents'] ?? [])), true),
                     'links' => array_fill_keys(array_map('intval', array_keys($normSel['links'] ?? [])), true),
-                    'forums' => array_fill_keys(array_map('intval', array_keys($normSel['forums'] ?? [])), true),
                 ];
 
                 $fullSnapshot = $courseFull ?: $course;
                 $expandedAll = $this->expandCc13SelectionFromCategories($fullSnapshot, $normSel);
 
-                foreach (['documents', 'links', 'forums'] as $k) {
+                foreach (['documents', 'links'] as $k) {
                     if (empty($expandedAll[$k])) {
                         continue;
                     }
@@ -1562,19 +1544,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
             'tool/introduction' => 'tool_intro',
             'tool intro' => 'tool_intro',
             'Tool introduction' => 'tool_intro',
-            'forums' => 'forum',
-            'Forum' => 'forum',
-            'forum_category' => 'forum_category',
-            'Forum_Category' => 'forum_category',
-            'forumcategory' => 'forum_category',
-            'thread' => 'forum_topic',
-            'Thread' => 'forum_topic',
-            'forumtopic' => 'forum_topic',
-            'forum_topic' => 'forum_topic',
-            'post' => 'forum_post',
-            'Post' => 'forum_post',
-            'forumpost' => 'forum_post',
-            'forum_post' => 'forum_post',
             'links' => 'link',
             'link category' => 'link_category',
             'link_category' => 'link_category',
@@ -1649,10 +1618,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
             'document',
             'link',
             'link_category',
-            'forum',
-            'forum_category',
-            'forum_topic',
-            'forum_post',
             'quiz',
             'Exercise_Question',
             'survey',
@@ -1725,7 +1690,6 @@ class CourseMaintenanceController extends AbstractCourseMaintenanceController
 
         // Tolerant (plural + legacy keys)
         $mark($wanted, $present('link') || $present('link_category'), 'links');
-        $mark($wanted, $present('forum') || $present('forum_category'), 'forums');
         $mark($wanted, $present('document') || $present('documents'), 'documents');
         $mark($wanted, $present('quiz') || $present('exercise'), 'quizzes');
         $mark($wanted, $present('scorm'), 'scorm');

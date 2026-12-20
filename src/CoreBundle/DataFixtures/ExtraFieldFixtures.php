@@ -243,12 +243,6 @@ class ExtraFieldFixtures extends Fixture implements FixtureGroupInterface
                 'value_type' => ExtraField::FIELD_TYPE_SELECT_MULTIPLE,
             ],
             [
-                'variable' => 'ask_for_revision',
-                'display_text' => 'Ask for revision',
-                'item_type' => ExtraField::FORUM_POST_TYPE,
-                'value_type' => ExtraField::FIELD_TYPE_CHECKBOX,
-            ],
-            [
                 'variable' => 'ask_new_password',
                 'display_text' => 'Ask for new password',
                 'item_type' => ExtraField::USER_FIELD_TYPE,
@@ -540,12 +534,6 @@ class ExtraFieldFixtures extends Fixture implements FixtureGroupInterface
                 'display_text' => 'Justification for consent removal',
                 'item_type' => ExtraField::USER_FIELD_TYPE,
                 'value_type' => ExtraField::FIELD_TYPE_TEXTAREA,
-            ],
-            [
-                'variable' => 'revision_language',
-                'display_text' => 'Revision Language',
-                'item_type' => ExtraField::FORUM_POST_TYPE,
-                'value_type' => ExtraField::FIELD_TYPE_TEXT,
             ],
             [
                 'variable' => 'session_career',

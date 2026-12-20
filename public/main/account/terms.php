@@ -55,7 +55,7 @@ $tpl = new Template(null);
 
 $actions = Display::url(
     Display::getMdiIcon(ActionIcon::BACK, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Back')),
-    api_get_path(WEB_CODE_PATH).'social/personal_data.php'
+    api_get_path(WEB_CODE_PATH).'account/personal_data.php'
 );
 
 $tpl->assign('actions', Display::toolbarAction('toolbar', [$actions]));

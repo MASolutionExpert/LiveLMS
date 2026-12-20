@@ -1,6 +1,6 @@
 import baseService from "./baseService"
 
-const API_URL = "/social-network"
+const API_URL = "/account"
 
 async function getUserProfile(userId) {
   return baseService.get(`${API_URL}/user-profile/${userId}`)

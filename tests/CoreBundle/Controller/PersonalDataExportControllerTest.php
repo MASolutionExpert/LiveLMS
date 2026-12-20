@@ -252,7 +252,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-download',
+            '/account/personal-data/export-download',
             [],
             [],
             $this->jsonHeaders(),
@@ -263,7 +263,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-download',
+            '/account/personal-data/export-download',
             [],
             [],
             $this->jsonHeaders(),
@@ -302,7 +302,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-download',
+            '/account/personal-data/export-download',
             [],
             [],
             $this->jsonHeaders(),
@@ -312,7 +312,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-download',
+            '/account/personal-data/export-download',
             [],
             [],
             $this->jsonHeaders(),
@@ -322,7 +322,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-download',
+            '/account/personal-data/export-download',
             [],
             [],
             $this->jsonHeaders(),
@@ -333,7 +333,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-download',
+            '/account/personal-data/export-download',
             [],
             [],
             $this->jsonHeaders(),
@@ -403,7 +403,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
         foreach ($blocked as $url) {
             $client->request(
                 'POST',
-                '/social-network/personal-data/export-to-url',
+                '/account/personal-data/export-to-url',
                 [],
                 [],
                 $this->jsonHeaders(),
@@ -457,7 +457,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-to-url',
+            '/account/personal-data/export-to-url',
             [],
             [],
             $this->jsonHeaders(),
@@ -516,7 +516,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
         $client->request(
             'POST',
-            '/social-network/personal-data/export-to-url',
+            '/account/personal-data/export-to-url',
             [],
             [],
             $this->jsonHeaders(),
@@ -591,7 +591,7 @@ final class PersonalDataExportControllerTest extends WebTestCase
 
     private function exportCsrfToken(KernelBrowser $client): string
     {
-        $client->request('GET', '/social-network/personal-data/export-options');
+        $client->request('GET', '/account/personal-data/export-options');
         $this->assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode(), (string) $client->getResponse()->getContent());
         $data = json_decode((string) $client->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
 

@@ -223,7 +223,7 @@ final class UserInformationController extends AbstractController
             if ($hasSessions || $hasSessionUsers) {
                 foreach ($studentTables as $table) {
                     if ($connection->fetchOne('SELECT 1 FROM '.$table.' WHERE c_id = ? AND user_id = ? LIMIT 1', [$courseId, $userId])) {
-                        return $this->json(['error' => 'This course has session subscriptions and shared group or forum relations that cannot be safely separated.'], 409);
+                        return $this->json(['error' => 'This course has session subscriptions and shared legacy records that cannot be safely separated.'], 409);
                     }
                 }
             }
@@ -409,7 +409,6 @@ final class UserInformationController extends AbstractController
         }
         $actions = [
             ['label' => 'CSV export', 'icon' => 'export', 'url' => '/admin/user-information-export/'.$id],
-            ['label' => 'Business card', 'icon' => 'file-text', 'url' => '/main/social/vcard_export.php?userId='.$id],
             ['label' => 'Add Human Resources Manager to user', 'icon' => 'user-add', 'url' => '/main/admin/add_drh_to_user.php?u='.$id],
         ];
         if ('true' === api_get_setting('certificate.transcript_enabled')) {
@@ -457,7 +456,6 @@ final class UserInformationController extends AbstractController
             'name' => UserManager::formatUserFullName($user),
             'picture' => UserManager::getUserPicture($id, USER_IMAGE_SIZE_BIG, false),
             'information' => $information,
-            'socialEnabled' => 'true' === api_get_setting('allow_social_tool'),
             'firstConnection' => (string) Tracking::get_first_connection_date($id),
             'lastConnection' => (string) Tracking::get_last_connection_date($id),
             'legal' => $legal,
@@ -490,18 +488,15 @@ final class UserInformationController extends AbstractController
             'title' => $course->getTitle(),
             'status' => '' === $status ? '' : get_lang($status),
             'time' => api_time_to_hms(Tracking::get_time_spent_on_the_course($userId, $id, $sid)),
-            'posts' => (int) (null === $session
-                ? Container::getForumPostRepository()->countUserForumPosts($user, $course)
-                : Container::getForumPostRepository()->countUserForumPosts($user, $course, $session)),
             'homeUrl' => $home,
         ];
     }
 
     private function appendCourseRows(array &$rows, array $courses): void
     {
-        $rows[] = array_map('get_lang', ['Course code', 'Title', 'Status', 'Time spent in the course', 'Total posts in all forums.']);
+        $rows[] = array_map('get_lang', ['Course code', 'Title', 'Status', 'Time spent in the course']);
         foreach ($courses as $course) {
-            $rows[] = [$course['code'], $course['title'], $course['status'], $course['time'], $course['posts']];
+            $rows[] = [$course['code'], $course['title'], $course['status'], $course['time']];
         }
     }
 }

@@ -22,7 +22,6 @@ use LiveLMS\CoreBundle\Helpers\AiFeatureAccessHelper;
 use LiveLMS\CoreBundle\Helpers\CidReqHelper;
 use LiveLMS\CoreBundle\Helpers\CourseTimeSpentClockHelper;
 use LiveLMS\CoreBundle\Helpers\EventLoggerHelper;
-use LiveLMS\CoreBundle\Helpers\ForumParticipationSettingsHelper;
 use LiveLMS\CoreBundle\Helpers\ResourceDefaultVisibilityHelper;
 use LiveLMS\CoreBundle\Repository\ExtraFieldRepository;
 use LiveLMS\CoreBundle\Repository\ExtraFieldValuesRepository;
@@ -49,8 +48,6 @@ final readonly class CourseSettingsManager
      */
     private const string PLATFORM_DEFAULT_CHOICE = 'platform';
     private const array PLATFORM_DEFAULT_YES_NO_SETTINGS = [
-        ForumParticipationSettingsHelper::REPLIES_AFTER_PARTICIPATION,
-        ForumParticipationSettingsHelper::CATEGORY_DESCRIPTION,
         CourseTimeSpentClockHelper::SETTING,
     ];
     private const array EXTRA_FIELD_VARIABLES = [
@@ -94,7 +91,6 @@ final readonly class CourseSettingsManager
         'email_to_teachers_on_new_work_feedback' => '',
         'allow_user_edit_agenda' => 'agenda',
         'allow_user_edit_announcement' => 'announcement',
-        'allow_user_image_forum' => 'forum',
         'allow_user_view_user_list' => 'user',
         'allow_open_chat_window' => 'chat',
         'course_theme' => 'theme',
@@ -103,23 +99,17 @@ final readonly class CourseSettingsManager
         'exercise_invisible_in_session' => 'exercise',
         'exercise_default_visibility_on_creation' => 'exercise',
         'lp_default_visibility_on_creation' => 'learning_path',
-        ForumParticipationSettingsHelper::REPLIES_AFTER_PARTICIPATION => 'forum',
-        ForumParticipationSettingsHelper::CATEGORY_DESCRIPTION => 'forum',
-        ForumParticipationSettingsHelper::PROGRESS_POSTS => 'forum',
         self::INTRODUCTION_POSITION_SETTING => self::INTRODUCTION_POSITION_CATEGORY,
         'display_info_advance_inside_homecourse' => 'thematic_advance',
         'allow_public_certificates' => 'certificates',
         'customcertificate_course_enable' => '',
         'use_certificate_default' => '',
-        'hide_forum_notifications' => 'forum',
-        'subscribe_users_to_forum_notifications' => 'forum',
         'student_delete_own_publication' => 'work',
         'student_validate_own_attendance' => 'attendance',
         CourseTimeSpentClockHelper::SETTING => CourseTimeSpentClockHelper::COURSE_SETTING_CATEGORY,
         'enable_document_auto_launch' => 'document',
         'enable_lp_auto_launch' => 'learning_path',
         'enable_exercise_auto_launch' => 'exercise',
-        'enable_forum_auto_launch' => 'forum',
         'pdf_export_watermark_text' => 'learning_path',
         'learning_path_generator' => 'ai_helpers',
         'exercise_generator' => 'ai_helpers',
@@ -154,7 +144,6 @@ final readonly class CourseSettingsManager
         'email_to_teachers_on_new_work_feedback' => 2,
         'allow_user_edit_agenda' => 0,
         'allow_user_edit_announcement' => 0,
-        'allow_user_image_forum' => 0,
         'allow_user_view_user_list' => 0,
         'allow_open_chat_window' => 0,
         'course_theme' => '',
@@ -165,14 +154,11 @@ final readonly class CourseSettingsManager
         'allow_public_certificates' => 0,
         'customcertificate_course_enable' => 0,
         'use_certificate_default' => 0,
-        'hide_forum_notifications' => 2,
-        'subscribe_users_to_forum_notifications' => 2,
         'student_delete_own_publication' => 0,
         'student_validate_own_attendance' => 0,
         'enable_document_auto_launch' => 0,
         'enable_lp_auto_launch' => 0,
         'enable_exercise_auto_launch' => 0,
-        'enable_forum_auto_launch' => 0,
         'pdf_export_watermark_text' => '',
         self::INTRODUCTION_POSITION_SETTING => self::INTRODUCTION_POSITION_DEFAULT,
     ];
@@ -225,7 +211,6 @@ final readonly class CourseSettingsManager
         'email_to_teachers_on_new_work_feedback',
         'allow_user_edit_agenda',
         'allow_user_edit_announcement',
-        'allow_user_image_forum',
         'allow_user_view_user_list',
         'allow_open_chat_window',
         'allow_learning_path_theme',
@@ -233,8 +218,6 @@ final readonly class CourseSettingsManager
         'exercise_invisible_in_session',
         'display_info_advance_inside_homecourse',
         'allow_public_certificates',
-        'hide_forum_notifications',
-        'subscribe_users_to_forum_notifications',
         'student_delete_own_publication',
         'student_validate_own_attendance',
         'course_legal_warn_users',
@@ -258,7 +241,6 @@ final readonly class CourseSettingsManager
         'enable_lp_auto_launch_list',
         'enable_exercise_auto_launch',
         'enable_exercise_auto_launch_list',
-        'enable_forum_auto_launch',
         'disable_auto_launch',
     ];
 
@@ -281,7 +263,6 @@ final readonly class CourseSettingsManager
         'email_to_teachers_on_new_work_feedback' => [1, 2],
         'allow_user_edit_agenda' => [0, 1],
         'allow_user_edit_announcement' => [0, 1],
-        'allow_user_image_forum' => [0, 1],
         'allow_user_view_user_list' => [0, 1],
         'allow_open_chat_window' => [0, 1],
         'allow_learning_path_theme' => [0, 1],
@@ -289,8 +270,6 @@ final readonly class CourseSettingsManager
         'exercise_invisible_in_session' => [0, 1],
         'display_info_advance_inside_homecourse' => [0, 1, 2, 3],
         'allow_public_certificates' => [0, 1],
-        'hide_forum_notifications' => [1, 2],
-        'subscribe_users_to_forum_notifications' => [1, 2],
         'student_delete_own_publication' => [0, 1],
         'student_validate_own_attendance' => [0, 1],
         'course_legal_warn_users' => [1, 2, 3],
@@ -316,7 +295,6 @@ final readonly class CourseSettingsManager
         private ParameterBagInterface $parameterBag,
         private EventLoggerHelper $eventLoggerHelper,
         private ResourceDefaultVisibilityHelper $resourceDefaultVisibilityHelper,
-        private ForumParticipationSettingsHelper $forumParticipationSettingsHelper,
         private CourseTimeSpentClockHelper $courseTimeSpentClockHelper,
         #[Autowire(service: 'oneup_flysystem.themes_filesystem')]
         private FilesystemOperator $themesFilesystem,
@@ -359,11 +337,6 @@ final readonly class CourseSettingsManager
         }
         foreach (array_keys(self::DEFAULT_VISIBILITY_SETTINGS) as $variable) {
             $values[$variable] = [ResourceDefaultVisibilityHelper::VISIBLE, ResourceDefaultVisibilityHelper::INVISIBLE];
-        }
-        foreach (ForumParticipationSettingsHelper::SETTINGS as $variable) {
-            if (ForumParticipationSettingsHelper::PROGRESS_POSTS !== $variable) {
-                $values[$variable] = ['true', 'false', ''];
-            }
         }
         $values[CourseTimeSpentClockHelper::SETTING] = ['true', 'false', ''];
         $values[self::INTRODUCTION_POSITION_SETTING] = self::INTRODUCTION_POSITIONS;
@@ -579,9 +552,6 @@ final readonly class CourseSettingsManager
         }
 
         // An empty value means the course follows the platform setting.
-        foreach (ForumParticipationSettingsHelper::SETTINGS as $variable) {
-            $values[$variable] = $this->forumParticipationSettingsHelper->getCourseValue($variable, $course);
-        }
         $values[CourseTimeSpentClockHelper::SETTING] = $this->courseTimeSpentClockHelper->getCourseValue($course);
         // Saving turns the choice back into an empty value: both helpers only keep "true" and "false".
         foreach (self::PLATFORM_DEFAULT_YES_NO_SETTINGS as $variable) {
@@ -800,7 +770,6 @@ final readonly class CourseSettingsManager
         $sections[] = $this->section('user_rights', 'User rights', 'join-group', [
             $this->field('allow_user_edit_agenda', 'Allow learners to edit agenda', 'radio', options: $this->yesNoOptions(1, 0)),
             $this->field('allow_user_edit_announcement', 'Allow learners to edit announcements', 'radio', options: $this->yesNoOptions(1, 0)),
-            $this->field('allow_user_image_forum', 'Show learner picture in forums', 'radio', options: $this->yesNoOptions(1, 0)),
             $this->field('allow_user_view_user_list', 'Allow learners to view users list', 'radio', options: $this->yesNoOptions(1, 0)),
         ]);
 
@@ -850,21 +819,6 @@ final readonly class CourseSettingsManager
             ], collapsed: true);
         }
 
-        $forumFields = [
-            $this->field('hide_forum_notifications', 'Hide forum notifications', 'radio', options: $this->yesNoOptions(1, 2)),
-            $this->field('subscribe_users_to_forum_notifications', 'Automatically subscribe users to forum notifications', 'radio', options: $this->yesNoOptions(1, 2)),
-        ];
-        if ($this->forumParticipationSettingsHelper->canBeModifiedInCourse()) {
-            $forumFields[] = $this->platformDefaultYesNoField(ForumParticipationSettingsHelper::REPLIES_AFTER_PARTICIPATION, 'Show thread replies only after participating');
-            $forumFields[] = $this->platformDefaultYesNoField(ForumParticipationSettingsHelper::CATEGORY_DESCRIPTION, 'Show the forum category description in threads');
-            $forumFields[] = $this->field(
-                ForumParticipationSettingsHelper::PROGRESS_POSTS,
-                'Posts required to complete a forum thread',
-                'text',
-                help: 'Leave empty to use the platform setting, or set 0 to hide the participation progress bar.',
-            );
-        }
-        $sections[] = $this->section('forum', 'Forum', 'add-topic', $forumFields, collapsed: true);
 
         $sections[] = $this->section('assignments', 'Assignments', 'file-text', [
             $this->field('show_score', 'Default setting for the visibility of newly posted files', 'radio', options: [
@@ -891,7 +845,6 @@ final readonly class CourseSettingsManager
                 ['label' => 'Learning paths list', 'value' => 'enable_lp_auto_launch_list'],
                 ['label' => 'Selected test', 'value' => 'enable_exercise_auto_launch'],
                 ['label' => 'Tests list', 'value' => 'enable_exercise_auto_launch_list'],
-                ['label' => 'Forums list', 'value' => 'enable_forum_auto_launch'],
                 ['label' => 'Disable', 'value' => 'disable_auto_launch'],
             ]),
         ], collapsed: true);
@@ -926,7 +879,7 @@ final readonly class CourseSettingsManager
                         return false;
                     }
                     if ('auto_launch_option' === $field['key']) {
-                        foreach (['enable_document_auto_launch', 'enable_lp_auto_launch', 'enable_exercise_auto_launch', 'enable_forum_auto_launch'] as $variable) {
+                        foreach (['enable_document_auto_launch', 'enable_lp_auto_launch', 'enable_exercise_auto_launch'] as $variable) {
                             if (!$this->courseSettingPolicyManager->isEditable($variable, self::COURSE_SETTING_CATEGORIES[$variable])) {
                                 return false;
                             }
@@ -1072,13 +1025,6 @@ final readonly class CourseSettingsManager
 
         foreach (self::DEFAULT_VISIBILITY_SETTINGS as $variable => $tool) {
             $normalized[$variable] = $this->normalizeDefaultVisibility($values[$variable] ?? '', $tool);
-        }
-        $progressPosts = trim((string) ($values[ForumParticipationSettingsHelper::PROGRESS_POSTS] ?? ''));
-        if ('' !== $progressPosts && !ctype_digit($progressPosts)) {
-            throw new BadRequestHttpException('The number of posts required to complete a forum thread must be a whole number.');
-        }
-        foreach (ForumParticipationSettingsHelper::SETTINGS as $variable) {
-            $normalized[$variable] = ForumParticipationSettingsHelper::normalizeCourseValue($variable, $values[$variable] ?? '');
         }
         $normalized[CourseTimeSpentClockHelper::SETTING] = CourseTimeSpentClockHelper::normalizeCourseValue($values[CourseTimeSpentClockHelper::SETTING] ?? '');
         $normalized['email_alert_manager_on_new_quiz'] = $this->normalizeStringList(
@@ -1266,7 +1212,6 @@ final readonly class CourseSettingsManager
             'enable_exercise_auto_launch_list' => 2,
             default => 0,
         };
-        $values['enable_forum_auto_launch'] = 'enable_forum_auto_launch' === $autoLaunchOption ? 1 : 0;
 
         $certificateMode = (string) ($values['customcertificate_mode'] ?? 'disabled');
         $values['customcertificate_course_enable'] = 'course' === $certificateMode ? 1 : 0;
@@ -1457,9 +1402,6 @@ final readonly class CourseSettingsManager
             'document_default_visibility_on_creation' => $this->resourceDefaultVisibilityHelper->canBeModifiedInCourse(ResourceDefaultVisibilityHelper::DOCUMENT),
             'exercise_default_visibility_on_creation' => $this->resourceDefaultVisibilityHelper->canBeModifiedInCourse(ResourceDefaultVisibilityHelper::EXERCISE),
             'lp_default_visibility_on_creation' => $this->resourceDefaultVisibilityHelper->canBeModifiedInCourse(ResourceDefaultVisibilityHelper::LEARNING_PATH),
-            ForumParticipationSettingsHelper::REPLIES_AFTER_PARTICIPATION,
-            ForumParticipationSettingsHelper::CATEGORY_DESCRIPTION,
-            ForumParticipationSettingsHelper::PROGRESS_POSTS => $this->forumParticipationSettingsHelper->canBeModifiedInCourse(),
             CourseTimeSpentClockHelper::SETTING => $this->courseTimeSpentClockHelper->canBeModifiedInCourse(),
             'show_system_folders' => $this->settingEnabled('show_default_folders'),
             'course_theme', 'allow_learning_path_theme' => $this->settingEnabled('allow_course_theme'),
@@ -1563,9 +1505,6 @@ final readonly class CourseSettingsManager
         }
         if (2 === (int) ($values['enable_exercise_auto_launch'] ?? 0)) {
             return 'enable_exercise_auto_launch_list';
-        }
-        if (1 === (int) ($values['enable_forum_auto_launch'] ?? 0)) {
-            return 'enable_forum_auto_launch';
         }
 
         return 'disable_auto_launch';

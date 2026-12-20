@@ -19,7 +19,6 @@ use LiveLMS\CoreBundle\Entity\ResourceLink;
 use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\PluginHelper;
 use LiveLMS\CoreBundle\Helpers\SessionCourseCopyHelper;
-use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
 use LiveLMS\CoreBundle\Service\CourseToolCustomizationService;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CoreBundle\Tool\AbstractPlugin;
@@ -54,7 +53,6 @@ final class CToolStateProvider implements ProviderInterface
         protected RequestStack $requestStack,
         private readonly PluginHelper $pluginHelper,
         private readonly CourseToolCustomizationService $customization,
-        private readonly CourseToolAccessPolicy $toolAccessPolicy,
         private readonly SessionCourseCopyHelper $sessionCourseCopyHelper,
     ) {
         $this->transformer = new CourseToolDataTranformer(
@@ -116,6 +114,9 @@ final class CToolStateProvider implements ProviderInterface
         foreach ($courseTools as $cTool) {
             $storedName = $this->getStoredCourseToolName($cTool);
             $canonicalName = $this->normalizeCourseToolKey($storedName);
+            if (in_array($canonicalName, ['forum', 'social', 'community'], true)) {
+                continue;
+            }
 
             // Prefer the real course-tool row over a legacy alias such as user -> member.
             if ($storedName !== $canonicalName && isset($canonicalRows[$canonicalName])) {
@@ -149,10 +150,6 @@ final class CToolStateProvider implements ProviderInterface
                 continue;
             }
 
-            if ('forum' === $resolvedName && !$isPlatformAdmin
-                && !$this->toolAccessPolicy->canAccessForum((int) $course->getId(), $user instanceof User ? $user : null)) {
-                continue;
-            }
 
             if ($this->shouldHideToolFromTeacher($cTool, $resolvedName, $hiddenToolsFromTeachers, $user)) {
                 continue;

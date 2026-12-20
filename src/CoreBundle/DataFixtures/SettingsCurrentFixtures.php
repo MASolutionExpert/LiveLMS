@@ -676,23 +676,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'comment' => 'Can the learner add personal events to the Agenda?',
                 ],
             ],
-            'social' => [
-                [
-                    'name' => 'hide_social_groups_block',
-                    'title' => 'Hide groups block in social network',
-                    'comment' => 'Removes the groups section from the social network view.',
-                ],
-                [
-                    'name' => 'allow_social_tool',
-                    'title' => 'Social network tool (Facebook-like)',
-                    'comment' => 'The social network tool allows users to define relations with other users and, by doing so, to define groups of friends. Combined with the internal messaging tool, this tool allows tight communication with friends, inside the portal environment.',
-                ],
-                [
-                    'name' => 'allow_students_to_create_groups_in_social',
-                    'title' => 'Allow learners to create groups in social network',
-                    'comment' => 'Allow learners to create groups in social network',
-                ],
-            ],
             'display' => [
                 [
                     'name' => 'show_tabs',
@@ -917,23 +900,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'name' => 'users_copy_files',
                     'title' => 'Allow users to copy files from a course in your personal file area',
                     'comment' => 'Allows users to copy files from a course in your personal file area, visible through the Social Network or through the HTML editor when they are out of a course',
-                ],
-            ],
-            'forum' => [
-                [
-                    'name' => 'community_managers_user_list',
-                    'title' => 'Community managers list',
-                    'comment' => 'Provide an array of user IDs that will be considered community managers in the special course designated as global forum. Community managers have additional privileges on the global forum.',
-                ],
-                [
-                    'name' => 'default_forum_view',
-                    'title' => 'Default forum view',
-                    'comment' => 'What should be the default option when creating a new forum. Any trainer can however choose a different view for every individual forum',
-                ],
-                [
-                    'name' => 'display_groups_forum_in_general_tool',
-                    'title' => 'Display group forums in general forum',
-                    'comment' => 'Display group forums in the forum tool at the course level. This option is enabled by default (in this case, group forum individual visibilities still act as an additional criteria). If disabled, group forums will only be visible through the group tool, be them public or not.',
                 ],
             ],
             'dropbox' => [
@@ -1615,11 +1581,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 ],
             ],
             'group' => [
-                [
-                    'name' => 'allow_invite_non_friends_to_social_groups',
-                    'title' => 'Allow inviting non-friends to social groups',
-                    'comment' => 'By default (off), the admin or moderator of a social group can only invite their own friends to it. Enable this to let them invite any user of the platform.',
-                ],
             ],
             'catalog' => [
                 [
@@ -1689,11 +1650,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                 ],
             ],
             'course' => [
-                [
-                    'name' => 'tool_access_rules',
-                    'title' => 'Course tool access rules',
-                    'comment' => 'Optional JSON rules for forum access by course ID and private administrator-managed user extra fields. Use dedicated tool_access_ fields. All conditions must match. Platform administrators are exempt. Leave empty to disable.',
-                ],
                 [
                     'name' => 'course_settings_policies',
                     'title' => 'Course settings policies',
@@ -2921,68 +2877,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'comment' => "Enable this option to display, on the 'My progress' page, the results of all tests you have taken, even the ones that have been deleted.",
                 ],
             ],
-            'forum' => [
-                [
-                    'name' => 'allow_forum_category_language_filter',
-                    'title' => 'Forum categories language filter',
-                    'comment' => "Add a language filter to the forum view to only see categries configured in a specific language. Requires using the 'language' extra field on the 'forum_category' entity.",
-                ],
-                [
-                    'name' => 'allow_forum_post_revisions',
-                    'title' => 'Forum post review',
-                    'comment' => "Enable this option to allow asking for a review or a translation to one's post in a forum. When extensively configured, can be used to collaborate with other users in a language-learning forum.",
-                ],
-                [
-                    'name' => 'forum_fold_categories',
-                    'title' => 'Fold forum categories',
-                    'comment' => 'Visual effect to enable forum categories folding/unfolding.',
-                ],
-                [
-                    'name' => 'global_forums_course_id',
-                    'title' => 'Use course as global forum',
-                    'comment' => "Set the course ID (numerical) of a course reserverd to use as a global forum. This replaces the 'Social groups' link in the social network by a link to the forum of that course.",
-                ],
-                [
-                    'name' => 'hide_forum_post_revision_language',
-                    'title' => 'Hide forum post review language',
-                    'comment' => 'Hide the possibility to assign a language to a forum post review.',
-                ],
-                [
-                    'name' => 'subscribe_users_to_forum_notifications_also_in_base_course',
-                    'title' => 'Forum notifications from base course as well',
-                    'comment' => 'Enable this option to enable notifications coming from the base course forum, even if following the course through a session.',
-                ],
-                [
-                    'name' => 'show_thread_replies_after_participation',
-                    'title' => 'Show thread replies only after participating',
-                    'comment' => 'Learners only see the first post of a forum thread until they have posted in it themselves. Administrators, teachers, coaches and group tutors always see every post.',
-                ],
-                [
-                    'name' => 'show_category_description_in_thread',
-                    'title' => 'Show the forum category description in threads',
-                    'comment' => 'Display the title and a shortened description of the forum category at the top of each thread, with a link to read the full description.',
-                ],
-                [
-                    'name' => 'forum_participation_can_be_modified_in_course',
-                    'title' => 'Forum participation settings can be changed by course',
-                    'comment' => 'When enabled, teachers can choose in the Forum section of the course settings whether their course hides thread replies until the learner posts, shows the category description in threads and how many posts the participation progress bar expects, instead of following the platform settings.',
-                ],
-                [
-                    'name' => 'thread_max_posts_for_non_admins',
-                    'title' => 'Maximum posts shown in a forum thread',
-                    'comment' => 'Show only this number of posts of each forum thread to every user who is not a platform administrator, teachers included, and to everyone inside a learning path. In the threaded and nested views, the limit applies to the replies of each post. The posts are kept in the order of the view: the first ones, or the latest ones inside a learning path, where the latest posts come first. Set to 0 to show every post.',
-                ],
-                [
-                    'name' => 'thread_participation_progress_posts',
-                    'title' => 'Posts required to complete a forum thread',
-                    'comment' => 'Show learners a progress bar in each forum thread, which reaches 100% once they have posted this number of messages in it. Posts waiting for moderation are counted. Set to 0 to hide the progress bar.',
-                ],
-                [
-                    'name' => 'share_forums_in_sessions',
-                    'title' => 'Show the base course forum threads in sessions',
-                    'comment' => 'Inside a session, also show the threads of the base course forums and the messages posted in them from the base course. Learners can reply to them: a reply posted from a session is only seen in that session. Those threads can only be edited, deleted, locked, moved or graded from the base course.',
-                ],
-            ],
             'gradebook' => [
                 [
                     'name' => 'my_display_coloring',
@@ -3154,11 +3048,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'comment' => 'Add help text for users to enter two names in the registration form when double lastnames are common.',
                 ],
                 [
-                    'name' => 'allow_social_map_fields',
-                    'title' => 'Users geolocation on a map',
-                    'comment' => 'Enable the display of a map in the social network allowing you to locate other users. This includes several positions (current and destination) which have to be defined as addresses or coordinates in separate extra fields. The extra fields must be set as an array here.',
-                ],
-                [
                     'name' => 'allow_teachers_to_classes',
                     'title' => 'Allow teachers to manage classes',
                     'comment' => '',
@@ -3291,28 +3180,6 @@ class SettingsCurrentFixtures extends Fixture implements FixtureGroupInterface
                     'name' => 'private_messages_about_user_visible_to_user',
                     'title' => 'Allow learners to see messages about them between teachers',
                     'comment' => 'If exchange of messages about a user are enabled, this option will allow the corresponding user to see the messages. This is to comply with rules of transparency the organization may need to comply to.',
-                ],
-            ],
-            'social' => [
-                [
-                    'name' => 'disable_dislike_option',
-                    'title' => "Disable 'dislike' for social posts",
-                    'comment' => 'Remove the thumb down option for social posts feedback. Only keep thumb up (like).',
-                ],
-                [
-                    'name' => 'social_enable_messages_feedback',
-                    'title' => 'Like/Dislike for social posts',
-                    'comment' => 'Allows users to add feedback (likes or dislikes) to posts in social wall.',
-                ],
-                [
-                    'name' => 'social_make_teachers_friend_all',
-                    'title' => 'Teachers and admins see students as friends on social network',
-                    'comment' => '',
-                ],
-                [
-                    'name' => 'social_show_language_flag_in_profile',
-                    'title' => 'Show language flag next to avatar in social network',
-                    'comment' => '',
                 ],
             ],
             'security' => [

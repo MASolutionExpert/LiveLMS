@@ -254,7 +254,6 @@ final readonly class GlobalReportingExportController
                 'Links accessed' => $tools['links'] ?? 0,
                 'Documents downloaded' => $tools['documents'] ?? 0,
                 'Assignments' => $tools['assignments'] ?? 0,
-                'Number of posts for this user' => $tools['forumPosts'] ?? 0,
                 'Uploaded documents' => $tools['uploadedDocuments'] ?? 0,
                 'Latest chat connection' => $tools['chatLastConnection'] ?? '',
             ],

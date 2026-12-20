@@ -83,66 +83,6 @@
       </ReportingDetailSection>
 
       <ReportingDetailSection
-        :title="t('Forum topics')"
-        :description="t('Forum topics opened by this learner in this course.')"
-        :is-empty="!detail.forumThreads.length"
-      >
-        <table class="w-full min-w-[48rem] border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-gray-25 text-start">
-              <th class="px-3 py-2 font-semibold">{{ t("Topic") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Forum") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Replies") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Views") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Date") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="row in detail.forumThreads"
-              :key="row.thread_id"
-              class="border-b border-gray-15 last:border-b-0"
-            >
-              <td class="px-3 py-2">{{ row.thread_title || "-" }}</td>
-              <td class="px-3 py-2">{{ row.forum_title || "-" }}</td>
-              <td class="px-3 py-2">{{ Number(row.thread_replies || 0) }}</td>
-              <td class="px-3 py-2">{{ Number(row.thread_views || 0) }}</td>
-              <td class="px-3 py-2">{{ formatDateTime(row.thread_date) }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </ReportingDetailSection>
-
-      <ReportingDetailSection
-        :title="t('Forum posts')"
-        :description="t('Forum posts written by this learner in this course.')"
-        :is-empty="!detail.forumPosts.length"
-      >
-        <table class="w-full min-w-[48rem] border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-gray-25 text-start">
-              <th class="px-3 py-2 font-semibold">{{ t("Post") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Topic") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Forum") }}</th>
-              <th class="px-3 py-2 font-semibold">{{ t("Date") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="row in detail.forumPosts"
-              :key="row.post_id"
-              class="border-b border-gray-15 last:border-b-0"
-            >
-              <td class="px-3 py-2">{{ row.post_title || row.thread_title || "-" }}</td>
-              <td class="px-3 py-2">{{ row.thread_title || "-" }}</td>
-              <td class="px-3 py-2">{{ row.forum_title || "-" }}</td>
-              <td class="px-3 py-2">{{ formatDateTime(row.post_date) }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </ReportingDetailSection>
-
-      <ReportingDetailSection
         :title="t('Course connections')"
         :description="t('Connection history for this learner in this course.')"
         :is-empty="!detail.courseAccess.length"
@@ -271,8 +211,6 @@ const errorMessage = ref("")
 const detail = reactive({
   user: {},
   downloads: [],
-  forumThreads: [],
-  forumPosts: [],
   courseAccess: [],
   resourceAccess: [],
 })

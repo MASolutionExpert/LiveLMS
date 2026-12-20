@@ -15,7 +15,6 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
@@ -62,26 +61,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     security: "is_granted('ROLE_USER')",
     processor: MessageProcessor::class,
-)]
-#[ApiResource(
-    uriTemplate: '/usergroups/{usergroupId}/messages',
-    shortName: 'UsergroupMessage',
-    operations: [
-        new GetCollection(
-            name: 'get_messages_by_social_group',
-        ),
-    ],
-    uriVariables: [
-        'usergroupId' => new Link(
-            toProperty: 'group',
-            fromClass: Usergroup::class,
-            description: 'Usergroup identifier',
-        ),
-    ],
-    normalizationContext: [
-        'groups' => ['message:read'],
-    ],
-    security: "is_granted('ROLE_USER')",
 )]
 #[ApiFilter(filterClass: OrderFilter::class, properties: ['title', 'sendDate'])]
 #[ApiFilter(SearchFilter::class, properties: [

@@ -144,9 +144,6 @@ final class CourseGroupForm
     public int $announcementsState = 2;
 
     #[Groups(['course_group_form:read', 'course_group_form:write'])]
-    public int $forumState = 2;
-
-    #[Groups(['course_group_form:read', 'course_group_form:write'])]
     public int $wikiState = 2;
 
     #[Groups(['course_group_form:read', 'course_group_form:write'])]

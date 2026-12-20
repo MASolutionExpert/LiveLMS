@@ -68,7 +68,7 @@ export default [
     children: children("course"),
   },
   {
-    path: "/social/portfolio",
+    path: "/account/portfolio",
     name: "PortfolioPersonal",
     component: () => import("../components/layout/SimpleRouterViewLayout.vue"),
     redirect: { name: "PortfolioPersonalList" },

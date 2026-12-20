@@ -739,7 +739,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $this->assertSame(2, $row['learners'], 'the teacher and the manager relation are not learners');
         $this->assertSame(450, $row['averageTimeSeconds'], '(600 + 300) seconds / 2 learners');
         $this->assertNull($row['learningPathProgress']);
-        $this->assertNull($row['forumPosts']);
+        $this->assertArrayNotHasKey('forumPosts', $row);
         $this->assertNull($row['thematicUrl']);
         $this->assertNull($row['attendanceUrl']);
         $this->assertSame((string) $this->conn()->fetchOne('SELECT code FROM course WHERE id = 2'), $row['code']);
@@ -1086,7 +1086,7 @@ final class GlobalReportingSectionListsTest extends KernelTestCase
         $this->assertSame(20.0, $row['scorePossible']);
         $this->assertSame(75.0, $row['scorePercentage']);
         $this->assertSame(2, $row['questionsAnswered']);
-        $this->assertSame(0, $row['messages']);
+        $this->assertArrayNotHasKey('messages', $row);
         $this->assertSame(0, $row['assignments']);
         $this->assertNull($row['averageLearningPathScore']);
         $this->assertSame('Courses overview', $result['title']);

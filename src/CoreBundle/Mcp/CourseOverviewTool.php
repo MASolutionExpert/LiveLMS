@@ -15,7 +15,6 @@ use LiveLMS\CoreBundle\Entity\User;
 use LiveLMS\CoreBundle\Helpers\AccessUrlHelper;
 use LiveLMS\CoreBundle\Repository\CourseRelUserRepository;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CQuiz;
 use Mcp\Capability\Attribute\McpTool;
@@ -49,7 +48,6 @@ final readonly class CourseOverviewTool
      *         documents: int,
      *         tests: int,
      *         learning_paths: int,
-     *         forums: int
      *     }
      * }
      */
@@ -99,7 +97,6 @@ final readonly class CourseOverviewTool
                 'documents' => $this->countBaseCourseDocuments($course),
                 'tests' => $this->countBaseCourseResources(CQuiz::class, $course),
                 'learning_paths' => $this->countBaseCourseResources(CLp::class, $course),
-                'forums' => $this->countBaseCourseResources(CForum::class, $course),
             ],
         ];
     }

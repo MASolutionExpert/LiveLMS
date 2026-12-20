@@ -112,8 +112,5 @@ final class GlobalReportingDashboard
     public ?float $averageScore = null;
 
     #[Groups(['global_reporting_dashboard:read'])]
-    public ?int $forumPosts = null;
-
-    #[Groups(['global_reporting_dashboard:read'])]
     public ?float $averageAssignments = null;
 }

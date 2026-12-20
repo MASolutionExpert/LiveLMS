@@ -38,7 +38,6 @@ $interbreadcrumb[] = [
 ];
 
 /* Ensure all private groups */
-$forums = get_forums_of_group($groupEntity);
 
 if (!GroupManager::userHasAccessToBrowse($user_id, $groupEntity, api_get_session_id())) {
     api_not_allowed(true);
@@ -155,23 +154,6 @@ $actions_array = [];
 $hasBrowseAccess = $can_edit || GroupManager::userHasAccessToBrowse($user_id, $groupEntity, api_get_session_id());
 
 if ($hasBrowseAccess) {
-    if (is_array($forums) && GroupManager::TOOL_NOT_AVAILABLE != $groupEntity->getForumState()) {
-        foreach ($forums as $forum) {
-            if ('public' === $forum->getForumGroupPublicPrivate() ||
-                'private' === $forum->getForumGroupPublicPrivate() ||
-                $user_is_tutor ||
-                api_is_allowed_to_edit(false, true)
-            ) {
-                $actions_array[] = [
-                    'url' => getForumToolUrl(api_get_course_int_id(), api_get_session_id(), $groupEntity->getIid(), $forum->getIid(), 0, ['origin' => 'group']),
-                    'icon' => Display::getMdiIcon(ToolIcon::FORUM, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Forum')),
-                    'label' => get_lang('Forum'),
-                    'subtitle' => Security::remove_XSS($forum->getTitle()),
-                ];
-            }
-        }
-    }
-
     // add edit tool
     $actions_array[] = [
         'url' => 'settings.php?'.api_get_cidreq(true, false).'&gid='.$group_id,
@@ -249,17 +231,6 @@ if ($hasBrowseAccess) {
     }
 } else {
     // Public-only access
-    if (is_array($forums) && GroupManager::TOOL_PUBLIC == $groupEntity->getForumState()) {
-        foreach ($forums as $forum) {
-            if ('public' === $forum->getForumGroupPublicPrivate()) {
-                $actions_array[] = [
-                    'url' => getForumToolUrl(api_get_course_int_id(), api_get_session_id(), $groupEntity->getIid(), $forum->getIid(), 0, ['origin' => 'group']),
-                    'content' => Display::getMdiIcon(ToolIcon::FORUM, 'ch-tool-icon', null, ICON_SIZE_MEDIUM, get_lang('Group Forum')),
-                ];
-            }
-        }
-    }
-
     if (GroupManager::TOOL_PUBLIC == $groupEntity->getDocState()) {
         $actions_array[] = [
             'url' => api_get_path(WEB_CODE_PATH).'document/document.php?'.api_get_cidreq(),

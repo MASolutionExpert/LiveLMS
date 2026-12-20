@@ -145,15 +145,6 @@ class AddCourse
         $tables[] = 'student_publication';
         $tables[] = 'student_publication_assignment';
         $tables[] = 'document';
-        /*$tables[] = 'forum_category';
-        $tables[] = 'forum_forum';
-        $tables[] = 'forum_thread';
-        $tables[] = 'forum_post';
-        $tables[] = 'forum_mailcue';
-        $tables[] = 'forum_attachment';
-        $tables[] = 'forum_notification';
-        $tables[] = 'forum_thread_qualify';
-        $tables[] = 'forum_thread_qualify_log';*/
         $tables[] = 'link';
         $tables[] = 'link_category';
         $tables[] = 'online_connected';
@@ -304,7 +295,6 @@ class AddCourse
             'allow_user_edit_agenda' => ['default' => 0, 'category' => 'agenda'],
             'allow_user_edit_announcement' => ['default' => 0, 'category' => 'announcement'],
             'email_alert_manager_on_new_quiz' => ['default' => $defaultEmailExerciseAlert, 'category' => 'quiz'],
-            'allow_user_image_forum' => ['default' => 1, 'category' => 'forum'],
             'course_theme' => ['default' => '', 'category' => 'theme'],
             'allow_learning_path_theme' => ['default' => 1, 'category' => 'theme'],
             'allow_open_chat_window' => ['default' => 1, 'category' => 'chat'],
@@ -548,38 +538,6 @@ class AddCourse
         $answer->createAnswer(get_lang('Compell one\'s interlocutor, by a series of questions and sub-questions, to admit he doesn\'t know what he claims to know.'), 1, get_lang('Indeed. Socratic irony is an interrogative method. The Greek "eirotao" means "ask questions"'), 5, 3);
         $answer->createAnswer(get_lang('Use the Principle of Non Contradiction to force one\'s interlocutor into a dead end.'), 1, get_lang('This answer is not false. It is true that the revelation of the interlocutor\'s ignorance means showing the contradictory conclusions where lead his premisses.'), 5, 4);
         $answer->save();
-        // Forums.
-        $params = [
-            'forum_category_title' => get_lang('Example Forum Category'),
-            'forum_category_comment' => '',
-        ];
-
-        $forumCategoryId = saveForumCategory($params, $courseInfo, false);
-
-        $params = [
-            'forum_category' => $forumCategoryId,
-            'forum_title' => get_lang('Example Forum'),
-            'forum_comment' => '',
-            'default_view_type_group' => ['default_view_type' => 'flat'],
-        ];
-
-        $forumId = store_forum($params, $courseInfo, true);
-        $repo = Container::getForumRepository();
-        $forumEntity = $repo->find($forumId);
-
-        $params = [
-            'post_title' => get_lang('Example Thread'),
-            'forum_id' => $forumId,
-            'post_text' => get_lang('Example content'),
-            'calification_notebook_title' => '',
-            'numeric_calification' => '',
-            'weight_calification' => '',
-            'forum_category' => $forumCategoryId,
-            'thread_peer_qualify' => 0,
-        ];
-
-        saveThread($forumEntity, $params, $courseInfo, false);
-
         self::createExampleGradebookContent($course, $gradebook, $exercise->id);
     }
 

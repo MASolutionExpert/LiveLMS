@@ -991,7 +991,6 @@ function itemIcon(itemType) {
     link: "link",
     student_publication: "file-upload",
     assignments: "file-upload",
-    forum: "comment",
     thread: "comment",
     survey: "form-textarea",
     sco: "file-generic",

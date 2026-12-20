@@ -33,8 +33,6 @@ use LiveLMS\CoreBundle\Service\LearningPath\LearningPathFinalItemManager;
 use LiveLMS\CoreBundle\Service\LearningPath\ScormRuntimeManager;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CGroup;
 use LiveLMS\CourseBundle\Entity\CLink;
 use LiveLMS\CourseBundle\Entity\CLp;
@@ -1003,32 +1001,6 @@ final readonly class LearningPathRuntimeProvider implements ProviderInterface
             }
 
             return $this->appendQuery('/resources/assignment/'.$assignmentNodeId.'/submission/'.$assignment->getIid(), $params);
-        }
-
-        if ('forum' === $type) {
-            $forum = $this->findContextResource(CForum::class, $resourceId, $course, $session, $group);
-            if (!$forum instanceof CForum) {
-                return '';
-            }
-
-            $params['lp_item_id'] = $learningPathItemId;
-
-            return $this->appendQuery('/resources/forum/'.$courseNodeId.'/forum/'.$resourceId, $params);
-        }
-
-        if ('thread' === $type) {
-            $thread = $this->findContextResource(CForumThread::class, $resourceId, $course, $session, $group);
-            $forumId = (int) ($thread instanceof CForumThread ? $thread->getForum()?->getIid() : 0);
-            if (!$thread instanceof CForumThread || $forumId <= 0) {
-                return '';
-            }
-
-            $params['lp_item_id'] = $learningPathItemId;
-
-            return $this->appendQuery(
-                '/resources/forum/'.$courseNodeId.'/forum/'.$forumId.'/thread/'.$resourceId,
-                $params,
-            );
         }
 
         if ('survey' === $type) {

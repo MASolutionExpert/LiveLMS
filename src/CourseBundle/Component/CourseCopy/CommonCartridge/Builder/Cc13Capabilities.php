@@ -13,8 +13,7 @@ final class Cc13Capabilities
      */
     public static function exportableTypes(): array
     {
-        // Keep forum for UI visibility; exporter will ignore it for now.
-        return ['document', 'link', 'forum'];
+        return ['document', 'link'];
     }
 
     /**
@@ -31,12 +30,6 @@ final class Cc13Capabilities
             if (!isset($allowed[$type])) {
                 continue;
             }
-            // Forums: categories not selectable; items (forum) selectable; topics shown as context.
-            if ('forum' === $type) {
-                $out[] = $group; // Already shaped as Cat → Forum → Topic by the controller.
-
-                continue;
-            }
             $out[] = $group;
         }
 
@@ -45,7 +38,6 @@ final class Cc13Capabilities
 
     /**
      * Normalize the selection object coming from the UI.
-     * Returns: ['documents'=>[id=>true], 'links'=>[id=>true], 'forums'=>[id=>true], 'link_category'=>..., 'forum_category'=>...].
      *
      * @return array<string, array<string, bool>>
      */
@@ -54,9 +46,7 @@ final class Cc13Capabilities
         $norm = [
             'documents' => [],
             'links' => [],
-            'forums' => [],
             'link_category' => [],
-            'forum_category' => [],
         ];
 
         foreach ($sel as $type => $ids) {
@@ -79,21 +69,11 @@ final class Cc13Capabilities
 
                     break;
 
-                case 'forum':
-                case 'forums':
-                    $norm['forums'] += array_fill_keys(array_map('strval', array_keys($ids)), true);
-
-                    break;
-
                 case 'link_category':
                     $norm['link_category'] += array_fill_keys(array_map('strval', array_keys($ids)), true);
 
                     break;
 
-                case 'forum_category':
-                    $norm['forum_category'] += array_fill_keys(array_map('strval', array_keys($ids)), true);
-
-                    break;
 
                 default:
                     // ignore others

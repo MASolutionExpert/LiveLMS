@@ -14,19 +14,7 @@
   </div>
 </template>
 <script setup>
-import UserProfileCard from "../social/UserProfileCard.vue"
-import { onMounted, provide } from "vue"
+import UserProfileCard from "../user/UserProfileCard.vue"
 import { useI18n } from "vue-i18n"
-import { useSocialInfo } from "../../composables/useSocialInfo"
-
 const { t } = useI18n()
-
-const { user, isCurrentUser, groupInfo, isGroup, loadUser } = useSocialInfo()
-
-provide("social-user", user)
-provide("is-current-user", isCurrentUser)
-provide("group-info", groupInfo)
-provide("is-group", isGroup)
-
-onMounted(loadUser)
 </script>

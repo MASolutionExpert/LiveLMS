@@ -70,7 +70,7 @@ export function toServiceError(error) {
 
 // API request behavior is documented in the LiveLMS architecture guide.
 // prefer assets/vue/services/baseService.js directly for new code
-// (see assets/vue/services/socialService.js for an example).
+// (see assets/vue/services/accountService.js for an example).
 export default function makeService(endpoint, extensions = {}) {
   const baseService = {
     async find(id, params) {

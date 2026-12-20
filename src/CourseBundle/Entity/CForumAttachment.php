@@ -6,48 +6,19 @@ declare(strict_types=1);
 
 namespace LiveLMS\CourseBundle\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
-use ApiPlatform\Metadata\ApiProperty;
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
-use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
 use Doctrine\ORM\Mapping as ORM;
 use LiveLMS\CoreBundle\Entity\AbstractResource;
 use LiveLMS\CoreBundle\Entity\ResourceInterface;
-use LiveLMS\CoreBundle\Filter\CidFilter;
-use LiveLMS\CoreBundle\Filter\SidFilter;
-use LiveLMS\CoreBundle\State\Forum\ForumAttachmentProcessor;
 use LiveLMS\CourseBundle\Repository\CForumAttachmentRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Uid\Uuid;
 
-#[ApiResource(
-    shortName: 'ForumAttachment',
-    operations: [
-        new Get(security: "is_granted('VIEW', object.resourceNode)"),
-        new Delete(
-            uriTemplate: '/forum_attachments/{iid}',
-            security: "is_granted('VIEW', object.resourceNode)",
-            deserialize: false,
-            name: 'delete_forum_attachment',
-            processor: ForumAttachmentProcessor::class,
-        ),
-        new GetCollection(security: "is_granted('ROLE_CURRENT_COURSE_STUDENT') or is_granted('ROLE_CURRENT_COURSE_SESSION_STUDENT')"),
-    ],
-    normalizationContext: ['groups' => ['forum_attachment:read', 'resource_node:read']],
-)]
-#[ApiFilter(SearchFilter::class, properties: ['post' => 'exact'])]
 #[ORM\Table(name: 'c_forum_attachment')]
 #[ORM\Index(name: 'course', columns: ['c_id'])]
 #[ORM\Entity(repositoryClass: CForumAttachmentRepository::class)]
-#[ApiFilter(filterClass: CidFilter::class, arguments: ['linkOwner' => 'post'])]
-#[ApiFilter(filterClass: SidFilter::class, arguments: ['linkOwner' => 'post'])]
 class CForumAttachment extends AbstractResource implements ResourceInterface, Stringable
 {
-    #[ApiProperty(identifier: true)]
     #[Groups(['forum_attachment:read', 'forum_post:read'])]
     #[ORM\Column(name: 'iid', type: 'integer')]
     #[ORM\Id]

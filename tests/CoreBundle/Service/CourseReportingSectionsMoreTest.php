@@ -115,7 +115,7 @@ final class CourseReportingSectionsMoreTest extends KernelTestCase
         $this->assertSame(['r3_grp_b'], array_column($one['items'], 'title'), 'the group of the context');
     }
 
-    public function testGroupsReportProgressAssignmentsAndForumMessagesOfTheMembers(): void
+    public function testGroupsReportProgressAssignmentsWithoutDiscussionMetrics(): void
     {
         $a = $this->learner('r3gr2a');
         $g = $this->newGroup('r3_grp_stats');
@@ -147,7 +147,7 @@ final class CourseReportingSectionsMoreTest extends KernelTestCase
         $this->assertSame(round(40 / $n, 2), $row['progress'], 'mean over every learning path of the course');
         $this->assertSame(75.0, $row['score']);
         $this->assertSame(2, $row['works'], 'only the work items below an assignment (a parent_id is set)');
-        $this->assertSame(2, $row['messages'], 'forum posts linked to this course');
+        $this->assertArrayNotHasKey('messages', $row);
     }
 
     /**
@@ -185,7 +185,7 @@ final class CourseReportingSectionsMoreTest extends KernelTestCase
         $this->assertSame(1, $row['members']);
         $this->assertSame(600, $row['time']);
         $this->assertSame(1, $row['works']);
-        $this->assertSame(1, $row['messages']);
+        $this->assertArrayNotHasKey('messages', $row);
         $this->assertSame(1, $result['summary'][1]['value']);
     }
 

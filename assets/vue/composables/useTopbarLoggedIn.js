@@ -445,7 +445,7 @@ export function useTopbarLoggedIn(props) {
     isFetchingCustomCertificate.value = true
 
     try {
-      const data = await baseService.get("/main/social/my_skills_report.php", { a: "has_custom_certificate" })
+      const data = await baseService.get("/main/account/my_skills_report.php", { a: "has_custom_certificate" })
 
       hasCustomCertificate.value = !!(
         data &&
@@ -562,7 +562,7 @@ export function useTopbarLoggedIn(props) {
       if (hasCustomCertificate.value === true) {
         items[0].items.push({
           label: t("My custom certificate"),
-          url: "/main/social/my_skills_report.php?a=generate_custom_skill",
+          url: "/main/account/my_skills_report.php?a=generate_custom_skill",
         })
       }
     }
@@ -570,7 +570,7 @@ export function useTopbarLoggedIn(props) {
     if (isTopbarEnabled("topbar_skills") && skillsToolAllowed.value) {
       items[0].items.push({
         label: t("My skills"),
-        url: "/main/social/my_skills_report.php",
+        url: "/main/account/my_skills_report.php",
       })
     }
 

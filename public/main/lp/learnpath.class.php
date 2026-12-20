@@ -2811,7 +2811,7 @@ class learnpath
             // then change the lp type to thread it as a normal LiveLMS LP not a SCO.
             if (in_array(
                 $lp_item_type,
-                ['quiz', 'document', 'final_item', 'link', 'forum', 'thread', 'student_publication', 'survey']
+                ['quiz', 'document', 'final_item', 'link', 'student_publication', 'survey']
             )
             ) {
                 $lp_type = CLp::LP_TYPE;
@@ -5194,20 +5194,6 @@ class learnpath
                     ['class' => 'btn btn--primary']
                 );
                 break;
-            case TOOL_FORUM:
-                $forumUrl = self::buildVueForumLearningPathUrl(
-                    $course_id,
-                    $lpId,
-                    $item_id,
-                    (int) $path
-                );
-
-                $return .= Display::url(
-                    get_lang('Go to the forum'),
-                    $forumUrl,
-                    ['class' => 'btn btn--primary']
-                );
-                break;
             case TOOL_QUIZ:
                 if (!empty($path)) {
                     $exercise = new Exercise();
@@ -5300,22 +5286,6 @@ class learnpath
                 $return .= $this->displayItemMenu($lpItem);
                 $return .= $this->display_student_publication_form('edit', $lpItem, $resource);
                 break;
-            case TOOL_FORUM:
-                if (!empty($path)) {
-                    $repo = Container::getForumRepository();
-                    $resource = $repo->find($path);
-                }
-                $return .= $this->displayItemMenu($lpItem);
-                $return .= $this->display_forum_form('edit', $lpItem, $resource);
-                break;
-            case TOOL_THREAD:
-                if (!empty($path)) {
-                    $repo = Container::getForumPostRepository();
-                    $resource = $repo->find($path);
-                }
-                $return .= $this->displayItemMenu($lpItem);
-                $return .= $this->display_thread_form('edit', $lpItem, $resource);
-                break;
         }
 
         return $return;
@@ -5341,8 +5311,6 @@ class learnpath
         // Get all the student publications.
         $works = $this->get_student_publications();
 
-        // Get all the forums.
-        $forums = $this->get_forums();
 
         // Get all surveys
         $surveys = $this->getSurveys();
@@ -5355,7 +5323,6 @@ class learnpath
             Display::getMdiIcon('order-bool-ascending-variant', 'ch-tool-icon-gradient', '', 64, get_lang('Tests')),
             Display::getMdiIcon('file-link', 'ch-tool-icon-gradient', '', 64, get_lang('Links')),
             Display::getMdiIcon('inbox-full', 'ch-tool-icon-gradient', '', 64, get_lang('Assignments')),
-            Display::getMdiIcon('comment-quote', 'ch-tool-icon-gradient', '', 64, get_lang('Forums')),
             Display::getMdiIcon('bookmark-multiple', 'ch-tool-icon-gradient', '', 64, get_lang('Add section')),
             Display::getMdiIcon('form-dropdown', 'ch-tool-icon-gradient', '', 64, get_lang('Create survey')),
             Display::getMdiIcon('certificate', 'ch-tool-icon-gradient', '', 64, get_lang('Certificate')),
@@ -5375,7 +5342,6 @@ class learnpath
                 $exercises,
                 $links,
                 $works,
-                $forums,
                 $section,
                 $surveys,
                 $finish,
@@ -5650,59 +5616,6 @@ class learnpath
         $form->addButtonSave(get_lang('Save'), 'submit_button');
 
         return '<div class="sectioncomment">'.$form->returnForm().'</div>';
-    }
-
-    /**
-     * Return the form to display the forum edit/add option.
-     *
-     * @param CLpItem $lpItem
-     *
-     * @throws Exception
-     *
-     * @return string HTML form
-     */
-    public function display_forum_form($action, $lpItem, $resource)
-    {
-        $form = new FormValidator(
-            'forum_form',
-            'POST',
-            $this->getCurrentBuildingModeURL()
-        );
-        LearnPathItemForm::setForm($form, $action, $this, $lpItem);
-
-        if ('add' === $action) {
-            $form->addButtonSave(get_lang('Add forum to course'), 'submit_button');
-        } else {
-            $form->addButtonSave(get_lang('Edit the current forum'), 'submit_button');
-        }
-
-        return '<div class="sectioncomment">'.$form->returnForm().'</div>';
-    }
-
-    /**
-     * Return HTML form to add/edit forum threads.
-     *
-     * @param string  $action
-     * @param CLpItem $lpItem
-     * @param string  $resource
-     *
-     * @throws Exception
-     *
-     * @return string HTML form
-     */
-    public function display_thread_form($action, $lpItem, $resource)
-    {
-        $form = new FormValidator(
-            'thread_form',
-            'POST',
-            $this->getCurrentBuildingModeURL()
-        );
-
-        LearnPathItemForm::setForm($form, 'edit', $this, $lpItem);
-
-        $form->addButtonSave(get_lang('Save'), 'submit_button');
-
-        return $form->returnForm();
     }
 
     /**
@@ -7166,323 +7079,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /**
-     * Creates a list with all the forums in it.
-     *
-     * @return string
-     */
-    public function get_forums()
-    {
-        $forumCategories = get_forum_categories();
-        $forumsInNoCategory = get_forums_in_category(0);
-        if (!empty($forumsInNoCategory)) {
-            $forumCategories = array_merge(
-                $forumCategories,
-                [
-                    [
-                        'cat_id' => 0,
-                        'session_id' => 0,
-                        'visibility' => 1,
-                        'cat_comment' => null,
-                    ],
-                ]
-            );
-        }
-
-        $a_forums = [];
-        $courseEntity = api_get_course_entity(api_get_course_int_id());
-        $sessionEntity = api_get_session_entity(api_get_session_id());
-
-        foreach ($forumCategories as $forumCategory) {
-            // The forums in this category.
-            $forumsInCategory = get_forums_in_category($forumCategory->getIid());
-            if (!empty($forumsInCategory)) {
-                foreach ($forumsInCategory as $forum) {
-                    if ($forum->isVisible($courseEntity, $sessionEntity)) {
-                        $a_forums[] = $forum;
-                    }
-                }
-            }
-        }
-
-        $return = '<ul class="mt-2 bg-white list-group list-group-flush border border-gray-25 rounded lp_resource">';
-
-        $courseResourceNode = $courseEntity?->getResourceNode();
-        $isVueCreateForumUrl = false;
-        $createForumUrl = '';
-
-        if (null !== $courseResourceNode && $courseResourceNode->getId() > 0) {
-            $createForumQuery = [
-                'cid' => api_get_course_int_id(),
-                'sid' => api_get_session_id(),
-                'gid' => api_get_group_id(),
-                'origin' => 'learnpath',
-                'lp_id' => $this->lp_id,
-                'type' => 'step',
-                'returnToLp' => 1,
-                'create' => 'forum',
-                'embedded' => 1,
-            ];
-
-            if (isset($_REQUEST['node'])) {
-                $createForumQuery['node'] = (int) $_REQUEST['node'];
-            }
-
-            $createForumUrl = api_get_path(WEB_PATH).'resources/forum/'.$courseResourceNode->getId().'/?'.http_build_query($createForumQuery);
-            $isVueCreateForumUrl = true;
-        }
-
-        $createForumLinkAttributes = ['title' => get_lang('Create a new forum')];
-        if ($isVueCreateForumUrl) {
-            $createForumLinkAttributes['class'] = 'lp-create-forum-vue-link';
-            $createForumLinkAttributes['data-lp-forum-create-url'] = $createForumUrl;
-        }
-
-        // First add link
-        $return .= '<li class="list-group-item border-gray-25 lp_resource_element disable_drag">';
-        $return .= Display::getMdiIcon('comment-quote	', 'ch-tool-icon', null, 32, get_lang('Create a new forum'));
-        $return .= Display::url(
-            get_lang('Create a new forum'),
-            $createForumUrl,
-            $createForumLinkAttributes
-        );
-        $return .= '</li>';
-
-        if ($isVueCreateForumUrl) {
-            $return .= '
-<style>
-                .lp-forum-create-modal[hidden] { display: none; }
-                .lp-forum-create-modal {
-                    position: fixed;
-                    inset: 0;
-                    z-index: 1050;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 2rem;
-                    background: rgba(15, 23, 42, .55);
-                }
-                .lp-forum-create-dialog {
-                    position: relative;
-                    display: flex;
-                    flex-direction: column;
-                    width: min(1180px, calc(100vw - 4rem));
-                    height: min(820px, calc(100vh - 4rem));
-                    overflow: hidden;
-                    background: #fff;
-                    border-radius: .75rem;
-                    box-shadow: 0 20px 45px rgba(15, 23, 42, .35);
-                }
-                .lp-forum-create-header {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 1rem;
-                    padding: .75rem 1rem;
-                    border-bottom: 1px solid #e5e7eb;
-                    font-weight: 600;
-                }
-                .lp-forum-create-close {
-                    border: 0;
-                    background: transparent;
-                    font-size: 1.5rem;
-                    line-height: 1;
-                    cursor: pointer;
-                }
-                .lp-forum-create-frame {
-                    flex: 1;
-                    width: 100%;
-                    border: 0;
-                }
-            </style>
-            <div id="lp-forum-create-modal" class="lp-forum-create-modal" hidden>
-                <div class="lp-forum-create-dialog" role="dialog" aria-modal="true" aria-label="'.Security::remove_XSS(get_lang('Create a new forum')).'">
-                    <div class="lp-forum-create-header">
-                        <span>'.Security::remove_XSS(get_lang('Create a new forum')).'</span>
-                        <button type="button" class="lp-forum-create-close" aria-label="'.Security::remove_XSS(get_lang('Close')).'">&times;</button>
-                    </div>
-                    <iframe id="lp-forum-create-frame" class="lp-forum-create-frame" title="'.Security::remove_XSS(get_lang('Create a new forum')).'"></iframe>
-                </div>
-            </div>
-            <script>
-                (function () {
-                    if (window.lpForumCreateModalInitialized) {
-                        return;
-                    }
-
-                    window.lpForumCreateModalInitialized = true;
-
-                    function getModal() {
-                        return document.getElementById("lp-forum-create-modal");
-                    }
-
-                    function getFrame() {
-                        return document.getElementById("lp-forum-create-frame");
-                    }
-
-                    function closeModal() {
-                        var modal = getModal();
-                        var frame = getFrame();
-
-                        if (frame) {
-                            frame.removeAttribute("src");
-                        }
-
-                        if (modal) {
-                            modal.hidden = true;
-                        }
-                    }
-
-                    function openModal(url) {
-                        var modal = getModal();
-                        var frame = getFrame();
-
-                        if (!modal || !frame || !url) {
-                            window.location.href = url;
-                            return;
-                        }
-
-                        frame.src = url;
-                        modal.hidden = false;
-                    }
-
-                    document.addEventListener("click", function (event) {
-                        var closeButton = event.target.closest ? event.target.closest(".lp-forum-create-close") : null;
-                        if (closeButton) {
-                            event.preventDefault();
-                            closeModal();
-                            return;
-                        }
-
-                        var link = event.target.closest ? event.target.closest(".lp-create-forum-vue-link") : null;
-                        if (!link) {
-                            return;
-                        }
-
-                        event.preventDefault();
-                        openModal(link.getAttribute("href"));
-                    });
-
-                    window.addEventListener("message", function (event) {
-                        if (event.origin !== window.location.origin || !event.data || "forum-created-for-learning-path" !== event.data.type) {
-                            return;
-                        }
-
-                        var returnUrl = event.data.returnUrl || window.location.href;
-                        window.location.href = returnUrl;
-                    });
-                })();
-            </script>';
-        }
-
-        $return .= '<script>
-            function toggle_forum(forum_id) {
-                if (document.getElementById("forum_"+forum_id+"_content").style.display == "none") {
-                    document.getElementById("forum_"+forum_id+"_content").style.display = "block";
-                    document.getElementById("forum_"+forum_id+"_opener").src = "'.Display::returnIconPath('remove.gif').'";
-                } else {
-                    document.getElementById("forum_"+forum_id+"_content").style.display = "none";
-                    document.getElementById("forum_"+forum_id+"_opener").src = "'.Display::returnIconPath('add.png').'";
-                }
-            }
-        </script>';
-        $moveIcon = Display::getMdiIcon('cursor-move', 'ch-tool-icon', '', 16, get_lang('Move'));
-        $userRights = api_is_allowed_to_edit(false, true);
-        foreach ($a_forums as $forum) {
-            $forumSession = $forum->getFirstResourceLink()->getSession();
-            $isForumSession = (null !== $forumSession);
-            $forumId = $forum->getIid();
-            $title = Security::remove_XSS($forum->getTitle());
-            $forumPreviewUrl = self::buildVueForumLearningPathUrl(
-                api_get_course_int_id(),
-                (int) $this->lp_id,
-                0,
-                (int) $forumId
-            );
-
-            $link = Display::url(
-                Display::getMdiIcon('magnify-plus-outline', 'ch-tool-icon', null, 22, get_lang('Preview')),
-                $forumPreviewUrl,
-                ['target' => '_blank']
-            );
-
-            $return .= '<li
-                    class="list-group-item border-gray-25 lp_resource_element"
-                    id="'.$forumId.'"
-                    data-id="'.$forumId.'"
-                    >';
-            $return .= '<a class="moved" href="#">';
-            $return .= $moveIcon;
-            $return .= ' </a>';
-            $return .= Display::getMdiIcon('comment-quote', 'ch-tool-icon', null, 16, get_lang('Forum'));
-
-            $moveLink = Display::url(
-                $title,
-                api_get_self().'?'.
-                api_get_cidreq().'&action=add_item&type='.TOOL_FORUM.'&forum_id='.$forumId.'&lp_id='.$this->lp_id,
-                [
-                    'class' => 'moved link_with_id',
-                    'data-id' => $forumId,
-                    'data_type' => TOOL_FORUM,
-                    'title' => $title,
-                    'style' => 'vertical-align:middle',
-                ]
-            );
-            $return .= '<a onclick="javascript:toggle_forum('.$forumId.');" style="cursor:hand; vertical-align:middle">
-                    <img
-                        src="'.Display::returnIconPath('add.png').'"
-                        id="forum_'.$forumId.'_opener" align="absbottom"
-                     />
-                </a>
-                '.$moveLink;
-            $return .= '</li>';
-
-            $return .= '<div style="display:none" id="forum_'.$forumId.'_content">';
-            $threads = get_threads($forumId);
-            if (is_array($threads)) {
-                foreach ($threads as $thread) {
-                    $threadId = $thread->getIid();
-                    $threadPreviewUrl = self::buildVueForumLearningPathUrl(
-                        api_get_course_int_id(),
-                        (int) $this->lp_id,
-                        0,
-                        (int) $forumId,
-                        (int) $threadId
-                    );
-
-                    $link = Display::url(
-                        Display::getMdiIcon('magnify-plus-outline', 'ch-tool-icon', null, 22, get_lang('Preview')),
-                        $threadPreviewUrl,
-                        ['target' => '_blank']
-                    );
-
-                    $return .= '<li
-                        class="list-group-item border-gray-25 lp_resource_element"
-                      id="'.$threadId.'"
-                        data-id="'.$threadId.'"
-                    >';
-                    $return .= '&nbsp;<a class="moved" href="#">';
-                    $return .= $moveIcon;
-                    $return .= ' </a>';
-                    $return .= Display::getMdiIcon('format-quote-open', 'ch-tool-icon', null, 16, get_lang('Thread'));
-                    $return .= '<a
-                        class="moved link_with_id"
-                        data-id="'.$threadId.'"
-                        data_type="'.TOOL_THREAD.'"
-                        title="'.$thread->getTitle().'"
-                        href="'.api_get_self().'?'.api_get_cidreq().'&action=add_item&type='.TOOL_THREAD.'&thread_id='.$threadId.'&lp_id='.$this->lp_id.'"
-                        >'.
-                        Security::remove_XSS($thread->getTitle()).' '.$link.'</a>';
-                    $return .= '</li>';
-                }
-            }
-            $return .= '</div>';
-        }
-        $return .= '</ul>';
-
-        return $return;
-    }
-
-    /**
      * Creates a list with all the surveys in it.
      *
      * @return string
@@ -8800,55 +8396,6 @@ document.addEventListener("DOMContentLoaded", function () {
      *
      * @return string
      */
-    private static function buildVueForumLearningPathUrl(
-        int $courseId,
-        int $learningPathId,
-        int $learningPathItemId,
-        int $forumId,
-        ?int $threadId = null,
-        ?int $postId = null
-    ): string {
-        if ($courseId <= 0 || $forumId <= 0) {
-            return '';
-        }
-
-        $em = Database::getManager();
-        $course = $em->getRepository(Course::class)->find($courseId);
-        if (!$course instanceof Course || null === $course->getResourceNode()) {
-            return '';
-        }
-
-        $courseResourceNodeId = (int) $course->getResourceNode()->getId();
-        if ($courseResourceNodeId <= 0) {
-            return '';
-        }
-
-        $query = [
-            'cid' => $courseId,
-            'sid' => api_get_session_id(),
-            'gid' => api_get_group_id(),
-            'origin' => 'learnpath',
-            'lp_id' => $learningPathId,
-            'returnToLp' => 1,
-            'embedded' => 1,
-        ];
-
-        if ($learningPathItemId > 0) {
-            $query['lp_item_id'] = $learningPathItemId;
-        }
-
-        if (null !== $postId && $postId > 0) {
-            $query['post_id'] = $postId;
-        }
-
-        $path = api_get_path(WEB_PATH).'resources/forum/'.$courseResourceNodeId.'/forum/'.$forumId;
-        if (null !== $threadId && $threadId > 0) {
-            $path .= '/thread/'.$threadId;
-        }
-
-        return $path.'?'.http_build_query($query);
-    }
-
     private static function buildVueAnnouncementLearningPathUrl(
         int $courseId,
         int $sessionId,
@@ -9049,52 +8596,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     ]);
             case TOOL_HOTPOTATOES:
                 return '';
-            case TOOL_FORUM:
-                $forumUrl = self::buildVueForumLearningPathUrl(
-                    (int) $course_id,
-                    $learningPathId,
-                    $id_in_path,
-                    (int) $id
-                );
-
-                return $forumUrl;
-            case TOOL_THREAD:
-                if (empty($id)) {
-                    return '';
-                }
-
-                $thread = $em->getRepository(CForumThread::class)->find((int) $id);
-                $forum = $thread instanceof CForumThread ? $thread->getForum() : null;
-                $forumId = $forum instanceof CForum ? (int) $forum->getIid() : 0;
-                $threadUrl = self::buildVueForumLearningPathUrl(
-                    (int) $course_id,
-                    $learningPathId,
-                    $id_in_path,
-                    $forumId,
-                    (int) $id
-                );
-
-                return $threadUrl;
-            case TOOL_POST:
-                $post = $em->getRepository(CForumPost::class)->find((int) $id);
-                $thread = $post instanceof CForumPost ? $post->getThread() : null;
-                $forum = $post instanceof CForumPost ? $post->getForum() : null;
-                if (!$forum instanceof CForum && $thread instanceof CForumThread) {
-                    $forum = $thread->getForum();
-                }
-
-                $forumId = $forum instanceof CForum ? (int) $forum->getIid() : 0;
-                $threadId = $thread instanceof CForumThread ? (int) $thread->getIid() : 0;
-                $postUrl = self::buildVueForumLearningPathUrl(
-                    (int) $course_id,
-                    $learningPathId,
-                    $id_in_path,
-                    $forumId,
-                    $threadId,
-                    (int) $id
-                );
-
-                return $postUrl;
             case TOOL_READOUT_TEXT:
                 return api_get_path(WEB_CODE_PATH).
                     'lp/readout_text.php?&id='.$id.'&lp_id='.$learningPathId.'&lp_item_id='.$id_in_path.'&'.$extraParams;
@@ -9235,9 +8736,6 @@ document.addEventListener("DOMContentLoaded", function () {
             TOOL_ANNOUNCEMENT => CAnnouncement::class,
             TOOL_LINK => CLink::class,
             TOOL_QUIZ => CQuiz::class,
-            TOOL_FORUM => CForum::class,
-            TOOL_THREAD => CForumThread::class,
-            TOOL_POST => CForumPost::class,
             'hotpotatoes' => CDocument::class,
         ];
         $type = strtolower((string) $item->getItemType());
@@ -9384,54 +8882,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 $this->get_course_int_id(),
                 true,
                 $itemList['quiz']
-            );
-        }
-
-        if (!empty($itemList['thread'])) {
-            $threadList = [];
-            $repo = Container::getForumThreadRepository();
-            foreach ($itemList['thread'] as $threadId) {
-                /** @var CForumThread $thread */
-                $thread = $repo->find($threadId);
-                if ($thread) {
-                    $itemList['forum'][] = $thread->getForum() ? $thread->getForum()->getIid() : 0;
-                    $threadList[] = $thread->getIid();
-                }
-            }
-
-            if (!empty($threadList)) {
-                $courseBuilder->build_forum_topics(
-                    api_get_session_id(),
-                    $this->get_course_int_id(),
-                    null,
-                    $threadList
-                );
-            }
-        }
-
-        $forumCategoryList = [];
-        if (isset($itemList['forum'])) {
-            foreach ($itemList['forum'] as $forumId) {
-                $forumInfo = get_forums($forumId);
-                $forumCategoryList[] = $forumInfo['forum_category'];
-            }
-        }
-
-        if (!empty($forumCategoryList)) {
-            $courseBuilder->build_forum_category(
-                api_get_session_id(),
-                $this->get_course_int_id(),
-                true,
-                $forumCategoryList
-            );
-        }
-
-        if (!empty($itemList['forum'])) {
-            $courseBuilder->build_forums(
-                api_get_session_id(),
-                $this->get_course_int_id(),
-                true,
-                $itemList['forum']
             );
         }
 

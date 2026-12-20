@@ -10,7 +10,7 @@ The GitHub Actions backend workflow runs the PostgreSQL-native regression suite:
 vendor/bin/phpunit -c phpunit.ci.xml.dist --no-coverage
 ```
 
-It covers the current database/Doctrine baseline, installer safety, authorization, course and forum operations, gradebook, extra fields, update handling, themes, personal-data export, and selected Moodle import/export compatibility boundaries. The test database must be freshly migrated and loaded with fixtures before running this suite.
+It covers the current database/Doctrine baseline, installer safety, authorization, course operations and retired route checks, gradebook, extra fields, update handling, themes, personal-data export, and selected Moodle import/export compatibility boundaries. The test database must be freshly migrated and loaded with fixtures before running this suite.
 
 ## Full inherited suite
 

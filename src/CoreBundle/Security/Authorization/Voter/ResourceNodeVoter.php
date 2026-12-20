@@ -27,7 +27,6 @@ use LiveLMS\CoreBundle\Security\CourseStudentAccessChecker;
 use LiveLMS\CoreBundle\Security\CourseToolAccess\CourseToolAccessPolicy;
 use LiveLMS\CoreBundle\Security\ResourceAccessResolver;
 use LiveLMS\CoreBundle\Service\Assignment\AssignmentGroupCategoryResolver;
-use LiveLMS\CoreBundle\Service\Forum\ForumReplyVisibility;
 use LiveLMS\CoreBundle\Service\LearningPath\LearningPathAccessChecker;
 use LiveLMS\CoreBundle\Settings\SettingsManager;
 use LiveLMS\CourseBundle\Entity\CDocument;
@@ -84,7 +83,6 @@ class ResourceNodeVoter extends Voter
         private readonly AssignmentGroupCategoryResolver $assignmentGroupCategoryResolver,
         private readonly CourseStudentAccessChecker $studentAccessChecker,
         private readonly ResourceAccessResolver $resourceAccessResolver,
-        private readonly ForumReplyVisibility $forumReplyVisibility,
         private readonly CourseToolAccessPolicy $toolAccessPolicy,
         private readonly LearningPathAccessChecker $learningPathAccessChecker,
         private readonly CourseGroupToolAccessHelper $groupToolAccess,
@@ -141,23 +139,7 @@ class ResourceNodeVoter extends Voter
 
         $isAdmin = $this->accessDecisionManager->decide($token, ['ROLE_ADMIN']);
 
-        if (!$isAdmin && !$this->toolAccessPolicy->canAccessNode($resourceNode, $token->getUser() instanceof User ? $token->getUser() : null)) {
-            return false;
-        }
-
-        // Do not let the generic resource routes expose answers hidden by the forum setting.
-        // Run before the public-file shortcuts, and keep every existing ACL check afterwards.
-        if (\in_array($attribute, [self::VIEW, self::EXPORT], true)
-            && !$isAdmin
-            && !$this->forumReplyVisibility->canReadNode($resourceNode, $token->getUser() instanceof User ? $token->getUser() : null)
-        ) {
-            return false;
-        }
-
-        if (\in_array($attribute, [self::EDIT, self::DELETE, self::CREATE], true)
-            && !$isAdmin
-            && !$this->forumReplyVisibility->canMutateQuestionAnswerNode($resourceNode, $token->getUser() instanceof User ? $token->getUser() : null)
-        ) {
+        if (!$this->toolAccessPolicy->canAccessNode($resourceNode)) {
             return false;
         }
 

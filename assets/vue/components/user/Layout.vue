@@ -8,18 +8,6 @@
     </div>
   </div>
 </template>
-
 <script setup>
-import UserProfileCard from "../social/UserProfileCard.vue"
-import { onMounted, provide } from "vue"
-import { useSocialInfo } from "../../composables/useSocialInfo"
-
-const { user, isCurrentUser, groupInfo, isGroup, loadUser } = useSocialInfo()
-
-provide("social-user", user)
-provide("is-current-user", isCurrentUser)
-provide("group-info", groupInfo)
-provide("is-group", isGroup)
-
-onMounted(loadUser)
+import UserProfileCard from "../user/UserProfileCard.vue"
 </script>

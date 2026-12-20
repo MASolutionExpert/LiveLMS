@@ -68,9 +68,6 @@ const saveLabel = computed(() => {
   if ("dir" === props.item?.itemType) {
     return t("Save section")
   }
-  if ("forum" === props.item?.itemType) {
-    return t("Edit the current forum")
-  }
 
   return t("Save")
 })

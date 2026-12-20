@@ -12,26 +12,30 @@ use LiveLMS\CourseBundle\Entity\CForumCategory;
 use LiveLMS\CourseBundle\Entity\CForumPost;
 use LiveLMS\CourseBundle\Entity\CForumThread;
 
-class Forum extends AbstractTool implements ToolInterface
+use Symfony\Component\DependencyInjection\Attribute\When;
+
+// Reproduce historical resource IDs for archived-data tests only.
+#[When(env: 'test')]
+final class FormerDiscussionFixtures extends AbstractTool
 {
     public function getTitle(): string
     {
-        return 'forum';
+        return 'archived_discussions';
     }
 
     public function getCategory(): string
     {
-        return 'authoring';
+        return '';
     }
 
     public function getLink(): string
     {
-        return '/resources/forum/:nodeId/';
+        return '';
     }
 
     public function getIcon(): string
     {
-        return 'mdi-comment-quote';
+        return '';
     }
 
     public function getResourceTypes(): ?array

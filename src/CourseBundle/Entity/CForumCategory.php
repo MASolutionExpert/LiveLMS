@@ -6,232 +6,24 @@ declare(strict_types=1);
 
 namespace LiveLMS\CourseBundle\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
-use ApiPlatform\Metadata\ApiProperty;
-use ApiPlatform\Metadata\ApiResource;
-use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
-use ApiPlatform\Metadata\GetCollection;
-use ApiPlatform\Metadata\Patch;
-use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\QueryParameter;
-use ApiPlatform\OpenApi\Model\Operation;
-use ApiPlatform\OpenApi\Model\Parameter;
-use ApiPlatform\OpenApi\Model\RequestBody;
-use ArrayObject;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use LiveLMS\CoreBundle\ApiResource\Forum\ForumWriteInput;
 use LiveLMS\CoreBundle\Entity\AbstractResource;
 use LiveLMS\CoreBundle\Entity\ResourceInterface;
 use LiveLMS\CoreBundle\Entity\ResourceLink;
 use LiveLMS\CoreBundle\Entity\ResourceShowCourseResourcesInSessionInterface;
-use LiveLMS\CoreBundle\State\Forum\ForumCategoryCollectionStateProvider;
-use LiveLMS\CoreBundle\State\Forum\ForumCategoryProcessor;
-use LiveLMS\CoreBundle\State\Forum\ForumDeleteProcessor;
 use LiveLMS\CourseBundle\Repository\CForumCategoryRepository;
 use Stringable;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[ApiResource(
-    shortName: 'ForumCategory',
-    operations: [
-        new Post(
-            uriTemplate: '/forum_categories/create',
-            openapi: new Operation(
-                requestBody: new RequestBody(
-                    content: new ArrayObject([
-                        'application/json' => [
-                            'schema' => [
-                                'type' => 'object',
-                                'properties' => [
-                                    'title' => ['type' => 'string'],
-                                    'comment' => ['type' => 'string'],
-                                    'locked' => ['type' => 'boolean'],
-                                    'language' => ['type' => 'string'],
-                                    'parentResourceNodeId' => ['type' => 'integer'],
-                                ],
-                                'required' => ['title', 'parentResourceNodeId'],
-                            ],
-                        ],
-                    ]),
-                ),
-            ),
-            security: "is_granted('ROLE_CURRENT_COURSE_TEACHER') or is_granted('ROLE_CURRENT_COURSE_SESSION_TEACHER')",
-            input: ForumWriteInput::class,
-            read: false,
-            name: 'create_forum_category',
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-                'gid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Group identifier',
-                ),
-            ],
-            processor: ForumCategoryProcessor::class,
-        ),
-        new Patch(
-            uriTemplate: '/forum_categories/{iid}/update',
-            security: "is_granted('EDIT', object.resourceNode)",
-            deserialize: false,
-            name: 'update_forum_category',
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-                'gid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Group identifier',
-                ),
-            ],
-            processor: ForumCategoryProcessor::class,
-        ),
-        new Patch(
-            uriTemplate: '/forum_categories/{iid}/toggle-lock',
-            security: "is_granted('EDIT', object.resourceNode)",
-            deserialize: false,
-            name: 'toggle_forum_category_lock',
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-                'gid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Group identifier',
-                ),
-            ],
-            processor: ForumCategoryProcessor::class,
-        ),
-        new Patch(
-            uriTemplate: '/forum_categories/{iid}/toggle-visibility',
-            security: "is_granted('EDIT', object.resourceNode)",
-            deserialize: false,
-            name: 'toggle_forum_category_visibility',
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-                'gid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Group identifier',
-                ),
-            ],
-            processor: ForumCategoryProcessor::class,
-        ),
-        new Patch(
-            uriTemplate: '/forum_categories/{iid}/move',
-            security: "is_granted('EDIT', object.resourceNode)",
-            deserialize: false,
-            name: 'move_forum_category',
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-                'gid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Group identifier',
-                ),
-            ],
-            processor: ForumCategoryProcessor::class,
-        ),
-        new Delete(
-            uriTemplate: '/forum_categories/{iid}',
-            security: "is_granted('EDIT', object.resourceNode)",
-            deserialize: false,
-            name: 'delete_forum_category',
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-                'gid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Group identifier',
-                ),
-            ],
-            processor: ForumDeleteProcessor::class,
-        ),
-        new Get(security: "is_granted('VIEW', object.resourceNode)"),
-        new GetCollection(
-            openapi: new Operation(
-                parameters: [
-                    new Parameter(
-                        name: 'resourceNode.parent',
-                        in: 'query',
-                        description: 'Resource node parent',
-                        required: true,
-                        schema: ['type' => 'integer'],
-                    ),
-                ],
-            ),
-            security: "is_granted('ROLE_CURRENT_COURSE_STUDENT') or is_granted('ROLE_CURRENT_COURSE_SESSION_STUDENT')",
-            provider: ForumCategoryCollectionStateProvider::class,
-            parameters: [
-                'cid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Course identifier',
-                    required: true,
-                ),
-                'sid' => new QueryParameter(
-                    schema: ['type' => 'integer'],
-                    description: 'Session identifier',
-                ),
-            ],
-        ),
-    ],
-    normalizationContext: [
-        'groups' => ['forum_category:read', 'resource_node:read'],
-    ],
-)]
-#[ApiFilter(SearchFilter::class, properties: ['title' => 'partial', 'resourceNode.parent' => 'exact'])]
-#[ApiFilter(OrderFilter::class, properties: ['iid', 'title'])]
 #[ORM\Table(name: 'c_forum_category')]
 #[ORM\Entity(repositoryClass: CForumCategoryRepository::class)]
 class CForumCategory extends AbstractResource implements ResourceInterface, ResourceShowCourseResourcesInSessionInterface, Stringable
 {
-    #[ApiProperty(identifier: true)]
     #[Groups(['forum_category:read', 'forum:read'])]
     #[ORM\Column(name: 'iid', type: 'integer')]
     #[ORM\Id]

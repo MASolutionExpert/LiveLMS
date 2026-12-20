@@ -68,18 +68,6 @@ final class CourseReportingLearnerDetail
      * @var array<int, array<string, mixed>>
      */
     #[Groups(['course_reporting_learner_detail:read'])]
-    public array $forumThreads = [];
-
-    /**
-     * @var array<int, array<string, mixed>>
-     */
-    #[Groups(['course_reporting_learner_detail:read'])]
-    public array $forumPosts = [];
-
-    /**
-     * @var array<int, array<string, mixed>>
-     */
-    #[Groups(['course_reporting_learner_detail:read'])]
     public array $courseAccess = [];
 
     /**

@@ -40,7 +40,6 @@ final class CourseCopyProcessor implements ProcessorInterface
      */
     public const array ALLOWED_TOOLS = [
         'documents',
-        'forums',
         'tool_intro',
         'links',
         'quizzes',

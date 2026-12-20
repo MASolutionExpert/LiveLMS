@@ -215,30 +215,6 @@ class MoodleImport
             }
 
             switch ($moduleName) {
-                case 'forum':
-                    $catForumValues = [];
-                    // Read the current forum module xml.
-                    $moduleDir = $currentItem['directory'];
-                    $moduleXml = @file_get_contents($destinationDir.'/'.$moduleDir.'/'.$moduleName.'.xml');
-                    $moduleValues = $this->readForumModule($moduleXml);
-
-                    // Create a Forum category based on Moodle forum type.
-                    $catForumValues['forum_category_title'] = $moduleValues['type'];
-                    $catForumValues['forum_category_comment'] = '';
-                    $catId = saveForumCategory(
-                        $catForumValues,
-                        $courseInfo,
-                        false
-                    );
-                    $forumValues = [];
-                    $forumValues['forum_title'] = $moduleValues['name'];
-                    $forumValues['forum_image'] = '';
-                    $forumValues['forum_comment'] = $moduleValues['intro'];
-                    $forumValues['forum_category'] = $catId;
-                    $forumValues['moderated'] = 0;
-
-                    store_forum($forumValues, $courseInfo);
-                    break;
                 case 'quiz':
                     // Read the current quiz module xml.
                     // The quiz case is the very complicate process of all the import.
