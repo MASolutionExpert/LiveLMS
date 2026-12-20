@@ -82,7 +82,7 @@ class learnpathItem
 
     /**
      * Type attribute can contain one of
-     * link|student_publication|dir|quiz|document|forum|thread.
+     * link|student_publication|dir|quiz|document.
      */
     public $type;
     public $view_id;
@@ -537,8 +537,6 @@ class learnpathItem
 
                 case TOOL_STUDENTPUBLICATION:
                 case TOOL_QUIZ:
-                case TOOL_FORUM:
-                case TOOL_THREAD:
                 case TOOL_LINK:
                 default:
                     return '-1';

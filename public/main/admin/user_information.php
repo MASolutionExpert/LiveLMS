@@ -322,7 +322,6 @@ if (count($sessions) > 0) {
         [get_lang('Title'), true],
         [get_lang('Status'), true],
         [get_lang('Time spent in the course'), true],
-        [get_lang('Total posts in all forums.'), true],
         ['', false],
     ];
 
@@ -385,12 +384,6 @@ if (count($sessions) > 0) {
                 )
             );
 
-            $totalForumMessages = Container::getForumPostRepository()->countUserForumPosts(
-                $user,
-                $course,
-                $session
-            );
-
             $row = [
                 Display::url(
                     $courseCode,
@@ -399,7 +392,6 @@ if (count($sessions) > 0) {
                 $course->getTitle(),
                 $status,
                 $timeSpent,
-                $totalForumMessages,
                 $tools,
             ];
 
@@ -451,7 +443,6 @@ if (count($courseRelUserList) > 0) {
         [get_lang('Title')],
         [get_lang('Status')],
         [get_lang('Time spent in the course')],
-        [get_lang('Total posts in all forums.')],
         [''],
     ];
 
@@ -489,14 +480,11 @@ if (count($courseRelUserList) > 0) {
             )
         );
 
-        $totalForumMessages = Container::getForumPostRepository()->countUserForumPosts($user, $course);
-
         $row = [
             Display::url($courseCode, $courseUrl),
             $course->getTitle(),
             STUDENT == $courseRelUser->getStatus() ? get_lang('Learner') : get_lang('Trainer'),
             $timeSpent,
-            $totalForumMessages,
             $tools,
         ];
 

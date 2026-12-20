@@ -30,6 +30,23 @@ final class NativeCourseToolsTest extends WebTestCase
         }
     }
 
+    public function testOriginalCourseSettingsAndReportsNoLongerOfferForumFeatures(): void
+    {
+        foreach ([
+            'admin/user_information.php',
+            'course_info/infocours.php',
+            'my_space/course.php',
+            'my_space/current_courses.php',
+            'my_space/index.php',
+            'my_space/myStudents.php',
+            'lp/lp_controller.php',
+        ] as $file) {
+            $source = file_get_contents(\dirname(__DIR__, 3).'/public/main/'.$file);
+            self::assertIsString($source);
+            self::assertDoesNotMatchRegularExpression('~forum~i', $source, $file);
+        }
+    }
+
     public function testRetiredRoutesAreAbsentAndAccountServicesRemain(): void
     {
         self::bootKernel();

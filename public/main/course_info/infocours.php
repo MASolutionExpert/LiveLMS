@@ -966,22 +966,6 @@ $group2[] = $form->createElement(
     0
 );
 
-$group3 = [];
-$group3[] = $form->createElement(
-    'radio',
-    'allow_user_image_forum',
-    get_lang('User picture in forum'),
-    get_lang('Enable'),
-    1
-);
-$group3[] = $form->createElement(
-    'radio',
-    'allow_user_image_forum',
-    null,
-    get_lang('Disable'),
-    0
-);
-
 $group4 = [];
 $group4[] = $form->createElement(
     'radio',
@@ -1003,7 +987,6 @@ $myButton = $form->addButtonSave(get_lang('Save settings'), 'submit_save', true)
 $globalGroup = [
     get_lang('Allow learners to edit the agenda') => $group,
     get_lang('Allow learners to edit announcements') => $group2,
-    get_lang('User picture in forum') => $group3,
     get_lang('Allow user view user list') => $group4,
     '' => $myButton,
 ];
@@ -1316,33 +1299,6 @@ if ($isCustomCertificateEnabled && null !== $customCertificatePlugin) {
     );
 }
 
-// Forum settings
-$myButton = $form->addButtonSave(get_lang('Save settings'), 'submit_save', true);
-
-$groupNotification = [
-    $form->createElement('radio', 'hide_forum_notifications', null, get_lang('Yes'), 1),
-    $form->createElement('radio', 'hide_forum_notifications', null, get_lang('No'), 2),
-];
-
-$addUsers = [
-    $form->createElement('radio', 'subscribe_users_to_forum_notifications', null, get_lang('Yes'), 1),
-    $form->createElement('radio', 'subscribe_users_to_forum_notifications', null, get_lang('No'), 2),
-];
-
-$globalGroup = [
-    get_lang('Hide forum notifications') => $groupNotification,
-    get_lang('Subscribe automatically all users to all forum notifications') => $addUsers,
-    '' => $myButton,
-];
-
-$form->addPanelOption(
-    'forum',
-    get_lang('Forum'),
-    $globalGroup,
-    ToolIcon::FORUM,
-    false
-);
-
 // Assignments / Student publications
 $group = [
     $form->createElement('radio', 'show_score', null, get_lang('New documents are visible for all users'), 0),
@@ -1440,15 +1396,6 @@ $group[] = $form->createElement(
     get_lang('Auto-launch for exercises'),
     get_lang('Redirect to the exercises list'),
     'enable_exercise_auto_launch_list'
-);
-
-// Auto-launch for forums
-$group[] = $form->createElement(
-    'radio',
-    'auto_launch_option',
-    get_lang('Auto-launch for forums'),
-    get_lang('Redirect to forums list'),
-    'enable_forum_auto_launch'
 );
 
 // Disable all auto-launch options
@@ -1729,7 +1676,6 @@ $defaultCourseSettings = [
     // User rights (default to disabled)
     'allow_user_edit_agenda' => 0,
     'allow_user_edit_announcement' => 0,
-    'allow_user_image_forum' => 0,
     'allow_user_view_user_list' => 0,
 
     // Chat settings
@@ -1750,9 +1696,6 @@ $defaultCourseSettings = [
     'customcertificate_course_enable' => 0,
     'use_certificate_default' => 0,
 
-    // Forum settings (Yes=1, No=2)
-    'hide_forum_notifications' => 2,
-    'subscribe_users_to_forum_notifications' => 2,
 
     // Assignments / Student publications
     'show_score' => 0,
@@ -1861,7 +1804,6 @@ if ($isCustomCertificateEnabled) {
 $documentAutoLaunch = api_get_course_setting('enable_document_auto_launch');
 $lpAutoLaunch = api_get_course_setting('enable_lp_auto_launch');
 $exerciseAutoLaunch = api_get_course_setting('enable_exercise_auto_launch');
-$forumAutoLaunch = api_get_course_setting('enable_forum_auto_launch');
 
 $defaultAutoLaunchOption = 'disable_auto_launch';
 if ($documentAutoLaunch == 1) {
@@ -1874,8 +1816,6 @@ if ($documentAutoLaunch == 1) {
     $defaultAutoLaunchOption = 'enable_exercise_auto_launch';
 } elseif ($exerciseAutoLaunch == 2) {
     $defaultAutoLaunchOption = 'enable_exercise_auto_launch_list';
-} elseif ($forumAutoLaunch == 1) {
-    $defaultAutoLaunchOption = 'enable_forum_auto_launch';
 }
 
 $values['auto_launch_option'] = $defaultAutoLaunchOption;
@@ -1897,7 +1837,7 @@ foreach ($courseSettings as $setting) {
     }
 }
 if ($form->elementExists('auto_launch_option')) {
-    foreach (['enable_document_auto_launch', 'enable_lp_auto_launch', 'enable_exercise_auto_launch', 'enable_forum_auto_launch'] as $setting) {
+    foreach (['enable_document_auto_launch', 'enable_lp_auto_launch', 'enable_exercise_auto_launch'] as $setting) {
         if (!$courseSettingPolicyManager->isEditable($setting)) {
             $form->removeElement('auto_launch_option');
             break;
@@ -2529,7 +2469,6 @@ if ($form->validate()) {
     $updateValues['enable_lp_auto_launch_list'] = 0;
     $updateValues['enable_exercise_auto_launch'] = 0;
     $updateValues['enable_exercise_auto_launch_list'] = 0;
-    $updateValues['enable_forum_auto_launch'] = 0;
 
     switch ($autoLaunchOption) {
         case 'enable_document_auto_launch':
@@ -2546,9 +2485,6 @@ if ($form->validate()) {
             break;
         case 'enable_exercise_auto_launch_list':
             $updateValues['enable_exercise_auto_launch'] = 2;
-            break;
-        case 'enable_forum_auto_launch':
-            $updateValues['enable_forum_auto_launch'] = 1;
             break;
         case 'disable_auto_launch':
         default:

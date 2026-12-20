@@ -3,7 +3,6 @@
 /* For licensing terms, see /license.txt */
 
 use LiveLMS\CoreBundle\Enums\ActionIcon;
-use LiveLMS\CoreBundle\Framework\Container;
 
 require_once __DIR__.'/../inc/global.inc.php';
 $current_course_tool = TOOL_GRADEBOOK;
@@ -20,6 +19,10 @@ $course_info = api_get_course_info($courseCode);
 $session_id = api_get_session_id();
 $courseRealId = (int) $course_info['real_id'];
 $typeSelected = isset($_GET['typeselected']) ? (int) $_GET['typeselected'] : null;
+
+if (in_array($typeSelected, [LINK_FORUM_THREAD, LINK_FORUM_PARTICIPATION], true)) {
+    api_not_allowed(true);
+}
 
 if (0 == $session_id) {
     $all_categories = Category::load(
@@ -102,19 +105,7 @@ if (isset($typeSelected) && '0' != $typeSelected) {
             $link->set_min_score(api_float_val($addvalues['min_score']));
         }
 
-        if (LINK_FORUM_PARTICIPATION == $link->get_type()) {
-            $pointsOne = isset($addvalues['points_one']) && '' !== $addvalues['points_one']
-                ? api_float_val($addvalues['points_one'])
-                : null;
-            $pointsMany = isset($addvalues['points_many']) && '' !== $addvalues['points_many']
-                ? api_float_val($addvalues['points_many'])
-                : null;
-            $link->set_points_one($pointsOne);
-            $link->set_points_many($pointsMany);
-            // Weight is derived from the points by ForumParticipationLink::get_weight().
-        } else {
-            $link->set_weight($addvalues['weight_mask']);
-        }
+        $link->set_weight($addvalues['weight_mask']);
 
         if ($link->needs_max()) {
             $link->set_max($addvalues['max']);
@@ -124,39 +115,6 @@ if (isset($typeSelected) && '0' != $typeSelected) {
             $link->set_description($addvalues['description']);
         }
         $link->set_visible(1);
-
-        // Update view_properties
-        if (5 == $typeSelected && $selectLinkId > 0) {
-            // The thread must be one of those available in the current course and session.
-            $threadQb = Container::getForumThreadRepository()->findAllByCourse(
-                api_get_course_entity(),
-                api_get_session_entity()
-            );
-            $threadQb
-                ->andWhere($threadQb->getRootAliases()[0].'.iid = :threadId')
-                ->setParameter('threadId', $selectLinkId)
-            ;
-            $thread = $threadQb->getQuery()->getResult()[0] ?? null;
-
-            if (null === $thread) {
-                api_not_allowed(true);
-            }
-
-            $resourceNodeId = (int) ($thread->getResourceNode()?->getId() ?? 0);
-            if ($resourceNodeId <= 0) {
-                api_not_allowed(true);
-            }
-
-            $course_id = api_get_course_int_id();
-            if (0 == GradebookUtils::countForumThreadLinks($resourceNodeId, $course_id)) {
-                $link->add();
-                GradebookUtils::setForumThreadQualification(
-                    $selectLinkId,
-                    api_float_val($addvalues['weight_mask']),
-                    $thread->getTitle()
-                );
-            }
-        }
 
         $link->add();
         $logInfo = [

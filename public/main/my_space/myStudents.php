@@ -1216,7 +1216,6 @@ if (null !== $course) {
         $course,
         $session
     );
-    $messages = Container::getForumPostRepository()->countUserForumPosts($user, $course, $session);
     $links = Tracking::count_student_visited_links($studentId, $course->getId(), $sessionId);
     $chat_last_connection = Tracking::chat_last_connection($studentId, $course->getId(), $sessionId);
     $documents = Tracking::countStudentDownloadedDocuments($studentId, $course->getId(), $sessionId);
@@ -1226,7 +1225,6 @@ if (null !== $course) {
 
     $userInfoExtra['tools'] = [
         'tasks' => $nb_assignments,
-        'messages' => $messages,
         'links' => $links,
         'chat_connection' => $chat_last_connection,
         'documents' => $documents,
@@ -2327,10 +2325,6 @@ if (empty($details)) {
     $csv_content[] = [
         get_lang('Assignments'),
         $nb_assignments,
-    ];
-    $csv_content[] = [
-        get_lang('Messages'),
-        $messages,
     ];
     $csv_content[] = [
         get_lang('Links accessed'),

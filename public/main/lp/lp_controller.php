@@ -1172,53 +1172,6 @@ switch ($action) {
     case 'report':
         require 'lp_report.php';
         break;
-    case 'dissociate_forum':
-        if (!$is_allowed_to_edit) {
-            api_not_allowed(true);
-        }
-        $requireToken();
-        if (!$lp_found) {
-            $goList();
-        }
-        if (!isset($_GET['id'])) {
-            break;
-        }
-
-        $selectedItem = null;
-        foreach ($oLP->items as $item) {
-            if ($item->db_id != $_GET['id']) {
-                continue;
-            }
-            $selectedItem = $item;
-        }
-
-        if (!empty($selectedItem)) {
-            $lpItemRepo = Container::getLpItemRepository();
-            $forumThreadRepo = Container::getForumThreadRepository();
-            /** @var CLpItem $lpItem */
-            $lpItem = $lpItemRepo->find($_GET['id']);
-            if ($lpItem) {
-                $title = $lpItem->getTitle().' '.$lpItem->getIid();
-                $thread = $forumThreadRepo->getForumThread($title, $course);
-
-                if (!empty($thread)) {
-                    $thread->setItem(null);
-                    $forumThreadRepo->update($thread);
-
-                    Display::addFlash(
-                        Display::return_message(get_lang('Dissociate forum'), 'success')
-                    );
-                }
-            }
-        }
-
-        header('Location:'.api_get_self().'?'.http_build_query([
-            'action' => 'add_item',
-            'type' => 'step',
-            'lp_id' => $oLP->lp_id,
-        ]));
-        exit;
-        break;
     case 'add_final_item':
         if (!$is_allowed_to_edit || !$lp_found) {
             api_not_allowed(true);

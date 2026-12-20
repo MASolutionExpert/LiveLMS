@@ -802,7 +802,7 @@ $frameReady = Display::getFrameReadyBlock(
     '#content_id, #content_id_blank',
     $itemType,
     'function () {
-        var arr = ["link", "sco", "xapi", "quiz", "h5p", "forum", "survey"];
+        var arr = ["link", "sco", "xapi", "quiz", "h5p", "survey"];
 
         return $.inArray(olms.lms_item_type, arr) !== -1;
     }'

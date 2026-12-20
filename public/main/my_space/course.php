@@ -378,7 +378,6 @@ function get_courses($from, $limit, $column, $direction)
                 }
             }
 
-            $messagesInCourse = 0;
             $assignmentsInCourse = 0;
             $avgTimeSpentInCourse = 0;
             $avgProgressInCourse = 0;
@@ -395,7 +394,6 @@ function get_courses($from, $limit, $column, $direction)
                     $courseInfo['real_id'],
                     $sessionId
                 );
-                $messagesInCourse = Container::getForumPostRepository()->countCourseForumPosts($course, $session);
                 $assignmentsInCourse = Container::getStudentPublicationRepository()->countCoursePublications(
                     $course,
                     $session
@@ -474,7 +472,6 @@ function get_courses($from, $limit, $column, $direction)
                 $tematicAdvanceProgress,
                 null === $avgProgressInCourse ? '-' : $avgProgressInCourse.'%',
                 null === $avgScoreInCourse ? '-' : $avgScoreInCourse,
-                null === $messagesInCourse ? '-' : $messagesInCourse,
                 null === $assignmentsInCourse ? '-' : $assignmentsInCourse,
                 $attendanceLink,
                 $courseIcon,
@@ -532,10 +529,9 @@ $table->set_header(
     ),
     false
 );
-$table->set_header(6, get_lang('Messages per learner'), false);
-$table->set_header(7, get_lang('Assignments'), false);
-$table->set_header(8, get_lang('Attendances'), false);
-$table->set_header(9, get_lang('Details'), false);
+$table->set_header(6, get_lang('Assignments'), false);
+$table->set_header(7, get_lang('Attendances'), false);
+$table->set_header(8, get_lang('Details'), false);
 
 $form = new FormValidator('search_course', 'get', api_get_path(WEB_CODE_PATH).'my_space/course.php');
 $form->addElement('text', 'keyword', get_lang('Keyword'));

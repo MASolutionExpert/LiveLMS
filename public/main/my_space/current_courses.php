@@ -38,7 +38,6 @@ $headers = [
     get_lang('Number of documents in learning path'),
     get_lang('Number of exercises in learning path'),
     get_lang('Number of links in learning path'),
-    get_lang('Number of forums in learning path'),
     get_lang('Number of assignments in learning path'),
     get_lang('Number of announcements in course'),
 ];
@@ -58,7 +57,6 @@ $columns = [
     'learnpath_docs',
     'learnpath_exercises',
     'learnpath_links',
-    'learnpath_forums',
     'learnpath_assignments',
     'total_announcements',
 ];
@@ -156,7 +154,6 @@ function build_current_courses_rows(int $userId, int $sessionId = 0): array
                 'learnpath_docs' => 0,
                 'learnpath_exercises' => 0,
                 'learnpath_links' => 0,
-                'learnpath_forums' => 0,
                 'learnpath_assignments' => 0,
                 'total_announcements' => 0,
             ];
@@ -235,7 +232,6 @@ function build_current_courses_rows(int $userId, int $sessionId = 0): array
                 'learnpath_docs' => 0,
                 'learnpath_exercises' => 0,
                 'learnpath_links' => 0,
-                'learnpath_forums' => 0,
                 'learnpath_assignments' => 0,
                 'total_announcements' => 0,
             ];
@@ -282,7 +278,7 @@ function build_current_courses_rows(int $userId, int $sessionId = 0): array
                 }
             }
 
-            // 6.b) Count LP items (documents, quizzes, links, forums, assignments).
+            // 6.b) Count LP items (documents, quizzes, links, assignments).
             foreach (Tracking::getLearningPathItemTypeCounts($lpId) as $itemType => $itemCount) {
                 switch ($itemType) {
                     case 'document':
@@ -293,10 +289,6 @@ function build_current_courses_rows(int $userId, int $sessionId = 0): array
                         break;
                     case 'link':
                         $rows[$rowIndex]['learnpath_links'] += $itemCount;
-                        break;
-                    case 'forum':
-                    case 'thread':
-                        $rows[$rowIndex]['learnpath_forums'] += $itemCount;
                         break;
                     case 'student_publication':
                         $rows[$rowIndex]['learnpath_assignments'] += $itemCount;

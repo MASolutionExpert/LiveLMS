@@ -25,9 +25,6 @@ use LiveLMS\CourseBundle\Component\CourseCopy\CourseRestorer;
 use LiveLMS\CourseBundle\Entity\CAnnouncement;
 use LiveLMS\CourseBundle\Entity\CCalendarEvent;
 use LiveLMS\CourseBundle\Entity\CDocument;
-use LiveLMS\CourseBundle\Entity\CForum;
-use LiveLMS\CourseBundle\Entity\CForumPost;
-use LiveLMS\CourseBundle\Entity\CForumThread;
 use LiveLMS\CourseBundle\Entity\CLink;
 use LiveLMS\CourseBundle\Entity\CLp;
 use LiveLMS\CourseBundle\Entity\CLpCategory;
@@ -8005,23 +8002,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return $src;
     }
 
-    /**
-     * Get the forum for this learning path.
-     *
-     * @param int $sessionId
-     *
-     * @return array
-     */
-    public function getForum($sessionId = 0)
-    {
-        $repo = Container::getForumRepository();
-
-        $course = api_get_course_entity();
-        $session = api_get_session_entity($sessionId);
-        $qb = $repo->getResourcesByCourse($course, $session);
-
-        return $qb->getQuery()->getResult();
-    }
 
     /**
      * Get the LP Final Item form.
@@ -8677,30 +8657,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return $link;
     }
 
-    /**
-     * Checks if any forum items in a given learning path are from the base course.
-     */
-    public static function isForumFromBaseCourse(int $learningPathId): bool
-    {
-        $itemRepository = Container::getLpItemRepository();
-        $forumRepository = Container::getForumRepository();
-        $forums = $itemRepository->findItemsByLearningPathAndType($learningPathId, 'forum');
-
-        /* @var CLpItem $forumItem */
-        foreach ($forums as $forumItem) {
-            $forumId = (int) $forumItem->getPath();
-            $forum = $forumRepository->find($forumId);
-
-            if ($forum !== null) {
-                $forumSession = $forum->getFirstResourceLink()->getSession();
-                if ($forumSession === null) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
 
     /**
      * Gets the name of a resource (generally used in learnpath when no name is provided).

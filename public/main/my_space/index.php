@@ -254,7 +254,6 @@ $form = Tracking::setUserSearchForm($form);
 $totalTimeSpent = null;
 $averageTimeSpentOnThePlatform = null;
 $averageScore = null;
-$posts = null;
 
 if (false === $skipData) {
     if (!empty($students)) {
@@ -262,7 +261,6 @@ if (false === $skipData) {
         $studentIds = array_values($students);
         $avgTotalProgress = Tracking::getAverageLearningPathProgressForStudentList($studentIds);
         $countAssignments = Tracking::countAssignmentsForStudentList($studentIds);
-        $posts = Tracking::countForumPostsForStudentList($studentIds);
 
         // Average progress.
         if ($numberStudents > 0) {
@@ -304,7 +302,6 @@ if (false === $skipData) {
                 ? null
                 : round($averageScore, 2).'%',
         ];
-        $csv_content[] = [get_lang('Posts in forum'), $posts];
         $csv_content[] = [get_lang('Average assignments per learner'), $numberAssignments];
         $csv_content[] = [];
     } else {
@@ -344,7 +341,6 @@ if (false === $skipData) {
             ? ''
             : round($avgTotalProgress, 2).'%';
         $report['AvgCourseScore'] = is_null($averageScore) ? '0' : round($averageScore, 2).'%';
-        $report['AveragePostsInForum'] = is_null($posts) ? '0' : round($posts, 2);
         $report['AverageAssignments'] = is_null($numberAssignments) ? '' : round($numberAssignments, 2);
 
         $view->assign('report', $report);

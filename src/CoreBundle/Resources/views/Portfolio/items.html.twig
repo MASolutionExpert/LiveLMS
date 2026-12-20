@@ -137,7 +137,7 @@
                             {% for comment in comments %}
                                 <article>
                                     <footer>
-                                        {{ 'ToolIcon::FORUM'|mdi_icon(22) }}
+                                        {{ 'ToolIcon::CHAT'|mdi_icon(22) }}
                                         <strong>{{ comment.resourceNode.creator.fullName }}</strong>
                                         <small class="fa fa-clock-o fa-fw text-muted" aria-hidden="true"></small>
                                         <small class="text-muted">{{ comment.date|date_to_time_ago }}</small>
