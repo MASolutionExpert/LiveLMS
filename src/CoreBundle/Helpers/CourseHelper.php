@@ -1133,6 +1133,11 @@ class CourseHelper
     {
         $cleanTitle = preg_replace('/[^A-Z0-9]/', '', strtoupper($this->replaceDangerousChar($title)));
 
+        // A non-Latin title can otherwise yield an empty code or only a shared course number.
+        if (preg_match('/[^\x00-\x7F]/', $title) && !preg_match('/[A-Z]/', $cleanTitle)) {
+            return 'C'.strtoupper(substr(hash('sha256', trim($title)), 0, 20));
+        }
+
         return substr($cleanTitle, 0, self::MAX_COURSE_LENGTH_CODE);
     }
 

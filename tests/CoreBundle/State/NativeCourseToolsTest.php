@@ -13,6 +13,23 @@ final class NativeCourseToolsTest extends WebTestCase
 {
     use LiveLMSTestTrait;
 
+    public function testAdminCreatesPersianCourseWithoutExplicitCode(): void
+    {
+        $client = self::createClient();
+        $client->loginUser($this->getAdmin());
+        $client->request('POST', '/course/create', [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_SEC_FETCH_SITE' => 'same-origin',
+        ], json_encode(['name' => 'آموزش زبان فارسی', 'language' => 'fa_IR'], JSON_THROW_ON_ERROR));
+        self::assertResponseIsSuccessful();
+        $result = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertTrue($result['success']);
+        $db = self::getContainer()->get('doctrine')->getConnection();
+        $row = $db->fetchAssociative('SELECT title, code FROM course WHERE id = ?', [$result['courseId']]);
+        self::assertSame('آموزش زبان فارسی', $row['title']);
+        self::assertNotEmpty($row['code']);
+    }
+
     public function testNativeAdminAndCourseDataExcludeRetiredTools(): void
     {
         $client = self::createClient();
