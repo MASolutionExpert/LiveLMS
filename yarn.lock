@@ -7298,10 +7298,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"highlight.js@npm:^11.12.0":
-  version: 11.12.0
-  resolution: "highlight.js@npm:11.12.0"
-  checksum: 10c0/c62ebfad125b541790412374a15ae1ca15a45fdfac0fae2b5c96b6a10dc8d5d15380adf748584fb08cfeb4db2b3a749a170e2afd0b640e9fad86445b1c435777
+"highlight.js@npm:^11.13.0":
+  version: 11.13.0
+  resolution: "highlight.js@npm:11.13.0"
+  checksum: 10c0/ea37bb45b0c1c1b5e70b812e4d25a3b91bb8c629f6ceb30e1b7d0cd3bcafb8b1f2b851710e0c62abafaaeb6d1f639a8bed28fdfed8c473a77d18c3274a3188db
   languageName: node
   linkType: hard
 
@@ -8114,7 +8114,7 @@ __metadata:
     free-jqgrid: "npm:4.15.5"
     full-icu: "npm:^1.6.0"
     globals: "npm:^17.15.0"
-    highlight.js: "npm:^11.12.0"
+    highlight.js: "npm:^11.13.0"
     hljs: "npm:^6.2.3"
     html2canvas: "npm:^1.4.1"
     image-map-resizer: "npm:^1.0.10"
@@ -8165,7 +8165,7 @@ __metadata:
     textcomplete: "npm:^0.18.2"
     timeago: "npm:^1.6.7"
     timepicker: "npm:^1.15.0"
-    tinymce: "npm:^8.11.1"
+    tinymce: "npm:^8.12.0"
     ts-loader: "npm:^9.6.2"
     typescript: "npm:^5.9.3"
     video.js: "npm:^8.24.2"
@@ -11250,10 +11250,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinymce@npm:^8.11.1":
-  version: 8.11.1
-  resolution: "tinymce@npm:8.11.1"
-  checksum: 10c0/cae572d7c0c3113dda54a5e65fd97964801c9b42b1852a892ae77ecb31607a3b4a39a55ac47f5a64f617161ef3658b03628d681cb7d8689895d5cc88c6755146
+"tinymce@npm:^8.12.0":
+  version: 8.12.0
+  resolution: "tinymce@npm:8.12.0"
+  checksum: 10c0/bb302a575087792a49e3f179caf24ddc6978865672d6de9936cce26addbfd2c08247075b9b587d58a4e96be27a07944f576ede03ccceaadbd7deecee863c3788
   languageName: node
   linkType: hard
 
